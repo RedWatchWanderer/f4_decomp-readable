@@ -2834,8 +2834,7 @@ unsigned char BSXAudio2GameSound::QStreamDriver()
 {
 	if (spStreamState)
 	{
-	unsigned int v0 = uiStateFlags >> 0x12;
-	if ((unsigned char)(v0) & 1)
+	if ((unsigned char)(uiStateFlags >> 0x12) & 1)
 	{
 	return 1;
 	}

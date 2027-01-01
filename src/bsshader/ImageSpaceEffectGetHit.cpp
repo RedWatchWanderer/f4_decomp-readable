@@ -305,7 +305,6 @@ void ImageSpaceTexture_SetTextureRenderTarget(void*, int);
 void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
 {
     void* value;
-    void* value2;
     ImageSpaceTexture_SetTextureRenderTarget(&apArg1->mb8, 0x46);
     if (2 >= apArg1->pTextures_m_usSize)
     {
@@ -327,10 +326,8 @@ void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
     else
     if (apArg1->pTextures_m_pBase->m10 != 0)
     {
-        value2 = apArg1->pTextures_m_pBase;
         apArg1->pTextures_m_usESize += 0xffff;
     }
-    void* value3 = apArg1->pTextures_m_pBase;
     (&apArg1->pTextures_m_pBase->m10)[0] = &apArg1->mb8;
     ImageSpaceTexture_SetTextureRenderTarget(&apArg1->me0, 0x44);
     if (((unsigned short)(2 + 1)) >= apArg1->pTextures_m_usSize)

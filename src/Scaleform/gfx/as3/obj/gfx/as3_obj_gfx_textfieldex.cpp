@@ -12005,7 +12005,6 @@ unsigned __int64 Scaleform_Render_Text_DocView_AppendHtml_char(unsigned __int64,
 void TextField::AppendHtml(unsigned __int64 putf8Str, unsigned __int64 utf8Len, unsigned __int64 condenseWhite, unsigned __int64 pimgInfoArr)
 {
 	unsigned __int64 r0 = Scaleform_Render_Text_DocView_AppendHtml_char(pDocument, putf8Str, utf8Len, condenseWhite, pimgInfoArr);
-	unsigned __int64 v0 = r0;
 	Flags |= 0x10000;
 }
 }   // namespace ns_Scaleform_GFx_TextField_AppendHtml
@@ -12041,8 +12040,7 @@ void Scaleform_GFx_TextField_ClearImageSubstitutor(layout::TextField* self)
         return;
     }
     Scaleform_ArrayDataBase_dtor_DocView(reinterpret_cast<uint64_t>(oldImageSubstitutor));
-    const uint64_t value4 = Scaleform_Memory_pGlobalHeap;
-    reinterpret_cast<MemoryHeap*>(value4)->Free(reinterpret_cast<uint64_t>(oldImageSubstitutor));
+    reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<uint64_t>(oldImageSubstitutor));
     document->pImageSubstitutor = nullptr;
 }
 }   // namespace ns_Scaleform_GFx_TextField_ClearImageSubstitutor

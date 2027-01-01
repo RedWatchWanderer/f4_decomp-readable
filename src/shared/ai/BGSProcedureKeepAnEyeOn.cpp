@@ -328,11 +328,8 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
     __int64 ptr3;
     TESQuest* quest;
     __int64 value3;
-    __int64 value4;
     __int64 ptr4;
-    __int64 value5;
     __int64 end;
-    __int64 value7;
     __int64 cursor;
     __int64 ptr5;
     int value8;
@@ -356,13 +353,10 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
         spref.fifth = reinterpret_cast<__int64>(quest);
         if (ptr3 != 0) {
             value3 = ((Callback)*(__int64*)((char*)*(__int64*)ptr3 + 0x58))(ptr3);
-            value4 = value3;
             if (value3 != 0) {
                 ptr4 = ObjectListIterInterface_Begin(value3, (__int64)&spref.third);
-                value5 = (__int64)&end;
-                value7 = value4;
                 cursor = *(__int64*)ptr4;
-                ObjectListIterInterface_End(value7, value5);
+                ObjectListIterInterface_End(value3, (__int64)&end);
                 if (cursor == end) return;
                 do {
                     ptr5 = *(__int64*)(cursor + 0x30);

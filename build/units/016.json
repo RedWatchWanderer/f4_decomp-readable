@@ -15357,7 +15357,7 @@
 },
 {
 "address":"0x140715210",
-"symbol":"?BGSProcedureWanderExecState_Init@BGSProcedureWanderExecState@ns_BGSProcedureWanderExecState_Init_IAIWorldLocation@@QEAAXPEAUIAIWorldLocation@2@_NM@Z",
+"symbol":"?BGSProcedureWanderExecState_Init@BGSProcedureWanderExecState@ns_BGSProcedureWanderExecState_Init_IAIWorldLocation@@QEAAXPEAVIAIWorldLocation@@_NM@Z",
 "size":83
 },
 {
@@ -15917,7 +15917,7 @@
 "?AITimer_fTimer@ns_BGSProcedureWanderExecState_SetTimeRemaining@@3MA":"0x145ac7a08",
 "?Actor_BuildRequest_TESObjectCELL@ns_BGSProcedureWanderExecState_ProcessLow@@YAXPEAVActor@1@AEBV?$BSTSmartPointer@VBSPathingRequest@ns_BGSProcedureWanderExecState_ProcessLow@@@1@AEBVNiPoint3@@PEAVTESObjectCELL@1@PEAVTESWorldSpace@1@MPEAX_N@Z":"0x140daf050",
 "?Actor_BuildRequest_TESObjectCELL@ns_BGSProcedureWanderExecState_ProcessLow@@YAXPEAVActor@@AEBV?$BSTSmartPointer@VBSPathingRequest@ns_BGSProcedureWanderExecState_ProcessLow@@@1@AEBVNiPoint3@@PEAVTESObjectCELL@1@PEAVTESWorldSpace@1@MPEAX_N@Z":"0x140daf050",
-"?Actor_BuildRequest_TESObjectCELL@ns_BGSProcedureWanderExecState_ProcessLow@@YAXPEAVActor@@AEBV?$BSTSmartPointer@VBSPathingRequest@ns_BGSProcedureWanderExecState_ProcessLow@@@1@AEBVNiPoint3@@PEAVTESObjectCELL@@PEAVTESWorldSpace@1@MPEAX_N@Z":"0x140daf050",
+"?Actor_BuildRequest_TESObjectCELL@ns_BGSProcedureWanderExecState_ProcessLow@@YAXPEAVActor@@AEBV?$BSTSmartPointer@VBSPathingRequest@ns_BGSProcedureWanderExecState_ProcessLow@@@1@AEBVNiPoint3@@PEAVTESObjectCELL@@PEAVTESWorldSpace@@MPEAX_N@Z":"0x140daf050",
 "?Actor_GetActorBaseEnergyLevel@ns_BGSProcedureWanderExecState_ProcessLow@@YAHPEBVActor@1@@Z":"0x140d7a580",
 "?Actor_GetActorBaseEnergyLevel@ns_BGSProcedureWanderExecState_ProcessLow@@YAHPEBVActor@@@Z":"0x140d7a580",
 "?Actor_IsPathing@ns_BGSProcedureWanderExecState_ProcessLow@@YA_NPEBVActor@1@@Z":"0x140daf800",

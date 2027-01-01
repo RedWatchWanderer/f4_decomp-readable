@@ -697,13 +697,11 @@ void BGSTerrainManager_SetMapMode(uint64_t self, uint64_t abValue)
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(abValue);
         if (static_cast<uint8_t>(abValue) != 0) {
             BSSubIndexTriShape_bDisableSegmentedTriShapes = 1;
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-            BGSTerrainNode_SetMapMode(value4);
+            BGSTerrainNode_SetMapMode(*reinterpret_cast<const uint64_t*>(self + 0x10));
             return;
         }
         BSSubIndexTriShape_bDisableSegmentedTriShapes = 0;
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        BGSTerrainNode_LeaveMapMode(value4);
+        BGSTerrainNode_LeaveMapMode(*reinterpret_cast<const uint64_t*>(self + 0x10));
         return;
     }
 }

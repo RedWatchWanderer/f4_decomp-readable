@@ -298,21 +298,17 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
 void GameUIModel_OnIdle_PollControls()
 {
-    const uint8_t value1 = Main_bGameDataLoaded;
-    if (value1 == 0) {
+    if (Main_bGameDataLoaded == 0) {
         return;
     }
-    Main* value2 = appMain;
-    const uint8_t value3 = value2->bOnIdle;
-    if (value3 == 0) {
+    if (appMain->bOnIdle == 0) {
         return;
     }
-    const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_HUDDataModel;
-    if (value4 == 0) {
+    if (BSTSingletonSDMBase_pinstanceS_HUDDataModel == 0) {
         return;
     }
     const uint64_t inputEventQueue = BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
-    BSInputEventQueue_StartInputProcessing(inputEventQueue, value4);
+    BSInputEventQueue_StartInputProcessing(inputEventQueue, BSTSingletonSDMBase_pinstanceS_HUDDataModel);
 }
 }   // namespace ns_GameUIModel_OnIdle_PollControls
 

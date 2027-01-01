@@ -141,15 +141,13 @@ extern void Scaleform_GFx_DisplayList_Clear(uint64_t, uint64_t);
 
 void Scaleform_GFx_DisplayObjContainer_dtor(uint64_t *self)
 {
-  int *value1;
   int64_t rootNode;
   uint64_t *value3;
 
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_DisplayObjContainer_vftable_RefCountBaseWeakSupport);
   self[3] = reinterpret_cast<uint64_t>(Scaleform_GFx_DisplayObjContainer_vftable_LogBase);
   if (self[0x21] != 0) {
-    value1 = (int *)(self[0x21] + 0x18);
-    --*value1;
+    --*(int *)(self[0x21] + 0x18);
     rootNode = self[0x21];
     if (*(int *)(rootNode + 0x18) == 0) {
       *(uint64_t *)(*(int64_t *)(rootNode + 8) + 0x10) = *(uint64_t *)(rootNode + 0x10);

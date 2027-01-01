@@ -2144,18 +2144,15 @@ void TESQuest_SetWantDormant(layout::TESQuest* self, uint64_t abVal)
     if (static_cast<uint8_t>(abVal) != (static_cast<uint8_t>((static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(flags)))) >> 14)) & 1)) {
         if (static_cast<uint8_t>(abVal) != 0) {
             self->data.usFlags = (static_cast<uint16_t>(static_cast<uint32_t>(flags)) | static_cast<uint16_t>(0x4000));
-            const uint64_t value511 = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
-            BGSStoryTeller_HandleGoDormant(value511, self);
+            BGSStoryTeller_HandleGoDormant(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, self);
         } else {
             const uint8_t value651 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(self) + 0xf4);
             if ((value651 & 1) != 0) {
                 TESQuest_LoadAllChildData(self);
-                const uint64_t value821 = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
-                BGSStoryTeller_AddQuestToTopicArrays(value821, self);
+                BGSStoryTeller_AddQuestToTopicArrays(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, self);
             }
             self->data.usFlags = (self->data.usFlags & static_cast<uint16_t>(0xbfff));
         }
-        const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(self);
         reinterpret_cast<TESForm*>(self)->AddChange(2);
     }
 }
@@ -2325,16 +2322,13 @@ void TESQuest_SetCompleted(layout::TESQuest* self, bool abCompleted)
     if (abCompleted != 0) {
         if ((static_cast<uint8_t>(static_cast<uint32_t>(oldFlags)) & 2) == 0) {
             self->data.usFlags = static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(oldFlags)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(oldFlags)) | 2)));
-            const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self);
             reinterpret_cast<TESForm*>(self)->AddChange(2);
             localState1.value1 = 0;
             localState1.value2 = reinterpret_cast<uint64_t>(self);
             const uint64_t callResult671 = QuestStatus_QEventSource();
             BSTEventSource_QuestStatus_Event_Notify(callResult671, reinterpret_cast<uintptr_t>(&localState1));
-            const uint64_t value851 = pPlayer;
-            PlayerCharacter_OnQuestCompleted(value851, self);
-            const uint8_t value1001 = self->data.ucQuestType;
-            if (value1001 != 6) {
+            PlayerCharacter_OnQuestCompleted(pPlayer, self);
+            if (self->data.ucQuestType != 6) {
                 localState1.value1 = 0;
                 localState1.value2 = reinterpret_cast<uint64_t>(self);
                 self->data.usFlags = (self->data.usFlags & static_cast<uint16_t>(0xf7ff));
@@ -2345,7 +2339,6 @@ void TESQuest_SetCompleted(layout::TESQuest* self, bool abCompleted)
     } else {
         if ((static_cast<uint8_t>(static_cast<uint32_t>(oldFlags)) & 2) != 0) {
             self->data.usFlags = static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(oldFlags)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(oldFlags)) & static_cast<uint16_t>(0xfffd))));
-            const uint64_t value1811 = *reinterpret_cast<const uint64_t*>(self);
             reinterpret_cast<DispatchInterface_b8*>(self)->AddChange(2);
         }
     }
@@ -3428,8 +3421,7 @@ uint32_t TESQuest_CompleteREFSceneActionFunctor_operator_call(CompleteREFSceneAc
     if ((value1 & 1) == 0) {
         return BSContainer::Continue;
     }
-    TESObjectREFR* value2 = arg1->pRef;
-    BGSScene_CompleteActionforRef(apScene, value2);
+    BGSScene_CompleteActionforRef(apScene, arg1->pRef);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_CompleteREFSceneActionFunctor_operator_call
@@ -3449,8 +3441,7 @@ uint32_t TESQuest_RestartSceneActionsOnForcedAliasRefFunctor_operator_call(Resta
     if ((value1 & 1) == 0) {
         return BSContainer::Continue;
     }
-    const uint32_t value2 = arg1->iAliasID;
-    BGSScene_RestartActiveActionForAlias(apScene, value2);
+    BGSScene_RestartActiveActionForAlias(apScene, arg1->iAliasID);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_RestartSceneActionsOnForcedAliasRefFunctor_operator_call
@@ -4598,8 +4589,7 @@ uint32_t TESQuest_IsAliasForcedTo(uint64_t self, uint64_t auiAliasID)
     localState1.value2 = static_cast<uint32_t>(auiAliasID);
     localState1.value1 = 0;
     BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_FindForceIntoFunc((self + 0x70), reinterpret_cast<uintptr_t>(&localState1));
-    const uint8_t value12 = localState1.value1;
-    return static_cast<uint32_t>(value12);
+    return static_cast<uint32_t>(localState1.value1);
 }
 }   // namespace ns_TESQuest_IsAliasForcedTo
 
@@ -4951,17 +4941,6 @@ void TESQuest::ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef)
     BGSBaseAlias* value18;
     BGSBaseAlias* sub;
     Object3* result2;
-    void* result3;
-    void* result4;
-    void* result5;
-    void* result6;
-    void* result7;
-    void* result8;
-    void* result9;
-    void* result10;
-    void* result11;
-    void* result12;
-    void* result13;
     unsigned int uiindex = TESQuest_GetAliasIndex_uint(this, auiAliasID);
     if (uiindex != -1)
     {
@@ -4972,10 +4951,9 @@ void TESQuest::ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef)
             result2 = sub->QType();
             if (result2->m0 != BGSRefAlias_CollType)
             {
-                result3 = BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(&promotelocker);
-                result4 = BSReadWriteLock_LockForWrite(AliasAccessLock);
-                result5 = TESObjectREFR_GetHandle(apRef, &href);
-                void* value8;
+                BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(&promotelocker);
+                BSReadWriteLock_LockForWrite(AliasAccessLock);
+                TESObjectREFR_GetHandle(apRef, &href);
                 if ((*(unsigned int*)((uint8_t*)hAliasedHandlesA_pBuffer + ((unsigned __int64)uiindex * 3) * 8 + 0x10)) > 0)
                 {
                     Object4* sub2 = (Object4*)((uint8_t*)hAliasedHandlesA_pBuffer + ((unsigned __int64)uiindex * 3) * 8);
@@ -4985,8 +4963,7 @@ void TESQuest::ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef)
                     }
                     else
                     {
-                        value8 = sub2->m8;
-                        value9 = (Object5*)value8;
+                        value9 = (Object5*)sub2->m8;
                     }
                 }
                 else
@@ -4995,22 +4972,22 @@ void TESQuest::ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef)
                 }
                 if (value9->m0 != href)
                 {
-                    result6 = TESQuest_ClearAliasAtIndex(this, uiindex);
+                    TESQuest_ClearAliasAtIndex(this, uiindex);
                     tmp3 = href;
-                    result7 = TESQuest_AddAliasedRefAt(this, uiindex, &tmp3);
-                    result8 = TESQuest_AddAliasToRef(this, sub, apRef);
+                    TESQuest_AddAliasedRefAt(this, uiindex, &tmp3);
+                    TESQuest_AddAliasToRef(this, sub, apRef);
                 }
                 if (AliasAccessLock != 0)
                 {
-                    result9 = BSReadWriteLock_UnlockWrite(AliasAccessLock);
+                    BSReadWriteLock_UnlockWrite(AliasAccessLock);
                 }
-                result10 = BSReadWriteLock_LockForRead(AliasAccessLock);
-                result11 = BGSBaseAlias_UpdateLinkedAliases(sub);
+                BSReadWriteLock_LockForRead(AliasAccessLock);
+                BGSBaseAlias_UpdateLinkedAliases(sub);
                 if (AliasAccessLock != 0)
                 {
-                    result12 = BSReadWriteLock_UnlockRead(AliasAccessLock);
+                    BSReadWriteLock_UnlockRead(AliasAccessLock);
                 }
-                result13 = BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(&promotelocker);
+                BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(&promotelocker);
             }
         }
     }
@@ -9695,10 +9672,9 @@ unsigned int TESQuest_lambda_cb75554c_operator_call(void*, BGSBaseAlias* apAlias
 	if ((unsigned char)(apAlias->uiFlags >> 0x14) & 1)
 	{
 	unsigned __int64 plink = apAlias->GetLinkedAlias();
-	unsigned __int64 v0 = plink;
-	if (v0)
+	if (plink)
 	{
-	BGSBaseAlias_DetachFromAlias(apAlias, v0);
+	BGSBaseAlias_DetachFromAlias(apAlias, plink);
 	}
 	}
 	BGSBaseAlias_UpdateLinkedAliases(apAlias);
@@ -9736,10 +9712,9 @@ unsigned int TESQuest_lambda_cb75554c_helper_func_cdecl(BGSBaseAlias* apAlias)
 	if ((unsigned char)(apAlias->uiFlags >> 0x14) & 1)
 	{
 	unsigned __int64 r0 = apAlias->GetLinkedAlias();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	BGSBaseAlias_DetachFromAlias(apAlias, v0);
+	BGSBaseAlias_DetachFromAlias(apAlias, r0);
 	}
 	}
 	BGSBaseAlias_UpdateLinkedAliases(apAlias);
@@ -10155,13 +10130,10 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 uint32_t TESQuest_lambda_cfce8604_operator_call(uint64_t self, uint64_t uiformID, uint64_t uireservecount)
 {
-    const uint32_t value151 = *reinterpret_cast<const uint32_t*>(uiformID);
-    const uint64_t value201 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(value201);
-    BGSSaveGameBuffer_SaveFormID(value231, value151, 0);
+    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
+    BGSSaveGameBuffer_SaveFormID(value231, *reinterpret_cast<const uint32_t*>(uiformID), 0);
     const uint32_t value371 = *reinterpret_cast<const uint32_t*>(uireservecount);
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value391);
+    const uint64_t value421 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
     const uint32_t value451 = *reinterpret_cast<const uint32_t*>(value421 + 0x14);
     const uint32_t value511 = *reinterpret_cast<const uint32_t*>(value421 + 0x10);
     if (!((value451 + 4) <= value511)) {
@@ -10324,8 +10296,7 @@ uint32_t TESQuest_lambda_2c04837f_operator_call(uint64_t self, uint64_t apForm)
         const uint64_t callResult1 = TESQuest_FreeAllChildData(apForm, 0);
         return BSContainer::Continue;
     }
-    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
-    const uint64_t callResult1 = BGSStoryTeller_GetIsQuestStarted(value2);
+    const uint64_t callResult1 = BGSStoryTeller_GetIsQuestStarted(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller);
     if (static_cast<uint8_t>(callResult1) != 0) {
         return BSContainer::Continue;
     }
@@ -10690,10 +10661,9 @@ unsigned int TESQuest_lambda_b4b4c465_operator_call(void*, BGSBaseAlias* apAlias
 	if ((unsigned char)(apAlias->uiFlags >> 0x14) & 1)
 	{
 	unsigned __int64 r0 = apAlias->GetLinkedAlias();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	BGSBaseAlias_LinkToAlias(apAlias, v0);
+	BGSBaseAlias_LinkToAlias(apAlias, r0);
 	}
 	}
 	BGSBaseAlias_UpdateLinkedAliases(apAlias);
@@ -10731,10 +10701,9 @@ unsigned int TESQuest_lambda_b4b4c465_helper_func_cdecl(BGSBaseAlias* apAlias)
 	if ((unsigned char)(apAlias->uiFlags >> 0x14) & 1)
 	{
 	unsigned __int64 r0 = apAlias->GetLinkedAlias();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	BGSBaseAlias_LinkToAlias(apAlias, v0);
+	BGSBaseAlias_LinkToAlias(apAlias, r0);
 	}
 	}
 	BGSBaseAlias_UpdateLinkedAliases(apAlias);
@@ -10766,8 +10735,7 @@ uint32_t TESQuest_lambda_f52152e5_operator_call(uint64_t self, BGSScene* apScene
         const uint64_t callResult1 = BGSScene_StartOrEndScene(apScene);
         return BSContainer::Continue;
     }
-    const uint32_t value4 = apScene->uiFlags;
-    if ((static_cast<uint8_t>((value4 >> 8)) & 1) == 0) {
+    if ((static_cast<uint8_t>((apScene->uiFlags >> 8)) & 1) == 0) {
         return BSContainer::Continue;
     }
     const uint64_t callResult1 = BGSScene_StartOrEndScene(apScene);
@@ -10798,8 +10766,7 @@ uint32_t TESQuest_lambda_f52152e5_helper_func_cdecl(BGSScene* apScene)
         const uint64_t callResult1 = BGSScene_StartOrEndScene();
         return BSContainer::Continue;
     }
-    const uint32_t value4 = apScene->uiFlags;
-    if ((static_cast<uint8_t>((value4 >> 8)) & 1) == 0) {
+    if ((static_cast<uint8_t>((apScene->uiFlags >> 8)) & 1) == 0) {
         return BSContainer::Continue;
     }
     const uint64_t callResult1 = BGSScene_StartOrEndScene();
@@ -11022,32 +10989,22 @@ uint64_t BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(BSTArray_SpecialRefDa
 
 uint32_t TESQuest_lambda_2b5bf754_operator_call(lambda_2b5bf754* self, layout::BSTTuple_BGSLocationRefType* arNewData)
 {
-    BGSLocationRefType* value151 = arNewData->First;
-    SpecialRefData* value181 = self->tempdata;
-    value181->pType = value151;
-    const uint32_t value271 = arNewData->Second;
-    SpecialRefData* value301 = self->tempdata;
-    value301->RefData.iRefID = value271;
+    self->tempdata->pType = arNewData->First;
+    self->tempdata->RefData.iRefID = arNewData->Second;
     FindUnloadedSpecialRefsForRefTypeVisitor* visitor = self->aVisitor;
     SpecialRefData* value411 = self->tempdata;
-    const BGSLocationRefType* value441 = visitor->pRefType;
-    BGSLocationRefType* value481 = value411->pType;
-    if (value481 == value441) {
+    if (value411->pType == visitor->pRefType) {
         const uint8_t allowDestroyed = visitor->bAllowDestroyed;
         const uint8_t allowReserved = visitor->bAllowReserved;
         const uint8_t allowDisabled = visitor->bAllowDisabled;
         const uint8_t allowDead = visitor->bAllowDead;
         const uint64_t callResult781 = TESQuest_CanRefBeAlias_SpecialRefData(value411, static_cast<uint32_t>(allowDead), static_cast<uint32_t>(allowDisabled), static_cast<uint32_t>(allowReserved), static_cast<uint8_t>(static_cast<uint32_t>(allowDestroyed)));
         if (static_cast<uint8_t>(callResult781) != 0) {
-            BSTArray_SpecialRefData* value871 = visitor->pGoodDataArray;
-            BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(value871, value411);
+            BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(visitor->pGoodDataArray, value411);
         }
     }
-    const uint64_t value981 = reinterpret_cast<uint64_t>(self->eres);
-    *reinterpret_cast<uint32_t*>(value981) = 1;
-    const uint64_t value1131 = reinterpret_cast<uint64_t>(self->eres);
-    const uint32_t value1221 = *reinterpret_cast<const uint32_t*>(value1131);
-    return value1221;
+    *reinterpret_cast<uint32_t*>(self->eres) = 1;
+    return *reinterpret_cast<const uint32_t*>(self->eres);
 }
 }   // namespace ns_TESQuest_lambda_2b5bf754_operator_call
 
@@ -11412,16 +11369,13 @@ typedef uint64_t (*HelperCallback_48)(uint64_t, uint64_t, uint64_t);
 
 void TESQuest_lambda_662347f5_operator_call(uint64_t self, uint64_t arData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value3);
+    const uint8_t value5 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(self + 0x10));
     const uint64_t callResult1 = ExtraLinkedRef_GetReferenceFromData(value4, arData, static_cast<uint32_t>(value5));
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arData);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    reinterpret_cast<HelperCallback_48>(value9)(value8, value7, callResult1);
+    reinterpret_cast<HelperCallback_48>(value9)(value8, *reinterpret_cast<const uint64_t*>(arData), callResult1);
 }
 }   // namespace ns_TESQuest_lambda_662347f5_operator_call
 
@@ -19552,8 +19506,7 @@ uint64_t BSRandom_UnsignedInt_uint(uint32_t);
 
 uint64_t RandomElement(layout::BSTArray_BSPointerHandle_TESObjectREFR* arArray)
 {
-    const uint32_t value1 = arArray->iSize;
-    const uint64_t callResult1 = BSRandom_UnsignedInt_uint(value1);
+    const uint64_t callResult1 = BSRandom_UnsignedInt_uint(arArray->iSize);
     const uint64_t buffer = reinterpret_cast<uint64_t>(arArray->pBuffer);
     return buffer + (static_cast<uint64_t>(static_cast<uint32_t>(callResult1)) * 4);
 }

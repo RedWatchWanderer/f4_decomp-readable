@@ -4457,8 +4457,7 @@ uint64_t TESObjectCELL_StaticNode()
 {
     layout::NiNode* callResult1 = TESObjectCELL_Get3D();
     if (callResult1 != 0) {
-        const uint16_t value2 = callResult1->m_kChildren.m_usSize;
-        if (!(static_cast<uint16_t>(3) >= value2)) {
+        if (!(static_cast<uint16_t>(3) >= callResult1->m_kChildren.m_usSize)) {
             layout::NiPointer_NiAVObject* value3 = callResult1->m_kChildren.m_pBase;
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value3) + 0x18);
             return value4;

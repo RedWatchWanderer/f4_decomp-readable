@@ -32,14 +32,10 @@ void ImageSpaceModifierInstance_UpdateAge(ImageSpaceModifierInstance* self)
 {
     const uint32_t flags = self->uiFlags;
     if ((static_cast<uint8_t>((flags >> 3)) & 1) != 0) {
-        const float value2 = appTimer_fRealTimeDelta;
-        const float value3 = self->fAge;
-        self->fAge = (value2 + value3);
+        self->fAge = (appTimer_fRealTimeDelta + self->fAge);
         return;
     }
-    const float value2 = appTimer_fDelta;
-    const float value3 = self->fAge;
-    self->fAge = (value2 + value3);
+    self->fAge = (appTimer_fDelta + self->fAge);
 }
 
 // @f4 0x140396340  shared/tesforms/world/ImageSpaceModifierInstance.cpp:46
@@ -1431,7 +1427,6 @@ uint64_t ImageSpaceModifierInstance_dtor(ImageSpaceModifierInstance* self)
         self->spTarget.m_pObject = nullptr;
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
         if (atomicValue401 == 0) {
-            const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
             reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
         }
     }
@@ -1439,7 +1434,6 @@ uint64_t ImageSpaceModifierInstance_dtor(ImageSpaceModifierInstance* self)
     if (value521 != 0) {
         const uint32_t atomicValue611 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
         if (atomicValue611 == 0) {
-            const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value521);
             reinterpret_cast<DispatchInterface_46*>(value521)->DeleteThis();
         }
     }

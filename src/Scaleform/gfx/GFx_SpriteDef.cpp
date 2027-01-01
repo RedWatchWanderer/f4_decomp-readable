@@ -4701,8 +4701,7 @@ public:
 
 void Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(layout::MovieImpl* self, uint64_t color)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(color);
-    uint32_t outputValue1 = value1;
+    uint32_t outputValue1 = *reinterpret_cast<const uint32_t*>(color);
     reinterpret_cast<DispatchInterface_17*>(self)->SetBackgroundColor(reinterpret_cast<uintptr_t>(&outputValue1));
     self->Flags = (self->Flags | 0x20000);
 }

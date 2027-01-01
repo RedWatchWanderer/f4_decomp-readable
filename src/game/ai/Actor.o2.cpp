@@ -689,16 +689,13 @@ void Actor_AddFollower(uint64_t self, Actor* apFollower, float afIntendedDistanc
 {
     uint32_t outputValue1;
     if (reinterpret_cast<uint64_t>(apFollower) != 0) {
-        const uint32_t value101 = apFollower->m_uiRefCount;
-        if ((value101 & 0x3ff) == 0) {
-            const uint32_t value301 = BSUntypedPointerHandle_21_5_hNull;
-            outputValue1 = value301;
+        if ((apFollower->m_uiRefCount & 0x3ff) == 0) {
+            outputValue1 = BSUntypedPointerHandle_21_5_hNull;
         } else {
             BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(reinterpret_cast<uintptr_t>(&outputValue1));
         }
         const uint64_t extraList = *reinterpret_cast<const uint64_t*>(self + 0x100);
         ExtraDataList_AddFollower(extraList, reinterpret_cast<uintptr_t>(&outputValue1), afIntendedDistance);
-        const uint64_t value721 = *reinterpret_cast<const uint64_t*>(self);
         reinterpret_cast<TESForm*>(self)->AddChange(0x800);
     }
 }
@@ -19627,12 +19624,10 @@ float CalcVelocityMult(TESRace* apRace)
     if (apRace != 0) {
         const uint32_t raceSize = apRace->Data.eRaceSize;
         const float callResult221 = AiFormulas_GetWaterKnockdownMult(raceSize);
-        const float value271 = fWaterKnockdownVelocity_uValue_str;
-        return (value271 * callResult221);
+        return (fWaterKnockdownVelocity_uValue_str * callResult221);
     } else {
         const float callResult221 = AiFormulas_GetWaterKnockdownMult(RACE_SIZE_MEDIUM);
-        const float value271 = fWaterKnockdownVelocity_uValue_str;
-        return (value271 * callResult221);
+        return (fWaterKnockdownVelocity_uValue_str * callResult221);
     }
 }
 

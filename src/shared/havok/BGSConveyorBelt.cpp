@@ -1190,8 +1190,7 @@ uint64_t bhkAutoWorldMark_ctor_hknpBSWorld(bhkAutoWorldMark* self, uint64_t apWo
 {
     *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(self)) = apWorld;
     self->eMark = static_cast<uint32_t>(aeMark);
-    const uint8_t value411 = bhkAutoWorldMark_UseEmptyMarks;
-    if (value411 == 0) {
+    if (bhkAutoWorldMark_UseEmptyMarks == 0) {
         if (apWorld != 0) {
             if (static_cast<uint32_t>(aeMark) == 0) {
                 hknpBSWorld_markForRead(apWorld);

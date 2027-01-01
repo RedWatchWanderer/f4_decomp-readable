@@ -30997,7 +30997,7 @@
 },
 {
 "address":"0x1417f2370",
-"symbol":"?hkArrayBase_hkDataClass_clearAndDeallocate@ns_hkArrayBase_hkDataClass_clearAndDeallocate@@YAXPEAUValueBuffer@@PEAVhkMemoryAllocator@1@@Z",
+"symbol":"?hkArrayBase_hkDataClass_clearAndDeallocate@ns_hkArrayBase_hkDataClass_clearAndDeallocate@@YAXPEAUValueBuffer@@PEAVhkMemoryAllocator@@@Z",
 "size":91
 },
 {

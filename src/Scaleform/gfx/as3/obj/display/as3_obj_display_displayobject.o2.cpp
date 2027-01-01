@@ -5261,8 +5261,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_Sprite_dtor(Sprite* __restrict apArg
             if ((0x3fffff & apArg1->pGraphics->RefCount) != 0)
             {
                 apArg1->pGraphics->RefCount = (apArg1->pGraphics->RefCount) - 1;
-                void* value2 = apArg1->pGraphics;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(apArg1->pGraphics);
             }
         }
     }
@@ -5279,8 +5278,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_Sprite_dtor(Sprite* __restrict apArg
         if ((apArg1->pContextMenu->RefCount & 0x3fffff) != 0)
         {
             --apArg1->pContextMenu->RefCount;
-            void* value4 = apArg1->pContextMenu;
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value4);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(apArg1->pContextMenu);
         }
     }
     Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_dtor(apArg1);

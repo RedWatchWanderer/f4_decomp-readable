@@ -272,23 +272,17 @@ unsigned char Actor_GetPerkRank(__int64, __int64);
 int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
 {
     unsigned int v1009;
-    __int64 v1010;
-    __int64 v1011;
-    __int64 v1012;
     __int64 v1026;
     __int64 v1027;
     unsigned int v1028;
     __int64 v1029;
     unsigned int level;
-    __int64 v1031;
     __int64 v1032;
     unsigned char perkRank;
     unsigned int v1046;
-    __int64 v1047;
     unsigned int size;
-    __int64 v1063;
+    __int64 perkChainRootsBuffer;
     __int64 v1064;
-    __int64 v1065;
     unsigned int size2;
     __int64 v1079;
     __int64 v1080;
@@ -296,20 +290,13 @@ int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
     unsigned char perkRank2;
 
     __int64 v1097;
-    __int64 v1098;
     __int64 v1099;
-    unsigned int v1100;
     __int64 v1101;
-    __int64 v1115;
-    unsigned int v1132;
     v1009 = (unsigned int)(*(int*)hPlayer);
-    v1010 = evt;
-    v1011 = self;
-    __int64 v1096;
+    __int64 perkChains;
     if (*(int*)((char*)(evt) + 4) == (int)(v1009)) {
-        v1012 = self + (__int64)(-152);
-        PipboyDataGroup_LockDataGroup(v1012);
-        v1026 = *(__int64*)((char*)(v1010) + 8);
+        PipboyDataGroup_LockDataGroup(self + (__int64)(-152));
+        v1026 = *(__int64*)((char*)(evt) + 8);
         v1027 = (unsigned int)0;
         v1028 = (unsigned int)(v1027);
         auto t1 = v1026 != (__int64)0 ? ((BGSPerk*)v1026)->pNextPerk : v1027;
@@ -321,21 +308,18 @@ int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
                 v1029 = *(__int64*)((char*)(v1029) + 128);
             } while (v1029 != (__int64)0);
         }
-        v1031 = *(__int64*)pPlayer;
         v1032 = v1026;
-        perkRank = Actor_GetPerkRank(v1031, v1032);
+        perkRank = Actor_GetPerkRank(*(__int64*)pPlayer, v1032);
         v1046 = (unsigned int)(perkRank);
         LocalL:;
-        v1047 = *(__int64*)((char*)(v1011) + 8);
-        size = PipboyArray_GetSize(v1047);
+        size = PipboyArray_GetSize(*(__int64*)((char*)(self) + 8));
         if (size == (unsigned int)0) goto L140c337e9;
         do {
-            v1063 = *(__int64*)((char*)(v1011) + 16);
+            perkChainRootsBuffer = *(__int64*)((char*)(self) + 16);
             v1064 = (unsigned int)(v1027);
-            if (*(__int64*)((char*)(v1063) + (v1064)*8) == v1026) goto LType;
-            v1065 = *(__int64*)((char*)(v1011) + 8);
+            if (*(__int64*)((char*)(perkChainRootsBuffer) + (v1064)*8) == v1026) goto LType;
             v1027 = (unsigned int)(v1027) + (unsigned int)1;
-            size2 = PipboyArray_GetSize(v1065);
+            size2 = PipboyArray_GetSize(*(__int64*)((char*)(self) + 8));
         } while ((unsigned int)(v1027) < size2);
         goto L140c337e9;
         LCopy:;
@@ -352,19 +336,15 @@ int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
         } while (v1029 != v1079);
         goto LocalL;
         LType:;
-        v1096 = *(__int64*)((char*)(v1011) + 8);
+        perkChains = *(__int64*)((char*)(self) + 8);
         v1097 = (unsigned int)(v1027);
-        v1098 = v1011 + (__int64)(-152);
-        v1099 = *(__int64*)((char*)(v1096) + 24);
-        v1100 = v1046;
+        v1099 = *(__int64*)((char*)(perkChains) + 24);
         v1101 = *(__int64*)((char*)(v1099) + (v1097)*8);
-        PipboyPerksData_UpdatePerkChainRank(v1098, v1101, (int)(v1100));
+        PipboyPerksData_UpdatePerkChainRank(self + (__int64)(-152), v1101, (int)(v1046));
         L140c337e9:;
-        v1115 = v1011 + (__int64)(-152);
-        PipboyDataGroup_UnlockDataGroup(v1115);
+        PipboyDataGroup_UnlockDataGroup(self + (__int64)(-152));
     }
-    v1132 = (unsigned int)0;
-    return (int)(v1132);
+    return (int)(0);
 }
 }   // namespace ns_PipboyPerksData_ProcessEvent
 

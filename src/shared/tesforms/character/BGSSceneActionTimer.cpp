@@ -1995,8 +1995,7 @@ bool SceneActionResultsCallBack::Load(BSStorage* akStorage)
         L_45: ;
         value5 = 0;
     }
-    int result3 = BGSNumericIDIndex_GetNumericID(&formIDIndex);
-    uiSceneFormID = result3;
+    uiSceneFormID = BGSNumericIDIndex_GetNumericID(&formIDIndex);
     if (value5 != 0)
     {
         result4 = akStorage->Read(4, &tmp2);

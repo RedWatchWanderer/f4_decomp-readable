@@ -347,28 +347,18 @@ void MemoryManager_UpdateInitState(__int64, __int64);
 __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self, Actor* apCaster)
 {
     __int64 v1009;
-    __int64 v1010;
     __int64 v1011;
     unsigned int emagicSchool;
-    unsigned int v1013;
     unsigned int v1014;
-    __int64 v1015;
     __int64 v1020;
     __int64 v1029;
     __int64 phead;
     __int64 v1031;
-    __int64 v1032;
     __int64 v1033;
-    unsigned int v1047;
-    __int64 v1048;
-    unsigned int v1049;
     unsigned int v1050;
     __int64 v1063;
-    __int64 v1064;
     __int64 v1065;
-    unsigned int v1079;
     __int64 v1080;
-    unsigned int v1081;
     unsigned int v1082;
     __int64 allocate;
     __int64 v1096;
@@ -376,28 +366,14 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self, Actor* apCaster)
     __int64 v1098;
     __int64 v1099;
     __int64 v1100;
-    __int64 v1101;
-    __int64 v1115;
     __int64 v1116;
-    __int64 v1130;
-    unsigned int v1131;
-    __int64 v1132;
-    __int64 v1146;
-    __int64 v1160;
     __int64 v1161;
-    __int64 v1175;
-    unsigned int v1176;
-    __int64 v1177;
-    __int64 v1194;
     v1009 = (unsigned int)0;
-    v1010 = self;
     v1011 = (unsigned int)(v1009);
     emagicSchool = (unsigned int)(v1009);
     do {
-        v1013 = (unsigned int)0;
         v1014 = emagicSchool;
-        v1015 = v1010;
-        v1020 = TESLevSpell_GetLeveledSpells_MagicSystem(v1015, (int)(v1014), (int)(v1013));
+        v1020 = TESLevSpell_GetLeveledSpells_MagicSystem(self, (int)(v1014), (int)(0));
         v1029 = v1020;
         phead = v1020;
         if (v1020 != (__int64)0) {
@@ -407,15 +383,11 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self, Actor* apCaster)
                     bool baddIt;
                     if (v1011 == (__int64)0) {
                         if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
-                            v1032 = (__int64)MemoryManager_Instance_uiinitFence;
                             v1033 = (__int64)MemoryManager_Instance_cbuffer;
-                            MemoryManager_UpdateInitState(v1033, v1032);
+                            MemoryManager_UpdateInitState(v1033, (__int64)MemoryManager_Instance_uiinitFence);
                         }
-                        v1047 = (unsigned int)0;
-                        v1048 = (__int64)MemoryManager_Instance_cbuffer;
-                        v1049 = (unsigned int)0;
-                        v1050 = v1047 + (unsigned int)16;
-                        v1020 = MemoryManager_Allocate(v1048, (int)(v1050), (int)(v1049), (int)(v1047));
+                        v1050 = (unsigned int)0 + (unsigned int)16;
+                        v1020 = MemoryManager_Allocate((__int64)MemoryManager_Instance_cbuffer, (int)(v1050), (int)(0), (int)(0));
                         v1011 = v1020;
                         if (v1020 != (__int64)0) {
                             *(__int64*)((char*)(v1020)) = v1009;
@@ -436,15 +408,12 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self, Actor* apCaster)
                     if (baddIt) {
                         if (*(__int64*)((char*)(v1011)) != v1009) {
                             if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
-                                v1064 = (__int64)MemoryManager_Instance_uiinitFence;
                                 v1065 = (__int64)MemoryManager_Instance_cbuffer;
-                                MemoryManager_UpdateInitState(v1065, v1064);
+                                MemoryManager_UpdateInitState(v1065, (__int64)MemoryManager_Instance_uiinitFence);
                             }
-                            v1079 = (unsigned int)0;
                             v1080 = (__int64)MemoryManager_Instance_cbuffer;
-                            v1081 = (unsigned int)0;
-                            v1082 = v1079 + (unsigned int)16;
-                            allocate = MemoryManager_Allocate(v1080, (int)(v1082), (int)(v1081), (int)(v1079));
+                            v1082 = (unsigned int)0 + (unsigned int)16;
+                            allocate = MemoryManager_Allocate(v1080, (int)(v1082), (int)(0), (int)(0));
                             v1096 = allocate;
                             if (allocate != (__int64)0) {
                                 v1097 = *(__int64*)((char*)(v1011));
@@ -469,38 +438,27 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self, Actor* apCaster)
                     *(__int64*)((char*)(v1098) + 8) = v1009;
                     v1100 = *(__int64*)((char*)(phead) + 8);
                     if (v1100 != (__int64)0) {
-                        v1101 = v1100;
-                        BSSimpleList_SpellItem_dtor(v1101);
+                        BSSimpleList_SpellItem_dtor(v1100);
                         if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
-                            v1115 = (__int64)MemoryManager_Instance_uiinitFence;
                             v1116 = (__int64)MemoryManager_Instance_cbuffer;
-                            MemoryManager_UpdateInitState(v1116, v1115);
+                            MemoryManager_UpdateInitState(v1116, (__int64)MemoryManager_Instance_uiinitFence);
                         }
-                        v1130 = (__int64)MemoryManager_Instance_cbuffer;
-                        v1131 = (unsigned int)0;
-                        v1132 = v1100;
-                        MemoryManager_Deallocate(v1130, v1132, (int)(v1131));
+                        MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, v1100, (int)(0));
                     }
                     *(__int64*)((char*)(phead) + 8) = v1099;
                 } while (v1099 != (__int64)0);
             }
-            v1146 = phead;
             *(__int64*)((char*)(phead)) = v1009;
-            BSSimpleList_SpellItem_dtor(v1146);
+            BSSimpleList_SpellItem_dtor(phead);
             if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
-                v1160 = (__int64)MemoryManager_Instance_uiinitFence;
                 v1161 = (__int64)MemoryManager_Instance_cbuffer;
-                MemoryManager_UpdateInitState(v1161, v1160);
+                MemoryManager_UpdateInitState(v1161, (__int64)MemoryManager_Instance_uiinitFence);
             }
-            v1175 = (__int64)MemoryManager_Instance_cbuffer;
-            v1176 = (unsigned int)0;
-            v1177 = phead;
-            MemoryManager_Deallocate(v1175, v1177, (int)(v1176));
+            MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, phead, (int)(0));
         }
         emagicSchool = emagicSchool + (unsigned int)1;
     } while ((int)(emagicSchool) < 5);
-    v1194 = v1011;
-    return v1194;
+    return v1011;
 }
 }   // namespace ns_TESLevSpell_GetLeveledSpells_Actor
 

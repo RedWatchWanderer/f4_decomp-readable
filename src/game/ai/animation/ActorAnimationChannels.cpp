@@ -834,8 +834,7 @@ uint64_t ActorCCSuportChannel_Actor_bool_operator_call(uint64_t self, uint64_t a
 {
     bhkCharacterController* pcon = Actor_GetCharController(arActorC);
     if (pcon != 0) {
-        const uint32_t value2 = pcon->iFlags;
-        *reinterpret_cast<uint8_t*>(arbSupported) = (static_cast<uint8_t>((value2 >> 8)) & 1);
+        *reinterpret_cast<uint8_t*>(arbSupported) = (static_cast<uint8_t>((pcon->iFlags >> 8)) & 1);
         return arbSupported;
     }
     *reinterpret_cast<uint8_t*>(arbSupported) = 0;

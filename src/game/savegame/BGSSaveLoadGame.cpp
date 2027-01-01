@@ -2077,7 +2077,6 @@ void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 apActor)
     __int64 ptr2;
     __int64 ptr3;
     __int64 terminator;
-    __int64 value5;
     unsigned int value = *(int *)&((fields::Actor *)apActor)->iFormID;
     BSCRC32_GenerateCRC_2((__int64)&crc, value, 0);
     __int64 table = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTable;
@@ -2101,9 +2100,8 @@ void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 apActor)
                 *(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiFree += 1;
                 return;
             }
-            value5 = ptr3;
             *(__int64*)(ptr + 8) = 0;
-            ((Callback)imp_memcpy_s)(ptr, 16, value5, 16);
+            ((Callback)imp_memcpy_s)(ptr, 16, ptr3, 16);
             *(__int64*)(ptr3 + 8) = 0;
             *(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiFree += 1;
         }

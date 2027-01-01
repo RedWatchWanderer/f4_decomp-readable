@@ -2015,7 +2015,6 @@ bool RemoveFirstEqual_NiPointer(PointerArray* arArray, void* const* arValue)
 namespace ns_BSTBTreePolicy_Search_CollectedObjectData {
 unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 arKey, __int64 arFunctor)
 {
-    __int64 v1004;
     __int64 v1005;
     unsigned int v1006;
     unsigned int uileft;
@@ -2024,31 +2023,24 @@ unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 
     unsigned int v1010;
     unsigned int uiindex;
     __int64 v1012;
-    __int64 v1013;
     __int64 v1014;
-    __int64 v1015;
     __int64 v1001;
-    unsigned char v1016;
     __int64 valueStore;
     __int64 v1022;
-    __int64 v1023;
     __int64 v1024;
-    unsigned char v1025;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    v1004 = arKey;
     v1005 = apNode;
     do {
         v1006 = (unsigned int)(*(int*)((char*)(v1005) + 248));
         uileft = (unsigned int)0;
         uiright = v1006;
         if (v1006 != (unsigned int)0) {
-            v1009 = (unsigned int)(*(int*)((char*)(v1004)));
+            v1009 = (unsigned int)(*(int*)((char*)(arKey)));
             do {
                 v1010 = uiright + uileft;
                 uiindex = v1010 >> 1;
                 v1012 = uiindex;
-                v1013 = v1012 + v1012;
-                if (v1009 <= (unsigned int)*(int*)((char*)(v1005) + (v1013)*8)) {
+                if (v1009 <= (unsigned int)*(int*)((char*)(v1005) + (v1012 + v1012)*8)) {
                     uiright = uiindex;
                 } else {
                     uileft = uiindex + (unsigned int)1;
@@ -2056,23 +2048,19 @@ unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 
             } while (uileft < uiright);
             if (uiright < v1006) {
                 v1014 = uiright;
-                v1015 = v1014 + v1014;
-                if (*(int*)((char*)(v1005) + (v1015)*8) == (int)(v1009)) {
+                if (*(int*)((char*)(v1005) + (v1014 + v1014)*8) == (int)(v1009)) {
                     valueStore = *(__int64*)((char*)(arFunctor));
                     v1022 = uiright;
-                    v1023 = v1022 + v1022;
-                    v1024 = *(__int64*)((char*)(v1005) + (v1023)*8 + 8);
+                    v1024 = *(__int64*)((char*)(v1005) + (v1022 + v1022)*8 + 8);
                     *(__int64*)((char*)(valueStore)) = v1024;
-                    v1025 = (unsigned char)1;
-                    return v1025;
+                    return (unsigned char)1;
                 }
             }
         }
         v1001 = uiright;
         v1005 = *(__int64*)((char*)(v1005) + (v1001)*8 + 160);
     } while (v1005 != (__int64)0);
-    v1016 = (unsigned char)0;
-    return v1016;
+    return (unsigned char)0;
 }
 }   // namespace ns_BSTBTreePolicy_Search_CollectedObjectData
 
@@ -3848,8 +3836,7 @@ TransUpdateFunctor* CELLJobs_TransUpdateFunctor_ctor(TransUpdateFunctor* self, A
 {
     self->rData = arData;
     self->rUpdateData = reinterpret_cast<NiUpdateData*>(arUpdateData);
-    NiAVObject* value3 = arData->sp3D.m_pObject;
-    CELLJobs_TransUpdateFunctor_operator_call(self, value3);
+    CELLJobs_TransUpdateFunctor_operator_call(self, arData->sp3D.m_pObject);
     return self;
 }
 }   // namespace ns_CELLJobs_TransUpdateFunctor_ctor
@@ -5757,9 +5744,8 @@ struct InterlockedWord4At28 {
 
 uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_b592087f_operator_call(uint64_t self, uint64_t akKey)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value91 = *reinterpret_cast<const uint64_t*>(akKey);
-    const uint64_t value121 = *reinterpret_cast<const uint64_t*>(value61);
+    const uint64_t value121 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
     const uint64_t callResult151 = BSTObjectArena_Reserve_TESObjectREFR_64(value121);
     if (callResult151 != 0) {
         *reinterpret_cast<uint64_t*>(callResult151) = value91;
@@ -6643,8 +6629,7 @@ unsigned int BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_Add(Obje
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = iindex;
-	CELLJobs_AnimatedRefJobData* ploc = &((CELLJobs_AnimatedRefJobData*)apThis->k0.data)[(unsigned __int64)(v1)];
+	CELLJobs_AnimatedRefJobData* ploc = &((CELLJobs_AnimatedRefJobData*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (ploc)
 	{
 	ploc->sp3D = amValue->sp3D;
@@ -6659,7 +6644,7 @@ unsigned int BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_Add(Obje
 	ploc->uiFlags = amValue->uiFlags;
 	ploc->bAllowTransformUpdates = amValue->bAllowTransformUpdates;
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_Add
 

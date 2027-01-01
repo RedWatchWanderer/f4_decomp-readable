@@ -1814,13 +1814,9 @@ void hkbInternal_hks_CodeGenerator_onAssignmentStart(void* apArg1, unsigned int 
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* value15;
     hkbInternal_hks_CodeGenerator_ExpDescription* result;
     hkbInternal_hks_CodeGenerator_ExpDescription* result2;
-    void* result3;
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* __restrict result4;
     hkbInternal_hks_CodeGenerator_ExpDescription* topExp;
     Object3* sub;
-    void* result7;
-    void* result6;
-    void* result8;
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result10;
     if (1 == varsSoFar)
     {
@@ -1839,14 +1835,13 @@ void hkbInternal_hks_CodeGenerator_onAssignmentStart(void* apArg1, unsigned int 
             }
             value5 = 1;
         }
-        result3 = hkbInternal_hks_CodeGenerator_checkCondition(apArg1, value5, "syntax error (non-variable on the right hand side of an assignment)");
+        hkbInternal_hks_CodeGenerator_checkCondition(apArg1, value5, "syntax error (non-variable on the right hand side of an assignment)");
         result4 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
         sub = (Object3*)&result4->m1138;
         topExp = hkbInternal_hks_CodeGenerator_getTopExp(apArg1);
-        result6 = hkbInternal_hks_CodeGenerator_ExpDescription_operator_assign((sub->m_bufferNextPlace), topExp);
-        result7 = hkbInternal_hks_HksDynamicVector_increment_ExpDescription_4(sub);
-        result8 = hkbInternal_hks_CodeGenerator_getExpStack(apArg1);
-        hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(result8);
+        hkbInternal_hks_CodeGenerator_ExpDescription_operator_assign((sub->m_bufferNextPlace), topExp);
+        hkbInternal_hks_HksDynamicVector_increment_ExpDescription_4(sub);
+        hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(hkbInternal_hks_CodeGenerator_getExpStack(apArg1));
         return;
     }
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result9 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
@@ -18125,8 +18120,7 @@ extern void hkbInternal_hksi_luaL_error(uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_metamethodIndexError(uint64_t s)
 {
-  uint64_t value1 = hkbInternal_hksi_lua_typename();
-  hkbInternal_hksi_luaL_error(s, (uint64_t)("attempt to index a %s value"), value1);
+  hkbInternal_hksi_luaL_error(s, (uint64_t)("attempt to index a %s value"), hkbInternal_hksi_lua_typename());
 }
 
 // @f4 0x141a32180  Havok/script/vm/virtualmachine/Metatable.cpp:96
@@ -22484,12 +22478,10 @@ void hkbInternal_hks_Visitor_visit_children_cclosure(hkbInternal::hks::Visitor* 
     if (0 < (&obj->m_numUpvalues)[0])
     {
         int cur = 0;
-        void* value3;
         do
         {
             uintptr_t base = (uintptr_t)obj + 0x30;
             uint8_t* elem = (uint8_t*)(base + ((uintptr_t)cur << 4));
-            value3 = elem;
             apArg1->target(elem);
             apArg1->pre(elem);
             apArg1->visit_children(elem);
@@ -28612,8 +28604,7 @@ int hkbInternal_hks_base_rawequal(lua_State* s)
     if (value3 == 0 && value6 == 0)
     {
         void* value7 = s->m_apistack_top;
-        int result3 = hkbInternal_hks_obj_rawequal(s, value4, value5);
-        value9 = result3;
+        value9 = hkbInternal_hks_obj_rawequal(s, value4, value5);
         value10 = (Object3*)value7;
     }
     else

@@ -5629,8 +5629,7 @@ unsigned int GetValueFunctor_operator_call(Object* apThis, BGSInventoryItem_Stac
 {
 	unsigned int u202 = arStack->uiCount;
 	unsigned __int64 u182 = ExtraDataList_GetInstanceData(arStack->spExtra);
-	unsigned __int64 v1 = u182;
-	unsigned int formValue = TESValueForm_GetFormValue(apThis->pObject, v1);
+	unsigned int formValue = TESValueForm_GetFormValue(apThis->pObject, u182);
 	apThis->iValue += (formValue * u202);
 	return BSContainer::Continue;
 }
@@ -5884,8 +5883,6 @@ static __forceinline void Help_3(unsigned int& v1009, __int64& v1008, unsigned s
 void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1, __int64 arStack)
 {
     __int64 v1003;
-    __int64 v1004;
-    __int64 v1005;
     unsigned int flags;
 
     __int64 v1008;
@@ -5903,9 +5900,7 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1,
     unsigned int v1044;
     unsigned char t1;
     v1003 = *(__int64*)((char*)(self) + 16);
-    v1004 = arStack;
     t1 = (unsigned char)(*(unsigned char*)((char*)(v1003) + 36) & (unsigned char)7);
-    v1005 = self;
     if (t1 != (unsigned char)0) {
         unsigned int v1007;
         flags = (unsigned int)(*(unsigned short*)((char*)(arStack) + 36));
@@ -5930,7 +5925,7 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1,
     favorite = ExtraDataList_IsFavorite(extra);
     __int64 v1029;
     if (favorite != (unsigned char)0) {
-        Help_1(v1027, v1005, v1028, v1004, v1029, v1034);
+        Help_1(v1027, self, v1028, arStack, v1029, v1034);
         v1043 = v1028;
         v1044 = (unsigned int)(v1034);
         ExtraDataList_SetFavorite(v1043, (int)(v1044));

@@ -4602,28 +4602,22 @@ uint64_t MagicTarget_lambda_fcde67ea_operator_call(lambda_fcde67ea* self, layout
 {
     ActiveEffect* activeEffect = arspActiveEffect->pPtr;
     if (activeEffect != 0) {
-        const uint64_t value241 = reinterpret_cast<uint64_t>(self->apSpell);
-        const uint64_t value271 = *reinterpret_cast<const uint64_t*>(value241);
-        MagicItem* value301 = activeEffect->pSpell;
-        if (reinterpret_cast<uint64_t>(value301) == value271) {
+        const uint64_t value271 = *reinterpret_cast<const uint64_t*>(self->apSpell);
+        if (reinterpret_cast<uint64_t>(activeEffect->pSpell) == value271) {
             const uint32_t activeEffectFlags = activeEffect->uiFlags;
             if ((static_cast<uint8_t>(((static_cast<uint64_t>((activeEffectFlags >> 15)) & 0xffffffffffffff00ULL) | (~static_cast<uint8_t>((activeEffectFlags >> 15))))) & 1) != 0) {
                 EffectItem* value511 = activeEffect->pEffect;
                 const uint64_t callResult551 = EffectItem_IsUsageMonitorEffect(reinterpret_cast<uint64_t>(value511), reinterpret_cast<uint64_t>(arspActiveEffect), value271);
                 if (static_cast<uint8_t>(callResult551) == 0) {
-                    const uint64_t value641 = reinterpret_cast<uint64_t>(self->apLastEffect);
-                    const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value641);
-                    ActiveEffect* value711 = arspActiveEffect->pPtr;
-                    if (reinterpret_cast<uint64_t>(value711) != value681) {
-                        const uint64_t value761 = reinterpret_cast<uint64_t>(self->bislast);
-                        *reinterpret_cast<uint8_t*>(value761) = 0;
+                    const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self->apLastEffect);
+                    if (reinterpret_cast<uint64_t>(arspActiveEffect->pPtr) != value681) {
+                        *reinterpret_cast<uint8_t*>(self->bislast) = 0;
                     }
                 }
             }
         }
     }
-    const uint64_t value831 = reinterpret_cast<uint64_t>(self->bislast);
-    const uint8_t value941 = *reinterpret_cast<const uint8_t*>(value831);
+    const uint8_t value941 = *reinterpret_cast<const uint8_t*>(self->bislast);
     return static_cast<uint8_t>(value941 != static_cast<uint8_t>(0));
 }
 }   // namespace ns_MagicTarget_lambda_fcde67ea_operator_call
@@ -5785,14 +5779,10 @@ uint32_t MagicTarget_lambda_3cfa351a_operator_call(lambda_3cfa351a* self, layout
 {
     ActiveEffect* peffect = arspActiveEffect->pPtr;
     if (peffect != 0) {
-        const uint32_t value2 = peffect->uiFlags;
-        if ((static_cast<uint8_t>((value2 >> 0x12)) & 1) == 0) {
-            const uint64_t value3 = reinterpret_cast<uint64_t>(self->apEnchantmentSource);
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            TESBoundObject* value5 = peffect->pSource;
-            if (reinterpret_cast<uint64_t>(value5) == value4) {
-                const uint64_t value6 = reinterpret_cast<uint64_t>(self->abNow);
-                const uint8_t value7 = *reinterpret_cast<const uint8_t*>(value6);
+        if ((static_cast<uint8_t>((peffect->uiFlags >> 0x12)) & 1) == 0) {
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self->apEnchantmentSource);
+            if (reinterpret_cast<uint64_t>(peffect->pSource) == value4) {
+                const uint8_t value7 = *reinterpret_cast<const uint8_t*>(self->abNow);
                 ActiveEffect_Dispel(reinterpret_cast<uint64_t>(peffect), static_cast<uint32_t>(value7), reinterpret_cast<uint64_t>(self));
                 return BSContainer::Continue;
             }
@@ -12707,13 +12697,11 @@ public:
 
 void BSTArray_RemoveLast_ActiveEffect(BSTArray* self)
 {
-    const uint32_t value61 = self->iSize;
     const uint64_t buffer = reinterpret_cast<uint64_t>(self->pBuffer);
-    const uint64_t value171 = *reinterpret_cast<const uint64_t*>(buffer + (static_cast<uint64_t>((value61 - 1)) * 8));
+    const uint64_t value171 = *reinterpret_cast<const uint64_t*>(buffer + (static_cast<uint64_t>((self->iSize - 1)) * 8));
     if (value171 != 0) {
         const uint32_t atomicValue261 = reinterpret_cast<std::atomic<uint32_t>*>(value171 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue261 == 0) {
-            const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value171);
             reinterpret_cast<DispatchInterface_28*>(value171)->Invoke(1);
         }
     }

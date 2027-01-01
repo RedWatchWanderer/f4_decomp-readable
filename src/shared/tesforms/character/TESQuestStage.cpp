@@ -1772,8 +1772,7 @@ bool StageItemFinishedCallback::Load(BSStorage* akStorage)
         L_46: ;
         value5 = 0;
     }
-    int result3 = BGSNumericIDIndex_GetNumericID(&formIDIndex);
-    uiQuestFormID = result3;
+    uiQuestFormID = BGSNumericIDIndex_GetNumericID(&formIDIndex);
     if (value5 != 0)
     {
         result4 = akStorage->Read(2, &tmp2);

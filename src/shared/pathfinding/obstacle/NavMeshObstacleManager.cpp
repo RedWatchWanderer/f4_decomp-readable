@@ -6025,7 +6025,6 @@ inline uint32_t decref_17(int64_t * v1, int64_t * v2)
 
 void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t self,uint64_t aFunctor,char abFreeMemory)
 {
-    int64_t *v1;
     int64_t *v2;
     uint8_t *oldTable;
     unsigned int uisize;
@@ -6040,8 +6039,7 @@ void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t self,uint64_t aFun
                 v2 = *(int64_t **)(v5 + 2);
                 *(uint64_t *)(v5 + 4) = 0;
                 if (v2 != nullptr) {
-                    v1 = v2 + 1;
-                    decref_17(v1, v2);
+                    decref_17(v2 + 1, v2);
                 }
             }
             v5 += 6;

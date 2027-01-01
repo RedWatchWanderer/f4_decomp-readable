@@ -347,22 +347,18 @@ public:
 void NiPSysMeshUpdateModifier_ProcessClone(NiPSysMeshUpdateModifier* self, uint64_t kCloning)
 {
     const uint64_t callResult211 = NiPSysModifier_ProcessClone();
-    const uint16_t value281 = self->m_kMeshes.m_usSize;
     uint64_t loopValue1 = callResult211;
     uint32_t ui = 0;
-    if (!(static_cast<uint16_t>(0) >= value281)) {
+    if (!(static_cast<uint16_t>(0) >= self->m_kMeshes.m_usSize)) {
         for (;;) {
-            layout::NiPointer_NiAVObject* value341 = self->m_kMeshes.m_pBase;
-            loopValue1 = reinterpret_cast<uint64_t>(value341);
+            loopValue1 = reinterpret_cast<uint64_t>(self->m_kMeshes.m_pBase);
             const uint64_t value381 = *reinterpret_cast<const uint64_t*>(loopValue1 + (static_cast<uint64_t>(ui) * 8));
             if (value381 != 0) {
-                const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
-                loopValue1 = value471;
+                loopValue1 = *reinterpret_cast<const uint64_t*>(value381);
                 const uint64_t callResult531 = reinterpret_cast<DispatchInterface_35*>(value381)->ProcessClone(kCloning);
                 loopValue1 = callResult531;
             }
-            const uint16_t value591 = self->m_kMeshes.m_usSize;
-            loopValue1 = static_cast<uint64_t>(static_cast<uint32_t>(value591));
+            loopValue1 = static_cast<uint64_t>(static_cast<uint32_t>(self->m_kMeshes.m_usSize));
             ui = (ui + 1);
             if (!(ui < static_cast<uint32_t>(loopValue1))) {
                 break;

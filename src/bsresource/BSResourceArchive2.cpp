@@ -5951,7 +5951,6 @@ uint64_t BSResource_Location_CreateAsyncStream(uint64_t self, uint64_t apPath, u
 {
     uint64_t pdummy = 0;
     if (apPath != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult1 = reinterpret_cast<Location*>(self)->DoCreateAsyncStream(apPath, arpResult, reinterpret_cast<uintptr_t>(&pdummy), static_cast<uint8_t>(abWritable), apTraverser);
         return callResult1;
     }
@@ -8446,11 +8445,10 @@ uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t, unsigned __int
 
 uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t self, uint64_t arResult, unsigned __int64& aruiPageIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t fPol = *reinterpret_cast<const uint64_t*>(self);
     uint64_t    outputValue1 = 0;
-    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
-    const uint64_t value4 = outputValue1;
-    *reinterpret_cast<uint64_t*>(arResult) = value4;
+    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(fPol, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
+    *reinterpret_cast<uint64_t*>(arResult) = outputValue1;
     return callResult1;
 }
 

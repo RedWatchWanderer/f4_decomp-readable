@@ -1667,11 +1667,7 @@ unsigned char BSReadWriteLock_UnlockRead(__int64, __int64, __int64);
 
 bool BGSLocation_IsRefDestroyed(unsigned int auiRefID)
 {
-    unsigned int v1003;
-    __int64 v1004;
     __int64 v1005;
-    unsigned int v1020;
-    __int64 v1019;
 
     unsigned int v1021;
     __int64 table;
@@ -1684,42 +1680,31 @@ bool BGSLocation_IsRefDestroyed(unsigned int auiRefID)
     __int64 v1040;
 
     __int64 v1042;
-    __int64 v1043;
     unsigned char v1044;
-    __int64 v1045;
     unsigned char unlockRead;
     unsigned int v1059;
     unsigned char v1060;
-    unsigned int v1061;
-    unsigned char v1064;
     __int64 t6;
     __int64 t7;
-    v1003 = auiRefID;
-    v1004 = (__int64)MetaMapLock;
     v1005 = (unsigned int)0;
-    BSReadWriteLock_LockForRead(v1004);
-    v1019 = (__int64)&v_lh0;
-    v1020 = (unsigned int)0;
-    v1021 = v1003;
-    BSCRC32_GenerateCRC_2(v1019, (int)(v1021), (int)(v1020));
+    BSReadWriteLock_LockForRead((__int64)MetaMapLock);
+    v1021 = auiRefID;
+    BSCRC32_GenerateCRC_2((__int64)&v_lh0, (int)(v1021), (int)(0));
     table = *(__int64*)BGSLocation_MetaDataMap_pTable;
     v1036 = (unsigned int)(v1005);
     if (table != (__int64)0) {
-        __int64 v1041;
         v1037 = (unsigned int)(*(int*)BGSLocation_MetaDataMap_uiSize);
         v1038 = (unsigned int)(v_lh0);
         v1039 = v1037 - (unsigned int)1;
         v1040 = v1039 & v1038;
         t6 = v1040 << 1;
-        v1041 = v1040 + t6;
-        t7 = v1041 << 3;
+        t7 = (v1040 + t6) << 3;
         v1042 = table + t7;
         if (v1042 != (__int64)0 && *(__int64*)((char*)(v1042) + 16) != v1005) {
-            v1043 = *(__int64*)BGSLocation_MetaDataMap_pTerminator;
             for (;;) {
-                if (*(int*)((char*)(v1042)) != (int)(v1003)) {
+                if (*(int*)((char*)(v1042)) != (int)(auiRefID)) {
                     v1042 = *(__int64*)((char*)(v1042) + 16);
-                    if (v1042 != (__int64)0 && v1042 != v1043) continue;
+                    if (v1042 != (__int64)0 && v1042 != *(__int64*)BGSLocation_MetaDataMap_pTerminator) continue;
                 } else {
                     v1036 = v1042;
                 }
@@ -1731,16 +1716,13 @@ bool BGSLocation_IsRefDestroyed(unsigned int auiRefID)
     if (v1044 != (unsigned char)0) {
         v1005 = (unsigned int)(*(int*)((char*)(v1036) + 4));
     }
-    v1045 = (__int64)MetaMapLock;
-    unlockRead = BSReadWriteLock_UnlockRead(v1045, v1036, table);
+    unlockRead = BSReadWriteLock_UnlockRead((__int64)MetaMapLock, v1036, table);
     if (v1044 != (unsigned char)0) {
         v1059 = (unsigned int)(v1005) >> (unsigned char)2;
         v1060 = (unsigned char)((unsigned char)(v1059) & (unsigned char)1);
-        v1061 = (unsigned int)(v1060);
-        return (bool)(((__int64)((int)(v1061))) != 0);
+        return (bool)(((__int64)((int)(v1060))) != 0);
     }
-    v1064 = (unsigned char)0;
-    return ((__int64)(v1064)) != 0;
+    return ((__int64)(0)) != 0;
 }
 }   // namespace ns_BGSLocation_IsRefDestroyed
 
@@ -1896,14 +1878,10 @@ void BSReadWriteLock_UnlockRead(__int64, __int64, __int64);
 
 void BGSLocation::SetRefMetaDataSeenTime(unsigned int auiRefID, unsigned int auiVal)
 {
-    unsigned int v1006;
     __int64 v1007;
     __int64 v1008;
-    unsigned int v1009;
     struct { int f0; int f4; } v_lh2;
     unsigned int v1010;
-    __int64 v1024;
-    unsigned int v1025;
     unsigned int v1026;
     __int64 v1040;
     __int64 v1041;
@@ -1912,29 +1890,19 @@ void BGSLocation::SetRefMetaDataSeenTime(unsigned int auiRefID, unsigned int aui
     int v_lh0;
     __int64 v1044;
     __int64 v1045;
-    __int64 v1046;
     __int64 v1047;
-    __int64 v1048;
     unsigned char v1049;
-    __int64 v1050;
-    unsigned int v1064;
     unsigned char refDisabled;
     unsigned int v1078;
-    __int64 v1079;
-    unsigned int v1080;
     __int64 t6;
     __int64 t7;
-    v1006 = auiRefID;
     v1007 = (unsigned int)0;
     v1008 = (__int64)MetaMapLock_global;
-    v1009 = auiVal;
     v_lh2.f0 = (int)((unsigned int)(v1007));
     v1010 = (unsigned int)(v1007);
     BSReadWriteLock_LockForRead(v1008);
-    v1024 = (__int64)&v_lh0;
-    v1025 = (unsigned int)0;
-    v1026 = v1006;
-    BSCRC32_GenerateCRC_2(v1024, (int)(v1026), (int)(v1025));
+    v1026 = auiRefID;
+    BSCRC32_GenerateCRC_2((__int64)&v_lh0, (int)(v1026), (int)(0));
     v1040 = *(__int64*)BGSLocation_MetaDataMap_pTable_global;
     v1041 = (unsigned int)(v1007);
     if (v1040 != (__int64)0) {
@@ -1943,15 +1911,13 @@ void BGSLocation::SetRefMetaDataSeenTime(unsigned int auiRefID, unsigned int aui
         v1044 = v1042 - (unsigned int)1;
         v1045 = v1044 & v1043;
         t6 = v1045 << 1;
-        v1046 = v1045 + t6;
-        t7 = v1046 << 3;
+        t7 = (v1045 + t6) << 3;
         v1047 = v1040 + t7;
         if (v1047 != (__int64)0 && *(__int64*)((char*)(v1047) + 16) != v1007) {
-            v1048 = *(__int64*)BGSLocation_MetaDataMap_pTerminator_global;
             for (;;) {
-                if (*(int*)((char*)(v1047)) != (int)(v1006)) {
+                if (*(int*)((char*)(v1047)) != (int)(auiRefID)) {
                     v1047 = *(__int64*)((char*)(v1047) + 16);
-                    if (v1047 != (__int64)0 && v1047 != v1048) continue;
+                    if (v1047 != (__int64)0 && v1047 != *(__int64*)BGSLocation_MetaDataMap_pTerminator_global) continue;
                 } else {
                     v1041 = v1047;
                 }
@@ -1965,13 +1931,11 @@ void BGSLocation::SetRefMetaDataSeenTime(unsigned int auiRefID, unsigned int aui
         v1010 = (unsigned int)(*(int*)((char*)(v1041) + 8));
         v_lh2.f0 = (int)((unsigned int)(v1007));
     }
-    v1050 = (__int64)MetaMapLock_global;
-    BSReadWriteLock_UnlockRead(v1050, v1040, v1041);
-    if (v1010 != v1009) {
-        v_lh2.f4 = (int)(v1009);
+    BSReadWriteLock_UnlockRead((__int64)MetaMapLock_global, v1040, v1041);
+    if (v1010 != auiVal) {
+        v_lh2.f4 = (int)(auiVal);
         if (v1049 == (unsigned char)0) {
-            v1064 = v1006;
-            refDisabled = BGSLocation_IsRefDisabled((int)(v1064));
+            refDisabled = BGSLocation_IsRefDisabled((int)(auiRefID));
             if (refDisabled != (unsigned char)0) {
                 v1078 = (unsigned int)(v1007) | (unsigned int)2;
             } else {
@@ -1979,9 +1943,7 @@ void BGSLocation::SetRefMetaDataSeenTime(unsigned int auiRefID, unsigned int aui
             }
             v_lh2.f0 = (int)(v1078);
         }
-        v1079 = (__int64)&v_lh2;
-        v1080 = v1006;
-        BGSLocation_SetRefMetaData((int)(v1080), v1079);
+        BGSLocation_SetRefMetaData((int)(auiRefID), (__int64)&v_lh2);
     }
     return;
 }
@@ -3586,8 +3548,7 @@ uint32_t BGSLocation_lambda_6733fb5b_operator_call(lambda_6733fb5b* self, TESFor
     uint32_t uicount;
     uint64_t localRecord5;
     if (apForm != 0) {
-        const uint8_t value161 = apForm->cFormType;
-        if (value161 == 5) {
+        if (apForm->cFormType == 5) {
             const BGSLocation* value221 = self->__this;
             localRecord5 = reinterpret_cast<uint64_t>(apForm);
             localRecord1 = reinterpret_cast<uintptr_t>(&uicount);
@@ -3597,9 +3558,7 @@ uint32_t BGSLocation_lambda_6733fb5b_operator_call(lambda_6733fb5b* self, TESFor
             uicount = 0;
             localRecord2.value10 = reinterpret_cast<uintptr_t>(&localRecord1);
             BGSLocation_ForEachSpecialRef_lambda_5dbb4ee0(reinterpret_cast<uint64_t>(value221), reinterpret_cast<uintptr_t>(&localRecord2));
-            const uint64_t value831 = reinterpret_cast<uint64_t>(self->uibosscount);
-            const uint32_t value871 = uicount;
-            *reinterpret_cast<uint32_t*>(value831) = (*reinterpret_cast<const uint32_t*>(value831) + value871);
+            *reinterpret_cast<uint32_t*>(self->uibosscount) = (*reinterpret_cast<const uint32_t*>(self->uibosscount) + uicount);
         }
     }
     return BSContainer::Continue;

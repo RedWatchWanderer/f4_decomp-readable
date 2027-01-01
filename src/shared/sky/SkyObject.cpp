@@ -53,7 +53,6 @@ void SkyObject_dtor(SkyObject* self)
         self->spRoot.m_pObject = 0;
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
         if (atomicValue401 == 0) {
-            const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
             reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
         }
     }
@@ -61,7 +60,6 @@ void SkyObject_dtor(SkyObject* self)
     if (value521 != 0) {
         const uint32_t atomicValue611 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
         if (atomicValue611 == 0) {
-            const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value521);
             reinterpret_cast<DispatchInterface_46*>(value521)->DeleteThis();
         }
     }
@@ -179,8 +177,7 @@ void SkyObject::InitSkyObj(Object4* apSkyRoot)
     Object2* value4 = (Object2*)memory;
     if (memory != 0)
     {
-        Object2* result3 = NiNode_ctor(memory, 0);
-        value4 = result3;
+        value4 = NiNode_ctor(memory, 0);
     }
     if (spRoot != (void*)value4)
     {

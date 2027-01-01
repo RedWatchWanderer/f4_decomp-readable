@@ -7896,8 +7896,7 @@ extern uint8_t bEnableWetnessMaterials_uValue_str;
 
 void ShadowSceneNode_SetWetnessLevel(uint64_t self, float afWetnessLevel)
 {
-    const uint8_t value1 = bEnableWetnessMaterials_uValue_str;
-    if (value1 != 0) {
+    if (bEnableWetnessMaterials_uValue_str != 0) {
         *reinterpret_cast<float*>(self + 0x2f8) = afWetnessLevel;
         return;
     }

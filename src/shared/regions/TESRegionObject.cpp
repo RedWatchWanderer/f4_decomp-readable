@@ -219,8 +219,7 @@ uint64_t TESRegionObject_ConstrainData();
 uint8_t TESRegionObject_SetCluster(layout::TESRegionObject* self, uint64_t acCluster)
 {
     if (!(static_cast<uint8_t>(acCluster) > 0x64)) {
-        const uint8_t value1 = self->Data.cCluster;
-        if (static_cast<uint8_t>(acCluster) != value1) {
+        if (static_cast<uint8_t>(acCluster) != self->Data.cCluster) {
             self->Data.cCluster = static_cast<uint8_t>(acCluster);
             TESRegionObject_ConstrainData();
             return 1;
@@ -390,10 +389,8 @@ uint64_t TESRegionObject_ConstrainData();
 
 uint8_t TESRegionObject_SetParentRadius(layout::TESRegionObject* self, uint64_t asParentRadius)
 {
-    const uint16_t value1 = self->Data.sGenerateNearRadius;
-    if (!(static_cast<uint16_t>(asParentRadius) < value1)) {
-        const uint16_t value2 = self->Data.sParentRadius;
-        if (static_cast<uint16_t>(asParentRadius) != value2) {
+    if (!(static_cast<uint16_t>(asParentRadius) < self->Data.sGenerateNearRadius)) {
+        if (static_cast<uint16_t>(asParentRadius) != self->Data.sParentRadius) {
             self->Data.sParentRadius = static_cast<uint16_t>(asParentRadius);
             TESRegionObject_ConstrainData();
             return 1;
@@ -409,8 +406,7 @@ uint64_t TESRegionObject_ConstrainData();
 
 uint8_t TESRegionObject_SetGenerateNearRadius(layout::TESRegionObject* self, uint64_t asGenerateNearRadius)
 {
-    const uint16_t value1 = self->Data.sGenerateNearRadius;
-    if (static_cast<uint16_t>(asGenerateNearRadius) != value1) {
+    if (static_cast<uint16_t>(asGenerateNearRadius) != self->Data.sGenerateNearRadius) {
         self->Data.sGenerateNearRadius = static_cast<uint16_t>(asGenerateNearRadius);
         TESRegionObject_ConstrainData();
         return 1;

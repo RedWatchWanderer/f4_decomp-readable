@@ -1233,11 +1233,9 @@ void TESTopicInfo_CreateGroupData(TESTopicInfo* self, FORM* apOutGroupFORM, FORM
         if (reinterpret_cast<uintptr_t>(apParentGroup) != 0) {
             const uint64_t pparenttopic = reinterpret_cast<uint64_t>(self->pParentTopic);
             if (pparenttopic != 0) {
-                const uint32_t value491 = apParentGroup->GroupData_iFormID;
-                if (value491 != 0) {
-                    if (value491 == 10) {
-                        const uint32_t value621 = apParentGroup->GroupData_flags;
-                        const uint64_t callResult661 = TESForm_GetFormByNumericID(value621);
+                if (apParentGroup->GroupData_iFormID != 0) {
+                    if (apParentGroup->GroupData_iFormID == 10) {
+                        const uint64_t callResult661 = TESForm_GetFormByNumericID(apParentGroup->GroupData_flags);
                         const uint64_t value711 = *reinterpret_cast<const uint64_t*>(pparenttopic + 0x40);
                         if (callResult661 == value711) {
                             const uint32_t value771 = formEnumString_2_iFormString;
@@ -1250,9 +1248,7 @@ void TESTopicInfo_CreateGroupData(TESTopicInfo* self, FORM* apOutGroupFORM, FORM
                         }
                     }
                 } else {
-                    const uint32_t value1201 = formEnumString_80_iFormString;
-                    const uint32_t value1261 = apParentGroup->GroupData_flags;
-                    if (value1261 == value1201) {
+                    if (apParentGroup->GroupData_flags == formEnumString_80_iFormString) {
                         const uint32_t value1321 = formEnumString_2_iFormString;
                         apOutGroupFORM->iFormID = 10;
                         apOutGroupFORM->form = value1321;
@@ -5434,19 +5430,16 @@ uint8_t TESTopicInfo_GetPlayerAddressDataForName(uint64_t arPlayerName, uint64_t
 {
     const uint64_t callResult1 = FindPlayerAddressData();
     if (static_cast<uint8_t>(callResult1) == 0) {
-        const uint64_t value2 = pPlayer;
-        const uint64_t callResult2 = Actor_GetSex(value2);
+        const uint64_t callResult2 = Actor_GetSex(pPlayer);
         if (static_cast<uint32_t>(callResult2) == 0) {
             const uint64_t defaultPlayerAddressDisplayMale = sDefaultPlayerAddressDisplayMale_uValue_str;
             const uint64_t callResult3 = BSFixedStringCS_operator_shl(arOutDisplayName, defaultPlayerAddressDisplayMale);
-            const uint64_t value6 = sDefaultPlayerAddressFileMale_uValue_str;
-            const uint64_t callResult4 = BSFixedString_operator_shl(arOutFileName, value6);
+            const uint64_t callResult4 = BSFixedString_operator_shl(arOutFileName, sDefaultPlayerAddressFileMale_uValue_str);
             return 0;
         }
-        const uint64_t defaultPlayerAddressDisplayMale = sDefaultPlayerAddressDisplayFemale_uValue_str;
-        const uint64_t callResult3 = BSFixedStringCS_operator_shl(arOutDisplayName, defaultPlayerAddressDisplayMale);
-        const uint64_t value6 = sDefaultPlayerAddressFileFemale_uValue_str;
-        const uint64_t callResult4 = BSFixedString_operator_shl(arOutFileName, value6);
+        const uint64_t value4 = sDefaultPlayerAddressDisplayFemale_uValue_str;
+        const uint64_t callResult3 = BSFixedStringCS_operator_shl(arOutDisplayName, value4);
+        const uint64_t callResult4 = BSFixedString_operator_shl(arOutFileName, sDefaultPlayerAddressFileFemale_uValue_str);
         return 0;
     }
     return 1;
@@ -7406,8 +7399,7 @@ PAFinder* PAFinder_ctor(PAFinder* apArg1, void* arSearchName, void* arOutDisplay
     apArg1->rOutFileName = arOutFileName;
     apArg1->BestMatch = 0xffffffff;
     apArg1->bFound = 0;
-    void* result3 = BSFixedString_QString(arSearchName);
-    BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator(result3, " ", sub, 0);
+    BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator(BSFixedString_QString(arSearchName), " ", sub, 0);
     if (apArg1->SearchNamesA_iSize > 1)
     {
         BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(sub, arSearchName);

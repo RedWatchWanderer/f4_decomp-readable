@@ -4119,8 +4119,7 @@ void* hkbBehaviorGraph_cloneNode(hkbBehaviorGraph* apArg1, void* rootBehavior)
     void* value5;
     if (memory != 0)
     {
-        void* result3 = hkbBehaviorGraph_ctor(memory, apArg1);
-        value5 = result3;
+        value5 = hkbBehaviorGraph_ctor(memory, apArg1);
     }
     else
     {

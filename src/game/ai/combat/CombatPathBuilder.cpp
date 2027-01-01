@@ -2135,15 +2135,11 @@ void CombatPathBuilder::RetryPathSearch(unsigned int auiStage)
 namespace ns_CombatPathBuilder_GetTargetRadius {
 float CombatPathBuilder_GetTargetRadius(layout::CombatPathBuilder* self)
 {
-    layout::BSPathingSolution* value1 = self->spSolution.pPtr;
-    const uint8_t value2 = value1->bRequestGoalUnused;
-    if (value2 != 0) {
-        const float value3 = 10.0f;
-        return value3;
+    if (self->spSolution.pPtr->bRequestGoalUnused != 0) {
+        return 10.0f;
     }
     const uint64_t value3 = reinterpret_cast<uint64_t>(self->spRequest.pPtr);
-    const float value4 = *reinterpret_cast<const float*>(value3 + 0x8c);
-    return value4;
+    return *reinterpret_cast<const float*>(value3 + 0x8c);
 }
 }   // namespace ns_CombatPathBuilder_GetTargetRadius
 

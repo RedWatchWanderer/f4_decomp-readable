@@ -491,13 +491,11 @@ void BSInputDeviceManager_CreateInputDevices(uint64_t self)
         const uint64_t value821 = *reinterpret_cast<const uint64_t*>(self + (loopValue2 * 8) + 0x8);
         if (value821 != 0) {
             if (loopValue2 == 3) {
-                const uint64_t value961 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-                loopValue1 = value961;
+                loopValue1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
                 *reinterpret_cast<uint32_t*>(loopValue1 + 0xa8) = 1;
             }
             const uint64_t value1101 = *reinterpret_cast<const uint64_t*>(self + (loopValue2 * 8) + 0x8);
-            const uint64_t value1151 = *reinterpret_cast<const uint64_t*>(value1101);
-            loopValue1 = value1151;
+            loopValue1 = *reinterpret_cast<const uint64_t*>(value1101);
             const uint64_t callResult1181 = reinterpret_cast<BSInputDevice*>(value1101)->Initialize();
             loopValue1 = callResult1181;
         }

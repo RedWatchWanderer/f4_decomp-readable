@@ -437,8 +437,7 @@ uint64_t BSTEventSource_ChestLooted_Event_Notify(uint64_t, uint64_t);
 
 void ChestLooted_NotifyOfChestLooted(layout::BSPointerHandle_TESObjectREFR* ahChest)
 {
-    const uint32_t value1 = ahChest->iBits;
-    uint32_t outputValue1 = value1;
+    uint32_t outputValue1 = ahChest->iBits;
     const uint64_t callResult1 = ChestLooted_QEventSource();
     BSTEventSource_ChestLooted_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
 }
@@ -7714,20 +7713,17 @@ void PlayerCharacter_Resurrect(PlayerCharacter* apArg1)
     void* value9 = memory;
     if (memory != 0)
     {
-        void* result6 = AIProcess_ctor(memory);
-        value9 = result6;
+        value9 = AIProcess_ctor(memory);
     }
     apArg1->pCurrentProcess = value9;
     {
         int tmp = hPlayer;
         void* processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        int result7 = Actor_GetCurrentProcessType(apArg1);
-        ProcessLists_RemoveReference(processLists, &tmp, result7);
+        ProcessLists_RemoveReference(processLists, &tmp, Actor_GetCurrentProcessType(apArg1));
         AIProcess_MoveToHigh(apArg1->pCurrentProcess, apArg1);
         tmp = hPlayer;
         processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        int result10 = Actor_GetCurrentProcessType(apArg1);
-        ProcessLists_RemoveReference(processLists, &tmp, result10);
+        ProcessLists_RemoveReference(processLists, &tmp, Actor_GetCurrentProcessType(apArg1));
     }
     ((Object3*)apArg1)->m428;
     apArg1->InitHavok();
@@ -10333,9 +10329,7 @@ void PlayerCharacter_ModPlayerGreetTimer(layout::PlayerCharacter* self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(self) + 0xdfd);
     if ((value1 & 16) != 0) {
-        const float value2 = appTimer_fDelta;
-        const float value3 = self->fGreetTimer;
-        self->fGreetTimer = (value2 + value3);
+        self->fGreetTimer = (appTimer_fDelta + self->fGreetTimer);
     }
 }
 }   // namespace ns_PlayerCharacter_ModPlayerGreetTimer
@@ -15589,7 +15583,6 @@ extern Type* pPlayer;
 
 void PlayerCharacter_SpeakDoneCallback(void*, bool)
 {
-	Type* v0 = pPlayer;
 	pPlayer->udfd &= 0xfd;
 }
 }   // namespace ns_PlayerCharacter_SpeakDoneCallback
@@ -25773,8 +25766,8 @@ uint32_t PlayerCharacter_ProcessEvent_OtherEventEnabledEvent(uint64_t self, uint
     if ((static_cast<uint8_t>((newOtherEventFlag >> 8)) & 1) == 0) {
         return Continue;
     }
-    const uint32_t otherEventFlag = *reinterpret_cast<const uint32_t*>(arEvent + 0x4);
-    if ((static_cast<uint8_t>((otherEventFlag >> 8)) & 1) != 0) {
+    const uint32_t oldOtherEventFlag = *reinterpret_cast<const uint32_t*>(arEvent + 0x4);
+    if ((static_cast<uint8_t>((oldOtherEventFlag >> 8)) & 1) != 0) {
         return Continue;
     }
     Actor_ForceUpdateCachedMovementType((self + 0xfffffffffffffb58ULL));

@@ -274,15 +274,6 @@ namespace ns_hkArrayBase_hkDataClass_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class hkMemoryAllocator {
-public:
-    virtual void Entry00();
-    virtual void Entry08();
-    virtual void Entry10();
-    virtual void Entry18();
-    virtual void bufFree(void* block, uint32_t bytes);
-};
-
 void hkArrayBase_hkDataClass_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
     int32_t count = buffer->m_capacityAndFlags;
@@ -1026,11 +1017,7 @@ public:
 
 struct hkMapBase
 {
-    struct Pair
-    {
-        hkDataObject_Handle key;
-        int value;
-    };
+    struct Pair;
 
     Pair* m_elem;
     int m_numElems;

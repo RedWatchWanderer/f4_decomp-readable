@@ -1688,19 +1688,10 @@ static __forceinline void postError(void* obj, void* err)
 int BGSGameScriptObjectBindPolicy_lambda_6431ab12_operator_call(lambda_6431ab12* self, __int64 asElementName, __int64 aElementValue)
 {
     struct { __int64 q[8]; } elementVar;
-    layout::BSTSmartPointer_StructTypeInfo* v1006;
-    lambda_6431ab12* v1007;
-    __int64 v1008;
     layout::BSScript_StructTypeInfo* v1009;
-    __int64 v1010;
     unsigned int variableIndex;
     __int64 v1024;
     __int64 v1025;
-    layout::BSTSmartPointer_StructTypeInfo* v1026;
-    __int64 v1027;
-    unsigned char v1028;
-    layout::BSScript_StructTypeInfo* v1029;
-    __int64 v1030;
     const BSFixedString* v1044;
     ConvertPropertyFunctor* v1045;
     __int64 v1046;
@@ -1708,8 +1699,6 @@ int BGSGameScriptObjectBindPolicy_lambda_6431ab12_operator_call(lambda_6431ab12*
     __int64 v1048;
     __int64 v1049;
     unsigned char convertSimpleValueToVar;
-    __int64 v1063;
-    __int64 v1064;
     BSTSmartPointer_BSScript_Struct* v1065;
     __int64 v1066;
     __int64 v1067;
@@ -1737,36 +1726,25 @@ int BGSGameScriptObjectBindPolicy_lambda_6431ab12_operator_call(lambda_6431ab12*
     __int64 v_lh0;
     __int64 v_l24;
     __int64 v_w_rsp;
-    v1006 = self->pstructType;
-    v1007 = self;
-    v1008 = aElementValue;
-    v1009 = v1006->pPtr;
-    v1010 = asElementName;
+    v1009 = self->pstructType->pPtr;
     variableIndex = BSScript_StructTypeInfo_GetVariableIndex((__int64)(v1009));
     v1024 = (unsigned int)0;
     v1025 = variableIndex;
     if (variableIndex != (unsigned int)(-1)) {
-        v1026 = v1007->pstructType;
-        v1027 = (__int64)&v_lh0;
-        v1028 = (unsigned char)1;
-        v1029 = v1026->pPtr;
-        v1030 = v1010;
-        BSScript_StructTypeInfo_GetVariable((__int64)(v1029), v1027, v1030, v1028);
-        v1044 = v1007->asPropName;
-        v1045 = v1007->__this;
+        BSScript_StructTypeInfo_GetVariable((__int64)(self->pstructType->pPtr), (__int64)&v_lh0, asElementName, (unsigned char)1);
+        v1044 = self->asPropName;
+        v1045 = self->__this;
         v1046 = (__int64)&elementVar;
         *(__int64*)((char*)((__int64)&elementVar)) = v1024;
         v1047 = (__int64)&v_lh0;
         v1048 = (__int64)"Struct variable of property";
-        v1049 = v1008;
+        v1049 = aElementValue;
         *(int*)((char*)((__int64)&elementVar)) = (int)((unsigned int)(v1024));
         *(__int64*)((char*)((__int64)&elementVar) + 8) = v1024;
         convertSimpleValueToVar = GameScript_ConvertPropertyFunctor_ConvertSimpleValueToVar((__int64)(v1045), v1049, v1047, (__int64)(v1044), v1048, v1046);
-        v1063 = (__int64)(v1007->bretVal);
-        *(unsigned char*)((char*)(v1063)) = convertSimpleValueToVar;
-        v1064 = (__int64)(v1007->bretVal);
-        if (*(unsigned char*)((char*)(v1064)) != (unsigned char)(v1024)) {
-            v1065 = v1007->pnewStruct;
+        *(unsigned char*)((char*)(self->bretVal)) = convertSimpleValueToVar;
+        if (*(unsigned char*)((char*)(self->bretVal)) != (unsigned char)(v1024)) {
+            v1065 = self->pnewStruct;
             v1066 = v1025 + (__int64)2;
             v1067 = (__int64)&elementVar;
             v1068 = v1066 << (unsigned char)4;
@@ -1776,14 +1754,14 @@ int BGSGameScriptObjectBindPolicy_lambda_6431ab12_operator_call(lambda_6431ab12*
         v1083 = (__int64)&elementVar;
         BSScript_Variable_Cleanup(v1083);
     } else {
-        elementErrorName = (__int64)(v1007->asElementErrorName);
-        v1098 = reinterpret_cast<__int64>(v1007) + (__int64)16;
-        *(__int64*)((char*)((__int64)&elementVar) + 48) = v1010;
+        elementErrorName = (__int64)(self->asElementErrorName);
+        v1098 = reinterpret_cast<__int64>(self) + (__int64)16;
+        *(__int64*)((char*)((__int64)&elementVar) + 48) = asElementName;
         *(__int64*)((char*)((__int64)&elementVar) + 32) = elementErrorName;
-        v1099 = v1007->asPropName;
+        v1099 = self->asPropName;
         *(__int64*)((char*)((__int64)&elementVar) + 24) = v1098;
         *(__int64*)((char*)((__int64)&elementVar) + 40) = (__int64)(v1099);
-        v1100 = v1007->pstructType;
+        v1100 = self->pstructType;
         *(__int64*)((char*)((__int64)&elementVar) + 56) = (__int64)(v1100);
         v1101 = *(__int64*)((char*)(v1098));
         v1102 = (__int64)&elementVar;
@@ -1801,7 +1779,7 @@ int BGSGameScriptObjectBindPolicy_lambda_6431ab12_operator_call(lambda_6431ab12*
         v1164 = (__int64)&elementVar;
         BSScript_ICachedErrorMessage_dtor(v1164);
     }
-    v1178 = (__int64)(v1007->bretVal);
+    v1178 = (__int64)(self->bretVal);
     v1179 = (__int64)&v_l24;
     v1180 = *(__int64*)((char*)(v1179) + 40);
     v1181 = *(__int64*)((char*)(v1179) + 48);
@@ -4929,8 +4907,7 @@ uint64_t GameScript_ObjectBindPolicy_QueuedObject_ctor_BGSGameScriptObjectBindPo
 
 uint64_t BSTScatterTableDefaultKVStorage_ctor_ObjectBindPolicy(uint64_t self, uint64_t aKey, uint64_t aValue)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aKey);
-    *reinterpret_cast<uint64_t*>(self) = value1;
+    *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<const uint64_t*>(aKey);
     const uint32_t size = *reinterpret_cast<const uint32_t*>(aValue);
     *reinterpret_cast<uint32_t*>(self + 0x8) = size;
     if (size == 1) {
@@ -4940,8 +4917,7 @@ uint64_t BSTScatterTableDefaultKVStorage_ctor_ObjectBindPolicy(uint64_t self, ui
         }
         return self;
     }
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(aValue + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value5;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = *reinterpret_cast<const uint64_t*>(aValue + 0x8);
     return self;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_ObjectBindPolicy
@@ -5140,8 +5116,7 @@ uint64_t BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_ctor(uint6
         }
         return self;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arOther + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(arOther + 0x8);
     return self;
 }
 }   // namespace ns_BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_ctor

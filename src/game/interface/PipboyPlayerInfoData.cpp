@@ -1333,11 +1333,9 @@ extern uint64_t pPlayer;
 
 uint32_t PipboyPlayerInfoData_ProcessEvent_ActorEquipManagerEvent(uint64_t self, uint64_t arEvent)
 {
-    const uint64_t value41 = pPlayer;
-    const uint64_t value111 = *reinterpret_cast<const uint64_t*>(arEvent + 0x10);
-    if (value111 == value41) {
-        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(arEvent + 0x8);
-        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(value171);
+    const uint64_t actorAffected = *reinterpret_cast<const uint64_t*>(arEvent + 0x10);
+    if (actorAffected == pPlayer) {
+        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(arEvent + 0x8));
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value211 + 0x1a);
         if (static_cast<uint8_t>(static_cast<uint32_t>(value241)) == 0x2b) {
             PipboyPlayerInfoData_FillWeaponData((self + 0xffffffffffffff58ULL), value211);
@@ -1365,9 +1363,8 @@ extern uint32_t hPlayer;
 
 uint32_t PipboyPlayerInfoData_ProcessEvent_PerkValueEvents(uint64_t self, uint64_t arEvent)
 {
-    const uint32_t value41 = hPlayer;
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arEvent);
-    if (value101 == value41) {
+    if (value101 == hPlayer) {
         PipboyDataGroup_LockDataGroup(self - 0xc0);
         PipboyPlayerInfoData_UpdateCarryWeightData(self - 0xc0);
         PipboyPlayerInfoData_FillArmorData(self - 0xc0);

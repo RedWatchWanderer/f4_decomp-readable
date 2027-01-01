@@ -859,10 +859,8 @@ void BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
     if (!((value211 & 1) > 0)) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(plightMat + 0x60);
         *reinterpret_cast<uint32_t*>(plightMat + 0x8c) = 0;
-        const uint32_t value401 = NiColor_WHITE;
-        *reinterpret_cast<uint32_t*>(plightMat + 0x38) = value401;
-        const uint32_t value491 = NiColor_WHITE_g;
-        *reinterpret_cast<uint32_t*>(plightMat + 0x3c) = value491;
+        *reinterpret_cast<uint32_t*>(plightMat + 0x38) = NiColor_WHITE;
+        *reinterpret_cast<uint32_t*>(plightMat + 0x3c) = NiColor_WHITE_g;
         const uint32_t value581 = NiColor_WHITE_b;
         *reinterpret_cast<uint32_t*>(plightMat + 0x88) = 0;
         *reinterpret_cast<uint32_t*>(plightMat + 0x40) = value581;
@@ -870,7 +868,6 @@ void BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
             *reinterpret_cast<uint64_t*>(plightMat + 0x60) = static_cast<uint64_t>(0);
             const uint32_t atomicValue821 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value301)->value));
             if (atomicValue821 == 0) {
-                const uint64_t value881 = *reinterpret_cast<const uint64_t*>(value301);
                 reinterpret_cast<DispatchInterface_5b*>(value301)->Invoke();
             }
         }

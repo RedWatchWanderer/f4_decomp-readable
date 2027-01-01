@@ -816,8 +816,7 @@ uint64_t BSPathingLocation_GetBestNavMeshInfo(uint64_t self)
         if (navMeshes != 0) {
             const uint8_t flags = *reinterpret_cast<const uint8_t*>(self + 0x2a);
             if ((flags & 1) != 0) {
-                const uint64_t value4 = *reinterpret_cast<const uint64_t*>(navMeshes);
-                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
+                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(navMeshes));
                 return value5;
             }
             return static_cast<uint64_t>(0);

@@ -1204,8 +1204,7 @@ uint64_t Scaleform_Render_ImageData_dtor(layout::Render_ImageData* self)
     if (atomicValue3 != 0) {
         return callResult1;
     }
-    const uint64_t value4 = Scaleform_Memory_pGlobalHeap;
-    return reinterpret_cast<MemoryHeap*>(value4)->Free(reinterpret_cast<uint64_t>(oldPalette));
+    return reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<uint64_t>(oldPalette));
 }
 }   // namespace ns_Scaleform_Render_ImageData_dtor
 

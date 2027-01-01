@@ -3543,8 +3543,7 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint64_t TESForm_DefaultFormIDResolver_TESWaterForm_operator_call(uint64_t self, uint64_t auiID)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(auiID);
-    const uint64_t callResult1 = TESForm_GetFormByNumericID(value1);
+    const uint64_t callResult1 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(auiID));
     const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESWaterForm_RTTI_Type_Descriptor), 0);
     return callResult2;
 }
@@ -3988,8 +3987,7 @@ uint64_t BSFixedStringCS_ctor_2(uint64_t, uint64_t);
 void BSTScatterTableKernel_ConstructEntry_uint_BGSLocalizedString(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
     if (apEntry != 0) {
-        const uint32_t value151 = *reinterpret_cast<const uint32_t*>(aKey);
-        *reinterpret_cast<uint32_t*>(apEntry) = value151;
+        *reinterpret_cast<uint32_t*>(apEntry) = *reinterpret_cast<const uint32_t*>(aKey);
         BSFixedStringCS_ctor_2((apEntry + 8), aValue);
         *reinterpret_cast<uint64_t*>(apEntry + 0x10) = apNext;
     }

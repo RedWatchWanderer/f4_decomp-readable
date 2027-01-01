@@ -912,7 +912,6 @@ void BSWaterShaderProperty_ClearUnusedMaterialValues(uint64_t self)
             *reinterpret_cast<uint64_t*>(pwaterMat + 0x38) = 0;
             const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
             if (atomicValue401 == 0) {
-                const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
                 reinterpret_cast<DispatchInterface_31*>(value231)->Invoke();
             }
         }

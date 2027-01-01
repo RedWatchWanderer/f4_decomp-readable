@@ -91,8 +91,7 @@ void DisableHeavyItemsFunc_FindEncumbrance(void*, uint32_t*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void DisableHeavyItemsFunc_SetContainerRef(DisableHeavyItemsFunc* self, layout::BSPointerHandle_TESObjectREFR* arContainerRef)
 {
-    uint32_t v1 = arContainerRef->iBits;
-    uint32_t l38 = v1;
+    uint32_t l38 = arContainerRef->iBits;
     DisableHeavyItemsFunc_FindEncumbrance(self, &l38);
 }
 }   // namespace ns_DisableHeavyItemsFunc_SetContainerRef

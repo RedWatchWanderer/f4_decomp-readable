@@ -1170,8 +1170,7 @@ void* Scaleform_Render_Text_ParagraphFormatter_ctor(ParagraphFormatter* apArg1, 
     void* value4;
     if (!pdoc->pDocument->pTextAllocator)
     {
-        void* result2 = Scaleform_Memory_pGlobalHeap->GetAllocHeap(pdoc->pDocument);
-        value4 = result2;
+        value4 = Scaleform_Memory_pGlobalHeap->GetAllocHeap(pdoc->pDocument);
     }
     else
     {

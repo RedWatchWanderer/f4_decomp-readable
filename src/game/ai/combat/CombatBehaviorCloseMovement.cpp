@@ -4354,35 +4354,27 @@ struct InterlockedWord4At8 {
 
 uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorCloseMovement(CombatPathRequestGeneric* self, CombatPathRequestGeneric* arg2)
 {
-    CombatPathingRequest* value1 = arg2->spRequest.pPtr;
-    self->spRequest.pPtr = value1;
-    CombatPathingRequest* value61 = arg2->spRequest.pPtr;
-    if (value61 != 0) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value);
+    self->spRequest.pPtr = arg2->spRequest.pPtr;
+    if (arg2->spRequest.pPtr != 0) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg2->spRequest.pPtr)->value);
     }
-    CombatNavmeshSearch* value181 = arg2->GoalData.pSearch;
-    self->GoalData.pSearch = value181;
-    BSNavmesh* value261 = arg2->GoalData.Goal.pNavMesh;
-    self->GoalData.Goal.pNavMesh = value261;
-    const uint16_t value341 = arg2->GoalData.Goal.usTriangle;
-    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(value341));
+    self->GoalData.pSearch = arg2->GoalData.pSearch;
+    self->GoalData.Goal.pNavMesh = arg2->GoalData.Goal.pNavMesh;
+    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(arg2->GoalData.Goal.usTriangle));
     const uint32_t value421 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.x);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = value421;
     const uint32_t value481 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.y);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = value481;
     const uint32_t value541 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.z);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value541;
-    CombatTargetLocationSearch* value601 = arg2->GoalData.spTargetLocationSearch.m_pObject;
-    self->GoalData.spTargetLocationSearch.m_pObject = value601;
+    self->GoalData.spTargetLocationSearch.m_pObject = arg2->GoalData.spTargetLocationSearch.m_pObject;
     CombatTargetLocationSearch* targetLocationSearch = arg2->GoalData.spTargetLocationSearch.m_pObject;
     if (targetLocationSearch != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(targetLocationSearch)->value);
     }
     self->GoalData.spTargetLocationSearch.m_pObject = targetLocationSearch;
-    CombatNavmeshSearch* value851 = arg2->SearchData.pSearch;
-    self->SearchData.pSearch = value851;
-    CombatPathingRequest* value931 = arg2->SearchData.pRequest;
-    self->SearchData.pRequest = value931;
+    self->SearchData.pSearch = arg2->SearchData.pSearch;
+    self->SearchData.pRequest = arg2->SearchData.pRequest;
     const uint64_t value1011 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(arg2) + 0x48);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x48) = value1011;
     return reinterpret_cast<uint64_t>(self);

@@ -473,23 +473,19 @@ void ExtraDataList_GetUniqueID(char*, uint16_t*, uint32_t*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSTESObjectREFRBindings_lambda_47568879_operator_call(char* self, char* aStack)
 {
-    char* value1 = *reinterpret_cast<char**>((aStack + 0x18));
     uint16_t out1 = 0;
     uint32_t uicontainerID = 0;
-    ExtraDataList_GetUniqueID(value1, &out1, &uicontainerID);
+    ExtraDataList_GetUniqueID(*reinterpret_cast<char**>((aStack + 0x18)), &out1, &uicontainerID);
     uint16_t value3 = *reinterpret_cast<uint16_t*>(self);
-    uint16_t value4 = out1;
-    if (value4 == value3) {
+    if (out1 == value3) {
         char* value6 = *reinterpret_cast<char**>((self + 0x10));
         *value6 = 1;
     } else {
-        char* value5 = *reinterpret_cast<char**>((self + 0x8));
-        *reinterpret_cast<uint32_t*>(value5) += 1;
+        *reinterpret_cast<uint32_t*>(*reinterpret_cast<char**>((self + 0x8))) += 1;
     }
     char* value8 = *reinterpret_cast<char**>((self + 0x10));
     uint8_t value9 = *value8;
-    bool value10 = value9 == 0;
-    return value10;
+    return value9 == 0;
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_47568879_operator_call
 
@@ -8332,11 +8328,9 @@ void GameScript_mem_ObjectReference_IgnoreFriendlyHits(void* apVM, void* auiStac
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool GameScript_mem_ObjectReference_Is3DLoaded(char* apVM, char* auiStackID, layout::GameScript_RefrOrInventoryObj* apSelf)
 {
-    TESObjectREFR* value1 = apSelf->pRef;
-    if (value1 != 0) {
-        char* result3 = reinterpret_cast<char*>(value1->Get3D());
-        bool value4 = result3 != 0;
-        return value4;
+    if (apSelf->pRef != 0) {
+        char* result3 = reinterpret_cast<char*>(apSelf->pRef->Get3D());
+        return result3 != 0;
     }
     return false;
 }
@@ -8674,8 +8668,7 @@ uint32_t GameScript_mem_ObjectReference_IsQuestItem(uint64_t apVM, uint64_t auiS
     uint64_t outputValue1 = reinterpret_cast<uintptr_t>(&retVal);
     retVal = 0;
     GameScript_ReadExtraData_lambda_fc5a5468(apSelf, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint8_t value4 = retVal;
-    return static_cast<uint32_t>(value4);
+    return static_cast<uint32_t>(retVal);
 }
 
 // @f4 0x141408f80  game/script/bindings/BGSTESObjectREFRBindings.cpp:6368
@@ -10954,7 +10947,6 @@ unsigned char SetScaleFunctor::LoadImpl(BSStorage* aStorage, void* apArg3, void*
     IVirtualMachine* value9;
     void* value6;
     void* value7;
-    void* result3;
     unsigned char result = GameScript_LoadObjectReferenceHandle(aStorage, &m10, arDataValid);
     unsigned char value5;
     if (result != 0)
@@ -10991,7 +10983,7 @@ unsigned char SetScaleFunctor::LoadImpl(BSStorage* aStorage, void* apArg3, void*
         {
             if (_InterlockedDecrement((long*)&value9->uiRefCount) == 0)
             {
-                result3 = value9->vf0(1);
+                value9->vf0(1);
             }
         }
     }
@@ -14850,8 +14842,6 @@ int BGSTESObjectREFRBindings_lambda_ca0d0b9c_operator_call(lambda_ca0d0b9c* self
     ExtraDataList* v1028;
     const lambda_77ed0261* v1029;
     __int64 ownerAsRef;
-    __int64 v1043;
-    unsigned int v1044;
     v1007 = (unsigned int)(self->usUniqueID);
     v1008 = self->aFunctor;
     v1009 = aItem->spStackData.pPtr;
@@ -14871,14 +14861,12 @@ int BGSTESObjectREFRBindings_lambda_ca0d0b9c_operator_call(lambda_ca0d0b9c* self
             v1029 = v1008->aFunctor;
             v1010 = v1011;
             ownerAsRef = ExtraDataList_GetOwnerAsRef((__int64)(v1028));
-            v1043 = (__int64)(v1029->pretVal);
-            *(__int64*)((char*)(v1043)) = ownerAsRef;
+            *(__int64*)((char*)(v1029->pretVal)) = ownerAsRef;
         }
         v1009 = v1009->spNextStack.pPtr;
         if (v1010 == (unsigned int)1) goto LocalL;
     }
-    v1044 = v1010;
-    return (int)(v1044);
+    return (int)(v1010);
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_ca0d0b9c_operator_call
 
@@ -19788,13 +19776,11 @@ void GameScript_ReadExtraData_lambda_527243cd(layout::GameScript_RefrOrInventory
 {
     layout::TESObjectREFR* value1 = reinterpret_cast<layout::TESObjectREFR*>(aObj->pRef);
     if (value1 != 0) {
-        ExtraDataList* value2 = value1->spExtraList.pPtr;
-        const uint64_t callResult1 = ExtraDataList_GetOwner(value2);
+        const uint64_t callResult1 = ExtraDataList_GetOwner(value1->spExtraList.pPtr);
         if (callResult1 != 0) {
-            const uint8_t container = *reinterpret_cast<const uint8_t*>(callResult1 + 0x1a);
-            if (container == 0x2d) {
-                const uint64_t value5 = reinterpret_cast<uint64_t>(aFunctor->pretVal);
-                *reinterpret_cast<uint64_t*>(value5) = callResult1;
+            const uint8_t value4 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x1a);
+            if (value4 == 0x2d) {
+                *reinterpret_cast<uint64_t*>(aFunctor->pretVal) = callResult1;
                 return;
             }
             return;
@@ -19829,14 +19815,14 @@ void GameScript_ReadInventoryObj_lambda_3bda610e(TESObjectREFR* arContainer, uin
         uint64_t value2;
     };
     LocalHelperState2 localState2;
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
+    const uint64_t inventoryList = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
     localState1.value1 = static_cast<uint16_t>(usUniqueID);
     localState1.value2 = aFunctor;
-    if (value1 != 0) {
-        const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
-        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4843f1a1(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState1));
-        if (value1 + 0x78 != 0) {
-            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
+    if (inventoryList != 0) {
+        const uint64_t callResult1 = BSReadWriteLock_LockForRead(inventoryList + 0x78);
+        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4843f1a1(inventoryList + 0x58, reinterpret_cast<uintptr_t>(&localState1));
+        if (inventoryList + 0x78 != 0) {
+            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(inventoryList + 0x78);
             return;
         }
         return;
@@ -19873,14 +19859,14 @@ void GameScript_ReadInventoryObj_lambda_3df06eb0(TESObjectREFR* arContainer, uin
         uint64_t value2;
     };
     LocalHelperState2 localState2;
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
+    const uint64_t inventoryList = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
     localState1.value1 = static_cast<uint16_t>(usUniqueID);
     localState1.value2 = aFunctor;
-    if (value1 != 0) {
-        const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
-        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4856fa62(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState1));
-        if (value1 + 0x78 != 0) {
-            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
+    if (inventoryList != 0) {
+        const uint64_t callResult1 = BSReadWriteLock_LockForRead(inventoryList + 0x78);
+        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4856fa62(inventoryList + 0x58, reinterpret_cast<uintptr_t>(&localState1));
+        if (inventoryList + 0x78 != 0) {
+            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(inventoryList + 0x78);
             return;
         }
         return;
@@ -19917,14 +19903,14 @@ void GameScript_ReadInventoryObj_lambda_15176b79(TESObjectREFR* arContainer, uin
         uint64_t value2;
     };
     LocalHelperState2 localState2;
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
+    const uint64_t inventoryList = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
     localState1.value1 = static_cast<uint16_t>(usUniqueID);
     localState1.value2 = aFunctor;
-    if (value1 != 0) {
-        const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
-        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_356215e0(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState1));
-        if (value1 + 0x78 != 0) {
-            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
+    if (inventoryList != 0) {
+        const uint64_t callResult1 = BSReadWriteLock_LockForRead(inventoryList + 0x78);
+        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_356215e0(inventoryList + 0x58, reinterpret_cast<uintptr_t>(&localState1));
+        if (inventoryList + 0x78 != 0) {
+            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(inventoryList + 0x78);
             return;
         }
         return;
@@ -19961,14 +19947,14 @@ void GameScript_ReadInventoryObj_lambda_383d2147(TESObjectREFR* arContainer, uin
         uint64_t value2;
     };
     LocalHelperState2 localState2;
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
+    const uint64_t inventoryList = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
     localState1.value1 = static_cast<uint16_t>(usUniqueID);
     localState1.value2 = aFunctor;
-    if (value1 != 0) {
-        const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
-        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ca0d0b9c(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState1));
-        if (value1 + 0x78 != 0) {
-            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
+    if (inventoryList != 0) {
+        const uint64_t callResult1 = BSReadWriteLock_LockForRead(inventoryList + 0x78);
+        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ca0d0b9c(inventoryList + 0x58, reinterpret_cast<uintptr_t>(&localState1));
+        if (inventoryList + 0x78 != 0) {
+            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(inventoryList + 0x78);
             return;
         }
         return;

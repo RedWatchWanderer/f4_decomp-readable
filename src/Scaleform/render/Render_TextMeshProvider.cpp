@@ -846,16 +846,13 @@ uint64_t Scaleform_Render_Fence_Release(layout::Render_Fence*);
 
 layout::Ptr_Fence* Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider(layout::Ptr_Fence* self, layout::Ptr_Fence* src)
 {
-    layout::Render_Fence* value101 = src->pObject;
-    if (value101 != 0) {
-        value101->RefCount = (value101->RefCount + 1);
+    if (src->pObject != 0) {
+        src->pObject->RefCount = (src->pObject->RefCount + 1);
     }
-    layout::Render_Fence* value281 = self->pObject;
-    if (value281 != 0) {
-        Scaleform_Render_Fence_Release(value281);
+    if (self->pObject != 0) {
+        Scaleform_Render_Fence_Release(self->pObject);
     }
-    layout::Render_Fence* value411 = src->pObject;
-    self->pObject = value411;
+    self->pObject = src->pObject;
     return self;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider

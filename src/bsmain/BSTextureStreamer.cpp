@@ -10369,8 +10369,7 @@ void BSTextureStreamer_LocalHeap_InsertFreeBlock(LocalHeap* self, FreeBlock* apF
         return;
     }
     apFreeBlock->pRightSibling = reinterpret_cast<FreeBlock*>(value3);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3 + 0x28);
-    apFreeBlock->pLeftSibling = reinterpret_cast<FreeBlock*>(value5);
+    apFreeBlock->pLeftSibling = reinterpret_cast<FreeBlock*>(*reinterpret_cast<const uint64_t*>(value3 + 0x28));
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value3 + 0x28);
     *reinterpret_cast<uint64_t*>(value7 + 0x30) = reinterpret_cast<uint64_t>(apFreeBlock);
     *reinterpret_cast<uint64_t*>(value3 + 0x28) = reinterpret_cast<uint64_t>(apFreeBlock);
@@ -10485,11 +10484,10 @@ uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t, unsigned __int
 
 uint64_t BSBTreeFile_BPTree_NewPage_BSTextureStreamer(uint64_t self, uint64_t arResult, unsigned __int64& aruiPageIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t fPol = *reinterpret_cast<const uint64_t*>(self);
     uint64_t    outputValue1 = 0;
-    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
-    const uint64_t value4 = outputValue1;
-    *reinterpret_cast<uint64_t*>(arResult) = value4;
+    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(fPol, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
+    *reinterpret_cast<uint64_t*>(arResult) = outputValue1;
     return callResult1;
 }
 }   // namespace ns_BSBTreeFile_BPTree_NewPage_BSTextureStreamer
@@ -10559,8 +10557,7 @@ void BSBTreeFile_BPTree_NewRoot_BSTextureStreamer(BSBTreeFile_BPTree* apThis, ID
 	{
 	root->u0 = arKey->uiFile;
 	root->u4 = arKey->uiExt;
-	unsigned int v3 = arKey->uiDir;
-	root->u8 = v3;
+	root->u8 = arKey->uiDir;
 	}
 	root->u990 = v2;
 	root->u998 = auiRight;
@@ -11368,7 +11365,6 @@ void BSBTreeFile_PageBasics_BSResource_ID_4096_RemoveAt(Object* apNode, unsigned
 {
 	unsigned int uinewActive = apNode->uffc - 1;
 	unsigned __int64 shiftLeft = BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftLeft(apNode, auiPos - 1, uinewActive);
-	unsigned __int64 v1 = shiftLeft;
 	apNode->uffc = uinewActive;
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_RemoveAt

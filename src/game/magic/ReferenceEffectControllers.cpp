@@ -1146,16 +1146,12 @@ float ActiveEffectReferenceEffectController_GetScale(const ActiveEffectReference
         const uint64_t callResult1 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(effect));
         const uint64_t callResult2 = EffectSetting_IsHitEffectArtScaleOverridden(callResult1);
         if (static_cast<uint8_t>(callResult2) == 0) {
-            const uint64_t value5 = reinterpret_cast<uint64_t>(self->pEffect);
-            layout::EffectSetting* callResult3 = ActiveEffect_QEffectSetting(value5);
-            const float value7 = callResult3->data.fDualCastScale;
-            return value7;
+            layout::EffectSetting* callResult3 = ActiveEffect_QEffectSetting(reinterpret_cast<uint64_t>(self->pEffect));
+            return callResult3->data.fDualCastScale;
         }
-        const float value5 = 1.0f;
-        return value5;
+        return 1.0f;
     }
-    const float value3 = 1.0f;
-    return value3;
+    return 1.0f;
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetScale
 
@@ -1461,9 +1457,8 @@ void ActiveEffectReferenceEffectController_RemoveHitEffect(ActiveEffectReference
 {
     layout::ActiveEffect* effect = reinterpret_cast<layout::ActiveEffect*>(self->pEffect);
     uint64_t out1 = apHitEffect;
-    layout::BSSimpleList_ReferenceEffect* value2 = effect->pHitEffects;
-    if (value2 != 0) {
-        BSSimpleList_ReferenceEffect_Remove(value2, &out1, 0, 0);
+    if (effect->pHitEffects != 0) {
+        BSSimpleList_ReferenceEffect_Remove(effect->pHitEffects, &out1, 0, 0);
     }
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_RemoveHitEffect

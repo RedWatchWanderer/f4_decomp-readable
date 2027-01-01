@@ -763,12 +763,9 @@ __int64 Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash(__int64);
 __int64 Scaleform_HashSetBase_findIndex_ParagraphFormat(__int64 self, __int64 key)
 {
     __int64 table;
-    __int64 v1005;
     __int64 v1007;
     __int64 v1023;
     __int64 v1024;
-    __int64 v1025;
-    __int64 v1026;
     __int64 v1027;
     __int64 v1028;
     __int64 v1029;
@@ -778,16 +775,13 @@ __int64 Scaleform_HashSetBase_findIndex_ParagraphFormat(__int64 self, __int64 ke
     __int64 t11;
     table = *(__int64*)((char*)(self));
     if (table == (__int64)0) {
-        v1005 = (__int64)(-1);
-        return v1005;
+        return (__int64)(-1);
     }
     v1007 = *(__int64*)((char*)(key));
     v1023 = Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash(v1007) & *(__int64*)((char*)(table) + 8);
     v1024 = v1023;
-    v1025 = v1023 + (__int64)1;
-    t3 = v1025 << 1;
-    v1026 = v1023 + t3;
-    t4 = v1026 << 3;
+    t3 = (v1023 + (__int64)1) << 1;
+    t4 = (v1023 + t3) << 3;
     v1027 = table + t4;
     if (*(__int64*)((char*)(v1027)) != (__int64)(-2) && *(__int64*)((char*)(v1027) + 8) == v1023) {
         for (;;) {

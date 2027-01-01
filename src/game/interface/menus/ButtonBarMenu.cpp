@@ -143,16 +143,12 @@ void ButtonHintData::ReadValues()
 {
 	unsigned __int64 memberString = BSGFxObject_GetMemberString(this, "ButtonText");
 	unsigned __int64 r1 = BSFixedStringCS_operator_shl(&ButtonText, memberString);
-	unsigned __int64 v0 = r1;
 	unsigned char memberBool = BSGFxObject_GetMemberBool(this, "ButtonDisabled");
 	bButtonDisabled = memberBool;
-	unsigned __int64 v1 = memberBool;
 	unsigned char memberBool2 = BSGFxObject_GetMemberBool(this, "SecondaryButtonDisabled");
 	bSecondaryButtonDisabled = memberBool2;
-	unsigned __int64 v2 = memberBool2;
 	unsigned char memberBool3 = BSGFxObject_GetMemberBool(this, "ButtonVisible");
 	bButtonVisible = memberBool3;
-	unsigned __int64 v3 = memberBool3;
 	unsigned char memberBool4 = BSGFxObject_GetMemberBool(this, "ButtonFlashing");
 	unsigned __int64 v4 = memberBool4;
 	bButtonFlashing = (unsigned char)v4;
@@ -750,18 +746,14 @@ void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
     };
     LocalHelperState1 localState1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe8);
-    const float value2 = 1.0f;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arSourceButtonBar + 0xa8);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x90);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(value4, value3, value2);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(value4, *reinterpret_cast<const uint32_t*>(arSourceButtonBar + 0xa8), 1.0f);
     ButtonHintDataVector_SetSourceButtons(value1, arSourceButtonBar + 0xb0);
     localState1.value1 = 0;
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
-    localState1.value2 = value8;
+    localState1.value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value1 + 0x10);
     localState1.value3 = value10;
-    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
-    localState1.value4 = value12;
+    localState1.value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
     const uint32_t value14 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
     if ((static_cast<uint8_t>((value14 >> 6)) & 1) == 0) {
         const uint64_t value15 = *reinterpret_cast<const uint64_t*>(self + 0x90);
@@ -786,9 +778,8 @@ void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
     if ((static_cast<uint8_t>((value20 >> 6)) & 1) == 0) {
         return;
     }
-    const uint64_t value33 = localState1.value3;
     const uint64_t value13 = localState1.value1;
-    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value13, reinterpret_cast<uintptr_t>(&localState1), value33);
+    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value13, reinterpret_cast<uintptr_t>(&localState1), localState1.value3);
 }
 
 // @f4 0x140b05ed0  game/interface/menus/ButtonBarMenu.cpp:102

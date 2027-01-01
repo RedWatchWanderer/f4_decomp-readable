@@ -2108,12 +2108,11 @@ unsigned char BSPathingSolution_ComputeLocationFromParameter(BSPathingSolution*,
 
 unsigned char CombatPathingSolution::CalculateLocation(float afPosition, NiPoint3A& arLocation)
 {
-	BSPathingSolution* v0 = spPath;
-	if (v0)
+	if (spPath)
 	{
-	if (v0->CurrentPathingNodes_iSize >= 2)
+	if (spPath->CurrentPathingNodes_iSize >= 2)
 	{
-	unsigned char computeLocationFromParameter = BSPathingSolution_ComputeLocationFromParameter(v0, afPosition, arLocation);
+	unsigned char computeLocationFromParameter = BSPathingSolution_ComputeLocationFromParameter(spPath, afPosition, arLocation);
 	unsigned __int64 v1 = computeLocationFromParameter;
 	if ((unsigned char)v1)
 	{

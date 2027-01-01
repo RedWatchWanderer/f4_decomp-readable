@@ -4676,8 +4676,7 @@ void BGSPackageDataBasicTemplate_Copy_IAITarget(uint64_t self, uint64_t apSource
     if (pvalidSource == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x18);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = value2;
+    *reinterpret_cast<uint32_t*>(self + 0x10) = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x18);
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Copy_IAITarget
 
@@ -4696,8 +4695,7 @@ void BGSPackageDataBasicTemplate_Copy_int(BGSPackageDataBasicTemplate* self, uin
     if (pvalidSource == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x10);
-    self->Data = value2;
+    self->Data = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x10);
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Copy_int
 
@@ -4714,8 +4712,7 @@ void BGSPackageDataBasicTemplate_Copy_float(uint64_t self, uint64_t apSource)
     if (pvalidSource == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x10);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = value2;
+    *reinterpret_cast<uint32_t*>(self + 0x10) = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x10);
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Copy_float
 

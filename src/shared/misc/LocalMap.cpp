@@ -1561,7 +1561,6 @@ void ScopedCull_dtor(ScopedCull* self)
         self->spObject.m_pObject = nullptr;
         const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
         if (atomicValue461 == 0) {
-            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value291);
             reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
         }
     }
@@ -1569,7 +1568,6 @@ void ScopedCull_dtor(ScopedCull* self)
     if (value581 != 0) {
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value581)->value));
         if (atomicValue671 == 0) {
-            const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value581);
             reinterpret_cast<DispatchInterface_4c*>(value581)->DeleteThis();
         }
     }

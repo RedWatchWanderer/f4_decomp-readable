@@ -898,8 +898,7 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 
 void BoundAnimationData_AttachToSingleton(BoundAnimationData* self)
 {
-    const uint8_t value1 = self->bBindingsAddedToSingleton;
-    if (value1 != 0) {
+    if (self->bBindingsAddedToSingleton != 0) {
         return;
     }
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
@@ -4237,8 +4236,7 @@ uint64_t BSFixedString_ctor_2();
 uint64_t BSTScatterTableDefaultKVStorage_BSFixedString_BSTTuple_float_bool_ctor(uint64_t self, uint64_t aKey, uint64_t aValue)
 {
     BSFixedString_ctor_2();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(aValue);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value2;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = *reinterpret_cast<const uint32_t*>(aValue);
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(aValue + 0x4);
     *reinterpret_cast<uint8_t*>(self + 0xc) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
     return self;
@@ -5115,8 +5113,7 @@ uint64_t SubgraphAndOffsetDBData_dtor(SubgraphAndOffsetDBData* self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(SubgraphAndOffsetDBData_vftable);
     const uint64_t value191 = BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
     if (value191 != 0) {
-        const uint64_t value311 = self->IdentifierForData.ulIdentifier;
-        if (value311 != 0) {
+        if (self->IdentifierForData.ulIdentifier != 0) {
             AnimationClipDataSingleton_RemoveSubgraphAndOffsetData(value191, reinterpret_cast<uint64_t>(&self->IdentifierForData));
         }
     }
@@ -6977,64 +6974,45 @@ void BSCRC32_GenerateCRC_uint64(__int64, __int64, int);
 void init_registerASubgraphAndOffsetDBData(void)
 {
     {
-        __int64 v1003;
         __int64 v_lh2;
         __int64 bSAnimationDBData;
-        __int64 v1017;
-        __int64 v1018;
-        unsigned int v1019;
         __int64 v1020;
         unsigned int v1034;
         int v_lh1;
         __int64 v1035;
         __int64 v1036;
         __int64 v1037;
-        unsigned int v1038;
         __int64 v1039;
-        __int64 v1040;
         unsigned char bShkbHkxDB;
-        __int64 v1054;
         __int64 v1068;
         __int64 v1069;
         __int64 v1070;
         __int64 v1071;
-        unsigned int v1072;
-        __int64 v1073;
         unsigned char bShkbHkxDB2;
         char v_lh0;
-        v1003 = (__int64)registerASubgraphAndOffsetDBData;
-        v_lh2 = v1003;
+        v_lh2 = (__int64)registerASubgraphAndOffsetDBData;
         bSAnimationDBData = BSTSingletonImplicit_QInstance_BSAnimationDBData();
-        v1017 = *(__int64*)SubgraphClipDataDBDataNameSC;
-        v1018 = (__int64)&v_lh1;
-        v1019 = (unsigned int)0;
         v1020 = bSAnimationDBData + (__int64)8;
-        BSCRC32_GenerateCRC_uint64(v1018, v1017, (int)(v1019));
+        BSCRC32_GenerateCRC_uint64((__int64)&v_lh1, *(__int64*)SubgraphClipDataDBDataNameSC, (int)(0));
         v1034 = (unsigned int)(v_lh1);
         v1035 = *(__int64*)((char*)(v1020) + 792);
         v1036 = (__int64)&v_lh0;
         v1037 = (__int64)SubgraphClipDataDBDataNameSC;
-        v1038 = v1034;
         v1039 = (__int64)&v_lh2;
-        v1040 = v1020;
-        bShkbHkxDB = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(v1040, v1035, (int)(v1038), v1037, v1039, v1036);
+        bShkbHkxDB = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(v1020, v1035, (int)(v1034), v1037, v1039, v1036);
         if (bShkbHkxDB == (unsigned char)0) {
             do {
-                v1054 = v1020;
-                BSTScatterTableBase_Rehash_BSAnimationDBData(v1054);
+                BSTScatterTableBase_Rehash_BSAnimationDBData(v1020);
                 v1068 = *(__int64*)((char*)(v1020) + 792);
                 v1069 = (__int64)&v_lh0;
                 v1070 = (__int64)&v_lh2;
                 v1071 = (__int64)SubgraphClipDataDBDataNameSC;
-                v1072 = v1034;
-                v1073 = v1020;
-                bShkbHkxDB2 = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(v1073, v1068, (int)(v1072), v1071, v1070, v1069);
+                bShkbHkxDB2 = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(v1020, v1068, (int)(v1034), v1071, v1070, v1069);
             } while (bShkbHkxDB2 == (unsigned char)0);
         }
     }
-    __int64 v1087 = (__int64)AutoRegisterCreator_vftable_SubgraphAndOffsetDBData;
     __int64 v1088 = (__int64)atexit_registerASubgraphAndOffsetDBData;
-    *(__int64*)registerASubgraphAndOffsetDBData = v1087;
+    *(__int64*)registerASubgraphAndOffsetDBData = (__int64)AutoRegisterCreator_vftable_SubgraphAndOffsetDBData;
     atexit((void (*)())v1088);
 }
 }   // namespace ns_init_registerASubgraphAndOffsetDBData

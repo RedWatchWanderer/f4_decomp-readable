@@ -1918,19 +1918,14 @@ struct GlyphTextureMapper {
 
 uint64_t Scaleform_Render_GlyphTextureMapper_dtor(const GlyphTextureMapper* typed1)
 {
-    const uint64_t value91 = typed1->pFill;
-    if (value91 != 0) {
-        Scaleform_RefCountNTSImpl_Release(value91);
+    if (typed1->pFill != 0) {
+        Scaleform_RefCountNTSImpl_Release(typed1->pFill);
     }
-    const uint64_t value231 = typed1->pTexImg;
-    if (value231 != 0) {
-        const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value231);
-        reinterpret_cast<RefCountVImpl*>(value231)->Release();
+    if (typed1->pTexImg != 0) {
+        reinterpret_cast<RefCountVImpl*>(typed1->pTexImg)->Release();
     }
-    const uint64_t value381 = typed1->pRawImg;
-    if (value381 != 0) {
-        const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
-        reinterpret_cast<DispatchInterface_32*>(value381)->Release();
+    if (typed1->pRawImg != 0) {
+        reinterpret_cast<DispatchInterface_32*>(typed1->pRawImg)->Release();
     }
     const uint64_t callResult571 = Scaleform_Render_ImageData_freePlanes(reinterpret_cast<uintptr_t>(typed1) + 0x20);
     const uint64_t oldPalette = typed1->Data_pPalette;
@@ -1941,9 +1936,7 @@ uint64_t Scaleform_Render_GlyphTextureMapper_dtor(const GlyphTextureMapper* type
         if (atomicValue711 != 0) {
             return callResult571;
         } else {
-            const uint64_t value761 = Scaleform_Memory_pGlobalHeap;
-            const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value761);
-            return reinterpret_cast<MemoryHeap*>(value761)->Free(oldPalette);
+            return reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(oldPalette);
         }
     }
 }

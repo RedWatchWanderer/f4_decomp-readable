@@ -4819,8 +4819,7 @@ extern unsigned char Script_ModifyFaceGen_ReplaceHeadTask_vftable[];
 
 uint64_t Script_ModifyFaceGen_ReplaceHeadTask_ctor(uint64_t self, uint64_t apNPC, layout::BSPointerHandle_TESObjectREFR* ahActor, uint64_t abChargen)
 {
-    const uint32_t value1 = ahActor->iBits;
-    uint32_t outputValue1 = value1;
+    uint32_t outputValue1 = ahActor->iBits;
     BSFaceGenPendingHeadData_ctor(self, apNPC, reinterpret_cast<uintptr_t>(&outputValue1), abChargen, 1, static_cast<uint8_t>(0), IO_TASK_PRIORITY_CRITICAL, static_cast<uint64_t>(0));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Script_ModifyFaceGen_ReplaceHeadTask_vftable);
     return self;
@@ -7279,8 +7278,7 @@ int TESScriptFunctions_Console_lambda_a979ecb3_operator_call(Object* apArg1, voi
     if (apArg1->bfilteringForVariables->m0 != 0)
     {
         void* result = BSFixedString_QString(apArg1->asVarMatchPattern);
-        void* result2 = BSFixedString_QString(asVarName);
-        unsigned char result3 = WildCard_Match(result2, result, 0);
+        unsigned char result3 = WildCard_Match(BSFixedString_QString(asVarName), result, 0);
         if (0 == result3)
         {
             return BSContainer::Continue;
@@ -7308,8 +7306,7 @@ int TESScriptFunctions_Console_lambda_a979ecb3_operator_call(Object* apArg1, voi
     auto t2 = apArg1->ptype->pPtr;
     unsigned char result9 = PrintPapyrusVariableToConsole(apArg1->spobj, apArg1->ptype, (BSScript_ObjectTypeInfo_GetVariableIndex(t2, asVarName)), asVarName, (apArg1->apVM));
     auto t1 = result9 == 0 && apArg1->bprintedVars->m0 == 0 ? 0 : 1;
-    int32_t value17 = t1;
-    apArg1->bprintedVars->m0 = value17;
+    apArg1->bprintedVars->m0 = t1;
     return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_a979ecb3_operator_call
@@ -7551,8 +7548,7 @@ int TESScriptFunctions_Console_lambda_b549ae88_operator_call(Object* apArg1, voi
     if (apArg1->bfilteringForVariables->m0 != 0)
     {
         void* result = BSFixedString_QString(apArg1->asVarMatchPattern);
-        void* result2 = BSFixedString_QString(asVarName);
-        unsigned char result3 = WildCard_Match(result2, result, 0);
+        unsigned char result3 = WildCard_Match(BSFixedString_QString(asVarName), result, 0);
         if (0 == result3)
         {
             return BSContainer::Continue;
@@ -7580,8 +7576,7 @@ int TESScriptFunctions_Console_lambda_b549ae88_operator_call(Object* apArg1, voi
     auto t2 = apArg1->ptype->pPtr;
     unsigned char result9 = PrintPapyrusVariableToConsole(apArg1->spobj, apArg1->ptype, (BSScript_ObjectTypeInfo_GetVariableIndex(t2, asVarName)), asVarName, (apArg1->apVM));
     auto t1 = result9 == 0 && apArg1->bprintedVars->m0 == 0 ? 0 : 1;
-    int32_t value17 = t1;
-    apArg1->bprintedVars->m0 = value17;
+    apArg1->bprintedVars->m0 = t1;
     return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_b549ae88_operator_call
@@ -11734,17 +11729,13 @@ int TESContainer_ForEachContainerObject_lambda_bbe79b56(TESContainer* self, lamb
 {
     struct { __int64 q[4]; } lframe;
     unsigned int v1007;
-    lambda_bbe79b56* v1008;
-    TESContainer* v1009;
     unsigned int v1010;
     unsigned int v1011;
-    __int64 v1012;
     __int64 v1013;
     __int64 v1014;
     unsigned int v1015;
     layout::BGSInventoryItem* v1016;
     __int64 v1017;
-    layout::BGSInventoryItem_Stack* v1018;
     unsigned int v1019;
     const lambda_bef55f28* v1020;
     layout::BGSInventoryItem* v1021;
@@ -11755,27 +11746,23 @@ int TESContainer_ForEachContainerObject_lambda_bbe79b56(TESContainer* self, lamb
     __int64 v1025;
     unsigned int v1039;
     v1007 = (unsigned int)0;
-    v1008 = arFunc;
-    v1009 = self;
     v1010 = v1007;
     if (self->uiNumContainerObjects > v1010) {
         v1011 = v1007 + (unsigned int)1;
         do {
-            v1012 = (__int64)(v1009->pContainerObjectsA);
             v1013 = v1010;
-            v1014 = *(__int64*)((char*)(v1012) + (v1013)*8);
+            v1014 = *(__int64*)((char*)(self->pContainerObjectsA) + (v1013)*8);
             if (v1014 != (__int64)0) {
                 v1015 = (unsigned int)(*(int*)((char*)(v1014)));
-                v1016 = v1008->ritem;
+                v1016 = arFunc->ritem;
                 v1017 = *(__int64*)((char*)(v1014) + 8);
                 v1016->pObject = reinterpret_cast<TESBoundObject*>(v1017);
-                v1018 = v1016->spStackData.pPtr;
-                if (v1018 != (__int64)0) {
+                if (v1016->spStackData.pPtr != (__int64)0) {
                     v1019 = (v1015 < v1011) ? v1011 : v1015;
-                    v1018->uiCount = (int)(v1019);
+                    v1016->spStackData.pPtr->uiCount = (int)(v1019);
                 }
-                v1020 = v1008->arFunctor;
-                v1021 = v1008->ritem;
+                v1020 = arFunc->arFunctor;
+                v1021 = arFunc->ritem;
                 v_lh0 = (int)(v1007);
                 v1022 = v1020->spplacedref;
                 v1023 = (__int64)(v1020->pactor);
@@ -11788,7 +11775,7 @@ int TESContainer_ForEachContainerObject_lambda_bbe79b56(TESContainer* self, lamb
                 BGSInventoryItem_ForEachStack_lambda_37053430((__int64)(v1021), v1025, (int)(v1013));
             }
             v1010 = v1010 + (unsigned int)1;
-        } while (v1010 < v1009->uiNumContainerObjects);
+        } while (v1010 < self->uiNumContainerObjects);
         v1039 = v1011;
     } else {
         v1039 = (unsigned int)(1);

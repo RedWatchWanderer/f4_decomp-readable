@@ -31,8 +31,7 @@ extern uint64_t NiAnimationKey_ms_inserts_14;
 
 uint32_t NiBezRotKey_RegisterLoader()
 {
-    const uint8_t value1 = bRegistered_NiBezRotKey;
-    if (value1 != 0) {
+    if (bRegistered_NiBezRotKey != 0) {
         return 0;
     }
     bRegistered_NiBezRotKey = 1;

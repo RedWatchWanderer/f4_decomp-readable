@@ -725,10 +725,8 @@ uint32_t BGSDestructibleObjectForm_GetObjectHealth()
 {
     BGSDestructibleObjectForm* pdestruct = BGSDestructibleObjectForm_GetDestructionForm();
     if (pdestruct != 0) {
-        DestructibleObjectData* value2 = pdestruct->pData;
-        if (value2 != 0) {
-            const uint32_t value3 = value2->iHealth;
-            return value3;
+        if (pdestruct->pData != 0) {
+            return pdestruct->pData->iHealth;
         }
         return 0;
     }
@@ -1416,8 +1414,7 @@ void BGSDestructibleObjectForm::PreloadReplacementModels(TESBoundObject* apObjec
             Object3* value5 = (Object3*)memory;
             if (memory != 0)
             {
-                Object3* result4 = QueuedFile_ctor(memory, 0 + 5, 0, 1);
-                value5 = result4;
+                value5 = QueuedFile_ctor(memory, 0 + 5, 0, 1);
             }
             if ((void*)pData->spPreloadedReplacementModels != value5)
             {

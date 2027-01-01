@@ -325,9 +325,7 @@ float MagicFormulas_CalcAccumulatingModifierEffectRate(uint64_t arActorValue, fl
     const uint64_t callResult1 = BSTSingletonImplicit_ActorValue_QInstance();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x270);
     if (arActorValue == value3) {
-        const float value4 = fMagicWardPowerMaxMult_uValue_str;
-        const float value5 = fMagicWardPowerMaxBase_uValue_str;
-        return (((value4 * afSkillLevel) + value5) * afMaximum);
+        return (((fMagicWardPowerMaxMult_uValue_str * afSkillLevel) + fMagicWardPowerMaxBase_uValue_str) * afMaximum);
     }
     return value1;
 }
@@ -440,12 +438,10 @@ extern uint64_t pPlayer;
 
 uint32_t MagicFormulas::CalcMaxPlayerRunes()
 {
-    const uint32_t value1 = iMaxPlayerRunes_uValue_str;
     const uint64_t player = pPlayer;
-    uint32_t outputValue1 = value1;
+    uint32_t outputValue1 = iMaxPlayerRunes_uValue_str;
     BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MODIFY_MAX_PLACEABLE_MINES, player, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value5 = outputValue1;
-    return value5;
+    return outputValue1;
 }
 
 

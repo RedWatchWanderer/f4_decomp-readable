@@ -6639,7 +6639,6 @@ void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, void*, void*, Object2*);
 
 void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_GetDynamicProperty(Dictionary* apArg1, int ind, void* value, Tag)
 {
-    void* value2;
     void* value3 = value;
     __int64 cur;
     Object4* cur2;
@@ -6647,10 +6646,9 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_GetDynamicProperty(Dictiona
     Object2* value7 = 0;
     if (sub->m0 != 0)
     {
-        value2 = &sub->m0->m10;
         value3 = sub->m0->m8;
         cur = 0;
-        cur2 = (Object4*)value2;
+        cur2 = (Object4*)&sub->m0->m10;
         do
         {
             if ((unsigned __int64)cur2->m0 != -2)

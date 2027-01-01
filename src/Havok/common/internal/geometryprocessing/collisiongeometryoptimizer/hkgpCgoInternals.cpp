@@ -2471,7 +2471,6 @@ void hkSortedTree_remove_hkgpCgoInternal(hkSortedTree* apArg1, int nodeIndex)
 {
     hkSortedTree_removeNode_hkgpCgoInternal(apArg1, nodeIndex);
     (*(int*)((uint8_t*)apArg1->m_nodes_m_data + (3 * (__int64)nodeIndex) * 8 + 0x10)) = apArg1->m_free;
-    int value2 = apArg1->m_free;
     apArg1->m_free = nodeIndex;
     --apArg1->m_size;
 }

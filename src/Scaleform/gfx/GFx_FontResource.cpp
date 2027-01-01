@@ -4929,9 +4929,7 @@ uint64_t Scaleform_GFx_CompactedFont_dtor_ArrayUnsafeLH_POD(uint64_t self)
 {
     const uint64_t oldName = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (oldName != 0) {
-        const uint64_t value181 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value251 = *reinterpret_cast<const uint64_t*>(value181);
-        reinterpret_cast<MemoryHeap*>(value181)->Free(oldName);
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(oldName);
     }
     return Scaleform_RefCountNTSImplCore_dtor(self);
 }
@@ -6368,9 +6366,8 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 void* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_scalar_deleting_dtor(layout::Ptr_ShapeDataBase* arg1, uint32_t arg2)
 {
-    layout::ShapeDataBase* value131 = arg1->pObject;
-    if (value131 != 0) {
-        Scaleform_RefCountImpl_Release(reinterpret_cast<uint64_t>(value131));
+    if (arg1->pObject != 0) {
+        Scaleform_RefCountImpl_Release(reinterpret_cast<uint64_t>(arg1->pObject));
     }
     if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         operator_delete_BGSAIWorldLocation(arg1);
@@ -7041,13 +7038,10 @@ void Scaleform_GFx_TextureGlyphData_AddTexture_ResourceHandle(uint64_t self, uin
     LocalHelperState2 localState2;
     pres.value1 = 0;
     pres.value2 = static_cast<uint64_t>(0);
-    const uint32_t value351 = rh->HType;
-    if (value351 == 0) {
-        const uint64_t value401 = rh->pResource;
-        if (value401 != 0) {
-            Scaleform_GFx_Resource_AddRef(value401);
-            const uint32_t value12 = pres.value1;
-            if (value12 == 0) {
+    if (rh->HType == 0) {
+        if (rh->pResource != 0) {
+            Scaleform_GFx_Resource_AddRef(rh->pResource);
+            if (pres.value1 == 0) {
                 const uint64_t value22 = pres.value2;
                 if (value22 != 0) {
                     Scaleform_GFx_Resource_Release(value22);
@@ -7055,15 +7049,12 @@ void Scaleform_GFx_TextureGlyphData_AddTexture_ResourceHandle(uint64_t self, uin
             }
         }
     }
-    const uint32_t value761 = rh->HType;
-    pres.value1 = value761;
-    const uint64_t value911 = rh->pResource;
-    pres.value2 = value911;
+    pres.value1 = rh->HType;
+    pres.value2 = rh->pResource;
     localState2.value1 = textureId;
     localState2.value2 = reinterpret_cast<uintptr_t>(&pres);
     Scaleform_HashSetBase_Set_ResourcePtr(self + 0x38, self + 0x38, reinterpret_cast<uintptr_t>(&localState2));
-    const uint32_t value13 = pres.value1;
-    if (value13 != 0) {
+    if (pres.value1 != 0) {
         return;
     } else {
         const uint64_t value23 = pres.value2;

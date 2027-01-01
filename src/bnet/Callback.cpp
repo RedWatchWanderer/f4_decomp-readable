@@ -1691,9 +1691,8 @@ void bnet_Callback_SetData_UgcContent_25(ExchangeState* state, ExchangeOther* ot
 {
     state->flag10 = 1;
 
-    void* temp20 = (&other->deleter08)[0];
     void* __restrict old20 = (&state->value20)[0];
-    (&state->value20)[0] = temp20;
+    (&state->value20)[0] = (&other->deleter08)[0];
     (&other->deleter08)[0] = old20;
 
     void* __restrict old18;
@@ -2823,8 +2822,7 @@ struct Arg1
 void bnet_Callback_bool_bnet_HttpResponseInfo_SetData_bool(Object* apThis, Arg1* apArg1)
 {
 	apThis->u10 = 1;
-	unsigned char v0 = apArg1->u0;
-	apThis->u11 = v0;
+	apThis->u11 = apArg1->u0;
 }
 }   // namespace ns_bnet_Callback_bool_bnet_HttpResponseInfo_SetData_bool
 
@@ -5600,9 +5598,8 @@ void bnet_Callback_SetData_CdpAuthenticationResult(ExchangeState* state, Exchang
 {
     state->flag10 = 1;
 
-    void* temp20 = (&other->deleter08)[0];
     void* __restrict old20 = (&state->value20)[0];
-    (&state->value20)[0] = temp20;
+    (&state->value20)[0] = (&other->deleter08)[0];
     (&other->deleter08)[0] = old20;
 
     void* __restrict old18;

@@ -8690,26 +8690,20 @@ struct InterlockedWord4At8 {
 
 uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement(CombatPathRequestGeneric* self, CombatPathRequestGeneric* arg2)
 {
-    CombatPathingRequest* value61 = arg2->spRequest.pPtr;
-    self->spRequest.pPtr = value61;
-    CombatPathingRequest* value151 = arg2->spRequest.pPtr;
-    if (value151 != 0) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value151)->value);
+    self->spRequest.pPtr = arg2->spRequest.pPtr;
+    if (arg2->spRequest.pPtr != 0) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg2->spRequest.pPtr)->value);
     }
-    CombatNavmeshSearch* value271 = arg2->GoalData.pSearch;
-    self->GoalData.pSearch = value271;
-    BSNavmesh* value351 = arg2->GoalData.Goal.pNavMesh;
-    self->GoalData.Goal.pNavMesh = value351;
-    const uint16_t value431 = arg2->GoalData.Goal.usTriangle;
-    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(value431));
+    self->GoalData.pSearch = arg2->GoalData.pSearch;
+    self->GoalData.Goal.pNavMesh = arg2->GoalData.Goal.pNavMesh;
+    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(arg2->GoalData.Goal.usTriangle));
     const uint32_t value511 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.x);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = value511;
     const uint32_t value571 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.y);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = value571;
     const uint32_t value631 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.z);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value631;
-    layout::CombatFlankingSearchData* value691 = arg2->GoalData.spSearchData.m_pObject;
-    self->GoalData.spSearchData.m_pObject = value691;
+    self->GoalData.spSearchData.m_pObject = arg2->GoalData.spSearchData.m_pObject;
     layout::CombatFlankingSearchData* searchData = arg2->GoalData.spSearchData.m_pObject;
     if (searchData != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(searchData)->value);
@@ -8771,33 +8765,26 @@ struct InterlockedWord4At8 {
 
 uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(CombatPathRequestGeneric* self, CombatPathRequestGeneric* arg2)
 {
-    CombatPathingRequest* value61 = arg2->spRequest.pPtr;
-    self->spRequest.pPtr = value61;
-    CombatPathingRequest* value151 = arg2->spRequest.pPtr;
-    if (value151 != 0) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value151)->value);
+    self->spRequest.pPtr = arg2->spRequest.pPtr;
+    if (arg2->spRequest.pPtr != 0) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg2->spRequest.pPtr)->value);
     }
-    CombatNavmeshSearch* value271 = arg2->GoalData.pSearch;
-    self->GoalData.pSearch = value271;
-    BSNavmesh* value351 = arg2->GoalData.Goal.pNavMesh;
-    self->GoalData.Goal.pNavMesh = value351;
-    const uint16_t value431 = arg2->GoalData.Goal.usTriangle;
-    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(value431));
+    self->GoalData.pSearch = arg2->GoalData.pSearch;
+    self->GoalData.Goal.pNavMesh = arg2->GoalData.Goal.pNavMesh;
+    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(arg2->GoalData.Goal.usTriangle));
     const uint32_t value511 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.x);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = value511;
     const uint32_t value571 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.y);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = value571;
     const uint32_t value631 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.z);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value631;
-    CombatTargetLocationSearch* value691 = arg2->GoalData.spTargetLocationSearch.m_pObject;
-    self->GoalData.spTargetLocationSearch.m_pObject = value691;
+    self->GoalData.spTargetLocationSearch.m_pObject = arg2->GoalData.spTargetLocationSearch.m_pObject;
     CombatTargetLocationSearch* targetLocationSearch = arg2->GoalData.spTargetLocationSearch.m_pObject;
     if (targetLocationSearch != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(targetLocationSearch)->value);
     }
     self->GoalData.spTargetLocationSearch.m_pObject = targetLocationSearch;
-    layout::CombatFlankingSearchData* value941 = arg2->GoalData.spSearchData.m_pObject;
-    self->GoalData.spSearchData.m_pObject = value941;
+    self->GoalData.spSearchData.m_pObject = arg2->GoalData.spSearchData.m_pObject;
     layout::CombatFlankingSearchData* searchData = arg2->GoalData.spSearchData.m_pObject;
     if (searchData != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(searchData)->value);
@@ -8827,27 +8814,19 @@ struct InterlockedWord4At8 {
 uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_4(CombatPathRequestGeneric* self, layout::CombatPathingGoalPolicyFlank* arGoalPolicy, uint64_t arSearchPolicy)
 {
     self->spRequest.pPtr = nullptr;
-    CombatNavmeshSearch* value131 = arGoalPolicy->pSearch;
-    self->GoalData.pSearch = value131;
-    BSNavmesh* value231 = arGoalPolicy->Goal.pNavMesh;
-    self->GoalData.Goal.pNavMesh = value231;
-    const uint16_t value311 = arGoalPolicy->Goal.usTriangle;
-    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(value311));
-    const uint32_t value391 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.x);
-    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = value391;
-    const uint32_t value451 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.y);
-    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = value451;
-    const uint32_t value511 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.z);
-    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value511;
-    CombatTargetLocationSearch* value571 = arGoalPolicy->spTargetLocationSearch.m_pObject;
-    self->GoalData.spTargetLocationSearch.m_pObject = value571;
+    self->GoalData.pSearch = arGoalPolicy->pSearch;
+    self->GoalData.Goal.pNavMesh = arGoalPolicy->Goal.pNavMesh;
+    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(arGoalPolicy->Goal.usTriangle));
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.x);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.y);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.z);
+    self->GoalData.spTargetLocationSearch.m_pObject = arGoalPolicy->spTargetLocationSearch.m_pObject;
     CombatTargetLocationSearch* targetLocationSearch = arGoalPolicy->spTargetLocationSearch.m_pObject;
     if (targetLocationSearch != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(targetLocationSearch)->value);
     }
     self->GoalData.spTargetLocationSearch.m_pObject = targetLocationSearch;
-    layout::CombatFlankingSearchData* value821 = arGoalPolicy->spSearchData.m_pObject;
-    self->GoalData.spSearchData.m_pObject = value821;
+    self->GoalData.spSearchData.m_pObject = arGoalPolicy->spSearchData.m_pObject;
     layout::CombatFlankingSearchData* searchData = arGoalPolicy->spSearchData.m_pObject;
     if (searchData != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(searchData)->value);
@@ -11834,27 +11813,19 @@ uint64_t CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(Comba
 {
     CombatPathingRequest_ctor();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFlank);
-    CombatNavmeshSearch* value391 = arGoalPolicy->pSearch;
-    self->GoalData.pSearch = value391;
-    BSNavmesh* value491 = arGoalPolicy->Goal.pNavMesh;
-    self->GoalData.Goal.pNavMesh = value491;
-    const uint16_t value601 = arGoalPolicy->Goal.usTriangle;
-    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(value601));
-    const uint32_t value711 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.x);
-    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = value711;
-    const uint32_t value801 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.y);
-    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = value801;
-    const uint32_t value891 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.z);
-    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value891;
-    CombatTargetLocationSearch* value981 = arGoalPolicy->spTargetLocationSearch.m_pObject;
-    self->GoalData.spTargetLocationSearch.m_pObject = value981;
+    self->GoalData.pSearch = arGoalPolicy->pSearch;
+    self->GoalData.Goal.pNavMesh = arGoalPolicy->Goal.pNavMesh;
+    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(arGoalPolicy->Goal.usTriangle));
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.x);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.y);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.z);
+    self->GoalData.spTargetLocationSearch.m_pObject = arGoalPolicy->spTargetLocationSearch.m_pObject;
     CombatTargetLocationSearch* targetLocationSearch = arGoalPolicy->spTargetLocationSearch.m_pObject;
     if (targetLocationSearch != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(targetLocationSearch)->value);
     }
     self->GoalData.spTargetLocationSearch.m_pObject = targetLocationSearch;
-    layout::CombatFlankingSearchData* value1291 = arGoalPolicy->spSearchData.m_pObject;
-    self->GoalData.spSearchData.m_pObject = value1291;
+    self->GoalData.spSearchData.m_pObject = arGoalPolicy->spSearchData.m_pObject;
     layout::CombatFlankingSearchData* searchData = arGoalPolicy->spSearchData.m_pObject;
     if (searchData != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(searchData)->value);
@@ -13014,7 +12985,6 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestG
     if (request != 0) {
         const uint32_t atomicValue461 = reinterpret_cast<std::atomic<uint32_t>*>(request + 0x8)->fetch_sub(1) - 1;
         if (atomicValue461 == 0) {
-            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(request);
             delete reinterpret_cast<CombatPathingRequest*>(request);
         }
     }
@@ -13111,7 +13081,6 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
     if (request != 0) {
         const uint32_t atomicValue461 = reinterpret_cast<std::atomic<uint32_t>*>(request + 0x8)->fetch_sub(1) - 1;
         if (atomicValue461 == 0) {
-            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(request);
             delete reinterpret_cast<CombatPathingRequest*>(request);
         }
     }

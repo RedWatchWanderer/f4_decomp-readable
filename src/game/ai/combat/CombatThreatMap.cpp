@@ -1211,7 +1211,6 @@ inline uint32_t decref_17(int64_t * v1, int64_t * v2)
 void CombatThreatMap::RemoveAllThreats()
 {
     uint8_t *self = (uint8_t *)this;
-    int64_t *v1;
     int64_t *v2;
     int v4;
 
@@ -1226,8 +1225,7 @@ void CombatThreatMap::RemoveAllThreats()
                 v3[4] = 0;
                 v3[5] = 0;
                 if (v2 != nullptr) {
-                    v1 = v2 + 1;
-                    decref_17(v1, v2);
+                    decref_17(v2 + 1, v2);
                 }
             }
             v3 += 6;

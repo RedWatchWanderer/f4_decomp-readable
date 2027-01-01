@@ -129,8 +129,7 @@ void* hknpHybridBroadPhase_buildTaskGraph(hknpHybridBroadPhase* apArg1, void* ap
         void* value4 = memory;
         if (memory != 0)
         {
-            void* result3 = hknpHybridBroadPhaseTaskContext_ctor(memory);
-            value4 = result3;
+            value4 = hknpHybridBroadPhaseTaskContext_ctor(memory);
         }
         apArg1->m_taskContext = value4;
     }

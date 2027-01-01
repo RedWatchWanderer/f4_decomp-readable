@@ -233,15 +233,15 @@ static inline void removeReferenceOf(void* p)
     }
 }
 
-class hkReferencedObject
-{
-public:
-    static void initializeLock();
-};
+}   // namespace ns_hkReferencedObject_initializeLock
 
 // src: PC_PDB_2019 0x1414ba240
 void hkReferencedObject::initializeLock()
 {
+    using namespace ns_hkReferencedObject_initializeLock;
+    using ns_hkReferencedObject_initializeLock::hkMemoryRouter;
+    using ns_hkReferencedObject_initializeLock::hkMemoryRouter_s_memoryRouter;
+    using ns_hkReferencedObject_initializeLock::hkSingleton_hkReferencedObjectLock_s_instance;
     hkMemoryRouter* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* memory = result->m_heap->blockAlloc(0x50);
     void* value5;
@@ -259,7 +259,7 @@ void hkReferencedObject::initializeLock()
     }
     hkSingleton_hkReferencedObjectLock_s_instance = value5;
 }
-}   // namespace ns_hkReferencedObject_initializeLock
+
 
 // @f4 0x1414ba2d0  Havok/common/base/object/HkReferencedObject.cpp:105
 namespace ns_hkReferencedObject_deinitializeLock {
@@ -448,13 +448,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

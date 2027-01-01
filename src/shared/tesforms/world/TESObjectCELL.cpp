@@ -3890,10 +3890,8 @@ void TESObjectCELL_GetDataXandY(uint64_t self, uint64_t arX, uint64_t arY)
     if ((value1 & 1) == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x50);
         if (value2 != 0) {
-            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2);
-            *reinterpret_cast<uint32_t*>(arX) = value3;
-            const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value2 + 0x4);
-            *reinterpret_cast<uint32_t*>(arY) = value5;
+            *reinterpret_cast<uint32_t*>(arX) = *reinterpret_cast<const uint32_t*>(value2);
+            *reinterpret_cast<uint32_t*>(arY) = *reinterpret_cast<const uint32_t*>(value2 + 0x4);
             return;
         }
         *reinterpret_cast<uint32_t*>(arX) = 0;
@@ -3980,8 +3978,7 @@ uint32_t TESObjectCELL_GetWorldXandY(uint64_t self, uint64_t arX, uint64_t arY)
     if ((value1 & 1) == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x50);
         if (value2 != 0) {
-            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x1c);
-            *reinterpret_cast<uint32_t*>(arX) = value3;
+            *reinterpret_cast<uint32_t*>(arX) = *reinterpret_cast<const uint32_t*>(value2 + 0x1c);
             const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value2 + 0x20);
             *reinterpret_cast<uint32_t*>(arY) = value5;
             return value5;
@@ -5828,47 +5825,36 @@ __int64 Actor_GetActorBase(__int64);
 
 struct Fl_32_48It { __int64* p; Fl_32_48It(__int64* q) : p(q) {} __int64& operator*() const { return *p; } Fl_32_48It& operator++() { ++p; return *this; } bool operator!=(const Fl_32_48It& o) const { return p != o.p; } }; struct Fl_32_48 { char p0[32]; __int64* data; char p1[8]; unsigned int count; bool empty() const { return count == 0; } Fl_32_48It begin() { return Fl_32_48It(empty() ? 0 : data); } Fl_32_48It end() { return Fl_32_48It(empty() ? 0 : data + count); } }; bool TESObjectCELL_GetActorInLockList(layout::TESObjectCELL* self, __int64 arActor)
 {
-    ExtraDataList* v1004;
     ;
     TESForm* lockList;
-    TESForm* v1019;
     unsigned int eformType;
-    __int64 v1021;
     __int64 actorBase;
     unsigned char v1035;
-    __int64 v1038;
     bool v1039;
     __int64 actorBase2;
     ;
     ;
-    __int64 v1055;
     ;
     ;
     ;
     ;
-    unsigned char v1066;
     bool bresult = false;
-    v1004 = self->spExtraList.pPtr;
     ;
-    lockList = ExtraDataList_GetLockList((__int64)(v1004));
-    v1019 = lockList;
+    lockList = ExtraDataList_GetLockList((__int64)(self->spExtraList.pPtr));
     if (lockList != (__int64)0) {
         eformType = (unsigned int)(lockList->cFormType);
         if (eformType == (unsigned int)45) {
-            v1021 = (arActor);
-            actorBase = Actor_GetActorBase(v1021);
-            v1035 = (unsigned char)(actorBase == reinterpret_cast<__int64>(v1019));
+            actorBase = Actor_GetActorBase((arActor));
+            v1035 = (unsigned char)(actorBase == reinterpret_cast<__int64>(lockList));
             bresult = (v1035 != 0); goto L_ret;
         }
         if (eformType == (unsigned int)94) {
-            v1038 = (arActor);
             v1039 = 0;
-            actorBase2 = Actor_GetActorBase(v1038);
+            actorBase2 = Actor_GetActorBase((arActor));
 
-            v1055 = actorBase2;
 
-            for (__int64 fl_x53 : *(Fl_32_48*)(v1019)) {
-                if (fl_x53 == v1055) {
+            for (__int64 fl_x53 : *(Fl_32_48*)(lockList)) {
+                if (fl_x53 == actorBase2) {
                 v1039 = 1; break;
                 }
             }
@@ -5876,7 +5862,6 @@ struct Fl_32_48It { __int64* p; Fl_32_48It(__int64* q) : p(q) {} __int64& operat
             bresult = v1039; goto L_ret;
         }
     }
-    v1066 = (unsigned char)0;
     L_ret:; return bresult;
 }
 }   // namespace ns_TESObjectCELL_GetActorInLockList
@@ -6598,8 +6583,7 @@ public:
 void TESObjectCELL_FreeCellHfCollision(layout::TESObjectCELL* self)
 {
     uint64_t outputValue1;
-    ExtraDataList* value41 = self->spExtraList.pPtr;
-    const uint64_t callResult81 = ExtraDataList_GetCellHfCollision(value41);
+    const uint64_t callResult81 = ExtraDataList_GetCellHfCollision(self->spExtraList.pPtr);
     if (callResult81 != 0) {
         outputValue1 = callResult81;
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult81)->value);
@@ -6608,7 +6592,6 @@ void TESObjectCELL_FreeCellHfCollision(layout::TESObjectCELL* self)
         if (value371 != 0) {
             const uint32_t atomicValue471 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value371)->value));
             if (atomicValue471 == 0) {
-                const uint64_t value531 = *reinterpret_cast<const uint64_t*>(value371);
                 reinterpret_cast<NiRefObject*>(value371)->DeleteThis();
             }
         }
@@ -20252,14 +20235,12 @@ uint32_t TESObjectCELL_lambda_9ff6a16c_operator_call(lambda_9ff6a16c* self, uint
     if (callResult1 != 0) {
         const uint8_t value3 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x158);
         if (value3 == 5) {
-            const uint64_t value4 = reinterpret_cast<uint64_t>(self->pAnimNode);
             const uint64_t value5 = reinterpret_cast<uint64_t>(self->meshcombiner);
-            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value4);
+            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self->pAnimNode);
             const uint64_t callResult2 = BSMeshCombiner_AddLODTriShape(value5, callResult1, 0, value6);
             return 0;
         }
-        const uint64_t value4 = reinterpret_cast<uint64_t>(self->pAnimNode);
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self->pAnimNode);
         const uint32_t value6 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x160);
         BSMeshCombiner* value7 = self->meshcombiner;
         const uint64_t callResult2 = BSMeshCombiner_AddTriShape(value7, callResult1, 0, 0, value6, 0, value5, static_cast<uint64_t>(0));

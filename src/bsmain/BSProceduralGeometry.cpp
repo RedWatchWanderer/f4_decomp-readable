@@ -263,8 +263,7 @@ unsigned char BSProceduralGeometry_Lightning_operator_eq_GenerationParams(Object
 	{
 	if (apThis->usNumBranches == arParam2->usNumBranches)
 	{
-	unsigned short v0 = arParam2->usNumBranchesVar;
-	if (apThis->usNumBranchesVar == v0)
+	if (apThis->usNumBranchesVar == arParam2->usNumBranchesVar)
 	{
 	return 1;
 	}

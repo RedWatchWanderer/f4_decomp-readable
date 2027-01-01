@@ -897,39 +897,18 @@ struct BSFadeNode {
 void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
 {
     __int64 v1007;
-    unsigned int v1008;
-    __int64 v1009;
-    __int64 v1023;
-    __int64 v1024;
-    unsigned char v1025;
-    __int64 v1039;
     unsigned int i;
     __int64 decalNodeBuffer;
     __int64 v1055;
     __int64 v1056;
     __int64 v1057;
     __int64 parentFadeNode;
-    __int64 v1071;
     __int64 v1072;
-    __int64 v1073;
-    __int64 v1074;
-    unsigned int v1088;
-    __int64 v1089;
-    __int64 v1103;
-    __int64 v1104;
     __int64 v1119;
     unsigned int decalNodeSize;
     __int64 v1121;
     __int64 v1122;
-    __int64 v1123;
-    __int64 v1137;
-    __int64 v1153;
-    __int64 v1154;
-    __int64 v1168;
-    __int64 v1182;
-    unsigned int v1183;
     {
-      unsigned int v1184;
       char v_lh1;
       char v_lh0;
       __int64 t11;
@@ -939,59 +918,46 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
       __int64 t29;
       int t31;
       v1007 = (unsigned int)0;
-      v1008 = (unsigned int)((unsigned char)(abSkipPermanent));
-      v1009 = self;
       *(__int64*)((char*)(self) + 4) = v1007;
       *(__int64*)((char*)(self) + 12) = v1007;
       BGSDecalManager_RemoveAllDecals();
-      if ((unsigned char)(v1008) != (unsigned char)0) {
-          v1023 = v1009 + (__int64)8600;
-          v1024 = (__int64)&v_lh1;
-          v1025 = (unsigned char)1;
-          BSTArray_ConditionalRemove_BGSDecalNode(v1023, v1024, v1025);
+      if ((unsigned char)(abSkipPermanent) != (unsigned char)0) {
+          BSTArray_ConditionalRemove_BGSDecalNode(self + (__int64)8600, (__int64)&v_lh1, (unsigned char)1);
       } else {
-          v1039 = v1009;
-          BGSDecalManager_RemoveAllPermanentDecals(v1039);
+          BGSDecalManager_RemoveAllPermanentDecals(self);
           i = (unsigned int)(v1007);
-          if ((unsigned int)*(int*)((char*)(v1009) + 8616) > (unsigned int)(v1007)) {
+          if ((unsigned int)*(int*)((char*)(self) + 8616) > (unsigned int)(v1007)) {
               do {
-                  decalNodeBuffer = *(__int64*)((char*)(v1009) + 8600);
+                  decalNodeBuffer = *(__int64*)((char*)(self) + 8600);
                   v1055 = i;
                   v1056 = *(__int64*)((char*)(decalNodeBuffer) + (v1055)*8);
                   if (v1056 != (__int64)0) {
                       v1057 = *(__int64*)((char*)(v1056) + 40);
                       if (v1057 != (__int64)0) {
                           parentFadeNode = BSFadeNode_FindParentFadeNode(v1057);
-                          v1071 = parentFadeNode;
                           if (parentFadeNode != (__int64)0) {
                               t11 = (__int64)&*(int*)((char*)(parentFadeNode) + 8);
                               t13 = (int)_InterlockedIncrement((long*)(t11));
                           }
                           v1072 = *(__int64*)((char*)(v1056) + 40);
-                          v1073 = v1056;
-                          v1074 = *(__int64*)((char*)(v1072));
-                          ((NiNode*)(v1072))->DetachChild(v1073);
-                          if (v1071 != (__int64)0) {
-                              *(__int64*)((char*)(v1071) + 264) &= (__int64)(-1073741825);
-                              v1088 = (unsigned int)(-1);
-                              v1089 = v1071;
-                              BSFadeNode_UpdateGeomArray((void*)(v1089), 0xffffffffu);
-                              t20 = (__int64)&*(int*)((char*)(v1071) + 8);
+                          ((NiNode*)(v1072))->DetachChild(v1056);
+                          if (parentFadeNode != (__int64)0) {
+                              *(__int64*)((char*)(parentFadeNode) + 264) &= (__int64)(-1073741825);
+                              BSFadeNode_UpdateGeomArray((void*)(parentFadeNode), 0xffffffffu);
+                              t20 = (__int64)&*(int*)((char*)(parentFadeNode) + 8);
                               t22 = (int)_InterlockedDecrement((long*)(t20));
                               if (t22 == 0) {
-                                  v1103 = *(__int64*)((char*)(v1071));
-                                  v1104 = v1071;
-                                  reinterpret_cast<BSFadeNode*>(v1104)->DeleteThis();
+                                  reinterpret_cast<BSFadeNode*>(parentFadeNode)->DeleteThis();
                               }
                           }
                       }
                   }
                   i = i + (unsigned int)1;
-              } while (i < (unsigned int)*(int*)((char*)(v1009) + 8616));
+              } while (i < (unsigned int)*(int*)((char*)(self) + 8616));
           }
-          v1119 = *(__int64*)((char*)(v1009) + 8600);
+          v1119 = *(__int64*)((char*)(self) + 8600);
           if (v1119 != (__int64)0) {
-              decalNodeSize = (unsigned int)(*(int*)((char*)(v1009) + 8616));
+              decalNodeSize = (unsigned int)(*(int*)((char*)(self) + 8616));
               if (decalNodeSize != (unsigned int)0) {
                   v1121 = decalNodeSize;
                   do {
@@ -1000,7 +966,6 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
                           t29 = (__int64)&*(int*)((char*)(v1122) + 8);
                           t31 = (int)_InterlockedDecrement((long*)(t29));
                           if (t31 == 0) {
-                              v1123 = *(__int64*)((char*)(v1122));
                               ((NiRefObject*)(v1122))->DeleteThis();
                           }
                       }
@@ -1008,24 +973,17 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
                       v1121 = v1121 - (__int64)1;
                   } while (v1121 != (__int64)0);
               }
-              v1137 = v1009 + (__int64)8600;
-              BSTArrayHeapAllocator_Deallocate(v1137);
-              *(int*)((char*)(v1009) + 8616) = (int)((unsigned int)(v1007));
+              BSTArrayHeapAllocator_Deallocate(self + (__int64)8600);
+              *(int*)((char*)(self) + 8616) = (int)((unsigned int)(v1007));
           }
       }
-      v1153 = (__int64)&v_lh0;
-      v1154 = v1009 + (__int64)8576;
-      BSTArray_ForEach_BGSDecalEmitter(v1154, v1153);
-      if (*(__int64*)((char*)(v1009) + 8576) != v1007) {
-          v1168 = v1009 + (__int64)8576;
-          BSTArrayHeapAllocator_Deallocate(v1168);
-          *(int*)((char*)(v1009) + 8592) = (int)((unsigned int)(v1007));
+      BSTArray_ForEach_BGSDecalEmitter(self + (__int64)8576, (__int64)&v_lh0);
+      if (*(__int64*)((char*)(self) + 8576) != v1007) {
+          BSTArrayHeapAllocator_Deallocate(self + (__int64)8576);
+          *(int*)((char*)(self) + 8592) = (int)((unsigned int)(v1007));
       }
-      v1182 = v1009 + (__int64)8688;
-      v1183 = (unsigned int)0;
-      v1184 = (unsigned int)(252);
     }
-    memset((void*)(v1009 + 8688), 0, 0xfc);
+    memset((void*)(self + 8688), 0, 0xfc);
 }
 }   // namespace ns_BGSDecalManager_RemoveAllDecals_bool
 
@@ -1362,8 +1320,7 @@ void BGSDecalManager_InitializeSkinnedDecal(uint8_t *self,uint8_t *arDecalData,u
         }
     }
     ((BGSDecalManager *)(self))->QueueSkinnedDecal((BSTempEffect *)(dATA), (BSTriShape *)(apGeom));
-    uint8_t *v1 = dATA + 8;
-    if (_InterlockedDecrement((long *)&*v1) == 0) {
+    if (_InterlockedDecrement((long *)&*(dATA + 8)) == 0) {
         (*(void (**)(uint8_t *))(*(int64_t *)dATA + 8))(dATA);
     }
 }
@@ -1567,7 +1524,6 @@ void BGSDecalManager_QueueSkinnedDecal(__int64 obj, __int64 obj2, __int64 obj3)
     __int64 value;
     __int64 segmentData;
     unsigned int triangleCount;
-    __int64 ptr5;
     __int64 ptr6;
     __int64 value3;
     __int64 ptr8;
@@ -1616,9 +1572,8 @@ void BGSDecalManager_QueueSkinnedDecal(__int64 obj, __int64 obj2, __int64 obj3)
                         segmentData = ((VObject3*)obj3)->GetSegmentData();
                         triangleCount = *(int *)&((fields::BSTriShape *)obj3)->TriangleCount;
                         if ((unsigned int)*(int*)(segmentData + 0x34) <= triangleCount) {
-                            ptr5 = locals.first;
-                            *(__int64*)ptr5;
-                            ((VObject4*)ptr5)->Initialize();
+                            *(__int64*)locals.first;
+                            ((VObject4*)locals.first)->Initialize();
                             ptr6 = obj + 128;
                             value3 = (__int64)&locals;
                             *(__int64*)ptr6;
@@ -2253,7 +2208,6 @@ void BGSDecalEmitter_dtor(BGSDecalEmitter* self)
         self->spParticleData.m_pObject = nullptr;
         const uint32_t atomicValue301 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (atomicValue301 == 0) {
-            const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
     }
@@ -2261,7 +2215,6 @@ void BGSDecalEmitter_dtor(BGSDecalEmitter* self)
     if (value421 != 0) {
         const uint32_t atomicValue511 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value));
         if (atomicValue511 == 0) {
-            const uint64_t value571 = *reinterpret_cast<const uint64_t*>(value421);
             reinterpret_cast<DispatchInterface_3c*>(value421)->DeleteThis();
         }
     }
@@ -5713,10 +5666,8 @@ uint64_t BSPointerHandleSmartPointer_GetHandle(layout::BSPointerHandleSmartPoint
 {
     layout::TESObjectREFR* value1 = reinterpret_cast<layout::TESObjectREFR*>(arg1->m_pObject);
     if (value1 != 0) {
-        const uint32_t value2 = value1->m_uiRefCount;
-        if ((value2 & 0x3ff) == 0) {
-            const uint32_t value3 = BSUntypedPointerHandle_21_5_hNull;
-            *reinterpret_cast<uint32_t*>(arg2) = value3;
+        if ((value1->m_uiRefCount & 0x3ff) == 0) {
+            *reinterpret_cast<uint32_t*>(arg2) = BSUntypedPointerHandle_21_5_hNull;
             return arg2;
         }
         const uint64_t callResult1 = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(arg2, value1);
@@ -7161,10 +7112,8 @@ void BGSDecalManager::RemoveAllPermanentDecals()
         Object3* value8 = (Object3*)sub->m0;
         if (sub->m10 != 0)
         {
-            void* value2 = sub->m0;
-            int value3 = sub->m10;
-            Object3* cur = (Object3*)value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            Object3* cur = (Object3*)sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 if (cur->m0 != 0)

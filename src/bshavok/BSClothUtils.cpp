@@ -335,15 +335,11 @@ __int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 sel
 {
     struct { __int64 q[4]; } lframe;
     __int64 v1005;
-    __int64 v1006;
     __int64 v1007;
-    __int64 v1008;
     __int64 v1009;
     __int64 v1010;
-    __int64 v1011;
     __int64 v_lh0;
     __int64 v1025;
-    __int64 v1026;
     __int64 v_lh1;
     __int64 v1027;
     __int64 v_lh2;
@@ -352,46 +348,34 @@ __int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 sel
     __int64 v1030;
     __int64 v1031;
     __int64 v1045;
-    __int64 v1046;
     __int64 bSClothUtils;
     __int64 v1060;
-    __int64 v1061;
     __int64 v1075;
-    __int64 v1076;
-    unsigned int v1090;
     __int64 subType;
     __int64 v1096;
     __int64 v1097;
     unsigned int v1098;
     void* threadData;
-    unsigned int v1112;
     __int64 v1113;
-    __int64 v1114;
     __int64 memory;
-    __int64 v1128;
-    __int64 v1129;
     __int64 v1130;
     __int64 v1135;
     __int64 v1144;
     v1005 = self + (__int64)40;
-    v1006 = apBufferDefinition;
     v1007 = (__int64)&v_lh0;
-    v1008 = self;
     v1009 = (__int64)&lframe;
     v1010 = (unsigned int)0;
-    v1011 = v1005;
     *(__int64*)((char*)((__int64)&lframe)) = v1007;
     (&lframe.q[1])[0] = apBufferDefinition;
     v_lh0 = v1010;
-    BSTObjectArena_ForEach_BSClothUtils(v1011, v1009);
+    BSTObjectArena_ForEach_BSClothUtils(v1005, v1009);
     v1025 = v_lh0;
     if (v1025 == (__int64)0) {
-        v1026 = *(__int64*)((char*)(v1006) + 16);
         v_lh1 = v1010;
-        v1027 = v1026 & (__int64)(-2);
+        v1027 = *(__int64*)((char*)(apBufferDefinition) + 16) & (__int64)(-2);
         v_lh2 = v1027;
         if (v1027 != (__int64)0) {
-            cloth3d = *(__int64*)((char*)(v1008) + 32);
+            cloth3d = *(__int64*)((char*)(self) + 32);
             v1029 = (__int64)&v_lh2;
             v1030 = (__int64)&lframe;
             *(__int64*)((char*)((__int64)&lframe)) = v1029;
@@ -400,46 +384,38 @@ __int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 sel
             BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5(cloth3d, v1030);
             v1045 = v_lh1;
             if (v1045 != (__int64)0) {
-                v1046 = v1005;
-                bSClothUtils = BSTObjectArena_Mesh_BSTObjectArenaScrapAlloc_Reserve(v1046);
+                bSClothUtils = BSTObjectArena_Mesh_BSTObjectArenaScrapAlloc_Reserve(v1005);
                 v1060 = bSClothUtils;
                 if (bSClothUtils != (__int64)0) {
-                    v1061 = bSClothUtils + (__int64)32;
                     *(__int64*)((char*)(bSClothUtils) + 8) = v1010;
                     *(__int64*)((char*)(bSClothUtils) + 16) = v1010;
                     *(int*)((char*)(bSClothUtils) + 24) = (int)((unsigned int)(v1010));
-                    BSTArrayBase_ctor(v1061);
+                    BSTArrayBase_ctor(bSClothUtils + (__int64)32);
                 } else {
                     v1060 = v1010;
                 }
                 v1075 = (__int64)&lframe + (__int64)16;
-                v1076 = v1045;
                 v_lh0 = v1060;
                 *(__int64*)((char*)((__int64)&lframe) + 16) = v1060;
-                *(__int64*)((char*)((__int64)&lframe) + 24) = v1006;
-                BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d(v1076, v1075);
+                *(__int64*)((char*)((__int64)&lframe) + 24) = apBufferDefinition;
+                BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d(v1045, v1075);
             }
             v1025 = v_lh0;
             if (v1025 != (__int64)0) goto LocalL;
         }
-        v1090 = (unsigned int)0;
-        return (__int64)((int)(v1090));
+        return (__int64)((int)(0));
     }
     LocalL:;
-    subType = (unsigned int)(*(int*)((char*)(v1006) + 28));
+    subType = (unsigned int)(*(int*)((char*)(apBufferDefinition) + 28));
     v1096 = *(__int64*)((char*)(v1025) + 16);
     v1097 = *(__int64*)((char*)(v1096) + (subType)*8);
     v1098 = (unsigned int)(*(int*)hkMemoryRouter_s_memoryRouter);
     threadData = TlsGetValue(v1098);
-    v1112 = (unsigned int)(320);
     v1113 = *(__int64*)((char*)threadData + 88);
-    v1114 = *(__int64*)(v1113);
-    memory = ((hkMemoryAllocator*)(v1113))->blockAlloc((int)(v1112));
+    memory = ((hkMemoryAllocator*)(v1113))->blockAlloc((int)(320));
     if (memory != (__int64)0) {
-        v1128 = v1006;
-        v1129 = v1097;
         v1130 = memory;
-        v1135 = BSClothUtils_BSTriShapeBuffer_ctor(v1130, v1129, v1128);
+        v1135 = BSClothUtils_BSTriShapeBuffer_ctor(v1130, v1097, apBufferDefinition);
         v1010 = v1135;
     }
     v1144 = v1010;
@@ -3891,11 +3867,10 @@ BSInstantiationUtil* BSClothUtils_BSInstantiationUtil_scalar_deleting_dtor(BSIns
 	apThis->pVtable = hkBaseObject_vftable;
 	if ((unsigned char)(auiArg1) & 1)
 	{
-	unsigned short v0 = apThis->ua;
 	unsigned int v1 = 0x68;
-	if (v0 != 0xffff)
+	if (apThis->ua != 0xffff)
 	{
-	v1 = v0;
+	v1 = apThis->ua;
 	}
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r1->p58->blockFree(apThis, v1);
@@ -4040,11 +4015,10 @@ hclInstantiationUtil* hclInstantiationUtil_scalar_deleting_dtor(hclInstantiation
 	apThis->pVtable = hkBaseObject_vftable;
 	if (auiArg1 & 1)
 	{
-	unsigned short v0 = apThis->ua;
 	unsigned int v1 = 0x20;
-	if (v0 != 0xffff)
+	if (apThis->ua != 0xffff)
 	{
-	v1 = v0;
+	v1 = apThis->ua;
 	}
 	Result0* r0 = (Result0*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r0->p58->blockFree(apThis, v1);

@@ -4384,7 +4384,6 @@ void TES_UnloadDefaultModels(uint64_t self)
         *reinterpret_cast<uint64_t*>(self + 0x110) = 0;
         const uint32_t atomicValue361 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(oldPreloadedDefaultModels)->value));
         if (atomicValue361 == 0) {
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(oldPreloadedDefaultModels);
             delete reinterpret_cast<IOTask*>(oldPreloadedDefaultModels);
         }
     }
@@ -4393,7 +4392,6 @@ void TES_UnloadDefaultModels(uint64_t self)
         *reinterpret_cast<uint64_t*>(self + 0x100) = 0;
         const uint32_t atomicValue751 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldBloodDecalPreload1)->value));
         if (atomicValue751 == 0) {
-            const uint64_t value811 = *reinterpret_cast<const uint64_t*>(oldBloodDecalPreload1);
             reinterpret_cast<NiRefObject*>(oldBloodDecalPreload1)->DeleteThis();
         }
     }
@@ -10986,7 +10984,6 @@ static inline void Help_3(__int64& v1004, __int64 a0, __int64& v1003, __int64 a1
 
 int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64 self, __int64 aspRef, int a2)
 {
-    __int64 v1004;
     __int64 v1005;
 
     unsigned int v1007;
@@ -10997,9 +10994,7 @@ int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64
     __int64 v1012;
     __int64 v1013;
     unsigned int v1027;
-    unsigned int v1030;
     __int64 v1003;
-    v1004 = self;
     v1003 = *(__int64*)((char*)(aspRef));
     __int64 v1011;
     if (v1003 != (__int64)0) {
@@ -11032,7 +11027,7 @@ int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64
           }
                 }
             }
-            v1012 = *(__int64*)((char*)(v1004) + 8);
+            v1012 = *(__int64*)((char*)(self) + 8);
             v1013 = *(__int64*)((char*)(v1012));
             BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add(v1013, aspRef);
         }
@@ -11041,8 +11036,7 @@ int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64
         return (int)(v1027);
     }
     else {
-    v1030 = (unsigned int)(1);
-    return (int)(v1030);
+    return (int)(1);
 }
 }
 }   // namespace ns_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call

@@ -1205,14 +1205,10 @@ extern unsigned char BSGraphics_gRenderer[];
 
 void BSBatchRenderer_EndPass()
 {
-    const uint64_t value41 = BSBatchRenderer_pLastShader;
-    if (value41 != 0) {
-        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value41);
-        const uint32_t value191 = BSBatchRenderer_uiLastPass;
-        reinterpret_cast<BSShader*>(value41)->RestoreTechnique(value191);
+    if (BSBatchRenderer_pLastShader != 0) {
+        reinterpret_cast<BSShader*>(BSBatchRenderer_pLastShader)->RestoreTechnique(BSBatchRenderer_uiLastPass);
     }
-    const uint8_t value281 = BSBatchRenderer_bPIXEventStarted;
-    if (value281 != 0) {
+    if (BSBatchRenderer_bPIXEventStarted != 0) {
         BSGraphics_Renderer_PopDebugMarker(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer));
     }
     BSBatchRenderer_pLastShader = static_cast<uint64_t>(0);

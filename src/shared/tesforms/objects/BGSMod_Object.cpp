@@ -2174,12 +2174,12 @@ void BGSMod_Attachment_Mod_FindModsForLooseMod(uint64_t apLooseMod, uint64_t arM
     if (apLooseMod == 0) {
         return;
     }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apLooseMod + 0x1a);
-    if (value1 != 0x23) {
+    const uint8_t formType = *reinterpret_cast<const uint8_t*>(apLooseMod + 0x1a);
+    if (formType != 0x23) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apLooseMod + 0x10);
-    if ((static_cast<uint8_t>((value2 >> 7)) & 1) == 0) {
+    const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(apLooseMod + 0x10);
+    if ((static_cast<uint8_t>((formFlags >> 7)) & 1) == 0) {
         return;
     }
     localState1.value1 = apLooseMod;
@@ -5266,8 +5266,7 @@ void BGSTypedKeywordValue_2_Load_TESFile(uint64_t self, uint64_t apFile, uint64_
 {
     uint32_t uitempint = 0;
     TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&uitempint), 4);
-    const uint32_t value3 = uitempint;
-    BGSTypedKeywordValue_2_Load_uint(self, value3, apOwner);
+    BGSTypedKeywordValue_2_Load_uint(self, uitempint, apOwner);
 }
 
 // @f4 0x1402f6ac0  shared/tesforms/character/BGSKeyword.h:261
@@ -5315,46 +5314,26 @@ __int64 RTDynamicCast(__int64, int, __int64, __int64, int);
 void BGSTypedKeywordValue_5_Load(BGSTypedKeywordValue* self, int auiID, __int64 apOwner)
 {
     __int64 v1002;
-    BGSTypedKeywordValue* v1003;
     int v_lh1;
-    unsigned int v1004;
-    __int64 v1005;
     __int64 file;
-    __int64 v1019;
-    __int64 v1020;
-    unsigned int v1034;
     __int64 formByNumericID;
-    __int64 v1048;
     __int64 v1049;
-    unsigned int v1050;
-    __int64 v1051;
-    unsigned int v1064;
     __int64 v1065;
     v1002 = (unsigned int)(auiID);
-    v1003 = self;
     v_lh1 = (int)((unsigned int)(v1002));
     if ((unsigned int)(auiID) != (unsigned int)0) {
         if (apOwner != (__int64)0) {
-            v1004 = (unsigned int)(-1);
-            v1005 = apOwner;
-            file = TESForm_GetFile(v1005, (int)(v1004));
-            v1019 = (__int64)&v_lh1;
-            v1020 = file;
-            TESForm_AddCompileIndex(v1019, v1020);
-            v1034 = (unsigned int)(v_lh1);
-            formByNumericID = TESForm_GetFormByNumericID((int)(v1034));
-            v1048 = (__int64)BGSKeyword_RTTI_Type_Descriptor;
+            file = TESForm_GetFile(apOwner, (int)(-1));
+            TESForm_AddCompileIndex((__int64)&v_lh1, file);
+            formByNumericID = TESForm_GetFormByNumericID((int)(v_lh1));
             v1049 = (__int64)TESForm_RTTI_Type_Descriptor;
-            v1050 = (unsigned int)0;
-            v1051 = formByNumericID;
-            v1002 = RTDynamicCast(v1051, (int)(v1050), v1049, v1048, 0);
+            v1002 = RTDynamicCast(formByNumericID, (int)(0), v1049, (__int64)BGSKeyword_RTTI_Type_Descriptor, 0);
         }
     }
     if (v1002 != (__int64)0) {
-        v1064 = (unsigned int)(5);
         v1065 = v1002;
-        v1002 = BGSKeyword_GetIndexForTypedKeyword(v1065, (int)(v1064));
-        v1003->KeywordIndex = (unsigned short)(v1002);
+        v1002 = BGSKeyword_GetIndexForTypedKeyword(v1065, (int)(5));
+        self->KeywordIndex = (unsigned short)(v1002);
     }
 }
 }   // namespace ns_BGSTypedKeywordValue_5_Load

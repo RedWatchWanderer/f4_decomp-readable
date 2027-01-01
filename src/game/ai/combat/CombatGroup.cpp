@@ -1113,7 +1113,6 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 apKnowled
     __int64 value4;
     int value5;
     unsigned int value6;
-    __int64 value7;
     __int64 value8;
     int value9;
     __int64 ptr;
@@ -1130,11 +1129,10 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 apKnowled
         auto t3 = apKnowledge;
         value6 = *(int*)(t3 + 0x14);
         auto* fieldPtr1 = &spmember.second;
-        value7 = (__int64)fieldPtr1;
         value8 = (__int64)&value9;
         value9 = value6;
         spmember.second = 0;
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(value8, value7);
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(value8, (__int64)fieldPtr1);
         ptr = (&spmember.first)[0];
         ptr2 = spmember.second;
         if (ptr != 0) {
@@ -15828,8 +15826,7 @@ unsigned int BSTArray_CombatMember_BSTArrayHeapAllocator_Add(Object* apThis, Com
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = iindex;
-	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(v1)];
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (ploc)
 	{
 	ploc->u0 = amValue->hActor;
@@ -15844,7 +15841,7 @@ unsigned int BSTArray_CombatMember_BSTArrayHeapAllocator_Add(Object* apThis, Com
 	}
 	ploc->p10 = p102;
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_Add
 

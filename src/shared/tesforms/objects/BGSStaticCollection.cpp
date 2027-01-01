@@ -3476,15 +3476,13 @@ extern unsigned char BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_vf
 void BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_dtor(BSAutoQueuedResourceCollection* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_vftable);
-    QueuedBGSStaticCollection* value191 = self->spCollection.pPtr;
-    if (value191 != 0) {
-        QueuedFile_QueueMe(reinterpret_cast<uint64_t>(value191));
+    if (self->spCollection.pPtr != 0) {
+        QueuedFile_QueueMe(reinterpret_cast<uint64_t>(self->spCollection.pPtr));
     }
     QueuedBGSStaticCollection* value331 = self->spCollection.pPtr;
     if (value331 != 0) {
         const uint32_t atomicValue421 = reinterpret_cast<std::atomic<uint32_t>*>(&value331->iRefCount)->fetch_sub(1) - 1;
         if (atomicValue421 == 0) {
-            const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
             reinterpret_cast<IOTask*>(value331)->Invoke(1);
         }
     }

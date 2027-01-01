@@ -2557,17 +2557,13 @@ uint8_t BSPathingStream_Trait_BSNavmeshEdgeHandle_Read(uint64_t arStream, uint64
     const uint32_t value4 = outputValue1;
     if (value4 != 0) {
         const uint64_t instanceS = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(instanceS);
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(instanceS)->GetNavmeshInfo(value4);
         *reinterpret_cast<uint64_t*>(arVal) = callResult2;
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(arVal + 0x8);
-        const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arStream);
         reinterpret_cast<DispatchInterface_5b*>(arStream)->DoRead(arVal + 0x10);
         return 1;
     }
     *reinterpret_cast<uint64_t*>(arVal) = 0;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arStream);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(arVal + 0x8);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(arStream)->DoRead(arVal + 0x10);
     return 1;
@@ -2618,15 +2614,12 @@ uint8_t BSPathingStream_Trait_BSNavmeshTriHandle_Read(uint64_t arStream, BSNavme
     const uint32_t value4 = outputValue1;
     if (value4 != 0) {
         const uint64_t instanceS = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(instanceS);
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(instanceS)->GetNavmeshInfo(value4);
         arVal->pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(callResult2);
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream);
         reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(reinterpret_cast<uint64_t>(arVal) + 0x8);
         return 1;
     }
     arVal->pNavMeshInfo = nullptr;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arStream);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(reinterpret_cast<uint64_t>(arVal) + 0x8);
     return 1;
 }

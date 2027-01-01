@@ -162,21 +162,15 @@ public:
 
 void BSTaskletManager_DestroyTaskGroup(uint64_t self, BSTaskletGroup* aGroup, uint8_t abPoll)
 {
-    BSTaskletGroupData* value181 = aGroup->pData;
-    if (value181 != 0) {
-        const uint64_t value331 = *reinterpret_cast<const uint64_t*>(value181);
-        reinterpret_cast<DispatchInterface_24*>(value181)->Cancel();
+    if (aGroup->pData != 0) {
+        reinterpret_cast<DispatchInterface_24*>(aGroup->pData)->Cancel();
         BSTaskletGroupData* oldGroup = aGroup->pData;
         if (oldGroup != 0) {
-            const uint8_t value471 = oldGroup->bComplete;
-            if (value471 == 0) {
-                const uint64_t value531 = *reinterpret_cast<const uint64_t*>(oldGroup);
+            if (oldGroup->bComplete == 0) {
                 reinterpret_cast<DispatchInterface_3c*>(oldGroup)->WaitForCompletion(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abPoll))));
             }
         }
-        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(self);
-        BSTaskletGroupData* value661 = aGroup->pData;
-        reinterpret_cast<DispatchInterface_48*>(self)->DestroyTaskGroupData(reinterpret_cast<uint64_t>(value661));
+        reinterpret_cast<DispatchInterface_48*>(self)->DestroyTaskGroupData(reinterpret_cast<uint64_t>(aGroup->pData));
         aGroup->pData = nullptr;
     }
 }

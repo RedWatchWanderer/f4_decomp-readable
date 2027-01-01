@@ -836,7 +836,6 @@ float GetEffectScoreStandard(uint64_t apMagicItem, uint64_t apEffect, uint64_t a
             if (callResult471 != 0) {
                 const uint64_t value571 = *reinterpret_cast<const uint64_t*>(apMagicItem + 0x28);
                 const uint64_t magic = *reinterpret_cast<const uint64_t*>(apMagicItem + 0x10);
-                const uint64_t value781 = *reinterpret_cast<const uint64_t*>((value571 + 0x110));
                 const float fresistance = reinterpret_cast<Actor*>((value571 + 0x110))->CheckResistance(magic, apEffect, 0);
                 return (fresistance * afMagnitude);
             } else {
@@ -2686,8 +2685,7 @@ extern uint64_t pPlayer;
 
 uint64_t ProcessLists_ForEachLoadedActor_lambda_046db60e(uint64_t self, uint64_t arFunctor)
 {
-    const uint64_t value1 = pPlayer;
-    const uint64_t callResult1 = CombatMagicCaster_lambda_046db60e_operator_call(arFunctor, value1);
+    const uint64_t callResult1 = CombatMagicCaster_lambda_046db60e_operator_call(arFunctor, pPlayer);
     if (static_cast<uint32_t>(callResult1) != 1) {
         return callResult1;
     }
@@ -2706,8 +2704,7 @@ extern uint64_t pPlayer;
 
 uint64_t ProcessLists_ForEachLoadedActor_lambda_3e443665(uint64_t self, uint64_t arFunctor)
 {
-    const uint64_t value1 = pPlayer;
-    const uint64_t callResult1 = CombatMagicCaster_lambda_3e443665_operator_call(arFunctor, value1);
+    const uint64_t callResult1 = CombatMagicCaster_lambda_3e443665_operator_call(arFunctor, pPlayer);
     if (static_cast<uint32_t>(callResult1) != 1) {
         return callResult1;
     }

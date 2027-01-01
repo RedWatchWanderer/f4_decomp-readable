@@ -490,8 +490,7 @@ void* hkDataWorldNative_findObject(void* apArg1, hkDataObject* apArg2, void* han
     Object4* value4 = (Object4*)memory;
     if (memory != 0)
     {
-        Object4* result3 = hkDataObjectNative_ctor(memory, handle, apArg1);
-        value4 = result3;
+        value4 = hkDataObjectNative_ctor(memory, handle, apArg1);
     }
     apArg2->m_impl = value4;
     if (value4 != 0)

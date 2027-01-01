@@ -1345,8 +1345,7 @@ uint64_t TESObjectARMO_CopyHelper(layout::TESObjectARMO*, uint64_t);
 void TESObjectARMO_Copy(layout::TESObjectARMO* self, TESForm* apCopy)
 {
     if (apCopy != 0) {
-        const uint8_t value151 = apCopy->cFormType;
-        if (value151 == 0x1d) {
+        if (apCopy->cFormType == 0x1d) {
             TESForm_CopyAllComponents();
             TESObjectARMO_CopyHelper(self, reinterpret_cast<uint64_t>(apCopy));
             const uint64_t value431 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(apCopy) + 0x2c0);
@@ -3871,9 +3870,8 @@ float BGSMod_Property_Mod_StepValue_float(uint64_t, float, float, unsigned char)
 
 void BGSMod_Property_Mod_Apply_float(uint64_t self, uint64_t arData, uint64_t arBaseData, unsigned char acRank)
 {
-    const float value1 = *reinterpret_cast<const float*>(arBaseData);
-    const float value2 = *reinterpret_cast<const float*>(arData);
-    const float callResult1 = BGSMod_Property_Mod_StepValue_float(self, value2, value1, acRank);
+    const float baseData = *reinterpret_cast<const float*>(arBaseData);
+    const float callResult1 = BGSMod_Property_Mod_StepValue_float(self, *reinterpret_cast<const float*>(arData), baseData, acRank);
     *reinterpret_cast<float*>(arData) = callResult1;
 }
 }   // namespace ns_BGSMod_Property_Mod_Apply_float

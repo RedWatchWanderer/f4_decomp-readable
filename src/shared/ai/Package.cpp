@@ -5740,8 +5740,7 @@ void TESPackage_Revert(TESPackage* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 	{
 	apThis->PackData_iPackFlags &= 0xffff7fff;
 	}
-	unsigned int v0 = apLoadGameBuffer->iOldChangeFlags >> 0x1e;
-	if ((unsigned char)(v0) & 1)
+	if ((unsigned char)(apLoadGameBuffer->iOldChangeFlags >> 0x1e) & 1)
 	{
 	apThis->PackData_iPackFlags &= 0xfffeffff;
 	}
@@ -6640,12 +6639,10 @@ uint64_t BGSInventoryItem_SumStackCounts(uint64_t);
 
 uint32_t GetObjectbyPackObjTypeFunctor_operator_call(uint64_t arg1, uint64_t arItem)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arItem);
-    const uint64_t callResult1 = TESPackage_FormMatchesPackageObjectType(value2, value1);
+    const uint64_t callResult1 = TESPackage_FormMatchesPackageObjectType(value2, *reinterpret_cast<const uint32_t*>(arg1));
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arItem);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value4;
+        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = *reinterpret_cast<const uint64_t*>(arItem);
         const uint64_t callResult2 = BGSInventoryItem_SumStackCounts(arItem);
         *reinterpret_cast<uint32_t*>(arg1 + 0x10) = static_cast<uint32_t>(callResult2);
         return BSContainer::Stop;

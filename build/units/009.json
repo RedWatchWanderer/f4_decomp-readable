@@ -2287,7 +2287,7 @@
 "??0hkbMoveCharacterModifier@ns_getVtablehkbMoveCharacterModifier@@QEAA@VhkFinishLoadedObjectFlag@1@@Z":"0x141ef1800",
 "??0hkbNode@ns_getVtablehkbModifierWrapper@@QEAA@VhkFinishLoadedObjectFlag@1@@Z":"0x1418bb890",
 "??0hkbPoweredRagdollControlsModifier@ns_getVtablehkbPoweredRagdollControlsModifier@@QEAA@VhkFinishLoadedObjectFlag@1@@Z":"0x141ef1ff0",
-"??0hkbReferencePoseGenerator@ns_getVtablehkbReferencePoseGenerator@@QEAA@VhkFinishLoadedObjectFlag@1@@Z":"0x1418a5230",
+"??0hkbReferencePoseGenerator@ns_getVtablehkbReferencePoseGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z":"0x1418a5230",
 "??_7hkStringObject@ns_getVtablehkStringObject@@6B@":"0x142e5a198",
 "??_7hkStringObject@ns_hkStringObject_ctor@@6B@":"0x142e5a198",
 "??_7hkbModifierWrapper@ns_getVtablehkbModifierWrapper@@6B@":"0x142e591e8",

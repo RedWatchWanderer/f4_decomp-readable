@@ -5281,9 +5281,8 @@ int hkbInternal_hks_package_seeall(__int64 obj)
     }
     __int64 ptr2 = *(__int64*)(obj + 0x48);
     *(__int64*)ptr2 = *(__int64*)(obj + 0x70);
-    __int64 value6 = *(__int64*)(obj + 0x78);
     unsigned int value7 = -2;
-    *(__int64*)(ptr2 + 8) = value6;
+    *(__int64*)(ptr2 + 8) = *(__int64*)(obj + 0x78);
     *(__int64*)(obj + 0x48) = ptr2 + 16;
     hkbInternal_hksi_lua_setfield(obj, value7, (__int64)"__index");
     return 0;
@@ -8181,15 +8180,12 @@ void hkbInternal_hksL_checktable(__int64, int);
 int hkbInternal_hks_table_remove(__int64 obj)
 {
     __int64 objlen;
-    __int64 value5;
     __int64 top;
     __int64 oldTop;
-    __int64 value8;
     unsigned int value9;
     __int64 value10;
     __int64 value11;
     __int64 ptr;
-    unsigned int value12;
     __int64 value13;
     __int64 value14;
     hkbInternal_hksL_checktable(obj, 1);
@@ -8203,16 +8199,14 @@ int hkbInternal_hks_table_remove(__int64 obj)
     unsigned int value4 = optinteger;
     if ((int)optinteger >= 1) {
         if ((int)optinteger <= (int)(unsigned int)objlen) {
-            value5 = *(__int64*)(obj + 0x50);
             top = *(__int64*)(obj + 0x48);
-            hkbInternal_hks_obj_rawgeti(obj, value5, optinteger, top);
+            hkbInternal_hks_obj_rawgeti(obj, *(__int64*)(obj + 0x50), optinteger, top);
             *(__int64*)(obj + 0x48) = top + 16;
             if ((int)value4 < (int)(unsigned int)objlen) {
                 do {
                     oldTop = *(__int64*)(obj + 0x48);
-                    value8 = *(__int64*)(obj + 0x50);
                     value9 = value4 + 1;
-                    hkbInternal_hks_obj_rawgeti(obj, value8, value9, oldTop);
+                    hkbInternal_hks_obj_rawgeti(obj, *(__int64*)(obj + 0x50), value9, oldTop);
                     value10 = *(__int64*)(obj + 0x50);
                     value11 = oldTop + 16;
                     *(__int64*)(obj + 0x48) = value11;
@@ -8222,12 +8216,11 @@ int hkbInternal_hks_table_remove(__int64 obj)
                 } while ((int)value9 < (int)(unsigned int)objlen);
             }
             ptr = *(__int64*)(obj + 0x48);
-            value12 = (unsigned int)objlen;
             value13 = ptr + 16;
             *(int*)ptr = 0;
             value14 = *(__int64*)(obj + 0x50);
             *(__int64*)(obj + 0x48) = value13;
-            hkbInternal_hks_obj_rawseti(obj, value14, value12, value13 - 16);
+            hkbInternal_hks_obj_rawseti(obj, value14, (unsigned int)objlen, value13 - 16);
             *(__int64*)(obj + 0x48) += (__int64)-16;
             return 1;
         }
@@ -21100,19 +21093,14 @@ void hkbInternal_hks_MemoryManager_release(__int64, __int64, int, int);
 
 void hkbInternal_hks_HksDynamicDestructVector_dtor_UpvalueDescription(hkbInternal_hks_HksDynamicDestructVector* self)
 {
-    hkbInternal_hks_HksDynamicDestructVector* v1003;
     Node* v1004;
     __int64 v1005;
     UpvalueDescription* v1006;
     __int64 v1007;
-    Node* v1008;
     Node* v1009;
-    layout::hkbInternal_lua_State* v1010;
     Node* nextNode;
-    unsigned int v1012;
     layout::hks_HksGlobal* global;
     unsigned int v1014;
-    v1003 = self;
     if ((__int64)self->m_bufferCurrentPlace != (__int64)0) {
         v1004 = self->m_firstNode;
         v1005 = (__int64)(v1004->m_buffer);
@@ -21132,19 +21120,16 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_UpvalueDescription(hkbInterna
                 } else {
                     v1005 = v1005 + (__int64)16;
                 }
-            } while (v1005 != (__int64)v1003->m_bufferNextPlace && v1005 != (__int64)0);
+            } while (v1005 != (__int64)self->m_bufferNextPlace && v1005 != (__int64)0);
         }
     }
-    v1008 = v1003->m_firstNode;
-    v1009 = v1008->m_nextNode;
+    v1009 = self->m_firstNode->m_nextNode;
     if (v1009 != (__int64)0) {
         do {
-            v1010 = v1003->m_state;
             nextNode = v1009->m_nextNode;
-            v1012 = (unsigned int)(33);
-            global = v1010->m_global;
-            v1014 = v1012 + (unsigned int)119;
-            hkbInternal_hks_MemoryManager_release((__int64)(global), (__int64)(v1009), (int)(v1014), (int)(v1012));
+            global = self->m_state->m_global;
+            v1014 = (unsigned int)(33) + (unsigned int)119;
+            hkbInternal_hks_MemoryManager_release((__int64)(global), (__int64)(v1009), (int)(v1014), (int)(33));
             v1009 = nextNode;
         } while (nextNode != (__int64)0);
     }

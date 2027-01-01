@@ -671,20 +671,17 @@ uint64_t HUDNotificationsModel_UpdateQuestVignette(uint64_t self)
     const uint64_t notificationsBuffer = *reinterpret_cast<const uint64_t*>(self + 0x98);
     BSFixedString_ctor_2(reinterpret_cast<uintptr_t>(&outputValue1), (notificationsBuffer + 0x30));
     const uint64_t value3 = outputValue1;
-    const uint64_t value4 = HUDCRC32_HDT_QUEST_ADDED;
-    if (value3 == value4) {
+    if (value3 == HUDCRC32_HDT_QUEST_ADDED) {
         const uint64_t callResult2 = HUDNotificationsModel_UpdateQuestVignette_QuestAdded(self);
         const uint64_t callResult3 = BSFixedString_dtor(reinterpret_cast<uintptr_t>(&outputValue1));
         return callResult3;
     }
-    const uint64_t value5 = HUDCRC32_HDT_QUEST_COMPLETED;
-    if (value3 == value5) {
+    if (value3 == HUDCRC32_HDT_QUEST_COMPLETED) {
         const uint64_t callResult2 = HUDNotificationsModel_UpdateQuestVignette_QuestCompleted(self);
         const uint64_t callResult3 = BSFixedString_dtor(reinterpret_cast<uintptr_t>(&outputValue1));
         return callResult3;
     }
-    const uint64_t value6 = HUDCRC32_HDT_QUEST_FAILED;
-    if (value3 == value6) {
+    if (value3 == HUDCRC32_HDT_QUEST_FAILED) {
         const uint64_t callResult2 = HUDNotificationsModel_UpdateQuestVignette_QuestFailed(self);
         const uint64_t callResult3 = BSFixedString_dtor(reinterpret_cast<uintptr_t>(&outputValue1));
         return callResult3;

@@ -902,7 +902,6 @@ void NiBlendInterpolator_InterpArrayItem_LoadBinary(uint64_t self, uint64_t kStr
         if (oldInterpolator != 0) {
             const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInterpolator)->value));
             if (atomicValue541 == 0) {
-                const uint64_t value601 = *reinterpret_cast<const uint64_t*>(oldInterpolator);
                 reinterpret_cast<NiRefObject*>(oldInterpolator)->DeleteThis();
             }
         }
@@ -1314,21 +1313,16 @@ InterpArrayItem* NiBlendInterpolator_InterpArrayItem_operator_assign(InterpArray
         if (oldInterpolator != 0) {
             const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInterpolator)->value));
             if (atomicValue441 == 0) {
-                const uint64_t value501 = *reinterpret_cast<const uint64_t*>(oldInterpolator);
                 reinterpret_cast<NiRefObject*>(oldInterpolator)->DeleteThis();
             }
         }
     }
-    const uint32_t value561 = *reinterpret_cast<uint32_t*>(&arg2->m_fWeight);
-    *reinterpret_cast<uint32_t*>(&arg1->m_fWeight) = value561;
-    const uint32_t value621 = *reinterpret_cast<uint32_t*>(&arg2->m_fNormalizedWeight);
-    *reinterpret_cast<uint32_t*>(&arg1->m_fNormalizedWeight) = value621;
+    *reinterpret_cast<uint32_t*>(&arg1->m_fWeight) = *reinterpret_cast<uint32_t*>(&arg2->m_fWeight);
+    *reinterpret_cast<uint32_t*>(&arg1->m_fNormalizedWeight) = *reinterpret_cast<uint32_t*>(&arg2->m_fNormalizedWeight);
     const uint8_t priority = arg2->m_cPriority;
     arg1->m_cPriority = static_cast<uint8_t>(static_cast<uint32_t>(priority));
-    const uint32_t value751 = *reinterpret_cast<uint32_t*>(&arg2->m_fEaseSpinner);
-    *reinterpret_cast<uint32_t*>(&arg1->m_fEaseSpinner) = value751;
-    const uint32_t value811 = *reinterpret_cast<uint32_t*>(&arg2->m_fUpdateTime);
-    *reinterpret_cast<uint32_t*>(&arg1->m_fUpdateTime) = value811;
+    *reinterpret_cast<uint32_t*>(&arg1->m_fEaseSpinner) = *reinterpret_cast<uint32_t*>(&arg2->m_fEaseSpinner);
+    *reinterpret_cast<uint32_t*>(&arg1->m_fUpdateTime) = *reinterpret_cast<uint32_t*>(&arg2->m_fUpdateTime);
     return arg1;
 }
 }   // namespace ns_NiBlendInterpolator_InterpArrayItem_operator_assign

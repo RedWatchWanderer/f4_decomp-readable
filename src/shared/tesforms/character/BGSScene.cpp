@@ -684,11 +684,6 @@ unsigned char BSCRC32_GenerateCRC_uint64(__int64, __int64, int);
 bool BGSScene_HasKeyword(__int64 self, __int64 apKeyword, __int64 apData)
 {
     __int64 v1004;
-    __int64 v1005;
-    __int64 v1006;
-    __int64 v1007;
-    unsigned int v1008;
-    __int64 v1009;
     __int64 v1014;
     __int64 v1023;
     unsigned int v1024;
@@ -696,7 +691,6 @@ bool BGSScene_HasKeyword(__int64 self, __int64 apKeyword, __int64 apData)
     int v_lh0;
     __int64 v1026;
     __int64 v1027;
-    __int64 v1028;
     __int64 v1029;
     __int64 v1034;
     __int64 v1035;
@@ -707,12 +701,7 @@ bool BGSScene_HasKeyword(__int64 self, __int64 apKeyword, __int64 apData)
     __int64 t5;
     __int64 t6;
     v1004 = self + (__int64)(-32);
-    v1005 = apData;
-    v1006 = apKeyword;
-    v1007 = (__int64)&v_lh0;
-    v1008 = (unsigned int)0;
-    v1009 = v1004;
-    v1014 = BSCRC32_GenerateCRC_uint64(v1007, v1009, (int)(v1008));
+    v1014 = BSCRC32_GenerateCRC_uint64((__int64)&v_lh0, v1004, (int)(0));
     v1023 = *(__int64*)BGSScene_AllKeywordDataMap_pTable;
     if (v1023 != (__int64)0) {
         v1024 = (unsigned int)(*(int*)BGSScene_AllKeywordDataMap_uiSize);
@@ -720,8 +709,7 @@ bool BGSScene_HasKeyword(__int64 self, __int64 apKeyword, __int64 apData)
         v1026 = v1024 - (unsigned int)1;
         v1027 = v1026 & v1025;
         t5 = v1027 << 1;
-        v1028 = v1027 + t5;
-        t6 = v1028 << 3;
+        t6 = (v1027 + t5) << 3;
         v1014 = v1023 + t6;
         if (v1014 != (__int64)0 && *(__int64*)((char*)(v1014) + 16) != (__int64)0) {
             v1029 = *(__int64*)BGSScene_AllKeywordDataMap_pTerminator;
@@ -732,8 +720,8 @@ bool BGSScene_HasKeyword(__int64 self, __int64 apKeyword, __int64 apData)
                     if (v1034 == (__int64)0) return false;
                     v1035 = *(__int64*)((char*)(v1034) + 8);
                     v1036 = v1034 + (__int64)8;
-                    v1037 = v1005;
-                    v1038 = v1006;
+                    v1037 = apData;
+                    v1038 = apKeyword;
                     v1043 = ((bool (*)(__int64, __int64, __int64, __int64))(*(__int64*)((char*)(v1035) + 8)))(v1036, v1038, v1037, v1023);
                     return v1043;
                 }
@@ -4429,19 +4417,14 @@ struct ObservedLayout2 {
 uint32_t BGSScene_RestartAllCurrentPhaseActionsFunctor_operator_call(RestartAllCurrentPhaseActionsFunctor* arg1, const ObservedLayout2* apAction)
 {
     if (reinterpret_cast<uintptr_t>(apAction) != 0) {
-        const uint8_t value211 = apAction->field14;
-        if ((static_cast<uint8_t>(static_cast<uint32_t>(value211)) & 1) != 0) {
-            if ((static_cast<uint8_t>(static_cast<uint32_t>(value211)) & 2) == 0) {
-                const uint64_t value331 = apAction->field0;
+        if ((static_cast<uint8_t>(static_cast<uint32_t>(apAction->field14)) & 1) != 0) {
+            if ((static_cast<uint8_t>(static_cast<uint32_t>(apAction->field14)) & 2) == 0) {
                 const uint64_t callResult391 = reinterpret_cast<BGSSceneAction*>(reinterpret_cast<uintptr_t>(apAction))->GetActionType();
                 if (static_cast<uint32_t>(callResult391) != 0) {
-                    const uint64_t value461 = apAction->field0;
                     const uint64_t callResult521 = reinterpret_cast<DispatchInterface_34*>(reinterpret_cast<uintptr_t>(apAction))->GetActionType();
                     if (static_cast<uint32_t>(callResult521) != 3) {
-                        const uint64_t value601 = apAction->field0;
                         const uint64_t callResult661 = reinterpret_cast<DispatchInterface_42*>(reinterpret_cast<uintptr_t>(apAction))->GetActionType();
                         if (static_cast<uint32_t>(callResult661) != 5) {
-                            const uint64_t value741 = apAction->field0;
                             BGSScene* parentScene = arg1->pParentScene;
                             reinterpret_cast<DispatchInterface_53*>(reinterpret_cast<uintptr_t>(apAction))->StartAction(reinterpret_cast<uint64_t>(parentScene));
                         }
@@ -4773,7 +4756,6 @@ bool BGSScene_IsScenePackageActionActiveFunctor_operator_call(uint64_t arg1, uin
     if (apAction != 0) {
         const uint8_t value171 = *reinterpret_cast<const uint8_t*>(apAction + 0x14);
         if ((value171 & 1) != 0) {
-            const uint64_t value231 = *reinterpret_cast<const uint64_t*>(apAction);
             const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
             const uint64_t value301 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
             const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1);
@@ -4950,8 +4932,7 @@ uint32_t BGSScene_StartSceneActionsOnEarlyExit_operator_call(uint64_t arg1, uint
     if ((static_cast<uint8_t>((value4 >> 12)) & 1) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1);
-    reinterpret_cast<BGSSceneActionStartScene*>(apAction)->StartAction(value6);
+    reinterpret_cast<BGSSceneActionStartScene*>(apAction)->StartAction(*reinterpret_cast<const uint64_t*>(arg1));
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_StartSceneActionsOnEarlyExit_operator_call
@@ -5044,7 +5025,6 @@ uint32_t BGSScene_GetOnlyStartSceneActionActiveInPhaseFunctor_operator_call(uint
     if (apAction != 0) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
         if (apAction != value1) {
-            const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apAction);
             const uint64_t callResult1 = reinterpret_cast<DispatchInterface_21*>(apAction)->QActionCanEnd();
             if (static_cast<uint8_t>(callResult1) == 0) {
                 const uint8_t value4 = *reinterpret_cast<const uint8_t*>(apAction + 0x14);
@@ -7370,8 +7350,7 @@ uint64_t TESForm_GetFormByNumericID(uint32_t);
 
 void SceneResultsCallBack_operator_call(SceneResultsCallBack* arg1)
 {
-    const uint32_t value1 = arg1->uiSceneFormID;
-    const uint64_t callResult1 = TESForm_GetFormByNumericID(value1);
+    const uint64_t callResult1 = TESForm_GetFormByNumericID(arg1->uiSceneFormID);
     if (callResult1 == 0) {
         return;
     }

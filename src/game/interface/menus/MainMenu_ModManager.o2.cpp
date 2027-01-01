@@ -280,7 +280,6 @@ unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, unsigned
 void ModManager_VirtualKeyboardDone(void*, unsigned __int64 apEnteredText)
 {
 	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(ModManager_strEnteredText, apEnteredText, 0);
-	unsigned __int64 v0 = set;
 	ModManager_QueuedActions |= 8;
 }
 }   // namespace ns_ModManager_VirtualKeyboardDone

@@ -373,21 +373,12 @@ void BSFixedStringCS_dtor(__int64);
 
 void PipboyRadioData_AddStation(__int64 self, float afFrequency)
 {
-    float v1006;
     float v1008;
     __int64 radioStationName;
-    __int64 v1022;
     __int64 radioStations;
     __int64 pipboyObject;
-    __int64 v1037;
-    __int64 v1038;
-    __int64 v1039;
-    __int64 v1044;
     __int64 v1053;
-    __int64 v1054;
     __int64 v1055;
-    __int64 v1069;
-    __int64 v1083;
     __int64 v1084;
     __int64 v1085;
     unsigned char playerRadioEnabled;
@@ -425,27 +416,18 @@ void PipboyRadioData_AddStation(__int64 self, float afFrequency)
     __int64 v1256;
     __int64 v_lh2;
     afFrequency = afFrequency;
-    v1006 = afFrequency;
     v1008 = afFrequency;
-    radioStationName = RadioManager_GetRadioStationName(v1006);
-    v1022 = radioStationName;
+    radioStationName = RadioManager_GetRadioStationName(afFrequency);
     if (radioStationName != (__int64)0) {
         radioStations = *(__int64*)((char*)(self) + 168);
         pipboyObject = PipboyArray_CreateElement_PipboyObject(radioStations);
-        v1037 = (__int64)&v_lh2;
-        v1038 = v1022;
-        v1039 = pipboyObject;
-        v1044 = BSFixedStringCS_ctor_char(v1037, v1038);
         v1053 = (__int64)PipboyRadioData_StationNameKeySC;
-        v1054 = v1044;
-        v1055 = v1039;
-        PipboyObject_CreateMember_BSFixedStringCS(v1055, v1053, v1054);
-        v1069 = (__int64)&v_lh2;
-        BSFixedStringCS_dtor(v1069);
-        v1083 = (__int64)&afFrequency;
+        v1055 = pipboyObject;
+        PipboyObject_CreateMember_BSFixedStringCS(v1055, v1053, BSFixedStringCS_ctor_char((__int64)&v_lh2, radioStationName));
+        BSFixedStringCS_dtor((__int64)&v_lh2);
         v1084 = (__int64)PipboyRadioData_StationFrequencyKeySC;
-        v1085 = v1039;
-        PipboyObject_CreateMember_float_PipboyInventoryData(v1085, v1084, v1083);
+        v1085 = pipboyObject;
+        PipboyObject_CreateMember_float_PipboyInventoryData(v1085, v1084, (__int64)&afFrequency);
         playerRadioEnabled = RadioManager_QPlayerRadioEnabled();
         if (playerRadioEnabled != (unsigned char)0) {
             currentPlayerFreq = RadioManager_QCurrentPlayerFreq();
@@ -469,7 +451,7 @@ void PipboyRadioData_AddStation(__int64 self, float afFrequency)
         v1158 = (__int64)PipboyPrimitiveValue_bool_vftable;
         v1159 = allocate;
         if (allocate != (__int64)0) {
-            v1160 = v1039;
+            v1160 = pipboyObject;
             v1161 = allocate;
             PipboyValue_ctor(v1161, v1160);
             *(__int64*)((char*)(v1159)) = v1158;
@@ -479,7 +461,7 @@ void PipboyRadioData_AddStation(__int64 self, float afFrequency)
         }
         v1175 = (__int64)PipboyRadioData_StationActiveKeySC;
         v1176 = v1159;
-        v1177 = v1039;
+        v1177 = pipboyObject;
         PipboyObject_AddMember(v1177, v1175, v1176);
         v1191 = v1008;
         playerInOuterRange = RadioManager_IsPlayerInOuterRange(v1191);
@@ -496,7 +478,7 @@ void PipboyRadioData_AddStation(__int64 self, float afFrequency)
         allocate2 = MemoryManager_Allocate(v1222, (int)(v1224), (int)(v1223), (int)(v1221));
         v1238 = allocate2;
         if (allocate2 != (__int64)0) {
-            v1239 = v1039;
+            v1239 = pipboyObject;
             v1240 = allocate2;
             PipboyValue_ctor(v1240, v1239);
             *(__int64*)((char*)(v1238)) = v1158;
@@ -506,7 +488,7 @@ void PipboyRadioData_AddStation(__int64 self, float afFrequency)
         }
         v1254 = (__int64)PipboyRadioData_StationInRangeKeySC;
         v1255 = v1238;
-        v1256 = v1039;
+        v1256 = pipboyObject;
         PipboyObject_AddMember(v1256, v1254, v1255);
     }
     return;

@@ -1595,12 +1595,10 @@ uint8_t CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation(layout::Combat
         *reinterpret_cast<uint32_t*>(arGoalLocation + 0x8) = value8;
         return 1;
     }
-    const uint32_t goalLocationIndex = *reinterpret_cast<uint32_t*>(&self->Goal.Location.x);
-    *reinterpret_cast<uint32_t*>(arGoalLocation) = goalLocationIndex;
-    const uint32_t value4 = *reinterpret_cast<uint32_t*>(&self->Goal.Location.y);
-    *reinterpret_cast<uint32_t*>(arGoalLocation + 0x4) = value4;
-    const uint32_t value6 = *reinterpret_cast<uint32_t*>(&self->Goal.Location.z);
-    *reinterpret_cast<uint32_t*>(arGoalLocation + 0x8) = value6;
+    const uint32_t value2 = *reinterpret_cast<uint32_t*>(&self->Goal.Location.x);
+    *reinterpret_cast<uint32_t*>(arGoalLocation) = value2;
+    *reinterpret_cast<uint32_t*>(arGoalLocation + 0x4) = *reinterpret_cast<uint32_t*>(&self->Goal.Location.y);
+    *reinterpret_cast<uint32_t*>(arGoalLocation + 0x8) = *reinterpret_cast<uint32_t*>(&self->Goal.Location.z);
     return 1;
 }
 

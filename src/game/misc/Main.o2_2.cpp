@@ -3207,69 +3207,51 @@ void AdjustWorldTrans(__int64 apObject, __int64 arDelta)
     float v1004;
     float v1005;
     float v1006;
-    __int64 v1007;
-    __int64 v1008;
     float v1009;
     float v1010;
     float v1011;
     __int64 v1012;
     __int64 v1017;
-    __int64 v1026;
-    __int64 v1028;
     __int64 v1033;
-    __int64 v1042;
-    __int64 v1043;
-    __int64 v1044;
     __int64 v1057;
     __int64 v1058;
-    __int64 v1059;
     __int64 v1060;
     unsigned int v1074;
-    __int64 v1079;
     __int64 v1084;
     if (apObject != (__int64)0) {
         v1004 = *(float*)((char*)(apObject) + 160);
         v1005 = *(float*)((char*)(arDelta) + 4);
         v1006 = *(float*)((char*)(arDelta) + 8);
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        v1007 = arDelta;
-        v1008 = apObject;
         v1009 = v1004 + *(float*)((char*)(arDelta));
         v1010 = v1005 + *(float*)((char*)(apObject) + 164);
         v1011 = v1006 + *(float*)((char*)(apObject) + 168);
         Help_1(apObject, v1009, v1010, v1011, v1012);
         v1017 = ((__int64 (*)(float, float, float))(*(__int64*)((char*)(v1012) + 32)))(v1011, v1010, v1009);
-        v1026 = v1017;
         if (v1017 != (__int64)0) {
-            *(__int64*)((char*)(v1008) + 264) |= (__int64)2048;
-            *(int*)((char*)(v1008) + 188) = 1065353216;
+            *(__int64*)((char*)(apObject) + 264) |= (__int64)2048;
+            *(int*)((char*)(apObject) + 188) = 1065353216;
             (*(__int64*)((char*)(v1017)));
-            v1028 = v1017;
-            v1033 = ((vc0*)(v1028))->GetRTTI();
-            v1042 = (__int64)BSFlattenedBoneTree_ms_RTTI;
-            if (v1033 == v1042) {
-                v1043 = v1007;
-                v1044 = v1026;
-                v1033 = BSFlattenedBoneTree_AdjustBonesWorldTranslate(v1044, v1043);
+            v1033 = ((vc0*)(v1017))->GetRTTI();
+            if (v1033 == (__int64)BSFlattenedBoneTree_ms_RTTI) {
+                v1033 = BSFlattenedBoneTree_AdjustBonesWorldTranslate(v1017, arDelta);
             }
             v1057 = (unsigned int)0;
-            if ((unsigned short)(v1057) < *(unsigned short*)((char*)(v1026) + 306)) {
+            if ((unsigned short)(v1057) < *(unsigned short*)((char*)(v1017) + 306)) {
                 do {
-                    v1058 = *(__int64*)((char*)(v1026) + 296);
-                    v1059 = v1007;
+                    v1058 = *(__int64*)((char*)(v1017) + 296);
                     v1060 = *(__int64*)((char*)(v1058) + (v1057)*8);
-                    AdjustWorldTrans(v1060, v1059);
-                    v1074 = (unsigned int)(*(unsigned short*)((char*)(v1026) + 306));
+                    AdjustWorldTrans(v1060, arDelta);
+                    v1074 = (unsigned int)(*(unsigned short*)((char*)(v1017) + 306));
                     v1057 = (unsigned int)(v1057) + (unsigned int)1;
                 } while ((unsigned int)(v1057) < v1074);
             }
         } else {
-            (*(__int64*)((char*)(v1008)));
-            v1079 = v1008;
-            v1084 = ((vc1*)(v1079))->IsGeometry();
+            (*(__int64*)((char*)(apObject)));
+            v1084 = ((vc1*)(apObject))->IsGeometry();
             if (v1084 != (__int64)0) {
-                *(__int64*)((char*)(v1008) + 264) |= (__int64)2048;
-                *(int*)((char*)(v1008) + 188) = 1065353216;
+                *(__int64*)((char*)(apObject) + 264) |= (__int64)2048;
+                *(int*)((char*)(apObject) + 188) = 1065353216;
             }
         }
     }

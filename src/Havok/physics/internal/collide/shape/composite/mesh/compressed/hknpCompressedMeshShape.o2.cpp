@@ -3282,48 +3282,40 @@ extern __declspec(align(16)) __m128 hkcdStaticMeshTreeBase_VertexCODEC_invBitSca
 
 void hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 self, __int64 queryContext, __int64 query, __int64 targetShape, __int64 mesh, __int64 targetShapeInfo, __int64 targetShapeFilterData, __int64 collector)
 {
-    __int64 v1002;
-    __int64 v1003;
     __int64 v1004;
 
     unsigned int v1006;
     unsigned int v1012;
     __int64 shapeTagCodec;
-    __int64 v1015;
-    __int64 v1016;
 
-    v1002 = mesh;
     v1004 = (unsigned int)0;
-    v1003 = targetShapeInfo;
     __int64 shapeKeyMask;
-    shapeKeyMask = *(__int64*)((char*)(v1003) + 40);
+    shapeKeyMask = *(__int64*)((char*)(targetShapeInfo) + 40);
     *(__int64*)((char*)(self) + 72) = v1004;
     *(__int64*)((char*)(self) + 80) = v1004;
     *(__int64*)((char*)(self) + 88) = v1004;
     *(__int64*)((char*)(self) + 96) = v1004;
     *(__int64*)((char*)(self) + 104) = v1004;
     *(__int64*)((char*)(self) + 112) = v1004;
-    *(__int64*)((char*)(self) + 64) = v1002;
+    *(__int64*)((char*)(self) + 64) = mesh;
     *(int*)((char*)(self) + 120) = (int)((unsigned int)(v1004));
     *(__int64*)((char*)(self) + 124) = (__int64)(-1);
     v1006 = (unsigned int)(32);
     __m128 scale = (__m128)((__m128)(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64));
-    *(__m128*)((char*)(self) + 16) = _mm_sub_ps(*(__m128*)((char*)(v1002) + 32), *(__m128*)((char*)(v1002) + 16));
-    *(__m128*)((char*)(self)) = *(__m128*)((char*)(v1002) + 16);
+    *(__m128*)((char*)(self) + 16) = _mm_sub_ps(*(__m128*)((char*)(mesh) + 32), *(__m128*)((char*)(mesh) + 16));
+    *(__m128*)((char*)(self)) = *(__m128*)((char*)(mesh) + 16);
     *(__m128*)((char*)(self) + 16) = _mm_mul_ps(scale, *(__m128*)((char*)(self) + 16));
-    v1012 = v1006 - (unsigned int)*(int*)((char*)(v1002) + 52);
+    v1012 = v1006 - (unsigned int)*(int*)((char*)(mesh) + 52);
     *(__int64*)((char*)(self) + 152) = shapeKeyMask;
     *(__int64*)((char*)(self) + 0xa0) = queryContext;
     *(int*)((char*)(self) + 144) = (int)(v1012);
     *(__int64*)((char*)(self) + 168) = query;
     *(__int64*)((char*)(self) + 176) = targetShape;
     shapeTagCodec = *(__int64*)((char*)(queryContext) + 8);
-    *(__int64*)((char*)(self) + 192) = v1003;
+    *(__int64*)((char*)(self) + 192) = targetShapeInfo;
     *(__int64*)((char*)(self) + 184) = shapeTagCodec;
-    v1015 = targetShapeFilterData;
-    *(__int64*)((char*)(self) + 200) = v1015;
-    v1016 = collector;
-    *(__int64*)((char*)(self) + 208) = v1016;
+    *(__int64*)((char*)(self) + 200) = targetShapeFilterData;
+    *(__int64*)((char*)(self) + 208) = collector;
     unsigned int flags;
     flags = (unsigned int)(*(int*)((char*)(query) + 80));
     *(int*)((char*)(self) + 216) = (int)(flags);

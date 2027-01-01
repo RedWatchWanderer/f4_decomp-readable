@@ -1177,36 +1177,24 @@ public:
 void BGSDistantObjectBlock::SetMapMode(bool abSet)
 {
     struct { __int64 q[2]; } lframe;
-    __int64 v1003;
     __int64 v1004;
     __int64 v1005;
     __int64 v_lh2;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
     __int64 v1022;
     __int64 v1023;
     __int64 v1024;
     __int64 v1025;
-    __int64 v1026;
     __int64 v_lh1;
     __int64 v1040;
     __int64 v1041;
-    __int64 v1042;
     unsigned char releaseEntryAction;
-    __int64 v1057;
-    __int64 v1062;
 
-    v1003 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
     bool functor = abSet;
     v1004 = (__int64)128;
-    v1005 = v1003 + (__int64)256;
+    v1005 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB + (__int64)256;
     v_lh2 = v1005;
-    v1006 = v1005 + (__int64)83456;
     do {
-        v1007 = (__int64)&v_lh2;
-        v1008 = v1006;
-        BSResource_EntryBucketQueue_Process_lambda_102c47dd(v1008, v1007);
+        BSResource_EntryBucketQueue_Process_lambda_102c47dd(v1005 + (__int64)83456, (__int64)&v_lh2);
         v1004 = v1004 - (__int64)1;
     } while (v1004 != (__int64)0);
 
@@ -1215,21 +1203,17 @@ void BGSDistantObjectBlock::SetMapMode(bool abSet)
     v1024 = (__int64)&lframe;
     *(__int64*)((char*)((__int64)&lframe)) = v1023;
     v1025 = (__int64)&v_lh1;
-    v1026 = v1022 + (__int64)384;
     *(__int64*)((char*)((__int64)&lframe) + 8) = v1025;
     v_lh1 = v1004;
-    BSResource_REntryCache_ForEach_lambda_bd2eb0f3(v1026, v1024);
+    BSResource_REntryCache_ForEach_lambda_bd2eb0f3(v1022 + (__int64)384, v1024);
 
     v1040 = v_lh1;
     if (v1040 != (__int64)0) {
         v1041 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
-        v1042 = v1040;
-        releaseEntryAction = BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1042);
+        releaseEntryAction = BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1040);
         if (releaseEntryAction != (unsigned char)0) {
             LocalDB* pDB = (LocalDB*)v1041;
-            v1057 = v1040;
-            v1062 = (__int64)pDB->kRing.GetPrevQueue();
-            BSResource_EntryQueue_Push_BGSDistantObjectBlock(v1062, v1057);
+            BSResource_EntryQueue_Push_BGSDistantObjectBlock((__int64)pDB->kRing.GetPrevQueue(), v1040);
         }
     }
     return;

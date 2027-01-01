@@ -210,9 +210,8 @@ Object* BSTCachedCalculation_lambda_983ee647_operator_call(Object* apThis)
 	p102->u8 = 1;
 	}
 	}
-	Type4_0* v1 = p102->p0;
-	Type4_0* v2 = v1;
-	if (!v1 || v1->u1a != 0x29)
+	Type4_0* v2 = p102->p0;
+	if (!p102->p0 || p102->p0->u1a != 0x29)
 	{
 	v2 = 0;
 	}
@@ -1568,7 +1567,6 @@ uint64_t BSTCachedCalculation_lambda_d824e8ea_operator_call(uint64_t self)
         if (value82 != 0) {
             const uint32_t atomicValue801 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value82)->value));
             if (atomicValue801 == 0) {
-                const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value82);
                 reinterpret_cast<TBO_InstanceData*>(value82)->Invoke(1);
             }
         }
@@ -4909,8 +4907,7 @@ uint32_t * BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(int64_t argumen
   EventOut *out = (EventOut *)argument2;
   uint8_t *flagOut = &out->j;
 
-  uint32_t *value1 = (uint32_t *)(argument1 + 0x50);
-  SpinLockGuard guard((BSSpinLock *)(value1));
+  SpinLockGuard guard((BSSpinLock *)(argument1 + 0x50));
   out->l = 0;
   if (*(char *)(argument1 + 0x40) != '\0') {
     out->a = *(uint32_t *)(argument1 + 8);
@@ -10090,21 +10087,18 @@ struct BSTOptional_BSTOptional_BGSLocalizedString {
 
 void BSTOptional_BSTOptional_BGSLocalizedString_SetValue(BSTOptional_BSTOptional_BGSLocalizedString* typed1, uint64_t arValue)
 {
-    const uint8_t value61 = typed1->hasValue;
-    if (value61 != 0) {
+    if (typed1->hasValue != 0) {
         if (arValue != reinterpret_cast<uintptr_t>(typed1)) {
             const uint8_t value201 = *reinterpret_cast<const uint8_t*>(arValue + 0x8);
             if (value201 != 0) {
-                const uint8_t value261 = typed1->field8;
-                if (value261 != 0) {
+                if (typed1->field8 != 0) {
                     BSFixedStringCS_operator_assign();
                 } else {
                     BSFixedStringCS_ctor_2();
                     typed1->field8 = 1;
                 }
             } else {
-                const uint8_t value571 = typed1->field8;
-                if (value571 != 0) {
+                if (typed1->field8 != 0) {
                     BSFixedStringCS_dtor();
                     typed1->field8 = 0;
                 }

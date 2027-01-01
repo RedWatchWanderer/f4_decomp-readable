@@ -4110,7 +4110,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_LoadGame(uin
         if (value1451 != 0) {
             const uint32_t atomicValue1721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1451)->value));
             if (atomicValue1721 == 0) {
-                const uint64_t value1781 = *reinterpret_cast<const uint64_t*>(value1451);
                 reinterpret_cast<NiRefObject*>(value1451)->DeleteThis();
                 return;
             } else {
@@ -4180,7 +4179,6 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorBlindFireFromCover(
         if (value1451 != 0) {
             const uint32_t atomicValue1721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1451)->value));
             if (atomicValue1721 == 0) {
-                const uint64_t value1781 = *reinterpret_cast<const uint64_t*>(value1451);
                 reinterpret_cast<NiRefObject*>(value1451)->DeleteThis();
                 return;
             } else {

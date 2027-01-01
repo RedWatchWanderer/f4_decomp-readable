@@ -4845,11 +4845,11 @@ namespace ns_std_list_Incsize {
 
 void std_list_Incsize(layout::std_list_pair_double* self, uint64_t _Count)
 {
-    const uint64_t oldMysize = self->_Mysize;
-    if (!((0x7fffffffffffffeULL - oldMysize) >= _Count)) {
+    const uint64_t mysize = self->_Mysize;
+    if (!((0x7fffffffffffffeULL - mysize) >= _Count)) {
         std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("list<T> too long")));
     }
-    self->_Mysize = oldMysize + _Count;
+    self->_Mysize = mysize + _Count;
 }
 }   // namespace ns_std_list_Incsize
 

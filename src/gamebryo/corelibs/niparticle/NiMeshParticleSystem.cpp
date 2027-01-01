@@ -325,8 +325,7 @@ void NiMeshParticleSystem_UpdateSelectedDownwardPass(uint64_t self, NiUpdateData
         return;
     }
     NiParticleSystem_UpdateSelectedDownwardPass(self, reinterpret_cast<uint64_t>(UpdateData), uFlags, oldUpdateDataFlags);
-    const uint32_t value3 = *reinterpret_cast<uint32_t*>(&UpdateData->fTime);
-    *reinterpret_cast<uint32_t*>(self + 0x1a0) = value3;
+    *reinterpret_cast<uint32_t*>(self + 0x1a0) = *reinterpret_cast<uint32_t*>(&UpdateData->fTime);
 }
 
 // @f4 0x141c616f0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:128

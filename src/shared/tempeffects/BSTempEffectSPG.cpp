@@ -692,12 +692,10 @@ extern float fPrecipWindMult_uValue_str;
 
 void BSTempEffectSPG_CreateGeometry(BSTempEffectSPG* self)
 {
-    BGSShaderParticleGeometryData* value1 = self->pSPGData;
-    if (value1 == 0) {
+    if (self->pSPGData == 0) {
         return;
     }
-    BSGeometry* value2 = self->spGeometry.m_pObject;
-    if (value2 != 0) {
+    if (self->spGeometry.m_pObject != 0) {
         return;
     }
     Sky* callResult1 = Sky_GetInstance();

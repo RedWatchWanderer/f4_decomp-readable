@@ -245,8 +245,7 @@ int CompiledScriptLoader::ReadStringTable()
     void* value10 = this;
     if (bretVal == 0)
     {
-        void* result2 = pScriptStore->StoreName();
-        void* result3 = BSFixedString_QString(result2);
+        void* result3 = BSFixedString_QString(pScriptStore->StoreName());
         void* value4 = rErrorHandler;
         BSScript_ICachedErrorMessage_ctor(&tmp);
         tmp.m0 = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
@@ -270,10 +269,8 @@ void BSFixedString_operator_shl(void*, const char*);
 
 void BSScriptCompiledScriptLoader_lambda_de202769_operator_call(lambda_de202769* apArg1, void* arsError)
 {
-    void* v1 = apArg1->asName;
-    void* v2 = *(void**)v1;
     char serror[1024];
-    FormatTextBuffer(serror, sizeof(serror), "Cannot load class \"%s\" without a store", v2);
+    FormatTextBuffer(serror, sizeof(serror), "Cannot load class \"%s\" without a store", *(void**)apArg1->asName);
     BSFixedString_operator_shl(arsError, serror);
 }
 }   // namespace ns_BSScriptCompiledScriptLoader_lambda_de202769_operator_call
@@ -287,10 +284,8 @@ void BSFixedString_operator_shl(void*, const char*);
 
 void BSScriptCompiledScriptLoader_lambda_2f1b5f21_operator_call(lambda_2f1b5f21* apArg1, void* arsError)
 {
-    void* v1 = apArg1->asName;
-    void* v2 = *(void**)v1;
     char serror[1024];
-    FormatTextBuffer(serror, sizeof(serror), "Cannot open store for class \"%s\", missing file?", v2);
+    FormatTextBuffer(serror, sizeof(serror), "Cannot open store for class \"%s\", missing file?", *(void**)apArg1->asName);
     BSFixedString_operator_shl(arsError, serror);
 }
 }   // namespace ns_BSScriptCompiledScriptLoader_lambda_2f1b5f21_operator_call
@@ -8841,7 +8836,6 @@ void FunctionDebugInfo::Swap(BSScript_UnlinkedTypes_FunctionDebugInfo* arOther)
     InstructionLineNumberA_pBuffer = oldInstructionLineNumberBuffer;
     int oldAllocSize = arOther->InstructionLineNumberA_uiAllocSize;
     arOther->InstructionLineNumberA_uiAllocSize = (&InstructionLineNumberA_uiAllocSize)[0];
-    int value10 = InstructionLineNumberA_uiAllocSize;
     InstructionLineNumberA_uiAllocSize = oldAllocSize;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_FunctionDebugInfo_Swap

@@ -603,11 +603,9 @@ float BGSSoundOutput_DynamicAttenuationCharacteristics_GetMaxDistance(uint64_t s
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1f);
     if (value1 == 0) {
-        const float value2 = *reinterpret_cast<const float*>(self + 0x14);
-        return value2;
+        return *reinterpret_cast<const float*>(self + 0x14);
     }
-    const float value2 = fAbsoluteMaxDistC;
-    return value2;
+    return fAbsoluteMaxDistC;
 }
 }   // namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_GetMaxDistance
 
@@ -1094,8 +1092,7 @@ uint64_t TESFile_GetChunkFormID_BGSAudioEffectChain(uint64_t self, uint64_t arpF
     uint32_t uiformID = 0;
     const uint64_t callResult1 = TESFile_GetChunkData_uint(self, reinterpret_cast<uintptr_t>(&uiformID), 4);
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint32_t value3 = uiformID;
-        *reinterpret_cast<uint64_t*>(arpFormPtr) = static_cast<uint64_t>(value3);
+        *reinterpret_cast<uint64_t*>(arpFormPtr) = static_cast<uint64_t>(uiformID);
         return callResult1;
     }
     return callResult1;

@@ -1805,8 +1805,7 @@ void TESRace_AddPresetNPC(TESRace* apThis, int aeSex, TESNPC* apNPC)
             void* value8;
             if (memory != 0)
             {
-                void* result3 = TESRace_FaceRelatedData_ctor(memory);
-                value8 = result3;
+                value8 = TESRace_FaceRelatedData_ctor(memory);
             }
             else
             {
@@ -8973,8 +8972,7 @@ FaceRelatedData* TESRace_FaceRelatedData_ctor(FaceRelatedData* apThis)
 	apThis->kNeckFatAdjustmentScales_x = NiPoint3_ZERO;
 	float v0 = NiPoint3_ZERO_y;
 	apThis->kNeckFatAdjustmentScales_y = v0;
-	float v1 = NiPoint3_ZERO_z;
-	apThis->kNeckFatAdjustmentScales_z = v1;
+	apThis->kNeckFatAdjustmentScales_z = NiPoint3_ZERO_z;
 	BSFixedString_ctor(&apThis->WrinkleMapPath, v0);
 	return apThis;
 }

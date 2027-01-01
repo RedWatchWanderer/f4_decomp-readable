@@ -138,6 +138,8 @@
 #include "Actor.h"
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
+#include "types/BGSInventoryList.h"
+#include "types/CountInventoryFunctor.h"
 #include "types/HavokBodySaveLoad.h"
 #include "BSTObjectArena.h"
 
@@ -1014,13 +1016,11 @@ uint64_t NiAVObject_Update(uint64_t, NiUpdateData*);
 
 uint32_t TESObjectREFR_lambda_175eca6d_operator_call(lambda_175eca6d* self, uint64_t apRefr)
 {
-    TESObjectREFR* value91 = self->__this;
-    if (apRefr != reinterpret_cast<uint64_t>(value91)) {
+    if (apRefr != reinterpret_cast<uint64_t>(self->__this)) {
         const uint64_t pchild3d = reinterpret_cast<uint64_t>(reinterpret_cast<TESObjectREFR*>(apRefr)->Get3D());
         if (pchild3d != 0) {
             bhkNPCollisionObject_ResetSim(pchild3d, 1);
-            NiUpdateData* value491 = self->childUpdateData;
-            NiAVObject_Update(pchild3d, value491);
+            NiAVObject_Update(pchild3d, self->childUpdateData);
         }
     }
     return BSVisit::Continue;
@@ -1545,62 +1545,9 @@ bool CheckTimeControllers(ChainNode* a_node, bool a_walk)
 
 // @f4 0x140415a30  shared/tesforms/world/TESObjectREFR.cpp:5715
 namespace ns_TESObjectREFR_lambda_d871e172_operator_call {
-struct NiRTTI;
 
 extern NiRTTI NiBillboardNode_ms_RTTI;
 extern NiRTTI NiMultiTargetTransformController_ms_RTTI;
-
-struct NiTimeController
-{
-    virtual void v0();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const; // +0x10
-    virtual void v3();
-    virtual void v4();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void Start();
-    virtual void Stop();
-    virtual void Update();
-    virtual void SetTarget();
-    virtual bool IsTransformController() const; // +0x160
-
-    uint8_t unk08[0x38];
-    NiTimeController* m_spNext; // +0x40
-};
 
 struct NiAVObject
 {
@@ -2136,19 +2083,15 @@ uint32_t TESObjectREFR_lambda_a0a352cc_operator_call(uint64_t self, uint64_t apC
 {
     const uint64_t callResult1 = reinterpret_cast<NiObject*>(apChild)->IsNode();
     if (callResult1 != 0) {
-        const uint64_t value3 = FixedStrings_strLimbNodeName;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apChild + 0x10);
-        if (value4 == value3) {
-            const uint64_t value5 = TaskQueueInterface_pInstance;
-            TaskQueueInterface_QueueNodeDetach(value5, apChild);
-            const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self);
-            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value7);
+        if (value4 == FixedStrings_strLimbNodeName) {
+            TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, apChild);
+            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
             if (value8 != 0) {
                 const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8 + 0x300);
                 if (value9 != 0) {
                     const uint64_t callResult3 = Actor_GetBodyPartData(value8);
-                    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-                    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(value11);
+                    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
                     AIProcess_StoreNodes(value9, value12, callResult3);
                     return BSContainer::Stop;
                 }
@@ -2986,16 +2929,6 @@ class ActorValueInfo;
 class TESObjectCELL;
 class BGSInventoryList;
 
-// Only the TESForm base is used here.
-class TESObject : public TESForm
-{
-};
-
-class TESBoundObject : public TESObject
-{
-};
-
-
 // src: PC_PDB_2019 (NiPoint3A: a 16-byte aligned NiPoint3)
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -3003,14 +2936,6 @@ public:
     NiPoint3A& operator=(const NiPoint3& arPoint) { x = arPoint.x; y = arPoint.y; z = arPoint.z; return *this; }
 
     float w;
-};
-
-// src: PC_PDB_2019 (OBJ_REFR)
-struct __declspec(align(16)) OBJ_REFR
-{
-    NiPoint3A Angle;                     // 0x00
-    NiPoint3A Location;                  // 0x10
-    TESBoundObject* pObjectReference;    // 0x20
 };
 
 class BSSoundHandle
@@ -3378,11 +3303,7 @@ public:
     BSHandleRefObject m_handleRef;           // +0x20
 };
 
-// src: reasoned name
-class Handle {
-public:
-    uint32_t iBits;          // +0x00
-};
+class Handle;
 
 // src: shared NiPointer
 template <class T>
@@ -6248,11 +6169,10 @@ unsigned int TESObjectREFR_lambda_3b7d2ebb_operator_call(Object* apThis, Contain
 	BGSInventoryItem* v0 = apThis->ritem;
 	unsigned int v1 = apContObj->i_count;
 	apThis->ritem->pObject = apContObj->pObj;
-	BGSInventoryItem_Stack* v2 = v0->spStackData;
 	unsigned int v3 = v1;
-	if (v2)
+	if (v0->spStackData)
 	{
-	v2->uiCount = v1 < 1 ? 1 : v1;
+	v0->spStackData->uiCount = v1 < 1 ? 1 : v1;
 	v3 = v1 < 1 ? 1 : v1;
 	}
 	BGSInventoryItem_ForEachExtraList_CollectUsedUniqueIDsVisitor(apThis->ritem, apThis->arFunctor, v0, v3);
@@ -6637,11 +6557,10 @@ unsigned int TESObjectREFR_lambda_674b5da7_operator_call(Object* apThis, Contain
 	BGSInventoryItem* v0 = apThis->ritem;
 	unsigned int v1 = apContObj->i_count;
 	apThis->ritem->pObject = apContObj->pObj;
-	BGSInventoryItem_Stack* v2 = v0->spStackData;
 	unsigned int v3 = v1;
-	if (v2)
+	if (v0->spStackData)
 	{
-	v2->uiCount = v1 < 1 ? 1 : v1;
+	v0->spStackData->uiCount = v1 < 1 ? 1 : v1;
 	v3 = v1 < 1 ? 1 : v1;
 	}
 	HasAliasedObjectFunctor* v4 = apThis->arFunctor;
@@ -8291,10 +8210,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_413693db(PointerL
 namespace ns_InitActionI_ForEach_lambda_4ddae766 {
 struct lambda_4ddae766 { TESObjectREFR* arRef; };   // the members used here
 
-struct InitActionI {
-    InitActionI* next;
-    uint8_t unk08[8];
-};
+class InitActionI;
 
 extern "C" void InitActionI_ForEach_lambda_4ddae766(InitActionI* self, lambda_4ddae766* arFunc)
 {
@@ -9149,11 +9065,6 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_c68653e8(void* arFunctor)
 
 // @f4 0x14041c3a0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dbe25038 {
-struct TESBoundObject
-{
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 struct BGSInventoryItem
 {
@@ -10662,10 +10573,7 @@ public:
 struct TESBoundObject;  // src: PDB 1.10.155
 
 
-// src: PDB 1.10.155
-struct GetBestLightFunctor
-{
-};
+class GetBestLightFunctor;
 
 // InventoryScoringFunctor::operator()  // src: PDB 1.10.155
 BSContainer::ForEachResult InventoryScoringFunctor_operator_call(GetBestLightFunctor* functor, const BGSInventoryItem* item);
@@ -11509,14 +11417,6 @@ private:
 };
 
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
-
 class NiNode;
 
 class NiAVObject : public NiObjectNET
@@ -11535,7 +11435,6 @@ class NiNode : public NiAVObject
 
 class WeaponAnimationGraphManagerHolder;
 class TESObjectARMA;
-class BGSTextureSet;
 
 
 namespace BSModelDB
@@ -11743,7 +11642,7 @@ public:
     uint16_t m_kChildren_m_usSize;
 };
 
-class BGSBodyPartData {};
+class BGSBodyPartData;
 
 class Actor {
 public:
@@ -12131,16 +12030,6 @@ namespace BSContainer
     };
 }
 
-class TESBoundObject
-{
-public:
-    uint64_t unk00;
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
-
 struct ContainerObject
 {
     uint32_t i_count;
@@ -12245,11 +12134,6 @@ struct Stack
 
 struct BGSInventoryItem;
 
-class TESBoundObject;
-struct CountInventoryFunctor
-{
-	TESBoundObject* pObject;
-};
 
 struct BGSInventoryItem
 {
@@ -12875,7 +12759,6 @@ namespace BSContainer {
 enum ForEachResult { Stop, Continue };
 }
 
-class TESBoundObject {};
 class ExtraDataList;
 
 class BGSInventoryItem {
@@ -13202,10 +13085,6 @@ public:
     unsigned int iFormID;             // 14
     unsigned short sInGameFormFlags;  // 18
     unsigned char cFormType;          // 1a
-};
-
-class TESBoundObject : public TESForm
-{
 };
 
 // src: PC_PDB_2019 (BipedAnim)
@@ -14084,10 +13963,6 @@ namespace BSContainer
     };
 }
 
-
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (ContainerObject)
 struct ContainerObject
@@ -15256,8 +15131,7 @@ uint64_t ExtraDataList_HasQuestObjectAlias(ExtraDataList*);
 
 uint32_t BGSInventoryItem_ForEachExtraList_HasQuestObjectFunctor(layout::BGSInventoryItem* self, HasQuestObjectFunctor* arFunctor)
 {
-    layout::BGSInventoryItem_Stack* value151 = self->spStackData.pPtr;
-    layout::BGSInventoryItem_Stack* loopValue9_1 = value151;
+    layout::BGSInventoryItem_Stack* loopValue9_1 = self->spStackData.pPtr;
     uint32_t loopValue9_2 = 1;
     while (loopValue9_1 != 0) {
         ExtraDataList* extra = loopValue9_1->spExtra.pPtr;
@@ -15288,8 +15162,6 @@ enum ENUM_FORM_ID
     kCMPO = 8,
 };
 
-class BGSComponent;
-class TESBoundObject;
 
 template <class T>
 class BSScrapArray;
@@ -15317,12 +15189,6 @@ public:
 
 BaseFormComponent* TESForm_GetFormComponent_2(TESForm* apForm, unsigned int auiComponentType);   // TESForm::GetFormComponent
 
-
-class BGSInventoryList
-{
-public:
-    unsigned int GetCount(const TESBoundObject* apObject) const;
-};
 
 class TESObjectREFR
 {
@@ -16514,24 +16380,15 @@ void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_GetBestLightFunctor(void*
 
 // @f4 0x140420c40  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_GetBestWeaponFunctor {
-// BSReadWriteLock (write side used here).
-struct BSReadWriteLock
-{
-    void BSReadWriteLock_LockForRead() throw();     // LockForWrite
-    void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 // Holds the write lock for its scope.
 struct BSAutoWriteLock
 {
-    explicit BSAutoWriteLock(BSReadWriteLock* lock) throw() : lock(lock) { lock->BSReadWriteLock_LockForRead(); }
+    explicit BSAutoWriteLock(BSReadWriteLock* lock) throw() : lock(lock) { lock->LockForRead(); }
     ~BSAutoWriteLock() throw()
     {
         if (lock)
-            lock->BSReadWriteLock_UnlockRead();
+            lock->UnlockRead();
     }
 
     BSReadWriteLock* lock;
@@ -16566,7 +16423,6 @@ struct Component
 Component* TESForm_GetFormComponent_2(void* form, uint32_t type);    // finds a component by type
 void* BGSInventoryItem_GetScratchItem();
 
-class TESBoundObject;
 class TESObjectREFR
 {
 public:
@@ -16725,24 +16581,15 @@ void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_GetWornMaskVisitor(void* 
 
 // @f4 0x140420e50  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_HasAliasedObjectFunctor {
-// BSReadWriteLock (write side used here).
-struct BSReadWriteLock
-{
-    void BSReadWriteLock_LockForRead() throw();     // LockForWrite
-    void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 // Holds the write lock for its scope.
 struct BSAutoWriteLock
 {
-    explicit BSAutoWriteLock(BSReadWriteLock* lock) throw() : lock(lock) { lock->BSReadWriteLock_LockForRead(); }
+    explicit BSAutoWriteLock(BSReadWriteLock* lock) throw() : lock(lock) { lock->LockForRead(); }
     ~BSAutoWriteLock() throw()
     {
         if (lock)
-            lock->BSReadWriteLock_UnlockRead();
+            lock->UnlockRead();
     }
 
     BSReadWriteLock* lock;
@@ -16777,7 +16624,6 @@ struct Component
 Component* TESForm_GetFormComponent_2(void* form, uint32_t type);    // finds a component by type
 void* BGSInventoryItem_GetScratchItem();
 
-class TESBoundObject;
 class TESObjectREFR
 {
 public:
@@ -19547,32 +19393,24 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64, __int64);
 int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64 apAVObject, __int64 visitor)
 {
     uint32_t i;
-    __int64 v1006;
     int econtrol;
     __int64 collisionObject;
     __int64 v1009;
-    __int64 v1010;
 
-    __int64 v1024;
 
     __int64 uibodyCount;
     __int64 world;
     __int64 v1028;
     __int64 v1029;
-    __int64 v1030;
     __int64 v1044;
-    __int64 v1045;
     __int64 v1050;
     __int64 v_lh2;
     unsigned int icount;
     int v_lh0;
-    __int64 v1060;
     __int64 v1061;
     __int64 v1062;
-    __int64 v1063;
     __int64 v1064;
     i = (unsigned int)0;
-    v1006 = apAVObject;
     econtrol = (int)(i);
     __int64 v1015;
     if (apAVObject != (__int64)0) {
@@ -19580,39 +19418,33 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64 apAVObject, __
         collisionObject = *(__int64*)((char*)(apAVObject) + 256);
         if (collisionObject != (__int64)0) {
             v1009 = *(__int64*)((char*)(collisionObject));
-            v1010 = collisionObject;
-            v1015 = ((__int64 (*)(__int64))(*(__int64*)((char*)(v1009) + 200)))(v1010);
+            v1015 = ((__int64 (*)(__int64))(*(__int64*)((char*)(v1009) + 200)))(collisionObject);
             if (v1015 != (__int64)0) {
-                v1024 = visitor;
-                prootColObj = *(__int64*)((char*)(v1024));
+                prootColObj = *(__int64*)((char*)(visitor));
                 if (*(__int64*)((char*)(prootColObj)) == (__int64)(econtrol)) {
                     *(__int64*)((char*)(prootColObj)) = collisionObject;
                 }
-                uibodyCount = *(__int64*)((char*)(v1024) + 8);
+                uibodyCount = *(__int64*)((char*)(visitor) + 8);
                 *(int*)((char*)(uibodyCount)) += 1;
-                world = *(__int64*)((char*)(v1024) + 16);
+                world = *(__int64*)((char*)(visitor) + 16);
                 v1028 = *(__int64*)((char*)(collisionObject));
                 v1029 = *(__int64*)((char*)(world));
-                v1030 = collisionObject;
-                ((void (*)(__int64, __int64))(*(__int64*)((char*)(v1028) + 360)))(v1030, v1029);
+                ((void (*)(__int64, __int64))(*(__int64*)((char*)(v1028) + 360)))(collisionObject, v1029);
             }
         }
-        v1044 = *(__int64*)((char*)(v1006));
-        v1045 = v1006;
-        v1050 = ((__int64 (*)(__int64))(*(__int64*)((char*)(v1044) + 32)))(v1045);
+        v1044 = *(__int64*)((char*)(apAVObject));
+        v1050 = ((__int64 (*)(__int64))(*(__int64*)((char*)(v1044) + 32)))(apAVObject);
         v_lh2 = v1050;
         if (v1050 != (__int64)0) {
             icount = (unsigned int)(*(unsigned short*)((char*)(v1050) + 306));
             v_lh0 = (int)(icount);
             if (icount != (unsigned int)0) {
-                v1060 = visitor;
                 v1061 = (__int64)(i);
                 LocalL:;
                 if (econtrol != 1) {
                     v1062 = *(__int64*)((char*)(v1050) + 296);
-                    v1063 = v1060;
                     v1064 = *(__int64*)((char*)(v1061) + v1062);
-                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(v1064, v1063);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(v1064, visitor);
                     i = i + (uint32_t)1;
                     v1061 = v1061 + (__int64)8;
                     v1050 = v_lh2;
@@ -21629,11 +21461,6 @@ TESObjectREFR::HandleOutfitItemsFunctor::HandleOutfitItemsFunctor(unsigned int a
 // @f4 0x140425dd0  shared/tesforms/world/TESObjectREFR.cpp:20024
 namespace ns_InventoryScoringFunctor_ctor {
 struct InventoryScoringFunctor;
-
-struct BGSObjectInstance
-{
-	char data[0x10];
-};
 
 struct InventoryScoringFunctor
 {

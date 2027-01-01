@@ -1147,31 +1147,24 @@ namespace PendingHeadTrackQueue
 // @f4 0x140e615a0  game/ai/AIProcess_High.cpp:8698
 void PendingHeadTrackQueue_DoLookAt(MiddleHighProcessData* apData, layout::Actor* apActor, uint64_t arTarget)
 {
-    const uint8_t value1 = apData->bLookAt;
-    if (value1 == 0) {
+    if (apData->bLookAt == 0) {
         return;
     }
-    const uint32_t value2 = apActor->m_uFlags.Flags;
-    if ((static_cast<uint8_t>((value2 >> 9)) & 1) != 0) {
+    if ((static_cast<uint8_t>((apActor->m_uFlags.Flags >> 9)) & 1) != 0) {
         return;
     }
-    const uint32_t value3 = apActor->iFormFlags;
-    if ((static_cast<uint8_t>((value3 >> 0x15)) & 1) != 0) {
+    if ((static_cast<uint8_t>((apActor->iFormFlags >> 0x15)) & 1) != 0) {
         return;
     }
-    if ((static_cast<uint8_t>((value2 >> 1)) & 1) == 0) {
+    if ((static_cast<uint8_t>((apActor->m_uFlags.Flags >> 1)) & 1) == 0) {
         return;
     }
-    AIProcess* value4 = apActor->pCurrentProcess;
-    if (value4 == 0) {
+    if (apActor->pCurrentProcess == 0) {
         return;
     }
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arTarget);
-    *reinterpret_cast<uint32_t*>(&apData->LookAtLocation.x) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arTarget + 0x4);
-    *reinterpret_cast<uint32_t*>(&apData->LookAtLocation.y) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arTarget + 0x8);
-    *reinterpret_cast<uint32_t*>(&apData->LookAtLocation.z) = value9;
+    *reinterpret_cast<uint32_t*>(&apData->LookAtLocation.x) = *reinterpret_cast<const uint32_t*>(arTarget);
+    *reinterpret_cast<uint32_t*>(&apData->LookAtLocation.y) = *reinterpret_cast<const uint32_t*>(arTarget + 0x4);
+    *reinterpret_cast<uint32_t*>(&apData->LookAtLocation.z) = *reinterpret_cast<const uint32_t*>(arTarget + 0x8);
 }
 
 // @f4 0x140e61600  game/ai/AIProcess_High.cpp:8719
@@ -1433,8 +1426,7 @@ void LoadGame_ReanimateData(ReanimateData* arData, uint64_t apLoadGameBuffer)
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, reinterpret_cast<uint64_t>(arData));
     uint32_t outputValue1 = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value4 = outputValue1;
-    const uint64_t callResult3 = TESForm_GetFormByNumericID(value4);
+    const uint64_t callResult3 = TESForm_GetFormByNumericID(outputValue1);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(MagicItem_RTTI_Type_Descriptor), 0);
     arData->pReanimateSpell = reinterpret_cast<MagicItem*>(callResult4);
 }
@@ -1487,12 +1479,9 @@ void SaveGame_QueuedDialogType(uint64_t arData, uint64_t apSaveGameBuffer)
 {
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arData, 4, 4, 0);
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arData + 0x4, 4, 4, 0);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arData + 0x8);
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, value3, 0);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arData + 0x10);
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, value5, 0);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arData + 0x18);
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, value7, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(arData + 0x8), 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(arData + 0x10), 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(arData + 0x18), 0);
 }
 }   // namespace ns_SaveGame_QueuedDialogType
 
@@ -1943,19 +1932,13 @@ __int64 BSUtilities_GetObjectByName(__int64, __int64, bool, bool);
 void FindActorEyeGeometry(__int64 apActor, __int64 arGeo)
 {
     __int64 v1005;
-    __int64 v1006;
-    __int64 v1007;
     __int64 nPC;
     __int64 headPart;
-    __int64 v1036;
     __int64 player;
     __int64 v1043;
-    __int64 v1053;
     __int64 objectByName;
-    __int64 v1083;
     __int64 newGeo;
     __int64 oldGeo;
-    __int64 v1115;
     __int64 t13;
     __int64 t19;
     __int64 t23;
@@ -1963,43 +1946,38 @@ void FindActorEyeGeometry(__int64 apActor, __int64 arGeo)
     __int64 t29;
     int t31;
     v1005 = (unsigned int)0;
-    v1006 = arGeo;
-    v1007 = apActor;
     if (apActor != (__int64)0) {
         nPC = Actor_GetNPC();
         headPart = TESNPC_GetHeadPart_2(nPC, (unsigned int)(v1005) + (unsigned int)2);
-        v1036 = headPart;
         if (headPart != (__int64)0) {
             player = *(__int64*)pPlayer;
-            if (v1007 == player) {
+            if (apActor == player) {
                 (*(__int64*)((char*)(player)));
                 v1043 = ((PlayerCharacter*)(player))->GetCurrent3D();
             } else {
-                (*(__int64*)((char*)(v1007)));
-                v1053 = v1007;
-                v1043 = ((TESObjectREFR*)(v1053))->Get3D();
+                (*(__int64*)((char*)(apActor)));
+                v1043 = ((TESObjectREFR*)(apActor))->Get3D();
             }
-            objectByName = BSUtilities_GetObjectByName(v1043, v1036 + (__int64)368, true, true);
+            objectByName = BSUtilities_GetObjectByName(v1043, headPart + (__int64)368, true, true);
             if (objectByName != (__int64)0) {
                 t13 = (__int64)&*(int*)((char*)(objectByName) + 8);
                 _InterlockedIncrement((long*)(t13));
                 (*(__int64*)((char*)(objectByName)));
-                v1083 = objectByName;
                 v1005 = objectByName;
-                newGeo = ((NiObject*)(v1083))->IsGeometry();
+                newGeo = ((NiObject*)(objectByName))->IsGeometry();
                 goto LocalL;
             }
         }
     }
     newGeo = v1005;
     LocalL:;
-    oldGeo = *(__int64*)((char*)(v1006));
+    oldGeo = *(__int64*)((char*)(arGeo));
     if (oldGeo != newGeo) {
         if (newGeo != (__int64)0) {
             t19 = (__int64)&*(int*)((char*)(newGeo) + 8);
             _InterlockedIncrement((long*)(t19));
         }
-        *(__int64*)((char*)(v1006)) = newGeo;
+        *(__int64*)((char*)(arGeo)) = newGeo;
         if (oldGeo != (__int64)0) {
             t23 = (__int64)&*(int*)((char*)(oldGeo) + 8);
             t25 = (int)_InterlockedDecrement((long*)(t23));
@@ -2014,8 +1992,7 @@ void FindActorEyeGeometry(__int64 apActor, __int64 arGeo)
         t31 = (int)_InterlockedDecrement((long*)(t29));
         if (t31 == 0) {
             (*(__int64*)((char*)(v1005)));
-            v1115 = v1005;
-            ((vc4*)(v1115))->DeleteThis();
+            ((vc4*)(v1005))->DeleteThis();
         }
     }
     return;
@@ -2206,7 +2183,6 @@ void SetHeadTrackTargetActorsOnly(void* arData, void* arMHData, void* apForActor
 {
     StackObj58 tmp;
     void* result;
-    void* result2;
     bool bisactor;
     if (apRef != 0)
     {
@@ -2235,7 +2211,7 @@ void SetHeadTrackTargetActorsOnly(void* arData, void* arMHData, void* apForActor
     ((int*)arData)[(__int64)apArg4 + 141] = value3;
     if (bisactor)
     {
-        result2 = OnNewHeadTrackTarget(arData, arMHData, apForActor, apFaceAnimData);
+        OnNewHeadTrackTarget(arData, arMHData, apForActor, apFaceAnimData);
     }
 }
 }   // namespace ns_SetHeadTrackTargetActorsOnly
@@ -2363,7 +2339,6 @@ void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData,
 {
     layout::TESRace* prace;
     unsigned int uichannelCount;
-    unsigned int v1004;
     unsigned int v1005;
     __int64 phonemeTargetsBuffer;
     __int64 v1007;
@@ -2372,8 +2347,7 @@ void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData,
         prace = reinterpret_cast<layout::TESRace*>(arActor->pRace);
         uichannelCount = (unsigned int)(static_cast<int>((reinterpret_cast<layout::TESRace*>(arActor->pRace))->pPhonemeTargetsA.iSize));
         if (uichannelCount == (unsigned int)0) {
-            v1004 = (unsigned int)(prace->Data.iFlags);
-            v1005 = v1004 >> 1;
+            v1005 = (unsigned int)(prace->Data.iFlags) >> 1;
             t3 = (unsigned char)((unsigned char)(v1005) & (unsigned char)1);
             if (t3 != (unsigned char)0) {
                 std::atomic_signal_fence(std::memory_order_seq_cst); uichannelCount = (unsigned int)(43);
@@ -2765,7 +2739,6 @@ inline void decref_18(int * v1, uint64_t * home_8)
 
 bool RequestDefaultSubGraph_AIProcess_High(int64_t arActorC,uint64_t arePriorityC,uint64_t arSubGraphHandle,uint64_t arSubGraphID)
 {
-    int *v1;
     bool result;
 
     uint64_t *spmanager = nullptr;
@@ -2780,8 +2753,7 @@ bool RequestDefaultSubGraph_AIProcess_High(int64_t arActorC,uint64_t arePriority
     result = 0;
 LAB:
     if (spmanager != nullptr) {
-        v1 = (int *)(spmanager + 1);
-        decref_18(v1, spmanager);
+        decref_18((int *)(spmanager + 1), spmanager);
     }
     return result;
 }
@@ -5194,8 +5166,7 @@ uint32_t AIProcess_High_lambda_844387d1_operator_call(char* self, char* aspProje
 {
     uint8_t result1 = Projectile_Manager_IsProjectileCellAttached(aspProjectile);
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(self);
-        return AIProcess_High_lambda_53ba5a99_operator_call(value2, aspProjectile);
+        return AIProcess_High_lambda_53ba5a99_operator_call(*reinterpret_cast<char**>(self), aspProjectile);
     }
     return BSContainer::Continue;
 }
@@ -5213,15 +5184,11 @@ uint32_t AIProcess_High_lambda_4fd4d345_operator_call(lambda_4fd4d345* self, lay
 {
     const lambda_6073d2ea* value1 = self->arFunctor;
     const uint32_t value2 = arEquippedItem->EquipIndex.uiIndex;
-    const uint64_t value3 = reinterpret_cast<uint64_t>(value1->bweaponDrawn);
-    const uint64_t value4 = reinterpret_cast<uint64_t>(value1->pactor);
-    TESForm* value5 = arEquippedItem->Item.pObject;
-    const uint8_t value6 = *reinterpret_cast<const uint8_t*>(value3);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value4);
-    Actor_ReparentWeapon(value7, reinterpret_cast<uint64_t>(value5), value2, static_cast<uint32_t>(value6));
-    const uint64_t value9 = reinterpret_cast<uint64_t>(value1->pactor);
+    const uint8_t value6 = *reinterpret_cast<const uint8_t*>(value1->bweaponDrawn);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value1->pactor);
+    Actor_ReparentWeapon(value7, reinterpret_cast<uint64_t>(arEquippedItem->Item.pObject), value2, static_cast<uint32_t>(value6));
     const uint32_t value10 = arEquippedItem->EquipIndex.uiIndex;
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value9);
+    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value1->pactor);
     EquippedItemData* value12 = arEquippedItem->spData.m_pObject;
     EquippedWeaponData_GenerateFireLocationData(reinterpret_cast<uint64_t>(value12), value11, reinterpret_cast<uint64_t>(arEquippedItem), value10);
     return BSContainer::Continue;
@@ -7805,8 +7772,7 @@ extern unsigned char AIProcess_PendingActorHeadData_vftable[];
 
 uint64_t AIProcess_PendingActorHeadData_ctor(uint64_t self, uint64_t apNPC, uint64_t ahActor, uint64_t abChargen, uint64_t abUpdateBodyTint, uint64_t ausUpdateFlags)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahActor);
-    uint32_t outputValue1 = value1;
+    uint32_t outputValue1 = *reinterpret_cast<const uint32_t*>(ahActor);
     BSFaceGenPendingHeadData_ctor(self, apNPC, reinterpret_cast<uintptr_t>(&outputValue1), abChargen, 1, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(abUpdateBodyTint))), IO_TASK_PRIORITY_CRITICAL, static_cast<uint64_t>(0));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(AIProcess_PendingActorHeadData_vftable);
     *reinterpret_cast<uint16_t*>(self + 0x88) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausUpdateFlags)));
@@ -10238,15 +10204,14 @@ uint32_t RandomDialogueStoryEventProcessor_ProcessEvent(uint64_t self, uint64_t 
         uint8_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arEvt);
-    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-    localState1.value1 = value1;
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arEvt + 0x4);
-    localState1.value2 = static_cast<uint8_t>(static_cast<uint32_t>(value4));
-    if (value2 == 0) {
+    const uint64_t processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
+    localState1.value1 = *reinterpret_cast<const uint32_t*>(arEvt);
+    const uint8_t startedQuest = *reinterpret_cast<const uint8_t*>(arEvt + 0x4);
+    localState1.value2 = static_cast<uint8_t>(static_cast<uint32_t>(startedQuest));
+    if (processLists == 0) {
         return Continue;
     }
-    ProcessLists_ForHighProcessArray_RandomDialogueStoryEventProcessor(value2, reinterpret_cast<uintptr_t>(&localState1));
+    ProcessLists_ForHighProcessArray_RandomDialogueStoryEventProcessor(processLists, reinterpret_cast<uintptr_t>(&localState1));
     return Continue;
 }
 
@@ -11030,8 +10995,7 @@ unsigned char Actor::ShouldAIProcessActor()
 	unsigned int u2d02 = m_uFlags;
 	if (!((unsigned char)(u2d02 >> 9) & 1))
 	{
-	unsigned int v1 = iFormFlags >> 0x15;
-	if (!((unsigned char)(v1) & 1))
+	if (!((unsigned char)(iFormFlags >> 0x15) & 1))
 	{
 	if ((unsigned char)(u2d02 >> 1) & 1)
 	{

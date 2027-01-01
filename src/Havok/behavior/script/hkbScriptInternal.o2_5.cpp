@@ -4197,10 +4197,8 @@ void hkbInternal_hks_getTableMemory(layout::hkbInternal_lua_State* obj, __int64 
     __int64 value14;
     __int64 value15;
     layout::hks_HksGlobal* value4 = obj->m_global;
-    __int64 value5 = value + value2 + value3;
-    __int64 value6 = reinterpret_cast<__int64>(&value4->m_collector);
-    __int64 value7 = value5;
-    hkbInternal_hks_GarbageCollector_checkStep(value6, obj, 3);
+    __int64 value7 = value + value2 + value3;
+    hkbInternal_hks_GarbageCollector_checkStep(reinterpret_cast<__int64>(&value4->m_collector), obj, 3);
     __int64 value8 = 0;
     again:
     unsigned int index = (unsigned int)value8;

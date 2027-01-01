@@ -23,6 +23,7 @@
 #include "layout/std_unique_ptr_ButtonHintDataVector.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "types/ButtonHintData.h"
 
 // @f4 0x140b07020  bsmenu/components/BSGFxFunctionHandler.h:88
 namespace ns_BSTFunction_ButtonHintDataWithClone_ctor {
@@ -329,18 +330,16 @@ void ButtonHintDataVector_dtor(uint64_t self)
     BSTArrayHeapAllocator_dtor(self + 0x58);
     const uint32_t value471 = *reinterpret_cast<const uint32_t*>(self + 0x40);
     if ((static_cast<uint8_t>((value471 >> 6)) & 1) != 0) {
-        const uint64_t value591 = *reinterpret_cast<const uint64_t*>(self + 0x48);
         const uint64_t value631 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value631, self + 0x38, value591);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value631, self + 0x38, *reinterpret_cast<const uint64_t*>(self + 0x48));
         *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
     }
     *reinterpret_cast<uint32_t*>(self + 0x40) = 0;
     BSTArray_dtor_BSGFxFunctionBase(self + 0x20);
     const uint32_t value921 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if ((static_cast<uint8_t>((value921 >> 6)) & 1) != 0) {
-        const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint64_t value1061 = *reinterpret_cast<const uint64_t*>(self);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value1061, self, value1021);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value1061, self, *reinterpret_cast<const uint64_t*>(self + 0x10));
         *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
     }
     *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
@@ -648,11 +647,6 @@ void* ButtonHintDataVector_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140b07f00
 namespace ns_ButtonHintDataWithClone_scalar_deleting_dtor {
-struct ButtonHintData
-{
-	char data[0x8];
-};
-
 struct ButtonHintDataWithClone
 {
 	char pad00[0x98];

@@ -6497,8 +6497,7 @@ void BSFixedString_dtor(uint64_t*);
 void TESIdleForm_SetAnimFileName(char* self, const char* apName)
 {
     uint64_t out1;
-    char* result1 = BSFixedString_ctor_char(&out1, apName);
-    BSFixedString_operator_assign_2((self + 0x58), result1);
+    BSFixedString_operator_assign_2((self + 0x58), BSFixedString_ctor_char(&out1, apName));
     BSFixedString_dtor(&out1);
 }
 }   // namespace ns_TESIdleForm_SetAnimFileName

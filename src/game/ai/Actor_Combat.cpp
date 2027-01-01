@@ -2317,8 +2317,7 @@ extern uint32_t BGSEquipIndex_INVALID;
 
 uint64_t Actor_GetCurrentMeleeAttackEquipIndex(Actor* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = BGSEquipIndex_INVALID;
-    *reinterpret_cast<uint32_t*>(arg2) = value1;
+    *reinterpret_cast<uint32_t*>(arg2) = BGSEquipIndex_INVALID;
     AIProcess* currentProcess = arg1->pCurrentProcess;
     if (currentProcess == 0) {
         return arg2;
@@ -6248,13 +6247,11 @@ uint64_t AIProcess_SetBleedoutAttacker(AIProcess*, uint64_t);
 
 void Actor_SetBleedoutAttacker(Actor* self, layout::BSPointerHandle_Actor* ahAttacker)
 {
-    AIProcess* value1 = self->pCurrentProcess;
-    if (value1 == 0) {
+    if (self->pCurrentProcess == 0) {
         return;
     }
-    const uint32_t value2 = ahAttacker->iBits;
-    uint32_t outputValue1 = value2;
-    AIProcess_SetBleedoutAttacker(value1, reinterpret_cast<uintptr_t>(&outputValue1));
+    uint32_t outputValue1 = ahAttacker->iBits;
+    AIProcess_SetBleedoutAttacker(self->pCurrentProcess, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 
 // @f4 0x140e07980  game/ai/Actor_Combat.cpp:529
@@ -7392,11 +7389,9 @@ uint32_t Actor_Combat_lambda_e687dbce_operator_call(lambda_e687dbce* self, BGSIn
 {
     const uint64_t callResult1 = BGSInventoryItem_IsEquipped(arItem, 0);
     if (static_cast<uint8_t>(callResult1) != 0) {
-        TESBoundObject* value2 = arItem->pObject;
         GetCurrentWeaponHealthPctFunctor* value3 = self->arFunctor;
-        if (value2 != 0) {
-            const uint8_t value4 = value2->cFormType;
-            if (value4 == 0x2b) {
+        if (arItem->pObject != 0) {
+            if (arItem->pObject->cFormType == 0x2b) {
                 BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(arItem, value3);
                 const uint32_t value6 = value3->eResult;
                 return value6;

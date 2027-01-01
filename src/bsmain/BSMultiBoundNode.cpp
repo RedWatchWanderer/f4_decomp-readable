@@ -90,7 +90,6 @@ void BSMultiBoundNode_CopyMembers(BSMultiBoundNode* self, uint64_t pDest, uint64
         if (oldMultiBound != 0) {
             const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldMultiBound)->value));
             if (atomicValue811 == 0) {
-                const uint64_t value871 = *reinterpret_cast<const uint64_t*>(oldMultiBound);
                 reinterpret_cast<NiRefObject*>(oldMultiBound)->DeleteThis();
             }
         }

@@ -471,9 +471,7 @@ void PipboyInventoryUtils_IsVaultSuit()
 {
     char* pkeyForm = BGSKeywordForm_GetFormAsKeywordFormConst();
     if (pkeyForm != 0) {
-        char* value2 = VaultSuit_DO_pForm;
-        char* value3 = *reinterpret_cast<char**>((pkeyForm + 0x8));
-        (*reinterpret_cast<void (***)(char*, char*, uint32_t)>((pkeyForm + 0x8)))[1]((pkeyForm + 0x8), value2, 0);
+        (*reinterpret_cast<void (***)(char*, char*, uint32_t)>((pkeyForm + 0x8)))[1]((pkeyForm + 0x8), VaultSuit_DO_pForm, 0);
     }
 }
 }   // namespace ns_PipboyInventoryUtils_IsVaultSuit
@@ -865,8 +863,7 @@ void PipboyObject_Clear(char*);
 void PipboyInventoryData_DoClearData(char* self)
 {
     PipboyInventoryData_ClearAllItems(self);
-    char* value2 = *reinterpret_cast<char**>((self + 0xE8));
-    PipboyObject_Clear(value2);
+    PipboyObject_Clear(*reinterpret_cast<char**>((self + 0xE8)));
 }
 }   // namespace ns_PipboyInventoryData_DoClearData
 
@@ -1393,12 +1390,11 @@ extern uint32_t hPlayer;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyInventoryData_ProcessEvent_PerkEntryUpdatedEvent(char* self, char* arEvent)
 {
-    uint32_t value1 = hPlayer;
     uint32_t value2 = *reinterpret_cast<uint32_t*>(arEvent);
-    if (value2 == value1) {
-        char* value3 = *reinterpret_cast<char**>((arEvent + 0x8));
-        if (value3 != 0) {
-            uint32_t type = reinterpret_cast<BGSPerkEntry*>(value3)->GetType();
+    if (value2 == hPlayer) {
+        char* perkEntry = *reinterpret_cast<char**>((arEvent + 0x8));
+        if (perkEntry != 0) {
+            uint32_t type = reinterpret_cast<BGSPerkEntry*>(perkEntry)->GetType();
             if (type != 1) {
                 PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), WEAP_ID);
                 PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), ARMO_ID);
@@ -1418,9 +1414,8 @@ extern uint32_t hPlayer;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyInventoryData_ProcessEvent_PerkValueChangedEvent(char* self, char* arEvent)
 {
-    uint32_t value1 = hPlayer;
     uint32_t value2 = *reinterpret_cast<uint32_t*>((arEvent + 0x4));
-    if (value2 == value1) {
+    if (value2 == hPlayer) {
         PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), WEAP_ID);
         PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), ARMO_ID);
         PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), ALCH_ID);
@@ -1439,8 +1434,7 @@ void PipboyInventoryData_RepopulateItem(char*, char*);
 uint32_t PipboyInventoryData_ProcessEvent_InventoryInterface(char* self, char* rEvent)
 {
     PipboyDataGroup_LockDataGroup((self - 0xC0));
-    char* value2 = *reinterpret_cast<char**>(rEvent);
-    PipboyInventoryData_RepopulateItem((self - 0xC0), value2);
+    PipboyInventoryData_RepopulateItem((self - 0xC0), *reinterpret_cast<char**>(rEvent));
     PipboyDataGroup_UnlockDataGroup((self - 0xC0));
     return Continue;
 }
@@ -2552,12 +2546,10 @@ void PipboyInventoryData_PopulatePaperDollSection(uint64_t self, BGSInventoryIte
     if (apInventoryItem == 0) {
         return;
     } else {
-        TESBoundObject* value101 = apInventoryItem->pObject;
-        if (value101 == 0) {
+        if (apInventoryItem->pObject == 0) {
             return;
         } else {
-            const uint8_t value211 = value101->cFormType;
-            if (value211 != 0x1d) {
+            if (apInventoryItem->pObject->cFormType != 0x1d) {
                 return;
             } else {
                 const uint64_t callResult471 = PipboyObject_CreateMember_PipboyArray(apItemEntry, reinterpret_cast<uintptr_t>(PipboyInventoryData_PaperdollKeySC));
@@ -5053,8 +5045,7 @@ void PipboyArray_CreateElement_unsigned_int(char*, uint32_t);
 uint32_t PipboyInventoryData_lambda_88d973a9_operator_call(char* self, char* apItementry)
 {
     uint32_t id = PipboyValue_GetId(apItementry);
-    char* value2 = *reinterpret_cast<char**>(self);
-    char* value3 = *reinterpret_cast<char**>(value2);
+    char* value3 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
     PipboyArray_CreateElement_unsigned_int(value3, id);
     return BSContainer::Continue;
 }
@@ -8469,8 +8460,7 @@ void InventoryInterface_Handle_ctor_TESBoundObject(char*, uint32_t*, TESBoundObj
 char* PipboyInventoryData_StackEntry_ctor(char* self, char* ahItemOwner, TESBoundObject* apObject)
 {
     *reinterpret_cast<char**>(self) = 0;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
-    uint32_t    out1 = value1;
+    uint32_t    out1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
     InventoryInterface_Handle_ctor_TESBoundObject((self + 0x8), &out1, apObject);
     return self;
 }
@@ -8573,7 +8563,6 @@ char* PipboyPrimitiveValue_int_operator_assign(char* self, uint32_t aValue)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x18));
     if (value1 != aValue) {
-        char* value2 = *reinterpret_cast<char**>(self);
         *reinterpret_cast<uint32_t*>((self + 0x18)) = aValue;
         (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
@@ -8586,7 +8575,6 @@ char* PipboyPrimitiveValue_unsigned_int_operator_assign(char* self, uint32_t aVa
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x18));
     if (value1 != aValue) {
-        char* value2 = *reinterpret_cast<char**>(self);
         *reinterpret_cast<uint32_t*>((self + 0x18)) = aValue;
         (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
@@ -8605,7 +8593,6 @@ char* PipboyPrimitiveValue_BSFixedStringCS_operator_assign(char* self, char* aVa
     char* value2 = *reinterpret_cast<char**>((self + 0x18));
     if (value2 != value1) {
         BSFixedStringCS_operator_assign((self + 0x18));
-        char* value4 = *reinterpret_cast<char**>(self);
         (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
     BSFixedStringCS_dtor(aValue);
@@ -9780,8 +9767,7 @@ void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 void PipboyPrimitiveValue_bool_SerializeChanges(char* self, char* arSerializer)
 {
     PipboyValue_SerializeChanges(self);
-    char* value2 = *reinterpret_cast<char**>(arSerializer);
-    BSByteBuffer_Write(value2, (self + 0x18), 1);
+    BSByteBuffer_Write(*reinterpret_cast<char**>(arSerializer), (self + 0x18), 1);
 }
 }   // namespace ns_PipboyPrimitiveValue_bool_SerializeChanges
 

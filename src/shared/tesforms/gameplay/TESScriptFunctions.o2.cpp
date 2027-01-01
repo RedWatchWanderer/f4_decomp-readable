@@ -7748,10 +7748,8 @@ uint8_t Script_SetLocAliasClearedFunction(uint64_t apParameters, uint64_t apComp
     int iflag = 0;
     const uint64_t callResult781 = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, reinterpret_cast<uintptr_t>(&uialiasID), reinterpret_cast<uintptr_t>(&iflag));
     if (static_cast<uint8_t>(callResult781) != 0) {
-        const uint64_t value1111 = Script_pScopeQuest;
-        if (value1111 != 0) {
-            const uint32_t value1201 = uialiasID;
-            const uint64_t callResult1241 = TESQuest_GetAliasedLoc(value1111, value1201);
+        if (Script_pScopeQuest != 0) {
+            const uint64_t callResult1241 = TESQuest_GetAliasedLoc(Script_pScopeQuest, uialiasID);
             if (callResult1241 != 0) {
                 const uint32_t value1341 = iflag;
                 BGSLocation_SetLocationCleared(callResult1241, value1341 != 0);

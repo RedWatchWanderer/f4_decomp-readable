@@ -1982,7 +1982,6 @@ void ImageSpaceManager::ShutdownGeometry()
         spScreenTriShape = 0;
         const uint32_t atomicValue301 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldScreenTriShape)->value));
         if (atomicValue301 == 0) {
-            const uint64_t value361 = *reinterpret_cast<const uint64_t*>(oldScreenTriShape);
             reinterpret_cast<NiRefObject*>(oldScreenTriShape)->DeleteThis();
         }
     }
@@ -1991,7 +1990,6 @@ void ImageSpaceManager::ShutdownGeometry()
         spPartialScreenTriShape = 0;
         const uint32_t atomicValue591 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPartialScreenTriShape)->value));
         if (atomicValue591 == 0) {
-            const uint64_t value651 = *reinterpret_cast<const uint64_t*>(oldPartialScreenTriShape);
             reinterpret_cast<DispatchInterface_44*>(oldPartialScreenTriShape)->DeleteThis();
         }
     }
@@ -2000,7 +1998,6 @@ void ImageSpaceManager::ShutdownGeometry()
         spDynamicScreenTriShape = 0;
         const uint32_t atomicValue881 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldDynamicScreenTriShape)->value));
         if (atomicValue881 == 0) {
-            const uint64_t value941 = *reinterpret_cast<const uint64_t*>(oldDynamicScreenTriShape);
             reinterpret_cast<DispatchInterface_61*>(oldDynamicScreenTriShape)->DeleteThis();
         }
     }
@@ -2035,7 +2032,6 @@ void ImageSpaceManager_PrepareEndOfFrameEffects(uint64_t self)
         const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self + 0x18);
         const uint64_t value521 = *reinterpret_cast<const uint64_t*>(loopValue2 + value481);
         if (value521 != 0) {
-            const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value521);
             const uint64_t callResult641 = reinterpret_cast<ImageSpaceEffect*>(value521)->IsActive();
             if (static_cast<uint8_t>(callResult641) != 0) {
                 ImageSpaceManager_iActiveEffectsCount = (ImageSpaceManager_iActiveEffectsCount + 1);
@@ -17120,17 +17116,13 @@ extern __declspec(thread) uint64_t BSGraphics_pContext;
 void BSGraphics_Renderer_FlushConstantGroup(uint64_t self, ConstantGroup* apConstantGroup1, ConstantGroup* apConstantGroup2)
 {
     BSGraphics_CheckCurrentThread();
-    ID3D11Buffer* value261 = apConstantGroup1->pBuffer;
-    if (value261 != 0) {
+    if (apConstantGroup1->pBuffer != 0) {
         const uint64_t value611 = BSGraphics_pContext;
-        const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value611);
-        reinterpret_cast<ID3D11DeviceContext*>(value611)->Unmap(reinterpret_cast<uint64_t>(value261), 0);
+        reinterpret_cast<ID3D11DeviceContext*>(value611)->Unmap(reinterpret_cast<uint64_t>(apConstantGroup1->pBuffer), 0);
     }
-    ID3D11Buffer* value711 = apConstantGroup2->pBuffer;
-    if (value711 != 0) {
+    if (apConstantGroup2->pBuffer != 0) {
         const uint64_t value951 = BSGraphics_pContext;
-        const uint64_t value991 = *reinterpret_cast<const uint64_t*>(value951);
-        reinterpret_cast<DispatchInterface_66*>(value951)->Unmap(reinterpret_cast<uint64_t>(value711), 0);
+        reinterpret_cast<DispatchInterface_66*>(value951)->Unmap(reinterpret_cast<uint64_t>(apConstantGroup2->pBuffer), 0);
     }
 }
 }   // namespace ns_BSGraphics_Renderer_FlushConstantGroup

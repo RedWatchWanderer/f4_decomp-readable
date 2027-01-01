@@ -53,12 +53,10 @@ void BGSSkinForm_InitComponent(uint64_t self, uint64_t apOwner)
     uint32_t itempint;
     const uint64_t oldFormSkin = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (oldFormSkin != 0) {
-        const uint32_t value231 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-        itempint = value231;
+        itempint = *reinterpret_cast<const uint32_t*>(self + 0x8);
         const uint64_t callResult361 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
         TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&itempint), callResult361);
-        const uint32_t value541 = itempint;
-        const uint64_t callResult581 = TESForm_GetFormByNumericID(value541);
+        const uint64_t callResult581 = TESForm_GetFormByNumericID(itempint);
         const uint64_t callResult901 = RTDynamicCast(callResult581, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectARMO_RTTI_Type_Descriptor), 0);
         *reinterpret_cast<uint64_t*>(self + 0x8) = callResult901;
         if (callResult901 == 0) {

@@ -2558,13 +2558,10 @@ uint64_t CombatPathingGoalPolicyLocation_SetupGoal(uint64_t, CombatPathingReques
 void CombatPathingGoalPolicyInvestigateLocation_Setup(layout::CombatPathingGoalPolicyInvestigateLocation* self, layout::CombatNavmeshSearch* apSearch)
 {
     self->pSearch = reinterpret_cast<CombatNavmeshSearch*>(apSearch);
-    CombatPathingRequest* value2 = apSearch->spRequest.pPtr;
-    CombatCoverSearch* value3 = self->spCoverSearch.m_pObject;
-    CombatCoverSearch_SetRequest(value3, value2);
+    CombatCoverSearch_SetRequest(self->spCoverSearch.m_pObject, apSearch->spRequest.pPtr);
     layout::CombatNavmeshSearch* value5 = reinterpret_cast<layout::CombatNavmeshSearch*>(self->pSearch);
     self->GoalLocation.pSearch = reinterpret_cast<CombatNavmeshSearch*>(apSearch);
-    CombatPathingRequest* value7 = value5->spRequest.pPtr;
-    CombatPathingGoalPolicyLocation_SetupGoal(reinterpret_cast<uint64_t>(&self->GoalLocation), value7);
+    CombatPathingGoalPolicyLocation_SetupGoal(reinterpret_cast<uint64_t>(&self->GoalLocation), value5->spRequest.pPtr);
 }
 
 // @f4 0x1411b8e10  game/ai/combat/CombatPath.h:269

@@ -45,7 +45,6 @@ uint64_t BSShadowParabolicLight_dtor(uint64_t self)
     const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     const uint64_t value261 = *reinterpret_cast<const uint64_t*>(value191 + 0xe0);
     if (value261 != 0) {
-        const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value261);
         reinterpret_cast<BSCullingProcess*>(value261)->Invoke(1);
     }
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x198);

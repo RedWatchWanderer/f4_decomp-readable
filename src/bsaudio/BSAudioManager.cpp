@@ -2202,65 +2202,47 @@ void BSReadWriteLock_UnlockRead(__int64);
 
 int BSAudioManager_IsValid(__int64 self)
 {
-    __int64 v1003;
     unsigned int multisoundMasterID;
-    __int64 v1017;
-    unsigned int v1018;
-    __int64 v1032;
-    unsigned int v1033;
-    unsigned int v1034;
     __int64 soundStateMapTable;
-    unsigned int v1049;
+    unsigned int soundStateMapSize;
     __int64 v1050;
     int v_lh0;
     __int64 v1051;
     __int64 v1041;
-    __int64 v1052;
     __int64 v1053;
     unsigned char v1054;
-    __int64 v1055;
-    unsigned int v1069;
     __int64 v1072;
     __int64 t6;
     __int64 t7;
-    v1003 = self;
     multisoundMasterID = BSAudioManager_GetMultisoundMasterID();
-    v1017 = (__int64)StateMapRWLock;
-    v1018 = multisoundMasterID;
-    BSReadWriteLock_LockForRead(v1017);
-    v1032 = (__int64)&v_lh0;
-    v1033 = (unsigned int)0;
-    v1034 = v1018;
-    BSCRC32_GenerateCRC_2(v1032, (int)(v1034), (int)(v1033));
-    soundStateMapTable = *(__int64*)((char*)(v1003) + 128);
+    BSReadWriteLock_LockForRead((__int64)StateMapRWLock);
+    BSCRC32_GenerateCRC_2((__int64)&v_lh0, (int)(multisoundMasterID), (int)(0));
+    soundStateMapTable = *(__int64*)((char*)(self) + 128);
     if (soundStateMapTable != (__int64)0) {
-        v1049 = (unsigned int)(*(int*)((char*)(v1003) + 100));
+        soundStateMapSize = (unsigned int)(*(int*)((char*)(self) + 100));
         v1050 = (unsigned int)(v_lh0);
-        v1051 = v1049 - (unsigned int)1;
+        v1051 = soundStateMapSize - (unsigned int)1;
         v1041 = v1051 & v1050;
         t6 = v1041 << 1;
-        v1052 = v1041 + t6;
-        t7 = v1052 << 3;
+        t7 = (v1041 + t6) << 3;
         v1053 = soundStateMapTable + t7;
         if (v1053 != (__int64)0 && *(__int64*)((char*)(v1053) + 16) != (__int64)0) {
             do {
-                if (*(int*)((char*)(v1053)) == (int)(v1018)) {
+                if (*(int*)((char*)(v1053)) == (int)(multisoundMasterID)) {
                     if (v1053 <= (__int64)0 && v1053 >= (__int64)0) break;
                     v1072 = *(__int64*)((char*)(v1053) + 8);
-                    if (v1072 == (__int64)0 || *(int*)((char*)(v1072) + 24) != (int)(v1018)) break;
+                    if (v1072 == (__int64)0 || *(int*)((char*)(v1072) + 24) != (int)(multisoundMasterID)) break;
                     v1054 = (unsigned char)1;
                     goto LType;
                 }
                 v1053 = *(__int64*)((char*)(v1053) + 16);
-            } while (v1053 != (__int64)0 && v1053 != *(__int64*)((char*)(v1003) + 112));
+            } while (v1053 != (__int64)0 && v1053 != *(__int64*)((char*)(self) + 112));
         }
     }
     v1054 = (unsigned char)0;
     LType:;
-    v1055 = (__int64)StateMapRWLock;
-    BSReadWriteLock_UnlockRead(v1055);
-    v1069 = (unsigned int)(v1054);
-    return (int)(v1069);
+    BSReadWriteLock_UnlockRead((__int64)StateMapRWLock);
+    return (int)(v1054);
 }
 }   // namespace ns_BSAudioManager_IsValid
 
@@ -3450,8 +3432,7 @@ unsigned char BSAudioManager::DropOrDeferMessage(BSSoundMessage& arMsg, Arg2* ar
 	if (r0)
 	{
 	arpExtractedSound->u0 = (unsigned __int64)hv0;
-	unsigned int v1 = hv0->uiStateFlags >> 4;
-	if ((unsigned char)(v1) & 1)
+	if ((unsigned char)(hv0->uiStateFlags >> 4) & 1)
 	{
 	return 0;
 	}
@@ -4719,17 +4700,10 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
     __int64 v1011;
     float v1012;
     __int64 v1013;
-    __int64 v1014;
-    __int64 v1015;
     unsigned __int64 v1016;
-    __int64 v1030;
-    unsigned int v1031;
-    __int64 v1032;
-    __int64 v1046;
     unsigned int masterID;
     unsigned int v1060;
     __int64 v1061;
-    unsigned int v1062;
     __int64 v1063;
     __int64 v1064;
     __int64 v1065;
@@ -4737,7 +4711,6 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
     unsigned char insertUninitialized;
     __int64 v1080;
     __int64 v1081;
-    __int64 v1082;
     __int64 v1083;
     struct { __int64 rz_v; } v1084;
     unsigned int rz_v2;
@@ -4773,22 +4746,15 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
     v1011 = (unsigned int)0;
     v1012 = *(float*)real_bf800000;
     v1013 = self;
-    v1014 = (__int64)&lframe + (__int64)40;
-    v1015 = apMSound;
     v1016 = auiMSID;
     *(__int64*)((char*)((__int64)&lframe) + 16) = v1011;
     *(__int64*)((char*)((__int64)&lframe) + 24) = v1011;
     *(int*)((char*)((__int64)&lframe) + 32) = (int)((unsigned int)(v1011));
-    BSTArrayBase_ctor(v1014);
-    v1030 = (__int64)&lframe + (__int64)16;
-    v1031 = (unsigned int)(v1016);
-    v1032 = v1015;
-    BSMultisound_GetForwardingList(v1032, (int)(v1031), v1030);
-    v1046 = v1015;
-    masterID = BSMultisound_QMasterID(v1046);
+    BSTArrayBase_ctor((__int64)&lframe + (__int64)40);
+    BSMultisound_GetForwardingList(apMSound, (int)(v1016), (__int64)&lframe + (__int64)16);
+    masterID = BSMultisound_QMasterID(apMSound);
     v1060 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 32));
     v1061 = *(__int64*)((char*)((__int64)&lframe) + 24);
-    v1062 = masterID;
     v1063 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     v1064 = (__int64)&lframe;
     *(__int64*)((char*)((__int64)&lframe)) = v1063;
@@ -4799,14 +4765,13 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
     v1080 = *(__int64*)((char*)((__int64)&lframe) + 24);
     if (insertUninitialized != (unsigned char)0) {
         std::atomic_signal_fence(std::memory_order_seq_cst); if (v1080 != (__int64)0) {
-            *(int*)((char*)(v1080)) = (int)(v1062);
+            *(int*)((char*)(v1080)) = (int)(masterID);
             v1080 = *(__int64*)((char*)((__int64)&lframe) + 24);
         }
     }
     v1081 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 40));
-    v1082 = v1080;
     v1083 = v1011;
-    v1084.rz_v = ((unsigned int)(v1081) == (unsigned int)0) ? v1011 : v1082;
+    v1084.rz_v = ((unsigned int)(v1081) == (unsigned int)0) ? v1011 : v1080;
     if ((unsigned int)(v1081) != (unsigned int)0) {
         std::atomic_signal_fence(std::memory_order_seq_cst); t16 = v1081 << 2;
         v1083 = v1080 + t16;
@@ -4856,7 +4821,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
         L141ad4cdf:;
     }
     v1116 = v1012;
-    v1117 = v1015;
+    v1117 = apMSound;
     update = (unsigned char)BSMultisound_Update(v1117, v1116);
     if (update == (unsigned char)0) {
         v1135 = *(__int64*)((char*)(v1013) + 8);

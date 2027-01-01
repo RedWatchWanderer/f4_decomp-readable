@@ -705,8 +705,7 @@ void Hazard_Kill(uint64_t self)
         return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x148) = (flags | 8);
-    const uint64_t value3 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueKillHazard(value3, self);
+    TaskQueueInterface_QueueKillHazard(TaskQueueInterface_pInstance, self);
 }
 
 // @f4 0x140fbb8d0  game/ai/combat/Hazard.cpp:669
