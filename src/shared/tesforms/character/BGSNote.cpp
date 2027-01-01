@@ -366,8 +366,8 @@ public:
 
 void BGSNote_SetHasBeenRead(uint64_t self, uint64_t abRead)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x101);
-    if (!(value1 == static_cast<uint8_t>(abRead))) {
+    const uint8_t oldHasBeenRead = *reinterpret_cast<const uint8_t*>(self + 0x101);
+    if (!(oldHasBeenRead == static_cast<uint8_t>(abRead))) {
         *reinterpret_cast<uint8_t*>(self + 0x101) = static_cast<uint8_t>(abRead);
         if (!(static_cast<uint8_t>(abRead) == 0)) {
             reinterpret_cast<DispatchInterface_1a*>(self)->AddChange(0x80000000u);

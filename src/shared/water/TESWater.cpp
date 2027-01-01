@@ -383,13 +383,13 @@ uint64_t TESWaterDisplacement_SetPosition(uint64_t, uint64_t, uint64_t, uint64_t
 void TESWaterObject_SetPosition(uint64_t self, uint64_t arPos, uint64_t arg3, uint64_t arg4)
 {
     *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
-    const uint64_t value221 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-    if (!(value221 == 0)) {
-        TESWaterDisplacement_SetPosition(value221, arPos, arg3, arg4);
+    const uint64_t waterDisplacement = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    if (!(waterDisplacement == 0)) {
+        TESWaterDisplacement_SetPosition(waterDisplacement, arPos, arg3, arg4);
     }
-    const uint64_t value361 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    if (!(value361 == 0)) {
-        *reinterpret_cast<uint32_t*>(value361 + 0x20) = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
+    const uint64_t waterReflections = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    if (!(waterReflections == 0)) {
+        *reinterpret_cast<uint32_t*>(waterReflections + 0x20) = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
     }
 }
 }   // namespace ns_TESWaterObject_SetPosition
@@ -561,18 +561,18 @@ void* TESWaterDisplacement_dtor(TESWaterDisplacement* apArg1)
     }
     if (apArg1->spDisplacementGeometry != 0)
     {
-        NiAVObject* value4 = apArg1->spDisplacementGeometry;
+        NiAVObject* oldDisplacementGeometry = apArg1->spDisplacementGeometry;
         if (_InterlockedDecrement((long*)&apArg1->spDisplacementGeometry->m_uiRefCount) == 0)
         {
-            value4->DeleteThis();
+            oldDisplacementGeometry->DeleteThis();
         }
     }
     if (apArg1->spWaterMaterial != 0)
     {
-        BSWaterShaderMaterial* value6 = apArg1->spWaterMaterial;
+        BSWaterShaderMaterial* waterMaterial = apArg1->spWaterMaterial;
         if (_InterlockedDecrement((long*)&apArg1->spWaterMaterial->uiRefCount) == 0)
         {
-            value6->vf0(1);
+            waterMaterial->vf0(1);
         }
     }
     apArg1->m0 = NiRefObject_vftable;

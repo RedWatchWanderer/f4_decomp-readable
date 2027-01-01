@@ -4786,9 +4786,9 @@ uint64_t TESTopicInfo_GetResponseList(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t TESTopicInfo_CloneResponseList(uint64_t self, uint64_t aResponseListWrapper, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (!(value1 == 0)) {
-        return TESTopicInfo_GetResponseList(value1, aResponseListWrapper, arg3, arg4);
+    const uint64_t dataInfo = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    if (!(dataInfo == 0)) {
+        return TESTopicInfo_GetResponseList(dataInfo, aResponseListWrapper, arg3, arg4);
     }
     if (!(aResponseListWrapper == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x48);
@@ -5450,8 +5450,8 @@ uint8_t TESTopicInfo_GetPlayerAddressDataForName(uint64_t arPlayerName, uint64_t
     if (!(static_cast<uint8_t>(callResult1) != 0)) {
         const uint64_t callResult2 = Actor_GetSex(pPlayer);
         if (!(static_cast<uint32_t>(callResult2) != 0)) {
-            const uint64_t value4 = sDefaultPlayerAddressDisplayMale_uValue_str;
-            const uint64_t callResult3 = BSFixedStringCS_operator_shl(arOutDisplayName, value4);
+            const uint64_t defaultPlayerAddressDisplayMale = sDefaultPlayerAddressDisplayMale_uValue_str;
+            const uint64_t callResult3 = BSFixedStringCS_operator_shl(arOutDisplayName, defaultPlayerAddressDisplayMale);
             const uint64_t callResult4 = BSFixedString_operator_shl(arOutFileName, sDefaultPlayerAddressFileMale_uValue_str);
             return 0;
         }

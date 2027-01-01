@@ -3506,8 +3506,8 @@ void QueuedPromoteLargeReferencesTask_PostProcess(QueuedPromoteLargeReferencesTa
                     }
                 }
                 NiRefObject* sub = (NiRefObject*)((uint8_t*)refr + 0x20);
-                long result12 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                if (((result12 - 1) & 0x3ff) == 0)
+                long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                if (((oldRefCount - 1) & 0x3ff) == 0)
                 {
                     sub->DeleteThis();
                 }

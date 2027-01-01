@@ -1108,10 +1108,10 @@ void TESObjectREFRSync_REFRSyncController_dtor(REFRSyncController* apArg1)
     }
     if (apArg1->spSourceObject != 0)
     {
-        NiAVObject* value3 = apArg1->spSourceObject;
+        NiAVObject* oldSourceObject = apArg1->spSourceObject;
         if (_InterlockedDecrement((long*)&apArg1->spSourceObject->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldSourceObject->DeleteThis();
         }
     }
     NiTimeController_dtor(apArg1);
@@ -1168,10 +1168,10 @@ void* TESObjectREFRSync_REFRSyncController_scalar_deleting_dtor(REFRSyncControll
     }
     if (apArg1->spSourceObject != 0)
     {
-        NiAVObject* value3 = apArg1->spSourceObject;
+        NiAVObject* oldSourceObject = apArg1->spSourceObject;
         if (_InterlockedDecrement((long*)&apArg1->spSourceObject->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldSourceObject->DeleteThis();
         }
     }
     NiTimeController_dtor(apArg1);

@@ -1398,9 +1398,9 @@ uint64_t BGSCameraPath_RemoveChildAtIndex(uint64_t, uint32_t);
 void BGSCameraPath_RemoveChild(uint64_t self, uint64_t apChild)
 {
     if (!(apChild == 0)) {
-        const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x40);
-        if (!(value131 == 0)) {
-            const uint64_t callResult221 = NiFormArray_GetIndexForForm(value131);
+        const uint64_t childPaths = *reinterpret_cast<const uint64_t*>(self + 0x40);
+        if (!(childPaths == 0)) {
+            const uint64_t callResult221 = NiFormArray_GetIndexForForm(childPaths);
             BGSCameraPath_RemoveChildAtIndex(self, static_cast<uint32_t>(callResult221));
         }
     }

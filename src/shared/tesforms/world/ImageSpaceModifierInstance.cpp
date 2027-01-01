@@ -30,13 +30,13 @@ extern float appTimer_fRealTimeDelta;
 
 uint32_t ImageSpaceModifierInstance_UpdateAge(ImageSpaceModifierInstance* self)
 {
-    const uint32_t value1 = self->uiFlags;
-    if (!((static_cast<uint8_t>((value1 >> 3)) & 1) == 0)) {
+    const uint32_t flags = self->uiFlags;
+    if (!((static_cast<uint8_t>((flags >> 3)) & 1) == 0)) {
         self->fAge = (appTimer_fRealTimeDelta + self->fAge);
-        return (value1 >> 3);
+        return (flags >> 3);
     }
     self->fAge = (appTimer_fDelta + self->fAge);
-    return (value1 >> 3);
+    return (flags >> 3);
 }
 
 // @f4 0x140396340  shared/tesforms/world/ImageSpaceModifierInstance.cpp:46
@@ -269,13 +269,13 @@ struct Object6
 unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Object3* apArg2, float apArg3, float apArg4, Object6* apArg5)
 {
     unsigned char value9;
-    void* value3;
+    void* newLastTarget;
     Object5* value4;
     void* value;
-    void* value2;
+    void* oldLastTarget;
     void* result;
     Object4* value7;
-    void* value6;
+    void* oldTarget;
     if (apArg1->pImageSpaceMod == 0 || apArg1->pImageSpaceMod->Data_bAnimatable == 0)
     {
         if (!(apArg2 != 0 && apArg2->Data_bAnimatable != 0))
@@ -290,17 +290,17 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
     apArg1->fLastStrength = apArg1->fStrength;
     if ((void*)apArg1->spLastTarget != apArg1->spTarget)
     {
-        value3 = apArg1->spTarget;
+        newLastTarget = apArg1->spTarget;
         value4 = apArg1->spLastTarget;
         if (apArg1->spTarget != 0)
         {
             value = apArg1->spTarget;
-            value2 = apArg1->spLastTarget;
+            oldLastTarget = apArg1->spLastTarget;
             _InterlockedIncrement((long*)&apArg1->spTarget->m_uiRefCount);
-            value3 = value;
-            value4 = (Object5*)value2;
+            newLastTarget = value;
+            value4 = (Object5*)oldLastTarget;
         }
-        apArg1->spLastTarget = (Object5*)value3;
+        apArg1->spLastTarget = (Object5*)newLastTarget;
         if (value4 != 0)
         {
             long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
@@ -319,9 +319,9 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
         value7 = apArg1->spTarget;
         if (apArg5 != 0)
         {
-            value6 = apArg1->spTarget;
+            oldTarget = apArg1->spTarget;
             _InterlockedIncrement((long*)&apArg5->m_uiRefCount);
-            value7 = (Object4*)value6;
+            value7 = (Object4*)oldTarget;
         }
         apArg1->spTarget = (Object4*)apArg5;
         if (value7 != 0)
@@ -664,19 +664,19 @@ __int64 ImageSpaceModifierInstanceForm_TriggerCrossFade(__int64 apMod, float afF
             }
         }
     }
-    __int64 ptr4 = ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance;
-    if (ptr4 != 0) {
-        ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = ptr4;
-        *(int*)(ptr4 + 0x24) &= -3;
+    __int64 oldCurrentCrossFadeInstance = ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance;
+    if (oldCurrentCrossFadeInstance != 0) {
+        ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = oldCurrentCrossFadeInstance;
+        *(int*)(oldCurrentCrossFadeInstance + 0x24) &= -3;
         *(int*)(ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance + 0x24) |= 4;
     } else {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = 0;
     }
-    __int64 ptr5 = ImageSpaceModifierInstanceForm_Trigger(apMod, (float)0, 0);
-    __int64 result = ptr5;
-    ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance = ptr5;
-    if (ptr5 != 0) {
-        *(int*)(ptr5 + 0x24) |= 2;
+    __int64 newCurrentCrossFadeInstance = ImageSpaceModifierInstanceForm_Trigger(apMod, (float)0, 0);
+    __int64 result = newCurrentCrossFadeInstance;
+    ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance = newCurrentCrossFadeInstance;
+    if (newCurrentCrossFadeInstance != 0) {
+        *(int*)(newCurrentCrossFadeInstance + 0x24) |= 2;
         result = ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance;
         *(float*)ImageSpaceModifierInstanceForm_fCrossFadeDuration = afFadeDuration;
     } else {

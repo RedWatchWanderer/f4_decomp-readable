@@ -127,9 +127,9 @@ void BSShaderAccumulator_ToggleRefractionDebugTexture()
 // @f4 0x140551780  bsshader/ShadowSceneNode.h:422
 void ShadowSceneNode_ToggleWireframe(ShadowSceneNode* self)
 {
-    const uint8_t value1 = self->bWireframe;
+    const uint8_t wireframe = self->bWireframe;
     self->bOpaqueWireframe = false;
-    self->bWireframe = static_cast<uint8_t>(value1 == 0);
+    self->bWireframe = static_cast<uint8_t>(wireframe == 0);
 }
 
 // @f4 0x1405517a0  shared/sky/Atmosphere.h:63

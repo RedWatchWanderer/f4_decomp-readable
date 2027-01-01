@@ -1822,11 +1822,11 @@ void TESRace_AddPresetNPC(TESRace* apThis, int aeSex, TESNPC* apNPC)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 value4 = value2;
             }
-            Object3* result2 = (Object3*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x68, 0, 0));
+            Object3* memory = (Object3*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x68, 0, 0));
             void* value8;
-            if (result2 != 0)
+            if (memory != 0)
             {
-                value8 = TESRace_FaceRelatedData_ctor(result2);
+                value8 = TESRace_FaceRelatedData_ctor(memory);
             }
             else
             {
@@ -3265,7 +3265,7 @@ uint8_t* TESRace_CreateFacialBoneRegion(uint8_t* self, int32_t aeSex, uint32_t a
     uint8_t* v2;
     uint8_t* v3;
     uint8_t* v4;
-    uint8_t* v5;
+    uint8_t* result;
     uint64_t t0;
     uint8_t* allocate;
     uint8_t* r2;
@@ -3319,10 +3319,10 @@ uint8_t* TESRace_CreateFacialBoneRegion(uint8_t* self, int32_t aeSex, uint32_t a
     if (((uint64_t)allocate3 != (uint64_t)0)) {
         r6 = BGSCharacterMorph_FacialBoneRegion_ctor(allocate3, auiID);
         v4 = r6;
-        v5 = r6;
+        result = r6;
     } else {
         v4 = 0;
-        v5 = 0;
+        result = 0;
     }
     t7 = *(uint64_t*)((self + (int64_t)aeSex * 8) + 0x698);
     t8 = *(uint64_t*)((uint8_t*)(uint8_t*)t7 + 0x40);
@@ -3332,10 +3332,10 @@ uint8_t* TESRace_CreateFacialBoneRegion(uint8_t* self, int32_t aeSex, uint32_t a
     addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t8 + (uint64_t)0x10), ((uint8_t*)l18), t9, 8);
     if ((addUninitialized != 0xffffffffu)) {
         if (((*(uint64_t*)((uint8_t*)(uint8_t*)t8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
-            *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t8) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)v5;
+            *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t8) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)result;
         }
     }
-    return v5;
+    return result;
 }
 }   // namespace ns_TESRace_CreateFacialBoneRegion
 
@@ -3957,10 +3957,10 @@ void TESRace::GetBodyMorphBoneBaseScalesFilename(SEX aeSex, BGSCharacterMorph::W
     uint8_t *self = (uint8_t *)this;
     uint32_t a1 = (uint32_t)aeSex;
     uint32_t a2 = (uint32_t)aeComponent;
-    char *v1;
+    char *weightComponentName;
 
-    v1 = ((char *)(BGSCharacterMorph_GetWeightComponentName(a2)));
-    BSsprintf(apBuffer, auiBufferSize, (char const *)("Meshes\\Actors\\Character\\CharacterAssets\\%sBoneScales%s%s.txt"), ((uint64_t)((TESForm *)self)->GetFormEditorID()), (&sexName)[(int)a1], v1);
+    weightComponentName = ((char *)(BGSCharacterMorph_GetWeightComponentName(a2)));
+    BSsprintf(apBuffer, auiBufferSize, (char const *)("Meshes\\Actors\\Character\\CharacterAssets\\%sBoneScales%s%s.txt"), ((uint64_t)((TESForm *)self)->GetFormEditorID()), (&sexName)[(int)a1], weightComponentName);
     return;
 }
 }   // namespace ns_TESRace_GetBodyMorphBoneBaseScalesFilename

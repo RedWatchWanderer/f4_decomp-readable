@@ -812,10 +812,10 @@ uint64_t TESObjectREFR_PlayOneShotSoundAtRef(uint64_t, uint64_t, uint64_t, uint6
 uint64_t TESObjectCONT_HandleOpenStart(uint64_t self, uint64_t apItemActivated, uint64_t arg3, uint64_t abSnap)
 {
     if (!(static_cast<uint8_t>(abSnap) != 0)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-        if (!(value1 == 0)) {
+        const uint64_t soundTagComponent = *reinterpret_cast<const uint64_t*>(self + 0x60);
+        if (!(soundTagComponent == 0)) {
             if (!(apItemActivated == 0)) {
-                return TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, value1, arg3, abSnap);
+                return TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, soundTagComponent, arg3, abSnap);
             }
             return apItemActivated;
         }

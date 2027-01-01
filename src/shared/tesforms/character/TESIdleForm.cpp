@@ -1543,9 +1543,9 @@ uint64_t TESIdleForm_RemoveChildAtIndex(uint64_t, uint32_t);
 void TESIdleForm_RemoveChild(uint64_t self, uint64_t apChild)
 {
     if (!(apChild == 0)) {
-        const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        if (!(value131 == 0)) {
-            const uint64_t callResult221 = NiFormArray_GetIndexForForm(value131);
+        const uint64_t childIdles = *reinterpret_cast<const uint64_t*>(self + 0x30);
+        if (!(childIdles == 0)) {
+            const uint64_t callResult221 = NiFormArray_GetIndexForForm(childIdles);
             TESIdleForm_RemoveChildAtIndex(self, static_cast<uint32_t>(callResult221));
         }
     }

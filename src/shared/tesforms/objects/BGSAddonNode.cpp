@@ -705,12 +705,12 @@ uint64_t BSSoundHandle_Stop(uint64_t);
 
 uint32_t BGSAddonNode_lambda_d0d89476_helper_func_cdecl(uint64_t apEntry)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apEntry + 0x24);
-    if (value1 == 0) {
+    const uint8_t oldActive = *reinterpret_cast<const uint8_t*>(apEntry + 0x24);
+    if (oldActive == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apEntry + 0x10);
-    BSSoundHandle_Stop((value2 + 0x18));
+    const uint64_t owningExtra = *reinterpret_cast<const uint64_t*>(apEntry + 0x10);
+    BSSoundHandle_Stop((owningExtra + 0x18));
     *reinterpret_cast<uint8_t*>(apEntry + 0x24) = 0;
     return BSContainer::Continue;
 }

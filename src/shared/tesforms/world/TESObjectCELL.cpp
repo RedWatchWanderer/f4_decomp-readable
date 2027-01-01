@@ -7472,8 +7472,8 @@ unsigned __int64 ExtraDataList_GetGodRays(unsigned __int64);
 unsigned __int64 TESObjectCELL::GetGodRays()
 {
 	unsigned __int64 u482 = ExtraDataList_GetGodRays(spExtraList);
-	unsigned __int64 v2;
-	v2 = u482;
+	unsigned __int64 result;
+	result = u482;
 	if (!u482)
 	{
 	BGSLightingTemplate* pd82 = pLightingTemplate;
@@ -7483,9 +7483,9 @@ unsigned __int64 TESObjectCELL::GetGodRays()
 	{
 	v1 = pd82->pGodRays;
 	}
-	v2 = v1;
+	result = v1;
 	}
-	return v2;
+	return result;
 }
 }   // namespace ns_TESObjectCELL_GetGodRays
 
@@ -9286,16 +9286,16 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 uint64_t TESObjectCELL_ChangeProcessLevel(uint64_t self, uint64_t abChangeLevel, uint64_t abForceLastSeenTime)
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    if (!(value1 == 0)) {
-        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x100d);
+    const uint64_t dataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+    if (!(dataHandler == 0)) {
+        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(dataHandler + 0x100d);
         if (!(value2 != 0)) {
-            const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-            return ProcessLists_ChangeProcessLevel(value3, self, static_cast<uint32_t>(static_cast<uint8_t>(abChangeLevel)), static_cast<uint32_t>(static_cast<uint8_t>(abForceLastSeenTime)));
+            const uint64_t processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
+            return ProcessLists_ChangeProcessLevel(processLists, self, static_cast<uint32_t>(static_cast<uint8_t>(abChangeLevel)), static_cast<uint32_t>(static_cast<uint8_t>(abForceLastSeenTime)));
         }
-        return value1;
+        return dataHandler;
     }
-    return value1;
+    return dataHandler;
 }
 
 // @f4 0x1403b8620  shared/tesforms/world/TESObjectCELL.cpp:6014
@@ -17924,9 +17924,9 @@ void CELLJobs_QueuePostRenderUpdate(unsigned __int64 ap3D, const RunAnimationsPa
 	unsigned int v0 = BSUntypedPointerHandle_21_5_hNull;
 	unsigned int v1 = etMemContextS;
 	etMemContextS = 0x67;
-	float v2 = apArg1.fElapsedTime;
+	float elapsedTime = apArg1.fElapsedTime;
 	kLocal10.u0 = v0;
-	unsigned int addJobData = CELLJobs_AddJobData(v2, &kLocal10, ap3D, 0);
+	unsigned int addJobData = CELLJobs_AddJobData(elapsedTime, &kLocal10, ap3D, 0);
 	BSJobs_JobList_AddJob(apArg1.pPostRenderJobList, CELLJobs_PostRenderUpdateJob, (unsigned int)addJobData, 0);
 	etMemContextS = v1;
 }
@@ -17992,8 +17992,8 @@ uint32_t TESObjectCELL_lambda_5848695d_operator_call(uint64_t self, layout::NiPo
     if (value1 == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
-    BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(value2, reinterpret_cast<uint64_t>(value1));
+    const uint64_t multiCellVisibilityData = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
+    BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(multiCellVisibilityData, reinterpret_cast<uint64_t>(value1));
     return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_5848695d_operator_call
@@ -18009,8 +18009,8 @@ uint32_t TESObjectCELL_lambda_5848695d_helper_func_cdecl(layout::NiPointer_NiNod
     if (value1 == 0) {
         return 1;
     }
-    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
-    BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(value2, reinterpret_cast<uint64_t>(value1));
+    const uint64_t multiCellVisibilityData = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
+    BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(multiCellVisibilityData, reinterpret_cast<uint64_t>(value1));
     return 1;
 }
 
@@ -19651,8 +19651,8 @@ int TESObjectCELL_lambda_2d4453cd_operator_call(Object2* apArg1, void* apObjRoot
         _InterlockedIncrement((long*)&result->m_uiRefCount);
         TESObjectCELL_lambda_4406c6e1_operator_call(apArg1->fnShowHideRef, result);
         NiRefObject* sub = (NiRefObject*)&result->m20;
-        long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result3 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }

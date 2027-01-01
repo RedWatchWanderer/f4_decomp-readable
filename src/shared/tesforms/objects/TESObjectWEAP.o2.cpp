@@ -1706,31 +1706,31 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(BSTBTre
     }
 
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(&tmp);
-    void* value6 = apArg1->pRoot;
+    void* root = apArg1->pRoot;
     tmp4.rHandler = &tmp2;
     tmp.m8 = 0;
     tmp3 = 0;
     tmp4.uiUniqueKey = 1;
 
-    bool result3 = BSTBTreePolicy_InsertEntry_SubgraphIdentifier_PreviousValueInvokedDetect(apArg1, value6, &tmp3, &tmp, arKey, arValue, &tmp4, 1);
+    bool result3 = BSTBTreePolicy_InsertEntry_SubgraphIdentifier_PreviousValueInvokedDetect(apArg1, root, &tmp3, &tmp, arKey, arValue, &tmp4, 1);
 
     if (tmp3 != 0)
     {
         BSTBTreePolicy_Node* value10;
         if (apArg1->pAvailNodes != 0)
         {
-            void* value8 = apArg1->pAvailNodes;
+            void* oldAvailNodes = apArg1->pAvailNodes;
             apArg1->pAvailNodes = (Object2*)apArg1->pAvailNodes->m30;
-            value10 = (BSTBTreePolicy_Node*)value8;
+            value10 = (BSTBTreePolicy_Node*)oldAvailNodes;
         }
         else
         {
-            void* result4 = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x80);
+            void* memory = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x80);
             apArg1->uiAllocatedSize += 6;
-            value10 = (BSTBTreePolicy_Node*)result4;
+            value10 = (BSTBTreePolicy_Node*)memory;
         }
         value10->uiUsedEntries = 1;
-        value10->m30 = value6;
+        value10->m30 = root;
         value10->m0 = tmp.m0;
         value10->m38 = (void*)tmp.m8;
         apArg1->pRoot = value10;

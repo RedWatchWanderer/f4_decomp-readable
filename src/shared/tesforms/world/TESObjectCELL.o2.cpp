@@ -2648,7 +2648,7 @@ unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 
     __int64 v1014;
     __int64 v1015;
     __int64 v1001;
-    __int64 v1019;
+    __int64 valueStore;
     __int64 v1022;
     __int64 v1023;
     __int64 v1024;
@@ -2675,11 +2675,11 @@ unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 
                 v1014 = (unsigned int)(uiright);
                 v1015 = (__int64)(v1014 + v1014);
                 if ((int)*(int*)((char*)(v1005) + (v1015)*8) == (int)(v1009)) {
-                    v1019 = (__int64)(*(__int64*)((char*)((__int64)(arFunctor))));
+                    valueStore = (__int64)(*(__int64*)((char*)((__int64)(arFunctor))));
                     v1022 = (unsigned int)(uiright);
                     v1023 = (__int64)(v1022 + v1022);
                     v1024 = (__int64)(*(__int64*)((char*)(v1005) + (v1023)*8 + 8));
-                    *(__int64*)((char*)(v1019)) = (__int64)(v1024);
+                    *(__int64*)((char*)(valueStore)) = (__int64)(v1024);
                     return (unsigned char)(1);
                 }
             }
@@ -6592,73 +6592,73 @@ void LOADED_CELL_DATA_dtor(LOADED_CELL_DATA* apThis)
     }
     if (apThis->spCombinedObjects_m_pObject != 0)
     {
-        NiRefObject* value3 = apThis->spCombinedObjects_m_pObject;
+        NiRefObject* oldCombinedObjects = apThis->spCombinedObjects_m_pObject;
         long c2 = _InterlockedDecrement((long*)&apThis->spCombinedObjects_m_pObject->m_uiRefCount);
         if (c2 == 0)
         {
-            value3->DeleteThis();
+            oldCombinedObjects->DeleteThis();
         }
     }
     if (apThis->spMultiBoundNode_m_pObject != 0)
     {
-        Object4* value5 = apThis->spMultiBoundNode_m_pObject;
+        Object4* oldMultiBoundNode = apThis->spMultiBoundNode_m_pObject;
         long c3 = _InterlockedDecrement((long*)&apThis->spMultiBoundNode_m_pObject->m_uiRefCount);
         if (c3 == 0)
         {
-            value5->DeleteThis();
+            oldMultiBoundNode->DeleteThis();
         }
     }
     if (apThis->spSoundMarkerNode_m_pObject != 0)
     {
-        Object5* value7 = apThis->spSoundMarkerNode_m_pObject;
+        Object5* oldSoundMarkerNode = apThis->spSoundMarkerNode_m_pObject;
         long c4 = _InterlockedDecrement((long*)&apThis->spSoundMarkerNode_m_pObject->m_uiRefCount);
         if (c4 == 0)
         {
-            value7->DeleteThis();
+            oldSoundMarkerNode->DeleteThis();
         }
     }
     if (apThis->spLightMarkerNode_m_pObject != 0)
     {
-        Object6* value9 = apThis->spLightMarkerNode_m_pObject;
+        Object6* oldLightMarkerNode = apThis->spLightMarkerNode_m_pObject;
         long c5 = _InterlockedDecrement((long*)&apThis->spLightMarkerNode_m_pObject->m_uiRefCount);
         if (c5 == 0)
         {
-            value9->DeleteThis();
+            oldLightMarkerNode->DeleteThis();
         }
     }
     if (apThis->spCell3D_m_pObject != 0)
     {
-        Object7* value11 = apThis->spCell3D_m_pObject;
+        Object7* oldCell3D = apThis->spCell3D_m_pObject;
         long c6 = _InterlockedDecrement((long*)&apThis->spCell3D_m_pObject->m_uiRefCount);
         if (c6 == 0)
         {
-            value11->DeleteThis();
+            oldCell3D->DeleteThis();
         }
     }
     if (apThis->spPortalGraph_m_pObject != 0)
     {
-        BSPortalGraph* value13 = apThis->spPortalGraph_m_pObject;
+        BSPortalGraph* oldPortalGraph = apThis->spPortalGraph_m_pObject;
         long c7 = _InterlockedDecrement((long*)&apThis->spPortalGraph_m_pObject->m_uiRefCount);
         if (c7 == 0)
         {
-            value13->DeleteThis();
+            oldPortalGraph->DeleteThis();
         }
     }
     BSSimpleList_dtor(&apThis->m1a8);
     BSSimpleList_dtor(&apThis->m198);
     if (apThis->spCombinedGeometryTask_m_pObject != 0)
     {
-        QueuedFile* value17 = apThis->spCombinedGeometryTask_m_pObject;
+        QueuedFile* combinedGeometryTask = apThis->spCombinedGeometryTask_m_pObject;
         long c8 = _InterlockedDecrement((long*)&apThis->spCombinedGeometryTask_m_pObject->iRefCount);
         if (c8 == 0)
         {
-            value17->vf0(1);
+            combinedGeometryTask->vf0(1);
         }
     }
     void* value23 = apThis->hCombinedGeometry_pEntry;
     if (apThis->hCombinedGeometry_pEntry != 0)
     {
-        void* value19 = apThis->hCombinedGeometry_pEntry;
+        void* combinedGeometryHandleEntry = apThis->hCombinedGeometry_pEntry;
         Object10* value20 = BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
         unsigned char result11 = BSResource_EntryDBBaseUtil_ReleaseEntryAction(apThis->hCombinedGeometry_pEntry);
         if (result11 != 0)
@@ -6666,9 +6666,9 @@ void LOADED_CELL_DATA_dtor(LOADED_CELL_DATA* apThis)
             const uint32_t& q = value20->m1580 + 0x7f;
             uint32_t index = q & 0x7f;
             EntryQueue* queue = (EntryQueue*)((uint8_t*)value20 + (uint64_t)index * 3 * 8 + 0x980);
-            BSResource_EntryQueue_Push_Data(queue, (Entry*)value19);
+            BSResource_EntryQueue_Push_Data(queue, (Entry*)combinedGeometryHandleEntry);
         }
-        value23 = value19;
+        value23 = combinedGeometryHandleEntry;
     }
     if (apThis->FlightAvoidAreasA_pBuffer != 0)
     {
@@ -7097,18 +7097,18 @@ void hknpBSWorld_unmarkForWrite(unsigned __int64);
 
 bhkAutoWorldMark* bhkAutoWorldMark_operator_assign(bhkAutoWorldMark* apThis, Arg1* aRhs)
 {
-	unsigned __int64 v0 = apThis->pWorld;
-	if (v0 != aRhs->pWorld)
+	unsigned __int64 oldWorld = apThis->pWorld;
+	if (oldWorld != aRhs->pWorld)
 	{
-	if (v0)
+	if (oldWorld)
 	{
 	if (!apThis->eMark)
 	{
-	hknpBSWorld_unmarkForRead(v0);
+	hknpBSWorld_unmarkForRead(oldWorld);
 	}
 	else
 	{
-	hknpBSWorld_unmarkForWrite(v0);
+	hknpBSWorld_unmarkForWrite(oldWorld);
 	}
 	apThis->pWorld = 0;
 	apThis->eMark = 2;
@@ -8242,12 +8242,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkSlot_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkSlot_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x18);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x18);
   }
   return argument1;
 }
@@ -9920,14 +9920,14 @@ uint64_t BSTObjectArena_RemoveHeadPage_CollectedObjectData(BSTObjectArena*, uint
 
 void BSTObjectArena_ClearFront_CollectedObjectData(BSTObjectArena* self, uint8_t abFreeMemory)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
-    BSTObjectArena_NiPointer_BSLeafAnimNode_BSTObjectArenaScrapAlloc_32_dtor(value1 + 0x80);
-    BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor(value1 + 0x40);
-    BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor(value1);
-    Page* value5 = self->pHead;
+    const uint64_t oldCurrHeadPos = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    BSTObjectArena_NiPointer_BSLeafAnimNode_BSTObjectArenaScrapAlloc_32_dtor(oldCurrHeadPos + 0x80);
+    BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor(oldCurrHeadPos + 0x40);
+    BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor(oldCurrHeadPos);
+    Page* head = self->pHead;
     self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 0xc0);
-    const uint64_t value7 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
-    if (!(value7 < (reinterpret_cast<uint64_t>(value5) + 0x3000))) {
+    const uint64_t currHeadPos = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    if (!(currHeadPos < (reinterpret_cast<uint64_t>(head) + 0x3000))) {
         BSTObjectArena_RemoveHeadPage_CollectedObjectData(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
         self->Size = (self->Size - 1);
         return;
@@ -12667,20 +12667,20 @@ void BSTArrayBase_MoveItems(uint8_t *, uint8_t *, uint32_t, uint32_t, uint32_t, 
 
 uint8_t * BSTArray_RemoveAt_TESObjectCELL(BSTArray* self,uint8_t *a1,BSTArrayIterator* aWhere)
 {
-    uint8_t *v1;
+    uint8_t *buffer;
     uint32_t v2;
     struct { uint64_t v; } w_v3;
 
-    v1 = reinterpret_cast<uint8_t*>(self->pBuffer);
-    w_v3.v = (reinterpret_cast<int64_t>(aWhere->pCurrent) - (int64_t)v1) >> 4;
+    buffer = reinterpret_cast<uint8_t*>(self->pBuffer);
+    w_v3.v = (reinterpret_cast<int64_t>(aWhere->pCurrent) - (int64_t)buffer) >> 4;
     v2 = (uint32_t)w_v3.v;
     if (self->iSize == 1) {
-        if (v1 != (uint8_t *)0x0) {
+        if (buffer != (uint8_t *)0x0) {
             self->iSize = 0;
         }
     }
     else {
-        BSTArrayBase_MoveItems((uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x18),v1,v2,v2 + 1, (self->iSize - v2) - 1,0x10);
+        BSTArrayBase_MoveItems((uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x18),buffer,v2,v2 + 1, (self->iSize - v2) - 1,0x10);
         self->iSize = self->iSize + -1;
     }
     if (self->iSize == 0) {
@@ -13209,9 +13209,9 @@ void BSTObjectArena_RemoveHeadPage_CollectedObjectData(BSTObjectArena_RemoveHead
 	else
 	{
 		pHead->pNext = a_this->pAvail;
-		BSTObjectArena_RemoveHeadPage_CollectedObjectData_Page* v6 = *p_pHead;
+		BSTObjectArena_RemoveHeadPage_CollectedObjectData_Page* oldHead = *p_pHead;
 		*p_pHead = (BSTObjectArena_RemoveHeadPage_CollectedObjectData_Page*)cBuffer;
-		a_this->pAvail = v6;
+		a_this->pAvail = oldHead;
 	}
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_CollectedObjectData
@@ -14196,31 +14196,31 @@ int BSTBTreePolicy_SetAtImpl_uint_TESObjectCELL(Object* arKey, void* arValue, vo
         arKey->pRoot = value4;
         value4->ma0 = 0;
     }
-    void* value5 = arKey->pRoot;
+    void* root = arKey->pRoot;
     tmp2.rHandler = &tmp;
     tmp3.Entry_Key = 0;
     tmp3.Entry_pValue = 0;
     tmp3.pNode = 0;
     tmp4 = 0;
     tmp2.uiUniqueKey = 1;
-    unsigned char result2 = BSTBTreePolicy_InsertEntry_TESObjectCELL(arKey, value5, &tmp4, &tmp3, arValue, apArg1, &tmp2, 0);
+    unsigned char result2 = BSTBTreePolicy_InsertEntry_TESObjectCELL(arKey, root, &tmp4, &tmp3, arValue, apArg1, &tmp2, 0);
     if (tmp4 != 0)
     {
         Object4* value9;
         if (arKey->pAvailNodes != 0)
         {
-            void* value7 = arKey->pAvailNodes;
+            void* oldAvailNodes = arKey->pAvailNodes;
             arKey->pAvailNodes = (Object2*)arKey->pAvailNodes->ma0;
-            value9 = (Object4*)value7;
+            value9 = (Object4*)oldAvailNodes;
         }
         else
         {
-            void* result3 = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x100);
+            void* memory = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x100);
             arKey->uiAllocatedSize += 0xa;
-            value9 = (Object4*)result3;
+            value9 = (Object4*)memory;
         }
         value9->mf8 = 1;
-        value9->ma0 = value5;
+        value9->ma0 = root;
         value9->m0 = tmp3.Entry_Key;
         value9->m8 = tmp3.Entry_pValue;
         value9->ma8 = tmp3.pNode;
@@ -14312,30 +14312,30 @@ int BSTBTreePolicy_SetAtImpl_TESObjectCELL_2(Object* arKey, void* arValue, void*
         arKey->pRoot = value4;
         value4->m20 = 0;
     }
-    void* value5 = arKey->pRoot;
+    void* root = arKey->pRoot;
     tmp2.rHandler = &tmp;
     tmp3.Entry = 0;
     tmp3.pNode = 0;
     tmp4 = 0;
     tmp2.uiUniqueKey = 1;
-    unsigned char result2 = BSTBTreePolicy_InsertEntry_ExtraDataList(arKey, value5, &tmp4, &tmp3, arValue, apArg1, &tmp2, 0);
+    unsigned char result2 = BSTBTreePolicy_InsertEntry_ExtraDataList(arKey, root, &tmp4, &tmp3, arValue, apArg1, &tmp2, 0);
     if (tmp4 != 0)
     {
         Object4* value9;
         if (arKey->pAvailNodes != 0)
         {
-            void* value7 = arKey->pAvailNodes;
+            void* oldAvailNodes = arKey->pAvailNodes;
             arKey->pAvailNodes = (Object2*)arKey->pAvailNodes->m20;
-            value9 = (Object4*)value7;
+            value9 = (Object4*)oldAvailNodes;
         }
         else
         {
-            void* result3 = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x80);
+            void* memory = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x80);
             arKey->uiAllocatedSize += 8;
-            value9 = (Object4*)result3;
+            value9 = (Object4*)memory;
         }
         value9->m68 = 1;
-        value9->m20 = value5;
+        value9->m20 = root;
         value9->m0 = tmp3.Entry;
         value9->m28 = tmp3.pNode;
         arKey->pRoot = value9;

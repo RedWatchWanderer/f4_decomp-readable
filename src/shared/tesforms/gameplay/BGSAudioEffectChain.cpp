@@ -785,8 +785,8 @@ BSMemStorageAllocated_BSMemStorageScrapAllocator* BSMemStorageAllocated_BSMemSto
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result2 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(result2, value);
+    void* threadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    ScrapHeap_Deallocate(threadScrapHeap, value);
     BSMemStorage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {

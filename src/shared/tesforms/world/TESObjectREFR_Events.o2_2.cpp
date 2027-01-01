@@ -241,11 +241,11 @@ HolotapeChatterEvent* HolotapeChatterEvent_ctor(HolotapeChatterEvent* self, layo
     BSFixedString_ctor_char((reinterpret_cast<uint64_t>(&self->strChatter)), apChatter);
     self->fNumericData = afNumericData;
     self->spTapeRef.m_pObject = aspTapeRef->m_pObject;
-    TESObjectREFR* value671 = aspTapeRef->m_pObject;
-    if (!(value671 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(value671)->value);
+    TESObjectREFR* tapeRef = aspTapeRef->m_pObject;
+    if (!(tapeRef == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(tapeRef)->value);
     }
-    self->spTapeRef.m_pObject = value671;
+    self->spTapeRef.m_pObject = tapeRef;
     self->uiTapeBaseID = static_cast<uint32_t>(auiTapeBaseID);
     self->usTapeUniqueID = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausTapeUniqueID)));
     return self;

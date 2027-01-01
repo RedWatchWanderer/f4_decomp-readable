@@ -3273,11 +3273,11 @@ void DialogueItem_InsertResponse(uint64_t self, uint64_t apResponse)
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x8);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value2, value1, 0, 8);
+    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value2, allocSize, 0, 8);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }

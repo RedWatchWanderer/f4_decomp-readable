@@ -273,10 +273,10 @@ void QueuedCellAttachManager_PerformAttaches(unsigned __int64, void*);
 
 void TESObjectCELL_PerformQueuedChildAttaches()
 {
-	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
+	unsigned __int64 queuedCellAttachManager = BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
 	unsigned int v1 = etMemContextS;
 	etMemContextS = 0x67;
-	QueuedCellAttachManager_PerformAttaches(v0, TESObjectCELL_PerformCellNodeAttachHelper);
+	QueuedCellAttachManager_PerformAttaches(queuedCellAttachManager, TESObjectCELL_PerformCellNodeAttachHelper);
 	etMemContextS = v1;
 }
 }   // namespace ns_TESObjectCELL_PerformQueuedChildAttaches
@@ -5762,15 +5762,15 @@ public:
 uint64_t QueuedNodeAttaches_dtor(uint64_t self)
 {
     const uint64_t callResult1 = BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor((self + 16));
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    if (value2 == 0) {
+    const uint64_t oldParentNode = *reinterpret_cast<const uint64_t*>(self);
+    if (oldParentNode == 0) {
         return callResult1;
     }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldParentNode + 0x8)->fetch_sub(1) - 1);
     if (atomicValue3 != 0) {
         return callResult1;
     }
-    return reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
+    return reinterpret_cast<NiRefObject*>(oldParentNode)->DeleteThis();
 }
 }   // namespace ns_QueuedNodeAttaches_dtor
 
@@ -5872,7 +5872,7 @@ Object2* BShkbAnimationGraph_GetGraphTypeImpl(void*, BSTSmartPointer_BShkbAnimat
 
 int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_FindUserControlledClipGenerator(Object3* apArg1, BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
-    int value7 = 1;
+    int result = 1;
     if (aspGraph->pPtr != 0)
     {
         int value6 = 1;
@@ -5893,9 +5893,9 @@ int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_FindUserControlledCl
             }
             value6 = value5;
         }
-        value7 = value6;
+        result = value6;
     }
-    return value7;
+    return result;
 }
 }   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_FindUserControlledClipGenerator
 
@@ -6037,11 +6037,11 @@ Object* std_unique_ptr_scalar_deleting_dtor_QueuedNodeAttaches(Object* apArg1, i
         BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(apArg1->_Myptr->ChildrenToAttach, apArg2);
         if (value->spParentNode != 0)
         {
-            NiNode* value3 = value->spParentNode;
+            NiNode* oldParentNode = value->spParentNode;
             long count0 = _InterlockedDecrement((long*)&value->spParentNode->m_uiRefCount);
             if (count0 == 0)
             {
-                value3->DeleteThis();
+                oldParentNode->DeleteThis();
             }
         }
         if (MemoryManager_Instance_uiinitFence != 2)

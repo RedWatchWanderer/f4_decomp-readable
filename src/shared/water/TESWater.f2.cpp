@@ -228,7 +228,7 @@ void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, flo
     float v1012;
     float v_lh1;
     unsigned int i;
-    __int64 v1016;
+    __int64 waterObjectsBuffer;
     __int64 v1017;
     __int64 v1018;
     __int64 v1019;
@@ -262,9 +262,9 @@ void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, flo
     i = (unsigned int)((unsigned int)(v1009));
     if ((unsigned int)*(int*)((char*)((__int64)(self)) + 40) > v1011) {
         do {
-            v1016 = (__int64)(*(__int64*)((char*)(self) + 24));
+            waterObjectsBuffer = (__int64)(*(__int64*)((char*)(self) + 24));
             v1017 = (unsigned int)(i);
-            v1018 = (__int64)(*(__int64*)((char*)(v1016) + (v1017)*8));
+            v1018 = (__int64)(*(__int64*)((char*)(waterObjectsBuffer) + (v1017)*8));
             if (v1018 != (__int64)0) {
                 v1019 = (__int64)(*(__int64*)((char*)(v1018) + 40));
                 v1011 = (unsigned int)(v1011 | (unsigned int)1);

@@ -1299,15 +1299,15 @@ uint64_t BSActorPathingMessageQueue_scalar_deleting_dtor(uint64_t, uint32_t);
 
 uint64_t TESQuestTarget_REF_DATA_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    if (value1 == 0) {
+    const uint64_t oldPathMessageQueue = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    if (oldPathMessageQueue == 0) {
         return TeleportPath_dtor(self);
     }
-    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1)->fetch_sub(1) - 1);
+    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldPathMessageQueue)->fetch_sub(1) - 1);
     if (atomicValue2 != 0) {
         return TeleportPath_dtor(self);
     }
-    BSActorPathingMessageQueue_scalar_deleting_dtor(value1, 1);
+    BSActorPathingMessageQueue_scalar_deleting_dtor(oldPathMessageQueue, 1);
     return TeleportPath_dtor(self);
 }
 }   // namespace ns_TESQuestTarget_REF_DATA_dtor

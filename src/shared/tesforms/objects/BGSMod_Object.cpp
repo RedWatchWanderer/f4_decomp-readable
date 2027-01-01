@@ -2195,18 +2195,18 @@ void BGSMod_Attachment_Mod_FindModsForLooseMod(uint64_t apLooseMod, uint64_t arM
     if (apLooseMod == 0) {
         return;
     }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apLooseMod + 0x1a);
-    if (value1 != 0x23) {
+    const uint8_t formType = *reinterpret_cast<const uint8_t*>(apLooseMod + 0x1a);
+    if (formType != 0x23) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apLooseMod + 0x10);
-    if ((static_cast<uint8_t>((value2 >> 7)) & 1) == 0) {
+    const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(apLooseMod + 0x10);
+    if ((static_cast<uint8_t>((formFlags >> 7)) & 1) == 0) {
         return;
     }
     localState1.value1 = apLooseMod;
-    const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+    const uint64_t dataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     localState1.value2 = arModA;
-    TESDataHandler_ForEachFormOfType_lambda_6a926313(value4, OMOD_ID, reinterpret_cast<uintptr_t>(&localState1));
+    TESDataHandler_ForEachFormOfType_lambda_6a926313(dataHandler, OMOD_ID, reinterpret_cast<uintptr_t>(&localState1));
     return;
 }
 
@@ -3022,9 +3022,9 @@ uint64_t BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(NiAVObject*, uint64
 uint64_t BGSMod_DetachParentsAddedByNode(layout::NiPointer_NiAVObject* arspNode, uint64_t arRoot)
 {
     uint64_t outputValue1;
-    NiAVObject* value1 = arspNode->m_pObject;
+    NiAVObject* node = arspNode->m_pObject;
     outputValue1 = arRoot;
-    const uint64_t callResult1 = BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(value1, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(node, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
 

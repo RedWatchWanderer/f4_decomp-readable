@@ -4445,8 +4445,8 @@ uint32_t BGSScene_RestartAllCurrentPhaseActionsFunctor_operator_call(RestartAllC
                     if (!(static_cast<uint32_t>(callResult521) == 3)) {
                         const uint64_t callResult661 = reinterpret_cast<DispatchInterface_42*>(reinterpret_cast<uintptr_t>(apAction))->GetActionType();
                         if (!(static_cast<uint32_t>(callResult661) == 5)) {
-                            BGSScene* value771 = arg1->pParentScene;
-                            reinterpret_cast<DispatchInterface_53*>(reinterpret_cast<uintptr_t>(apAction))->StartAction(reinterpret_cast<uint64_t>(value771));
+                            BGSScene* parentScene = arg1->pParentScene;
+                            reinterpret_cast<DispatchInterface_53*>(reinterpret_cast<uintptr_t>(apAction))->StartAction(reinterpret_cast<uint64_t>(parentScene));
                         }
                     }
                 }

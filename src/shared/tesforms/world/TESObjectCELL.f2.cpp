@@ -1191,26 +1191,26 @@ __int64 BSPortalGraph_DetachAlwaysRenderChild(__int64, __int64);
 
 __int64 AttachToStaticOrActorNode(TESObjectCELL* apCell, TESObjectREFR* apRef, NiAVObject* apChild)
 {
-    layout::LOADED_CELL_DATA* v1004;
+    layout::LOADED_CELL_DATA* loadedData;
     layout::NiNode* poldParentNode;
     __int64 v1007;
-    layout::NiNode* v1010;
+    layout::NiNode* cell3D;
     __int64 v1013;
     __int64 v1014;
     __int64 v1015;
     float v1016;
-    __int64 v1031;
+    __int64 worldSpace;
     __int64 v1045;
     unsigned char t9;
     unsigned char t23;
-    v1004 = reinterpret_cast<layout::LOADED_CELL_DATA*>(apCell->pLoadedData);
+    loadedData = reinterpret_cast<layout::LOADED_CELL_DATA*>(apCell->pLoadedData);
     poldParentNode = reinterpret_cast<layout::NiNode*>(apChild->m_pkParent);
     v1007 = (unsigned int)((unsigned int)0);
-    if (v1004 != (__int64)0) {
-        v1010 = reinterpret_cast<layout::NiNode*>(v1004->spCell3D.m_pObject);
-        if (v1010 != (__int64)0) {
-            if ((unsigned short)(3) < (unsigned short)v1010->m_kChildren.m_usSize) {
-                v1013 = (__int64)(*(__int64*)((char*)(v1010->m_kChildren.m_pBase) + 24));
+    if (loadedData != (__int64)0) {
+        cell3D = reinterpret_cast<layout::NiNode*>(loadedData->spCell3D.m_pObject);
+        if (cell3D != (__int64)0) {
+            if ((unsigned short)(3) < (unsigned short)cell3D->m_kChildren.m_usSize) {
+                v1013 = (__int64)(*(__int64*)((char*)(cell3D->m_kChildren.m_pBase) + 24));
                 goto LocalL;
             }
         }
@@ -1220,8 +1220,8 @@ __int64 AttachToStaticOrActorNode(TESObjectCELL* apCell, TESObjectREFR* apRef, N
     v1014 = (__int64)(v1007);
     v1015 = (__int64)(((unsigned char)apRef->cFormType == (unsigned char)65) ? reinterpret_cast<__int64>(apRef) : v1014);
     if (v1015 != (__int64)0) {
-        if (v1004 == (__int64)0) goto LCopy;
-        v1015 = (__int64)(reinterpret_cast<layout::NiNode*>(v1004->spCell3D.m_pObject));
+        if (loadedData == (__int64)0) goto LCopy;
+        v1015 = (__int64)(reinterpret_cast<layout::NiNode*>(loadedData->spCell3D.m_pObject));
         if (v1015 == (__int64)0) goto LCopy;
         if ((unsigned short)(v1007) >= (unsigned short)*(unsigned short*)((char*)(v1015) + 306)) goto LCopy;
         v1015 = (__int64)(*(__int64*)((char*)(v1015) + 296));
@@ -1232,8 +1232,8 @@ __int64 AttachToStaticOrActorNode(TESObjectCELL* apCell, TESObjectREFR* apRef, N
     if (t9 != (unsigned char)0) goto LType;
     v1016 = (float)((float)(*(float*)fSmallObjectSize_uValue_str));
     if (v1016 <= (float)*(float*)((char*)(apChild) + 188)) goto LType;
-    if (v1004 != (__int64)0) {
-        v1015 = (__int64)(reinterpret_cast<layout::NiNode*>(v1004->spCell3D.m_pObject));
+    if (loadedData != (__int64)0) {
+        v1015 = (__int64)(reinterpret_cast<layout::NiNode*>(loadedData->spCell3D.m_pObject));
         if (v1015 != (__int64)0) {
             if ((unsigned short)(9) < (unsigned short)*(unsigned short*)((char*)(v1015) + 306)) {
                 v1015 = (__int64)(*(__int64*)((char*)(v1015) + 296));
@@ -1256,9 +1256,9 @@ __int64 AttachToStaticOrActorNode(TESObjectCELL* apCell, TESObjectREFR* apRef, N
         }
         t23 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(apCell) + 64) & (unsigned char)1);
         if (t23 != (unsigned char)0) goto L1403c8bb4;
-        v1031 = (__int64)(*(__int64*)((char*)(apCell) + 200));
-        if (v1031 == (__int64)0) goto L1403c8bb4;
-        v1015 = (__int64)TESWorldSpace_GetPortalGraph((__int64)(v1031));
+        worldSpace = (__int64)(*(__int64*)((char*)(apCell) + 200));
+        if (worldSpace == (__int64)0) goto L1403c8bb4;
+        v1015 = (__int64)TESWorldSpace_GetPortalGraph((__int64)(worldSpace));
         if (v1015 == (__int64)0) goto L1403c8bb4;
         L1403c8ba9:;
         v1045 = (__int64)(v1015);

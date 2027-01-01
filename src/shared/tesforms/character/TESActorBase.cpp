@@ -838,14 +838,14 @@ uint64_t AIProcess_Set3DUpdateFlag(uint64_t, uint32_t, uint64_t, uint64_t);
 
 uint64_t Reset3DMobIterator_Operate(uint64_t self, uint64_t apMob, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t actorBase = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apMob + 0xe0);
-    if (value2 != value1) {
-        return value1;
+    if (value2 != actorBase) {
+        return actorBase;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apMob + 0x300);
     if (value3 == 0) {
-        return value1;
+        return actorBase;
     }
     return AIProcess_Set3DUpdateFlag(value3, static_cast<uint32_t>(*reinterpret_cast<const uint8_t*>(self + 0x18)), self, arg4);
 }

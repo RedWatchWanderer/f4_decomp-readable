@@ -11131,9 +11131,9 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 uint64_t ClearOriginalReferenceFunctor_WriteDataImpl(uint64_t self, uint64_t arg2, layout::BGSInventoryItem_Stack* arStack)
 {
     uint32_t outputValue1;
-    ExtraDataList* value2 = arStack->spExtra.pPtr;
+    ExtraDataList* extra = arStack->spExtra.pPtr;
     outputValue1 = BSUntypedPointerHandle_21_5_hNull;
-    const uint64_t callResult1 = ExtraDataList_SetOriginalReferenceHandle(value2, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = ExtraDataList_SetOriginalReferenceHandle(extra, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
 }   // namespace ns_ClearOriginalReferenceFunctor_WriteDataImpl
@@ -11265,8 +11265,8 @@ uint64_t BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_end(BSTArray_CALCED_OBJECT
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }
-    const uint64_t value2 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(value1) * 0x58) + value2);
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(value1) * 0x58) + buffer);
     return arg2;
 }
 }   // namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_end
@@ -11312,8 +11312,8 @@ uint64_t BSTArray_end_BipedAnim(BSTArray* arg1, uint64_t arg2)
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }
-    const uint64_t value2 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    *reinterpret_cast<uint64_t*>(arg2) = value2 + (static_cast<uint64_t>(value1) * 8);
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    *reinterpret_cast<uint64_t*>(arg2) = buffer + (static_cast<uint64_t>(value1) * 8);
     return arg2;
 }
 }   // namespace ns_BSTArray_end_BipedAnim

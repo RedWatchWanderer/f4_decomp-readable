@@ -200,7 +200,7 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
     int64_t *v1;
     int64_t *v2;
     uint64_t v3;
-    uint32_t v4;
+    uint32_t length;
     char *v5;
     uint8_t *v6;
     uint8_t *this_00;
@@ -216,8 +216,8 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
         decref_17(v1, v2);
     }
     if (bLoadMarkers_uValue_str != '\0') {
-        v4 = ((BSFixedString *)((uint8_t *)(self + 0x90)))->QLength();
-        if (v4 != 0) {
+        length = ((BSFixedString *)((uint8_t *)(self + 0x90)))->QLength();
+        if (length != 0) {
             v5 = (char *)((TESModel *)(self + 0x88))->GetModel();
         }
         else {

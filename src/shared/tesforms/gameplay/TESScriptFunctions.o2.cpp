@@ -1493,11 +1493,11 @@ uint8_t Script_SetTalkingActivatorActorFunction(uint64_t apParameters, uint64_t 
     if (apRefObject == 0) {
         return 1;
     }
-    TESBoundObject* value3 = apRefObject->data.pObjectReference;
-    if (value3->cFormType != 0x1c) {
+    TESBoundObject* objectReference = apRefObject->data.pObjectReference;
+    if (objectReference->cFormType != 0x1c) {
         return 1;
     }
-    BGSTalkingActivator_SetTempRef(reinterpret_cast<uint64_t>(value3), pactor);
+    BGSTalkingActivator_SetTempRef(reinterpret_cast<uint64_t>(objectReference), pactor);
     return 1;
 }
 }   // namespace ns_Script_SetTalkingActivatorActorFunction
@@ -2386,13 +2386,13 @@ unsigned char Script_SetImageSpace(unsigned __int64 apParameters, unsigned __int
 	return (unsigned char)parseParameters;
 	}
 	unsigned __int64 v0 = pimagespace.u0;
-	unsigned __int64 v1 = ImageSpaceManager_pInstance;
+	unsigned __int64 imageSpaceManager = ImageSpaceManager_pInstance;
 	if (v0)
 	{
-	ImageSpaceManager_SetOverrideBaseData(v1, v0 + 0x20);
+	ImageSpaceManager_SetOverrideBaseData(imageSpaceManager, v0 + 0x20);
 	return 1;
 	}
-	ImageSpaceManager_SetOverrideBaseData(v1, v0);
+	ImageSpaceManager_SetOverrideBaseData(imageSpaceManager, v0);
 	return 1;
 }
 }   // namespace ns_Script_SetImageSpace
@@ -3224,11 +3224,11 @@ extern uint64_t pPlayer;
 uint8_t Script_ClearLocationMarkersFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pPlayer + 0xb8);
-    if (value2 == 0) {
+    const uint64_t parentCell = *reinterpret_cast<const uint64_t*>(pPlayer + 0xb8);
+    if (parentCell == 0) {
         return 1;
     }
-    TESObjectCELL_ClearLocationMarkers(value2);
+    TESObjectCELL_ClearLocationMarkers(parentCell);
     return 1;
 }
 }   // namespace ns_Script_ClearLocationMarkersFunction

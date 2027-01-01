@@ -971,9 +971,9 @@ void TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent(Object* ahCaster, NiP
     void* value4 = ahTarget->m_pObject;
     if (ahTarget->m_pObject != 0)
     {
-        void* value3 = ahTarget->m_pObject;
+        void* target = ahTarget->m_pObject;
         _InterlockedIncrement((long*)&ahTarget->m_pObject->m_uiRefCount);
-        value4 = value3;
+        value4 = target;
     }
     tmp.hTarget = (Object5*)value4;
     tmp.usActiveEffectUniqueID = auiUniqueID;
@@ -983,8 +983,8 @@ void TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent(Object* ahCaster, NiP
     if (tmp.hTarget != 0)
     {
         Object6* sub = (Object6*)&tmp.hTarget->m20;
-        long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result3 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -1988,8 +1988,8 @@ void TESObjectREFR_Events_SendDestructionStageChanged(NiPointer_TESObjectREFR* a
     if (tmp.hObject != 0)
     {
         NiRefObject* sub = (NiRefObject*)&tmp.hObject->m20;
-        long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result3 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -3458,8 +3458,8 @@ void TESObjectREFR_Events_SendPackage(unsigned int auiPackageFormID, NiPointer_T
     if (tmp.hActorRef != 0)
     {
         NiRefObject* sub = (NiRefObject*)&tmp.hActorRef->m20;
-        long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result3 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -3666,10 +3666,10 @@ uint64_t TESObjectREFR_Events_SendQuestStage(uint64_t auiQuestFormID, uint64_t a
         uint8_t value4;
     };
     LocalHelperState1 localState1;
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(apCallback);
-    localState1.value1 = value41;
-    if (!(value41 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value41)->value);
+    const uint64_t callback = *reinterpret_cast<const uint64_t*>(apCallback);
+    localState1.value1 = callback;
+    if (!(callback == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callback)->value);
     }
     localState1.value2 = static_cast<uint32_t>(auiQuestFormID);
     localState1.value3 = static_cast<uint16_t>(ausStageID);
@@ -3908,13 +3908,13 @@ uint64_t TESObjectREFR_Events_SendScene(uint64_t auiSceneFormID, uint64_t aeType
         uint64_t value4;
     };
     LocalHelperState1 localState1;
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(apCallback);
+    const uint64_t callback = *reinterpret_cast<const uint64_t*>(apCallback);
     localState1.value1 = static_cast<uint32_t>(auiSceneFormID);
     localState1.value2 = static_cast<uint32_t>(aeType);
     localState1.value3 = static_cast<uint16_t>(ausQuestStageID);
-    localState1.value4 = value41;
-    if (!(value41 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value41)->value);
+    localState1.value4 = callback;
+    if (!(callback == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callback)->value);
     }
     const uint64_t callResult351 = QSource_TESSceneEvent();
     const uint64_t callResult481 = BSTEventSource_TESSceneEvent_Notify(callResult351, reinterpret_cast<uintptr_t>(&localState1));
@@ -3988,13 +3988,13 @@ uint64_t TESObjectREFR_Events_SendSceneAction(uint64_t auiSceneFormID, uint64_t 
     localState1.value2 = static_cast<uint32_t>(auiActionID);
     localState1.value5 = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausQuestStageID)));
     localState1.value3 = static_cast<uint32_t>(auiQuestFormID);
-    const uint64_t value321 = *reinterpret_cast<const uint64_t*>(apCallback);
+    const uint64_t callback = *reinterpret_cast<const uint64_t*>(apCallback);
     localState1.value4 = static_cast<uint32_t>(auiAliasID);
-    localState1.value6 = value321;
-    if (!(value321 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value321)->value);
+    localState1.value6 = callback;
+    if (!(callback == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callback)->value);
     }
-    const uint64_t callResult541 = QSource_TESSceneActionEvent(value321);
+    const uint64_t callResult541 = QSource_TESSceneActionEvent(callback);
     const uint64_t callResult671 = BSTEventSource_TESSceneActionEvent_Notify(callResult541, reinterpret_cast<uintptr_t>(&localState1));
     const uint64_t value62 = localState1.value6;
     if (value62 == 0) {
@@ -5362,20 +5362,20 @@ void TESObjectREFR_Events_SendConsciousnessEvent(bool abUnconscious, NiPointer_T
 {
     TESConsciousnessEvent tmp;
     tmp.spTarget = (Object3*)aspActor->m_pObject;
-    void* value2 = aspActor->m_pObject;
+    void* actor = aspActor->m_pObject;
     if (aspActor->m_pObject != 0)
     {
         _InterlockedIncrement((long*)&aspActor->m_pObject->m_uiRefCount);
     }
-    tmp.spTarget = (Object3*)value2;
+    tmp.spTarget = (Object3*)actor;
     tmp.bUnconscious = abUnconscious;
     void* result = QSource_TESConsciousnessEvent(abUnconscious, aspActor);
     BSTEventSource_TESConsciousnessEvent_Notify(result, &tmp);
     if (tmp.spTarget != 0)
     {
         NiRefObject* sub = (NiRefObject*)&tmp.spTarget->m20;
-        long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result3 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }

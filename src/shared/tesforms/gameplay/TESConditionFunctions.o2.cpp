@@ -2555,10 +2555,10 @@ void* FindAliasWithScript_scalar_deleting_dtor(FindAliasWithScript* apArg1, int 
     BSFixedString_dtor(&apArg1->m18);
     if (apArg1->pScriptType != 0)
     {
-        ObjectTypeInfo* value4 = apArg1->pScriptType;
+        ObjectTypeInfo* scriptType = apArg1->pScriptType;
         if (_InterlockedDecrement((long*)&apArg1->pScriptType->uiRefCount) == 0)
         {
-            value4->vf0(1);
+            scriptType->vf0(1);
         }
     }
     apArg1->m0 = TESObjectREFRDef_IAliasFunctor_vftable;
@@ -3010,7 +3010,7 @@ static __forceinline bool Cond_2(unsigned int v1007)
 unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
 {
     unsigned int v1003;
-    __int64 v1004;
+    __int64 complexTypeInfo;
     __int64 pcomplexType;
     int v1008;
     unsigned int v1007;
@@ -3026,19 +3026,19 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
         unsigned int v1027;
         v1003 = (unsigned int)(v1002 + (int)(-11));
         if (Cond_1(v1003)) {
-            v1004 = (__int64)(*(__int64*)((char*)((__int64)(self))));
-            t3 = (unsigned char)((unsigned char)(v1004) & (unsigned char)1);
+            complexTypeInfo = (__int64)(*(__int64*)((char*)((__int64)(self))));
+            t3 = (unsigned char)((unsigned char)(complexTypeInfo) & (unsigned char)1);
             if (t3 == (unsigned char)0) {
-                pcomplexType = (__int64)(v1004);
+                pcomplexType = (__int64)(complexTypeInfo);
                 goto LocalL;
             }
         }
-        v1004 = (*(__int64*)((char*)((__int64)(self))));
-        pcomplexType = (__int64)((__int64)(v1004) & (__int64)(-2));
+        complexTypeInfo = (*(__int64*)((char*)((__int64)(self))));
+        pcomplexType = (__int64)((__int64)(complexTypeInfo) & (__int64)(-2));
         LocalL:;
         v1007 = (unsigned int)(*(int*)((char*)((__int64)(self))) + (int)(-11));
         if (Cond_2(v1007)) {
-            t6 = (unsigned char)((unsigned char)(v1004) & (bool)1u);
+            t6 = (unsigned char)((unsigned char)(complexTypeInfo) & (bool)1u);
             if (t6 == (unsigned char)0) {
                 v1008 = (unsigned int)((unsigned int)0);
                 goto LCopy;
@@ -3046,7 +3046,7 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
         }
         v1008 = (unsigned int)((int)1);
         LCopy:;
-        v1014 = (int)((IComplexType*)(pcomplexType))->s1((__int64)(v1004), (int)((unsigned int)(v1002)));
+        v1014 = (int)((IComplexType*)(pcomplexType))->s1((__int64)(complexTypeInfo), (int)((unsigned int)(v1002)));
         {
             unsigned char& v1023_in1 = v1023;
             int& v1008_in1 = v1008;

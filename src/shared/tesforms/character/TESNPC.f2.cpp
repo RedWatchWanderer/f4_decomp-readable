@@ -66,8 +66,8 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
     __int64 v1115;
     __int64 v1116;
     unsigned int v1117;
-    __int64 v1131;
-    unsigned int v1132;
+    __int64 table;
+    unsigned int size;
     union { __int64 v1133; unsigned char pad_1[16]; };
     __int64 v1134;
     __int64 v1135;
@@ -76,7 +76,7 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
     __int64 v1138;
     __int64 v1139;
     __int64 v1143;
-    __int64 v1144;
+    __int64 terminator;
     unsigned int v1148;
     __int64 v1149;
     unsigned int v1150;
@@ -130,14 +130,14 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
             v1116 = (__int64)((__int64)&auiSliderID);
             v1117 = (unsigned int)((unsigned int)0);
             BSCRC32_GenerateCRC_2((void *)((__int64)(v1116)), (int)((int)(auiSliderID)), (int)((int)(v1117)));
-            v1131 = (__int64)(*(__int64*)((char*)(v1115) + 40));
-            if (v1131 != (__int64)0) {
-                v1132 = (unsigned int)(*(int*)((char*)(v1115) + 12));
+            table = (__int64)(*(__int64*)((char*)(v1115) + 40));
+            if (table != (__int64)0) {
+                size = (unsigned int)(*(int*)((char*)(v1115) + 12));
                 v1133 = (unsigned int)((int)(auiSliderID));
-                v1134 = (unsigned int)(v1132 - (unsigned int)1);
+                v1134 = (unsigned int)(size - (unsigned int)1);
                 v1135 = (__int64)(v1134 & v1133);
                 v1136 = (__int64)(v1135 << (unsigned char)4);
-                v1137 = (__int64)(v1136 + v1131);
+                v1137 = (__int64)(v1136 + table);
                 if ((__int64)*(__int64*)((char*)(v1137) + 8) != (__int64)0) {
                     v1138 = (unsigned int)((unsigned int)0);
                     v1139 = (unsigned int)((unsigned int)(v1138));
@@ -149,10 +149,10 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
                         return;
                     } else {
                       v1143 = (__int64)(*(__int64*)((char*)(v1137) + 8));
-                      v1144 = (__int64)(*(__int64*)((char*)(v1115) + 24));
-                      if (v1143 == v1144) {
+                      terminator = (__int64)(*(__int64*)((char*)(v1115) + 24));
+                      if (v1143 == terminator) {
                           if (v1139 != (__int64)0) {
-                              *(__int64*)((char*)(v1139) + 8) = (__int64)(v1144);
+                              *(__int64*)((char*)(v1139) + 8) = (__int64)(terminator);
                           }
                           *(__int64*)((char*)(v1137) + 8) = (__int64)(v1138);
                           *(int*)((char*)(v1115) + 16) += (int)1;
@@ -1034,22 +1034,22 @@ void BSFixedString_dtor(uint8_t *);
 
 uint64_t TESNPC_lambda_7372973e_operator_call(uint64_t *self,uint32_t auiID,float afValue)
 {
-    uint32_t v1;
-    uint8_t *v2;
-    char *v3;
-    float v4;
+    uint32_t length;
+    uint8_t *morphPreset;
+    char *morphName;
+    float morphSliderValue;
     uint64_t home_8;
 
-    v2 = ((uint8_t *)(((TESRace *)(*(uint8_t **)*self))->GetMorphPreset(auiID)));
-    if (v2 != (uint8_t *)0x0) {
-        v4 = ((TESNPC *)(self[1]))->GetMorphSliderValue(*(uint32_t *)(v2 + 0x1c));
-        BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray (BSTSingletonSDMBase_pinstanceS_BSFaceGenManager,(uint8_t *)self[2], *(uint8_t **)self[3],(uint8_t *)self[1],(uint8_t *)(v2 + 8), v4);
+    morphPreset = ((uint8_t *)(((TESRace *)(*(uint8_t **)*self))->GetMorphPreset(auiID)));
+    if (morphPreset != (uint8_t *)0x0) {
+        morphSliderValue = ((TESNPC *)(self[1]))->GetMorphSliderValue(*(uint32_t *)(morphPreset + 0x1c));
+        BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray (BSTSingletonSDMBase_pinstanceS_BSFaceGenManager,(uint8_t *)self[2], *(uint8_t **)self[3],(uint8_t *)self[1],(uint8_t *)(morphPreset + 8), morphSliderValue);
     }
     else {
-        v3 = ((char *)(((TESNPC *)(self[1]))->GetMorphNameForSlider(auiID, afValue)));
-        BSFixedString_ctor_char((uint8_t *)(&home_8),v3);
-        v1 = ((BSFixedString *)((uint8_t *)(&home_8)))->QLength();
-        if (v1 != 0) {
+        morphName = ((char *)(((TESNPC *)(self[1]))->GetMorphNameForSlider(auiID, afValue)));
+        BSFixedString_ctor_char((uint8_t *)(&home_8),morphName);
+        length = ((BSFixedString *)((uint8_t *)(&home_8)))->QLength();
+        if (length != 0) {
             BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray (BSTSingletonSDMBase_pinstanceS_BSFaceGenManager,(uint8_t *)self[2], *(uint8_t **)self[3],(uint8_t *)self[1],(uint8_t *)(&home_8),fabs(afValue));
         }
         BSFixedString_dtor((uint8_t *)(&home_8));

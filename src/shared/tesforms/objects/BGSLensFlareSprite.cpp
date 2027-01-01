@@ -172,9 +172,9 @@ int TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData(TESFile* apArg1, voi
     BSStreamer_ScrapStreamer buffer;
     buffer.uiSize = apArg1->m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&buffer, aStruct);
-    int value2 = apArg1->m_currentform_sFormVersion;
+    int formVersion = apArg1->m_currentform_sFormVersion;
     buffer.pLoc = buffer.BufferA;
-    buffer.usVersion = value2;
+    buffer.usVersion = formVersion;
     unsigned char bres = TESFile_GetChunkData_uint(apArg1, buffer.BufferA, buffer.uiSize);
     if (bres != 0)
     {

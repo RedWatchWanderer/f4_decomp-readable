@@ -608,14 +608,14 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void ScriptRunManager_dtor(ScriptRunManager* apThis)
 {
-	unsigned __int64 v0 = apThis->m_pScriptRunner;
-	if (v0)
+	unsigned __int64 oldScriptRunner = apThis->m_pScriptRunner;
+	if (oldScriptRunner)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldScriptRunner, false);
 	apThis->m_pScriptRunner = 0;
 	apThis->pCurrentRunner = 0;
 	return;

@@ -490,10 +490,10 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             Object7* value16 = apArg1->pEnchantments;
             if (apArg1->pEnchantments->m0 != 0)
             {
-                Object7* value14 = apArg1->pEnchantments;
+                Object7* enchantments = apArg1->pEnchantments;
                 BSTArrayHeapAllocator_Deallocate(apArg1->pEnchantments);
-                value14->m10 = 0;
-                value16 = value14;
+                enchantments->m10 = 0;
+                value16 = enchantments;
             }
             BSTArrayBase_dtor(&value16->m10);
             BSTArrayHeapAllocator_dtor(value16);
@@ -538,10 +538,10 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             Object9* value31 = apArg1->pMaterialSwapA;
             if (apArg1->pMaterialSwapA->m0 != 0)
             {
-                Object9* value29 = apArg1->pMaterialSwapA;
+                Object9* materialSwap = apArg1->pMaterialSwapA;
                 BSTArrayHeapAllocator_Deallocate(apArg1->pMaterialSwapA);
-                value29->m10 = 0;
-                value31 = value29;
+                materialSwap->m10 = 0;
+                value31 = materialSwap;
             }
             BSTArrayBase_dtor(&value31->m10);
             BSTArrayHeapAllocator_dtor(value31);
@@ -3208,13 +3208,13 @@ void ModusIndex(layout::TESObjectARMO_InstanceData* arData,uint64_t arMod,int64_
 
 {
   uint16_t value1;
-  int64_t value2;
+  int64_t baseInstanceData;
 
   if (apObj != (int64_t *)0x0) {
-    value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
-    if (value2 != 0) {
-      value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
-      value1 = *(uint16_t *)(value2 + 0x56);
+    baseInstanceData = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
+    if (baseInstanceData != 0) {
+      baseInstanceData = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
+      value1 = *(uint16_t *)(baseInstanceData + 0x56);
       goto finish;
     }
   }
@@ -3939,8 +3939,8 @@ float BGSMod_Property_Mod_StepValue_float(uint64_t, float, float);
 
 float BGSMod_Property_Mod_Apply_float(uint64_t self, uint64_t arData, uint64_t arBaseData)
 {
-    const float value2 = *reinterpret_cast<const float*>(arData);
-    const float callResult1 = BGSMod_Property_Mod_StepValue_float(self, value2, *reinterpret_cast<const float*>(arBaseData));
+    const float oldBaseData = *reinterpret_cast<const float*>(arData);
+    const float callResult1 = BGSMod_Property_Mod_StepValue_float(self, oldBaseData, *reinterpret_cast<const float*>(arBaseData));
     *reinterpret_cast<float*>(arData) = callResult1;
     return callResult1;
 }

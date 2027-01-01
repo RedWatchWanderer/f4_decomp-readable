@@ -4147,8 +4147,8 @@ public:
 uint32_t FindObjectTypeHelper_VisitFactory(uint64_t self, uint64_t arFactory)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arFactory)->GetObjectName();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint32_t callResult2 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(value3), reinterpret_cast<const char*>(callResult1)));
+    const uint64_t textToMatch = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint32_t callResult2 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(textToMatch), reinterpret_cast<const char*>(callResult1)));
     if (!(callResult2 != 0)) {
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_30*>(arFactory)->GetObjectType();
         *reinterpret_cast<uint32_t*>(self + 0x10) = static_cast<uint32_t>(callResult3);

@@ -1042,7 +1042,7 @@ void TESObjectREFR_PostChangeAnimationManager(int64_t self,layout::BSTSmartPoint
 
 {
 
-  uint64_t value1;
+  uint64_t synchronizedAnimationManager;
 
   uint64_t handle;
 
@@ -1052,11 +1052,11 @@ void TESObjectREFR_PostChangeAnimationManager(int64_t self,layout::BSTSmartPoint
 
     BGSFootIkRaycastInterfaceDB_ReleaseFootIKData((uint64_t)(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB),(uint64_t)(arspOldAnimGraphMgr));
 
-    value1 = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
+    synchronizedAnimationManager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 
     handle = TESObjectREFR_GetHandle((uint64_t)(self + -0x48),(uint64_t)(&lStackX_10));
 
-    BGSSynchronizedAnimationManager_RemoveScenesContainingReference((uint64_t)(value1),(uint64_t)(handle));
+    BGSSynchronizedAnimationManager_RemoveScenesContainingReference((uint64_t)(synchronizedAnimationManager),(uint64_t)(handle));
 
     if (arspOldAnimGraphMgr->pPtr != 0) {
 
@@ -2711,13 +2711,13 @@ public:
 uint8_t LoadBipedObjectsFunctor_operator_call(LoadBipedObjectsFunctor* arg1, uint64_t arg2, layout::BIPOBJECT* arObjectToLoad)
 {
     uint64_t outputValue1;
-    WeaponAnimationGraphManagerHolder* value91 = arObjectToLoad->spObjectGraphManager.pPtr;
+    WeaponAnimationGraphManagerHolder* objectGraphManager = arObjectToLoad->spObjectGraphManager.pPtr;
     outputValue1 = 0;
-    if (!(value91 == 0)) {
-        reinterpret_cast<IAnimationGraphManagerHolder*>(value91)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&outputValue1));
+    if (!(objectGraphManager == 0)) {
+        reinterpret_cast<IAnimationGraphManagerHolder*>(objectGraphManager)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&outputValue1));
     }
-    AnimationStreamLoadGame* value381 = arg1->rLoadGameStream;
-    const uint64_t callResult461 = IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(reinterpret_cast<uint64_t>(value381), reinterpret_cast<uintptr_t>(&outputValue1));
+    AnimationStreamLoadGame* loadGameStream = arg1->rLoadGameStream;
+    const uint64_t callResult461 = IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(reinterpret_cast<uint64_t>(loadGameStream), reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value511 = outputValue1;
     if (!(value511 == 0)) {
         const uint32_t atomicValue641 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value511 + 0x8)->fetch_add((static_cast<uint32_t>(callResult461) | 0xffffffffu)));
@@ -2751,13 +2751,13 @@ public:
 uint8_t SaveBipedObjectsFunctor_operator_call(SaveBipedObjectsFunctor* arg1, uint64_t arg2, layout::BIPOBJECT* arObjectToSave)
 {
     uint64_t outputValue1;
-    WeaponAnimationGraphManagerHolder* value91 = arObjectToSave->spObjectGraphManager.pPtr;
+    WeaponAnimationGraphManagerHolder* objectGraphManager = arObjectToSave->spObjectGraphManager.pPtr;
     outputValue1 = 0;
-    if (!(value91 == 0)) {
-        reinterpret_cast<IAnimationGraphManagerHolder*>(value91)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&outputValue1));
+    if (!(objectGraphManager == 0)) {
+        reinterpret_cast<IAnimationGraphManagerHolder*>(objectGraphManager)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&outputValue1));
     }
-    AnimationStreamSaveGame* value381 = arg1->rSaveGameStream;
-    const uint64_t callResult491 = IAnimationGraphManagerHolder_SaveAnimationGraphManager_BSTSmartPointer(reinterpret_cast<uint64_t>(value381), reinterpret_cast<uintptr_t>(&outputValue1), 1);
+    AnimationStreamSaveGame* saveGameStream = arg1->rSaveGameStream;
+    const uint64_t callResult491 = IAnimationGraphManagerHolder_SaveAnimationGraphManager_BSTSmartPointer(reinterpret_cast<uint64_t>(saveGameStream), reinterpret_cast<uintptr_t>(&outputValue1), 1);
     const uint64_t value541 = outputValue1;
     if (!(value541 == 0)) {
         const uint32_t atomicValue671 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value541 + 0x8)->fetch_add((static_cast<uint32_t>(callResult491) | 0xffffffffu)));

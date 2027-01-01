@@ -2176,7 +2176,7 @@ void Script_CopyReferencedObjectList(uint8_t *pCopyFromList, uint8_t *pCopyToLis
     int64_t v2;
     uint8_t *v3;
     uint8_t *self;
-    uint64_t *v4;
+    uint64_t *memory;
     char *v5;
 
     if (pCopyToList != (uint8_t *)0x0) {
@@ -2206,12 +2206,12 @@ void Script_CopyReferencedObjectList(uint8_t *pCopyFromList, uint8_t *pCopyToLis
                     if (MemoryManager_Instance_uiinitFence != 2) {
                         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
                     }
-                    v4 = (uint64_t *)(((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false))));
+                    memory = (uint64_t *)(((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false))));
                     uint64_t *node;
-                    if (v4 != (uint64_t *)0x0) {
-                        v4[0] = (uint64_t)(self);
-                        v4[1] = 0;
-                        node = v4;
+                    if (memory != (uint64_t *)0x0) {
+                        memory[0] = (uint64_t)(self);
+                        memory[1] = 0;
+                        node = memory;
                     }
                     else {
                         node = (uint64_t *)0x0;

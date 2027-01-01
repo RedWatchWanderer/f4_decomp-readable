@@ -3547,10 +3547,10 @@ void BSTObjectArena_ClearFront_CellLoaderTask(BSTObjectArena* self, uint8_t abFr
             reinterpret_cast<IOTask*>(value201)->Invoke(1);
         }
     }
-    Page* value441 = self->pHead;
+    Page* head = self->pHead;
     self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 8);
-    const uint64_t value591 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
-    if (value591 < (reinterpret_cast<uint64_t>(value441) + 0x200)) {
+    const uint64_t currHeadPos = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    if (currHeadPos < (reinterpret_cast<uint64_t>(head) + 0x200)) {
         self->Size = (self->Size - 1);
         return;
     } else {

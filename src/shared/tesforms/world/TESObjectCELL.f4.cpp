@@ -7438,17 +7438,17 @@ void TESObjectCELL::ClearPortalGraph()
 {
     uint8_t *self = (uint8_t *)this;
     int64_t v3;
-    int64_t *v4;
+    int64_t *portalGraph;
 
     MemoryContextScope ctx0(0x18);
     if ((*(int64_t *)(self + 0xd0) != 0) && (v3 = *(int64_t *)(*(int64_t *)(self + 0xd0) + 0x1b8), v3 != 0)) {
         if ((((uint8_t)self[0x40] & 1) != 0) && (*(int64_t *)(BSShaderManager_St + 0x238) == v3)) {
             ((ShadowSceneNode *)(BSShaderManager_St))->SetPortalGraph((BSPortalGraph *)((uint8_t *)0x0));
         }
-        v4 = *(int64_t **)(*(int64_t *)(self + 0xd0) + 0x1b8);
-        if (v4 != (int64_t *)0x0) {
+        portalGraph = *(int64_t **)(*(int64_t *)(self + 0xd0) + 0x1b8);
+        if (portalGraph != (int64_t *)0x0) {
             *(uint64_t *)(*(int64_t *)(self + 0xd0) + 0x1b8) = 0;
-            decref_13(v4 + 1, v4);
+            decref_13(portalGraph + 1, portalGraph);
         }
         if ((((uint8_t)self[0x40] & 1) == 0) && (*(uint8_t **)(self + 200) != (uint8_t *)0x0)) {
             ((TESWorldSpace *)(*(uint8_t **)(self + 200)))->ClearPortalGraph();
@@ -9348,17 +9348,17 @@ public:
 void TESObjectCELL::MoveExteriorWorld(NiPoint3 const & arCenter)
 {
     uint8_t * a1 = (uint8_t *)&arCenter;
-    uint64_t *v3;
+    uint64_t *instanceS;
 
     MemoryContextScope ctx0(0x33);
-    v3 = BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
-    if ((uint8_t *)*v3 != (uint8_t *)0x0) {
+    instanceS = BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
+    if ((uint8_t *)*instanceS != (uint8_t *)0x0) {
         struct __declspec(align(16)) { float f0; float f1; float f2; float f3; } m_s18;
         m_s18.f0 = fBS2HkScaleSC_TESObjectCELL * *(float *)a1;
         m_s18.f1 = fBS2HkScaleSC_TESObjectCELL * *(float *)(a1 + 4);
         m_s18.f2 = fBS2HkScaleSC_TESObjectCELL * *(float *)(a1 + 8);
         m_s18.f3 = 0.0f;
-        bhkWorldM_CheckForMove_hkVector4f((uint8_t *)*v3,(uint8_t *)&m_s18.f0);
+        bhkWorldM_CheckForMove_hkVector4f((uint8_t *)*instanceS,(uint8_t *)&m_s18.f0);
     }
     return;
 }

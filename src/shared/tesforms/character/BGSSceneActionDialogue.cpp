@@ -535,8 +535,8 @@ uint64_t BGSSceneActionDialogue_LoadGame(uint64_t self, uint64_t apParentScene, 
         const uint64_t callResult3 = BGSSceneAction_LoadGame(self, apParentScene, apLoadGameBuffer);
         return callResult3;
     }
-    const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
-    const uint64_t callResult3 = BSInputEnableManager_GetLayerFromIDAlways(value5, value4, self + 0x68);
+    const uint64_t inputEnableManager = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+    const uint64_t callResult3 = BSInputEnableManager_GetLayerFromIDAlways(inputEnableManager, value4, self + 0x68);
     const uint64_t callResult4 = BGSSceneAction_LoadGame(self, apParentScene, apLoadGameBuffer);
     return callResult4;
 }

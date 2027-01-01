@@ -1667,7 +1667,7 @@ bool BGSLocation_IsRefDestroyed(unsigned int auiRefID)
     __int64 v1005;
 
     unsigned int v1021;
-    __int64 v1035;
+    __int64 table;
     __int64 v1038;
     __int64 v1036;
     unsigned int v1037;
@@ -1688,16 +1688,16 @@ bool BGSLocation_IsRefDestroyed(unsigned int auiRefID)
     BSReadWriteLock_LockForRead((__int64)(MetaMapLock));
     v1021 = (unsigned int)(auiRefID);
     BSCRC32_GenerateCRC_2((__int64)(&v_lh0), (int)((int)(v1021)), (int)((int)(0)));
-    v1035 = (__int64)((__int64)(*(__int64*)BGSLocation_MetaDataMap_pTable));
+    table = (__int64)((__int64)(*(__int64*)BGSLocation_MetaDataMap_pTable));
     v1036 = (unsigned int)((unsigned int)(v1005));
-    if (v1035 != (__int64)0) {
+    if (table != (__int64)0) {
         v1037 = (unsigned int)((int)(*(int*)BGSLocation_MetaDataMap_uiSize));
         v1038 = (unsigned int)(v_lh0);
         v1039 = (unsigned int)(v1037 - (unsigned int)1);
         v1040 = (__int64)(v1039 & v1038);
         t6 = (__int64)(v1040 << (int)1);
         t7 = (__int64)((__int64)(v1040 + t6) << (int)3);
-        v1042 = (__int64)(v1035 + t7);
+        v1042 = (__int64)(table + t7);
         if (v1042 != (__int64)0 && (__int64)*(__int64*)((char*)(v1042) + 16) != v1005) {
             v1043 = (__int64)((__int64)(*(__int64*)BGSLocation_MetaDataMap_pTerminator));
             for (;;) {
@@ -1715,7 +1715,7 @@ bool BGSLocation_IsRefDestroyed(unsigned int auiRefID)
     if (v1044 != (unsigned char)0) {
         v1005 = (unsigned int)(*(int*)((char*)(v1036) + 4));
     }
-    unlockRead = (unsigned char)BSReadWriteLock_UnlockRead((__int64)(MetaMapLock), (__int64)(v1036), (__int64)(v1035));
+    unlockRead = (unsigned char)BSReadWriteLock_UnlockRead((__int64)(MetaMapLock), (__int64)(v1036), (__int64)(table));
     if (v1044 != (unsigned char)0) {
         v1059 = (unsigned int)((unsigned int)(v1005) >> (unsigned char)2);
         v1060 = (unsigned char)((unsigned char)(v1059) & (unsigned char)1);
@@ -8641,8 +8641,8 @@ uint64_t BSTArrayHeapAllocator_Deallocate(uint64_t);
 uint64_t OverrideData_dtor(uint64_t self)
 {
     BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy((self + 0x20));
-    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value181 == 0)) {
+    const uint64_t addedDataBuffer = *reinterpret_cast<const uint64_t*>(self);
+    if (!(addedDataBuffer == 0)) {
         BSTArrayHeapAllocator_Deallocate(self);
         *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     }

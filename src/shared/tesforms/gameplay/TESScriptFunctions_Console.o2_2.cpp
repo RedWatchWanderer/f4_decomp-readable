@@ -3651,10 +3651,10 @@ void* std_Func_impl_scalar_deleting_dtor_SetPapyrusVarFunctor(Object* apArg1, in
     BSFixedString_dtor(&apArg1->_Callee__Object_strVar, apArg2);
     if (apArg1->_Callee__Object_pvm != 0)
     {
-        IVirtualMachine* value2 = apArg1->_Callee__Object_pvm;
+        IVirtualMachine* pvm = apArg1->_Callee__Object_pvm;
         if (_InterlockedDecrement((long*)&apArg1->_Callee__Object_pvm->uiRefCount) == 0)
         {
-            value2->vf0(1);
+            pvm->vf0(1);
         }
     }
     apArg1->m0 = std_Func_base_vftable_BSContainer_ForEachResult;
@@ -5766,8 +5766,8 @@ uint64_t BGSTerrainManager_GetLODLandRoot()
 // @f4 0x14054f040  bscore/BSTArray.inl:546
 uint64_t BSTArray_GetLast_BSPointerHandle(layout::BSTArray_BSPointerHandle_TESObjectREFR* self)
 {
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->pBuffer);
-    return value2 + (static_cast<uint64_t>((self->iSize - 1)) * 4);
+    const uint64_t buffer = reinterpret_cast<uint64_t>(self->pBuffer);
+    return buffer + (static_cast<uint64_t>((self->iSize - 1)) * 4);
 }
 
 // @f4 0x14054f050  gamebryo/corelibs/nimain/NiTexture.inl:35

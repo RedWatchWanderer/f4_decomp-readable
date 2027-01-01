@@ -1662,14 +1662,14 @@ void BGSPerk_InitItemImpl(BGSPerk* apThis)
     if ((((uint8_t)(apThis->iFormFlags >> 3) & 1)) == 0)
     {
         TESCondition_InitItem(&apThis->m60, apThis);
-        void* value2;
+        void* perkEntriesBuffer;
         if (apThis->PerkEntries_iSize == 0)
         {
-            value2 = 0;
+            perkEntriesBuffer = 0;
         }
         else
         {
-            value2 = apThis->PerkEntries_pBuffer;
+            perkEntriesBuffer = apThis->PerkEntries_pBuffer;
         }
         void* value4;
         if (apThis->PerkEntries_iSize == 0)
@@ -1680,10 +1680,10 @@ void BGSPerk_InitItemImpl(BGSPerk* apThis)
         {
             value4 = (uint8_t*)apThis->PerkEntries_pBuffer + ((unsigned __int64)(unsigned int)apThis->PerkEntries_iSize) * 8;
         }
-        Object2* value7 = (Object2*)value2;
-        if (value2 != value4)
+        Object2* value7 = (Object2*)perkEntriesBuffer;
+        if (perkEntriesBuffer != value4)
         {
-            Object2* cur = (Object2*)value2;
+            Object2* cur = (Object2*)perkEntriesBuffer;
             do
             {
                 if (cur->m0 != 0)
@@ -2645,13 +2645,13 @@ uint32_t BGSPerk_ApplyPerksVisitor_operator_call(ApplyPerksVisitor* arg1, PerkRa
     if (apPerkRankData == 0) {
         return BSContainer::Continue;
     }
-    BGSPerk* value1 = apPerkRankData->pPerk;
-    if (value1 == 0) {
+    BGSPerk* perk = apPerkRankData->pPerk;
+    if (perk == 0) {
         return BSContainer::Continue;
     }
-    const uint8_t value2 = apPerkRankData->cCurrentRank;
-    const uint64_t value4 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueApplyPerk(value4, arg1->pOwner, value1, 0, static_cast<uint8_t>(static_cast<uint32_t>(value2)));
+    const uint8_t currentRank = apPerkRankData->cCurrentRank;
+    const uint64_t taskQueueInterface = TaskQueueInterface_pInstance;
+    TaskQueueInterface_QueueApplyPerk(taskQueueInterface, arg1->pOwner, perk, 0, static_cast<uint8_t>(static_cast<uint32_t>(currentRank)));
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSPerk_ApplyPerksVisitor_operator_call

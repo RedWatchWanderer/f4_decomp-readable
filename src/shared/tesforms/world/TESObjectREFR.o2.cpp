@@ -4582,19 +4582,19 @@ int TESObjectREFR_lambda_3fa7211a_operator_call(lambda_3fa7211a* obj, BGSInvento
     } locals;
     BSScrapArray_TESBoundObject_ptr* ptr;
     __int64 value;
-    unsigned int value2;
+    unsigned int allocSize;
     __int64 value3;
     TESBoundObject* value4;
     __int64 ptr2;
     if (BGSInventoryItem_HasExtra(aeItem, EXTRA_OUTFIT_ITEM) != 0) {
         ptr = obj->removeItemsA;
         value = (__int64)&locals;
-        value2 = ptr->uiAllocSize;
+        allocSize = ptr->uiAllocSize;
         value3 = reinterpret_cast<__int64>(ptr) + 24;
         value4 = aeItem->pObject;
         locals.first = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         locals.second = reinterpret_cast<__int64>(ptr);
-        ptr2 = reinterpret_cast<__int64>(ptr->pBuffer) + ((__int64)(unsigned int)BSTArrayBase_AddUninitialized(value3, value, value2, 8) << 3);
+        ptr2 = reinterpret_cast<__int64>(ptr->pBuffer) + ((__int64)(unsigned int)BSTArrayBase_AddUninitialized(value3, value, allocSize, 8) << 3);
         if (ptr2 != 0) {
             *(__int64*)ptr2 = reinterpret_cast<__int64>(value4);
         }
@@ -6677,8 +6677,8 @@ unsigned char BGSInventoryItem_HasExtra(BGSInventoryItem*, unsigned int, BGSInve
 
 unsigned int TESObjectREFR_lambda_674b5da7_operator_call(Object* apThis, ContainerObject* apContObj)
 {
-	unsigned int v6;
-	v6 = 1;
+	unsigned int result;
+	result = 1;
 	if (apContObj)
 	{
 	BGSInventoryItem* v0 = apThis->ritem;
@@ -6700,9 +6700,9 @@ unsigned int TESObjectREFR_lambda_674b5da7_operator_call(Object* apThis, Contain
 	v4->bFound = 1;
 	v5 = 0;
 	}
-	v6 = v5;
+	result = v5;
 	}
-	return v6;
+	return result;
 }
 }   // namespace ns_TESObjectREFR_lambda_674b5da7_operator_call
 
@@ -15394,15 +15394,15 @@ uint32_t BGSInventoryItem_ForEachExtraList_HasQuestObjectFunctor(layout::BGSInve
     layout::BGSInventoryItem_Stack* loopValue9_1 = self->spStackData.pPtr;
     uint32_t loopValue9_2 = 1;
     while (!(loopValue9_1 == 0)) {
-        ExtraDataList* value371 = loopValue9_1->spExtra.pPtr;
+        ExtraDataList* extra = loopValue9_1->spExtra.pPtr;
         loopValue9_2 = 1;
-        const uint64_t callResult461 = ExtraDataList_HasQuestObjectAlias(value371);
+        const uint64_t callResult461 = ExtraDataList_HasQuestObjectAlias(extra);
         if (!(static_cast<uint8_t>(callResult461) == 0)) {
             arFunctor->bFound = static_cast<uint8_t>(loopValue9_2);
             loopValue9_2 = 0;
         }
-        layout::BGSInventoryItem_Stack* value601 = loopValue9_1->spNextStack.pPtr;
-        loopValue9_1 = value601;
+        layout::BGSInventoryItem_Stack* nextStack = loopValue9_1->spNextStack.pPtr;
+        loopValue9_1 = nextStack;
         if (loopValue9_2 == 1) {
             continue;
         } else {
@@ -19941,12 +19941,12 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64 apAVObject, __
 {
     uint32_t i;
     int econtrol;
-    __int64 v1008;
+    __int64 collisionObject;
     __int64 v1009;
 
 
-    __int64 v1026;
-    __int64 v1027;
+    __int64 uibodyCount;
+    __int64 world;
     __int64 v1028;
     __int64 v1029;
     __int64 v1044;
@@ -19961,22 +19961,22 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64 apAVObject, __
     econtrol = (int)(i);
     __int64 v1015;
     if ((__int64)(apAVObject) != (__int64)0) {
-        __int64 v1025;
-        v1008 = (__int64)(*(__int64*)((char*)((__int64)(apAVObject)) + 256));
-        if (v1008 != (__int64)0) {
-            v1009 = (__int64)(*(__int64*)((char*)(v1008)));
-            v1015 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1009) + 200)))((__int64)(v1008));
+        __int64 prootColObj;
+        collisionObject = (__int64)(*(__int64*)((char*)((__int64)(apAVObject)) + 256));
+        if (collisionObject != (__int64)0) {
+            v1009 = (__int64)(*(__int64*)((char*)(collisionObject)));
+            v1015 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1009) + 200)))((__int64)(collisionObject));
             if (v1015 != (__int64)0) {
-                v1025 = (__int64)(*(__int64*)((char*)(visitor)));
-                if ((__int64)*(__int64*)((char*)(v1025)) == (__int64)(econtrol)) {
-                    *(__int64*)((char*)(v1025)) = (__int64)(v1008);
+                prootColObj = (__int64)(*(__int64*)((char*)(visitor)));
+                if ((__int64)*(__int64*)((char*)(prootColObj)) == (__int64)(econtrol)) {
+                    *(__int64*)((char*)(prootColObj)) = (__int64)(collisionObject);
                 }
-                v1026 = (__int64)(*(__int64*)((char*)(visitor) + 8));
-                *(int*)((char*)(v1026)) += (int)1;
-                v1027 = (__int64)(*(__int64*)((char*)(visitor) + 16));
-                v1028 = (__int64)(*(__int64*)((char*)(v1008)));
-                v1029 = (__int64)(*(__int64*)((char*)(v1027)));
-                ((void (*)(__int64, __int64))(*(__int64*)((char*)(v1028) + 360)))((__int64)(v1008), (__int64)(v1029));
+                uibodyCount = (__int64)(*(__int64*)((char*)(visitor) + 8));
+                *(int*)((char*)(uibodyCount)) += (int)1;
+                world = (__int64)(*(__int64*)((char*)(visitor) + 16));
+                v1028 = (__int64)(*(__int64*)((char*)(collisionObject)));
+                v1029 = (__int64)(*(__int64*)((char*)(world)));
+                ((void (*)(__int64, __int64))(*(__int64*)((char*)(v1028) + 360)))((__int64)(collisionObject), (__int64)(v1029));
             }
         }
         v1044 = (__int64)(*(__int64*)((char*)(apAVObject)));

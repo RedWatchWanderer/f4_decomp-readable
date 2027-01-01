@@ -1115,20 +1115,20 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void TESObjectWEAP_InstanceData_DeleteEnchantmentArray(InstanceData* self)
 
 {
-  BSTArray_EnchantmentItem_ptr* value1;
+  BSTArray_EnchantmentItem_ptr* oldEnchantments;
 
-  value1 = self->pEnchantments;
-  if (value1 != 0) {
-    if (value1->pBuffer != 0) {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
-      value1->iSize = 0;
+  oldEnchantments = self->pEnchantments;
+  if (oldEnchantments != 0) {
+    if (oldEnchantments->pBuffer != 0) {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(oldEnchantments));
+      oldEnchantments->iSize = 0;
     }
-    BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(value1) + 2));
-    BSTArrayHeapAllocator_dtor((uint64_t)(value1));
+    BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(oldEnchantments) + 2));
+    BSTArrayHeapAllocator_dtor((uint64_t)(oldEnchantments));
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(oldEnchantments),(uint64_t)(0));
     self->pEnchantments = nullptr;
     return;
   }
@@ -1234,20 +1234,20 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void TESObjectWEAP_InstanceData_DeleteMaterialSwapArray(InstanceData* self)
 
 {
-  BSTArray_BGSMaterialSwap_ptr* value1;
+  BSTArray_BGSMaterialSwap_ptr* oldMaterialSwap;
 
-  value1 = self->pMaterialSwapA;
-  if (value1 != 0) {
-    if (value1->pBuffer != 0) {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
-      value1->iSize = 0;
+  oldMaterialSwap = self->pMaterialSwapA;
+  if (oldMaterialSwap != 0) {
+    if (oldMaterialSwap->pBuffer != 0) {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(oldMaterialSwap));
+      oldMaterialSwap->iSize = 0;
     }
-    BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(value1) + 2));
-    BSTArrayHeapAllocator_dtor((uint64_t)(value1));
+    BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(oldMaterialSwap) + 2));
+    BSTArrayHeapAllocator_dtor((uint64_t)(oldMaterialSwap));
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(oldMaterialSwap),(uint64_t)(0));
     self->pMaterialSwapA = nullptr;
     return;
   }
@@ -7502,8 +7502,8 @@ extern "C" void WeaponProperties_ModfDamageToWeaponMult(InstanceData* arData, vo
     if (apObj != nullptr) {
         WeaponProperties_ModfDamageToWeaponMult_Sub* result = apObj->vtable->GetBaseInstanceData(apObj);
         if (result != nullptr) {
-            WeaponProperties_ModfDamageToWeaponMult_Sub* result2 = apObj->vtable->GetBaseInstanceData(apObj);
-            basedata = result2->unkdc;
+            WeaponProperties_ModfDamageToWeaponMult_Sub* baseInstanceData = apObj->vtable->GetBaseInstanceData(apObj);
+            basedata = baseInstanceData->unkdc;
         } else {
             basedata = 0.0f;
         }
@@ -12374,13 +12374,13 @@ void WeaponProperties_ModcAccuracyBonus(layout::TESObjectWEAP_InstanceData* arDa
 
 {
   uint8_t basedata;
-  int64_t value2;
+  int64_t baseInstanceData;
 
   if (apObj != (int64_t *)0x0) {
-    value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
-    if (value2 != 0) {
-      value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
-      basedata = *(uint8_t *)(value2 + 0x136);
+    baseInstanceData = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
+    if (baseInstanceData != 0) {
+      baseInstanceData = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
+      basedata = *(uint8_t *)(baseInstanceData + 0x136);
       goto finish;
     }
   }

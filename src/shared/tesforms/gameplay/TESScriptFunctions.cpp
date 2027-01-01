@@ -5949,10 +5949,10 @@ uint8_t Script_ScriptEffectStartFunction(uint64_t apParameters, uint64_t apCompi
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (!(apScriptLocals == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
-        if (!(value2 == 0)) {
-            const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2);
-            if (!(value3 == 0)) {
+        const uint64_t scriptEffectData = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
+        if (!(scriptEffectData == 0)) {
+            const uint8_t scriptEffectStart = *reinterpret_cast<const uint8_t*>(scriptEffectData);
+            if (!(scriptEffectStart == 0)) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
             }
@@ -5969,10 +5969,10 @@ uint8_t Script_ScriptEffectFinishFunction(uint64_t apParameters, uint64_t apComp
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (!(apScriptLocals == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
-        if (!(value2 == 0)) {
-            const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0x1);
-            if (!(value3 == 0)) {
+        const uint64_t scriptEffectData = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
+        if (!(scriptEffectData == 0)) {
+            const uint8_t scriptEffectFinish = *reinterpret_cast<const uint8_t*>(scriptEffectData + 0x1);
+            if (!(scriptEffectFinish == 0)) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
             }
@@ -5990,8 +5990,8 @@ uint8_t Script_ScriptEffectUpdateFunction(uint64_t apParameters, uint64_t apComp
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (!(apScript == 0)) {
         if (!(apScript + 0x20 == 0)) {
-            const uint8_t value2 = *reinterpret_cast<const uint8_t*>(apScript + 0x31);
-            if (!(value2 == 0)) {
+            const uint8_t isMagicEffectScript = *reinterpret_cast<const uint8_t*>(apScript + 0x31);
+            if (!(isMagicEffectScript == 0)) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
             }
@@ -6010,11 +6010,11 @@ uint8_t Script_ScriptEffectElapsedTimeFunction(uint64_t apParameters, uint64_t a
     if (apScriptLocals == 0) {
         return 1;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
-    if (value2 == 0) {
+    const uint64_t scriptEffectData = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
+    if (scriptEffectData == 0) {
         return 1;
     }
-    *reinterpret_cast<uint32_t*>(afReturnValue) = *reinterpret_cast<const uint32_t*>(value2 + 0x4);
+    *reinterpret_cast<uint32_t*>(afReturnValue) = *reinterpret_cast<const uint32_t*>(scriptEffectData + 0x4);
     return 1;
 }
 

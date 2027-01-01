@@ -151,10 +151,10 @@ void TESImageSpace_dtor(TESImageSpace* apArg1)
     TESForm_ClearData(apArg1);
     if (apArg1->spLutTexture != 0)
     {
-        NiTexture* value4 = apArg1->spLutTexture;
+        NiTexture* oldLutTexture = apArg1->spLutTexture;
         if (_InterlockedDecrement((long*)&apArg1->spLutTexture->m_uiRefCount) == 0)
         {
-            value4->DeleteThis();
+            oldLutTexture->DeleteThis();
         }
     }
     TESTexture_dtor(&apArg1->m78);

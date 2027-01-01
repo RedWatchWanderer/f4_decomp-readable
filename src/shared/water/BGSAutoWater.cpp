@@ -110,18 +110,18 @@ void BGSAutoWater_dtor(BGSAutoWater* apArg1)
     }
     if (apArg1->spDefaultCellWaterRipplesObject != 0)
     {
-        NiRefObject* value3 = apArg1->spDefaultCellWaterRipplesObject;
+        NiRefObject* oldDefaultCellWaterRipplesObject = apArg1->spDefaultCellWaterRipplesObject;
         if (_InterlockedDecrement((long*)&apArg1->spDefaultCellWaterRipplesObject->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldDefaultCellWaterRipplesObject->DeleteThis();
         }
     }
     if (apArg1->spDefaultCellWaterObject != 0)
     {
-        NiAVObject* value4 = apArg1->spDefaultCellWaterObject;
+        NiAVObject* oldDefaultCellWaterObject = apArg1->spDefaultCellWaterObject;
         if (_InterlockedDecrement((long*)&apArg1->spDefaultCellWaterObject->m_uiRefCount) == 0)
         {
-            value4->DeleteThis();
+            oldDefaultCellWaterObject->DeleteThis();
         }
     }
     BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor(&apArg1->m8);

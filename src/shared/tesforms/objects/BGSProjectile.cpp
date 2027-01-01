@@ -1096,8 +1096,8 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
     NiAVObject* value;
     void* result;
     void* ploadedArt;
-    unsigned char result3;
-    unsigned char result4;
+    unsigned char isFormIDCreated;
+    unsigned char isMissileProjectile;
     BSFadeNode* pfn;
     if (arsp3d->m_pObject != 0)
     {
@@ -1114,13 +1114,13 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
         ploadedArt = apThis->LoadGraphics(apRequester);
         if (ploadedArt != 0)
         {
-            result3 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apRequester->iFormID);
-            if (result3 != 0)
+            isFormIDCreated = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apRequester->iFormID);
+            if (isFormIDCreated != 0)
             {
                 if ((((unsigned int)pSaveLoadGame->m360 >> 1) & 1) == 0 && apRequester->pSpell == 0)
                 {
-                    result4 = apRequester->IsMissileProjectile((unsigned int)pSaveLoadGame->m360 >> 1);
-                    if (result4 == 0)
+                    isMissileProjectile = apRequester->IsMissileProjectile((unsigned int)pSaveLoadGame->m360 >> 1);
+                    if (isMissileProjectile == 0)
                     {
                         BSClonePools_RequestClone(BSTSingletonSDMBase_pinstanceS_BSClonePools, ploadedArt, arsp3d);
                         if (arsp3d->m_pObject == 0)

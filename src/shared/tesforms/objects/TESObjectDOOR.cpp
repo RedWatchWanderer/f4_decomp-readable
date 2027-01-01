@@ -1973,9 +1973,9 @@ void TESObjectDOOR_BreakTeleportLink(TESObjectREFR* apDoor)
         DoorTeleportData* ptel = TESObjectREFR_GetTeleport(apDoor);
         if (ptel != 0)
         {
-            int value2 = ptel->hLinkedDoor;
+            int linkedDoorHandle = ptel->hLinkedDoor;
             splinkDoor = 0;
-            tmp2 = value2;
+            tmp2 = linkedDoorHandle;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &splinkDoor);
             Object2* value6 = (Object2*)splinkDoor;
             if (splinkDoor != 0)
@@ -1988,8 +1988,8 @@ void TESObjectDOOR_BreakTeleportLink(TESObjectREFR* apDoor)
             if (value6 != 0)
             {
                 NiRefObject* sub = (NiRefObject*)&value6->m20;
-                long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                if (((result5 - 1) & 0x3ff) == 0)
+                long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                if (((oldRefCount - 1) & 0x3ff) == 0)
                 {
                     sub->DeleteThis();
                 }

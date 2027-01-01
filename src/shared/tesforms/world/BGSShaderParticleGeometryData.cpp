@@ -595,9 +595,9 @@ void BGSShaderParticleGeometryData_GetWindVector(float afWindMagnitude, float af
     const float callResult691 = cosf_2(afWindAngle, afWindAngle, value551, value291);
     arWindVectorOut->x = (callResult691 * afWindMagnitude);
     const float callResult851 = sinf_2(afWindAngle);
-    const float value991 = arWindVectorOut->z;
+    const float windVectorOutZ = arWindVectorOut->z;
     arWindVectorOut->y = (callResult851 * afWindMagnitude);
-    arWindVectorOut->z = (afWindMagnitude * value991);
+    arWindVectorOut->z = (afWindMagnitude * windVectorOutZ);
 }
 }   // namespace ns_BGSShaderParticleGeometryData_GetWindVector
 

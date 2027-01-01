@@ -4660,23 +4660,23 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 uint64_t TESWorldSpace_lambda_93906626_operator_call(uint64_t self,uint64_t parameter0,layout::BSSimpleList_TESObjectREFR* apList)
 
 {
-  layout::BSSimpleList_TESObjectREFR* value1;
-  layout::BSSimpleList_TESObjectREFR* value2;
+  layout::BSSimpleList_TESObjectREFR* newListNext;
+  layout::BSSimpleList_TESObjectREFR* oldListNext;
 
   if (apList != 0) {
-    value1 = apList->m_pkNext;
-    while (value1 != 0) {
-      value1 = apList->m_pkNext->m_pkNext;
+    newListNext = apList->m_pkNext;
+    while (newListNext != 0) {
+      newListNext = apList->m_pkNext->m_pkNext;
       apList->m_pkNext->m_pkNext = nullptr;
-      value2 = apList->m_pkNext;
-      if (value2 != 0) {
-        BSSimpleList_TESObjectREFR_dtor((uint64_t)(value2));
+      oldListNext = apList->m_pkNext;
+      if (oldListNext != 0) {
+        BSSimpleList_TESObjectREFR_dtor((uint64_t)(oldListNext));
         if (MemoryManager_Instance_uiinitFence != 2) {
           MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
         }
-        MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value2),(uint64_t)(0));
+        MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(oldListNext),(uint64_t)(0));
       }
-      apList->m_pkNext = value1;
+      apList->m_pkNext = newListNext;
     }
     apList->m_item = nullptr;
     BSSimpleList_TESObjectREFR_dtor((uint64_t)(apList));

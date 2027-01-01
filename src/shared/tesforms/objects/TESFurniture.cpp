@@ -936,9 +936,9 @@ uint32_t TESFurniture_GetEntryPointFlags(int64_t self,int auiEntryPoint)
 
   int64_t index2;
 
-  uint32_t value4;
+  uint32_t result;
 
-  value4 = 0;
+  result = 0;
 
   value1 = false;
 
@@ -952,13 +952,13 @@ uint32_t TESFurniture_GetEntryPointFlags(int64_t self,int auiEntryPoint)
 
       if (value1) {
 
-        return value4;
+        return result;
 
       }
 
       if (*(int *)(*(int64_t *)&((fields::TESFurniture *)self)->EntryPointDataArray_pBuffer + index2) == auiEntryPoint) {
 
-        value4 = *(uint32_t *)(*(int64_t *)&((fields::TESFurniture *)self)->EntryPointDataArray_pBuffer + 4 + index2);
+        result = *(uint32_t *)(*(int64_t *)&((fields::TESFurniture *)self)->EntryPointDataArray_pBuffer + 4 + index2);
 
         value1 = true;
 
@@ -972,7 +972,7 @@ uint32_t TESFurniture_GetEntryPointFlags(int64_t self,int auiEntryPoint)
 
   }
 
-  return value4;
+  return result;
 
 }
 

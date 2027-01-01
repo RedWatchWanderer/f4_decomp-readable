@@ -1808,11 +1808,11 @@ int TESAmmo_lambda_ad6e5855_operator_call(Object* apArg1, bhkNPCollisionObject* 
             NiCollisionObject* value8 = apColObj->m_pkSceneObject->m_spCollisionObject;
             if (result2 != 0)
             {
-                void* value5 = apColObj->m_pkSceneObject;
-                void* value6 = apColObj->m_pkSceneObject->m_spCollisionObject;
+                void* sceneObject = apColObj->m_pkSceneObject;
+                void* collisionObject = apColObj->m_pkSceneObject->m_spCollisionObject;
                 _InterlockedIncrement((long*)((uint8_t*)result2 + 8));
-                value7 = (NiAVObject*)value5;
-                value8 = (NiCollisionObject*)value6;
+                value7 = (NiAVObject*)sceneObject;
+                value8 = (NiCollisionObject*)collisionObject;
             }
             value7->m_spCollisionObject = (NiCollisionObject*)result2;
             if (value8 != 0)

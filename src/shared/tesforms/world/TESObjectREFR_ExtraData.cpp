@@ -2988,8 +2988,8 @@ void ExtraDataList_SetTeleportPtr(unsigned __int64, unsigned __int64);
 unsigned __int64 TESObjectREFR::AddTeleport()
 {
 	unsigned __int64 u1002 = ExtraDataList_GetTeleport(spExtraList);
-	unsigned __int64 v1;
-	v1 = u1002;
+	unsigned __int64 result;
+	result = u1002;
 	if (!u1002)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -3009,9 +3009,9 @@ unsigned __int64 TESObjectREFR::AddTeleport()
 	}
 	ExtraDataList_SetTeleportPtr(spExtraList, v0);
 	AddChange(0x20000);
-	v1 = v0;
+	result = v0;
 	}
-	return v1;
+	return result;
 }
 }   // namespace ns_TESObjectREFR_AddTeleport
 
@@ -3836,14 +3836,14 @@ extern uint64_t pRoomMarker;
 
 uint64_t TESObjectREFR_GetMultiBoundData(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
-    if (!(value1 == pBoundMarker)) {
-        if (!(value1 == pRoomMarker)) {
+    const uint64_t objectReference = *reinterpret_cast<const uint64_t*>(self + 0xe0);
+    if (!(objectReference == pBoundMarker)) {
+        if (!(objectReference == pRoomMarker)) {
             return static_cast<uint64_t>(0);
         }
-        return ExtraDataList_GetMultiBoundData(*reinterpret_cast<const uint64_t*>(self + 0x100), value1, arg3, arg4);
+        return ExtraDataList_GetMultiBoundData(*reinterpret_cast<const uint64_t*>(self + 0x100), objectReference, arg3, arg4);
     }
-    return ExtraDataList_GetMultiBoundData(*reinterpret_cast<const uint64_t*>(self + 0x100), value1, arg3, arg4);
+    return ExtraDataList_GetMultiBoundData(*reinterpret_cast<const uint64_t*>(self + 0x100), objectReference, arg3, arg4);
 }
 
 // @f4 0x140480850  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:2423
@@ -3903,7 +3903,7 @@ void* TESObjectREFR_GetMultiBound(BSPointerHandle_TESObjectREFR* ahRef)
     int tmp2;
     spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &spref);
-    void* value9 = 0;
+    void* result = 0;
     Object4* value10 = (Object4*)spref;
     if (spref->me0 == pBoundMarker || spref->me0 == pRoomMarker)
     {
@@ -3924,16 +3924,16 @@ void* TESObjectREFR_GetMultiBound(BSPointerHandle_TESObjectREFR* ahRef)
             value7 = value6;
             value8 = value2;
         }
-        value9 = value7;
+        result = value7;
         value10 = (Object4*)value8;
     }
     NiRefObject* sub = (NiRefObject*)&value10->m20;
-    long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-    if (((result5 - 1) & 0x3ff) == 0)
+    long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+    if (((oldRefCount - 1) & 0x3ff) == 0)
     {
         sub->DeleteThis();
     }
-    return value9;
+    return result;
 }
 }   // namespace ns_TESObjectREFR_GetMultiBound
 
@@ -4836,8 +4836,8 @@ void TESObjectREFR::SetAcousticParent(BSPointerHandle_TESObjectREFR aParentSpace
         if (value5 != 0)
         {
             NiRefObject* sub = (NiRefObject*)&value5->m20;
-            long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-            if (((result3 - 1) & 0x3ff) == 0)
+            long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+            if (((oldRefCount - 1) & 0x3ff) == 0)
             {
                 sub->DeleteThis();
             }
@@ -6332,8 +6332,8 @@ int TESObjectREFR_ExtraData_lambda_d6da41d1_operator_call(Object* apArg1, int ai
             }
         }
         NiRefObject* sub = (NiRefObject*)&value6->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result4 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }

@@ -3543,8 +3543,8 @@ uint64_t TESScriptFunctions_Console_lambda_cd91c756_operator_call(uint64_t self,
     const uint64_t callResult1 = reinterpret_cast<IFunction*>(value2)->GetName();
     const uint64_t callResult2 = BSFixedString_QString(callResult1);
     const uint32_t value7 = *reinterpret_cast<const uint32_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
-    const uint64_t value8 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-    const uint64_t callResult3 = ConsoleLog_PrintLine(value8, reinterpret_cast<uintptr_t>("Function %s parameter %u failed conversion - %s"), callResult2, (value7 + 1), aMessage);
+    const uint64_t consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+    const uint64_t callResult3 = ConsoleLog_PrintLine(consoleLog, reinterpret_cast<uintptr_t>("Function %s parameter %u failed conversion - %s"), callResult2, (value7 + 1), aMessage);
     return callResult3;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_cd91c756_operator_call

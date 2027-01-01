@@ -2212,8 +2212,8 @@ uint32_t ApplyOnAddAnimationGraphVisitor_operator_call(ApplyOnAddAnimationGraphV
     if (aspGraph->pPtr == 0) {
         return BSContainer::Continue;
     }
-    const uint32_t value3 = arg1->eEntryPoint;
-    BGSEntryPoint_HandleEntryPoint(value3, reinterpret_cast<uint64_t>(arg1->pOwner), reinterpret_cast<uint64_t>(aspGraph->pPtr));
+    const uint32_t entryPoint = arg1->eEntryPoint;
+    BGSEntryPoint_HandleEntryPoint(entryPoint, reinterpret_cast<uint64_t>(arg1->pOwner), reinterpret_cast<uint64_t>(aspGraph->pPtr));
     return BSContainer::Continue;
 }
 }   // namespace ns_ApplyOnAddAnimationGraphVisitor_operator_call
