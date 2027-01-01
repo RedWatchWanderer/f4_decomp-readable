@@ -5947,15 +5947,20 @@ extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicyAvoid
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyAvoidThreat();
+    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyAvoidThreat(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
 };
 // Base class constructor.
-void CombatPathBuilderOpen_ctor(CombatInventoryItem* item);
+void CombatPathBuilderOpen_ctor(CombatInventoryItem* item, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyAvoidThreat()
+CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyAvoidThreat(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(this);
+    CombatPathBuilderOpen_ctor(this, arspRequest, arspSolution);
     vftable = CombatPathBuilderT_vftable_CombatPathingGoalPolicyAvoidThreat;
     return this;
 }
@@ -16378,14 +16383,14 @@ struct Holder {
     CombatPathingRequest* reference;
 };
 
-void PathingStreamSaveGame_ctor(Handler* handler);
+void PathingStreamSaveGame_ctor(Handler* handler, BGSSaveGameBuffer*);
 void PathingStreamSaveGame_dtor(Handler* handler);
 
 // Builds a handler and invokes it with a counted reference to the holder's object.
-void CombatPathRequest_SaveGame_CombatPathingGoalPolicyAvoidThreat(Holder* holder)
+void CombatPathRequest_SaveGame_CombatPathingGoalPolicyAvoidThreat(Holder* holder, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     Handler stream;
-    PathingStreamSaveGame_ctor(&stream);
+    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);

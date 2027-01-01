@@ -1736,12 +1736,12 @@ bool std_Callable_obj_lambda_95c1f664_0_ApplyX_bool_BSScript_Object(void* self, 
 namespace ns_BSScrapArray_BSScript_StackFrame_ctor {
 struct ScriptObjectData;
 
-void BSTArray_BSScript_StackFrame_BSScrapArrayAllocator_ctor(ScriptObjectData* data);
+void BSTArray_BSScript_StackFrame_BSScrapArrayAllocator_ctor(ScriptObjectData* data, unsigned int, unsigned int);
 
 // Initializes the data in place and returns it.
-ScriptObjectData* BSScrapArray_BSScript_StackFrame_ctor(ScriptObjectData* data)
+ScriptObjectData* BSScrapArray_BSScript_StackFrame_ctor(ScriptObjectData* data, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-    BSTArray_BSScript_StackFrame_BSScrapArrayAllocator_ctor(data);
+    BSTArray_BSScript_StackFrame_BSScrapArrayAllocator_ctor(data, auiReserveSize, auiInitialSize);
     return data;
 }
 }   // namespace ns_BSScrapArray_BSScript_StackFrame_ctor

@@ -1438,11 +1438,11 @@ void Actor::ItemChargeModifiedCallback(Actor* apActor, ActorValueInfo const& arI
 // @f4 0x140df7d50  game/ai/Actor_ActorValueOwner.cpp:1399
 namespace ns_Actor_StaminaModifiedCallback {
 void Actor_NotifyOfActorValueChanged(void*, void*);
-void Actor_CheckActorValueDamaged_float(void*, void*);
+void Actor_CheckActorValueDamaged_float(void*, void*, float, float);
 
-void Actor_StaminaModifiedCallback(void* apActor, void* arInfo)
+void Actor_StaminaModifiedCallback(void* apActor, void* arInfo, float afOriginalValue, float afDelta, Actor*)
 {
-    Actor_CheckActorValueDamaged_float(apActor, arInfo);
+    Actor_CheckActorValueDamaged_float(apActor, arInfo, afOriginalValue, afDelta);
     Actor_NotifyOfActorValueChanged(apActor, arInfo);
 }
 }   // namespace ns_Actor_StaminaModifiedCallback
@@ -5519,14 +5519,14 @@ struct Actor
 {
     uint8_t pad0[0x338];
     unsigned char m8; // +0x8
-    void GetBaseActorValueDirect();
+    void GetBaseActorValueDirect(const ActorValueInfo& arInfo, float& arResult);
 };
 
-void ActorValueStorage_GetBaseValueAt(void*);
+void ActorValueStorage_GetBaseValueAt(void*, const ActorValueInfo&, float&);
 
-void Actor::GetBaseActorValueDirect()
+void Actor::GetBaseActorValueDirect(const ActorValueInfo& arInfo, float& arResult)
 {
-    ActorValueStorage_GetBaseValueAt(&m8);
+    ActorValueStorage_GetBaseValueAt(&m8, arInfo, arResult);
 }
 }   // namespace ns_Actor_GetBaseActorValueDirect
 

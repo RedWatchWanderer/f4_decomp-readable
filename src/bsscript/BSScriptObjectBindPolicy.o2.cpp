@@ -11709,11 +11709,11 @@ BSTArray* BSTArray_ctor_BSTSmartPointer_BSScript_BoundScript_BSTSmartPointerIntr
 
 // @f4 0x1426e8640  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_BSTSmartPointer_BoundScript_BSTSmartPointerIntrusiveRefCount_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_BSTSmartPointer_BoundScript_BSTSmartPointerIntrusiveRefCount_uint(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_BSTSmartPointer_BoundScript_BSTSmartPointerIntrusiveRefCount_uint(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_BSTSmartPointer_BoundScript_BSTSmartPointerIntrusiveRefCount_uint
@@ -11757,34 +11757,34 @@ BSTDefaultScrapScatterTable* BSTDefaultScrapScatterTable_ctor_BSFixedString(BSTD
 
 // @f4 0x1426e86c0  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_MergedBoundScript {
-void BSTScatterTableBase_ctor_MergedBoundScript(void* apThis);
+void BSTScatterTableBase_ctor_MergedBoundScript(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_MergedBoundScript(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_MergedBoundScript(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_MergedBoundScript(apThis);
+	BSTScatterTableBase_ctor_MergedBoundScript(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_MergedBoundScript
 
 // @f4 0x1426e86e0  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_BoundScript_SimpleValue_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_BoundScript_SimpleValue_uint(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_BoundScript_SimpleValue_uint(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_BoundScript_SimpleValue_uint
 
 // @f4 0x1426e8700  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy
@@ -11818,24 +11818,24 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptO
 
 // @f4 0x1426e8780  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_MergedBoundScript {
-void BSTScatterTableBase_ctor_MergedBoundScript(void*);
+void BSTScatterTableBase_ctor_MergedBoundScript(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_MergedBoundScript(void* apArg1)
+void* BSTHashMapBase_ctor_MergedBoundScript(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_MergedBoundScript(ptr);
+    BSTScatterTableBase_ctor_MergedBoundScript(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_MergedBoundScript
 
 // @f4 0x1426e87a0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_BSScript_BoundScript_SimpleValue_BSTDefaultScrapScatterTable_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSFixedString_BSScript_BoundScript_SimpleValue_BSTDefaultScrapScatterTable_uint(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_BSScript_BoundScript_SimpleValue_BSTDefaultScrapScatterTable_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_BSScript_BoundScript_SimpleValue_BSTDefaultScrapScatterTable_uint
@@ -12339,12 +12339,12 @@ void* BSTScatterTableScrapAllocator_ctor_MergedBoundScript(BSTScatterTableScrapA
 
 // @f4 0x1426e8f10  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_ctor_BoundScript_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void*, unsigned int);
 
-void* BSTScrapHashMap_ctor_BoundScript_uint(void* apArg1)
+void* BSTScrapHashMap_ctor_BoundScript_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_ctor_BoundScript_uint
@@ -12378,12 +12378,12 @@ InitObject* BSTScrapHashMap_ctor_BSFixedString_BoundScript(InitObject* self)
 
 // @f4 0x1426e8f90  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_BSScript_MergedBoundScript_ctor {
-void BSTScatterTableBase_ctor_MergedBoundScript(void*);
+void BSTScatterTableBase_ctor_MergedBoundScript(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_BSScript_MergedBoundScript_ctor(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BSScript_MergedBoundScript_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_MergedBoundScript(ptr);
+    BSTScatterTableBase_ctor_MergedBoundScript(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BSScript_MergedBoundScript_ctor
@@ -12406,12 +12406,12 @@ struct ScriptIsDeletedFunctor {
     char pad00[8];
     bool bDeleted;  // 08
 };
-void BSFixedString_ctor_2(ScriptIsDeletedFunctor* object);
+void BSFixedString_ctor_2(ScriptIsDeletedFunctor* object, const BSFixedString&);
 
 // Initializes through BSFixedString_ctor_2 and clears the flag at +8.
-ScriptIsDeletedFunctor* BSScript_ScriptIsDeletedFunctor_ctor(ScriptIsDeletedFunctor* object)
+ScriptIsDeletedFunctor* BSScript_ScriptIsDeletedFunctor_ctor(ScriptIsDeletedFunctor* object, const BSFixedString& asScriptName)
 {
-    BSFixedString_ctor_2(object);
+    BSFixedString_ctor_2(object, asScriptName);
     object->bDeleted = false;
     return object;
 }

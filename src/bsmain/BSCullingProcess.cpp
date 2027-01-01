@@ -4965,7 +4965,7 @@ void BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::Clear(bool abFreeMe
 
 // @f4 0x141cd1920  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_ClearFront {
-extern "C" void BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(void* self);
+extern "C" void BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(void* self, bool);
 
 // A 0x3a70-byte block header; the fields below are the ones this unit touches.
 struct Block {
@@ -4978,12 +4978,12 @@ struct Block {
     uint32_t unk30;
 };
 
-void BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_ClearFront(Block* self) {
+void BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_ClearFront(Block* self, bool abFreeMemory) {
     uint64_t base = self->unk00;
     self->unk28 += 0x3a70;
     uint64_t limit = base + 0x3a70;
     if (self->unk28 >= limit) {
-        BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(self);
+        BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(self, abFreeMemory);
     }
     --self->unk30;
 }

@@ -26,6 +26,8 @@
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "types/BSSafeSleep.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x1427b64f0  bsshader/visibility/BSVisDB.cpp:67
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
@@ -2046,7 +2048,7 @@ void* BSTObjectArena_ctor_BSPrecomputedVisibility(void* apArg1)
 
 // @f4 0x1427b7b50  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BSPrecomputedVisibility {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -2056,9 +2058,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_BSPrecomputedVisibility(void* apArg1)
+void* BSResource_Entry_ctor_BSPrecomputedVisibility(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;

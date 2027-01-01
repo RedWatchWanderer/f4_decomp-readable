@@ -2491,12 +2491,15 @@ uint32_t CombatPathingRequestCovered_GetType(const CombatPathingRequestCovered* 
 // @f4 0x1408ade30  game/ai/combat/CombatCoveredPath.cpp:1045
 extern char CombatPathBuilderCovered_vftable;
 
-void CombatPathBuilder_ctor(VtableObject* object);
+void CombatPathBuilder_ctor(VtableObject* object, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* CombatPathBuilderCovered_ctor(VtableObject* object)
+VtableObject* CombatPathBuilderCovered_ctor(VtableObject* object,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilder_ctor(object);
+    CombatPathBuilder_ctor(object, arspRequest, arspSolution);
     object->vtable = &CombatPathBuilderCovered_vftable;
     return object;
 }
@@ -6141,12 +6144,14 @@ template <> CombatNavmeshSearchT<CombatPathingGoalPolicyStandard, CombatPathingS
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCovered {
 extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyCovered;
 
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel(VtableObject* object);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel(VtableObject* object, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCovered(VtableObject* object)
+VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCovered(VtableObject* object, CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel(object);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel(object, apBuilder, arspRequest);
     object->vtable = &CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyCovered;
     return object;
 }
@@ -6172,12 +6177,15 @@ VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyStandard(Vta
 // @f4 0x1408b2ab0  game/ai/combat/CombatPathBuilder.h:175
 extern char CombatPathBuilderT_vftable_CombatPathingGoalPolicyCovered;
 
-void CombatPathBuilderOpen_ctor(VtableObject* object);
+void CombatPathBuilderOpen_ctor(VtableObject* object, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyCovered(VtableObject* object)
+VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyCovered(VtableObject* object,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(object);
+    CombatPathBuilderOpen_ctor(object, arspRequest, arspSolution);
     object->vtable = &CombatPathBuilderT_vftable_CombatPathingGoalPolicyCovered;
     return object;
 }
@@ -6185,12 +6193,15 @@ VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyCovered(VtableObjec
 // @f4 0x1408b2ae0  game/ai/combat/CombatPathBuilder.h:175
 extern char CombatPathBuilderT_vftable_CombatPathingGoalPolicyStandard;
 
-void CombatPathBuilderStandard_ctor(VtableObject* object);
+void CombatPathBuilderStandard_ctor(VtableObject* object, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyStandard(VtableObject* object)
+VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyStandard(VtableObject* object,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderStandard_ctor(object);
+    CombatPathBuilderStandard_ctor(object, arspRequest, arspSolution);
     object->vtable = &CombatPathBuilderT_vftable_CombatPathingGoalPolicyStandard;
     return object;
 }
@@ -13460,14 +13471,14 @@ struct Holder {
     CombatPathingRequest* reference;
 };
 
-void PathingStreamSaveGame_ctor(Handler* handler);
+void PathingStreamSaveGame_ctor(Handler* handler, BGSSaveGameBuffer*);
 void PathingStreamSaveGame_dtor(Handler* handler);
 
 // Builds a handler and invokes it with a counted reference to the holder's object.
-void CombatPathRequest_CombatPathingRequestCovered_SaveGame(Holder* holder)
+void CombatPathRequest_CombatPathingRequestCovered_SaveGame(Holder* holder, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     Handler stream;
-    PathingStreamSaveGame_ctor(&stream);
+    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
@@ -15476,11 +15487,11 @@ void CombatPathT::CombatPathT_SetupRequest_CombatPath_CombatPathRequestCovered_C
 
 // @f4 0x1408bef30  game/ai/combat/CombatObject.h:45
 namespace ns_CombatObjectT_SkipLoad {
-void CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager();
+void CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer*);
 
-void CombatObjectT_SkipLoad(void)
+void CombatObjectT_SkipLoad(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager();
+    CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     return;
 }
 }   // namespace ns_CombatObjectT_SkipLoad

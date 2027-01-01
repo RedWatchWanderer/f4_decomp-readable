@@ -3417,33 +3417,33 @@ BlockTree* BSTBTreePolicy_ctor_BSFixedString_uint(BlockTree* tree, unsigned int)
 
 // @f4 0x142728610  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_ObjStruct_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_BSScriptCompiledScriptLoader(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_BSScriptCompiledScriptLoader(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_ObjStruct_uint(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_ObjStruct_uint(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_BSScriptCompiledScriptLoader(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_BSScriptCompiledScriptLoader(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_ObjStruct_uint
 
 // @f4 0x142728630  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_Property_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSScriptCompiledScriptLoader(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSScriptCompiledScriptLoader(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_Property_uint(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_Property_uint(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSScriptCompiledScriptLoader(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSScriptCompiledScriptLoader(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_Property_uint
 
 // @f4 0x142728650  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_BSTScrapHashMap_UnlinkedTypes_Function_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSTScrapHashMap_BSScriptCompiledScriptLoader(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BSTScrapHashMap_BSScriptCompiledScriptLoader(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_BSTScrapHashMap_UnlinkedTypes_Function_uint(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_BSTScrapHashMap_UnlinkedTypes_Function_uint(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BSTScrapHashMap_BSScriptCompiledScriptLoader(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSTScrapHashMap_BSScriptCompiledScriptLoader(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_BSTScrapHashMap_UnlinkedTypes_Function_uint
@@ -3487,11 +3487,11 @@ BSTDefaultScrapScatterTable* BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_Func
 
 // @f4 0x1427286d0  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_ObjVariable_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_ObjVariable(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_ObjVariable(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_UnlinkedTypes_ObjVariable_uint
@@ -3700,12 +3700,12 @@ void* BSTHashMapBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_BSTDefa
 
 // @f4 0x142728830  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSTDefaultScrapScatterTable_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSScriptCompiledScriptLoader(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSScriptCompiledScriptLoader(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSTDefaultScrapScatterTable_uint(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSTDefaultScrapScatterTable_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSScriptCompiledScriptLoader(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSScriptCompiledScriptLoader(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSTDefaultScrapScatterTable_uint
@@ -3761,12 +3761,12 @@ InitObject* BSTHashMapBase_ctor_UnlinkedTypes_Function(InitObject* self)
 
 // @f4 0x1427288d0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjVariable_BSTDefaultScrapScatterTable_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjVariable_BSTDefaultScrapScatterTable_uint(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjVariable_BSTDefaultScrapScatterTable_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjVariable_BSTDefaultScrapScatterTable_uint
@@ -4708,36 +4708,36 @@ void* BSTScatterTableScrapAllocator_ctor_ByteCode(BSTScatterTableScrapAllocator*
 
 // @f4 0x142729640  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_ctor_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_BSScriptCompiledScriptLoader(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_BSScriptCompiledScriptLoader(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_ctor_uint(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_ctor_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_BSScriptCompiledScriptLoader(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_BSScriptCompiledScriptLoader(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_ObjStruct_ctor_uint
 
 // @f4 0x142729660  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_Property_ctor_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSScriptCompiledScriptLoader(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSScriptCompiledScriptLoader(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_Property_ctor_uint(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_Property_ctor_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSScriptCompiledScriptLoader(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_Property_BSScriptCompiledScriptLoader(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_Property_ctor_uint
 
 // @f4 0x142729680  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_ctor_UnlinkedTypes_Function_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSTScrapHashMap_BSScriptCompiledScriptLoader(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSTScrapHashMap_BSScriptCompiledScriptLoader(void*, unsigned int);
 
-void* BSTScrapHashMap_ctor_UnlinkedTypes_Function_uint(void* apArg1)
+void* BSTScrapHashMap_ctor_UnlinkedTypes_Function_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSTScrapHashMap_BSScriptCompiledScriptLoader(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSTScrapHashMap_BSScriptCompiledScriptLoader(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_ctor_UnlinkedTypes_Function_uint
@@ -4771,12 +4771,12 @@ InitObject* BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_Function_ctor(I
 
 // @f4 0x142729700  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_ObjVariable_ctor_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_ObjVariable_ctor_uint(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_ObjVariable_ctor_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BSScript_UnlinkedTypes_ObjVariable_ctor_uint
@@ -9811,11 +9811,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_BSTScrapHashMap(void*);
+void BSTScatterTableBase_QContainsKeyImpl_BSTScrapHashMap(void*, const BSFixedString&);
 
-void BSTHashMapBase_QContainsKey_BSTScrapHashMap(Object* apArg1)
+void BSTHashMapBase_QContainsKey_BSTScrapHashMap(Object* apArg1, const BSFixedString& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_BSTScrapHashMap(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_BSTScrapHashMap(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_BSTScrapHashMap
 
@@ -9829,11 +9829,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_UnlinkedTypes_Function(void*);
+void BSTScatterTableBase_QContainsKeyImpl_UnlinkedTypes_Function(void*, const BSFixedString&);
 
-void BSTHashMapBase_QContainsKey_UnlinkedTypes_Function(Object* apArg1)
+void BSTHashMapBase_QContainsKey_UnlinkedTypes_Function(Object* apArg1, const BSFixedString& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_UnlinkedTypes_Function(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_UnlinkedTypes_Function(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_UnlinkedTypes_Function
 

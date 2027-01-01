@@ -28,6 +28,8 @@
 #include "enums/BSStorageDefs.h"
 #include "layout/BSTScatterTableKernel_unsigned_int_unsigned_int.h"
 
+namespace BSScript { namespace ByteCode { class Argument; } }
+
 // @f4 0x14278aa00  bsscript/BSScriptUnlinkedTypes.cpp:459
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_ctor_uint {
 extern int MemoryManager_Instance_uiinitFence;
@@ -1207,14 +1209,14 @@ struct InstructionBuilder {
     void* target;    // 00
     char pad08[4];
     uint32_t uiNumArguments;  // 0C
-    void AddArgument();
+    void AddArgument(const BSScript::ByteCode::Argument& arArgument);
 };
-void BSScript_UnlinkedTypes_InstructionStream_AddArgument(void* target);
+void BSScript_UnlinkedTypes_InstructionStream_AddArgument(void* target, const BSScript::ByteCode::Argument&);
 
 // Runs BSScript_UnlinkedTypes_InstructionStream_AddArgument on the target and counts the call.
-void InstructionBuilder::AddArgument()
+void InstructionBuilder::AddArgument(const BSScript::ByteCode::Argument& arArgument)
 {
-    BSScript_UnlinkedTypes_InstructionStream_AddArgument(target);
+    BSScript_UnlinkedTypes_InstructionStream_AddArgument(target, arArgument);
     ++uiNumArguments;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_InstructionBuilder_AddArgument

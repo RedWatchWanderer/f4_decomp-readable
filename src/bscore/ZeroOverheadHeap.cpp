@@ -347,19 +347,20 @@ bool ZeroOverheadHeap_ContainsBlockImpl(const Block_141b1ad80* block, const char
 extern void* UnitTestZeroOverheadHeap_vftable[];
 
 struct UnitTestZeroOverheadHeap_ctor_Heap;
-void ZeroOverheadHeap_ctor(UnitTestZeroOverheadHeap_ctor_Heap* heap, uint64_t size);
+void ZeroOverheadHeap_ctor(UnitTestZeroOverheadHeap_ctor_Heap* heap, uint64_t size, const char*, unsigned int);
 
 // Reasoned: UnitTestZeroOverheadHeap constructor: base heap set-up, then its own vtable.
 struct UnitTestZeroOverheadHeap_ctor_Heap
 {
-    UnitTestZeroOverheadHeap_ctor_Heap* UnitTestZeroOverheadHeap_ctor(uint32_t auiSize);
+    UnitTestZeroOverheadHeap_ctor_Heap* UnitTestZeroOverheadHeap_ctor(uint32_t auiSize, const char* apName, unsigned int auiPageSizeFlag);
 
     void** vtable;
 };
 
-UnitTestZeroOverheadHeap_ctor_Heap* UnitTestZeroOverheadHeap_ctor_Heap::UnitTestZeroOverheadHeap_ctor(uint32_t auiSize)
+UnitTestZeroOverheadHeap_ctor_Heap* UnitTestZeroOverheadHeap_ctor_Heap::UnitTestZeroOverheadHeap_ctor(uint32_t auiSize, const char* apName,
+    unsigned int auiPageSizeFlag)
 {
-    ZeroOverheadHeap_ctor(this, auiSize);
+    ZeroOverheadHeap_ctor(this, auiSize, apName, auiPageSizeFlag);
     vtable = UnitTestZeroOverheadHeap_vftable;
     return this;
 }

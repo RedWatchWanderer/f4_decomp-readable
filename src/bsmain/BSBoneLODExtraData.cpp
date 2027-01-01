@@ -138,13 +138,13 @@ struct EntryList {
     BSTArrayBase base;
 };
 
-extern void NiExtraData_CopyMembers(EntryList* list, EntryList* target);
+extern void NiExtraData_CopyMembers(EntryList* list, EntryList* target, NiCloningProcess&);
 extern void BSBoneLODExtraData_AddBoneLODData(EntryList* target, uint32_t id, BSFixedString* name) throw();
 
 // src: reasoned name (copies the base data, then adds every entry to the target)
-void EntryList_CopyTo(EntryList* list, EntryList* pDest)
+void EntryList_CopyTo(EntryList* list, EntryList* pDest, NiCloningProcess& arCloneData)
 {
-    NiExtraData_CopyMembers(list, pDest);
+    NiExtraData_CopyMembers(list, pDest, arCloneData);
     for (uint32_t ui = 0; ui < list->base.size; ++ui) {
         BSBoneLODTuple boneLODData = static_cast<BSBoneLODTuple*>(list->allocator.data)[ui];
         BSBoneLODExtraData_AddBoneLODData(pDest, boneLODData.uiDistance, &boneLODData.BoneName);

@@ -2051,7 +2051,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_632a5948(Group* se
 
 // @f4 0x141c8fc70  bsresource/bsresourceentry.h:146
 namespace ns_BSResource_Entry_ctor_NiNode_BSModelDB_uint {
-void BSResource_EntryBase_ctor_uint(void*);
+void BSResource_EntryBase_ctor_uint(void*, const BSResource::ID&, unsigned int);
 
 struct Object
 {
@@ -2061,9 +2061,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_NiNode_BSModelDB_uint(void* apArg1)
+void* BSResource_Entry_ctor_NiNode_BSModelDB_uint(void* apArg1, const BSResource::ID& arNameID, unsigned int aInitialCtrl)
 {
-    BSResource_EntryBase_ctor_uint(apArg1);
+    BSResource_EntryBase_ctor_uint(apArg1, arNameID, aInitialCtrl);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;

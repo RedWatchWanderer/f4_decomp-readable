@@ -4332,17 +4332,17 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
 }   // namespace ns_BSTObjectArena_Clear_BSPathSmootherPOVNode
 
 // @f4 0x1424d50f0  bscore/BSTObjectArena.h:346
-void BSTObjectArena_RemoveHeadPage_BSPathSmootherPOVNode(void* allocator);
+void BSTObjectArena_RemoveHeadPage_BSPathSmootherPOVNode(void* allocator, bool);
 
 // Steps the allocator's cursor (+0x28) by one 0x98-byte item; past the end of the 0x13000-byte block (+0x0) moves on
 // with BSTObjectArena_RemoveHeadPage_BSPathSmootherPOVNode. Lowers the count at +0x30 either way.
-void BSTObjectArena_ClearFront_BSPathSmootherPOVNode(char** allocator)
+void BSTObjectArena_ClearFront_BSPathSmootherPOVNode(char** allocator, bool abFreeMemory)
 {
     char* blockEnd = allocator[0] + 0x13000;
     char*& cursor = allocator[5];
     cursor += 0x98;
     if (cursor >= blockEnd) {
-        BSTObjectArena_RemoveHeadPage_BSPathSmootherPOVNode(allocator);
+        BSTObjectArena_RemoveHeadPage_BSPathSmootherPOVNode(allocator, abFreeMemory);
     }
     --*reinterpret_cast<uint32_t*>(allocator + 6);
 }

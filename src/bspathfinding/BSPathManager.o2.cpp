@@ -23,6 +23,8 @@
 #include "types/PathManagerMessage.h"
 #include "layout/NiPointer_NiAVObject.h"
 
+class BSPathingRequest;
+
 // @f4 0x1424a6aa0  bspathfinding/BSPathManager.cpp:900
 namespace ns_PathManagerMessage_ctor {
 struct PathManagerMessage;
@@ -764,11 +766,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_BSPathingRequest(void*);
+void BSTScatterTableBase_QContainsKeyImpl_BSPathingRequest(void*, BSPathingRequest* const&);
 
-void BSTHashMapBase_QContainsKey_BSPathingRequest(Object* apArg1)
+void BSTHashMapBase_QContainsKey_BSPathingRequest(Object* apArg1, BSPathingRequest* const& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_BSPathingRequest(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_BSPathingRequest(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_BSPathingRequest
 

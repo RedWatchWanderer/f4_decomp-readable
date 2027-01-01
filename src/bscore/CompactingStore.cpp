@@ -26,6 +26,8 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/HeapStats.h"
 
+namespace CompactingStore { class BatchDeallocateOperation; }
+
 // @f4 0x141b16bb0  bscore/CompactingStore.cpp:254
 namespace ns_CompactingStore_HandleType_Access {
 namespace CompactingStore
@@ -1618,18 +1620,18 @@ void __fastcall LocalFn(FreeBins* self, FreeNode* node, unsigned long long size)
 namespace ns_CompactingStore_Store_EndBatchDeallocate {
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long index, void* value);
 
-void CompactingStore_Store_ProcessBatchDeallocate(void* store);
+void CompactingStore_Store_ProcessBatchDeallocate(void* store, CompactingStore::BatchDeallocateOperation&);
 
 struct Store {
     char unk000[0x298];
     unsigned long tlsIndex;  // 298
-    void EndBatchDeallocate();
+    void EndBatchDeallocate(CompactingStore::BatchDeallocateOperation& arBatch);
 };
 
 // src: Windows import (TlsSetValue); CompactingStore_Store_ProcessBatchDeallocate, then clears this thread slot. Name unknown.
-void Store::EndBatchDeallocate()
+void Store::EndBatchDeallocate(CompactingStore::BatchDeallocateOperation& arBatch)
 {
-    CompactingStore_Store_ProcessBatchDeallocate(this);
+    CompactingStore_Store_ProcessBatchDeallocate(this, arBatch);
     TlsSetValue(tlsIndex, 0);
 }
 }   // namespace ns_CompactingStore_Store_EndBatchDeallocate

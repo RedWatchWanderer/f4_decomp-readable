@@ -20,6 +20,8 @@
 #include "shared/PoolOwner.h"
 #include "shared/ScatterEntry.h"
 
+struct XAPO_REGISTRATION_PROPERTIES;
+
 class BSFixedString;
 
 // @f4 0x141b037f0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:469
@@ -539,14 +541,14 @@ void* AutoRegisterBSCXAPOCreator_ctor(void* apArg1, int auiID, void* apCreatorFc
 // @f4 0x141b03ff0  bsaudio/xaudio2/BSXAudio2AudioEffect.h:26
 namespace ns_BSCXAPOWrapper_ctor {
 // Base constructor of the object.
-void CXAPOBase_ctor(ConstructedObject* object);
+void CXAPOBase_ctor(ConstructedObject* object, const XAPO_REGISTRATION_PROPERTIES*);
 
 extern const char BSCXAPOWrapper_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* BSCXAPOWrapper_ctor(ConstructedObject* object)
+ConstructedObject* BSCXAPOWrapper_ctor(ConstructedObject* object, const XAPO_REGISTRATION_PROPERTIES* apRegProps)
 {
-    CXAPOBase_ctor(object);
+    CXAPOBase_ctor(object, apRegProps);
     object->vtable = &BSCXAPOWrapper_vftable;
     return object;
 }

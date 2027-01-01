@@ -19355,11 +19355,11 @@ BSTCommonStaticMessageQueue* BSTCommonStaticMessageQueue_BSScript_Internal_Suspe
 
 // @f4 0x1427582d0  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_Stack {
-void BSTScatterTableBase_ctor_Stack(void* apThis);
+void BSTScatterTableBase_ctor_Stack(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_Stack(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_Stack(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_Stack(apThis);
+	BSTScatterTableBase_ctor_Stack(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_Stack
@@ -19421,12 +19421,12 @@ BSTEventSource_BSScript_StatsEvent* BSTEventSource_BSScript_StatsEvent::BSTEvent
 
 // @f4 0x142758510  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_Stack {
-void BSTScatterTableBase_ctor_Stack(void*);
+void BSTScatterTableBase_ctor_Stack(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_Stack(void* apArg1)
+void* BSTHashMapBase_ctor_Stack(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_Stack(ptr);
+    BSTScatterTableBase_ctor_Stack(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_Stack
@@ -19771,12 +19771,12 @@ void* BSTScatterTableScrapAllocator_ctor_Stack(BSTScatterTableScrapAllocator* ap
 
 // @f4 0x142759100  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_ctor_Stack {
-void BSTScatterTableBase_ctor_Stack(void*);
+void BSTScatterTableBase_ctor_Stack(void*, unsigned int);
 
-void* BSTScrapHashMap_ctor_Stack(void* apArg1)
+void* BSTScrapHashMap_ctor_Stack(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_Stack(ptr);
+    BSTScatterTableBase_ctor_Stack(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_ctor_Stack

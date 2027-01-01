@@ -2047,11 +2047,11 @@ PathBuilderFactory* PathBuilderFactory_Init(PathBuilderFactory* self, uint32_t a
 
 // @f4 0x142528480  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_int_ctor_BSPathBuilder {
-void BSTArray_int_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_int_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_int_ctor_BSPathBuilder(void* apThis)
+void* BSScrapArray_int_ctor_BSPathBuilder(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_int_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_int_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_int_ctor_BSPathBuilder
@@ -2092,11 +2092,11 @@ PointerListB* BSScrapArray_BSPathBuilder_ApplyMeanderSettings_41_NodeLocationDat
 }   // namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_41_NodeLocationData_ctor
 
 // @f4 0x142528500  bscore/BSScrapArray.inl:48
-void BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_BSPathBuilder_VirtualNodeSegment_ctor(void* apThis)
+void* BSScrapArray_BSPathBuilder_VirtualNodeSegment_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
@@ -2115,11 +2115,11 @@ InitializedOwner* BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_WaveSettings
 }   // namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_WaveSettings_ctor
 
 // @f4 0x142528550  bscore/BSScrapArray.inl:48
-void BSTArray_bool_BSScrapArrayAllocator_ctor_BSPathBuilder(void* apThis);
+void BSTArray_bool_BSScrapArrayAllocator_ctor_BSPathBuilder(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_bool_ctor_BSPathBuilder(void* apThis)
+void* BSScrapArray_bool_ctor_BSPathBuilder(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_bool_BSScrapArrayAllocator_ctor_BSPathBuilder(apThis);
+	BSTArray_bool_BSScrapArrayAllocator_ctor_BSPathBuilder(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
@@ -2306,20 +2306,20 @@ void* BSTDefaultScrapScatterTable_ctor_BSNavmesh(void* apThis, unsigned int auiS
 // @f4 0x1425287d0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSNavmesh {
 struct WrappedMemberOwner;
-void BSTScatterTableBase_ctor_BSNavmesh(void* member);
+void BSTScatterTableBase_ctor_BSNavmesh(void* member, unsigned int);
 
 struct WrappedMemberOwner
 {
     void* unk00;
     void* member;
 
-    WrappedMemberOwner* BSTHashMapBase_ctor_BSNavmesh();
+    WrappedMemberOwner* BSTHashMapBase_ctor_BSNavmesh(unsigned int auiBaseSize);
 };
 
 // Initializes the member at +8 and returns the object; real name unknown.
-WrappedMemberOwner* WrappedMemberOwner::BSTHashMapBase_ctor_BSNavmesh()
+WrappedMemberOwner* WrappedMemberOwner::BSTHashMapBase_ctor_BSNavmesh(unsigned int auiBaseSize)
 {
-    BSTScatterTableBase_ctor_BSNavmesh(&member);
+    BSTScatterTableBase_ctor_BSNavmesh(&member, auiBaseSize);
     return this;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSNavmesh
@@ -2413,12 +2413,12 @@ void* BSTScatterTableScrapAllocator_ctor_BSNavmesh(void* apArg1)
 
 // @f4 0x142528970  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_ctor_BSNavmesh {
-void BSTScatterTableBase_ctor_BSNavmesh(void*);
+void BSTScatterTableBase_ctor_BSNavmesh(void*, unsigned int);
 
-void* BSTScrapHashMap_ctor_BSNavmesh(void* apArg1)
+void* BSTScrapHashMap_ctor_BSNavmesh(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSNavmesh(ptr);
+    BSTScatterTableBase_ctor_BSNavmesh(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_ctor_BSNavmesh
@@ -3768,11 +3768,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_BSNavmesh(void*);
+void BSTScatterTableBase_QContainsKeyImpl_BSNavmesh(void*, const unsigned int&);
 
-void BSTHashMapBase_QContainsKey_BSNavmesh(Object* apArg1)
+void BSTHashMapBase_QContainsKey_BSNavmesh(Object* apArg1, const unsigned int& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_BSNavmesh(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_BSNavmesh(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_BSNavmesh
 

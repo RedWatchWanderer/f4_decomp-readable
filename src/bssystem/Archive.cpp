@@ -542,9 +542,9 @@ struct Slot
 
 extern Slot* ArchiveManager_spMasterArchives[];     // two tables of 9 slots; the second is the fallback
 
-void* Archive_GetFileEntryForFile(Slot* slot) throw();
+void* Archive_GetFileEntryForFile(Slot* slot, BSHash&, BSHash&, const char*) throw();
 
-void* ArchiveManager_GetFileEntryForFile(int aeArchiveTypeIndex)
+void* ArchiveManager_GetFileEntryForFile(int aeArchiveTypeIndex, BSHash& arDirectoryHash, BSHash& arFileNameHash, const char* apFileName)
 {
     int64_t i = aeArchiveTypeIndex;
     Slot** table = ArchiveManager_spMasterArchives;
@@ -556,7 +556,7 @@ void* ArchiveManager_GetFileEntryForFile(int aeArchiveTypeIndex)
     if (slot)
     {
         _InterlockedIncrement(&slot->counter.refCount);
-        result = Archive_GetFileEntryForFile(slot);
+        result = Archive_GetFileEntryForFile(slot, arDirectoryHash, arFileNameHash, apFileName);
         NiRefObject* counter = &slot->counter;
         if (AtomicDecrement(&counter->refCount) == 0)
             counter->DeleteThis();

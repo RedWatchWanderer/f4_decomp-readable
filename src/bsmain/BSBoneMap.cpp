@@ -984,11 +984,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject(void*);
+void BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject(void*, const BSFixedString&);
 
-void BSTHashMapBase_QContainsKey_BSFixedString_NiAVObject(Object* apArg1)
+void BSTHashMapBase_QContainsKey_BSFixedString_NiAVObject(Object* apArg1, const BSFixedString& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_BSFixedString_NiAVObject
 

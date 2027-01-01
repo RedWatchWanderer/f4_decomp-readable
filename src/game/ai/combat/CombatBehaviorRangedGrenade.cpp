@@ -7364,11 +7364,12 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_SetAtImpl_CombatBlackboardMemberBase_uint_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_SetAtImpl_CombatBlackboardMemberBase_uint_BSTScatterTableHeapAllocator(void*, const CombatBlackboardMemberBase* const&,
+    const unsigned int&);
 
-void BSTHashMapBase_SetAt_CombatBlackboardMemberBase(Object* apArg1)
+void BSTHashMapBase_SetAt_CombatBlackboardMemberBase(Object* apArg1, const CombatBlackboardMemberBase* const& aKey, const unsigned int& aValue)
 {
-    BSTScatterTableBase_SetAtImpl_CombatBlackboardMemberBase_uint_BSTScatterTableHeapAllocator(&apArg1->m8);
+    BSTScatterTableBase_SetAtImpl_CombatBlackboardMemberBase_uint_BSTScatterTableHeapAllocator(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_SetAt_CombatBlackboardMemberBase
 

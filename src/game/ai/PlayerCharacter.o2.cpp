@@ -3528,11 +3528,11 @@ Obj* BSTArray_hkRefPtr_hknpBSMouseSpringAction_BSTArrayHeapAllocator_ctor(Obj* s
 
 // @f4 0x140ed6860  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_VatsEffectTarget {
-void BSTScatterTableBase_ctor_VatsEffectTarget(void* apThis);
+void BSTScatterTableBase_ctor_VatsEffectTarget(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_VatsEffectTarget(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_VatsEffectTarget(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_VatsEffectTarget(apThis);
+	BSTScatterTableBase_ctor_VatsEffectTarget(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_VatsEffectTarget
@@ -5349,12 +5349,12 @@ BSTEventSource_PositionPlayerEvent::BSTEventSource_PositionPlayerEvent() : cNoti
 }   // namespace ns_BSTEventSource_PositionPlayerEvent_ctor
 
 // @f4 0x140ed7c20  bscore/bsthashmap.h:153
-void BSTScatterTableBase_ctor_VatsEffectTarget(void*);
+void BSTScatterTableBase_ctor_VatsEffectTarget(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_VatsEffectTarget(void* apArg1)
+void* BSTHashMapBase_ctor_VatsEffectTarget(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_VatsEffectTarget(ptr);
+    BSTScatterTableBase_ctor_VatsEffectTarget(ptr, auiBaseSize);
     return apArg1;
 }
 
@@ -5449,12 +5449,12 @@ void* BSTScatterTableScrapAllocator_ctor_VatsEffectTarget(BSTScatterTableScrapAl
 
 // @f4 0x140ed8250  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_ctor_VatsEffectTarget {
-void BSTScatterTableBase_ctor_VatsEffectTarget(void*);
+void BSTScatterTableBase_ctor_VatsEffectTarget(void*, unsigned int);
 
-void* BSTScrapHashMap_ctor_VatsEffectTarget(void* apArg1)
+void* BSTScrapHashMap_ctor_VatsEffectTarget(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_VatsEffectTarget(ptr);
+    BSTScatterTableBase_ctor_VatsEffectTarget(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_ctor_VatsEffectTarget

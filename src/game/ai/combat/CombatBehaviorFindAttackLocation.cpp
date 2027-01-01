@@ -4319,11 +4319,11 @@ BSTArray_BSTTuple_BGSWorldLocation_float_BSScrapArrayAllocator* BSTArray_BSTTupl
 
 // @f4 0x14110cb00  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_unsigned_int_CombatNavmeshSearchNode_ctor {
-void BSTScatterTableBase_ctor_CombatNavmeshSearchNode(void* apThis);
+void BSTScatterTableBase_ctor_CombatNavmeshSearchNode(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_unsigned_int_CombatNavmeshSearchNode_ctor(void* apThis)
+void* BSTDefaultScatterTable_unsigned_int_CombatNavmeshSearchNode_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_CombatNavmeshSearchNode(apThis);
+	BSTScatterTableBase_ctor_CombatNavmeshSearchNode(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_unsigned_int_CombatNavmeshSearchNode_ctor
@@ -4402,11 +4402,11 @@ Object* BSTHashMapBase_ctor_CombatNavmeshSearchNode_BSTDefaultScatterTable(Objec
 
 // @f4 0x14110cc50  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_CombatNavmeshSearchNode {
-void BSTScatterTableBase_ctor_CombatNavmeshSearchNode(void* apThis);
+void BSTScatterTableBase_ctor_CombatNavmeshSearchNode(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_CombatNavmeshSearchNode(void* apThis)
+void* BSTScatterTable_ctor_CombatNavmeshSearchNode(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_CombatNavmeshSearchNode(apThis);
+	BSTScatterTableBase_ctor_CombatNavmeshSearchNode(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_CombatNavmeshSearchNode
@@ -4771,15 +4771,18 @@ extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPoli
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindAttackLocation();
+    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindAttackLocation(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest);
 };
 // Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindAttackLocation()
+CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindAttackLocation(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel(this);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel(this, apBuilder, arspRequest);
     vftable = CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFindAttackLocation;
     return this;
 }
@@ -4788,11 +4791,14 @@ CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatP
 // @f4 0x14110d400  game/ai/combat/CombatPathBuilder.h:175
 namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindAttackLocation {
 extern const char CombatPathBuilderT_vftable_CombatPathingGoalPolicyFindAttackLocation[];
-void CombatPathBuilderOpen_ctor(DispatchObject* self);
+void CombatPathBuilderOpen_ctor(DispatchObject* self, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
-DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindAttackLocation(DispatchObject* self)
+DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindAttackLocation(DispatchObject* self,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(self);
+    CombatPathBuilderOpen_ctor(self, arspRequest, arspSolution);
     self->dispatch = CombatPathBuilderT_vftable_CombatPathingGoalPolicyFindAttackLocation;
     return self;
 }
@@ -13579,11 +13585,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_CombatNavmeshSearchNode(void*);
+void BSTScatterTableBase_QContainsKeyImpl_CombatNavmeshSearchNode(void*, const unsigned int&);
 
-void BSTHashMapBase_QContainsKey_CombatNavmeshSearchNode(Object* apArg1)
+void BSTHashMapBase_QContainsKey_CombatNavmeshSearchNode(Object* apArg1, const unsigned int& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_CombatNavmeshSearchNode(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_CombatNavmeshSearchNode(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_CombatNavmeshSearchNode
 
@@ -14195,14 +14201,14 @@ struct Holder {
     CombatPathingRequest* reference;
 };
 
-void PathingStreamSaveGame_ctor(Handler* handler);
+void PathingStreamSaveGame_ctor(Handler* handler, BGSSaveGameBuffer*);
 void PathingStreamSaveGame_dtor(Handler* handler);
 
 // Builds a handler and invokes it with a counted reference to the holder's object.
-void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindAttackLocation(Holder* holder)
+void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindAttackLocation(Holder* holder, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     Handler stream;
-    PathingStreamSaveGame_ctor(&stream);
+    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);

@@ -45,6 +45,8 @@
 #include "layout/BSTBTreePolicy_Value_DataList.h"
 #include "layout/BSTSmartPointer_Stream.h"
 
+namespace BSResource { struct ID; }
+
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0> class BSTEventSink;
 namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
@@ -3912,7 +3914,7 @@ void* BSTSmallArray_ctor_BSStaticTriShapeDB(Object* obj)
 
 // @f4 0x141c865d0  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BSStaticTriShapeDB {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -3922,9 +3924,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_BSStaticTriShapeDB(void* apArg1)
+void* BSResource_Entry_ctor_BSStaticTriShapeDB(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -8920,14 +8922,14 @@ void *BSTBTreePolicy::PopFreeNode()
 }   // namespace ns_BSTBTreePolicy_NewNode_BSSHA1
 
 // @f4 0x141c8b080  bssystem/BSTBTreeFile.h:1619
-uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t);
+uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t, unsigned __int64&);
 
-uint64_t BSBTreeFile_BPTree_NewPage_BSStaticTriShapeDB(uint64_t self, uint64_t arResult)
+uint64_t BSBTreeFile_BPTree_NewPage_BSStaticTriShapeDB(uint64_t self, uint64_t arResult, unsigned __int64& aruiPageIndex)
 {
     uint64_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = 0;
-    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
     const uint64_t value4 = outputValue1;
     *reinterpret_cast<uint64_t*>(arResult) = value4;
     return callResult1;

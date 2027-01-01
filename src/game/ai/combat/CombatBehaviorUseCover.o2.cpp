@@ -2832,14 +2832,14 @@ struct CombatCoverLocation
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
-    void GetCoverEdgeOffset();
+    void GetCoverEdgeOffset(const NiPoint3& arLocation);
 };
 
-void CombatCoverEdge_GetOffset(void*);
+void CombatCoverEdge_GetOffset(void*, const NiPoint3&);
 
-void CombatCoverLocation::GetCoverEdgeOffset()
+void CombatCoverLocation::GetCoverEdgeOffset(const NiPoint3& arLocation)
 {
-    CombatCoverEdge_GetOffset(&m10);
+    CombatCoverEdge_GetOffset(&m10, arLocation);
 }
 }   // namespace ns_CombatCoverLocation_GetCoverEdgeOffset
 
@@ -6514,14 +6514,14 @@ struct Holder {
     CombatPathingRequest* reference;
 };
 
-void PathingStreamSaveGame_ctor(Handler* handler);
+void PathingStreamSaveGame_ctor(Handler* handler, BGSSaveGameBuffer*);
 void PathingStreamSaveGame_dtor(Handler* handler);
 
 // Builds a handler and invokes it with a counted reference to the holder's object.
-void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindFlankCover(Holder* holder)
+void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindFlankCover(Holder* holder, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     Handler stream;
-    PathingStreamSaveGame_ctor(&stream);
+    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);

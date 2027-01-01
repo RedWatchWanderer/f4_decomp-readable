@@ -6889,12 +6889,13 @@ namespace ns_SortedInsert_EquippedItem {
 class SortedArray;
 struct ArrayEntry;
 
-extern int32_t FindFirstGreaterEqualSorted_EquippedItem(const SortedArray* entries, const ArrayEntry& entry);
+extern int32_t FindFirstGreaterEqualSorted_EquippedItem(const SortedArray* entries, const ArrayEntry& entry,
+    const ArrayQuickSortFunctor<EquippedItem>&);
 extern void BSTArray_EquippedItem_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
 
-int32_t SortedInsert_EquippedItem(SortedArray* arArray, const ArrayEntry& arValue)
+int32_t SortedInsert_EquippedItem(SortedArray* arArray, const ArrayEntry& arValue, const ArrayQuickSortFunctor<EquippedItem>& arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_EquippedItem(arArray, arValue);
+    const int32_t index = FindFirstGreaterEqualSorted_EquippedItem(arArray, arValue, arFunctor);
     if (index != -1)
         BSTArray_EquippedItem_BSTArrayHeapAllocator_Insert(arArray, index, arValue);
     return index;

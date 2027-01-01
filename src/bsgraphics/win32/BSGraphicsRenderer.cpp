@@ -25068,11 +25068,11 @@ struct Object
     unsigned char m80; // +0x80
 };
 
-void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(void*);
+void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(void*, unsigned int*);
 
-void BSTLocklessQueue_ObjQueueBase_Produce_4_2(Object* apArg1)
+void BSTLocklessQueue_ObjQueueBase_Produce_4_2(Object* apArg1, unsigned int* apObj)
 {
-    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(&apArg1->m80);
+    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(&apArg1->m80, apObj);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_4_2
 
@@ -25086,11 +25086,11 @@ struct Object
     unsigned char m200; // +0x200
 };
 
-void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(void*);
+void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(void*, unsigned int*);
 
-void BSTLocklessQueue_ObjQueueBase_Produce_uint_256(Object* apArg1)
+void BSTLocklessQueue_ObjQueueBase_Produce_uint_256(Object* apArg1, unsigned int* apObj)
 {
-    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(&apArg1->m200);
+    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(&apArg1->m200, apObj);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_uint_256
 
@@ -25104,11 +25104,11 @@ struct Object
     unsigned char m80; // +0x80
 };
 
-void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(void*);
+void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(void*, unsigned int*);
 
-void BSTLocklessQueue_ObjQueueBase_Produce_32_16(Object* apArg1)
+void BSTLocklessQueue_ObjQueueBase_Produce_32_16(Object* apArg1, unsigned int* apObj)
 {
-    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(&apArg1->m80);
+    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(&apArg1->m80, apObj);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_32_16
 

@@ -11326,15 +11326,15 @@ struct BlockEntryStack {
     uint32_t count;   // 30
 };
 
-void BSTObjectArena_RemoveHeadPage_CombatNavmeshSearchNode(BlockEntryStack* stack);  // moves to the next block
+void BSTObjectArena_RemoveHeadPage_CombatNavmeshSearchNode(BlockEntryStack* stack, bool);  // moves to the next block
 
 // src: reasoned name (one instance of a template). Steps the top past one entry, moving to the next block at the end
 // of this one, and counts one entry less.
-void BSTObjectArena_ClearFront_CombatNavmeshSearchNode(BlockEntryStack* stack)
+void BSTObjectArena_ClearFront_CombatNavmeshSearchNode(BlockEntryStack* stack, bool abFreeMemory)
 {
     stack->top += 0x68;
     if (stack->top >= stack->block + 0xd000) {
-        BSTObjectArena_RemoveHeadPage_CombatNavmeshSearchNode(stack);
+        BSTObjectArena_RemoveHeadPage_CombatNavmeshSearchNode(stack, abFreeMemory);
     }
     --stack->count;
 }

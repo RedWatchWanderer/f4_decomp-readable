@@ -187,15 +187,15 @@ struct MenuCursor {
     char unknown000[0x54];
     uint8_t bForceOSCursorPos;
 
-    void MenuCursor_ForceCursorPos();
+    void MenuCursor_ForceCursorPos(int aiX, int aiY);
 };
 
-void MenuCursor_SetCursorPos(MenuCursor* object);
+void MenuCursor_SetCursorPos(MenuCursor* object, int, int);
 
 // Runs the shared step, then sets the flag to 1.
-void MenuCursor::MenuCursor_ForceCursorPos()
+void MenuCursor::MenuCursor_ForceCursorPos(int aiX, int aiY)
 {
-    MenuCursor_SetCursorPos(this);
+    MenuCursor_SetCursorPos(this, aiX, aiY);
     bForceOSCursorPos = 1;
 }
 }   // namespace ns_MenuCursor_ForceCursorPos

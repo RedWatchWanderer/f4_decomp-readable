@@ -243,11 +243,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_Actor_AITimeStamp(void*);
+void BSTScatterTableBase_GetAtImpl_Actor_AITimeStamp(void*, const BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >&, AITimeStamp&);
 
-void BSTHashMapBase_GetAt_Actor_AITimeStamp(Object* apArg1)
+void BSTHashMapBase_GetAt_Actor_AITimeStamp(Object* apArg1, const BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >& aKey, AITimeStamp& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_Actor_AITimeStamp(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_Actor_AITimeStamp(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_Actor_AITimeStamp
 
@@ -5977,14 +5977,14 @@ struct Holder {
     CombatPathingRequest* reference;
 };
 
-void PathingStreamSaveGame_ctor(Handler* handler);
+void PathingStreamSaveGame_ctor(Handler* handler, BGSSaveGameBuffer*);
 void PathingStreamSaveGame_dtor(Handler* handler);
 
 // Builds a handler and invokes it with a counted reference to the holder's object.
-void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindValidLocation(Holder* holder)
+void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindValidLocation(Holder* holder, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     Handler stream;
-    PathingStreamSaveGame_ctor(&stream);
+    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
@@ -6021,14 +6021,14 @@ struct Holder {
     CombatPathingRequest* reference;
 };
 
-void PathingStreamSaveGame_ctor(Handler* handler);
+void PathingStreamSaveGame_ctor(Handler* handler, BGSSaveGameBuffer*);
 void PathingStreamSaveGame_dtor(Handler* handler);
 
 // Builds a handler and invokes it with a counted reference to the holder's object.
-void CombatPathRequest_SaveGame_CombatPathingGoalPolicyReturnToCombatArea(Holder* holder)
+void CombatPathRequest_SaveGame_CombatPathingGoalPolicyReturnToCombatArea(Holder* holder, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     Handler stream;
-    PathingStreamSaveGame_ctor(&stream);
+    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);

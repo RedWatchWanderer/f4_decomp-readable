@@ -5052,11 +5052,11 @@ ConnectPointChildren* ConnectPointChildren::BSConnectPoint_Children_ctor()
 
 // @f4 0x141d6ac40  bshavok/BSConnectPoint.cpp:55
 namespace ns_BSConnectPoint_ConnectPointName_ctor {
-void BSConnectPoint_ConnectPointName_Init(void* apThis);
+void BSConnectPoint_ConnectPointName_Init(void* apThis, const BSFixedString&);
 
-void* BSConnectPoint_ConnectPointName_ctor(void* apThis)
+void* BSConnectPoint_ConnectPointName_ctor(void* apThis, const BSFixedString& arName)
 {
-	BSConnectPoint_ConnectPointName_Init(apThis);
+	BSConnectPoint_ConnectPointName_Init(apThis, arName);
 	return apThis;
 }
 }   // namespace ns_BSConnectPoint_ConnectPointName_ctor
@@ -6048,11 +6048,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_BSFlattenedBoneRef(void*);
+void BSTScatterTableBase_QContainsKeyImpl_BSFlattenedBoneRef(void*, const NiPointer<NiAVObject>&);
 
-void BSTHashMapBase_QContainsKey_BSFlattenedBoneRef(Object* apArg1)
+void BSTHashMapBase_QContainsKey_BSFlattenedBoneRef(Object* apArg1, const NiPointer<NiAVObject>& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_BSFlattenedBoneRef(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_BSFlattenedBoneRef(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_BSFlattenedBoneRef
 

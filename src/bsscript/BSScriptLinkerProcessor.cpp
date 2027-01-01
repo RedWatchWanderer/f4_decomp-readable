@@ -6724,11 +6724,11 @@ BSTDefaultScrapScatterTable* BSTDefaultScrapScatterTable_ctor_BSTScrapHashMap_IF
 
 // @f4 0x1427a45d0  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_BSTSmartPointer_IFunction_BSTSmartPointerIntrusiveRefCount_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_BSTSmartPointer_IFunction_BSTSmartPointerIntrusiveRefCount_uint(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_BSTSmartPointer_IFunction_BSTSmartPointerIntrusiveRefCount_uint(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_BSTSmartPointer_IFunction_BSTSmartPointerIntrusiveRefCount_uint
@@ -6992,12 +6992,12 @@ BSTHashMapBase* TrackedHandleInit(BSTHashMapBase* self)
 
 // @f4 0x1427a48f0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor
@@ -7842,12 +7842,12 @@ InitObject* BSTScrapHashMap_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScript
 
 // @f4 0x1427a5480  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_ctor_IFunction_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor(void*, unsigned int);
 
-void* BSTScrapHashMap_ctor_IFunction_uint(void* apArg1)
+void* BSTScrapHashMap_ctor_IFunction_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_ctor_IFunction_uint
@@ -13402,11 +13402,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_PropertyTypeInfo(void*);
+void BSTScatterTableBase_QContainsKeyImpl_PropertyTypeInfo(void*, const BSFixedString&);
 
-void BSTHashMapBase_QContainsKey_PropertyTypeInfo(Object* apArg1)
+void BSTHashMapBase_QContainsKey_PropertyTypeInfo(Object* apArg1, const BSFixedString& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_PropertyTypeInfo(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_PropertyTypeInfo(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_PropertyTypeInfo
 

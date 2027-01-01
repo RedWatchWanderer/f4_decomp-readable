@@ -1732,11 +1732,11 @@ bool BSPackedCombinedGeomDataExtra_lambda_992ea5f0_operator_call(int64_t* self, 
 
 // @f4 0x142847c40  bscore/BSScrapArray.inl:62
 namespace ns_BSScrapArray_bool_ctor_BSPackedCombinedGeomDataExtra {
-void BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra(void* apThis);
+void BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra(void* apThis, unsigned int, unsigned int, bool);
 
-void* BSScrapArray_bool_ctor_BSPackedCombinedGeomDataExtra(void* apThis)
+void* BSScrapArray_bool_ctor_BSPackedCombinedGeomDataExtra(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize, bool aP0)
 {
-	BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra(apThis);
+	BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra(apThis, auiReserveSize, auiInitialSize, aP0);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_bool_ctor_BSPackedCombinedGeomDataExtra

@@ -17667,15 +17667,15 @@ struct ValueOwner {
 };
 
 // Produces the current value.  src: reasoned name
-extern "C" float Actor_GetNormalizedSpeedFromMoveMode(ValueOwner* self);
+extern "C" float Actor_GetNormalizedSpeedFromMoveMode(ValueOwner* self, bool, bool);
 
 // Applies the value to the sub-object.  src: reasoned name
 extern "C" void IMovementState_DenormalizeSpeed(ValueTarget* target, float value);
 
 // Recomputes the owner's value and applies it.  src: reasoned name
-void Actor_GetSpeedBaseFromMoveMode(ValueOwner* self)
+void Actor_GetSpeedBaseFromMoveMode(ValueOwner* self, bool abForceFast, bool abForceSlow)
 {
-    float value = Actor_GetNormalizedSpeedFromMoveMode(self);
+    float value = Actor_GetNormalizedSpeedFromMoveMode(self, abForceFast, abForceSlow);
 
     IMovementState_DenormalizeSpeed(&self->target, value);
 }

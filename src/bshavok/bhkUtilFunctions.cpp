@@ -4918,11 +4918,11 @@ BhkPhysicsSystemPtrScrapArray* BhkPhysicsSystemPtrScrapArray::BSScrapArray(uint3
 }   // namespace ns_BSScrapArray_bhkPhysicsSystem_ctor
 
 // @f4 0x141d93060  bscore/BSScrapArray.inl:48
-void BSTArray_AVLevel_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_AVLevel_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_AVLevel_ctor(void* apThis)
+void* BSScrapArray_AVLevel_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_AVLevel_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_AVLevel_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 

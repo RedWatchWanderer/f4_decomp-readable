@@ -25,6 +25,9 @@
 #include "layout/BSTAtomicValue_unsigned_int64.h"
 #include "layout/ControlRequestTree_Node.h"
 
+namespace BSSystemFileStreamer { struct ControlRequest; }
+namespace BSSystemFileStreamer { struct PhysicalRequest; }
+
 // @f4 0x141b48000  bssystem/BSSystemFileStreamer.cpp:2690
 namespace ns_BSSystemFileStreamer_Enable {
 void* BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
@@ -3940,11 +3943,11 @@ struct Object
     unsigned char m130000; // +0x130000
 };
 
-void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(void*);
+void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(void*, BSSystemFileStreamer::ControlRequest*);
 
-void BSTLocklessQueue_ObjQueueBase_Produce_ControlRequest(Object* apArg1)
+void BSTLocklessQueue_ObjQueueBase_Produce_ControlRequest(Object* apArg1, BSSystemFileStreamer::ControlRequest* apObj)
 {
-    BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(&apArg1->m130000);
+    BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(&apArg1->m130000, apObj);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_ControlRequest
 
@@ -3958,11 +3961,11 @@ struct Object
     unsigned char m100; // +0x100
 };
 
-void BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer(void*);
+void BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer(void*, BSSystemFileStreamer::PhysicalRequest*);
 
-void BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons(Object* apArg1)
+void BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons(Object* apArg1, BSSystemFileStreamer::PhysicalRequest* apObj)
 {
-    BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer(&apArg1->m100);
+    BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer(&apArg1->m100, apObj);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons
 

@@ -44,6 +44,8 @@
 #include "layout/BShkbHkxDB_DBTraits_ArgsType.h"
 #include "layout/BShkbHkxDB_ProjectDBData.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x1414a5c00  bsanimation/BShkbHkxDB.cpp:74
 struct Obj {
     void* m_value;
@@ -2750,7 +2752,7 @@ void* BSTSmallArray_LoadedBehavior_1_ctor(void* apArg1)
 
 // @f4 0x1414a9440  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BSAnimationDBData {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -2760,9 +2762,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_BSAnimationDBData(void* apArg1)
+void* BSResource_Entry_ctor_BSAnimationDBData(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -5319,11 +5321,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BSAnimationDBData(void*);
+void BSTScatterTableBase_GetAtImpl_BSAnimationDBData(void*, const BSFixedString&, const IBSTCreator<BSAnimationDBData>*&);
 
-void BSTHashMapBase_GetAt_BSAnimationDBData(Object* apArg1)
+void BSTHashMapBase_GetAt_BSAnimationDBData(Object* apArg1, const BSFixedString& aKey, const IBSTCreator<BSAnimationDBData>*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_BSAnimationDBData(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BSAnimationDBData(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSAnimationDBData
 

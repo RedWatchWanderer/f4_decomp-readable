@@ -7369,13 +7369,13 @@ struct Member {
 struct CombatMagicEffectDataManager {
     uint8_t pad00[0x10];
     Member member;   // 0x10
-    void GetEffectData(void* item);
+    void GetEffectData(void* item, CombatMagicEffectData*& arpEffectData);
 };
-void BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(Member* member, void* const* item);
+void BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(Member* member, void* const* item, CombatMagicEffectData*&);
 
-void CombatMagicEffectDataManager::GetEffectData(void* auiKey)
+void CombatMagicEffectDataManager::GetEffectData(void* auiKey, CombatMagicEffectData*& arpEffectData)
 {
-    BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(&member, &auiKey);
+    BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(&member, &auiKey, arpEffectData);
 }
 }   // namespace ns_CombatMagicEffectDataManager_GetEffectData
 

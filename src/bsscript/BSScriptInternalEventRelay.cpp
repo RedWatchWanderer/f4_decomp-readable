@@ -2023,46 +2023,46 @@ void BSTScatterTableBase_SetAtImpl_TargetList(ScatterTable* table, const uint64_
 
 // @f4 0x142797bb0  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_ctor_BSScript {
-void BSTScatterTableBase_ctor_EventRelay(void* apThis);
+void BSTScatterTableBase_ctor_EventRelay(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_ctor_BSScript(void* apThis)
+void* BSTDefaultScatterTable_ctor_BSScript(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_EventRelay(apThis);
+	BSTScatterTableBase_ctor_EventRelay(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_ctor_BSScript
 
 // @f4 0x142797bd0  bscore/bsthashmap.h:455
 namespace ns_BSTHashMap_ctor_BSScript {
-void BSTScatterTableBase_ctor_EventRelay(void*);
+void BSTScatterTableBase_ctor_EventRelay(void*, unsigned int);
 
-void* BSTHashMap_ctor_BSScript(void* apArg1)
+void* BSTHashMap_ctor_BSScript(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_EventRelay(ptr);
+    BSTScatterTableBase_ctor_EventRelay(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMap_ctor_BSScript
 
 // @f4 0x142797bf0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_EventRelay {
-void BSTScatterTableBase_ctor_EventRelay(void*);
+void BSTScatterTableBase_ctor_EventRelay(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_EventRelay(void* apArg1)
+void* BSTHashMapBase_ctor_EventRelay(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_EventRelay(ptr);
+    BSTScatterTableBase_ctor_EventRelay(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_EventRelay
 
 // @f4 0x142797c10  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_Internal {
-void BSTScatterTableBase_ctor_EventRelay(void* apThis);
+void BSTScatterTableBase_ctor_EventRelay(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_Internal(void* apThis)
+void* BSTScatterTable_ctor_Internal(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_EventRelay(apThis);
+	BSTScatterTableBase_ctor_EventRelay(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_Internal

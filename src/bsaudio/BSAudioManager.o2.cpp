@@ -41,6 +41,9 @@
 #include "layout/BSTList_BSGameSound.h"
 #include "layout/NiPointer_NiAVObject.h"
 
+class BSMultisound;
+class BSSoundInfo;
+
 // @f4 0x141ae28c0  bscore/bstlist.inl:1314
 namespace ns_BSTListHeapAllocator_BSGameSound_Deallocate {
 class MemoryManager;
@@ -727,11 +730,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BSMultisound(void*);
+void BSTScatterTableBase_GetAtImpl_BSMultisound(void*, const unsigned int&, BSMultisound*&);
 
-void BSTHashMapBase_GetAt_BSMultisound(Object* apArg1)
+void BSTHashMapBase_GetAt_BSMultisound(Object* apArg1, const unsigned int& aKey, BSMultisound*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_BSMultisound(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BSMultisound(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSMultisound
 
@@ -745,11 +748,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BSSoundInfo(void*);
+void BSTScatterTableBase_GetAtImpl_BSSoundInfo(void*, const unsigned int&, BSSoundInfo*&);
 
-void BSTHashMapBase_GetAt_BSSoundInfo(Object* apArg1)
+void BSTHashMapBase_GetAt_BSSoundInfo(Object* apArg1, const unsigned int& aKey, BSSoundInfo*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_BSSoundInfo(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BSSoundInfo(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSSoundInfo
 

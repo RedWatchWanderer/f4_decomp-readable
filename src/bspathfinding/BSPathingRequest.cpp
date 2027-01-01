@@ -40,6 +40,8 @@
 #include "types/BSPathingAvoidNode.h"
 #include "layout/BSPathingRequest.h"
 
+class IMovementParameters;
+
 // @f4 0x1424c1f50  bspathfinding/BSPathingRequest.cpp:140
 namespace ns_BSPathingRequest_ctor {
 class NiPoint3 {
@@ -2155,11 +2157,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_IMovementParameters(void*);
+void BSTScatterTableBase_GetAtImpl_IMovementParameters(void*, const unsigned int&, const IBSTCreator<IMovementParameters>*&);
 
-void BSTHashMapBase_GetAt_IMovementParameters(Object* apArg1)
+void BSTHashMapBase_GetAt_IMovementParameters(Object* apArg1, const unsigned int& aKey, const IBSTCreator<IMovementParameters>*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_IMovementParameters(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_IMovementParameters(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_IMovementParameters
 

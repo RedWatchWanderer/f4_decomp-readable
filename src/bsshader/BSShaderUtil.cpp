@@ -4637,11 +4637,11 @@ int BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor(NiAVObject* a
 
 // @f4 0x142823e60  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_BSGraphics_TriShape_ctor {
-void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_BSGraphics_TriShape_ctor(void* apThis)
+void* BSScrapArray_BSGraphics_TriShape_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_BSGraphics_TriShape_ctor

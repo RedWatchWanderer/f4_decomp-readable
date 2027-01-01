@@ -14124,11 +14124,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTLocklessQueue_PtrMultiProdCons_Add_Actor(void*);
+void BSTLocklessQueue_PtrMultiProdCons_Add_Actor(void*, BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >*);
 
-void BSTLocklessQueue_ObjQueueBase_FreeObject_BSPointerHandle(Object* apArg1)
+void BSTLocklessQueue_ObjQueueBase_FreeObject_BSPointerHandle(Object* apArg1, BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >* apObj)
 {
-    BSTLocklessQueue_PtrMultiProdCons_Add_Actor(&apArg1->m8);
+    BSTLocklessQueue_PtrMultiProdCons_Add_Actor(&apArg1->m8, apObj);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_FreeObject_BSPointerHandle
 

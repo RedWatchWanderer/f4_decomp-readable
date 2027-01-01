@@ -124,6 +124,8 @@
 #include "layout/CombatMathUtilities_GenericShape.h"
 #include "layout/NiPointer_CombatTargetLocationSearch.h"
 
+class BSPathingSolution;
+
 template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x140845f20  bsmain/BSQueuedResourceCollection.h:216
@@ -15944,11 +15946,11 @@ Obj* BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_ctor(Obj* se
 }   // namespace ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_ctor
 
 // @f4 0x14085cd10  bscore/BSTScatterTable.h:1679
-void BSTScatterTableBase_ctor_BSTTuple_uchar(void* apThis);
+void BSTScatterTableBase_ctor_BSTTuple_uchar(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_unsigned_int_BSTTuple_unsigned_char_bool_ctor(void* apThis)
+void* BSTDefaultScatterTable_unsigned_int_BSTTuple_unsigned_char_bool_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSTTuple_uchar(apThis);
+	BSTScatterTableBase_ctor_BSTTuple_uchar(apThis, auiSize);
 	return apThis;
 }
 
@@ -16026,11 +16028,11 @@ Object* BSTHashMapBase_ctor_BSTTuple_uchar(Object* object, Source* aRhs)
 
 // @f4 0x14085cf40  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_uchar {
-void BSTScatterTableBase_ctor_BSTTuple_uchar(void* apThis);
+void BSTScatterTableBase_ctor_BSTTuple_uchar(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_uchar(void* apThis)
+void* BSTScatterTable_ctor_uchar(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSTTuple_uchar(apThis);
+	BSTScatterTableBase_ctor_BSTTuple_uchar(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_uchar
@@ -18118,12 +18120,14 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyWithdraw_CombatPathingSea
 // @f4 0x14085edc0  game/ai/combat/CombatTunnelPath.inl:96
 extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyCharge;
 
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel(VtableObject* object);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel(VtableObject* object, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCharge(VtableObject* object)
+VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCharge(VtableObject* object, CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel(object);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel(object, apBuilder, arspRequest);
     object->vtable = &CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyCharge;
     return object;
 }
@@ -18146,12 +18150,15 @@ VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyWithdraw(Vta
 // @f4 0x14085ee50  game/ai/combat/CombatPathBuilder.h:175
 extern char CombatPathBuilderT_vftable_CombatPathingGoalPolicyWithdraw;
 
-void CombatPathBuilderOpen_ctor(VtableObject* object);
+void CombatPathBuilderOpen_ctor(VtableObject* object, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyWithdraw(VtableObject* object)
+VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyWithdraw(VtableObject* object,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(object);
+    CombatPathBuilderOpen_ctor(object, arspRequest, arspSolution);
     object->vtable = &CombatPathBuilderT_vftable_CombatPathingGoalPolicyWithdraw;
     return object;
 }
@@ -18159,12 +18166,15 @@ VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyWithdraw(VtableObje
 // @f4 0x14085ee80  game/ai/combat/CombatPathBuilder.h:175
 extern char CombatPathBuilderT_vftable_CombatPathingGoalPolicyCharge;
 
-void CombatPathBuilderStandard_ctor(VtableObject* object);
+void CombatPathBuilderStandard_ctor(VtableObject* object, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyCharge(VtableObject* object)
+VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyCharge(VtableObject* object,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderStandard_ctor(object);
+    CombatPathBuilderStandard_ctor(object, arspRequest, arspSolution);
     object->vtable = &CombatPathBuilderT_vftable_CombatPathingGoalPolicyCharge;
     return object;
 }

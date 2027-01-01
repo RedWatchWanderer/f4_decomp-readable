@@ -125,20 +125,20 @@ namespace ns_BSSystemMonitor_SetVersionString {
 struct BSSystemMonitor {
     char pad00[0x90];
     char name[1];  // 90
-    void SetVersionString();
+    void SetVersionString(const char* apVersionStringC);
 };
 struct Name {
     void* pData;
 };
-void* BSFixedString_ctor_char(Name* name);
+void* BSFixedString_ctor_char(Name* name, const char*);
 void BSFixedString_operator_assign_2(void* to, void* from);
 void BSFixedString_dtor(Name* name);
 
 // Assigns a freshly built name to the member at +0x90.
-void BSSystemMonitor::SetVersionString()
+void BSSystemMonitor::SetVersionString(const char* apVersionStringC)
 {
     Name name;
-    BSFixedString_operator_assign_2(this->name, BSFixedString_ctor_char(&name));
+    BSFixedString_operator_assign_2(this->name, BSFixedString_ctor_char(&name, apVersionStringC));
     BSFixedString_dtor(&name);
 }
 }   // namespace ns_BSSystemMonitor_SetVersionString

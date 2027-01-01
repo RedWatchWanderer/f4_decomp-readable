@@ -2625,33 +2625,33 @@ void BSTScatterTableBase_SetAtImpl_BSPreCulledObjects(BSTScatterTableBase* objec
 
 // @f4 0x14280bdd0  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_unsigned_int_NiPointer_NiAVObject_ctor {
-void BSTScatterTableBase_ctor_NiPointer_NiAVObject(void* apThis);
+void BSTScatterTableBase_ctor_NiPointer_NiAVObject(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_unsigned_int_NiPointer_NiAVObject_ctor(void* apThis)
+void* BSTDefaultScatterTable_unsigned_int_NiPointer_NiAVObject_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_NiPointer_NiAVObject(apThis);
+	BSTScatterTableBase_ctor_NiPointer_NiAVObject(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_unsigned_int_NiPointer_NiAVObject_ctor
 
 // @f4 0x14280be30  bscore/bsthashmap.h:455
-void BSTScatterTableBase_ctor_NiPointer_NiAVObject(void*);
+void BSTScatterTableBase_ctor_NiPointer_NiAVObject(void*, unsigned int);
 
-void* BSTHashMap_unsigned_int_NiPointer_NiAVObject_BSTDefaultScatterTable_ctor(void* apArg1)
+void* BSTHashMap_unsigned_int_NiPointer_NiAVObject_BSTDefaultScatterTable_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_NiPointer_NiAVObject(ptr);
+    BSTScatterTableBase_ctor_NiPointer_NiAVObject(ptr, auiBaseSize);
     return apArg1;
 }
 
 // @f4 0x14280be90  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_NiPointer_NiAVObject {
-void BSTScatterTableBase_ctor_NiPointer_NiAVObject(void*);
+void BSTScatterTableBase_ctor_NiPointer_NiAVObject(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_NiPointer_NiAVObject(void* apArg1)
+void* BSTHashMapBase_ctor_NiPointer_NiAVObject(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_NiPointer_NiAVObject(ptr);
+    BSTScatterTableBase_ctor_NiPointer_NiAVObject(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_NiPointer_NiAVObject
@@ -3639,11 +3639,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_BSTTuple_bool(void*);
+void BSTScatterTableBase_QContainsKeyImpl_BSTTuple_bool(void*, const unsigned int&);
 
-void BSTHashMapBase_QContainsKey_BSTTuple_bool(Object* apArg1)
+void BSTHashMapBase_QContainsKey_BSTTuple_bool(Object* apArg1, const unsigned int& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_BSTTuple_bool(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_BSTTuple_bool(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_BSTTuple_bool
 
@@ -3657,11 +3657,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_NiAVObject_BSTTuple(void*);
+void BSTScatterTableBase_QContainsKeyImpl_NiAVObject_BSTTuple(void*, NiAVObject* const&);
 
-void BSTHashMapBase_QContainsKey_NiAVObject_BSTTuple(Object* apArg1)
+void BSTHashMapBase_QContainsKey_NiAVObject_BSTTuple(Object* apArg1, NiAVObject* const& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_NiAVObject_BSTTuple(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_NiAVObject_BSTTuple(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_NiAVObject_BSTTuple
 

@@ -7589,11 +7589,11 @@ Object* BSTHashMapBase_ctor_BGSObjectInstance(Object* object, Source* aRhs)
 
 // @f4 0x141049a80  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_BGSObjectInstance {
-void BSTScatterTableBase_ctor_BGSObjectInstance(void* apThis);
+void BSTScatterTableBase_ctor_BGSObjectInstance(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_BGSObjectInstance(void* apThis)
+void* BSTScatterTable_ctor_BGSObjectInstance(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BGSObjectInstance(apThis);
+	BSTScatterTableBase_ctor_BGSObjectInstance(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_BGSObjectInstance
@@ -7798,11 +7798,11 @@ Object* BSTScatterTableEntry_ctor_BGSObjectInstance_BSTSetKeyValuePolicy(Object*
 
 // @f4 0x141049da0  bscore/bstset.h:29
 namespace ns_BSTSetKeyValuePolicy_BGSObjectInstance_BGSObjectInstance_ctor {
-void BGSObjectInstance_ctor(void* apThis);
+void BGSObjectInstance_ctor(void* apThis, const BGSObjectInstance&);
 
-void* BSTSetKeyValuePolicy_BGSObjectInstance_BGSObjectInstance_ctor(void* apThis)
+void* BSTSetKeyValuePolicy_BGSObjectInstance_BGSObjectInstance_ctor(void* apThis, const BGSObjectInstance& arKey, const BGSObjectInstance&)
 {
-	BGSObjectInstance_ctor(apThis);
+	BGSObjectInstance_ctor(apThis, arKey);
 	return apThis;
 }
 }   // namespace ns_BSTSetKeyValuePolicy_BGSObjectInstance_BGSObjectInstance_ctor

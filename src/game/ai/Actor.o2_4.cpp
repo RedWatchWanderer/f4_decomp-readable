@@ -8120,15 +8120,15 @@ void TESIdleForm::SetAnimEventName(const char* apName)
 
 // @f4 0x140df2be0  shared/tesforms/character/TESIdleForm.h:162
 namespace ns_TESIdleForm_SetAnimFileName {
-char* BSFixedString_ctor_char(uint64_t*);
+char* BSFixedString_ctor_char(uint64_t*, const char*);
 void BSFixedString_operator_assign_2(char*, char*);
 void BSFixedString_dtor(uint64_t*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-void TESIdleForm_SetAnimFileName(char* self)
+void TESIdleForm_SetAnimFileName(char* self, const char* apName)
 {
     uint64_t out1;
-    char* result1 = BSFixedString_ctor_char(&out1);
+    char* result1 = BSFixedString_ctor_char(&out1, apName);
     BSFixedString_operator_assign_2((self + 0x58), result1);
     BSFixedString_dtor(&out1);
 }

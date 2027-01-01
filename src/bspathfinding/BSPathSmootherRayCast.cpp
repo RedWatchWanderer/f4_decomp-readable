@@ -412,21 +412,22 @@ struct SearchRange {
 class PathSmootherActorWidthCast
 {
 public:
-    bool PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh(void* first, void* second);
+    bool PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh(void* first, void* second, BSFastNavmeshEdgeLocation& arReturnLocation);
 
     void* vtable;
     EdgeFilterFunctor shared;
 };
 
-bool BSNavmeshRaycast_Cast_EdgeFilterFunctor(SearchRange* range, void* result, EdgeFilterFunctor* shared) throw();
+bool BSNavmeshRaycast_Cast_EdgeFilterFunctor(SearchRange* range, void* result, EdgeFilterFunctor* shared, BSFastNavmeshEdgeLocation&) throw();
 
 // src: reasoned name
-bool PathSmootherActorWidthCast::PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh(void* arStartLocation, void* arEndLocation)
+bool PathSmootherActorWidthCast::PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh(void* arStartLocation, void* arEndLocation,
+    BSFastNavmeshEdgeLocation& arReturnLocation)
 {
     SearchRange rayCast = {arStartLocation, arEndLocation};
     EdgeFilterFunctor edgeFunctor(shared.object, shared.ucTraversalFlags, shared.IgnoreLocks);
     void* findMatchingEdgeFunctor;
-    return BSNavmeshRaycast_Cast_EdgeFilterFunctor(&rayCast, &findMatchingEdgeFunctor, &edgeFunctor);
+    return BSNavmeshRaycast_Cast_EdgeFilterFunctor(&rayCast, &findMatchingEdgeFunctor, &edgeFunctor, arReturnLocation);
 }
 }   // namespace ns_PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh
 
@@ -1024,11 +1025,11 @@ void BSTScatterTableBase_SetAtImpl_BSNavmeshTriangle_uint_BSTScatterTableKernel(
 
 // @f4 0x14252d000  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_BSNavmeshTriangle_unsigned_int_ctor {
-void BSTScatterTableBase_ctor_BSNavmeshTriangle(void*);
+void BSTScatterTableBase_ctor_BSNavmeshTriangle(void*, unsigned int);
 
-void* BSTDefaultScatterTable_BSNavmeshTriangle_unsigned_int_ctor(void* apArg1)
+void* BSTDefaultScatterTable_BSNavmeshTriangle_unsigned_int_ctor(void* apArg1, unsigned int auiSize)
 {
-    BSTScatterTableBase_ctor_BSNavmeshTriangle(apArg1);
+    BSTScatterTableBase_ctor_BSNavmeshTriangle(apArg1, auiSize);
     return apArg1;
 }
 }   // namespace ns_BSTDefaultScatterTable_BSNavmeshTriangle_unsigned_int_ctor
@@ -1060,22 +1061,22 @@ SpatialHashOwner* SpatialHashOwner::BSTHashMap_BSNavmeshTriangle_unsigned_int_BS
 }   // namespace ns_BSTHashMap_BSNavmeshTriangle_unsigned_int_BSTDefaultScatterTable_ctor
 
 // @f4 0x14252d040  bscore/bsthashmap.h:153
-void BSTScatterTableBase_ctor_BSNavmeshTriangle(void*);
+void BSTScatterTableBase_ctor_BSNavmeshTriangle(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSNavmeshTriangle(void* apArg1)
+void* BSTHashMapBase_ctor_BSNavmeshTriangle(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSNavmeshTriangle(ptr);
+    BSTScatterTableBase_ctor_BSNavmeshTriangle(ptr, auiBaseSize);
     return apArg1;
 }
 
 // @f4 0x14252d060  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_BSNavmeshTriangle {
-void BSTScatterTableBase_ctor_BSNavmeshTriangle(void*);
+void BSTScatterTableBase_ctor_BSNavmeshTriangle(void*, unsigned int);
 
-void* BSTScatterTable_ctor_BSNavmeshTriangle(void* apArg1)
+void* BSTScatterTable_ctor_BSNavmeshTriangle(void* apArg1, unsigned int auiSize)
 {
-    BSTScatterTableBase_ctor_BSNavmeshTriangle(apArg1);
+    BSTScatterTableBase_ctor_BSNavmeshTriangle(apArg1, auiSize);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTable_ctor_BSNavmeshTriangle

@@ -3004,11 +3004,11 @@ BSFastNavmeshEdgeLocationScrapArray* BSFastNavmeshEdgeLocationScrapArray::BSScra
 
 // @f4 0x142498b90  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_CrossedTriangle_ctor {
-void BSTArray_CrossedTriangle_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_CrossedTriangle_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_CrossedTriangle_ctor(void* apThis)
+void* BSScrapArray_CrossedTriangle_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_CrossedTriangle_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_CrossedTriangle_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_CrossedTriangle_ctor

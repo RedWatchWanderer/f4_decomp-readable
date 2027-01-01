@@ -2008,13 +2008,13 @@ void DrawWorld_DrawPointLight(BSLight* apLight, BSDFLightShader* apShader, BSRen
 
 // @f4 0x1428517c0  bsshader/DrawWorld.cpp:2000
 namespace ns_DrawWorld_DrawPointLightNoStencil {
-void BSDFLightShader_SetupPointLightGeometry(void* b, void* a, uint32_t id);
+void BSDFLightShader_SetupPointLightGeometry(void* b, void* a, uint32_t id, bool);
 void BSBatchRenderer_Draw(BSRenderPass* object);
 
 // Runs BSDFLightShader_SetupPointLightGeometry with the object's id, then BSBatchRenderer_Draw on the object.
-void DrawWorld_DrawPointLightNoStencil(void* apLight, void* apShader, BSRenderPass* arPass)
+void DrawWorld_DrawPointLightNoStencil(void* apLight, void* apShader, BSRenderPass* arPass, bool abSetupState)
 {
-    BSDFLightShader_SetupPointLightGeometry(apShader, apLight, arPass->uiPassEnum);
+    BSDFLightShader_SetupPointLightGeometry(apShader, apLight, arPass->uiPassEnum, abSetupState);
     BSBatchRenderer_Draw(arPass);
 }
 }   // namespace ns_DrawWorld_DrawPointLightNoStencil

@@ -29,6 +29,13 @@
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "layout/PlayerCharacter.h"
 
+class TESQuest;
+class QuestTargetArray;
+struct FriendshipFactionsStruct;
+struct StolenItemValueStruct;
+template <class T0, class T1> class BSPointerHandle;
+template <int V0, int V1> class BSUntypedPointerHandle;
+
 // @f4 0x140ee02f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_FatmanDeaths {
 struct BSTEventSinkFatmanDeaths_Event;  // BSTEventSink<FatmanDeaths::Event>
@@ -3192,11 +3199,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_QuestTargetArray(void*);
+void BSTScatterTableBase_GetAtImpl_QuestTargetArray(void*, TESQuest* const&, QuestTargetArray*&);
 
-void BSTHashMapBase_GetAt_TESQuest(Object* apArg1)
+void BSTHashMapBase_GetAt_TESQuest(Object* apArg1, TESQuest* const& aKey, QuestTargetArray*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_QuestTargetArray(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_QuestTargetArray(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_TESQuest
 
@@ -3210,11 +3217,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_CrimeGoldStruct(void*);
+void BSTScatterTableBase_GetAtImpl_CrimeGoldStruct(void*, const TESFaction* const&, CrimeGoldStruct&);
 
-void BSTHashMapBase_GetAt_CrimeGoldStruct(Object* apArg1)
+void BSTHashMapBase_GetAt_CrimeGoldStruct(Object* apArg1, const TESFaction* const& aKey, CrimeGoldStruct& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_CrimeGoldStruct(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_CrimeGoldStruct(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_CrimeGoldStruct
 
@@ -3228,11 +3235,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_FriendshipFactionsStruct(void*);
+void BSTScatterTableBase_GetAtImpl_FriendshipFactionsStruct(void*, const TESFaction* const&, FriendshipFactionsStruct&);
 
-void BSTHashMapBase_GetAt_FriendshipFactionsStruct(Object* apArg1)
+void BSTHashMapBase_GetAt_FriendshipFactionsStruct(Object* apArg1, const TESFaction* const& aKey, FriendshipFactionsStruct& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_FriendshipFactionsStruct(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_FriendshipFactionsStruct(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_FriendshipFactionsStruct
 
@@ -3246,11 +3253,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_StolenItemValueStruct(void*);
+void BSTScatterTableBase_GetAtImpl_StolenItemValueStruct(void*, const TESFaction* const&, StolenItemValueStruct&);
 
-void BSTHashMapBase_GetAt_StolenItemValueStruct(Object* apArg1)
+void BSTHashMapBase_GetAt_StolenItemValueStruct(Object* apArg1, const TESFaction* const& aKey, StolenItemValueStruct& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_StolenItemValueStruct(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_StolenItemValueStruct(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_StolenItemValueStruct
 
@@ -12006,11 +12013,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_VatsEffectTarget(void*);
+void BSTScatterTableBase_QContainsKeyImpl_VatsEffectTarget(void*, const BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >&);
 
-void BSTHashMapBase_QContainsKey_VatsEffectTarget(Object* apArg1)
+void BSTHashMapBase_QContainsKey_VatsEffectTarget(Object* apArg1, const BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_VatsEffectTarget(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_VatsEffectTarget(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_VatsEffectTarget
 

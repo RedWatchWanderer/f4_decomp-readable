@@ -1734,11 +1734,11 @@ namespace BSResource
 
 // @f4 0x142116320  bsmenu/BSScaleformFileOpener.cpp:67
 namespace ns_ScaleformFile_DBTraits_ArgsType_ctor_char {
-void BSFixedString_ctor_char(void*);
+void BSFixedString_ctor_char(void*, const char*);
 
-void* ScaleformFile_DBTraits_ArgsType_ctor_char(void* apArg1)
+void* ScaleformFile_DBTraits_ArgsType_ctor_char(void* apArg1, const char* apRealPath)
 {
-    BSFixedString_ctor_char(apArg1);
+    BSFixedString_ctor_char(apArg1, apRealPath);
     return apArg1;
 }
 }   // namespace ns_ScaleformFile_DBTraits_ArgsType_ctor_char

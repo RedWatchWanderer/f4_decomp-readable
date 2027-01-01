@@ -25,6 +25,8 @@
 #include "types/BSScript_Internal_IFuncCallQuery.h"
 #include "layout/BSTBTreePolicy_Object.h"
 
+namespace BSScript { namespace Internal { struct SuspendedStack; } }
+
 // @f4 0x142766f90  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_ScriptNode {
 
@@ -692,11 +694,11 @@ struct Object
     unsigned char m800; // +0x800
 };
 
-void BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(void*);
+void BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(void*, BSScript::Internal::SuspendedStack*);
 
-void BSTLocklessQueue_ObjQueueBase_Produce_BSScript(Object* apArg1)
+void BSTLocklessQueue_ObjQueueBase_Produce_BSScript(Object* apArg1, BSScript::Internal::SuspendedStack* apObj)
 {
-    BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(&apArg1->m800);
+    BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(&apArg1->m800, apObj);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_BSScript
 

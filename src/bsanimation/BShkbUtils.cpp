@@ -4342,11 +4342,11 @@ BlockTree* BSTBTreePolicy_ctor_hkbNode_BSTScrapSet(BlockTree* tree)
 
 // @f4 0x14170b050  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_BSFixedString_BSFixedString_ctor_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSTScatterTableScrapAllocator_uint(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BSTScatterTableScrapAllocator_uint(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_BSFixedString_BSFixedString_ctor_uint(void* apThis)
+void* BSTDefaultScrapScatterTable_BSFixedString_BSFixedString_ctor_uint(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BSTScatterTableScrapAllocator_uint(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSTScatterTableScrapAllocator_uint(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_BSFixedString_BSFixedString_ctor_uint
@@ -4374,12 +4374,12 @@ BlockTree* BSTHashMapBase_ctor_BShkbUtils(BlockTree* tree)
 
 // @f4 0x14170b0c0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_BSTDefaultScrapScatterTable_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSTScatterTableScrapAllocator_uint(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSTScatterTableScrapAllocator_uint(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSFixedString_BSTDefaultScrapScatterTable_uint(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_BSTDefaultScrapScatterTable_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSTScatterTableScrapAllocator_uint(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSTScatterTableScrapAllocator_uint(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_BSTDefaultScrapScatterTable_uint
@@ -4595,12 +4595,12 @@ void* BSTScatterTableScrapAllocator_ctor_BSFixedString(BSTScatterTableScrapAlloc
 
 // @f4 0x14170b3d0  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_BSFixedString_ctor_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSTScatterTableScrapAllocator_uint(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSTScatterTableScrapAllocator_uint(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_BSFixedString_ctor_uint(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BSFixedString_ctor_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSTScatterTableScrapAllocator_uint(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSTScatterTableScrapAllocator_uint(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BSFixedString_ctor_uint
@@ -9375,18 +9375,18 @@ template hkResult hkPointerMap<int, IntArrayPtr, hkContainerHeapAllocator>::get(
 
 // @f4 0x14170feb0  Havok/behavior/behavior/statemachine/hkbStateMachine.inl:250
 namespace ns_hkbStateMachine_getStateInfoById_BShkbUtils {
-int hkbStateMachine_getStateIndex(void* object);
+int hkbStateMachine_getStateIndex(void* object, int);
 
 struct hkbStateMachine {
     char unk00[0xd0];
     void** m_states_m_data;  // d0
-    void* getStateInfoById();
+    void* getStateInfoById(int stateId);
 };
 
 // src: reasoned; the item at the index hkbStateMachine_getStateIndex gives. Name unknown.
-void* hkbStateMachine::getStateInfoById()
+void* hkbStateMachine::getStateInfoById(int stateId)
 {
-    return m_states_m_data[hkbStateMachine_getStateIndex(this)];
+    return m_states_m_data[hkbStateMachine_getStateIndex(this, stateId)];
 }
 }   // namespace ns_hkbStateMachine_getStateInfoById_BShkbUtils
 

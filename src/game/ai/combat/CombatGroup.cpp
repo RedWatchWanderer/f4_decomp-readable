@@ -5244,12 +5244,12 @@ struct CombatSearchDoor
     bool    bReserved; // 0x0a
 };
 
-CombatSearchDoor* CombatGroup_GetCombatSearchDoor(void* key);
+CombatSearchDoor* CombatGroup_GetCombatSearchDoor(void* key, TESObjectREFR*);
 
 // Reasoned: clears the active flag of the entry for the key, if there is one.
-void CombatGroup_UnreserveSearchDoor(void* key)
+void CombatGroup_UnreserveSearchDoor(void* key, TESObjectREFR* apDoor)
 {
-    CombatSearchDoor* psearchDoor = CombatGroup_GetCombatSearchDoor(key);
+    CombatSearchDoor* psearchDoor = CombatGroup_GetCombatSearchDoor(key, apDoor);
     if (psearchDoor)
         psearchDoor->bReserved = false;
 }
@@ -8175,11 +8175,11 @@ int CombatGroup_lambda_9fd29d7d_operator_call(char** apThis, void* arData)
 
 // @f4 0x141032c00  bscore/BSScrapArray.inl:62
 namespace ns_BSScrapArray_unsigned_int_ctor_CombatGroup {
-void BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_CombatGroup(void* apThis);
+void BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_CombatGroup(void* apThis, unsigned int, unsigned int, unsigned int);
 
-void* BSScrapArray_unsigned_int_ctor_CombatGroup(void* apThis)
+void* BSScrapArray_unsigned_int_ctor_CombatGroup(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize, unsigned int aP0)
 {
-	BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_CombatGroup(apThis);
+	BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_CombatGroup(apThis, auiReserveSize, auiInitialSize, aP0);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_unsigned_int_ctor_CombatGroup
@@ -8210,11 +8210,11 @@ ScrapValueArray* ScrapValueArray::BSTArray_unsigned_int_BSScrapArrayAllocator_ct
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_CombatGroup
 
 // @f4 0x141032cb0  bscore/BSScrapArray.inl:62
-void BSTArray_float_BSScrapArrayAllocator_ctor_uint_CombatGroup(void* apThis);
+void BSTArray_float_BSScrapArrayAllocator_ctor_uint_CombatGroup(void* apThis, unsigned int, unsigned int, float);
 
-void* BSScrapArray_float_ctor_CombatGroup(void* apThis)
+void* BSScrapArray_float_ctor_CombatGroup(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize, float aP0)
 {
-	BSTArray_float_BSScrapArrayAllocator_ctor_uint_CombatGroup(apThis);
+	BSTArray_float_BSScrapArrayAllocator_ctor_uint_CombatGroup(apThis, auiReserveSize, auiInitialSize, aP0);
 	return apThis;
 }
 

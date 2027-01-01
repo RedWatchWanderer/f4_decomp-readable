@@ -652,11 +652,11 @@ BSResponse* BSResponse_ctor(BSResponse* self, uint8_t* armResponse, RefCounted**
 
 // @f4 0x140f65dc0  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_ctor_IHandlerFunctor {
-void BSTScatterTableBase_ctor_IHandlerFunctor(void* apThis);
+void BSTScatterTableBase_ctor_IHandlerFunctor(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_ctor_IHandlerFunctor(void* apThis)
+void* BSTDefaultScatterTable_ctor_IHandlerFunctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_IHandlerFunctor(apThis);
+	BSTScatterTableBase_ctor_IHandlerFunctor(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_ctor_IHandlerFunctor
@@ -748,11 +748,11 @@ BSTHashMapBase* BSTHashMapBase_ctor_IHandlerFunctor(BSTHashMapBase* aThis, const
 }   // namespace ns_BSTHashMapBase_ctor_IHandlerFunctor
 
 // @f4 0x140f65f40  bscore/BSTScatterTable.h:1593
-void BSTScatterTableBase_ctor_IHandlerFunctor(void* apThis);
+void BSTScatterTableBase_ctor_IHandlerFunctor(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_IHandlerFunctor(void* apThis)
+void* BSTScatterTable_ctor_IHandlerFunctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_IHandlerFunctor(apThis);
+	BSTScatterTableBase_ctor_IHandlerFunctor(apThis, auiSize);
 	return apThis;
 }
 
