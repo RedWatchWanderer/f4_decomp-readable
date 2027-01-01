@@ -196,8 +196,8 @@ float NiControllerSequence_GetKeyTimeAtDivFreq(uint64_t self)
     if (fTime == -FLT_MAX) {
         return -FLT_MAX;
     } else {
-        const float value361 = *reinterpret_cast<const float*>(self + 0x44);
-        return (fTime / value361);
+        const float frequency = *reinterpret_cast<const float*>(self + 0x44);
+        return (fTime / frequency);
     }
 }
 

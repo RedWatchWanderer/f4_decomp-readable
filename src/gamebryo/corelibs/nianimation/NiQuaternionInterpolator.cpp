@@ -492,8 +492,8 @@ uint64_t NiQuaternionInterpolator_GetKeyStride(uint64_t self)
     if (quaternionData == 0) {
         return quaternionData;
     }
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(quaternionData + 0x24);
-    return static_cast<uint64_t>(static_cast<uint32_t>(value2));
+    const uint8_t keySize = *reinterpret_cast<const uint8_t*>(quaternionData + 0x24);
+    return static_cast<uint64_t>(static_cast<uint32_t>(keySize));
 }
 
 // @f4 0x141c43cd0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:170

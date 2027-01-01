@@ -2276,22 +2276,22 @@ void MemoryManager_UpdateInitState(__int64, __int64);
 
 void BGSRangeFormationsSingleton_Revert(__int64 self)
 {
-    __int64 v1007;
+    __int64 followerInfoMapTable;
     unsigned int v1009;
     __int64 v1010;
     __int64 v1011;
     __int64 v1012;
     __int64 v1014;
-    unsigned int v1046;
+    unsigned int followerInfoMapSize;
     __int64 v1047;
     __int64 v1048;
     {
         __int64 v_lh0;
-    v1007 = *(__int64*)((char*)(self) + 56);
-    if (v1007 != (__int64)0) {
+    followerInfoMapTable = *(__int64*)((char*)(self) + 56);
+    if (followerInfoMapTable != (__int64)0) {
         v1009 = (unsigned int)(*(int*)((char*)(self) + 28));
         if (v1009 != (unsigned int)0) {
-            v1010 = v1007 + (__int64)16;
+            v1010 = followerInfoMapTable + (__int64)16;
             v1011 = (unsigned int)0;
             do {
                 v1009 = v1009 - (unsigned int)1;
@@ -2310,11 +2310,11 @@ void BGSRangeFormationsSingleton_Revert(__int64 self)
     } else {
         *(int*)((char*)(self) + 28) = (int)(0);
     }
-    v1046 = (unsigned int)(*(int*)((char*)(self) + 28));
+    followerInfoMapSize = (unsigned int)(*(int*)((char*)(self) + 28));
     v1047 = self + (__int64)72;
     v1048 = (__int64)&v_lh0;
-    *(int*)((char*)(self) + 32) = (int)(v1046);
-    *(int*)((char*)(self) + 36) = (int)(v1046);
+    *(int*)((char*)(self) + 32) = (int)(followerInfoMapSize);
+    *(int*)((char*)(self) + 36) = (int)(followerInfoMapSize);
     }
     BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(v1047, v1048, (int)(0));
     return;

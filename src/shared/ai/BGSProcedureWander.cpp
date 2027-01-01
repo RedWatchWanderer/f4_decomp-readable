@@ -1189,9 +1189,9 @@ public:
 
 void BGSProcedureWanderExecState_InitLoadGame(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value1 != 0) {
-        reinterpret_cast<DispatchInterface_c*>(value1)->InitLoadGame();
+    const uint64_t location = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (location != 0) {
+        reinterpret_cast<DispatchInterface_c*>(location)->InitLoadGame();
     }
 }
 
