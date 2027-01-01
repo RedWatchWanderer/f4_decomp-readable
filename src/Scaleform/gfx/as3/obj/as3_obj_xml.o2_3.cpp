@@ -196,7 +196,6 @@ extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void* Scaleform_AllocatorBaseLH_328_Realloc(uint64_t p,uint64_t newSize, const char*, unsigned int)
 {
                      return Scaleform_Memory_pGlobalHeap->Realloc((void *)p, (uint64_t)(newSize));
-  return;
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_328_Realloc
 

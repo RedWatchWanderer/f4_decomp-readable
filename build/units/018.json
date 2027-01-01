@@ -52662,7 +52662,7 @@
 },
 {
 "address":"0x140549a60",
-"symbol":"?BSScript_Variable_ctor@ns_BSScript_Variable_ctor@@YAPEAXPEAXAEBVVariable@BSScript@@@Z",
+"symbol":"?BSScript_Variable_ctor@ns_BSScript_Variable_ctor@@YAPEAXPEAXAEBUVariable@BSScript@@@Z",
 "size":34
 },
 {

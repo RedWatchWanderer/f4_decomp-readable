@@ -13506,7 +13506,7 @@ public:
     virtual void GetCanRepairSelectedItem();
     virtual void GetCurrent3D();
     virtual void GetCurrent3DLoaded();
-    virtual bool ShouldShowStack(const BGSInventoryItem& arItem, uint16_t auiStackIndex);
+    virtual bool GetIsValidInventoryItem(const BGSInventoryItem& arItem, uint16_t auiStackIndex);
 };
 
 // The stack-grouping lambda that asks the captured owner about each ungrouped stack.
@@ -13533,7 +13533,7 @@ struct lambda_14f0d974ff2cefe4bb17e6eb6a976d0d
         if (!bFound)
         {
             uint16_t uiIndex = rStackIndex;
-            if (rpOwner->ShouldShowStack(rItem, uiIndex))
+            if (rpOwner->GetIsValidInventoryItem(rItem, uiIndex))
             {
                 QuickContainerGroupedStack kEntry;
                 kEntry.pStack = &arStack;
