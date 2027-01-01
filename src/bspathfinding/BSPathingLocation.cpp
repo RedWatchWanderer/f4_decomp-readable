@@ -501,8 +501,8 @@ void BSPathingLocation_SetupData_FindTriangleForLocationFilter(uint64_t, uint64_
 layout::BSPathingLocation* BSPathingLocation_ctor_NiPoint3(layout::BSPathingLocation* self,uint32_t *arLocation,uint64_t arHintLoc)
 {
   *reinterpret_cast<uint32_t*>(&self->Location.x) = *arLocation;
-  *reinterpret_cast<uint32_t*>(&self->Location.y) = arLocation[1];
-  *reinterpret_cast<uint32_t*>(&self->Location.z) = arLocation[2];
+  *reinterpret_cast<uint32_t*>(&self->Location.y) = reinterpret_cast<uint32_t&>(reinterpret_cast<NiPoint3*>(arLocation)->y);
+  *reinterpret_cast<uint32_t*>(&self->Location.z) = reinterpret_cast<uint32_t&>(reinterpret_cast<NiPoint3*>(arLocation)->z);
   self->pNavMesh = nullptr;
   self->pNavMeshes = nullptr;
   self->spCell.pPtr = nullptr;
@@ -517,8 +517,8 @@ void BSPathingLocation_SetupData_FindTriangleForLocationFilter(uint64_t, uint64_
 layout::BSPathingLocation* BSPathingLocation_ctor_FindTriangleForLocationFilter(layout::BSPathingLocation* self,uint32_t *arLocation,uint64_t arHintLoc,uint64_t arFilter)
 {
   *reinterpret_cast<uint32_t*>(&self->Location.x) = *arLocation;
-  *reinterpret_cast<uint32_t*>(&self->Location.y) = arLocation[1];
-  *reinterpret_cast<uint32_t*>(&self->Location.z) = arLocation[2];
+  *reinterpret_cast<uint32_t*>(&self->Location.y) = reinterpret_cast<uint32_t&>(reinterpret_cast<NiPoint3*>(arLocation)->y);
+  *reinterpret_cast<uint32_t*>(&self->Location.z) = reinterpret_cast<uint32_t&>(reinterpret_cast<NiPoint3*>(arLocation)->z);
   self->pNavMesh = nullptr;
   self->pNavMeshes = nullptr;
   self->spCell.pPtr = nullptr;

@@ -12,11 +12,17 @@
 
 // @f4 0x142538500  bspathfinding/MovementMessageSetStaticPath.cpp:31
 namespace ns_MovementMessageSetStaticPath_ctor {
+struct MovementMessageSetStaticPath
+{
+    char pad0[0x8];
+    unsigned int uiRefCount; // +0x8
+};
+
 extern void* MovementMessageSetStaticPath_vftable[];
 
 void** MovementMessageSetStaticPath_ctor(void** apThis)
 {
-	*reinterpret_cast<unsigned int*>(apThis + 1) = 0;
+	reinterpret_cast<MovementMessageSetStaticPath*>(apThis)->uiRefCount = 0;
 	*apThis = MovementMessageSetStaticPath_vftable;
 	return apThis;
 }

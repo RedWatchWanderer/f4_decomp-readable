@@ -113,6 +113,16 @@ extern "C" void BSDoorHavokController_AttachController(TESObjectREFR* apDoor)
 
 // @f4 0x140e90bf0  game/ai/BSDoorHavokController.cpp:83
 namespace ns_BSDoorHavokController_Update {
+struct BSDoorHavokController
+{
+    char pad0[0x10];
+    unsigned short m_uFlags; // +0x10
+    char pad12[0x26];
+    __int64 m_pkTarget; // +0x38
+    char pad40[0x8];
+    unsigned char bFirst; // +0x48
+};
+
 struct NiObject {
     virtual void s0();
     virtual void s1();
@@ -138,6 +148,7 @@ extern "C" __int64 NiControllerManager_GetNiControllerManager(__int64);
 
 void BSDoorHavokController_Update(__int64 self, int unusedArg2)
 {
+    BSDoorHavokController* pThis = reinterpret_cast<BSDoorHavokController*>(self);
     unsigned int v1004;
 
     unsigned char v1006;
@@ -176,11 +187,11 @@ void BSDoorHavokController_Update(__int64 self, int unusedArg2)
     v1006 = (unsigned char)((unsigned char)(v1004) >> (unsigned char)3);
     t1 = (v1006 & (unsigned char)1);
     if ((v1006 & t1) != (unsigned char)0) {
-        if (*(unsigned char*)((char*)(self) + 72) != (unsigned char)0) {
-            *(unsigned char*)((char*)(self) + 72) = (unsigned char)0;
+        if (pThis->bFirst != (unsigned char)0) {
+            pThis->bFirst = (unsigned char)0;
             return;
         }
-        v1008 = (*(__int64*)((char*)(self) + 56));
+        v1008 = (pThis->m_pkTarget);
         if (v1008 != (__int64)0) {
             (*(__int64*)((char*)(v1008)));
             v1014 = ((NiObject*)(v1008))->IsNode();
@@ -211,7 +222,7 @@ void BSDoorHavokController_Update(__int64 self, int unusedArg2)
                         if (*(int*)((signed char*)(sequenceByName2) + 104) != 1) {
                             v1070 = (unsigned int)(65527);
                             v1071 = v1023;
-                            *(unsigned short*)((char*)(self) + 16) &= (unsigned short)(v1070);
+                            pThis->m_uFlags &= (unsigned short)(v1070);
                             referenceFor3D = TESObjectREFR_FindReferenceFor3D(v1071);
 
                             if (referenceFor3D != (__int64)0) {

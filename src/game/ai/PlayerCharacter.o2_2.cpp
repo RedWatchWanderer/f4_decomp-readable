@@ -885,12 +885,13 @@ template void BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableKernel:
 // @f4 0x140ee2070  bscore/BSTScatterTable.h:209
 void BSTScatterTableKernel_ConstructEntry_CrimeGoldStruct(uint64_t *apEntry,uint64_t apNext,uint64_t *aKey,uint32_t *aValue)
 {
+  CrimeGoldStruct* pCrimeGoldStruct = reinterpret_cast<CrimeGoldStruct*>(aValue);
   if (apEntry != nullptr) {
     *apEntry = *aKey;
     *(uint32_t *)(apEntry + 1) = *aValue;
-    *(uint32_t *)((int64_t)apEntry + 0xc) = aValue[1];
-    *(uint32_t *)(apEntry + 2) = aValue[2];
-    *(uint32_t *)((int64_t)apEntry + 0x14) = aValue[3];
+    *(uint32_t *)((int64_t)apEntry + 0xc) = pCrimeGoldStruct->iNonViolent;
+    *(uint32_t *)(apEntry + 2) = pCrimeGoldStruct->iTotalNonViolentAccumulated;
+    *(uint32_t *)((int64_t)apEntry + 0x14) = pCrimeGoldStruct->iTotalViolentAccumulated;
     apEntry[3] = apNext;
   }
 }

@@ -30,6 +30,7 @@
 #include "types/BSPathSmootherPOV.h"
 #include "types/GenerateNodeForArcParameters.h"
 #include "enums/ANGLE_DIRECTION.h"
+#include "types/WaterPathPathingNodeGenerator.h"
 
 // @f4 0x142557b50  bspathfinding/BSPathingNodeGenerator.cpp:506
 namespace ns_GroundPathRayValidator_ctor {
@@ -423,10 +424,10 @@ void WaterPathPathingNodeGenerator_GenerateNodesForArc(uint64_t self, uint64_t a
     LocalHelperState2 nodeAndTangentFunctor;
     waterModifier.value1 = self + 0x20;
     waterModifier.value2 = self + 0x2c;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value3 = reinterpret_cast<const uint64_t&>(reinterpret_cast<WaterPathPathingNodeGenerator*>(self)->rOutNodes);
     nodeAndTangentFunctor.value1 = value3;
     nodeAndTangentFunctor.value2 = reinterpret_cast<uintptr_t>(&waterModifier);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value6 = reinterpret_cast<const uint64_t&>(reinterpret_cast<WaterPathPathingNodeGenerator*>(self)->rArcParameters);
     GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(arArc, arPOV, arEntryLocation, arExitLocation, value6, reinterpret_cast<uintptr_t>(&nodeAndTangentFunctor));
 }
 

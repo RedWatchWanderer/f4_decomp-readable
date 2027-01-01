@@ -485,9 +485,9 @@ struct MovementMessage {
 
 // Hands out the reference-counted object held at +0x30: assigns it to *out (a reference taken, the old one released)
 // and answers true; answers false when there is none.
-bool BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer(char* object, MovementMessage** aspRetAction)
+bool BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer(BSVirtualPathingNode* object, MovementMessage** aspRetAction)
 {
-    MovementMessage* held = *reinterpret_cast<MovementMessage**>(object + 0x30);
+    MovementMessage* held = reinterpret_cast<MovementMessage*&>(object->spActionAtNode);
     if (held) {
         MovementMessage* old = *aspRetAction;
         if (held != old) {

@@ -62,6 +62,18 @@ TweenMenuCameraState::TweenMenuCameraState(TESCamera* arCamera, uint32_t auiID)
 }   // namespace ns_TweenMenuCameraState_ctor
 
 // @f4 0x141255d60  game/ai/camera/TweenMenuCameraState.cpp:39
+struct TweenMenuCameraState
+{
+    char pad0[0x18];
+    char* rCamera; // +0x18
+    char pad20[0x18];
+    float fInitialFOV; // +0x38
+    char pad3C[0x10];
+    uint32_t fCurrentAddedFOV; // +0x4C
+    float fTargetAddedFOV; // +0x50
+    char bEndingState; // +0x54
+};
+
 float PlayerCamera_GetDefaultFOV(char*);
 extern char* NiPoint2_ZERO;
 extern float fTweenCamZoomFOVMod_uValue_str;
@@ -69,13 +81,14 @@ extern float fTweenCamZoomFOVMod_uValue_str;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float TweenMenuCameraState_Begin(char* self)
 {
-    *((self + 0x54)) = 0;
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
+    TweenMenuCameraState* pThis = reinterpret_cast<TweenMenuCameraState*>(self);
+    pThis->bEndingState = 0;
+    char* value1 = pThis->rCamera;
     float result2 = PlayerCamera_GetDefaultFOV(value1);
-    *reinterpret_cast<uint32_t*>((self + 0x4C)) = 0;
-    *reinterpret_cast<float*>((self + 0x38)) = result2;
+    pThis->fCurrentAddedFOV = 0;
+    pThis->fInitialFOV = result2;
     float value3 = fTweenCamZoomFOVMod_uValue_str;
-    *reinterpret_cast<float*>((self + 0x50)) = value3;
+    pThis->fTargetAddedFOV = value3;
     char* value4 = NiPoint2_ZERO;
     *reinterpret_cast<char**>((self + 0x3C)) = value4;
     char* value5 = NiPoint2_ZERO;
@@ -176,11 +189,12 @@ extern char* NiPoint2_ZERO;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void TweenMenuCameraState_ZoomInAndCloseCamera(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x54));
+    TweenMenuCameraState* pThis = reinterpret_cast<TweenMenuCameraState*>(self);
+    uint8_t value1 = pThis->bEndingState;
     if (value1 == 0) {
         char* value2 = NiPoint2_ZERO;
-        *reinterpret_cast<uint32_t*>((self + 0x50)) = 0;
-        *reinterpret_cast<uint8_t*>((self + 0x54)) = 1;
+        reinterpret_cast<uint32_t&>(pThis->fTargetAddedFOV) = 0;
+        pThis->bEndingState = 1;
         *reinterpret_cast<char**>((self + 0x44)) = value2;
     }
 }

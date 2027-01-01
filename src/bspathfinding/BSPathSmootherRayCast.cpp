@@ -33,6 +33,7 @@
 #include "types/BSNavmesh.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/PathSmootherRayCastUseTrianglePath.h"
 
 // @f4 0x14252a0e0  bspathfinding/BSPathSmootherRayCast.cpp:21
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -300,7 +301,7 @@ extern unsigned char IPathSmootherRayCast_vftable[];
 uint64_t PathSmootherRayCastUseTrianglePath_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PathSmootherRayCastUseTrianglePath_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(reinterpret_cast<PathSmootherRayCastUseTrianglePath*>(self)->Params.spActorLockData);
     if (value2 == 0) {
         const uint64_t callResult1 = BSTScatterTableBase_dtor_BSNavmeshTriangle(self + 0x18);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);

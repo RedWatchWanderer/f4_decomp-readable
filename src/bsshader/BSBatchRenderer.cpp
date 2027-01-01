@@ -1352,10 +1352,10 @@ public:
 
 void BSBatchRenderer_RenderPassImmediately_Custom(uint64_t apRenderPass)
 {
-    const uint64_t pshader = *reinterpret_cast<const uint64_t*>(apRenderPass + 0x8);
+    const uint64_t pshader = reinterpret_cast<const uint64_t&>(reinterpret_cast<BSRenderPass*>(apRenderPass)->pShader);
     reinterpret_cast<BSShader*>(pshader)->SetupGeometry(apRenderPass);
     const uint64_t callResult2 = BSRenderPass_GetAlphaProperty(apRenderPass);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apRenderPass + 0x10);
+    const uint64_t value5 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BSRenderPass*>(apRenderPass)->pShaderProperty);
     BSShader_SetupGeometryAlphaBlending(pshader, callResult2, value5);
     BSBatchRenderer_Draw(apRenderPass);
     reinterpret_cast<DispatchInterface_4f*>(pshader)->RestoreGeometry(apRenderPass);

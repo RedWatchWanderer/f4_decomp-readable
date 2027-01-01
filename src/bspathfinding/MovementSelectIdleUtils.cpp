@@ -509,6 +509,15 @@ void IdleResultMovementData_Read(char* object, BSPathingStreamRead& arStream)
 }
 
 // @f4 0x1424f4610  bspathfinding/MovementSelectIdleUtils.cpp:115
+namespace MovementSelectIdleUtils
+{
+struct PathEventIdleSelector
+{
+    void* rState; // +0x0
+    void* rPathFollowing; // +0x8
+};
+}
+
 struct Source {
     virtual void Unused0();
     virtual void Unused1();
@@ -521,10 +530,11 @@ struct Source {
 // reader.
 void** MovementSelectIdleUtils_PathEventIdleSelector_ctor(void** reader, Source* arState, void* arPathFollowing)
 {
-    reader[0] = arState;
-    reader[1] = arPathFollowing;
+    MovementSelectIdleUtils::PathEventIdleSelector* pThis = reinterpret_cast<MovementSelectIdleUtils::PathEventIdleSelector*>(reader);
+    pThis->rState = arState;
+    pThis->rPathFollowing = arPathFollowing;
     arState->DoGetLocation(reader + 2);
-    static_cast<Source*>(reader[0])->DoGetEulerAngles(reader + 4);
+    static_cast<Source*>(pThis->rState)->DoGetEulerAngles(reader + 4);
     return reader;
 }
 

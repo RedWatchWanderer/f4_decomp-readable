@@ -18,6 +18,7 @@
 #include "types/ImageSpaceModifierInstanceForm.h"
 #include "types/NiNode.h"
 #include "types/ButtonEvent.h"
+#include "fields/DialogueCameraState.h"
 
 // @f4 0x14083a850  game/ai/camera/DialogueCameraState.cpp:1200
 extern unsigned char atexit_UserEvents_QForward_ForwardStr[];
@@ -94,7 +95,7 @@ void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
     unsigned char t15;
     v1004 = apEvent;
     v1005 = self;
-    if (*(unsigned char*)((char*)(self) + 302) != (unsigned char)0) {
+    if (reinterpret_cast<fields::DialogueCameraState*>(self)->bTogglePOVPressRegistered != (unsigned char)0) {
         v1006 = (unsigned int)(*(int*)UserEvents_QTogglePOV_local_static_guard);
         t2 = (unsigned char)((unsigned char)(v1006) & (unsigned char)1);
         if (t2 == (unsigned char)0) {

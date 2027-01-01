@@ -1387,7 +1387,7 @@ void* BSMeshCombinerUtility_TryScrapAlloc(uint32_t id);
 void** BSMeshCombinerUtility_AutoBuffer_ctor(AutoBuffer* result, uint32_t aSize)
 {
     result->pBuffer = BSMeshCombinerUtility_TryScrapAlloc(aSize);
-    return reinterpret_cast<void**>(result);
+    return &result->pBuffer;
 }
 }   // namespace ns_BSMeshCombinerUtility_AutoBuffer_ctor
 

@@ -16,6 +16,20 @@
 
 // @f4 0x141b8ced0  bsresource/BSResourceMemoryFiles.cpp:236
 namespace ns_BSResource_MemoryFileLocation_ctor {
+namespace BSResource
+{
+struct MemoryFileLocation
+{
+    char pad0[0x8];
+    unsigned char bMounted; // +0x8
+    char pad9[0x13];
+    unsigned int BufferMap_uiSize; // +0x1C
+    unsigned int BufferMap_uiFree; // +0x20
+    unsigned int BufferMap_uiLastFree; // +0x24
+    __int64 BufferMap_pTerminator; // +0x28
+};
+}
+
 extern unsigned char BSResource_MemoryFileLocation_vftable[];
 extern unsigned char BSTScatterTableKernel_deadbeef_MemoryFileBuffer[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -32,6 +46,7 @@ struct VolPointer
 
 __int64 BSResource_MemoryFileLocation_ctor(__int64 self, __int64 apName)
 {
+    BSResource::MemoryFileLocation* pThis = reinterpret_cast<BSResource::MemoryFileLocation*>(self);
     __int64 v1004;
     __int64 v1005;
     __int64 v1006;
@@ -58,7 +73,7 @@ __int64 BSResource_MemoryFileLocation_ctor(__int64 self, __int64 apName)
     v1004 = (__int64)BSResource_MemoryFileLocation_vftable;
     v1005 = apName;
     v1006 = self;
-    *(unsigned char*)((char*)(self) + 8) = (unsigned char)0;
+    pThis->bMounted = (unsigned char)0;
     v1007 = (unsigned int)(1);
     v1008 = (unsigned int)(31);
     *(__int64*)((char*)(self)) = v1004;
@@ -70,10 +85,10 @@ __int64 BSResource_MemoryFileLocation_ctor(__int64 self, __int64 apName)
         if (v1007 < (unsigned int)16) goto LocalL;
     }
     v1010 = (__int64)BSTScatterTableKernel_deadbeef_MemoryFileBuffer;
-    *(int*)((char*)(self) + 28) = (int)(v1007);
-    *(int*)((char*)(self) + 32) = (int)(v1007);
-    *(__int64*)((char*)(self) + 40) = v1010;
-    *(int*)((char*)(self) + 36) = (int)(v1007);
+    pThis->BufferMap_uiSize = (int)(v1007);
+    pThis->BufferMap_uiFree = (int)(v1007);
+    pThis->BufferMap_pTerminator = v1010;
+    pThis->BufferMap_uiLastFree = (int)(v1007);
     if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
         v1011 = (__int64)MemoryManager_Instance_uiinitFence;
         v1012 = (__int64)MemoryManager_Instance_cbuffer;

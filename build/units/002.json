@@ -1162,7 +1162,7 @@
 },
 {
 "address":"0x1424cb060",
-"symbol":"?BSPathingNode_IsTeleportDoorNode@@YA_NPEAD@Z",
+"symbol":"?BSPathingNode_IsTeleportDoorNode@@YA_NPEAVBSPathingNode@@@Z",
 "size":54
 },
 {
@@ -5118,7 +5118,7 @@
 },
 {
 "address":"0x142555fb0",
-"symbol":"?InitializeCompanionConfiguration@ns_BSPathingSearchRayCast_InitRayCasts@@YA_NPEAE@Z",
+"symbol":"?InitializeCompanionConfiguration@ns_BSPathingSearchRayCast_InitRayCasts@@YA_NPEAVBSPathingSearchRayCast@@@Z",
 "size":138
 },
 {
@@ -13764,7 +13764,7 @@
 },
 {
 "address":"0x1424fba40",
-"symbol":"?BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer@ns_BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer@@YA_NPEADPEAPEAUMovementMessage@1@@Z",
+"symbol":"?BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer@ns_BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer@@YA_NPEAVBSVirtualPathingNode@@PEAPEAUMovementMessage@1@@Z",
 "size":67
 }
 ],

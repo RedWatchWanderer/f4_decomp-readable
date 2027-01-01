@@ -6,6 +6,16 @@
 
 // @f4 0x1428dad50  bsshader/BSShadowParabolicLight.cpp:132
 namespace ns_BSShadowParabolicLight_dtor {
+struct BSShadowParabolicLight
+{
+    char pad0[0x140];
+    uint64_t pCullingProcess; // +0x140
+    char pad148[0x48];
+    unsigned int uiShadowMapCount; // +0x190
+    char pad194[0x4];
+    uint64_t lShadowMapData_pBuffer; // +0x198
+};
+
 uint64_t BSShadowLight_dtor(uint64_t);
 class BSCullingProcess {
 public:
@@ -40,19 +50,20 @@ extern unsigned char BSShadowParabolicLight_vftable[];
 
 uint64_t BSShadowParabolicLight_dtor(uint64_t self)
 {
+    BSShadowParabolicLight* pThis = reinterpret_cast<BSShadowParabolicLight*>(self);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSShadowParabolicLight_vftable);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x198);
+    const uint64_t value191 = pThis->lShadowMapData_pBuffer;
     const uint64_t value261 = *reinterpret_cast<const uint64_t*>(value191 + 0xe0);
     if (value261 != 0) {
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value261);
         reinterpret_cast<BSCullingProcess*>(value261)->Invoke(1);
     }
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x198);
+    const uint64_t value521 = pThis->lShadowMapData_pBuffer;
     *reinterpret_cast<uint64_t*>(value521 + 0xe0) = static_cast<uint64_t>(0);
-    const uint32_t value681 = *reinterpret_cast<const uint32_t*>(self + 0x190);
-    *reinterpret_cast<uint64_t*>(self + 0x140) = static_cast<uint64_t>(0);
+    const uint32_t value681 = pThis->uiShadowMapCount;
+    pThis->pCullingProcess = static_cast<uint64_t>(0);
     if (value681 == 2) {
-        const uint64_t value841 = *reinterpret_cast<const uint64_t*>(self + 0x198);
+        const uint64_t value841 = pThis->lShadowMapData_pBuffer;
         *reinterpret_cast<uint64_t*>(value841 + 0x1d0) = static_cast<uint64_t>(0);
     }
     return BSShadowLight_dtor(self);

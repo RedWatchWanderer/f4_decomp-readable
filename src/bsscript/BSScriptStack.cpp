@@ -1166,6 +1166,15 @@ void Stack::BSScript_Stack_GetStackTraceFrame(uint32_t auiFrame, bool abWantFile
 }   // namespace ns_BSScript_Stack_GetStackTraceFrame
 
 // @f4 0x142705370  bsscript/BSScriptStack.cpp:1164
+namespace BSScript
+{
+struct Stack
+{
+    char pad0[0x60];
+    uint64_t pTop; // +0x60
+};
+}
+
 uint64_t BSScript_Stack_DumpBaseDebugInfo();
 uint64_t BSScript_Stack_DumpFrameDebugInfo(uint64_t, uint64_t, uint64_t, uint64_t, uint8_t);
 
@@ -1173,7 +1182,7 @@ uint64_t BSScript_Stack_DumpFrameDebugInfo(uint64_t, uint64_t, uint64_t, uint64_
 uint64_t BSScript_Stack_DumpDebugInfo_BSScriptStack(uint64_t self, uint64_t arkErrorLogger)
 {
     const uint64_t callResult211 = BSScript_Stack_DumpBaseDebugInfo();
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value261 = reinterpret_cast<BSScript::Stack*>(self)->pTop;
     if (value261 == 0) {
         return callResult211;
     } else {

@@ -7,6 +7,7 @@
 #include "types/BSSkyShader.h"
 #include "enums/BSGraphics.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "types/BSRenderPass.h"
 
 // @f4 0x14287abf0  bsshader/shaders/BSSkyShader.cpp:52
 namespace ns_BSSkyShader_ctor {
@@ -647,11 +648,11 @@ static inline void Help_2(__int64& v1001, __int64 v1007)
     v1001 = v1007 + (__int64)7024;
 }
 
-__int64 BSSkyShader_RestoreGeometry(__int64 self, __int64 apCurrentPass)
+__int64 BSSkyShader_RestoreGeometry(__int64 self, BSRenderPass* apCurrentPass)
 {
     __int64 v1007;
     __int64 v1001;
-    v1001 = (*(__int64*)((char*)(apCurrentPass) + 0x10));
+    v1001 = (reinterpret_cast<__int64&>(apCurrentPass->pShaderProperty));
     unsigned int v1002 = (unsigned int)((*(int*)((char*)(v1001) + 168)));
     if (Cond_1(v1002))
     {

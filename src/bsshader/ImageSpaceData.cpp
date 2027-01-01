@@ -151,14 +151,27 @@ void ImageSpaceBaseData_Blend(ImageSpaceBaseData &aDest, const ImageSpaceBaseDat
 
 // @f4 0x14284cb20  bsshader/ImageSpaceData.cpp:185
 // src: PDB 1.10.155 name ImageSpaceData::ClearModData; description (ours): initializes the selected object fields to their observed default values.
+struct ImageSpaceData
+{
+    char pad0[0x70];
+    uint32_t kModData_fDataA_6; // +0x70
+    char pad74[0x18];
+    uint32_t kModData_fDataA_13; // +0x8C
+    char pad90[0x14];
+    uint32_t kModData_fDataA_19; // +0xA4
+    char padA8[0x4];
+    uint32_t fHighestFadeAmount; // +0xAC
+};
+
 void ImageSpaceData_ClearModData(uint8_t* fields) {
-    *reinterpret_cast<uint32_t*>(fields + 172) = 0;
+    ImageSpaceData* pThis = reinterpret_cast<ImageSpaceData*>(fields);
+    pThis->fHighestFadeAmount = 0;
     *reinterpret_cast<uint64_t*>(fields + 88) = 0;
     *reinterpret_cast<uint64_t*>(fields + 96) = 0;
     *reinterpret_cast<uint64_t*>(fields + 104) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 112) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 140) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 164) = 0;
+    pThis->kModData_fDataA_6 = 0;
+    pThis->kModData_fDataA_13 = 0;
+    pThis->kModData_fDataA_19 = 0;
     *reinterpret_cast<uint64_t*>(fields + 152) = 0;
 }
 

@@ -209,6 +209,12 @@ ArrowProjectile::ArrowProjectile(const ProjectileLaunchData& arLaunchData)
 
 // @f4 0x140fa21d0  game/ai/combat/ArrowProjectile.cpp:82
 namespace ns_ArrowProjectile_dtor {
+struct ArrowProjectile
+{
+    char pad0[0x2C0];
+    uint64_t pPoison; // +0x2C0
+};
+
 uint64_t MissileProjectile_dtor(uint64_t);
 uint64_t TESForm_IsCreated(uint64_t);
 uint64_t BGSCreatedObjectManager_DecrementRef(uint64_t, uint64_t);
@@ -226,6 +232,7 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
 uint64_t ArrowProjectile_dtor(uint64_t self)
 {
+    ArrowProjectile* pThis = reinterpret_cast<ArrowProjectile*>(self);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_TESForm);
     *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_BSHandleRefObject);
     *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_BSActiveGraphIfInactiveEvent);
@@ -234,7 +241,7 @@ uint64_t ArrowProjectile_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x48) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_IAnimationGraphManagerHolder);
     *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_IKeywordFormBase);
     *reinterpret_cast<uint64_t*>(self + 0x58) = reinterpret_cast<uintptr_t>(ArrowProjectile_vftable_ActorValueOwner);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x2c0);
+    const uint64_t value9 = pThis->pPoison;
     if (value9 == 0) {
         return MissileProjectile_dtor(self);
     }
@@ -244,7 +251,7 @@ uint64_t ArrowProjectile_dtor(uint64_t self)
     }
     const uint64_t value11 = pSaveLoadGame;
     if (value11 == 0) {
-        const uint64_t value12 = *reinterpret_cast<const uint64_t*>(self + 0x2c0);
+        const uint64_t value12 = pThis->pPoison;
         const uint64_t value13 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
         const uint64_t callResult2 = BGSCreatedObjectManager_DecrementRef(value13, value12);
         return MissileProjectile_dtor(self);
@@ -253,7 +260,7 @@ uint64_t ArrowProjectile_dtor(uint64_t self)
     if ((static_cast<uint8_t>((value12 >> 1)) & 1) != 0) {
         return MissileProjectile_dtor(self);
     }
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(self + 0x2c0);
+    const uint64_t value13 = pThis->pPoison;
     const uint64_t value14 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
     const uint64_t callResult2 = BGSCreatedObjectManager_DecrementRef(value14, value13);
     return MissileProjectile_dtor(self);

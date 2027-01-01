@@ -169,6 +169,12 @@ BSShader::BSShader(const char* apFXPFilename) :
 
 // @f4 0x142890d10  bsshader/BSShader.cpp:196
 namespace ns_BSShader_dtor {
+struct BSShader
+{
+    char pad0[0x110];
+    uint64_t pFXPFilename; // +0x110
+};
+
 uint64_t BSShader_DeleteShaders(uint64_t);
 uint64_t BSTScatterTableBase_dtor_ComputeShader(uint64_t);
 uint64_t BSTScatterTableBase_dtor_PixelShader(uint64_t);
@@ -186,7 +192,7 @@ uint64_t BSShader_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSShader_vftable_NiRefObject);
     *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSShader_vftable_BSReloadShaderI);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x110);
+    const uint64_t value3 = reinterpret_cast<BSShader*>(self)->pFXPFilename;
     if (value3 == 0) {
         const uint64_t callResult1 = BSShader_DeleteShaders(self);
         const uint64_t callResult2 = BSTScatterTableBase_dtor_ComputeShader(self + 0xe8);
@@ -1133,6 +1139,12 @@ void BSShader::DeleteShaders()
 
 // @f4 0x142891db0  bsshader/BSShader.cpp:811
 namespace ns_BSShader_BeginTechnique {
+struct BSShader
+{
+    char pad0[0x48];
+    __int64 VertexShaderMap_pTable; // +0x48
+};
+
 extern unsigned char BSGraphics_gRenderer[];
 extern unsigned char BSShader_pCurrentVertexShader[];
 extern unsigned char BSShader_pCurrentHullShader[];
@@ -1190,7 +1202,7 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
     __int64 t21;
     uint64_t hsFound;
     uint64_t dsFound;
-    v1005 = *(__int64*)((char*)(self) + 72);
+    v1005 = reinterpret_cast<BSShader*>(self)->VertexShaderMap_pTable;
     v1006 = (unsigned int)0;
     v1007 = self;
     v1008 = auiDsID;

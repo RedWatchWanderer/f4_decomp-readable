@@ -71,6 +71,18 @@ unsigned char CellVisibilityData::SetUmbraTome(unsigned __int64 apBuffer)
 
 // @f4 0x1427ad340  bsshader/visibility/BSPrecomputedVisibility.cpp:2114
 namespace ns_BSPrecomputedVisibility_TomeCollection_dtor {
+namespace BSPrecomputedVisibility
+{
+struct TomeCollection
+{
+    char pad0[0x8];
+    uint8_t * pUmbraTomeCollection; // +0x8
+    int64_t CellVisibilityDataA_pBuffer; // +0x10
+    char pad18[0x8];
+    unsigned int CellVisibilityDataA_iSize; // +0x20
+};
+}
+
 class MemoryManager;
 void BSPrecomputedVisibility_TomeCollection_dtor(uint8_t *self);
 class MemoryManager {
@@ -93,20 +105,21 @@ void Umbra_TomeCollection_dtor(uint8_t *);
 
 void BSPrecomputedVisibility_TomeCollection_dtor(uint8_t *self)
 {
+    BSPrecomputedVisibility::TomeCollection* pThis = reinterpret_cast<BSPrecomputedVisibility::TomeCollection*>(self);
     struct { uint32_t v; } w_v1;
 
     w_v1.v = etMemContextS;
     etMemContextS = 0x27;
-    Umbra_TomeCollection_dtor(*(uint8_t **)(self + 8));
+    Umbra_TomeCollection_dtor(pThis->pUmbraTomeCollection);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(*(uint8_t **)(self + 8)), true);
+    ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(pThis->pUmbraTomeCollection), true);
     etMemContextS = w_v1.v;
-    if (*(int64_t *)(self + 0x10) != 0) {
-        BSTArray_DestructItems_CellVisibilityDataRecord(self + 0x10,0,*(uint32_t *)(self + 0x20));
+    if (pThis->CellVisibilityDataA_pBuffer != 0) {
+        BSTArray_DestructItems_CellVisibilityDataRecord(self + 0x10,0,pThis->CellVisibilityDataA_iSize);
         BSTArrayHeapAllocator_Deallocate(self + 0x10);
-        *(uint32_t *)(self + 0x20) = 0;
+        pThis->CellVisibilityDataA_iSize = 0;
     }
     BSTArrayBase_dtor(self + 0x20);
     BSTArrayHeapAllocator_dtor(self + 0x10);
@@ -185,6 +198,34 @@ bool BSPrecomputedVisibility::TomeCollection::UsesCellVisibilityData(uint32_t aC
 // @f4 0x1427adbf0  bsshader/visibility/BSPrecomputedVisibility.cpp:1197
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_dtor {
 // src: PC_PDB_2019 0x1427adbf0 (declaration types; members are read and written at byte offsets)
+namespace BSPrecomputedVisibility
+{
+struct MultiCellVisibilityData
+{
+    char pad0[0x40];
+    uint64_t QueryDoneEvent; // +0x40
+    uint64_t pQueryJobList; // +0x48
+    uint64_t ShadowQueryDoneEvent; // +0x50
+    uint64_t pShadowQueryJobList; // +0x58
+    uint64_t DuplicateMask_pBuffer; // +0x60
+    char pad68[0x8];
+    uint64_t ActiveCellVisibilityDataA_pBuffer; // +0x70
+    char pad78[0x8];
+    unsigned int ActiveCellVisibilityDataA_iSize; // +0x80
+    char pad84[0x4C];
+    uint64_t spTomeCollectionBuildTask; // +0xD0
+    char padD8[0x8];
+    uint64_t spUmbraTomeCollection; // +0xE0
+    uint64_t spPendingUmbraTomeCollection; // +0xE8
+    uint64_t pShadowCuller; // +0xF0
+    uint64_t pRainCuller; // +0xF8
+    char pad100[0x8];
+    uint64_t pBackgroundQueriesA; // +0x108
+    uint64_t pBackgroundShadowQueriesA; // +0x110
+    uint64_t pUmbraOcclusionBuffer; // +0x118
+};
+}
+
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -207,6 +248,7 @@ void BSTArray_DestructItems_CellVisibilityDataRecord(uint8_t*, uint32_t, uint32_
 
 void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(uint64_t self)
 {
+    BSPrecomputedVisibility::MultiCellVisibilityData* pThis = reinterpret_cast<BSPrecomputedVisibility::MultiCellVisibilityData*>(self);
     uint64_t v0;
     uint64_t v1;
     uint64_t v2;
@@ -215,7 +257,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(uint64_t self)
     int32_t interlockedDecrement2;
     int32_t interlockedDecrement3;
     BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData((uint8_t*)self);
-    uint64_t t0 = *(uint64_t*)((uint8_t*)self + 0x48);
+    uint64_t t0 = pThis->pQueryJobList;
     if (t0 != (uint64_t)0) {
         BSJobs_JobList_dtor((uint8_t*)t0);
         if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
@@ -226,7 +268,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(uint64_t self)
     } else {
         v0 = (uint64_t)0;
     }
-    uint64_t t1 = *(uint64_t*)((uint8_t*)self + 0x58);
+    uint64_t t1 = pThis->pShadowQueryJobList;
     if (t1 != (uint64_t)0) {
         BSJobs_JobList_dtor((uint8_t*)t1);
         if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
@@ -237,28 +279,28 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(uint64_t self)
     } else {
         v1 = (uint64_t)0;
     }
-    uint64_t t2 = *(uint64_t*)((uint8_t*)self + 0xf0);
+    uint64_t t2 = pThis->pShadowCuller;
     if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t2, false);
-    uint64_t t3 = *(uint64_t*)((uint8_t*)self + 0xf8);
+    uint64_t t3 = pThis->pRainCuller;
     if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t3, false);
-    if (*(uint64_t*)((uint8_t*)self + 0x108) != (uint64_t)0) {
-        BSPrecomputedVisibility_BackgroundQuery_vector_deleting_dtor(*(uint64_t*)((uint8_t*)self + 0x108), 3);
+    if (pThis->pBackgroundQueriesA != (uint64_t)0) {
+        BSPrecomputedVisibility_BackgroundQuery_vector_deleting_dtor(pThis->pBackgroundQueriesA, 3);
     }
-    if (*(uint64_t*)((uint8_t*)self + 0x110) != (uint64_t)0) {
-        BSPrecomputedVisibility_BackgroundShadowQuery_vector_deleting_dtor(*(uint64_t*)((uint8_t*)self + 0x110), 3);
+    if (pThis->pBackgroundShadowQueriesA != (uint64_t)0) {
+        BSPrecomputedVisibility_BackgroundShadowQuery_vector_deleting_dtor(pThis->pBackgroundShadowQueriesA, 3);
     }
-    uint64_t t4 = *(uint64_t*)((uint8_t*)self + 0x118);
+    uint64_t t4 = pThis->pUmbraOcclusionBuffer;
     if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t4, false);
-    uint64_t t5 = *(uint64_t*)((uint8_t*)self + 0xe8);
+    uint64_t t5 = pThis->spPendingUmbraTomeCollection;
     if (t5 != (uint64_t)0) {
         interlockedDecrement = _InterlockedDecrement((long*)(uint8_t*)t5);
         if (interlockedDecrement == 0) {
@@ -272,7 +314,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(uint64_t self)
     } else {
         v2 = (uint64_t)0;
     }
-    uint64_t t7 = *(uint64_t*)((uint8_t*)self + 0xe0);
+    uint64_t t7 = pThis->spUmbraTomeCollection;
     if (t7 != (uint64_t)0) {
         interlockedDecrement2 = _InterlockedDecrement((long*)(uint8_t*)t7);
         if (interlockedDecrement2 == 0) {
@@ -286,7 +328,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(uint64_t self)
     } else {
         v3 = (uint64_t)0;
     }
-    uint64_t t9 = *(uint64_t*)((uint8_t*)self + 0xd0);
+    uint64_t t9 = pThis->spTomeCollectionBuildTask;
     if (t9 != (uint64_t)0) {
         interlockedDecrement3 = _InterlockedDecrement((long*)((uint8_t*)t9 + 0x30));
         if (interlockedDecrement3 == 0) {
@@ -295,21 +337,21 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(uint64_t self)
     }
     BSTArray_dtor_MultiCellVisibilityData((uint8_t*)(self + (uint64_t)0xb8));
     BSTScatterTableBase_dtor_NiAVObject_BSTSetKeyValuePolicy((uint8_t*)(self + (uint64_t)0x90));
-    if (*(uint64_t*)((uint8_t*)self + 0x70) != (uint64_t)0) {
-        BSTArray_DestructItems_CellVisibilityDataRecord((uint8_t*)(self + (uint64_t)0x70), 0, *(uint32_t*)((uint8_t*)self + 0x80));
+    if (pThis->ActiveCellVisibilityDataA_pBuffer != (uint64_t)0) {
+        BSTArray_DestructItems_CellVisibilityDataRecord((uint8_t*)(self + (uint64_t)0x70), 0, pThis->ActiveCellVisibilityDataA_iSize);
         BSTArrayHeapAllocator_Deallocate((uint8_t*)(self + (uint64_t)0x70));
-        *(uint32_t*)((uint8_t*)self + 0x80) = 0;
+        pThis->ActiveCellVisibilityDataA_iSize = 0;
     }
     BSTArrayBase_dtor((uint8_t*)(self + (uint64_t)0x80));
     BSTArrayHeapAllocator_dtor((uint8_t*)(self + (uint64_t)0x70));
-    if (*(uint64_t*)((uint8_t*)self + 0x60) != (uint64_t)0) {
+    if (pThis->DuplicateMask_pBuffer != (uint64_t)0) {
         if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)*(uint64_t*)((uint8_t*)self + 0x60), true);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)pThis->DuplicateMask_pBuffer, true);
     }
-    CloseHandle(*(uint64_t*)((uint8_t*)self + 0x50));
-    CloseHandle(*(uint64_t*)((uint8_t*)self + 0x40));
+    CloseHandle(pThis->ShadowQueryDoneEvent);
+    CloseHandle(pThis->QueryDoneEvent);
     DeleteCriticalSection((uint8_t*)(self + (uint64_t)8));
     BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData = (uint64_t)0;
 }

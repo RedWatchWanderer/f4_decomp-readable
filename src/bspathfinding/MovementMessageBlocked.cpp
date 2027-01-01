@@ -12,11 +12,17 @@
 
 // @f4 0x142536860  bspathfinding/MovementMessageBlocked.cpp:29
 namespace ns_MovementMessageBlocked_ctor {
+struct MovementMessageBlocked
+{
+    char pad0[0x8];
+    unsigned int uiRefCount; // +0x8
+};
+
 extern void* MovementMessageBlocked_vftable[];
 
 void** MovementMessageBlocked_ctor(void** apThis)
 {
-	*reinterpret_cast<unsigned int*>(apThis + 1) = 0;
+	reinterpret_cast<MovementMessageBlocked*>(apThis)->uiRefCount = 0;
 	*apThis = MovementMessageBlocked_vftable;
 	return apThis;
 }

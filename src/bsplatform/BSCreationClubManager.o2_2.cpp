@@ -179,6 +179,24 @@ uint64_t BSCreationClubManager::GetCreationAsync(const char* apContentId, Fn_t a
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x1425c43d0  bsplatform/BSCreationClubManager.cpp:235
+namespace BSPlatform
+{
+struct BSCreationClubManager
+{
+    char pad0[0x8];
+    __int64 pAccountManager; // +0x8
+};
+}
+
+namespace BSPlatform
+{
+struct BSBethesdaPlatform
+{
+    char pad0[0xA];
+    unsigned char bInitialized; // +0xA
+};
+}
+
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
 __int64 BSPlatform_BSCreationClubManager_PurchaseCreationAsync(__int64, __int64, std::function<void(BSPlatform::BNetResult, unsigned __int64)> aCallback);
 void BSPlatform_BSBethesdaPlatform_FlushRequest(__int64, __int64);
@@ -188,9 +206,9 @@ int BSPlatform_BSCreationClubManager_PurchaseCreation(__int64 self, __int64 arCr
 {
     BSPlatform::BNetResult eresult = BSPlatform::BNET_UNKNOWN_ERROR;
     __int64 parent = *(__int64*)self;
-    if (parent != 0 && *(unsigned char*)(parent + 0xa) != 0)
+    if (parent != 0 && reinterpret_cast<BSPlatform::BSBethesdaPlatform*>(parent)->bInitialized != 0)
     {
-        __int64 acct = *(__int64*)(self + 8);
+        __int64 acct = reinterpret_cast<BSPlatform::BSCreationClubManager*>(self)->pAccountManager;
         if (acct != 0 && BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
         {
             unsigned __int64 uirequestId = BSPlatform_BSCreationClubManager_PurchaseCreationAsync(self, arCreation,
@@ -2247,9 +2265,9 @@ int BSPlatform_BSCreationClubManager_UpdateCreation(__int64 self, __int64 arCrea
 {
     BSPlatform::BNetResult eresult = BSPlatform::BNET_UNKNOWN_ERROR;
     __int64 parent = *(__int64*)self;
-    if (parent != 0 && *(unsigned char*)(parent + 0xa) != 0)
+    if (parent != 0 && reinterpret_cast<BSPlatform::BSBethesdaPlatform*>(parent)->bInitialized != 0)
     {
-        __int64 acct = *(__int64*)(self + 8);
+        __int64 acct = reinterpret_cast<BSPlatform::BSCreationClubManager*>(self)->pAccountManager;
         if (acct != 0 && BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
         {
             unsigned __int64 uirequestId = BSPlatform_BSCreationClubManager_UpdateCreationAsync(self, arCreation,
@@ -2275,9 +2293,9 @@ int BSPlatform_BSCreationClubManager_DeleteCreation(__int64 self, __int64 apCont
 {
     BSPlatform::BNetResult eresult = BSPlatform::BNET_UNKNOWN_ERROR;
     __int64 parent = *(__int64*)self;
-    if (parent != 0 && *(unsigned char*)(parent + 0xa) != 0)
+    if (parent != 0 && reinterpret_cast<BSPlatform::BSBethesdaPlatform*>(parent)->bInitialized != 0)
     {
-        __int64 acct = *(__int64*)(self + 8);
+        __int64 acct = reinterpret_cast<BSPlatform::BSCreationClubManager*>(self)->pAccountManager;
         if (acct != 0 && BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
         {
             unsigned __int64 uirequestId = BSPlatform_BSCreationClubManager_DeleteCreationAsync(self, apContentId,

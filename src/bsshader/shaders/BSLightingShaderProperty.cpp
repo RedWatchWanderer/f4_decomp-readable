@@ -853,7 +853,7 @@ extern uint32_t NiColor_WHITE_b;
 
 void BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
 {
-    const uint64_t plightMat = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t plightMat = reinterpret_cast<const uint64_t&>(reinterpret_cast<BSLightingShaderProperty*>(self)->pMaterial);
     const uint8_t value211 = *reinterpret_cast<const uint8_t*>(self + 0x30);
     if (!((value211 & 1) > 0)) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(plightMat + 0x60);
@@ -874,7 +874,7 @@ void BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
             }
         }
     }
-    const uint64_t value941 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    const uint64_t value941 = reinterpret_cast<BSLightingShaderProperty*>(self)->ulFlags;
     if (!((value941 & 0x8000) > 0)) {
         if (!((static_cast<uint8_t>(value941) & 4) > 0)) {
             *reinterpret_cast<uint32_t*>(plightMat + 0x84) = 0;

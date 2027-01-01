@@ -485,6 +485,15 @@ void BSBizIntEventManager::BSPlatform_BSBizIntEventManager_HandleClientTrackingE
 
 // @f4 0x1425b10b0  bsplatform/BSBizIntHelpers.cpp:416
 namespace ns_BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn {
+namespace BSPlatform
+{
+struct BSBizIntEventManager
+{
+    char pad0[0x84];
+    uint8_t bDidInitialDauEvent; // +0x84
+};
+}
+
 uint64_t GenerateUuid(uint64_t, uint32_t);
 uint64_t GetPersistentUuid(uint64_t);
 uint64_t LogClientEventToBNet_InternalEventType_BSPlatform(uint32_t, uint64_t, uint64_t);
@@ -494,14 +503,15 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uin
 
 void BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn(uint64_t self)
 {
-    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x84);
+    BSPlatform::BSBizIntEventManager* pThis = reinterpret_cast<BSPlatform::BSBizIntEventManager*>(self);
+    const uint8_t value61 = pThis->bDidInitialDauEvent;
     if (value61 != 0) {
-        *reinterpret_cast<uint8_t*>(self + 0x84) = 0;
+        pThis->bDidInitialDauEvent = 0;
         BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self, reinterpret_cast<uintptr_t>(""), 0);
         BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self + 0x38, reinterpret_cast<uintptr_t>(""), 0);
         BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x70, reinterpret_cast<uintptr_t>(""), 0);
     }
-    *reinterpret_cast<uint8_t*>(self + 0x84) = 1;
+    pThis->bDidInitialDauEvent = 1;
     GenerateUuid(self, 0);
     GetPersistentUuid(self + 0x38);
     LogClientEventToBNet_InternalEventType_BSPlatform(0, self, reinterpret_cast<uintptr_t>("BI Event: BSG DAU (BNET Initialize)"));

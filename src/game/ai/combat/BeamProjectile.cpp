@@ -59,6 +59,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "types/ProjectileLaunchData.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1396,11 +1397,13 @@ uint64_t BGSObjectInstance_ctor(uint64_t, uint64_t);
 
 uint64_t ProjectileLaunchData_ctor_BeamProjectile(uint64_t self, uint64_t arg2)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(self) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
+    ProjectileLaunchData* pOther = reinterpret_cast<ProjectileLaunchData*>(arg2);
+    ProjectileLaunchData* pThis = reinterpret_cast<ProjectileLaunchData*>(self);
+    const uint32_t value1 = reinterpret_cast<const uint32_t&>(pOther->Origin.x);
+    reinterpret_cast<uint32_t&>(pThis->Origin.x) = value1;
+    const uint32_t value3 = reinterpret_cast<const uint32_t&>(pOther->Origin.y);
     *reinterpret_cast<uint32_t*>((self + 0x30) - 0x2c) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
+    const uint32_t value5 = reinterpret_cast<const uint32_t&>(pOther->Origin.z);
     *reinterpret_cast<uint32_t*>((self + 0x30) - 0x28) = value5;
     const uint32_t value7 = *reinterpret_cast<const uint32_t*>((arg2 + 0x30) - 0x24);
     *reinterpret_cast<uint32_t*>((self + 0x30) - 0x24) = value7;
@@ -1415,58 +1418,58 @@ uint64_t ProjectileLaunchData_ctor_BeamProjectile(uint64_t self, uint64_t arg2)
     const uint64_t value17 = *reinterpret_cast<const uint64_t*>((arg2 + 0x30) - 0x8);
     *reinterpret_cast<uint64_t*>((self + 0x30) - 0x8) = value17;
     BGSObjectInstance_ctor((self + 0x30), (arg2 + 0x30));
-    const uint64_t value20 = *reinterpret_cast<const uint64_t*>(arg2 + 0x40);
-    *reinterpret_cast<uint64_t*>(self + 0x40) = value20;
-    const uint32_t value22 = *reinterpret_cast<const uint32_t*>(arg2 + 0x48);
-    *reinterpret_cast<uint32_t*>(self + 0x48) = value22;
-    const uint32_t value24 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4c);
-    *reinterpret_cast<uint32_t*>(self + 0x4c) = value24;
-    const uint32_t value26 = *reinterpret_cast<const uint32_t*>(arg2 + 0x50);
-    *reinterpret_cast<uint32_t*>(self + 0x50) = value26;
-    const uint32_t value28 = *reinterpret_cast<const uint32_t*>(arg2 + 0x54);
-    *reinterpret_cast<uint32_t*>(self + 0x54) = value28;
-    const uint64_t value30 = *reinterpret_cast<const uint64_t*>(arg2 + 0x58);
-    *reinterpret_cast<uint64_t*>(self + 0x58) = value30;
-    const uint64_t value32 = *reinterpret_cast<const uint64_t*>(arg2 + 0x60);
-    *reinterpret_cast<uint64_t*>(self + 0x60) = value32;
-    const uint64_t value34 = *reinterpret_cast<const uint64_t*>(arg2 + 0x68);
-    *reinterpret_cast<uint64_t*>(self + 0x68) = value34;
+    const uint64_t value20 = reinterpret_cast<const uint64_t&>(pOther->pFromAmmo);
+    reinterpret_cast<uint64_t&>(pThis->pFromAmmo) = value20;
+    const uint32_t value22 = reinterpret_cast<const uint32_t&>(pOther->EquipIndex);
+    reinterpret_cast<uint32_t&>(pThis->EquipIndex) = value22;
+    const uint32_t value24 = reinterpret_cast<const uint32_t&>(pOther->fZAngle);
+    reinterpret_cast<uint32_t&>(pThis->fZAngle) = value24;
+    const uint32_t value26 = reinterpret_cast<const uint32_t&>(pOther->fXAngle);
+    reinterpret_cast<uint32_t&>(pThis->fXAngle) = value26;
+    const uint32_t value28 = reinterpret_cast<const uint32_t&>(pOther->fYAngle);
+    reinterpret_cast<uint32_t&>(pThis->fYAngle) = value28;
+    const uint64_t value30 = reinterpret_cast<const uint64_t&>(pOther->pHomingTarget);
+    reinterpret_cast<uint64_t&>(pThis->pHomingTarget) = value30;
+    const uint64_t value32 = reinterpret_cast<const uint64_t&>(pOther->pParentCell);
+    reinterpret_cast<uint64_t&>(pThis->pParentCell) = value32;
+    const uint64_t value34 = reinterpret_cast<const uint64_t&>(pOther->pSpell);
+    reinterpret_cast<uint64_t&>(pThis->pSpell) = value34;
     const uint32_t value36 = *reinterpret_cast<const uint32_t*>(arg2 + 0x70);
     *reinterpret_cast<uint32_t*>(self + 0x70) = value36;
-    const uint64_t value38 = *reinterpret_cast<const uint64_t*>(arg2 + 0x78);
-    *reinterpret_cast<uint64_t*>(self + 0x78) = value38;
-    const uint32_t value40 = *reinterpret_cast<const uint32_t*>(arg2 + 0x80);
-    *reinterpret_cast<uint32_t*>(self + 0x80) = value40;
-    const uint32_t value42 = *reinterpret_cast<const uint32_t*>(arg2 + 0x84);
-    *reinterpret_cast<uint32_t*>(self + 0x84) = value42;
-    const uint32_t value44 = *reinterpret_cast<const uint32_t*>(arg2 + 0x88);
-    *reinterpret_cast<uint32_t*>(self + 0x88) = value44;
-    const uint32_t value46 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8c);
-    *reinterpret_cast<uint32_t*>(self + 0x8c) = value46;
+    const uint64_t value38 = reinterpret_cast<const uint64_t&>(pOther->pPoison);
+    reinterpret_cast<uint64_t&>(pThis->pPoison) = value38;
+    const uint32_t value40 = pOther->iArea;
+    reinterpret_cast<uint32_t&>(pThis->iArea) = value40;
+    const uint32_t value42 = reinterpret_cast<const uint32_t&>(pOther->fPower);
+    reinterpret_cast<uint32_t&>(pThis->fPower) = value42;
+    const uint32_t value44 = reinterpret_cast<const uint32_t&>(pOther->fScale);
+    reinterpret_cast<uint32_t&>(pThis->fScale) = value44;
+    const uint32_t value46 = reinterpret_cast<const uint32_t&>(pOther->fConeOfFireRadiusMult);
+    reinterpret_cast<uint32_t&>(pThis->fConeOfFireRadiusMult) = value46;
     const uint32_t value48 = *reinterpret_cast<const uint32_t*>(arg2 + 0x90);
     *reinterpret_cast<uint32_t*>(self + 0x90) = value48;
-    const uint8_t value50 = *reinterpret_cast<const uint8_t*>(arg2 + 0x94);
-    *reinterpret_cast<uint8_t*>(self + 0x94) = static_cast<uint8_t>(static_cast<uint32_t>(value50));
-    const uint8_t value52 = *reinterpret_cast<const uint8_t*>(arg2 + 0x95);
-    *reinterpret_cast<uint8_t*>(self + 0x95) = static_cast<uint8_t>(static_cast<uint32_t>(value52));
-    const uint8_t value54 = *reinterpret_cast<const uint8_t*>(arg2 + 0x96);
-    *reinterpret_cast<uint8_t*>(self + 0x96) = static_cast<uint8_t>(static_cast<uint32_t>(value54));
-    const uint8_t value56 = *reinterpret_cast<const uint8_t*>(arg2 + 0x97);
-    *reinterpret_cast<uint8_t*>(self + 0x97) = static_cast<uint8_t>(static_cast<uint32_t>(value56));
-    const uint8_t value58 = *reinterpret_cast<const uint8_t*>(arg2 + 0x98);
-    *reinterpret_cast<uint8_t*>(self + 0x98) = static_cast<uint8_t>(static_cast<uint32_t>(value58));
-    const uint8_t value60 = *reinterpret_cast<const uint8_t*>(arg2 + 0x99);
-    *reinterpret_cast<uint8_t*>(self + 0x99) = static_cast<uint8_t>(static_cast<uint32_t>(value60));
-    const uint8_t value62 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9a);
-    *reinterpret_cast<uint8_t*>(self + 0x9a) = static_cast<uint8_t>(static_cast<uint32_t>(value62));
-    const uint8_t value64 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9b);
-    *reinterpret_cast<uint8_t*>(self + 0x9b) = static_cast<uint8_t>(static_cast<uint32_t>(value64));
-    const uint8_t value66 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9c);
-    *reinterpret_cast<uint8_t*>(self + 0x9c) = static_cast<uint8_t>(static_cast<uint32_t>(value66));
-    const uint8_t value68 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9d);
-    *reinterpret_cast<uint8_t*>(self + 0x9d) = static_cast<uint8_t>(static_cast<uint32_t>(value68));
-    const uint8_t value70 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9e);
-    *reinterpret_cast<uint8_t*>(self + 0x9e) = static_cast<uint8_t>(static_cast<uint32_t>(value70));
+    const uint8_t value50 = pOther->bAlwaysHit;
+    reinterpret_cast<uint8_t&>(pThis->bAlwaysHit) = static_cast<uint8_t>(static_cast<uint32_t>(value50));
+    const uint8_t value52 = pOther->bNoDamageOutsideCombat;
+    reinterpret_cast<uint8_t&>(pThis->bNoDamageOutsideCombat) = static_cast<uint8_t>(static_cast<uint32_t>(value52));
+    const uint8_t value54 = pOther->bAutoAim;
+    reinterpret_cast<uint8_t&>(pThis->bAutoAim) = static_cast<uint8_t>(static_cast<uint32_t>(value54));
+    const uint8_t value56 = pOther->bUseOrigin;
+    reinterpret_cast<uint8_t&>(pThis->bUseOrigin) = static_cast<uint8_t>(static_cast<uint32_t>(value56));
+    const uint8_t value58 = pOther->bDeferInitialization;
+    reinterpret_cast<uint8_t&>(pThis->bDeferInitialization) = static_cast<uint8_t>(static_cast<uint32_t>(value58));
+    const uint8_t value60 = pOther->bTracer;
+    reinterpret_cast<uint8_t&>(pThis->bTracer) = static_cast<uint8_t>(static_cast<uint32_t>(value60));
+    const uint8_t value62 = pOther->bForceConeOfFire;
+    reinterpret_cast<uint8_t&>(pThis->bForceConeOfFire) = static_cast<uint8_t>(static_cast<uint32_t>(value62));
+    const uint8_t value64 = pOther->bIntentionalMiss;
+    reinterpret_cast<uint8_t&>(pThis->bIntentionalMiss) = static_cast<uint8_t>(static_cast<uint32_t>(value64));
+    const uint8_t value66 = pOther->bAllow3D;
+    reinterpret_cast<uint8_t&>(pThis->bAllow3D) = static_cast<uint8_t>(static_cast<uint32_t>(value66));
+    const uint8_t value68 = pOther->bPenetrates;
+    reinterpret_cast<uint8_t&>(pThis->bPenetrates) = static_cast<uint8_t>(static_cast<uint32_t>(value68));
+    const uint8_t value70 = pOther->bIgnoreNearCollisions;
+    reinterpret_cast<uint8_t&>(pThis->bIgnoreNearCollisions) = static_cast<uint8_t>(static_cast<uint32_t>(value70));
     return self;
 }
 

@@ -102,7 +102,7 @@ extern unsigned char BSPathingSearchRayCast_vftable[];
 uint64_t BSPathingSearchRayCast_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSPathingSearchRayCast_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BSPathingSearchRayCast*>(self)->spRequest);
     if (value2 == 0) {
         const uint64_t callResult1 = BSPathingLocation_dtor(self + 0x38);
         return BSPathingLocation_dtor(self + 0x8);
@@ -130,12 +130,12 @@ unsigned char* bhkPickData_ctor_BGSProcedureRange(void* storage);
 void** BSPathingLocation_GetCell(void* component);
 
 // src: REASONED resolves the source instance and initializes its companion configuration.
-bool InitializeCompanionConfiguration(unsigned char* owner) {
-    unsigned char* component = *reinterpret_cast<unsigned char**>(owner + 0x68);
+bool InitializeCompanionConfiguration(BSPathingSearchRayCast* owner) {
+    unsigned char* component = reinterpret_cast<unsigned char*&>(owner->spRequest);
     void* source = *BSPathingLocation_GetCell(component + 0x10);
     auto methods = *static_cast<ResolveInstanceMethod**>(source);
     void* instance = reinterpret_cast<BSPathingCell*>(source)->GetBhkWorld();
-    *reinterpret_cast<void**>(owner + 0x98) = instance;
+    reinterpret_cast<void*&>(owner->pHavokWorld) = instance;
     if (!instance) {
         return false;
     }
@@ -144,7 +144,7 @@ bool InitializeCompanionConfiguration(unsigned char* owner) {
     }
     void* storage = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xE0, 16, true);
     unsigned char* configuration = storage ? bhkPickData_ctor_BGSProcedureRange(storage) : nullptr;
-    *reinterpret_cast<unsigned char**>(owner + 0xA0) = configuration;
+    reinterpret_cast<unsigned char*&>(owner->pPickData) = configuration;
     *reinterpret_cast<uint32_t*>(configuration + 0x0C) = 0x6002A;
     return true;
 }

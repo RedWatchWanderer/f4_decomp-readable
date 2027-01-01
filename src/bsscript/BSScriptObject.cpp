@@ -857,6 +857,15 @@ void BSScript::Object::Construct()
 
 // @f4 0x1426ed5a0  bsscript/BSScriptObject.cpp:679
 namespace ns_BSScript_Object_Reset {
+namespace BSScript
+{
+struct Object
+{
+    char pad0[0x8];
+    uint64_t pType; // +0x8
+};
+}
+
 uint64_t BSScript_ObjectTypeInfo_GetVariableCount(uint64_t);
 void BSScript_Variable_Cleanup(uint64_t);
 void BSScript_Object_Construct(uint64_t);
@@ -869,7 +878,7 @@ void BSScript_Object_Reset(uint32_t *self,unsigned int auiRemainingPropsToInit)
   uint64_t value3;
 
   if ((*self & 1) != 0) {
-    variableCount = (uint32_t)(BSScript_ObjectTypeInfo_GetVariableCount(*(uint64_t *)(self + 2)));
+    variableCount = (uint32_t)(BSScript_ObjectTypeInfo_GetVariableCount(reinterpret_cast<BSScript::Object*>(self)->pType));
     if (variableCount != 0) {
       value3 = (uint64_t)variableCount;
       value2 = self + 0xc;
@@ -987,6 +996,15 @@ int BSScript_Object_CountRefsToRef(Walker* self, void* auiRef, void* arCountedRe
 
 // @f4 0x1426ed720  bsscript/BSScriptObject.cpp:723
 namespace ns_BSScript_Object_ClearCircularRefsToSelf {
+namespace BSScript
+{
+struct Object
+{
+    char pad0[0x8];
+    uint64_t pType; // +0x8
+};
+}
+
 uint64_t BSScript_ObjectTypeInfo_GetVariableCount(uint64_t);
 uint64_t BSScript_Variable_ClearIfRefTo(uint64_t, uint64_t);
 
@@ -996,7 +1014,7 @@ void BSScript_Object_ClearCircularRefsToSelf(uint64_t self)
     if ((value61 & 1) == 0) {
         return;
     } else {
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint64_t value141 = reinterpret_cast<BSScript::Object*>(self)->pType;
         const uint64_t callResult181 = BSScript_ObjectTypeInfo_GetVariableCount(value141);
         if (static_cast<uint32_t>(callResult181) == 0) {
             return;

@@ -113,6 +113,7 @@ void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(uint8_t
 
 void BSRenderPass_dtor(uint8_t* self)
 {
+    fields::BSRenderPass* pThis = reinterpret_cast<fields::BSRenderPass*>(self);
     uint64_t v0;
     uint64_t v1;
     uint64_t t2;
@@ -131,12 +132,12 @@ void BSRenderPass_dtor(uint8_t* self)
     } else {
         v0 = (uint64_t)0;
     }
-    uint64_t t1 = *(uint64_t*)(self);
+    uint64_t t1 = reinterpret_cast<uint64_t&>(pThis->pCommandBuffer);
     *(uint64_t *)&((fields::BSRenderPass *)self)->ppSceneLights = (uint64_t)0;
     ((fields::BSRenderPass *)self)->ucExtraParam = (uint8_t)0x0;
     if (t1 != (uint64_t)0) {
         BSGraphics_Renderer_CleanupCommandBuffer(BSGraphics_gRenderer, (uint8_t*)t1);
-        t2 = *(uint64_t*)(self);
+        t2 = reinterpret_cast<uint64_t&>(pThis->pCommandBuffer);
         if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
@@ -146,7 +147,7 @@ void BSRenderPass_dtor(uint8_t* self)
         v1 = v0;
     }
     uint64_t t3 = *(uint64_t *)&((fields::BSRenderPass *)self)->pDebrisInstanceGroupPass_m_pObject;
-    *(uint64_t*)(self) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(pThis->pCommandBuffer) = (uint64_t)0;
     if (t3 != (uint64_t)0) {
         ((NiRefObject *)t3)->DecRefCount();
     }

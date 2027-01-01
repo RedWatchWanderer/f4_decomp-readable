@@ -25,10 +25,22 @@
 
 // @f4 0x1425da080  bsplatform/BSCoreServicesManager.cpp:59
 // src: REASONED initializes selected object fields from the argument and defaults.
+namespace BSPlatform
+{
+struct BSCoreServicesManager
+{
+    uint64_t pParent; // +0x0
+    int iMotdProductId; // +0x8
+    char padC[0x4];
+    uint64_t sCachedMotdMessage_pString; // +0x10
+};
+}
+
 uint8_t* InitializeFieldsFromArgumentAt0And8And10And18(uint8_t* fields, uint64_t apParent) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = apParent;
-    *reinterpret_cast<uint32_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
+    BSPlatform::BSCoreServicesManager* pThis = reinterpret_cast<BSPlatform::BSCoreServicesManager*>(fields);
+    pThis->pParent = apParent;
+    pThis->iMotdProductId = 0;
+    pThis->sCachedMotdMessage_pString = 0;
     *reinterpret_cast<uint32_t*>(fields + 24) = 0;
     return fields;
 }
@@ -81,7 +93,7 @@ void BSPlatform_BSCoreServicesManager_Initialize(ValueHolder *self, uint32_t aiM
 // @f4 0x1425da120  bsplatform/BSCoreServicesManager.cpp:82
 // src: REASONED sets the field to the observed constant.
 void BSPlatform_BSCoreServicesManager_Shutdown(uint32_t* fields) {
-    fields[2] = 0x0;
+    reinterpret_cast<BSPlatform::BSCoreServicesManager*>(fields)->iMotdProductId = 0x0;
 }
 
 // @f4 0x1425da130  bsplatform/BSCoreServicesManager.cpp:90

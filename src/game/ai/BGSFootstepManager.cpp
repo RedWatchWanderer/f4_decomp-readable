@@ -8,6 +8,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "TESForm.h"
 
 // @f4 0x140e8f480  game/ai/BGSFootstepManager.cpp:85
 // The engine's thread-local state word at .tls offset 0x9c0.  src: data in the executable
@@ -84,7 +85,7 @@ extern unsigned char ValidFootstepTags_at_8[];
 
 uint32_t BGSFootstepManager_lambda_c1bcd173_helper_func_cdecl(uint64_t apForm)
 {
-    const uint32_t value41 = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
+    const uint32_t value41 = reinterpret_cast<TESForm*>(apForm)->iFormFlags;
     if ((static_cast<uint8_t>((value41 >> 5)) & 1) == 0) {
         const uint64_t callResult261 = BSFixedString_QLength(apForm + 0x20);
         if (static_cast<uint32_t>(callResult261) != 0) {

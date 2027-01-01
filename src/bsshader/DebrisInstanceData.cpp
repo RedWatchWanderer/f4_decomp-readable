@@ -197,6 +197,19 @@ void NVFlex_DebrisInstanceData_Read(uint64_t self, function* reader)
 
 // @f4 0x1428dc3c0  bsshader/DebrisInstanceData.cpp:66
 namespace ns_NVFlex_DebrisInstanceData_DeleteThis {
+namespace NVFlex
+{
+struct DebrisInstanceData
+{
+    char pad0[0x10];
+    uint64_t m_array_pBuffer; // +0x10
+    char pad18[0x8];
+    unsigned int m_array_iSize; // +0x20
+    char pad24[0x4];
+    uint64_t m_owner; // +0x28
+};
+}
+
 class DebrisInstanceData {
 public:
 
@@ -215,12 +228,13 @@ public:
 
 void NVFlex_DebrisInstanceData_DeleteThis(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    NVFlex::DebrisInstanceData* pThis = reinterpret_cast<NVFlex::DebrisInstanceData*>(self);
+    const uint64_t value61 = pThis->m_owner;
     if (value61 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value);
-        const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint64_t value191 = pThis->m_array_pBuffer;
         if (value191 != 0) {
-            *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
+            pThis->m_array_iSize = 0;
         }
         NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(value61, self);
         const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value));

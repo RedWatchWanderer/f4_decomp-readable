@@ -21,6 +21,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "NiPoint3.h"
 
 // @f4 0x141256350  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATSCameraState_lambda_3917b636_operator_call {
@@ -180,9 +181,10 @@ void VATSCameraState_End(VATSCameraState* apThis)
 // @f4 0x1412571b0  game/ai/camera/VATSCameraState.cpp:209
 // src: PDB 1.10.155 name VATSCameraState::GetTranslation; description (ours): copies the observed fields in order.
 void VATSCameraState_GetTranslation(const uint32_t* src, uint32_t* arTranslation) {
-    arTranslation[0] = src[15];
-    arTranslation[1] = src[16];
-    arTranslation[2] = src[17];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arTranslation);
+    reinterpret_cast<uint32_t&>(pNiPoint3->x) = src[15];
+    reinterpret_cast<uint32_t&>(pNiPoint3->y) = src[16];
+    reinterpret_cast<uint32_t&>(pNiPoint3->z) = src[17];
 }
 
 // @f4 0x1412571d0  game/ai/camera/VATSCameraState.cpp:218
@@ -201,10 +203,19 @@ void VATSCameraState_SetCameraRotation(VATSCameraState_SetCameraRotation_Param* 
 
 // @f4 0x1412571f0  game/ai/camera/VATSCameraState.cpp:225
 // src: PDB 1.10.155 name VATSCameraState::SetCameraTranslation; description (ours): copies the observed fields in order.
+struct VATSCameraState
+{
+    char pad0[0x3C];
+    uint32_t VATSTranslation_x; // +0x3C
+    uint32_t VATSTranslation_y; // +0x40
+    uint32_t VATSTranslation_z; // +0x44
+};
+
 void VATSCameraState_SetCameraTranslation(uint32_t* dest, const uint32_t* arTranslation) {
-    dest[15] = arTranslation[0];
-    dest[16] = arTranslation[1];
-    dest[17] = arTranslation[2];
+    VATSCameraState* pThis = reinterpret_cast<VATSCameraState*>(dest);
+    pThis->VATSTranslation_x = arTranslation[0];
+    pThis->VATSTranslation_y = arTranslation[1];
+    pThis->VATSTranslation_z = arTranslation[2];
 }
 
 // @f4 0x141257210  game/ai/AIProcess.h:1380

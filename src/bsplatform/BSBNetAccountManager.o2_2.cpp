@@ -19,11 +19,24 @@
 
 // @f4 0x1425b2790  bsplatform/BSBNetAccountManager.cpp:47
 // src: REASONED initializes selected object fields from the argument and defaults.
+namespace BSPlatform
+{
+struct BSBNetAccountManager
+{
+    uint64_t pParent; // +0x0
+    int iEntitlementsProductId; // +0x8
+    char padC[0x4];
+    uint64_t upUser_m_ptr; // +0x10
+    uint64_t upUser_m_deleter; // +0x18
+};
+}
+
 uint8_t* InitializeFieldsFromArgumentAt0And8And10And18(uint8_t* fields, uint64_t apParent) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = apParent;
-    *reinterpret_cast<uint32_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
+    BSPlatform::BSBNetAccountManager* pThis = reinterpret_cast<BSPlatform::BSBNetAccountManager*>(fields);
+    pThis->pParent = apParent;
+    pThis->iEntitlementsProductId = 0;
+    pThis->upUser_m_ptr = 0;
+    pThis->upUser_m_deleter = 0;
     return fields;
 }
 

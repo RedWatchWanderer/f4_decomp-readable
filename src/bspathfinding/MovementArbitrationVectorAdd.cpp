@@ -5,11 +5,17 @@
 #include "BSTArray.h"
 
 // @f4 0x14256a2e0  bspathfinding/MovementArbitrationVectorAdd.cpp:24
+struct MovementArbitrationVectorAdd
+{
+    char pad0[0x8];
+    unsigned int uiRefCount; // +0x8
+};
+
 extern void* MovementArbitrationVectorAdd_vftable[];
 
 void** MovementArbitrationVectorAdd_ctor(void** apThis)
 {
-	*reinterpret_cast<unsigned int*>(apThis + 1) = 0;
+	reinterpret_cast<MovementArbitrationVectorAdd*>(apThis)->uiRefCount = 0;
 	*apThis = MovementArbitrationVectorAdd_vftable;
 	return apThis;
 }

@@ -131,9 +131,10 @@ void FreeCameraState::GetRotation(void* arRotation)
 // @f4 0x1412455a0  game/ai/camera/FreeCameraState.cpp:207
 // src: PDB 1.10.155 name FreeCameraState::GetTranslation; description (ours): copies the observed fields in order.
 void FreeCameraState_GetTranslation(const uint32_t* src, uint32_t* arTranslation) {
-    arTranslation[0] = src[10];
-    arTranslation[1] = src[11];
-    arTranslation[2] = src[12];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arTranslation);
+    reinterpret_cast<uint32_t&>(pNiPoint3->x) = src[10];
+    reinterpret_cast<uint32_t&>(pNiPoint3->y) = src[11];
+    reinterpret_cast<uint32_t&>(pNiPoint3->z) = src[12];
 }
 
 // @f4 0x1412455c0  game/ai/camera/FreeCameraState.cpp:195

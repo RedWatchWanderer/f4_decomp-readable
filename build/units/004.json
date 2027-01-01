@@ -568,7 +568,7 @@
 },
 {
 "address":"0x140e92430",
-"symbol":"?CachedValues_SetCachedActorValue@@YAXPEADPEBDM@Z",
+"symbol":"?CachedValues_SetCachedActorValue@@YAXPEADPEBUActorValueInfo@@M@Z",
 "size":28
 },
 {
@@ -163669,7 +163669,7 @@
 },
 {
 "address":"0x141007760",
-"symbol":"?CombatCoverData_QLeftEdgeOpen@@YAHPEAX@Z",
+"symbol":"?CombatCoverData_QLeftEdgeOpen@@YAHPEAUCombatCoverData@@@Z",
 "size":8
 },
 {

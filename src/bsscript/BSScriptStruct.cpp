@@ -329,12 +329,30 @@ void BSScript_Struct_DestructVariables(Struct* self)
 }   // namespace ns_BSScript_Struct_DestructVariables
 
 // @f4 0x14271c670  bsscript/BSScriptStruct.cpp:361
+namespace BSScript
+{
+struct StructTypeInfo
+{
+    char pad0[0x30];
+    unsigned int VariablesA_iSize; // +0x30
+};
+}
+
+namespace BSScript
+{
+struct Struct
+{
+    char pad0[0x10];
+    uint64_t pType; // +0x10
+};
+}
+
 uint64_t BSScript_Variable_ClearIfRefTo(uint64_t, uint64_t);
 
 void BSScript_Struct_ClearCircularRefsToSelf(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint32_t value131 = *reinterpret_cast<const uint32_t*>(value61 + 0x30);
+    const uint64_t value61 = reinterpret_cast<BSScript::Struct*>(self)->pType;
+    const uint32_t value131 = reinterpret_cast<BSScript::StructTypeInfo*>(value61)->VariablesA_iSize;
     if (value131 == 0) {
         return;
     } else {

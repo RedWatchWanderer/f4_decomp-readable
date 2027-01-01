@@ -74,6 +74,14 @@ void IronSightsState_Begin()
 }
 
 // @f4 0x141248650  game/ai/camera/IronSightsState.cpp:56
+struct NiQuaternion
+{
+    uint32_t m_fW; // +0x0
+    uint32_t m_fX; // +0x4
+    uint32_t m_fY; // +0x8
+    uint32_t m_fZ; // +0xC
+};
+
 struct NiMatrix33
 {
     float m[3][3];
@@ -112,10 +120,11 @@ void IronSightsState_GetRotation(Node* node, NiMatrix33* arRotation)
     }
 
     uint32_t* dst = (uint32_t*)arRotation;
-    dst[0] = NiQuaternion_IDENTITY;
-    dst[1] = NiQuaternion_IDENTITY_m_fX;
-    dst[2] = NiQuaternion_IDENTITY_m_fY;
-    dst[3] = NiQuaternion_IDENTITY_m_fZ;
+    NiQuaternion* pNiQuaternion = reinterpret_cast<NiQuaternion*>(dst);
+    pNiQuaternion->m_fW = NiQuaternion_IDENTITY;
+    pNiQuaternion->m_fX = NiQuaternion_IDENTITY_m_fX;
+    pNiQuaternion->m_fY = NiQuaternion_IDENTITY_m_fY;
+    pNiQuaternion->m_fZ = NiQuaternion_IDENTITY_m_fZ;
 }
 
 // @f4 0x1412486a0  game/ai/camera/IronSightsState.cpp:67

@@ -16,6 +16,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
+#include "types/PlayerRegionState.h"
 
 // @f4 0x140f01870  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerRegionState_lambda_3917b636_operator_call {
@@ -78,7 +79,7 @@ uint64_t PlayerRegionState_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(PlayerRegionState_vftable_BGSHotloadCompletedEvent);
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     BSTEventSource_BGSHotloadCompletedEvent_UnregisterSink(value3, self + 0x8);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x70);
+    const uint64_t value5 = reinterpret_cast<const uint64_t&>(reinterpret_cast<PlayerRegionState*>(self)->pSource);
     if (value5 == 0) {
         const uint64_t callResult2 = PlayerRegionState_Data_dtor(self + 0x18);
         BSTSingletonSDMBase_pinstanceS_PlayerRegionState = 0;

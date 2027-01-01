@@ -286,9 +286,10 @@ void ThirdPersonState_GetRotation(const uint32_t* src, uint32_t* arRotation) {
 // @f4 0x141251ce0  game/ai/camera/ThirdPersonState.cpp:983
 // src: PDB 1.10.155 name ThirdPersonState::GetTranslation; description (ours): copies the observed fields in order.
 void ThirdPersonState_GetTranslation(const uint32_t* src, uint32_t* arTranslation) {
-    arTranslation[0] = src[18];
-    arTranslation[1] = src[19];
-    arTranslation[2] = src[20];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arTranslation);
+    reinterpret_cast<uint32_t&>(pNiPoint3->x) = src[18];
+    reinterpret_cast<uint32_t&>(pNiPoint3->y) = src[19];
+    reinterpret_cast<uint32_t&>(pNiPoint3->z) = src[20];
 }
 
 // @f4 0x141251d00  game/ai/camera/ThirdPersonState.cpp:991
@@ -558,9 +559,10 @@ struct Record { unsigned char unknown[0x90]; unsigned RootOffset[3]; };
 
 void ThirdPersonState_GetRootOffset(const Record* record, unsigned* arOffset)
 {
-    arOffset[0] = record->RootOffset[0];
-    arOffset[1] = record->RootOffset[1];
-    arOffset[2] = record->RootOffset[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arOffset);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = record->RootOffset[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = record->RootOffset[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = record->RootOffset[2];
 }
 
 // @f4 0x1412520c0  game/ai/camera/ThirdPersonState.cpp:228
@@ -1283,16 +1285,17 @@ uint64_t BGSLoadGameBuffer_LoadStringA_BSFixedString(uint64_t, uint64_t);
 
 void ThirdPersonState_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
+    fields::ThirdPersonState* pThis = reinterpret_cast<fields::ThirdPersonState*>(self);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x60, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x60);
-    *reinterpret_cast<uint32_t*>(self + 0x6c) = value2;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x64);
-    *reinterpret_cast<uint32_t*>(self + 0x70) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0x68);
-    *reinterpret_cast<uint32_t*>(self + 0x74) = value6;
+    const uint32_t value2 = reinterpret_cast<const uint32_t&>(pThis->TargetShoulderOffset_x);
+    reinterpret_cast<uint32_t&>(pThis->CurrentShoulderOffset_x) = value2;
+    const uint32_t value4 = reinterpret_cast<const uint32_t&>(pThis->TargetShoulderOffset_y);
+    reinterpret_cast<uint32_t&>(pThis->CurrentShoulderOffset_y) = value4;
+    const uint32_t value6 = reinterpret_cast<const uint32_t&>(pThis->TargetShoulderOffset_z);
+    reinterpret_cast<uint32_t&>(pThis->CurrentShoulderOffset_z) = value6;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xe8, 4, 4);
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(self + 0xe8);
-    *reinterpret_cast<uint32_t*>(self + 0xec) = value9;
+    const uint32_t value9 = reinterpret_cast<const uint32_t&>(pThis->fTargetZoomOffset);
+    reinterpret_cast<uint32_t&>(pThis->fCurrentZoomOffset) = value9;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xc0, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x4), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x128, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xfc, 4, 4);

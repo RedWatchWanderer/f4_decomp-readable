@@ -2273,6 +2273,18 @@ void BackgroundQuery::BSPrecomputedVisibility_BackgroundQuery_PrepareForQuery_Um
 // @f4 0x1427b2e20  bsshader/visibility/BSPrecomputedVisibility.cpp:932
 namespace ns_BSPrecomputedVisibility_BackgroundShadowQuery_PrepareForQuery_Umbra_Tome {
 // src: PC_PDB_2019 0x1427b2e20 (declaration types; members are read and written at byte offsets)
+namespace BSPrecomputedVisibility
+{
+struct BackgroundShadowQuery
+{
+    char pad0[0x19000];
+    uint64_t pShadowCuller; // +0x19000
+    char pad19008[0x20];
+    uint64_t pStaticCasterBuffer; // +0x19028
+    int ObjectCount; // +0x19030
+};
+}
+
 
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MemoryManager_Instance_uiinitFence[];
@@ -2286,27 +2298,28 @@ void Umbra_Query_init_Tome();
 
 void BSPrecomputedVisibility_BackgroundShadowQuery_PrepareForQuery_Umbra_Tome(uint8_t* self, uint8_t* apTome, uint8_t* apShadowCuller)
 {
+    BSPrecomputedVisibility::BackgroundShadowQuery* pThis = reinterpret_cast<BSPrecomputedVisibility::BackgroundShadowQuery*>(self);
     uint64_t l28[4];
     uint8_t* allocate;
     uint64_t r2;
     Umbra_Query_init_Tome();
     int32_t newObjectCount = Umbra_Tome_getObjectCount(apTome);
-    if (newObjectCount > (int32_t)*(uint32_t*)(self + 0x19030)) {
-        if (*(uint64_t*)(self + 0x19028) != (uint64_t)0) {
+    if (newObjectCount > (int32_t)pThis->ObjectCount) {
+        if (pThis->pStaticCasterBuffer != (uint64_t)0) {
             if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)*(uint64_t*)(self + 0x19028), true);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)pThis->pStaticCasterBuffer, true);
         }
         if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
         allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, ((uint64_t)(int64_t)newObjectCount << (uint8_t)0x2), 0x10, true);
-        *(uint64_t*)(self + 0x19028) = (uint64_t)allocate;
+        pThis->pStaticCasterBuffer = (uint64_t)allocate;
         r2 = Umbra_IndexList_ctor_int(((uint8_t*)l28), allocate, (uint32_t)newObjectCount, 0);
         Umbra_IndexList_operator_assign((self + 0x19008), r2);
     }
-    *(uint64_t*)(self + 0x19000) = (uint64_t)apShadowCuller;
+    pThis->pShadowCuller = (uint64_t)apShadowCuller;
     ((uint32_t*)(self + 0x19030))[0] = (uint32_t)newObjectCount;
 }
 }   // namespace ns_BSPrecomputedVisibility_BackgroundShadowQuery_PrepareForQuery_Umbra_Tome
@@ -4022,9 +4035,18 @@ template BSTSet<NiAVObject*>::TableEntry* BSTSet<NiAVObject*>::TableKernel::GetO
 // @f4 0x1427b5770  bsshader/visibility/BSPrecomputedVisibility.h:169
 namespace ns_BSPrecomputedVisibility_CellVisibilityData_GetUmbraTome {
 // Answers the block's secondary link.
+namespace BSPrecomputedVisibility
+{
+struct CellVisibilityData
+{
+    char pad0[0x8];
+    void* pUmbraTome; // +0x8
+};
+}
+
 void* BSPrecomputedVisibility_CellVisibilityData_GetUmbraTome(void** block)
 {
-    return block[1];
+    return reinterpret_cast<BSPrecomputedVisibility::CellVisibilityData*>(block)->pUmbraTome;
 }
 }   // namespace ns_BSPrecomputedVisibility_CellVisibilityData_GetUmbraTome
 
@@ -4153,6 +4175,18 @@ extern "C" void BSPrecomputedVisibility_BackgroundQuery_PopulateObjects(Backgrou
 
 // @f4 0x1427b5a90  bsshader/visibility/BSPrecomputedVisibility.cpp:1013
 namespace ns_BSPrecomputedVisibility_BackgroundQuery_Query {
+namespace BSPrecomputedVisibility
+{
+struct BackgroundQuery
+{
+    char pad0[0x19200];
+    void* pBitMask; // +0x19200
+    void* pOcclusionBuffer; // +0x19208
+    char pad19210[0x4];
+    int JobIndex; // +0x19214
+};
+}
+
 namespace Umbra { class GateStateVector; }
 extern Umbra::GateStateVector* BSPrecomputedVisibility_DoorStateData_pDoors;
 extern uint8_t BSPrecomputedVisibility_bUseCameraBufferZone;
@@ -4169,16 +4203,17 @@ int Umbra_Query_queryPortalVisibility(void* self, int mode, void* state, void* b
 
 void BSPrecomputedVisibility_BackgroundQuery_Query(uint8_t* self)
 {
+    BSPrecomputedVisibility::BackgroundQuery* pThis = reinterpret_cast<BSPrecomputedVisibility::BackgroundQuery*>(self);
     uint8_t visibility[0x80];
     if (BSPrecomputedVisibility_DoorStateData_pDoors) {
         Umbra_Query_setGateStates(self, BSPrecomputedVisibility_DoorStateData_pDoors);
     }
     Umbra_Visibility_ctor(visibility);
-    Umbra_Visibility_setOutputBuffer(visibility, *(void**)(self + 0x19208));
-    Umbra_Visibility_setOutputObjectMask(visibility, *(void**)(self + 0x19200));
+    Umbra_Visibility_setOutputBuffer(visibility, pThis->pOcclusionBuffer);
+    Umbra_Visibility_setOutputObjectMask(visibility, pThis->pBitMask);
     int mode = BSPrecomputedVisibility_bUseCameraBufferZone ? 2 : 0;
     float a = BSPrecomputedVisibility_bUseCameraZShift ? BSPrecomputedVisibility_fPreVisCameraZShift_uValue_str : BSPrecomputedVisibility_fUncertaintyDistance;
-    int result = Umbra_Query_queryPortalVisibility(self, mode, visibility, self + 0x19000, a, BSPrecomputedVisibility_fAccurateOcclusionThreshold, 0, *(uint32_t*)(self + 0x19214), 4, 0);
+    int result = Umbra_Query_queryPortalVisibility(self, mode, visibility, self + 0x19000, a, BSPrecomputedVisibility_fAccurateOcclusionThreshold, 0, pThis->JobIndex, 4, 0);
     *(int*)(self + 0x19210) = result;
 }
 }   // namespace ns_BSPrecomputedVisibility_BackgroundQuery_Query

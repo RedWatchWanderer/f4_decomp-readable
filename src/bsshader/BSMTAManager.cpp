@@ -966,6 +966,21 @@ template BSTArray<ns_BSTArray_BSMTAManager_RegisterObjectTask_BSTArrayHeapAlloca
 
 // @f4 0x142861740
 namespace ns_BSMTAManager_JobData_dtor {
+namespace BSMTAManager
+{
+struct JobData
+{
+    char pad0[0x10];
+    unsigned int RegisterBatchRendererPassA_iSize; // +0x10
+    char pad14[0x4];
+    int64_t RegisterGeometryGroupPassA_pBuffer; // +0x18
+    char pad20[0x8];
+    unsigned int RegisterGeometryGroupPassA_iSize; // +0x28
+    char pad2C[0x4];
+    int64_t FinishedEvent; // +0x30
+};
+}
+
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -973,16 +988,17 @@ extern void BSTArrayHeapAllocator_dtor(uint64_t);
 
 void BSMTAManager_JobData_dtor(int64_t *self)
 {
-  CloseHandle((void *)(self[6]));
-  if (self[3] != 0) {
+  BSMTAManager::JobData* pThis = reinterpret_cast<BSMTAManager::JobData*>(self);
+  CloseHandle((void *)(pThis->FinishedEvent));
+  if (pThis->RegisterGeometryGroupPassA_pBuffer != 0) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 3));
-    *(uint32_t *)(self + 5) = 0;
+    pThis->RegisterGeometryGroupPassA_iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(self + 5));
   BSTArrayHeapAllocator_dtor((uint64_t)(self + 3));
   if (*self != 0) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    pThis->RegisterBatchRendererPassA_iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(self + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));

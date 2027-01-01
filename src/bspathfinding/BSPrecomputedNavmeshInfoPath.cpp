@@ -25,6 +25,15 @@
 
 // @f4 0x142515090  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:34
 namespace ns_BSPrecomputedNavmeshInfoPathMap_ctor {
+struct BSPrecomputedNavmeshInfoPathMap
+{
+    char pad0[0x2C];
+    unsigned int InfoToIndexMap_uiLastFree; // +0x2C
+    char* InfoToIndexMap_pTerminator; // +0x30
+    char pad38[0x8];
+    void* InfoToIndexMap_pTable; // +0x40
+};
+
 extern void* BSTSingletonExplicit_pInstanceS_BSPrecomputedNavmeshInfoPathMap;  // the current instance
 extern char BSTScatterTableKernel_deadbeef_BSNavmeshInfo_uint;   // the default settings
 
@@ -35,14 +44,15 @@ void BSTArrayBase_ctor(void* array);  // the array base's constructor
 // counters; returns the object.
 char* BSPrecomputedNavmeshInfoPathMap_ctor(char* object)
 {
+    BSPrecomputedNavmeshInfoPathMap* pThis = reinterpret_cast<BSPrecomputedNavmeshInfoPathMap*>(object);
     BSTSingletonExplicit_pInstanceS_BSPrecomputedNavmeshInfoPathMap = object;
     BSTArrayHeapAllocator_ctor(object);
     BSTArrayBase_ctor(object + 0x10);
     *reinterpret_cast<uint32_t*>(object + 0x24) = 0;
     *reinterpret_cast<uint32_t*>(object + 0x28) = 0;
-    *reinterpret_cast<uint32_t*>(object + 0x2C) = 0;
-    *reinterpret_cast<char**>(object + 0x30) = &BSTScatterTableKernel_deadbeef_BSNavmeshInfo_uint;
-    *reinterpret_cast<void**>(object + 0x40) = 0;
+    pThis->InfoToIndexMap_uiLastFree = 0;
+    pThis->InfoToIndexMap_pTerminator = &BSTScatterTableKernel_deadbeef_BSNavmeshInfo_uint;
+    pThis->InfoToIndexMap_pTable = 0;
     return object;
 }
 }   // namespace ns_BSPrecomputedNavmeshInfoPathMap_ctor

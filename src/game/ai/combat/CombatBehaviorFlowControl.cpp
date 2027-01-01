@@ -786,7 +786,7 @@ void CombatBehaviorController_AddThreads(uint8_t *, uint8_t *);
 uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t);
 bool BSTArrayBase_SetAllocSize(uint8_t *, uint8_t *, uint32_t, uint32_t, uint32_t);
 
-inline uint32_t acc_8_1(uint8_t *r) { return *(uint32_t *)(r + 8); }
+inline uint32_t acc_8_1(uint8_t *r) { return reinterpret_cast<fields::CombatBehaviorParallel*>(r)->ChildThreadArray_iAllocSize; }
 
 void CombatBehaviorParallel_Enter(uint8_t *self)
 {

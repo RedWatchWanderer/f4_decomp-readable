@@ -751,19 +751,20 @@ uint64_t BSPointerAllocator_Allocate(uint64_t);
 
 uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uint64_t apGeometry, BSShaderProperty*)
 {
+    fields::BSShaderAccumulator* pBSShaderAccumulator = reinterpret_cast<fields::BSShaderAccumulator*>(apAccumulator);
     const uint64_t callResult251 = BSPointerAllocator_Allocate((apAccumulator + 0x28));
     *reinterpret_cast<uint64_t*>(callResult251 + 0x10) = apGeometry;
     *reinterpret_cast<uint64_t*>(callResult251) = 0;
-    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(apAccumulator + 0x20);
+    const uint64_t value411 = reinterpret_cast<const uint64_t&>(pBSShaderAccumulator->m_kItems_m_pkTail);
     *reinterpret_cast<uint64_t*>(callResult251 + 0x8) = value411;
-    const uint64_t value491 = *reinterpret_cast<const uint64_t*>(apAccumulator + 0x20);
+    const uint64_t value491 = reinterpret_cast<const uint64_t&>(pBSShaderAccumulator->m_kItems_m_pkTail);
     if (value491 != 0) {
         *reinterpret_cast<uint64_t*>(value491) = callResult251;
     } else {
-        *reinterpret_cast<uint64_t*>(apAccumulator + 0x18) = callResult251;
+        reinterpret_cast<uint64_t&>(pBSShaderAccumulator->m_kItems_m_pkHead) = callResult251;
     }
     *reinterpret_cast<uint32_t*>(apAccumulator + 0x28) = (*reinterpret_cast<const uint32_t*>(apAccumulator + 0x28) + 1);
-    *reinterpret_cast<uint64_t*>(apAccumulator + 0x20) = callResult251;
+    reinterpret_cast<uint64_t&>(pBSShaderAccumulator->m_kItems_m_pkTail) = callResult251;
     return 1;
 }
 
@@ -788,7 +789,7 @@ bool BSShaderAccumulator_RegisterObject_ScreenSplatter(int64_t apAccumulator,uin
            (*(uint64_t (**)(uint64_t,uint64_t,uint64_t,uint64_t))(*apShaderProp + 0x158))((uint64_t)(apShaderProp), apGeometry, (uint64_t)(*(uint32_t *)&((fields::BSShaderAccumulator *)apAccumulator)->eRenderMode), (uint64_t)(apAccumulator))
   ;
   if ((value2 != nullptr) && (*value2 != 0)) {
-    *(uint32_t *)(apShaderProp + 0xc) = BSShaderManager_St_uiFrameCount;
+    reinterpret_cast<BSShaderProperty*>(apShaderProp)->uiLastAccumTime = BSShaderManager_St_uiFrameCount;
     for (value1 = *value2; value1 != 0; value1 = *(int64_t *)(value1 + 0x38)) {
       if (*(int *)(value1 + 0x48) != -1) {
         BSBatchRenderer_RegisterPassGeometryGroup((uint64_t)(apAccumulator + 200), (uint64_t)(value1), 0xffffffff, (uint64_t)(0));

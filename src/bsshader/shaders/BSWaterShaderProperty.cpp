@@ -918,7 +918,7 @@ public:
 void BSWaterShaderProperty_ClearUnusedMaterialValues(uint64_t self)
 {
     const uint8_t value101 = *reinterpret_cast<const uint8_t*>(self + 0x70);
-    const uint64_t pwaterMat = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t pwaterMat = reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::BSWaterShaderProperty*>(self)->pMaterial);
     if (!((value101 & 0x40) > 0)) {
         const uint64_t value231 = *reinterpret_cast<const uint64_t*>(pwaterMat + 0x38);
         if (value231 != 0) {
@@ -930,7 +930,7 @@ void BSWaterShaderProperty_ClearUnusedMaterialValues(uint64_t self)
             }
         }
     }
-    const uint32_t value521 = *reinterpret_cast<const uint32_t*>(self + 0x70);
+    const uint32_t value521 = reinterpret_cast<fields::BSWaterShaderProperty*>(self)->uiWaterFlags;
     if (!((value521 & 0x1000) > 0)) {
         *reinterpret_cast<uint8_t*>(pwaterMat + 0x160) = 0;
     }
