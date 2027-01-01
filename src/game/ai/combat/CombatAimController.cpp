@@ -2334,9 +2334,7 @@ uint8_t CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex(uint64
 
   calculateFireLocationOffset = CombatProjectileAimController_CalculateFireLocationOffset(apActor, aEquipIndex, arStance, arAimAngles, (uint64_t)arFireLocation);
   ActorUtils_ApplyActorRotation(arActorRotation, (uint64_t)arFireLocation);
-  arFireLocation->x = arActorLocation->x + arFireLocation->x;
-  arFireLocation->y = arActorLocation->y + arFireLocation->y;
-  arFireLocation->z = arActorLocation->z + arFireLocation->z;
+  *arFireLocation += *arActorLocation;
   return calculateFireLocationOffset;
 }
 

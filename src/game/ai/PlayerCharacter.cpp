@@ -3254,6 +3254,7 @@ void PlayerCharacter_GetInventoryEncumbrance(TESObjectREFR* self, float* afCurre
 
 // @f4 0x140e9a720  game/ai/PlayerCharacter.cpp:1294
 namespace ns_PlayerCharacter_GetWaterCell {
+inline float CellToWorldCoord(int aiCell) { return static_cast<float>(aiCell << 12); }
 struct CellPoint {
   float x, y;
   CellPoint(float a, float b) : x(a), y(b) {}
@@ -3302,7 +3303,7 @@ TESObjectCELL *TESObjectREFR::PlayerCharacter_GetWaterCell(float afCheckRadius) 
                 tes->GetWorldSpace())) {
     float px = x, py = y;
     int icellx = cellCoordinate(px), icelly = cellCoordinate(py);
-    CellPoint low(float(icellx * 4096), float(icelly * 4096));
+    CellPoint low(CellToWorldCoord(icellx), CellToWorldCoord(icelly));
     CellPoint span(CELL_WIDTH_FLOAT, CELL_WIDTH_FLOAT);
     CellPoint high = span + low;
     int ixshift = 0;
