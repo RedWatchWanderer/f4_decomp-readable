@@ -1,4 +1,6 @@
 // Functions of game/interface/menus/MultiActivateMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <memory>
@@ -38,6 +40,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x140b7a790  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2835,24 +2838,8 @@ void IMultiActivateUser_UpdatePickRef(IMultiActivateUser* object)
 }   // namespace ns_IMultiActivateUser_UpdatePickRef
 
 // @f4 0x140b7e420  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_MultiActivateUseRolloverEvent {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_BSTEventSink_MultiActivateUseRolloverEvent__ptr {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
-};
-
-void* BSTArray_begin_MultiActivateUseRolloverEvent(BSTArray_BSTEventSink_MultiActivateUseRolloverEvent__ptr* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
-}   // namespace ns_BSTArray_begin_MultiActivateUseRolloverEvent
+class MultiActivateUseRolloverEvent;
+template BSTArrayIterator<BSTEventSink<MultiActivateUseRolloverEvent>*> BSTArray<BSTEventSink<MultiActivateUseRolloverEvent>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140b7e440  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_MultiActivateMenu {
@@ -2927,19 +2914,8 @@ void* BSTArray_begin_BSTSmartPointer(BSTArray* self, void** dst)
 }   // namespace ns_BSTArray_begin_BSTSmartPointer
 
 // @f4 0x140b7e4c0  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_end_MultiActivateUseRolloverEvent(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+class MultiActivateUseRolloverEvent;
+template BSTArrayIterator<BSTEventSink<MultiActivateUseRolloverEvent>*> BSTArray<BSTEventSink<MultiActivateUseRolloverEvent>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140b7e4f0  bscore/BSTArray.inl:308
 // Resolves an element pointer from a small-array handle: writes the address

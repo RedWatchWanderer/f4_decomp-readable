@@ -1,4 +1,5 @@
 // Functions of game/ai/CachedValues in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiObject.h"
@@ -16,6 +17,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "BSTArray.inl"
 
 // @f4 0x140e91cb0  game/ai/CachedValues.cpp:81
 
@@ -822,25 +824,7 @@ void CachedValueDataArray::BSTArray_CachedValueData_BSTArrayHeapAllocator_dtor()
 }   // namespace ns_BSTArray_CachedValueData_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140e928c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CachedValueData_BSTArrayHeapAllocator_Clear {
-struct CachedValueData;  // CachedValueData
-
-// BSTArray<CachedValueData, BSTArrayHeapAllocator>
-struct CachedValueDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CachedValueDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_CachedValueData_BSTArrayHeapAllocator_Clear
+template void BSTArray<CachedValueData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140e92980  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CachedValueData_BSTArrayHeapAllocator_SetSize {

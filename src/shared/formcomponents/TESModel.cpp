@@ -1,4 +1,5 @@
 // Functions of shared/formcomponents/TESModel in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -15,6 +16,7 @@
 #include "shared/FixedString.h"
 #include "TESObjectREFR.h"
 #include "types/TESModel.h"
+#include "BSTArray.inl"
 
 // @f4 0x14015fd20  shared/formcomponents/TESModel.cpp:67
 namespace ns_TESModel_ctor {
@@ -1239,125 +1241,46 @@ uint32_t BSResource_IDArray::Add(const ID& aValue)
 
 // @f4 0x140161ae0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_AddUninitialized {
-struct BSResource_ID;  // BSResource::ID
-class ScrapHeap;
-
-// BSTArray<BSResource::ID, BSScrapArrayAllocator>
-struct BSResource_IDArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ID {
+    uint32_t f[3];   // size 0xc
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSResource_IDArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(BSResource::ID) */);
-}
 }   // namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_AddUninitialized::ID, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140161b20  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_AddUninitialized {
-struct BSResource_ID;  // BSResource::ID
-
-// BSTArray<BSResource::ID, BSTArrayHeapAllocator>
-struct BSResource_IDArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ID {
+    uint32_t f[3];   // size 0xc
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSResource_IDArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(BSResource::ID) */);
-}
 }   // namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_AddUninitialized::ID, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140161b60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct ID {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSResource_ID_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSResource_ID_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_Clear::ID, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140161c00  bscore/BSTArray.inl:451
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_unsigned_int_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_unsigned_int_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 4);
-}
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<unsigned int, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140161c40  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSResource_ID_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+struct ID {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSResource_ID_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 12);
-}
 }   // namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_SetAllocSize::ID, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140161c80  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct ID {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 12);
-}
 }   // namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetAllocSize::ID, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1429ac870  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel {

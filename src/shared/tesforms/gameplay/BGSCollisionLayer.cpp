@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSCollisionLayer in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -18,6 +19,7 @@
 #include "ENUM_FORM_ID.h"
 #include "enums/OBJECT_TYPE.h"
 #include "layout/BSTScatterTableKernel_unsigned_int_BGSCollisionLayer.h"
+#include "BSTArray.inl"
 
 // @f4 0x1404a6c00  shared/tesforms/gameplay/BGSCollisionLayer.cpp:35
 namespace ns_BGSCollisionLayer_ctor {
@@ -1324,94 +1326,21 @@ void* BGSCollisionLayer::ScalarDeletingDestructor(uint32_t flags)
 }   // namespace ns_BGSCollisionLayer_scalar_deleting_dtor
 
 // @f4 0x1404a7e00  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Add
+class BGSCollisionLayer;
+template unsigned int BSTArray<BGSCollisionLayer*, BSScrapArrayAllocator>::Add(BGSCollisionLayer* const&);
 
 // @f4 0x1404a7e60  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+class BGSCollisionLayer;
+template unsigned int BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>::Add(BGSCollisionLayer*&&);
 
 // @f4 0x1404a7ec0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_AddUninitialized {
-struct BGSCollisionLayer;  // BGSCollisionLayer
-class ScrapHeap;
-
-// BSTArray<BGSCollisionLayer*, BSScrapArrayAllocator>
-struct BGSCollisionLayerPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSCollisionLayerPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSCollisionLayer*));
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_AddUninitialized
+class BGSCollisionLayer;
+template unsigned int BSTArray<BGSCollisionLayer*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1404a7f00  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSCollisionLayer;  // BGSCollisionLayer
-
-// BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>
-struct BGSCollisionLayerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSCollisionLayerPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSCollisionLayer*));
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_AddUninitialized
+class BGSCollisionLayer;
+template unsigned int BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1404a7f40  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCollisionLayer {
@@ -1456,51 +1385,12 @@ void* UintBGSCollisionLayerEntryAllocator::BSTScatterTableHeapAllocator_Allocate
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCollisionLayer
 
 // @f4 0x1404a7f90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Clear
+class BGSCollisionLayer;
+template void BSTArray<BGSCollisionLayer*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1404a7fc0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_Clear {
-struct BGSCollisionLayer;  // BGSCollisionLayer
-
-// BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>
-struct BGSCollisionLayerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSCollisionLayerPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_Clear
+class BGSCollisionLayer;
+template void BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1404a8020  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_Create {
@@ -1766,25 +1656,8 @@ unsigned int BSTScatterTableKernel_HashToIndex_BGSCollisionLayer(layout::BSTScat
 }
 
 // @f4 0x1404a82e0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_InitialReserve
+class BGSCollisionLayer;
+template bool BSTArray<BGSCollisionLayer*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1404a8340  bscore/BSTScatterTable.h:148
 void BSTScatterTableKernel_NoOpFunctor_BGSCollisionLayer()
@@ -1968,39 +1841,8 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSCollisionLayer_BSTScatterTableHeapAll
 }
 
 // @f4 0x1404a86a0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_SetSize
+class BGSCollisionLayer;
+template bool BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1429cfbd0  shared/tesforms/gameplay/BGSCollisionLayer.cpp:30
 namespace ns_init_CollisionLayerMap {

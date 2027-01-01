@@ -93,6 +93,7 @@
 #include "layout/BSTSmartPointer_BSPathingLOSGridMap.h"
 #include "layout/CombatTarget.h"
 #include "layout/NiPointer_CombatCluster.h"
+#include "BSTArray.inl"
 
 // @f4 0x141023eb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatGroup_lambda_3917b636_operator_call {
@@ -15462,25 +15463,11 @@ Item* BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator::BSTArray_BSTTuple_Act
 
 // @f4 0x141039a60  bscore/BSTArray.inl:462
 namespace ns_BSTArray_ClusterMember_BSScrapArrayAllocator_operator_index_CombatGroup {
-struct Item
-{
-    uint8_t unk00[0x20];
+struct ClusterMember {
+    uint64_t f[4];   // size 0x20
 };
-
-struct BSTArray_ClusterMember_BSScrapArrayAllocator
-{
-    Item* BSTArray_ClusterMember_BSScrapArrayAllocator_operator_index_CombatGroup(uint32_t index) const;
-
-    uint8_t unk00[0x8];
-    Item* pBuffer; // 0x08
-};
-
-// The address of the item at the index.
-Item* BSTArray_ClusterMember_BSScrapArrayAllocator::BSTArray_ClusterMember_BSScrapArrayAllocator_operator_index_CombatGroup(uint32_t aiIndex) const
-{
-    return &pBuffer[aiIndex];
-}
 }   // namespace ns_BSTArray_ClusterMember_BSScrapArrayAllocator_operator_index_CombatGroup
+template ns_BSTArray_ClusterMember_BSScrapArrayAllocator_operator_index_CombatGroup::ClusterMember& BSTArray<ns_BSTArray_ClusterMember_BSScrapArrayAllocator_operator_index_CombatGroup::ClusterMember, BSScrapArrayAllocator>::operator[](unsigned int);
 
 // @f4 0x141039a70  bscore/BSTArray.inl:471
 namespace ns_BSTArray_ClusterMember_BSScrapArrayAllocator_operator_index_CombatGroup_2 {
@@ -15506,25 +15493,25 @@ Item* BSTArray_ClusterMember_BSScrapArrayAllocator::BSTArray_ClusterMember_BSScr
 
 // @f4 0x141039a80  bscore/BSTArray.inl:462
 namespace ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_operator_index_CombatGroup {
-// src: REASONED returns the address of the indexed entry in the referenced array.
-const uint32_t* GetDwordArrayEntryAt0StrideC(const uint32_t* const* fields, uint32_t aiIndex) {
-    return fields[0] + static_cast<size_t>(aiIndex) * 3;
-}
+struct CombatSearchDoor {
+    uint32_t f[3];   // size 0xc
+};
 }   // namespace ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_operator_index_CombatGroup
+// src: REASONED returns the address of the indexed entry in the referenced array.
+template ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_operator_index_CombatGroup::CombatSearchDoor& BSTArray<ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_operator_index_CombatGroup::CombatSearchDoor, BSTArrayHeapAllocator>::operator[](unsigned int);
 
 // @f4 0x141039a90  bscore/BSTArray.inl:471
 namespace ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_operator_index_CombatGroup_2 {
-// src: REASONED returns the address of the indexed entry in the referenced array.
-const uint32_t* GetDwordArrayEntryAt0StrideC(const uint32_t* const* fields, uint32_t aiIndex) {
-    return fields[0] + static_cast<size_t>(aiIndex) * 3;
-}
+struct CombatSearchDoor {
+    uint32_t f[3];   // size 0xc
+};
 }   // namespace ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_operator_index_CombatGroup_2
+// src: REASONED returns the address of the indexed entry in the referenced array.
+template const ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_operator_index_CombatGroup_2::CombatSearchDoor& BSTArray<ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_operator_index_CombatGroup_2::CombatSearchDoor, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 
 // @f4 0x141039aa0  bscore/BSTArray.inl:462
 // src: REASONED returns the address of the indexed entry in the referenced array.
-const uint64_t* GetQwordArrayEntryAt8Stride18(const uint64_t* const* fields, uint32_t index) {
-    return fields[1] + static_cast<size_t>(index) * 3;
-}
+template CombatStrengthActorData& BSTArray<CombatStrengthActorData, BSScrapArrayAllocator>::operator[](unsigned int);
 
 // @f4 0x141039ab0  bscore/BSTArray.inl:462
 namespace ns_BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_operator_index_CombatGroup {
@@ -15560,61 +15547,55 @@ uint64_t* BSTArray_NiPointer_CombatCluster::BSTArray_NiPointer_CombatCluster_BST
 
 // @f4 0x141039ad0  bscore/BSTArray.inl:462
 namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_operator_index_CombatGroup {
-// src: REASONED returns the address of the indexed entry in the referenced array.
-const uint64_t* GetQwordArrayEntryAt0Stride18(const uint64_t* const* fields, uint32_t aiIndex) {
-    return fields[0] + static_cast<size_t>(aiIndex) * 3;
-}
+struct CombatMember {
+    uint64_t f[3];   // size 0x18
+};
 }   // namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_operator_index_CombatGroup
+// src: REASONED returns the address of the indexed entry in the referenced array.
+template ns_BSTArray_CombatMember_BSTArrayHeapAllocator_operator_index_CombatGroup::CombatMember& BSTArray<ns_BSTArray_CombatMember_BSTArrayHeapAllocator_operator_index_CombatGroup::CombatMember, BSTArrayHeapAllocator>::operator[](unsigned int);
 
 // @f4 0x141039ae0  bscore/BSTArray.inl:471
 namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_operator_index_CombatGroup_2 {
-// src: REASONED returns the address of the indexed entry in the referenced array.
-const uint64_t* GetQwordArrayEntryAt0Stride18(const uint64_t* const* fields, uint32_t aiIndex) {
-    return fields[0] + static_cast<size_t>(aiIndex) * 3;
-}
+struct CombatMember {
+    uint64_t f[3];   // size 0x18
+};
 }   // namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_operator_index_CombatGroup_2
+// src: REASONED returns the address of the indexed entry in the referenced array.
+template const ns_BSTArray_CombatMember_BSTArrayHeapAllocator_operator_index_CombatGroup_2::CombatMember& BSTArray<ns_BSTArray_CombatMember_BSTArrayHeapAllocator_operator_index_CombatGroup_2::CombatMember, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 
 // @f4 0x141039af0  bscore/BSTArray.inl:462
 namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_operator_index_CombatGroup {
-struct Item
-{
-    uint8_t unknown000[0x30];
+struct CombatSearchLocation {
+    uint64_t f[6];   // size 0x30
 };
-
-Item* BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_operator_index_CombatGroup(Item** items, uint32_t aiIndex)
-{
-    return &(*items)[aiIndex];
-}
 }   // namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_operator_index_CombatGroup
+template ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_operator_index_CombatGroup::CombatSearchLocation& BSTArray<ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_operator_index_CombatGroup::CombatSearchLocation, BSTArrayHeapAllocator>::operator[](unsigned int);
 
 // @f4 0x141039b00  bscore/BSTArray.inl:471
 namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_operator_index_CombatGroup_2 {
-struct Item
-{
-    uint8_t unknown000[0x30];
+struct CombatSearchLocation {
+    uint64_t f[6];   // size 0x30
 };
-
-Item* BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_operator_index_CombatGroup_2(Item** items, uint32_t aiIndex)
-{
-    return &(*items)[aiIndex];
-}
 }   // namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_operator_index_CombatGroup_2
+template const ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_operator_index_CombatGroup_2::CombatSearchLocation& BSTArray<ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_operator_index_CombatGroup_2::CombatSearchLocation, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 
 // @f4 0x141039b10  bscore/BSTArray.inl:462
 namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_operator_index_CombatGroup {
-// src: REASONED returns the address of the indexed entry using the observed byte stride.
-const uint8_t* GetArrayEntryAt0StrideD0(const uint8_t* const* fields, uint32_t aiIndex) {
-    return fields[0] + static_cast<size_t>(aiIndex) * 0xd0;
-}
+struct CombatTarget {
+    uint64_t f[26];   // size 0xd0
+};
 }   // namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_operator_index_CombatGroup
+// src: REASONED returns the address of the indexed entry using the observed byte stride.
+template ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_operator_index_CombatGroup::CombatTarget& BSTArray<ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_operator_index_CombatGroup::CombatTarget, BSTArrayHeapAllocator>::operator[](unsigned int);
 
 // @f4 0x141039b20  bscore/BSTArray.inl:471
 namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_operator_index_CombatGroup_2 {
-// src: REASONED returns the address of the indexed entry using the observed byte stride.
-const uint8_t* GetArrayEntryAt0StrideD0(const uint8_t* const* fields, uint32_t aiIndex) {
-    return fields[0] + static_cast<size_t>(aiIndex) * 0xd0;
-}
+struct CombatTarget {
+    uint64_t f[26];   // size 0xd0
+};
 }   // namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_operator_index_CombatGroup_2
+// src: REASONED returns the address of the indexed entry using the observed byte stride.
+template const ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_operator_index_CombatGroup_2::CombatTarget& BSTArray<ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_operator_index_CombatGroup_2::CombatTarget, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 
 // @f4 0x141039b30  bssystem/BSTSmartPointer.h:264
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
@@ -16593,30 +16574,7 @@ unsigned int BSTArray_CombatMember_BSTArrayHeapAllocator_Add(Object* apThis, Com
 }   // namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_Add
 
 // @f4 0x14103a420  bscore/BSTArray.inl:602
-namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_Add_CombatGroup {
-class TESWorldSpace;
-
-
-// src: PC_PDB_2019 (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    unsigned int Add(T&& amValue);
-};
-
-// src: PC_PDB_2019 0x14103a420
-template <class T, class Allocator>
-unsigned int BSTArray<T, Allocator>::Add(T&& amValue)
-{
-    BSTArrayAllocatorFunctor<Allocator> functor(this);
-    unsigned int iindex = AddUninitialized(functor, this->capacity, sizeof(T));
-    new (&((T*)this->data)[iindex]) T(amValue);
-    return iindex;
-}
-
-template class BSTArray<CombatSearchLocation, BSTArrayHeapAllocator>;
-}   // namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_Add_CombatGroup
+template unsigned int BSTArray<CombatSearchLocation, BSTArrayHeapAllocator>::Add(CombatSearchLocation&&);
 
 // @f4 0x14103a4c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_Add_CombatGroup_2 {
@@ -16823,59 +16781,27 @@ uint32_t BSTTupleFloatBGSWorldLocationArrayScrap::AddUninitialized()
 
 // @f4 0x14103a810  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ClusterMember_BSScrapArrayAllocator_AddUninitialized {
-struct ClusterMember;  // ClusterMember
-class ScrapHeap;
-
-// BSTArray<ClusterMember, BSScrapArrayAllocator>
-struct ClusterMemberArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ClusterMember {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ClusterMemberArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(ClusterMember) */);
-}
 }   // namespace ns_BSTArray_ClusterMember_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_ClusterMember_BSScrapArrayAllocator_AddUninitialized::ClusterMember, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14103a850  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_AddUninitialized {
-struct CombatSearchDoor;  // CombatSearchDoor
-
-// BSTArray<CombatSearchDoor, BSTArrayHeapAllocator>
-struct CombatSearchDoorArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CombatSearchDoor {
+    uint32_t f[3];   // size 0xc
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatSearchDoorArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(CombatSearchDoor) */);
-}
 }   // namespace ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_AddUninitialized::CombatSearchDoor, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14103a890  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_AddUninitialized {
-struct CombatStrengthActorData;  // CombatStrengthActorData
-class ScrapHeap;
-
-// BSTArray<CombatStrengthActorData, BSScrapArrayAllocator>
-struct CombatStrengthActorDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CombatStrengthActorData {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatStrengthActorDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(CombatStrengthActorData) */);
-}
 }   // namespace ns_BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_AddUninitialized::CombatStrengthActorData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14103a8d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_AddUninitialized {
@@ -16897,57 +16823,27 @@ uint32_t NiPointerCombatClusterArray::AddUninitialized()
 
 // @f4 0x14103a910  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_AddUninitialized {
-struct CombatMember;  // CombatMember
-
-// BSTArray<CombatMember, BSTArrayHeapAllocator>
-struct CombatMemberArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CombatMember {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatMemberArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(CombatMember) */);
-}
 }   // namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_CombatMember_BSTArrayHeapAllocator_AddUninitialized::CombatMember, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14103a950  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_AddUninitialized {
-struct CombatSearchLocation;  // CombatSearchLocation
-
-// BSTArray<CombatSearchLocation, BSTArrayHeapAllocator>
-struct CombatSearchLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CombatSearchLocation {
+    uint64_t f[6];   // size 0x30
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatSearchLocationArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 48  /* sizeof(CombatSearchLocation) */);
-}
 }   // namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_AddUninitialized::CombatSearchLocation, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14103a990  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_AddUninitialized {
-struct CombatTarget;  // CombatTarget
-
-// BSTArray<CombatTarget, BSTArrayHeapAllocator>
-struct CombatTargetArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CombatTarget {
+    uint64_t f[26];   // size 0xd0
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatTargetArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 208  /* sizeof(CombatTarget) */);
-}
 }   // namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_AddUninitialized::CombatTarget, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14103a9d0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTSetKeyValuePolicy {
@@ -17070,76 +16966,27 @@ void NiCamera::BSTArray_BSTTuple_float_BGSWorldLocation_BSScrapArrayAllocator_Cl
 
 // @f4 0x14103ab70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ClusterMember_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct ClusterMember {
+    uint64_t f[4];   // size 0x20
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_ClusterMember_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_ClusterMember_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_ClusterMember_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_ClusterMember_BSScrapArrayAllocator_Clear::ClusterMember, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14103aba0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_Clear {
-struct CombatSearchDoor;  // CombatSearchDoor
-
-// BSTArray<CombatSearchDoor, BSTArrayHeapAllocator>
-struct CombatSearchDoorArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CombatSearchDoor {
+    uint32_t f[3];   // size 0xc
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatSearchDoorArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_Clear::CombatSearchDoor, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14103abd0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct CombatStrengthActorData {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_Clear::CombatStrengthActorData, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14103ac00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_Clear {
@@ -17225,45 +17072,19 @@ template void BSTArray<CombatMember, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14103ad00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_Clear {
-struct CombatSearchLocation;  // CombatSearchLocation
-
-// BSTArray<CombatSearchLocation, BSTArrayHeapAllocator>
-struct CombatSearchLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CombatSearchLocation {
+    uint64_t f[6];   // size 0x30
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatSearchLocationArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_Clear::CombatSearchLocation, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14103ad30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_Clear {
-struct CombatTarget;  // CombatTarget
-
-// BSTArray<CombatTarget, BSTArrayHeapAllocator>
-struct CombatTargetArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CombatTarget {
+    uint64_t f[26];   // size 0xd0
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatTargetArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_Clear::CombatTarget, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14103ad60  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSTTuple3 {

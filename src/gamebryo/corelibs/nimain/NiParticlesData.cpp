@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/NiParticlesData in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -14,6 +15,7 @@
 #include "NiBound.h"
 #include "shared/NiColorA.h"
 #include "shared/NiQuaternion.h"
+#include "BSTArray.inl"
 
 // @f4 0x141bd2b30  gamebryo/corelibs/nimain/NiParticlesData.cpp:473
 extern void NiStream_GetObjectFromLinkID(void* value);
@@ -803,9 +805,7 @@ void NiParticlesData_CalculateNormals(NiParticlesData*)
 
 // @f4 0x141bd39f0  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
-void BSTArray_unsigned_short_BSScrapArrayAllocator_ConstructDefaultItems()
-{
-}
+template void BSTArray<unsigned short, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 
 // @f4 0x141bd3a00  gamebryo/corelibs/nimain/NiParticlesData.inl:101
 struct UnkObject {
@@ -852,44 +852,7 @@ void NiParticlesData_SetActiveVertexCount(NiParticlesData* object, unsigned shor
 }   // namespace ns_NiParticlesData_SetActiveVertexCount
 
 // @f4 0x141bd3a30  bscore/BSTArray.inl:380
-namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_SetSize {
-struct Ushort;  // ushort
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<ushort, BSScrapArrayAllocator>
-struct UshortArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool UshortArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 2  /* sizeof(ushort) */);
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 2  /* sizeof(ushort) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_SetSize
+template bool BSTArray<unsigned short, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x142aeff70  gamebryo/corelibs/nimain/NiParticlesData.cpp:21
 struct TypeRegistration;

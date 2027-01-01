@@ -1,4 +1,5 @@
 // Functions of game/misc/Main in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
@@ -61,24 +62,11 @@
 #include "types/MenuCursor.h"
 #include "types/TESObjectCELL.h"
 #include "layout/BSTList_CollisionSoundHistoryItem.h"
+#include "BSTArray.inl"
 
 // @f4 0x140d4aed0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_MainStatus {
-struct BSTEventSinkMainStatus_StageEvent;  // BSTEventSink<MainStatus::StageEvent>
-
-// BSTArray<BSTEventSink<MainStatus::StageEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMainStatus_StageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkMainStatus_StageEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkMainStatus_StageEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_MainStatus
+namespace MainStatus { struct StageEvent; }
+template unsigned int BSTArray<BSTEventSink<MainStatus::StageEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140d4af10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTTuple_float_BSPointerHandle_Actor {
@@ -341,109 +329,24 @@ void BSTValueEventSource_HUDSubtitleDisplayEvent::BroadcastEvent() {
 }   // namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_BroadcastEvent
 
 // @f4 0x140d4b2c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_ActorEquipManagerEvent {
-struct BSTEventSinkActorEquipManagerEvent_Event;  // BSTEventSink<ActorEquipManagerEvent::Event>
-
-// BSTArray<BSTEventSink<ActorEquipManagerEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkActorEquipManagerEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkActorEquipManagerEvent_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_ActorEquipManagerEvent
+namespace ActorEquipManagerEvent { struct Event; }
+template void BSTArray<BSTEventSink<ActorEquipManagerEvent::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d4b2f0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_MainStatus_StageEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkMainStatus_StageEvent;  // BSTEventSink<MainStatus::StageEvent>
-
-// BSTArray<BSTEventSink<MainStatus::StageEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMainStatus_StageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkMainStatus_StageEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_MainStatus_StageEvent_BSTArrayHeapAllocator_Clear
+namespace MainStatus { struct StageEvent; }
+template void BSTArray<BSTEventSink<MainStatus::StageEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d4b320  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_InputEnableLayerDestroyedEvent {
-struct BSTEventSinkInputEnableLayerDestroyedEvent;  // BSTEventSink<InputEnableLayerDestroyedEvent>
-
-// BSTArray<BSTEventSink<InputEnableLayerDestroyedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkInputEnableLayerDestroyedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkInputEnableLayerDestroyedEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_InputEnableLayerDestroyedEvent
+class InputEnableLayerDestroyedEvent;
+template void BSTArray<BSTEventSink<InputEnableLayerDestroyedEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d4b350  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_OtherEventEnabledEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkOtherEventEnabledEvent;  // BSTEventSink<OtherEventEnabledEvent>
-
-// BSTArray<BSTEventSink<OtherEventEnabledEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkOtherEventEnabledEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkOtherEventEnabledEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_OtherEventEnabledEvent_BSTArrayHeapAllocator_Clear
+class OtherEventEnabledEvent;
+template void BSTArray<BSTEventSink<OtherEventEnabledEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d4b380  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_UserEventEnabledEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkUserEventEnabledEvent;  // BSTEventSink<UserEventEnabledEvent>
-
-// BSTArray<BSTEventSink<UserEventEnabledEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkUserEventEnabledEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkUserEventEnabledEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_UserEventEnabledEvent_BSTArrayHeapAllocator_Clear
+class UserEventEnabledEvent;
+template void BSTArray<BSTEventSink<UserEventEnabledEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d4b3b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTTuple_float_BSPointerHandle_Actor {
@@ -554,45 +457,14 @@ void ElementArray::ClearElements(bool abFreeMemory) {
 
 // @f4 0x140d4b570  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Explosion_Manager_TransientRefData_BSTArrayHeapAllocator_Clear {
-struct Explosion_Manager_TransientRefData;  // Explosion::Manager::TransientRefData
-
-// BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocator>
-struct Explosion_Manager_TransientRefDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct TransientRefData {
+    uint64_t f[1];   // size 0x8
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Explosion_Manager_TransientRefDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Explosion_Manager_TransientRefData_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_Explosion_Manager_TransientRefData_BSTArrayHeapAllocator_Clear::TransientRefData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d4b5a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_Explosion {
-struct BSPointerHandleExplosionBSUntypedPointerHandle215;  // BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleExplosionBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPointerHandleExplosionBSUntypedPointerHandle215Array::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_Explosion
+template void BSTArray<BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d4b5d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTPoint2 {
@@ -783,24 +655,11 @@ void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear(BSTArray_HelpM
 
 // @f4 0x140d4b840  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSInputEnableManager_EnableLayer_BSTArrayHeapAllocator_Clear {
-struct BSInputEnableManager_EnableLayer;  // BSInputEnableManager::EnableLayer
-
-// BSTArray<BSInputEnableManager::EnableLayer, BSTArrayHeapAllocator>
-struct BSInputEnableManager_EnableLayerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct EnableLayer {
+    uint64_t f[1];   // size 0x8
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSInputEnableManager_EnableLayerArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSInputEnableManager_EnableLayer_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSInputEnableManager_EnableLayer_BSTArrayHeapAllocator_Clear::EnableLayer, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d4b870  bscore/bsthashmap.h:283
 namespace ns_BSTHashMapBase_Clear_BSFixedString {
@@ -7167,36 +7026,11 @@ void VATSSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_VATS
 
 // @f4 0x140d508c0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkBGSFootstepEvent;  // BSTEventSink<BGSFootstepEvent>
-
-// BSTArray<BSTEventSink<BGSFootstepEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSFootstepEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSFootstepEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSFootstepEvent*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTEventSink<BGSFootstepEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140d508f0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_MainStatus {
-struct BSTEventSinkMainStatus_StageEvent;  // BSTEventSink<MainStatus::StageEvent>
-
-// BSTArray<BSTEventSink<MainStatus::StageEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMainStatus_StageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkMainStatus_StageEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkMainStatus_StageEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_MainStatus
+namespace MainStatus { struct StageEvent; }
+template void BSTArray<BSTEventSink<MainStatus::StageEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140d50920  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_RangeFollowerInfo {
@@ -8788,38 +8622,11 @@ void BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_RegisterSink(BS
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_RegisterSink
 
 // @f4 0x140d52cf0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_RemoveFast
+template void BSTArray<BSTEventSink<BGSFootstepEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140d52d50  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_MainStatus {
-void BSTArray_RemoveFast_MainStatus(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_MainStatus
+namespace MainStatus { struct StageEvent; }
+template void BSTArray<BSTEventSink<MainStatus::StageEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140d52db0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_float_BSPointerHandle {

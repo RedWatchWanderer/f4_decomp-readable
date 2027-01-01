@@ -1,4 +1,5 @@
 // Functions of shared/fileio/TES in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSScrapArray.h"
@@ -21,26 +22,11 @@
 #include "types/BGSSaveLoadGame.h"
 #include "layout/NiNode.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x14010a5f0  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x14010a660  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BGSAutoWater_BSTSingletonSDMOpStaticBuffer_KillSDM {
@@ -233,68 +219,19 @@ extern "C" void* TESObjectCELL_MarkerNode()
 }
 
 // @f4 0x14010aac0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_CellAttachDetachEvent {
-struct BSTEventSinkCellAttachDetachEvent;  // BSTEventSink<CellAttachDetachEvent>
-
-// BSTArray<BSTEventSink<CellAttachDetachEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkCellAttachDetachEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkCellAttachDetachEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_CellAttachDetachEvent
+struct CellAttachDetachEvent;
+template void BSTArray<BSTEventSink<CellAttachDetachEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14010aaf0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_LoadingStatusChanged {
-struct BSTEventSinkLoadingStatusChanged_Event;  // BSTEventSink<LoadingStatusChanged::Event>
-
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLoadingStatusChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkLoadingStatusChanged_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkLoadingStatusChanged_Event*));
-}
-}   // namespace ns_BSTArray_MoveItems_LoadingStatusChanged
+namespace LoadingStatusChanged { struct Event; }
+template void BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14010ab20  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_MoveItems {
-struct TESObjectCELL;  // TESObjectCELL
-
-// BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>
-struct TESObjectCELLPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void TESObjectCELLPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESObjectCELL*));
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14010ab50  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_TESActorBase {
-struct BSTTupleTESActorBaseUshort;  // BSTTuple<TESActorBase*,ushort>
-
-// BSTArray<BSTTuple<TESActorBase*,ushort>, BSTArrayHeapAllocator>
-struct BSTTupleTESActorBaseUshortArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTTupleTESActorBaseUshortArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BSTTuple<TESActorBase*,ushort>) */);
-}
-}   // namespace ns_BSTArray_MoveItems_TESActorBase
+class TESActorBase;
+template void BSTArray<BSTTuple<TESActorBase*,unsigned short>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14010ab80  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData {
@@ -1722,42 +1659,11 @@ void Streamer::BSResource_Streamer_ReleaseRequest_BSShaderData(BSResource_Stream
 }   // namespace ns_BSResource_Streamer_ReleaseRequest_BSShaderData
 
 // @f4 0x14010c890  bscore/BSTArray.inl:1040
-void BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x14010c8f0  bscore/BSTArray.inl:1040
-void BSTArray_Remove_TESActorBase(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 16);
-        array->elements.size -= count;
-    }
-}
+class TESActorBase;
+template void BSTArray<BSTTuple<TESActorBase*,unsigned short>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x14010c950  bscore/bstintrusiverbtree.h:204
 struct TaggedRBNode {
@@ -2028,61 +1934,15 @@ template BSTArrayIterator<BSTTuple<TESActorBase*, uint16_t> > BSTArray<BSTTuple<
 }   // namespace ns_BSTArray_RemoveAt_TESActorBase
 
 // @f4 0x14010cc60  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_CellAttachDetachEvent {
-struct BSTEventSinkCellAttachDetachEvent;  // BSTEventSink<CellAttachDetachEvent>
-
-// BSTArray<BSTEventSink<CellAttachDetachEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_CellAttachDetachEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkCellAttachDetachEventPtrArray::BSTArray_RemoveFast_CellAttachDetachEvent(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkCellAttachDetachEvent*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_CellAttachDetachEvent
+struct CellAttachDetachEvent;
+template void BSTArray<BSTEventSink<CellAttachDetachEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14010ccc0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_LoadingStatusChanged {
-struct BSTEventSinkLoadingStatusChanged_Event;  // BSTEventSink<LoadingStatusChanged::Event>
-
-// BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLoadingStatusChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_LoadingStatusChanged(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkLoadingStatusChanged_EventPtrArray::BSTArray_RemoveFast_LoadingStatusChanged(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkLoadingStatusChanged_Event*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_LoadingStatusChanged
+namespace LoadingStatusChanged { struct Event; }
+template void BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14010cd20  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_RemoveFast {
-struct TESObjectCELL;  // TESObjectCELL
-
-// BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>
-struct TESObjectCELLPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_TESObjectCELL_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void TESObjectCELLPtrArray::BSTArray_TESObjectCELL_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(TESObjectCELL*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_RemoveFast
+template void BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14010cd80  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTTuple_TESActorBase_ushort_BSTArrayIterator {
@@ -2127,23 +1987,8 @@ ActorEntryIterator ActorEntryArray::RemoveFast(ActorEntryIterator aWhere)
 }   // namespace ns_BSTArray_RemoveFast_BSTTuple_TESActorBase_ushort_BSTArrayIterator
 
 // @f4 0x14010ce10  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTTuple_TESActorBase_ushort_uint {
-struct BSTTupleTESActorBaseUshort;  // BSTTuple<TESActorBase*,ushort>
-
-// BSTArray<BSTTuple<TESActorBase*,ushort>, BSTArrayHeapAllocator>
-struct BSTTupleTESActorBaseUshortArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESActorBase(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTTupleTESActorBaseUshortArray::BSTArray_RemoveFast_TESActorBase(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, 16  /* sizeof(BSTTuple<TESActorBase*,ushort>) */);
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTTuple_TESActorBase_ushort_uint
+class TESActorBase;
+template void BSTArray<BSTTuple<TESActorBase*,unsigned short>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14010ced0  bsresource/bsresourcestreamer.h:540
 namespace ns_BSResource_Streamer_RescheduleEntry_BSShaderData {
@@ -2672,42 +2517,8 @@ void BSResource_StreamerTraits_RBTNodeAccess_SetRootPtr_BSShaderData(SlotTarget*
 }
 
 // @f4 0x14010d6b0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_SetSize_TESActorBase {
-struct BSTTupleTESActorBaseUshort;  // BSTTuple<TESActorBase*,ushort>
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSTTuple<TESActorBase*,ushort>, BSTArrayHeapAllocator>
-struct BSTTupleTESActorBaseUshortArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSTTupleTESActorBaseUshortArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<TESActorBase*,ushort>) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<TESActorBase*,ushort>) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_SetSize_TESActorBase
+class TESActorBase;
+template bool BSTArray<BSTTuple<TESActorBase*,unsigned short>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x14010d770  game/savegame/BGSSaveLoadGame.h:179
 

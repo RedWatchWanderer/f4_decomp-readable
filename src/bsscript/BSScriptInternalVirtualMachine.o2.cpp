@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptInternalVirtualMachine in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include <intrin.h>
@@ -24,6 +25,7 @@
 #include "shared/RefObject.h"
 #include "types/BSScript_Internal_IFuncCallQuery.h"
 #include "layout/BSTBTreePolicy_Object.h"
+#include "BSTArray.inl"
 
 // @f4 0x142766f90  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_ScriptNode {
@@ -257,69 +259,28 @@ BSTScatterTableEntry_unsigned___int64_unsigned___int64* BSTScatterTableKernel::G
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_BSTScatterTableHeapAllocator
 
 // @f4 0x142767790  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_CodeTasklet {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_CodeTasklet(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_CodeTasklet(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_InitialReserve_CodeTasklet
+namespace ns_BSTArray_InitialReserve_CodeTasklet { class CodeTasklet; }   // BSScript::Internal::CodeTasklet
+template bool BSTArray<ns_BSTArray_InitialReserve_CodeTasklet::CodeTasklet*, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x142767910  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSScript_StatsEvent {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_MoveItems_BSScript(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSScript_StatsEvent
+namespace BSScript { struct StatsEvent; }
+template void BSTArray<BSTEventSink<BSScript::StatsEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x142767940  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_VirtualMachine {
-struct BSScript_Internal_VirtualMachine_QueuedUnbindRefs;  // BSScript::Internal::VirtualMachine::QueuedUnbindRefs
-
-// BSTArray<BSScript::Internal::VirtualMachine::QueuedUnbindRefs, BSTArrayHeapAllocator>
-struct BSScript_Internal_VirtualMachine_QueuedUnbindRefsArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct QueuedUnbindRefs {
+    uint64_t f[2];   // size 0x10
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSScript_Internal_VirtualMachine_QueuedUnbindRefsArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BSScript::Internal::VirtualMachine::QueuedUnbindRefs) */);
-}
 }   // namespace ns_BSTArray_MoveItems_VirtualMachine
+template void BSTArray<ns_BSTArray_MoveItems_VirtualMachine::QueuedUnbindRefs, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x142767970  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_SuspendedStack {
-struct BSScript_Internal_SuspendedStack;  // BSScript::Internal::SuspendedStack
-
-// BSTArray<BSScript::Internal::SuspendedStack, BSTArrayHeapAllocator>
-struct BSScript_Internal_SuspendedStackArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct SuspendedStack {
+    uint64_t f[2];   // size 0x10
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSScript_Internal_SuspendedStackArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BSScript::Internal::SuspendedStack) */);
-}
 }   // namespace ns_BSTArray_MoveItems_SuspendedStack
+template void BSTArray<ns_BSTArray_MoveItems_SuspendedStack::SuspendedStack, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1427679a0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_Array {
@@ -3817,21 +3778,8 @@ void Table::BSTScatterTableBase_RemoveAtImpl_uint64_BSTSmartPointer_BSScript_BSS
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint64_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_2
 
 // @f4 0x14276a150  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSScript_StatsEvent {
-void BSTArray_RemoveFast_BSScript_StatsEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSScript_StatsEvent
+namespace BSScript { struct StatsEvent; }
+template void BSTArray<BSTEventSink<BSScript::StatsEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14276a1b0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSScript_Internal_SuspendedStack_BSTArrayIterator {
@@ -4405,24 +4353,8 @@ void BSScript_Internal_WritableTypeTable_ReserveStructTypes(void* object, uint32
 }   // namespace ns_BSScript_Internal_WritableTypeTable_ReserveStructTypes
 
 // @f4 0x14276ac20  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_Internal {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_Internal(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_Internal(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_SetAllocSize_Internal
+namespace ns_BSTArray_SetAllocSize_Internal { class CodeTasklet; }   // BSScript::Internal::CodeTasklet
+template bool BSTArray<ns_BSTArray_SetAllocSize_Internal::CodeTasklet*, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14276ad20  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_3 {
@@ -5253,44 +5185,8 @@ void BSTBTreePolicy_Node_SetFromAccum_BSTSmartPointer(BSTBTreePolicy_Node* table
 }   // namespace ns_BSTBTreePolicy_Node_SetFromAccum_BSTSmartPointer
 
 // @f4 0x14276c200  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_SetSize {
-struct BSScript_Internal_CodeTasklet;  // BSScript::Internal::CodeTasklet
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSScript::Internal::CodeTasklet*, BSScrapArrayAllocator>
-struct BSScript_Internal_CodeTaskletPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSScript_Internal_CodeTaskletPtrArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(BSScript_Internal_CodeTasklet*));
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSScript_Internal_CodeTasklet*));
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_SetSize
+namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_SetSize { class CodeTasklet; }   // BSScript::Internal::CodeTasklet
+template bool BSTArray<ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_SetSize::CodeTasklet*, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x14276c3c0  bscore/BSTScatterTable.h:1617
 extern "C" {

@@ -103,6 +103,7 @@
 #include "layout/TESObjectWEAP.h"
 #include "layout/TESObjectWEAP_Data.h"
 #include "layout/TESObjectWEAP_InstanceData.h"
+#include "BSTArray.inl"
 
 // @f4 0x140347f60  bsmain/BSModelDB.h:365
 namespace ns_TESObjectWEAP_lambda_3763db3e_ctor {
@@ -18430,112 +18431,22 @@ void* TESObjectWEAP_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESObjectWEAP_scalar_deleting_dtor
 
 // @f4 0x140358f70  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Add
+class WeaponFiredEvent;
+template unsigned int BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<WeaponFiredEvent>* const&);
 
 // @f4 0x140358fd0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add {
-uint32_t BSTArrayBase_AddUninitialized( void* base, void* functor, uint32_t capacity, uint32_t elemSize );
-
-
-template <class T>
-struct ScrapArray : BSScrapArrayAllocator // src: reasoned
-{
-    BSTArrayBase base;
-
-    uint32_t BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add( const T& item );
-};
-
-template <class T>
-uint32_t ScrapArray<T>::BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add( const T& aValue )
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor( this );
-    uint32_t iindex = BSTArrayBase_AddUninitialized( &base, &functor, capacity, sizeof( T ) );
-    if ( iindex != static_cast<uint32_t>( -1 ) )
-    {
-        T* entries = static_cast<T*>( data );
-        new ( &entries[iindex] ) T( aValue );
-    }
-    return iindex;
-}
-
-template struct ScrapArray<uint64_t>;
-}   // namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<TESObjectWEAP*, BSScrapArrayAllocator>::Add(TESObjectWEAP* const&);
 
 // @f4 0x140359040  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_WeaponFiredEvent {
-struct BSTEventSinkWeaponFiredEvent;  // BSTEventSink<WeaponFiredEvent>
-
-// BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkWeaponFiredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkWeaponFiredEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkWeaponFiredEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_WeaponFiredEvent
+class WeaponFiredEvent;
+template unsigned int BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140359080  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_AddUninitialized {
-struct TESObjectWEAP;  // TESObjectWEAP
-class ScrapHeap;
-
-// BSTArray<TESObjectWEAP*, BSScrapArrayAllocator>
-struct TESObjectWEAPPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESObjectWEAPPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectWEAP*));
-}
-}   // namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<TESObjectWEAP*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1403590c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_AddUninitialized {
-struct NiPointerProjectile;  // NiPointer<Projectile>
-class ScrapHeap;
-
-// BSTArray<NiPointer<Projectile>, BSScrapArrayAllocator>
-struct NiPointerProjectileArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerProjectileArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<Projectile>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<Projectile>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140359100  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_SubgraphIdentifier {
@@ -18657,22 +18568,5 @@ void BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_Mod(void* apThi
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_Mod
 
 // @f4 0x1403592b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkWeaponFiredEvent;  // BSTEventSink<WeaponFiredEvent>
-
-// BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkWeaponFiredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkWeaponFiredEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Clear
+class WeaponFiredEvent;
+template void BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>::Clear(bool);

@@ -1,4 +1,5 @@
 // Functions of shared/havok/CellHfCollision in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include <xmmintrin.h>
@@ -32,6 +33,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "enums/BSContainer.h"
 #include "types/hkRefCountedProperties.h"
+#include "BSTArray.inl"
 
 // @f4 0x14005b720  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:889
 namespace ns_hkMath_clamp_int_int_int_CellHfCollision {
@@ -3074,150 +3076,17 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x14005f300  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_bhkNPCollisionObject(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
+template unsigned int BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14005f340  bscore/BSTArray.inl:731
-namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_AddUninitialized {
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* self, void* functor, unsigned int n, unsigned int elem);
-extern "C" char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-
-struct Functor
-{
-    void* m_vtable;
-    void* m_owner;
-};
-
-class BSTArray
-{
-public:
-    unsigned int AddUninitialized();
-    char m_pad[8];
-    unsigned int iAllocSize;
-};
-
-// src: PC_PDB_2019 0x14005f340
-unsigned int BSTArray::AddUninitialized()
-{
-    unsigned int n = iAllocSize;
-    void* vt = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    Functor f;
-    f.m_vtable = vt;
-    f.m_owner = this;
-    return BSTArrayBase_AddUninitialized((char*)this + 0x10, &f, n, 8);
-}
-}   // namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<hkRefPtr<hknpShape const>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14005f380  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear {
-struct BSTArray_NiPointer_bhkNPCollisionObject;
-struct Object2;
-struct NiRefObject;
-
-struct BSTArray_NiPointer_bhkNPCollisionObject
-{
-    void* pBuffer; // +0x0
-    uint8_t pad8[0x8];
-    int iSize; // +0x10
-};
-
-struct Object2
-{
-    NiRefObject* m0; // +0x0
-};
-
-struct NiRefObject
-{
-    virtual void vf0();
-    virtual void DeleteThis();
-    int m_uiRefCount; // +0x8
-};
-
-
-void BSTArrayHeapAllocator_Deallocate(BSTArray_NiPointer_bhkNPCollisionObject*);
-
-void BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear(BSTArray_NiPointer_bhkNPCollisionObject* apArg1, unsigned char abFreeMemory)
-{
-    Object2* value7 = (Object2*)apArg1->pBuffer;
-    if (apArg1->pBuffer != 0)
-    {
-        Object2* value6 = (Object2*)apArg1->pBuffer;
-        if (apArg1->iSize != 0)
-        {
-            void* value = apArg1->pBuffer;
-            int value2 = apArg1->iSize;
-            Object2* cur = (Object2*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
-            do
-            {
-                if (cur->m0 != 0)
-                {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
-                    if (count0 == 0)
-                    {
-                        value5->DeleteThis();
-                    }
-                }
-                cur = (Object2*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
-            } while ((cur2) != 0);
-            value6 = cur;
-        }
-        if (abFreeMemory != 0)
-        {
-            BSTArrayHeapAllocator_Deallocate(apArg1);
-        }
-        apArg1->iSize = 0;
-        value7 = value6;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14005f400  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_CellHfCollision {
 // src: PC_PDB_2019 0x14005f400
-
-
-// The engine's dynamic array: the heap block first, then the element count.
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-private:
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
-
-template <class T, class Allocator>
-void BSTArray<T, Allocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
-{
-    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
-
-    if (aiCount == 0)
-        return;
-
-    size_t remaining = aiCount;
-    do
-    {
-        ploc->~T();
-        ++ploc;
-    } while (--remaining);
-}
-
-template class BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>;
-}   // namespace ns_BSTArray_DestructItems_CellHfCollision
+template void BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14005f450  gamebryo/corelibs/nimain/NiQuaternion.inl:184
 namespace ns_NiQuaternion_FromAngleAxisX {

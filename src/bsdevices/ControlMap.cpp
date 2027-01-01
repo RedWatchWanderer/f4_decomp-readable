@@ -21,6 +21,7 @@
 #include "enums/INPUT_DEVICE.h"
 #include "enums/UserEvents.h"
 #include "types/NiFile.h"
+#include "BSTArray.inl"
 
 // @f4 0x141b27830  bsdevices/ControlMap.cpp:51
 namespace ns_ControlMap_ctor {
@@ -2159,21 +2160,11 @@ uint32_t BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_Add(UInt32Ar
 
 // @f4 0x141b2b550  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_AddUninitialized {
-struct ControlMap_LinkedMapping;  // ControlMap::LinkedMapping
-
-// BSTArray<ControlMap::LinkedMapping, BSTArrayHeapAllocator>
-struct ControlMap_LinkedMappingArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct LinkedMapping {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ControlMap_LinkedMappingArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(ControlMap::LinkedMapping) */);
-}
 }   // namespace ns_BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_AddUninitialized::LinkedMapping, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141b2b590  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_UserEvents {
@@ -2460,23 +2451,11 @@ bool BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_Insert(BSTArray_
 
 // @f4 0x141b2b8e0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_ControlMap {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_InsertUninitialized_ControlMap(uint32_t count);
+struct UserEventMapping {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_ControlMap(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 24);
-}
 }   // namespace ns_BSTArray_InsertUninitialized_ControlMap
+template bool BSTArray<ns_BSTArray_InsertUninitialized_ControlMap::UserEventMapping, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x141b2b920  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_UserEvents {

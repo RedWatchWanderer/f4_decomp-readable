@@ -1,4 +1,5 @@
 // Functions of game/ai/custompackages/TrespassPackage in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -20,6 +21,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0> class BSTEventSink;
@@ -830,74 +832,25 @@ void* TrespassPackage_scalar_deleting_dtor(TrespassPackage* apArg1, int apArg2)
 }   // namespace ns_TrespassPackage_scalar_deleting_dtor
 
 // @f4 0x140f5c890  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_Add {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_Add
+template<class T0> class BSTEventSink;
+namespace Trespass { struct Event; }
+template unsigned int BSTArray<BSTEventSink<Trespass::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<Trespass::Event>* const&);
 
 // @f4 0x140f5c8f0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_Trespass {
-struct BSTEventSinkTrespass_Event;  // BSTEventSink<Trespass::Event>
-
-// BSTArray<BSTEventSink<Trespass::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTrespass_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkTrespass_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTrespass_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_Trespass
+template<class T0> class BSTEventSink;
+namespace Trespass { struct Event; }
+template unsigned int BSTArray<BSTEventSink<Trespass::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140f5c930  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkTrespass_Event;  // BSTEventSink<Trespass::Event>
-
-// BSTArray<BSTEventSink<Trespass::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTrespass_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTrespass_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_Clear
+template<class T0> class BSTEventSink;
+namespace Trespass { struct Event; }
+template void BSTArray<BSTEventSink<Trespass::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140f5c960  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_DestructItems
+template<class T0> class BSTEventSink;
+namespace Trespass { struct Event; }
+template void BSTArray<BSTEventSink<Trespass::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140f5c970  game/ai/custompackages/TrespassPackage.h:70
 namespace ns_TrespassPackage_IsPackageOwner {
@@ -910,20 +863,9 @@ bool TrespassPackage_IsPackageOwner(const TrespassPackage*)
 }   // namespace ns_TrespassPackage_IsPackageOwner
 
 // @f4 0x140f5c980  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkTrespass_Event;  // BSTEventSink<Trespass::Event>
-
-// BSTArray<BSTEventSink<Trespass::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTrespass_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTrespass_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTrespass_Event*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_MoveItems
+template<class T0> class BSTEventSink;
+namespace Trespass { struct Event; }
+template void BSTArray<BSTEventSink<Trespass::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140f5c9b0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_Trespass_Event_Notify {
@@ -1170,21 +1112,9 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 }   // namespace ns_BSTEventSource_Trespass_Event_RegisterSink
 
 // @f4 0x140f5ce60  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_RemoveFast
+template<class T0> class BSTEventSink;
+namespace Trespass { struct Event; }
+template void BSTArray<BSTEventSink<Trespass::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140f5cec0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_Trespass_Event_UnregisterSink {

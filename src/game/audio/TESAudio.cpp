@@ -1,4 +1,5 @@
 // Functions of game/audio/TESAudio in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include "BSReadWriteLock.h"
@@ -93,6 +94,7 @@
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class MenuModeCounterChangedEvent;
@@ -12570,27 +12572,8 @@ void* ScalarDeletingDestructor(TESAudioInitialLoadListener* object, unsigned int
 }   // namespace ns_TESAudioInitialLoadListener_scalar_deleting_dtor
 
 // @f4 0x140c9a060  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_MenuModeCounterChangedEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_MenuModeCounterChangedEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_MenuModeCounterChangedEvent
+template unsigned int BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<MenuModeCounterChangedEvent>* const&);
 
 // @f4 0x140c9a0c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_Add {
@@ -12717,22 +12700,7 @@ uint32_t TESAudio_VoiceCategoryMgmt_SpeechEntryPtrArray::Add(const TESAudio_Voic
 }   // namespace ns_BSTArray_Add_TESAudio
 
 // @f4 0x140c9a240  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_MenuModeCounterChangedEvent {
-struct BSTEventSinkMenuModeCounterChangedEvent;  // BSTEventSink<MenuModeCounterChangedEvent>
-
-// BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMenuModeCounterChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkMenuModeCounterChangedEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkMenuModeCounterChangedEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_MenuModeCounterChangedEvent
+template unsigned int BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140c9a280  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_AddUninitialized {
@@ -12762,22 +12730,7 @@ uint32_t Array::BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_AddUninitial
 }   // namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_AddUninitialized
 
 // @f4 0x140c9a2c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_AddUninitialized {
-struct BSISoundOutputModel;  // BSISoundOutputModel
-
-// BSTArray<BSISoundOutputModel*, BSTArrayHeapAllocator>
-struct BSISoundOutputModelPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSISoundOutputModelPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSISoundOutputModel*));
-}
-}   // namespace ns_BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSISoundOutputModel*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140c9a300  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESAudio_SnapshotEntry_BSTArrayHeapAllocator_AddUninitialized {
@@ -13111,25 +13064,7 @@ void BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_16::BSTArray_BGSMusicT
 }   // namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_Clear
 
 // @f4 0x140c9a930  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_Clear {
-struct BSISoundOutputModel;  // BSISoundOutputModel
-
-// BSTArray<BSISoundOutputModel*, BSTArrayHeapAllocator>
-struct BSISoundOutputModelPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSISoundOutputModelPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSISoundOutputModel*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140c9a960  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESAudio_SnapshotEntry_BSTArrayHeapAllocator_Clear {
@@ -13413,9 +13348,7 @@ void BSTScatterTableHeapAllocator_Deallocate_CategoryDuckingType(void*, void* ap
 
 // @f4 0x140c9af50  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<BSISoundOutputModel*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140c9af60  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -15023,20 +14956,7 @@ uint32_t BSTBinaryHeap_MoveDown_TESAudio(Heap* heap, uint32_t aiIndex) {
 }   // namespace ns_BSTBinaryHeap_MoveDown_TESAudio
 
 // @f4 0x140c9c790  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_MenuModeCounterChangedEvent {
-struct BSTEventSinkMenuModeCounterChangedEvent;  // BSTEventSink<MenuModeCounterChangedEvent>
-
-// BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMenuModeCounterChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkMenuModeCounterChangedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkMenuModeCounterChangedEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_MenuModeCounterChangedEvent
+template void BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140c9c7c0  bscore/BSTArray.inl:1478
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.

@@ -1,4 +1,5 @@
 // Functions of shared/radiant story/BGSStoryManagerBranchNode in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -6,6 +7,7 @@
 #include <stddef.h>
 #include "MemoryManager.h"
 #include "shared/IFormFactory.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class BGSStoryManagerNodeBase;
@@ -329,45 +331,11 @@ void* DeleteConcreteFormFactoryOfBGSStoryManagerBranchNode(void* object, uint32_
 }   // namespace ns_ConcreteFormFactory_BGSStoryManagerBranchNode_116_scalar_deleting_dtor
 
 // @f4 0x1407f1620  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BGSStoryManagerNodeBase*, BSTArrayHeapAllocator>::Add(BGSStoryManagerNodeBase* const&);
 
 // @f4 0x1407f1680  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSStoryManagerNodeBase;  // BGSStoryManagerNodeBase
-
-// BSTArray<BGSStoryManagerNodeBase*, BSTArrayHeapAllocator>
-struct BGSStoryManagerNodeBasePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSStoryManagerNodeBasePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSStoryManagerNodeBase*));
-}
-}   // namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSStoryManagerNodeBase*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407f16c0  shared/formcomponents/TESForm.h:210
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -418,83 +386,16 @@ uint64_t ConcreteFormFactory_BGSStoryManagerBranchNode_116_GetFormName(Word08Hol
 }
 
 // @f4 0x1407f1730  bscore/BSTArray.inl:745
-namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Insert {
-// Array object: the allocator (block pointer and capacity) followed by the element count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (bres) {
-        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
-        if (element != nullptr) {
-            *element = *aValue;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Insert
+template bool BSTArray<BGSStoryManagerNodeBase*, BSTArrayHeapAllocator>::Insert(unsigned int, BGSStoryManagerNodeBase* const&);
 
 // @f4 0x1407f17a0  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_InsertUninitialized_BGSStoryManagerNodeBase {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_InsertUninitialized_BGSStoryManagerNodeBase(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_BGSStoryManagerNodeBase(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
-}
-}   // namespace ns_BSTArray_InsertUninitialized_BGSStoryManagerNodeBase
+template bool BSTArray<BGSStoryManagerNodeBase*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1407f17e0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_MoveItems {
-struct BGSStoryManagerNodeBase;  // BGSStoryManagerNodeBase
-
-// BSTArray<BGSStoryManagerNodeBase*, BSTArrayHeapAllocator>
-struct BGSStoryManagerNodeBasePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSStoryManagerNodeBasePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSStoryManagerNodeBase*));
-}
-}   // namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSStoryManagerNodeBase*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1407f1810  bscore/BSTArray.inl:1040
-void BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BGSStoryManagerNodeBase*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x142a6b1f0  shared/radiant story/BGSStoryManagerBranchNode.cpp:19
 extern unsigned char sBranchNodeFactory[];

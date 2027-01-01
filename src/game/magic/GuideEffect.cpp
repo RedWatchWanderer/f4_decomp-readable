@@ -1,4 +1,5 @@
 // Functions of game/magic/GuideEffect in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include "MemoryManager.h"
@@ -35,6 +36,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x140c5d950  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GuideEffect_lambda_3917b636_operator_call {
@@ -750,50 +752,11 @@ GuideEffect* GuideEffect::GuideEffect_scalar_deleting_dtor(uint32_t flags)
 }   // namespace ns_GuideEffect_scalar_deleting_dtor
 
 // @f4 0x140c5e7e0  bscore/BSTArray.inl:602
-namespace ns_BSTArray_Add_GuideEffect {
 // BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>
-struct BSPointerHandleHazardBSUntypedPointerHandle215 {
-    BSPointerHandleHazardBSUntypedPointerHandle215(const BSPointerHandleHazardBSUntypedPointerHandle215& other)
-    {
-        value0 = other.value0;
-    }
-
-    uint32_t value0;
-};
-
-// BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleHazardBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSPointerHandleHazardBSUntypedPointerHandle215&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t BSPointerHandleHazardBSUntypedPointerHandle215Array::Add(BSPointerHandleHazardBSUntypedPointerHandle215&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandleHazardBSUntypedPointerHandle215));
-    new (&static_cast<BSPointerHandleHazardBSUntypedPointerHandle215*>(data)[iindex]) BSPointerHandleHazardBSUntypedPointerHandle215(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_GuideEffect
+template unsigned int BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Add(BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>&&);
 
 // @f4 0x140c5e840  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_Hazard {
-struct BSPointerHandleHazardBSUntypedPointerHandle215;  // BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleHazardBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPointerHandleHazardBSUntypedPointerHandle215Array::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_Hazard
+template unsigned int BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140c5e880  game/magic/GuideEffect.cpp:152
 namespace ns_GuideEffect_CheckTarget {
@@ -827,25 +790,7 @@ unsigned char GuideEffect_CheckTarget(CheckTargetArgs* arArgs)
 }   // namespace ns_GuideEffect_CheckTarget
 
 // @f4 0x140c5e8b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_Hazard {
-struct BSPointerHandleHazardBSUntypedPointerHandle215;  // BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleHazardBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPointerHandleHazardBSUntypedPointerHandle215Array::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_Hazard
+template void BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140c5ee30  bsmain/bspointerhandlemanager.h:269
 namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle {

@@ -1,4 +1,5 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -76,6 +77,7 @@
 #include "layout/NiNode.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
 #include "layout/PowerUtils_GridAdjacencyMapNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x1402451d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_PickRefUpdateEvent_BSTArrayHeapAllocator_MoveItems {
@@ -158,20 +160,8 @@ void BSTEventSinkWorkshop_WorkshopModeEventPtrArray::MoveItems(uint32_t aiDestIn
 }   // namespace ns_BSTArray_MoveItems_WorkshopModeEvent
 
 // @f4 0x1402452c0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_MoveItems {
-struct PowerUtils_PowerGrid;  // PowerUtils::PowerGrid
-
-// BSTArray<PowerUtils::PowerGrid*, BSTArrayHeapAllocator>
-struct PowerUtils_PowerGridPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void PowerUtils_PowerGridPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(PowerUtils_PowerGrid*));
-}
-}   // namespace ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_MoveItems
+namespace ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_MoveItems { class PowerGrid; }   // PowerUtils::PowerGrid
+template void BSTArray<ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_MoveItems::PowerGrid*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1402452f0  bscore/bstbtree.h:934
 namespace ns_BSTBTreePolicy_MoveLeft_TESObjectREFR {
@@ -6137,23 +6127,8 @@ void BSTBTreePolicy_RemoveEntryFromNonLeaf_TESObjectREFR(SearchTree* tree, BSTBT
 }   // namespace ns_BSTBTreePolicy_RemoveEntryFromNonLeaf_TESObjectREFR
 
 // @f4 0x14024ab70  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_RemoveFast {
-struct Workshop_DeletedItemInfo;  // Workshop::DeletedItemInfo
-
-// BSTArray<Workshop::DeletedItemInfo*, BSTArrayHeapAllocator>
-struct Workshop_DeletedItemInfoPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void Workshop_DeletedItemInfoPtrArray::BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(Workshop_DeletedItemInfo*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_RemoveFast
+namespace ns_BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_RemoveFast { struct DeletedItemInfo; }   // Workshop::DeletedItemInfo
+template void BSTArray<ns_BSTArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator_RemoveFast::DeletedItemInfo*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14024abd0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BuildableAreaEvent {
@@ -6420,23 +6395,8 @@ BSTArrayIterator_PowerUtils_PowerGrid_ptr PointerArray::BSTArray_PowerUtils_Powe
 }   // namespace ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x14024b0e0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_RemoveFast_uint {
-struct PowerUtils_PowerGrid;  // PowerUtils::PowerGrid
-
-// BSTArray<PowerUtils::PowerGrid*, BSTArrayHeapAllocator>
-struct PowerUtils_PowerGridPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void PowerUtils_PowerGridPtrArray::BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(PowerUtils_PowerGrid*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_RemoveFast_uint
+namespace ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_RemoveFast_uint { class PowerGrid; }   // PowerUtils::PowerGrid
+template void BSTArray<ns_BSTArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator_RemoveFast_uint::PowerGrid*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14024b140  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_RemoveHeadPage_Workshop {

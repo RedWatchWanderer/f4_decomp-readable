@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/ContainerMenuBase in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
@@ -43,6 +44,7 @@
 #include "layout/ContainerMenuBase.h"
 #include "layout/InventoryUserUIInterface.h"
 #include "layout/std_unique_ptr_BSGFxShaderFXTarget.h"
+#include "BSTArray.inl"
 
 // @f4 0x140b095f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenuBase_lambda_3917b636_operator_call {
@@ -3239,26 +3241,7 @@ FXQuantityMenu* ContainerMenuBase_FXQuantityMenu_scalar_deleting_dtor(FXQuantity
 }   // namespace ns_ContainerMenuBase_FXQuantityMenu_scalar_deleting_dtor
 
 // @f4 0x140b10530  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_Clear_ContainerMenuBase {
-class TESBoundObject;
-
-// BSTArray<TESBoundObject*, BSTArrayHeapAllocator>: the allocator block, a spare word, then the element count.
-// src: modding community (array layout)
-struct TESBoundObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the elements are plain pointers, so only the block may need freeing.
-// src: BSTArray.h (the array clear shared by every element type)
-void BSTArray_TESBoundObject_BSTArrayHeapAllocator_Clear(TESBoundObjectPtrArray* self, bool abFreeMemory)
-{
-    if (self->data != nullptr) {
-        if (abFreeMemory) {
-            self->Deallocate();
-        }
-        self->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_Clear_ContainerMenuBase
+template void BSTArray<TESBoundObject const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140b10560  game/interface/Inventory3DManager.h:154
 namespace ns_Inventory3DManager_ClearInterface3DRenderer {

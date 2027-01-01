@@ -1,4 +1,5 @@
 // Functions of shared/water/BGSWaterAudio in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -32,6 +33,7 @@
 #include "enums/BSContainer.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "BSTArray.inl"
 
 // @f4 0x1407d3150  shared/water/BGSWaterAudio.cpp:115
 namespace ns_BGSWaterAudio_ctor {
@@ -1305,24 +1307,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiNode_BSSoundHandle(OwnedObject
 
 // @f4 0x1407d5730  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSSoundHandle_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<BSSoundHandle, BSTArrayHeapAllocator>::Add(const BSSoundHandle&);
 
 // @f4 0x1407d5790  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_Add {
@@ -1368,22 +1353,7 @@ uint32_t PointSmallArray::PushBack(const LocalNiPoint3& aValue)
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_Add
 
 // @f4 0x1407d5820  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_AddUninitialized {
-struct BSSoundHandle;  // BSSoundHandle
-
-// BSTArray<BSSoundHandle, BSTArrayHeapAllocator>
-struct BSSoundHandleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSSoundHandleArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSSoundHandle) */);
-}
-}   // namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSSoundHandle, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407d5860  bscore/BSTArray.inl:731
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_vftable[];
@@ -1427,25 +1397,7 @@ void* BSTScatterTableHeapAllocator_Allocate_NiNode_BSSoundHandle(ArrayAllocator*
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiNode_BSSoundHandle
 
 // @f4 0x1407d5910  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_Clear {
-struct BSSoundHandle;  // BSSoundHandle
-
-// BSTArray<BSSoundHandle, BSTArrayHeapAllocator>
-struct BSSoundHandleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSSoundHandleArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSSoundHandle, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1407d5940  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_Clear {
@@ -1683,24 +1635,7 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_NiNode_BSSoundHandle(BST
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiNode_BSSoundHandle
 
 // @f4 0x1407d5c60  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSSoundHandle_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSSoundHandle_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<BSSoundHandle, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1407d5ca0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_InitialSetup {

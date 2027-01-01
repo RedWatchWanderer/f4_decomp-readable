@@ -1,4 +1,5 @@
 // Functions of game/misc/BGSCreatedObjectManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
@@ -34,6 +35,7 @@
 #include "types/MagicItem.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x140d139b0  game/misc/BGSCreatedObjectManager.cpp:146
 namespace ns_BGSCreatedObjectManager_ctor {
@@ -3156,24 +3158,11 @@ void* BSTScatterTableHeapAllocator_Allocate_MagicItem_BSTSetKeyValuePolicy(Array
 
 // @f4 0x140d17d20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSCreatedObjectManager {
-struct BGSCreatedObjectManager_CreatedMagicItemData;  // BGSCreatedObjectManager::CreatedMagicItemData
-
-// BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>
-struct BGSCreatedObjectManager_CreatedMagicItemDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CreatedMagicItemData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSCreatedObjectManager_CreatedMagicItemDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_BGSCreatedObjectManager
+template void BSTArray<ns_BSTArray_Clear_BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d17d50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_Clear_BGSCreatedObjectManager {
@@ -3590,20 +3579,7 @@ void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t aiDestIndex, uint32_t a
 }
 
 // @f4 0x140d183c0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_MoveItems_BGSCreatedObjectManager {
-struct EffectItem;  // EffectItem
-
-// BSTArray<EffectItem, BSTArrayHeapAllocator>
-struct EffectItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void EffectItemArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 40  /* sizeof(EffectItem) */);
-}
-}   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_MoveItems_BGSCreatedObjectManager
+template void BSTArray<EffectItem, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140d183f0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSCreatedObjectManager {

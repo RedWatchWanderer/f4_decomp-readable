@@ -1,4 +1,5 @@
 // Functions of shared/formcomponents/TESProduceForm in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -22,6 +23,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "types/TESBoundObject.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace TESHarvestEvent { struct ItemHarvested; }
@@ -1896,137 +1898,38 @@ void* TESProduceForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
 // @f4 0x140163c50  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_TESHarvestEvent(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return iindex;
-}
+namespace TESHarvestEvent { struct ItemHarvested; }
+template unsigned int BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested>*, BSTArrayHeapAllocator>::Add(BSTEventSink<TESHarvestEvent::ItemHarvested>* const&);
 
 // @f4 0x140163cb0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_PickRefStateChangedEvent_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkPickRefStateChangedEvent;  // BSTEventSink<PickRefStateChangedEvent>
-
-// BSTArray<BSTEventSink<PickRefStateChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPickRefStateChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSTEventSink_PickRefStateChangedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkPickRefStateChangedEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkPickRefStateChangedEventPtrArray::BSTArray_BSTEventSink_PickRefStateChangedEvent_BSTArrayHeapAllocator_Add(BSTEventSinkPickRefStateChangedEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPickRefStateChangedEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPickRefStateChangedEvent**>(data)[iindex]) BSTEventSinkPickRefStateChangedEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PickRefStateChangedEvent_BSTArrayHeapAllocator_Add
+struct PickRefStateChangedEvent;
+template unsigned int BSTArray<BSTEventSink<PickRefStateChangedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PickRefStateChangedEvent>* const&);
 
 // @f4 0x140163d10  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_TESHarvestEvent {
-struct BSTEventSinkTESHarvestEvent_ItemHarvested;  // BSTEventSink<TESHarvestEvent::ItemHarvested>
-
-// BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESHarvestEvent_ItemHarvested*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_TESHarvestEvent
+namespace TESHarvestEvent { struct ItemHarvested; }
+template unsigned int BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140163d50  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTEventSink_PickRefStateChangedEvent {
-struct BSTEventSinkPickRefStateChangedEvent;  // BSTEventSink<PickRefStateChangedEvent>
-
-// BSTArray<BSTEventSink<PickRefStateChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPickRefStateChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkPickRefStateChangedEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkPickRefStateChangedEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_PickRefStateChangedEvent
+struct PickRefStateChangedEvent;
+template unsigned int BSTArray<BSTEventSink<PickRefStateChangedEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140163dc0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_TESHarvestEvent {
-struct BSTEventSinkTESHarvestEvent_ItemHarvested;  // BSTEventSink<TESHarvestEvent::ItemHarvested>
-
-// BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_TESHarvestEvent
+namespace TESHarvestEvent { struct ItemHarvested; }
+template void BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140163df0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTEventSink_PickRefStateChangedEvent {
-struct BSTEventSinkPickRefStateChangedEvent;  // BSTEventSink<PickRefStateChangedEvent>
-
-// BSTArray<BSTEventSink<PickRefStateChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPickRefStateChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkPickRefStateChangedEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTEventSink_PickRefStateChangedEvent
+struct PickRefStateChangedEvent;
+template void BSTArray<BSTEventSink<PickRefStateChangedEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140163e50  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_TESHarvestEvent {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_TESHarvestEvent()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_TESHarvestEvent
+namespace TESHarvestEvent { struct ItemHarvested; }
+template void BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140163e60  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_PickRefStateChangedEvent()
-{
-}
+struct PickRefStateChangedEvent;
+template void BSTArray<BSTEventSink<PickRefStateChangedEvent>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140163e70  bscore/BSTOptional.h:368
 struct UnkObject {
@@ -2091,36 +1994,12 @@ void BSTGlobalEvent_EventSourcePickRefStateChangedEventSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PickRefStateChangedEvent
 
 // @f4 0x140163fc0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_TESHarvestEvent {
-struct BSTEventSinkTESHarvestEvent_ItemHarvested;  // BSTEventSink<TESHarvestEvent::ItemHarvested>
-
-// BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkTESHarvestEvent_ItemHarvested*));
-}
-}   // namespace ns_BSTArray_MoveItems_TESHarvestEvent
+namespace TESHarvestEvent { struct ItemHarvested; }
+template void BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140163ff0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTEventSink_PickRefStateChangedEvent {
-struct BSTEventSinkPickRefStateChangedEvent;  // BSTEventSink<PickRefStateChangedEvent>
-
-// BSTArray<BSTEventSink<PickRefStateChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPickRefStateChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPickRefStateChangedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPickRefStateChangedEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTEventSink_PickRefStateChangedEvent
+struct PickRefStateChangedEvent;
+template void BSTArray<BSTEventSink<PickRefStateChangedEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140164020  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_Notify {
@@ -2537,42 +2416,12 @@ void BSTEventSource_TESHarvestEvent_ItemHarvested_RegisterSink(BSTEventSource_TE
 }   // namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_RegisterSink
 
 // @f4 0x1401648c0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_TESHarvestEvent {
-struct BSTEventSinkTESHarvestEvent_ItemHarvested;  // BSTEventSink<TESHarvestEvent::ItemHarvested>
-
-// BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESHarvestEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray::BSTArray_RemoveFast_TESHarvestEvent(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkTESHarvestEvent_ItemHarvested*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_TESHarvestEvent
+namespace TESHarvestEvent { struct ItemHarvested; }
+template void BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140164920  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTEventSink_PickRefStateChangedEvent {
-struct BSTEventSinkPickRefStateChangedEvent;  // BSTEventSink<PickRefStateChangedEvent>
-
-// BSTArray<BSTEventSink<PickRefStateChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPickRefStateChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_BSTEventSink_PickRefStateChangedEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkPickRefStateChangedEventPtrArray::BSTArray_RemoveFast_BSTEventSink_PickRefStateChangedEvent(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkPickRefStateChangedEvent*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PickRefStateChangedEvent
+struct PickRefStateChangedEvent;
+template void BSTArray<BSTEventSink<PickRefStateChangedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140164990  gamebryo/corelibs/nimain/NiSwitchNode.inl:25
 namespace ns_NiSwitchNode_SetIndex {

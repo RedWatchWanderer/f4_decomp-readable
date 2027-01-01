@@ -1,4 +1,5 @@
 // Functions of bsmenu/win32/BSScaleformRenderer_Win32 in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -18,6 +19,7 @@
 #include "enums/Scaleform_Render_ImageFormat.h"
 #include "layout/Ptr_Palette.h"
 #include "layout/Render_ImageData.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1951,57 +1953,12 @@ void* Scaleform_Render_RenderBuffer_RenderTargetData_scalar_deleting_dtor(Render
 }   // namespace ns_Scaleform_Render_RenderBuffer_RenderTargetData_scalar_deleting_dtor
 
 // @f4 0x14204ebf0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_SFRendererInitializedEvent {
 // src: PC_PDB_2019 0x14204ebf0
-
-struct SFRendererInitializedEvent;
-
-// The engine's dynamic array.  The allocator's block sits at the start, the
-// element count (BSTArrayBase) behind it.
-template <class T, class Alloc>
-class BSTArray
-{
-public:
-    unsigned int Add(const T& aValue);
-
-    Alloc allocator;      // +0x00: data, capacity
-    BSTArrayBase base;    // +0x10: size
-};
-
-template <class T, class Alloc>
-unsigned int BSTArray<T, Alloc>::Add(const T& aValue)
-{
-    BSTArrayAllocatorFunctor<Alloc> functor(&allocator);
-    const unsigned int iindex = base.AddUninitialized(functor, allocator.capacity, sizeof(T));
-    if (iindex != (unsigned int)-1)
-    {
-        T* pItem = (T*)allocator.data + iindex;
-        if (pItem)
-            *pItem = aValue;
-    }
-    return iindex;
-}
-
-template class BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>;
-}   // namespace ns_BSTArray_Add_SFRendererInitializedEvent
+template unsigned int BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<SFRendererInitializedEvent>* const&);
 
 // @f4 0x14204ec50  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_SFRendererInitializedEvent(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
+template unsigned int BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14204ecb0  Scaleform/src/render/Render_Image.h:1157
 extern uint64_t Scaleform_GetCurrentThreadId(void);
@@ -2020,23 +1977,7 @@ uint8_t Scaleform_Render_TextureManager_CanCreateTextureCurrentThread(int64_t se
 }
 
 // @f4 0x14204ece0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_SFRendererInitializedEvent {
-// BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
-struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the element pointers need no destructor, so only the
-// block is released, and only when freeMemory is set.
-void BSTArray_Clear_SFRendererInitializedEvent(BGSKeywordPtrArray* array, bool abFreeMemory)
-{
-    if (array->data) {
-        if (abFreeMemory) {
-            array->Deallocate();
-        }
-        array->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_SFRendererInitializedEvent
+template void BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14204ed10  Scaleform/src/render/Render_Image.h:1150
 namespace ns_Scaleform_Render_TextureManager_CreateDSBuffer {
@@ -2053,8 +1994,7 @@ int BGSActionData::Scaleform_Render_TextureManager_CreateDSBuffer() {
 
 // @f4 0x14204ed20  bscore/BSTArray.inl:1452
 // Empty stub: returns immediately without touching any state.
-void BSTArray_DestructItems_SFRendererInitializedEvent() {
-}
+template void BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14204ed30  Scaleform/src/render/Renderer2D.h:92
 namespace ns_Scaleform_Render_Renderer2D_Display_ContextImpl {
@@ -2245,17 +2185,7 @@ bool Scaleform_Render_TextureManager_IsNonPow2Supported()
 }
 
 // @f4 0x14204ee10  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_SFRendererInitializedEvent {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_MoveItems_SFRendererInitializedEvent(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_MoveItems_SFRendererInitializedEvent
+template void BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14204ee40  bscore/bstevent.h:207
 namespace ns_BSTEventSource_SFRendererInitializedEvent_Notify {
@@ -2440,27 +2370,7 @@ template Matrix2x4<float>& Matrix2x4<float>::Prepend(const Matrix2x4<float>& m);
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_Prepend
 
 // @f4 0x14204f220  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_SFRendererInitializedEvent {
-struct SFRendererInitializedEvent;
-
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    void RemoveFast(unsigned int aiIndex, unsigned int aiHowMany);
-};
-
-// src: PC_PDB_2019 0x14204f220
-template <>
-void BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int aiIndex, unsigned int aiHowMany)
-{
-    unsigned int tailCount = size - aiIndex - aiHowMany;
-    unsigned int moveCount = tailCount < aiHowMany ? tailCount : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSink<SFRendererInitializedEvent>*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_SFRendererInitializedEvent
+template void BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14204f2c0  Scaleform/src/render/d3d1x/D3D1x_HAL.h:57
 namespace ns_Scaleform_Render_D3D1x_HALInitParams_SetTextureManager {

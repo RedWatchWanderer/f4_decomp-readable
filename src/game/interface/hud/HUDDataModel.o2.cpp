@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDDataModel in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -16,6 +17,7 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "enums/BSEventNotifyControl.h"
+#include "BSTArray.inl"
 
 // @f4 0x140a5d100  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_VATSCommandTargetEvent {
@@ -814,308 +816,80 @@ void BSTSingletonSDMBase_KillSDM_HUDDataModel()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel
 
 // @f4 0x140a5d6d0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_ColorUpdateEvent_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkColorUpdateEvent;  // BSTEventSink<ColorUpdateEvent>
-
-// BSTArray<BSTEventSink<ColorUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkColorUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkColorUpdateEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkColorUpdateEvent*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_ColorUpdateEvent_BSTArrayHeapAllocator_MoveItems
+struct ColorUpdateEvent;
+template void BSTArray<BSTEventSink<ColorUpdateEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5d700  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_DoBeforeNewOrLoadCompletedEvent {
-struct BSTEventSinkDoBeforeNewOrLoadCompletedEvent;  // BSTEventSink<DoBeforeNewOrLoadCompletedEvent>
-
-// BSTArray<BSTEventSink<DoBeforeNewOrLoadCompletedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDoBeforeNewOrLoadCompletedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkDoBeforeNewOrLoadCompletedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkDoBeforeNewOrLoadCompletedEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_DoBeforeNewOrLoadCompletedEvent
+struct DoBeforeNewOrLoadCompletedEvent;
+template void BSTArray<BSTEventSink<DoBeforeNewOrLoadCompletedEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5d730  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_QueueSurvivalBumpDownMessage {
-struct BSTEventSinkQueueSurvivalBumpDownMessage;  // BSTEventSink<QueueSurvivalBumpDownMessage>
-
-// BSTArray<BSTEventSink<QueueSurvivalBumpDownMessage>*, BSTArrayHeapAllocator>
-struct BSTEventSinkQueueSurvivalBumpDownMessagePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkQueueSurvivalBumpDownMessagePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkQueueSurvivalBumpDownMessage*));
-}
-}   // namespace ns_BSTArray_MoveItems_QueueSurvivalBumpDownMessage
+struct QueueSurvivalBumpDownMessage;
+template void BSTArray<BSTEventSink<QueueSurvivalBumpDownMessage>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5d760  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_RevertPlayerCharacterEvent {
-struct BSTEventSinkRevertPlayerCharacterEvent;  // BSTEventSink<RevertPlayerCharacterEvent>
-
-// BSTArray<BSTEventSink<RevertPlayerCharacterEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRevertPlayerCharacterEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkRevertPlayerCharacterEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkRevertPlayerCharacterEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_RevertPlayerCharacterEvent
+struct RevertPlayerCharacterEvent;
+template void BSTArray<BSTEventSink<RevertPlayerCharacterEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5d790  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_ConditionBoyEvent {
-struct BSTEventSinkBSTValueRequestEventConditionBoyEvent;  // BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventConditionBoyEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventConditionBoyEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventConditionBoyEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_ConditionBoyEvent
+class ConditionBoyEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent>>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5d7c0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_FaderMenuDisplayState {
-struct BSTEventSinkBSTValueRequestEventFaderMenuDisplayState;  // BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventFaderMenuDisplayStatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventFaderMenuDisplayStatePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventFaderMenuDisplayState*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_FaderMenuDisplayState
+class FaderMenuDisplayState;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5d7f0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerActivatePickRefEvent {
-struct BSTEventSinkBSTValueRequestEventPlayerActivatePickRefEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventPlayerActivatePickRefEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventPlayerActivatePickRefEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventPlayerActivatePickRefEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerActivatePickRefEvent
+class PlayerActivatePickRefEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent>>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5d820  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerAutoAimActorEvent {
-struct BSTEventSinkBSTValueRequestEventPlayerAutoAimActorEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventPlayerAutoAimActorEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventPlayerAutoAimActorEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventPlayerAutoAimActorEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerAutoAimActorEvent
+class PlayerAutoAimActorEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent>>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5d850  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_SaveLoadMessageStringEvent {
-struct BSTEventSinkBSTValueRequestEventSaveLoadMessageStringEvent;  // BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventSaveLoadMessageStringEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventSaveLoadMessageStringEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventSaveLoadMessageStringEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_SaveLoadMessageStringEvent
+class SaveLoadMessageStringEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5d880  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_VATSCommandTargetEvent {
-struct BSTEventSinkBSTValueRequestEventVATSCommandTargetEvent;  // BSTEventSink<BSTValueRequestEvent<VATSCommandTargetEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<VATSCommandTargetEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventVATSCommandTargetEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventVATSCommandTargetEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventVATSCommandTargetEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_VATSCommandTargetEvent
+class VATSCommandTargetEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<VATSCommandTargetEvent>>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5d8b0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent {
-struct BSTEventSinkBSTValueRequestEventVATSForcedEnemyHealthPercentEvent;  // BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventVATSForcedEnemyHealthPercentEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventVATSForcedEnemyHealthPercentEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventVATSForcedEnemyHealthPercentEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent
+class VATSForcedEnemyHealthPercentEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5d8e0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkConditionBoyEvent;  // BSTEventSink<ConditionBoyEvent>
-
-// BSTArray<BSTEventSink<ConditionBoyEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkConditionBoyEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkConditionBoyEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkConditionBoyEvent*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_MoveItems
+class ConditionBoyEvent;
+template void BSTArray<BSTEventSink<ConditionBoyEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5d910  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTEventSink_FaderMenuDisplayState {
-struct BSTEventSinkFaderMenuDisplayState;  // BSTEventSink<FaderMenuDisplayState>
-
-// BSTArray<BSTEventSink<FaderMenuDisplayState>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFaderMenuDisplayStatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkFaderMenuDisplayStatePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkFaderMenuDisplayState*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTEventSink_FaderMenuDisplayState
+class FaderMenuDisplayState;
+template void BSTArray<BSTEventSink<FaderMenuDisplayState>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5d940  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerActivatePickRefEvent {
-struct BSTEventSinkPlayerActivatePickRefEvent;  // BSTEventSink<PlayerActivatePickRefEvent>
-
-// BSTArray<BSTEventSink<PlayerActivatePickRefEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerActivatePickRefEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPlayerActivatePickRefEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPlayerActivatePickRefEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerActivatePickRefEvent
+class PlayerActivatePickRefEvent;
+template void BSTArray<BSTEventSink<PlayerActivatePickRefEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5d970  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerAutoAimActorEvent {
-struct BSTEventSinkPlayerAutoAimActorEvent;  // BSTEventSink<PlayerAutoAimActorEvent>
-
-// BSTArray<BSTEventSink<PlayerAutoAimActorEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerAutoAimActorEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPlayerAutoAimActorEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPlayerAutoAimActorEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerAutoAimActorEvent
+class PlayerAutoAimActorEvent;
+template void BSTArray<BSTEventSink<PlayerAutoAimActorEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5d9a0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTEventSink_SaveLoadMessageStringEvent {
-struct BSTEventSinkSaveLoadMessageStringEvent;  // BSTEventSink<SaveLoadMessageStringEvent>
-
-// BSTArray<BSTEventSink<SaveLoadMessageStringEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSaveLoadMessageStringEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkSaveLoadMessageStringEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkSaveLoadMessageStringEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTEventSink_SaveLoadMessageStringEvent
+class SaveLoadMessageStringEvent;
+template void BSTArray<BSTEventSink<SaveLoadMessageStringEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5d9d0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_SaveLoadMessageTypeEvent {
-struct BSTEventSinkSaveLoadMessageTypeEvent;  // BSTEventSink<SaveLoadMessageTypeEvent>
-
-// BSTArray<BSTEventSink<SaveLoadMessageTypeEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSaveLoadMessageTypeEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkSaveLoadMessageTypeEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkSaveLoadMessageTypeEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_SaveLoadMessageTypeEvent
+class SaveLoadMessageTypeEvent;
+template void BSTArray<BSTEventSink<SaveLoadMessageTypeEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5da00  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTEventSink_VATSCommandTargetEvent {
-struct BSTEventSinkVATSCommandTargetEvent;  // BSTEventSink<VATSCommandTargetEvent>
-
-// BSTArray<BSTEventSink<VATSCommandTargetEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkVATSCommandTargetEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkVATSCommandTargetEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkVATSCommandTargetEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTEventSink_VATSCommandTargetEvent
+class VATSCommandTargetEvent;
+template void BSTArray<BSTEventSink<VATSCommandTargetEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5da30  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTEventSink_VATSForcedEnemyHealthPercentEvent {
-struct BSTEventSinkVATSForcedEnemyHealthPercentEvent;  // BSTEventSink<VATSForcedEnemyHealthPercentEvent>
-
-// BSTArray<BSTEventSink<VATSForcedEnemyHealthPercentEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkVATSForcedEnemyHealthPercentEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkVATSForcedEnemyHealthPercentEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkVATSForcedEnemyHealthPercentEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTEventSink_VATSForcedEnemyHealthPercentEvent
+class VATSForcedEnemyHealthPercentEvent;
+template void BSTArray<BSTEventSink<VATSForcedEnemyHealthPercentEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a5da60  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_Notify {
@@ -5088,313 +4862,80 @@ void BSTEventSource_VATSForcedEnemyHealthPercentEvent_RegisterSink(BSTEventSourc
 }   // namespace ns_BSTEventSource_VATSForcedEnemyHealthPercentEvent_RegisterSink
 
 // @f4 0x140a61f40  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_ColorUpdateEvent_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_ColorUpdateEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ColorUpdateEvent_BSTArrayHeapAllocator_RemoveFast
+struct ColorUpdateEvent;
+template void BSTArray<BSTEventSink<ColorUpdateEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a61fa0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_DoBeforeNewOrLoadCompletedEvent {
-void BSTArray_RemoveFast_DoBeforeNewOrLoadCompletedEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_DoBeforeNewOrLoadCompletedEvent
+struct DoBeforeNewOrLoadCompletedEvent;
+template void BSTArray<BSTEventSink<DoBeforeNewOrLoadCompletedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a62000  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_QueueSurvivalBumpDownMessage {
-void BSTArray_RemoveFast_QueueSurvivalBumpDownMessage(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_QueueSurvivalBumpDownMessage
+struct QueueSurvivalBumpDownMessage;
+template void BSTArray<BSTEventSink<QueueSurvivalBumpDownMessage>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a62060  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_RevertPlayerCharacterEvent {
-void BSTArray_RemoveFast_RevertPlayerCharacterEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_RevertPlayerCharacterEvent
+struct RevertPlayerCharacterEvent;
+template void BSTArray<BSTEventSink<RevertPlayerCharacterEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a620c0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_ConditionBoyEvent {
-void BSTArray_RemoveFast_ConditionBoyEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_ConditionBoyEvent
+class ConditionBoyEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent>>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a62120  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSTValueRequestEvent_FaderMenuDisplayState(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+class FaderMenuDisplayState;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a62180  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActivatePickRefEvent(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+class PlayerActivatePickRefEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent>>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a621e0  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAutoAimActorEvent(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+class PlayerAutoAimActorEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent>>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a62240  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_SaveLoadMessageStringEvent {
-void BSTArray_RemoveFast_BSTValueRequestEvent_SaveLoadMessageStringEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_SaveLoadMessageStringEvent
+class SaveLoadMessageStringEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a622a0  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSTValueRequestEvent_VATSCommandTargetEvent(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+class VATSCommandTargetEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<VATSCommandTargetEvent>>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a62300  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+class VATSForcedEnemyHealthPercentEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a62360  bscore/BSTArray.inl:1146
-void BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+class ConditionBoyEvent;
+template void BSTArray<BSTEventSink<ConditionBoyEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a623c0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTEventSink_FaderMenuDisplayState {
-void BSTArray_RemoveFast_BSTEventSink_FaderMenuDisplayState(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_FaderMenuDisplayState
+class FaderMenuDisplayState;
+template void BSTArray<BSTEventSink<FaderMenuDisplayState>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a62420  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerActivatePickRefEvent {
-void BSTArray_RemoveFast_BSTEventSink_PlayerActivatePickRefEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerActivatePickRefEvent
+class PlayerActivatePickRefEvent;
+template void BSTArray<BSTEventSink<PlayerActivatePickRefEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a62480  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerAutoAimActorEvent {
-void BSTArray_RemoveFast_BSTEventSink_PlayerAutoAimActorEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerAutoAimActorEvent
+class PlayerAutoAimActorEvent;
+template void BSTArray<BSTEventSink<PlayerAutoAimActorEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a624e0  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSTEventSink_SaveLoadMessageStringEvent(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+class SaveLoadMessageStringEvent;
+template void BSTArray<BSTEventSink<SaveLoadMessageStringEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a62540  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_SaveLoadMessageTypeEvent {
-void BSTArray_RemoveFast_SaveLoadMessageTypeEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_SaveLoadMessageTypeEvent
+class SaveLoadMessageTypeEvent;
+template void BSTArray<BSTEventSink<SaveLoadMessageTypeEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a625a0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTEventSink_VATSCommandTargetEvent {
-void BSTArray_RemoveFast_BSTEventSink_VATSCommandTargetEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_VATSCommandTargetEvent
+class VATSCommandTargetEvent;
+template void BSTArray<BSTEventSink<VATSCommandTargetEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a62600  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTEventSink_VATSForcedEnemyHealthPercentEvent {
-void BSTArray_RemoveFast_BSTEventSink_VATSForcedEnemyHealthPercentEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_VATSForcedEnemyHealthPercentEvent
+class VATSForcedEnemyHealthPercentEvent;
+template void BSTArray<BSTEventSink<VATSForcedEnemyHealthPercentEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a62670  bscore/BSTOptional.h:242
 extern "C" void BSFixedStringCS_operator_assign(void* self);

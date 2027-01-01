@@ -28,6 +28,7 @@
 #include "types/BGSStoryManagerNodeBase.h"
 #include "types/TESConditionItem.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x1407f4ec0  shared/radiant story/BGSStoryManagerQuestNode.cpp:51
 namespace ns_BGSStoryManagerQuestNode_RemoveChild {
@@ -2509,25 +2510,8 @@ void* BSTScatterTableHeapAllocator_Allocate_TESQuest_float(ArrayAllocator*, uint
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESQuest_float
 
 // @f4 0x1407f7830  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_Clear {
-struct TESQuest;  // TESQuest
-
-// BSTArray<TESQuest*, BSTArrayHeapAllocator>
-struct TESQuestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESQuestPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_Clear
+class TESQuest;
+template void BSTArray<TESQuest*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1407f7900  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSStoryManagerQuestNode_117_Create {
@@ -2898,20 +2882,8 @@ BSTScatterTableEntry_TESQuest_ptr_float* BSTScatterTableKernel_GetNewEntry_TESQu
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESQuest_float
 
 // @f4 0x1407f7ea0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_MoveItems {
-struct TESQuest;  // TESQuest
-
-// BSTArray<TESQuest*, BSTArrayHeapAllocator>
-struct TESQuestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void TESQuestPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESQuest*));
-}
-}   // namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_MoveItems
+class TESQuest;
+template void BSTArray<TESQuest*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1407f7ed0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESQuest_uint {
@@ -3240,25 +3212,8 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_TESQuest_float() {
 }   // namespace ns_BSTScatterTableBase_Rehash_TESQuest_float
 
 // @f4 0x1407f81c0  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_Remove {
-void BSTArray_TESQuest_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (aiHowMany == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
-                                  array->elements.size - aiIndex - aiHowMany, 8);
-        array->elements.size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_Remove
+class TESQuest;
+template void BSTArray<TESQuest*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1407f8220  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_TESQuest_uint {

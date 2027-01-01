@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/VATS in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
@@ -85,6 +86,7 @@
 #include "layout/NiPointer_Projectile.h"
 #include "layout/NiPointer_TESObjectREFR.h"
 #include "layout/VATS.h"
+#include "BSTArray.inl"
 
 namespace VATSEvents { struct ModeChange; }
 
@@ -6510,48 +6512,11 @@ void* ScalarDeletingDestructor(VATSUtils::ValidateStrangerLineOfSightGoalToOrigi
 }   // namespace ns_VATSUtils_ValidateStrangerLineOfSightGoalToOriginFunctor_scalar_deleting_dtor
 
 // @f4 0x140feb8d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_VATSEvents_ModeChange_BSTArrayHeapAllocator_Add {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSTEventSink_VATSEvents_ModeChange_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_VATSEvents_ModeChange_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_VATSEvents_ModeChange_BSTArrayHeapAllocator_Add
+namespace VATSEvents { struct ModeChange; }
+template unsigned int BSTArray<BSTEventSink<VATSEvents::ModeChange>*, BSTArrayHeapAllocator>::Add(BSTEventSink<VATSEvents::ModeChange>* const&);
 
 // @f4 0x140feb930  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkVATSCommand;  // BSTEventSink<VATSCommand>
-
-// BSTArray<BSTEventSink<VATSCommand>*, BSTArrayHeapAllocator>
-struct BSTEventSinkVATSCommandPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkVATSCommand* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkVATSCommandPtrArray::Add(BSTEventSinkVATSCommand* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkVATSCommand*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkVATSCommand**>(data)[iindex]) BSTEventSinkVATSCommand*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<VATSCommand>*, BSTArrayHeapAllocator>::Add(BSTEventSink<VATSCommand>* const&);
 
 // @f4 0x140feb990  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_VATS_2 {
@@ -6623,39 +6588,11 @@ int BSTObjectArena_Add_VATS(layout::BSTObjectArena_BSPointerHandle_TESObjectREFR
 
 // @f4 0x140feba30  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_VATSEvents(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
+namespace VATSEvents { struct ModeChange; }
+template unsigned int BSTArray<BSTEventSink<VATSEvents::ModeChange>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140feba70  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_AddUninitialized {
-struct BSTEventSinkVATSCommand;  // BSTEventSink<VATSCommand>
-
-// BSTArray<BSTEventSink<VATSCommand>*, BSTArrayHeapAllocator>
-struct BSTEventSinkVATSCommandPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkVATSCommandPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkVATSCommand*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSTEventSink<VATSCommand>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140febab0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_VATSCommand {
@@ -6676,46 +6613,11 @@ uint32_t BSTSmartPointerVATSCommandBSTSmartPointerIntrusiveRefCountArray::AddUni
 }   // namespace ns_BSTArray_AddUninitialized_VATSCommand
 
 // @f4 0x140febaf0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_VATSEvents_ModeChange_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkVATSEvents_ModeChange;  // BSTEventSink<VATSEvents::ModeChange>
-
-// BSTArray<BSTEventSink<VATSEvents::ModeChange>*, BSTArrayHeapAllocator>
-struct BSTEventSinkVATSEvents_ModeChangePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkVATSEvents_ModeChangePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_VATSEvents_ModeChange_BSTArrayHeapAllocator_Clear
+namespace VATSEvents { struct ModeChange; }
+template void BSTArray<BSTEventSink<VATSEvents::ModeChange>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140febb20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkVATSCommand;  // BSTEventSink<VATSCommand>
-
-// BSTArray<BSTEventSink<VATSCommand>*, BSTArrayHeapAllocator>
-struct BSTEventSinkVATSCommandPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkVATSCommandPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<VATSCommand>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140febb50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_VATSCommand {
@@ -6870,20 +6772,13 @@ void VATSCameraContext::ClearContext()
 }   // namespace ns_VATSCameraContext_ClearContext
 
 // @f4 0x140febc90  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_VATSEvents {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_VATSEvents()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_VATSEvents
+namespace VATSEvents { struct ModeChange; }
+template void BSTArray<BSTEventSink<VATSEvents::ModeChange>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140febca0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<BSTEventSink<VATSCommand>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140febcb0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_VATSCommand {
@@ -7219,36 +7114,11 @@ void Array::BSTArray_InsertUninitialized_VATSCommand(uint32_t aiIndex)
 }   // namespace ns_BSTArray_InsertUninitialized_VATSCommand
 
 // @f4 0x140fec960  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_VATSEvents {
-struct BSTEventSinkVATSEvents_ModeChange;  // BSTEventSink<VATSEvents::ModeChange>
-
-// BSTArray<BSTEventSink<VATSEvents::ModeChange>*, BSTArrayHeapAllocator>
-struct BSTEventSinkVATSEvents_ModeChangePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkVATSEvents_ModeChangePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkVATSEvents_ModeChange*));
-}
-}   // namespace ns_BSTArray_MoveItems_VATSEvents
+namespace VATSEvents { struct ModeChange; }
+template void BSTArray<BSTEventSink<VATSEvents::ModeChange>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140fec990  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkVATSCommand;  // BSTEventSink<VATSCommand>
-
-// BSTArray<BSTEventSink<VATSCommand>*, BSTArrayHeapAllocator>
-struct BSTEventSinkVATSCommandPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkVATSCommandPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkVATSCommand*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTEventSink<VATSCommand>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140fec9c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_VATSCommand {
@@ -7869,43 +7739,11 @@ template BSTArrayIterator<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveR
 }   // namespace ns_BSTArray_RemoveAt_VATSCommand
 
 // @f4 0x140fed570  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_VATSEvents {
-// A BSTArray of 8-byte elements on the heap allocator.
-struct BSTPointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Removes count elements at index by moving the array's tail into the gap (order not kept)
-// src: reasoned name (BSTArray RemoveFast pattern)
-void BSTPointerArrayRemoveFast(BSTPointerArray* array, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t size = array->base.size;
-    uint32_t moveCount = aiHowMany;
-    if (size - aiIndex - aiHowMany < aiHowMany) {
-        moveCount = size - aiIndex - aiHowMany;
-    }
-    array->base.MoveItems(array->allocator.data, aiIndex, size - moveCount, moveCount, 8);
-    array->base.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_VATSEvents
+namespace VATSEvents { struct ModeChange; }
+template void BSTArray<BSTEventSink<VATSEvents::ModeChange>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140fed5d0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_RemoveFast
+template void BSTArray<BSTEventSink<VATSCommand>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140fed630  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator {

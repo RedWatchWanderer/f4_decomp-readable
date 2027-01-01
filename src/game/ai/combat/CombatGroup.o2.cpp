@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatGroup in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
@@ -21,6 +22,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "Actor.h"
 #include "layout/BSTScatterTableKernel_BSPointerHandle_Actor_BSPointerHandle_Actor.h"
+#include "BSTArray.inl"
 
 // @f4 0x14103b530  game/ai/combat/CombatBlackboard.h:59
 void BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_Actor(void* object);
@@ -331,45 +333,19 @@ unsigned int BSTScatterTableKernel_HashToIndex_CombatGroup(layout::BSTScatterTab
 
 // @f4 0x14103bac0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_ClusterMember_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_ClusterMember_BSScrapArrayAllocator_InitialReserve(uint32_t count);
+struct ClusterMember {
+    uint64_t f[4];   // size 0x20
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_ClusterMember_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 32);
-}
 }   // namespace ns_BSTArray_ClusterMember_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_ClusterMember_BSScrapArrayAllocator_InitialReserve::ClusterMember, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14103bb00  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_InitialReserve(uint32_t count);
+struct CombatStrengthActorData {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
-}
 }   // namespace ns_BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_InitialReserve::CombatStrengthActorData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14103bb60  bscore/BSTArray.inl:745
 namespace ns_BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_Insert {
@@ -476,51 +452,27 @@ void CombatBlackboardMember_MergeObjects_Actor(CombatBlackboardSetMember* self, 
 
 // @f4 0x14103bc60  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_MoveItems {
-struct CombatMember;  // CombatMember
-
-// BSTArray<CombatMember, BSTArrayHeapAllocator>
-struct CombatMemberArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct CombatMember {
+    uint64_t f[3];   // size 0x18
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void CombatMemberArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 24  /* sizeof(CombatMember) */);
-}
 }   // namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_CombatMember_BSTArrayHeapAllocator_MoveItems::CombatMember, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14103bc90  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_MoveItems {
-struct CombatSearchLocation;  // CombatSearchLocation
-
-// BSTArray<CombatSearchLocation, BSTArrayHeapAllocator>
-struct CombatSearchLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct CombatSearchLocation {
+    uint64_t f[6];   // size 0x30
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void CombatSearchLocationArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 48  /* sizeof(CombatSearchLocation) */);
-}
 }   // namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_MoveItems::CombatSearchLocation, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14103bcc0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_MoveItems {
-struct CombatTarget;  // CombatTarget
-
-// BSTArray<CombatTarget, BSTArrayHeapAllocator>
-struct CombatTargetArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct CombatTarget {
+    uint64_t f[26];   // size 0xd0
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void CombatTargetArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 208  /* sizeof(CombatTarget) */);
-}
 }   // namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_MoveItems::CombatTarget, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14103bcf0  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
@@ -899,81 +851,31 @@ void CombatBlackboardMember::SaveObject(BGSSaveGameBuffer* apSaveGameBuffer, voi
 }
 
 // @f4 0x14103c5e0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_float_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_float_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_float_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 4);
-}
-}   // namespace ns_BSTArray_float_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<float, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14103c620  bscore/BSTArray.inl:451
 namespace ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct CombatSearchDoor {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 12);
-}
 }   // namespace ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_SetAllocSize::CombatSearchDoor, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14103c660  bscore/BSTArray.inl:451
 namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct CombatSearchLocation {
+    uint64_t f[6];   // size 0x30
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 48);
-}
 }   // namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_SetAllocSize::CombatSearchLocation, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14103c6a0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_CombatTarget_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct CombatTarget {
+    uint64_t f[26];   // size 0xd0
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_CombatTarget_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 208);
-}
 }   // namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_SetAllocSize::CombatTarget, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14103c6f0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatGroup_2 {

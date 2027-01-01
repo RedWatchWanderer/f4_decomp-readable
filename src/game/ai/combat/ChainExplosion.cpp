@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/ChainExplosion in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -23,6 +24,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct BeamProjectileImpactEvent;
@@ -788,45 +790,11 @@ void* IExplosionFactory_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_IExplosionFactory_scalar_deleting_dtor
 
 // @f4 0x140d21ad0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BeamProjectileImpactEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BeamProjectileImpactEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BeamProjectileImpactEvent
+template unsigned int BSTArray<BSTEventSink<BeamProjectileImpactEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BeamProjectileImpactEvent>* const&);
 
 // @f4 0x140d21b30  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BeamProjectileImpactEvent {
-struct BSTEventSinkBeamProjectileImpactEvent;  // BSTEventSink<BeamProjectileImpactEvent>
-
-// BSTArray<BSTEventSink<BeamProjectileImpactEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBeamProjectileImpactEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBeamProjectileImpactEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBeamProjectileImpactEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BeamProjectileImpactEvent
+template unsigned int BSTArray<BSTEventSink<BeamProjectileImpactEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140d21b70  game/ai/combat/Explosion.h:126
 namespace ns_ConcreteExplosionFactory_ChainExplosion_1_Create {
@@ -978,20 +946,7 @@ extern "C" uint32_t* BSPointerHandleManagerInterface_Projectile_HandleManager_Ge
 }   // namespace ns_BSPointerHandleManagerInterface_Projectile_HandleManager_GetHandle
 
 // @f4 0x140d22040  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BeamProjectileImpactEvent {
-struct BSTEventSinkBeamProjectileImpactEvent;  // BSTEventSink<BeamProjectileImpactEvent>
-
-// BSTArray<BSTEventSink<BeamProjectileImpactEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBeamProjectileImpactEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBeamProjectileImpactEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBeamProjectileImpactEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BeamProjectileImpactEvent
+template void BSTArray<BSTEventSink<BeamProjectileImpactEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140d220b0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BeamProjectileImpactEvent_RegisterSink {
@@ -1074,21 +1029,7 @@ void BSTEventSource_BeamProjectileImpactEvent_RegisterSink(BSTEventSource_BeamPr
 }   // namespace ns_BSTEventSource_BeamProjectileImpactEvent_RegisterSink
 
 // @f4 0x140d22260  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BeamProjectileImpactEvent {
-void BSTArray_RemoveFast_BeamProjectileImpactEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BeamProjectileImpactEvent
+template void BSTArray<BSTEventSink<BeamProjectileImpactEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140d22300  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BeamProjectileImpactEvent_UnregisterSink {

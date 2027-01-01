@@ -1,4 +1,5 @@
 // Functions of game/misc/DeferredDeleter in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -22,22 +23,11 @@
 #include "layout/BSTSmartPointer_BSAnimationGraphManager.h"
 #include "layout/NiPointer_BSCloneReserver.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTArray.inl"
 
 // @f4 0x140d307b0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_DeferredDeleter {
-struct BSTEventSinkDeferredDeleter_QueueStatusEvent;  // BSTEventSink<DeferredDeleter::QueueStatusEvent>
-
-// BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkDeferredDeleter_QueueStatusEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_DeferredDeleter
+namespace DeferredDeleter { class QueueStatusEvent; }
+template void BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140d307e0  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Next {
@@ -2179,21 +2169,8 @@ void BSTEventSource_DeferredDeleter_QueueStatusEvent_RegisterSink(BSTEventSource
 }   // namespace ns_BSTEventSource_DeferredDeleter_QueueStatusEvent_RegisterSink
 
 // @f4 0x140d34940  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_DeferredDeleter {
-void BSTArray_RemoveFast_DeferredDeleter(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_DeferredDeleter
+namespace DeferredDeleter { class QueueStatusEvent; }
+template void BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140d349a0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_RemoveHeadPage {

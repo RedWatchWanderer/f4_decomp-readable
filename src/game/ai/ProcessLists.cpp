@@ -89,6 +89,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_BSTempEffect.h"
 #include "layout/ProcessLists.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -13064,26 +13065,7 @@ uint32_t BSTArray_Add_SyncQueueObj(CountedArray* array, Counted** aValue) {
 }   // namespace ns_BSTArray_Add_SyncQueueObj
 
 // @f4 0x140f19e20  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add {
-
-
-// BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>
-struct BSTempEffectNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const NiPointer<BSTempEffect>& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTempEffectNiPtrArray::Add(const NiPointer<BSTempEffect>& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<BSTempEffect>));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiPointer<BSTempEffect>*>(data)[iindex]) NiPointer<BSTempEffect>(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::Add(const NiPointer<BSTempEffect>&);
 
 // @f4 0x140f19e90  bscore/BSTObjectArena.h:185
 void* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(void*, void*);
@@ -13452,39 +13434,19 @@ uint32_t BSTTupleActorBhkNPCollisionObjectArrayScrap::AddUninitialized()
 
 // @f4 0x140f1a300  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ActorProcessData {
-struct ProcessListJobs_ActorProcessData;  // ProcessListJobs::ActorProcessData
-
-// BSTArray<ProcessListJobs::ActorProcessData, BSTArrayHeapAllocator>
-struct ProcessListJobs_ActorProcessDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ActorProcessData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ProcessListJobs_ActorProcessDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(ProcessListJobs::ActorProcessData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_ActorProcessData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_ActorProcessData::ActorProcessData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140f1a340  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MFJobData {
-struct ProcessListJobs_MFJobData;  // ProcessListJobs::MFJobData
-
-// BSTArray<ProcessListJobs::MFJobData, BSTArrayHeapAllocator>
-struct ProcessListJobs_MFJobDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct MFJobData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ProcessListJobs_MFJobDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(ProcessListJobs::MFJobData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_MFJobData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_MFJobData::MFJobData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140f1a380  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PackageLocationsAwaitingPaths {
@@ -13740,24 +13702,11 @@ void ReferencePtrArray::BSTArray_ProcessListJobs_ActorProcessData_BSTArrayHeapAl
 
 // @f4 0x140f1a600  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocator_Clear {
-struct ProcessListJobs_MFJobData;  // ProcessListJobs::MFJobData
-
-// BSTArray<ProcessListJobs::MFJobData, BSTArrayHeapAllocator>
-struct ProcessListJobs_MFJobDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct MFJobData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ProcessListJobs_MFJobDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocator_Clear::MFJobData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140f1a630  bscore/BSTArray.inl:1188
 // BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_Clear: empties a heap array: when it has a buffer, destroys its elements (BSTArray_DestructItems_PackageLocationsAwaitingPaths over the whole
@@ -13994,11 +13943,12 @@ void BSTArray_DestructItems_ProcessListJobs(BSTArray_ProcessListJobs_ActorProces
 
 // @f4 0x140f1aa00  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocator_DestructItems {
-// Does nothing (an empty override or callback).
-void BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocator_DestructItems()
-{
-}
+struct MFJobData {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocator_DestructItems
+// Does nothing (an empty override or callback).
+template void BSTArray<ns_BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocator_DestructItems::MFJobData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140f1ab10  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_SyncQueueObj {
@@ -14224,43 +14174,19 @@ void Array::BSTArray_InitialReserve_Actor_bhkNPCollisionObject(uint32_t aiReserv
 
 // @f4 0x140f1adf0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_ProcessListJobs {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_ProcessListJobs(uint32_t count);
+struct ActorProcessData {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_ProcessListJobs(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
 }   // namespace ns_BSTArray_InitialReserve_ProcessListJobs
+template bool BSTArray<ns_BSTArray_InitialReserve_ProcessListJobs::ActorProcessData, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140f1ae30  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
+struct MFJobData {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
 }   // namespace ns_BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocator_InitialReserve::MFJobData, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140f1aed0  game/ai/ProcessLists.cpp:6127
 namespace ns_ProcessListMovementInterface_IsPlayerWaiting {
@@ -15555,72 +15481,7 @@ void LowListIndex_Reset()
 }   // namespace ns_LowListIndex_Reset
 
 // @f4 0x140f1c030  bscore/BSTArray.inl:380
-namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_SetSize {
-// src: PC_PDB_2019 0x141b10ff0 (BSTArrayHeapAllocator::Allocate; the shared header does not declare it yet)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// src: PC_PDB_2019 0x141b11070 (BSTArrayHeapAllocator::Reallocate; the shared header does not declare it yet)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-
-// The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t newSize);
-
-private:
-    // src: PC_PDB_2019
-    void ConstructDefaultItems(uint32_t index, uint32_t count)
-    {
-        T* items = static_cast<T*>(this->data) + index;
-        for (uint32_t i = 0; i < count; ++i) {
-            new (&items[i]) T();
-        }
-    }
-    // src: PC_PDB_2019
-    void DestructItems(uint32_t index, uint32_t count);
-};
-
-// Sets the element count, growing the block and building or destroying elements as needed.
-// src: PC_PDB_2019 0x140f1c030
-template <class T, class Allocator>
-bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        T* items = static_cast<T*>(this->data);
-        if (items) {
-            uint32_t count = size;
-            for (uint32_t i = 0; i < count; ++i) {
-                items[i].~T();
-            }
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > this->capacity) {
-        if (this->capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
-        }
-        if (bres) {
-            ConstructDefaultItems(size, aiNewSize - size);
-        }
-    } else if (aiNewSize < size) {
-        DestructItems(aiNewSize, size - aiNewSize);
-    } else {
-        ConstructDefaultItems(size, aiNewSize - size);
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-
-template bool BSTArray<NiPointer<BSTempEffect> , BSTArrayHeapAllocator>::SetSize(uint32_t);
-}   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140f1c180  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_Swap {

@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatTacticalUtilities in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include <stdint.h>
@@ -47,6 +48,7 @@
 #include "BSHandleRefObject.h"
 #include "layout/CombatFlagsT_int.h"
 #include "layout/CombatSuppressiveFireBehavior.h"
+#include "BSTArray.inl"
 
 // @f4 0x1409b5490  game/ai/combat/CombatTacticalUtilities.cpp:182
 uint64_t CombatObjectT_LoadGame_CombatSharedObject();
@@ -3957,23 +3959,7 @@ void CombatBlackboardMember_SaveObject_CombatSuppressiveFireBehavior(void* owner
 }
 
 // @f4 0x1409b9290  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_Actor {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_Actor(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_Actor(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 4);
-}
-}   // namespace ns_BSTArray_SetAllocSize_Actor
+template bool BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1409b92f0  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_BSTTuple_float_CombatController_BSTArrayHeapAllocator_Swap {

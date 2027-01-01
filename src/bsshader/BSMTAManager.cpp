@@ -1,4 +1,5 @@
 // Functions of bsshader/BSMTAManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -8,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <windows.h>
 #include <stdlib.h>
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BSMTAManager { class CalculateBoneMatricesTask; }
@@ -1084,182 +1086,75 @@ void BSMTAManager_JobData_dtor(int64_t *self)
 
 // @f4 0x142861840  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_CalculateBoneMatricesTask {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_CalculateBoneMatricesTask(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+struct CalculateBoneMatricesTask {
+    uint64_t f[1];   // size 0x8
 };
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_CalculateBoneMatricesTask(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_Add_CalculateBoneMatricesTask
+template unsigned int BSTArray<ns_BSTArray_Add_CalculateBoneMatricesTask::CalculateBoneMatricesTask, BSTArrayHeapAllocator>::Add(const ns_BSTArray_Add_CalculateBoneMatricesTask::CalculateBoneMatricesTask&);
 
 // @f4 0x1428618a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CalculateBoneMatricesTask {
-struct BSMTAManager_CalculateBoneMatricesTask;  // BSMTAManager::CalculateBoneMatricesTask
-
-// BSTArray<BSMTAManager::CalculateBoneMatricesTask, BSTArrayHeapAllocator>
-struct BSMTAManager_CalculateBoneMatricesTaskArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CalculateBoneMatricesTask {
+    uint64_t f[1];   // size 0x8
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSMTAManager_CalculateBoneMatricesTaskArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSMTAManager::CalculateBoneMatricesTask) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_CalculateBoneMatricesTask
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CalculateBoneMatricesTask::CalculateBoneMatricesTask, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1428618e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_RegisterBatchRendererPassTask {
-struct BSMTAManager_RegisterBatchRendererPassTask;  // BSMTAManager::RegisterBatchRendererPassTask
-
-// BSTArray<BSMTAManager::RegisterBatchRendererPassTask, BSTArrayHeapAllocator>
-struct BSMTAManager_RegisterBatchRendererPassTaskArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct RegisterBatchRendererPassTask {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSMTAManager_RegisterBatchRendererPassTaskArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSMTAManager::RegisterBatchRendererPassTask) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_RegisterBatchRendererPassTask
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_RegisterBatchRendererPassTask::RegisterBatchRendererPassTask, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142861920  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_RegisterGeometryGroupPassTask {
-struct BSMTAManager_RegisterGeometryGroupPassTask;  // BSMTAManager::RegisterGeometryGroupPassTask
-
-// BSTArray<BSMTAManager::RegisterGeometryGroupPassTask, BSTArrayHeapAllocator>
-struct BSMTAManager_RegisterGeometryGroupPassTaskArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct RegisterGeometryGroupPassTask {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSMTAManager_RegisterGeometryGroupPassTaskArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(BSMTAManager::RegisterGeometryGroupPassTask) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_RegisterGeometryGroupPassTask
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_RegisterGeometryGroupPassTask::RegisterGeometryGroupPassTask, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142861960  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_RegisterObjectTask {
-struct BSMTAManager_RegisterObjectTask;  // BSMTAManager::RegisterObjectTask
-
-// BSTArray<BSMTAManager::RegisterObjectTask, BSTArrayHeapAllocator>
-struct BSMTAManager_RegisterObjectTaskArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct RegisterObjectTask {
+    uint64_t f[7];   // size 0x38
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSMTAManager_RegisterObjectTaskArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 56  /* sizeof(BSMTAManager::RegisterObjectTask) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_RegisterObjectTask
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_RegisterObjectTask::RegisterObjectTask, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1428619a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_CalculateBoneMatricesTask {
-struct BSMTAManager_CalculateBoneMatricesTask;  // BSMTAManager::CalculateBoneMatricesTask
-
-// BSTArray<BSMTAManager::CalculateBoneMatricesTask, BSTArrayHeapAllocator>
-struct BSMTAManager_CalculateBoneMatricesTaskArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CalculateBoneMatricesTask {
+    uint64_t f[1];   // size 0x8
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSMTAManager_CalculateBoneMatricesTaskArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_CalculateBoneMatricesTask
+template void BSTArray<ns_BSTArray_Clear_CalculateBoneMatricesTask::CalculateBoneMatricesTask, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1428619d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_RegisterBatchRendererPassTask {
-struct BSMTAManager_RegisterBatchRendererPassTask;  // BSMTAManager::RegisterBatchRendererPassTask
-
-// BSTArray<BSMTAManager::RegisterBatchRendererPassTask, BSTArrayHeapAllocator>
-struct BSMTAManager_RegisterBatchRendererPassTaskArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct RegisterBatchRendererPassTask {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSMTAManager_RegisterBatchRendererPassTaskArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_RegisterBatchRendererPassTask
+template void BSTArray<ns_BSTArray_Clear_RegisterBatchRendererPassTask::RegisterBatchRendererPassTask, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142861a00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_RegisterGeometryGroupPassTask {
-struct BSMTAManager_RegisterGeometryGroupPassTask;  // BSMTAManager::RegisterGeometryGroupPassTask
-
-// BSTArray<BSMTAManager::RegisterGeometryGroupPassTask, BSTArrayHeapAllocator>
-struct BSMTAManager_RegisterGeometryGroupPassTaskArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct RegisterGeometryGroupPassTask {
+    uint64_t f[4];   // size 0x20
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSMTAManager_RegisterGeometryGroupPassTaskArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_RegisterGeometryGroupPassTask
+template void BSTArray<ns_BSTArray_Clear_RegisterGeometryGroupPassTask::RegisterGeometryGroupPassTask, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142861a30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSMTAManager_RegisterObjectTask_BSTArrayHeapAllocator_Clear {
-struct BSMTAManager_RegisterObjectTask;  // BSMTAManager::RegisterObjectTask
-
-// BSTArray<BSMTAManager::RegisterObjectTask, BSTArrayHeapAllocator>
-struct BSMTAManager_RegisterObjectTaskArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct RegisterObjectTask {
+    uint64_t f[7];   // size 0x38
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSMTAManager_RegisterObjectTaskArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSMTAManager_RegisterObjectTask_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSMTAManager_RegisterObjectTask_BSTArrayHeapAllocator_Clear::RegisterObjectTask, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142861a60  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -1269,27 +1164,30 @@ void BSTArray_DestructItems_CalculateBoneMatricesTask()
 
 // @f4 0x142861a70  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_RegisterBatchRendererPassTask {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_RegisterBatchRendererPassTask()
-{
-}
+struct RegisterBatchRendererPassTask {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_DestructItems_RegisterBatchRendererPassTask
+// Does nothing (an empty override or callback).
+template void BSTArray<ns_BSTArray_DestructItems_RegisterBatchRendererPassTask::RegisterBatchRendererPassTask, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x142861a80  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_RegisterGeometryGroupPassTask {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_RegisterGeometryGroupPassTask()
-{
-}
+struct RegisterGeometryGroupPassTask {
+    uint64_t f[4];   // size 0x20
+};
 }   // namespace ns_BSTArray_DestructItems_RegisterGeometryGroupPassTask
+// Does nothing (an empty override or callback).
+template void BSTArray<ns_BSTArray_DestructItems_RegisterGeometryGroupPassTask::RegisterGeometryGroupPassTask, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x142861a90  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_RegisterObjectTask {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_RegisterObjectTask()
-{
-}
+struct RegisterObjectTask {
+    uint64_t f[7];   // size 0x38
+};
 }   // namespace ns_BSTArray_DestructItems_RegisterObjectTask
+// Does nothing (an empty override or callback).
+template void BSTArray<ns_BSTArray_DestructItems_RegisterObjectTask::RegisterObjectTask, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x142861aa0  bsshader/BSMTAManager.cpp:143
 void BSGraphics_Utility_CalculateBoneMatrices(void*);
@@ -1432,41 +1330,19 @@ void ArrayPair::Clear() { first.Clear(); second.Clear(); }
 
 // @f4 0x142861c70  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_CalculateBoneMatricesTask {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_CalculateBoneMatricesTask(uint32_t count);
+struct CalculateBoneMatricesTask {
+    uint64_t f[1];   // size 0x8
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_CalculateBoneMatricesTask(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
 }   // namespace ns_BSTArray_SetAllocSize_CalculateBoneMatricesTask
+template bool BSTArray<ns_BSTArray_SetAllocSize_CalculateBoneMatricesTask::CalculateBoneMatricesTask, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142861cb0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_RegisterObjectTask {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_RegisterObjectTask(uint32_t count);
+struct RegisterObjectTask {
+    uint64_t f[7];   // size 0x38
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_RegisterObjectTask(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 56);
-}
 }   // namespace ns_BSTArray_SetAllocSize_RegisterObjectTask
+template bool BSTArray<ns_BSTArray_SetAllocSize_RegisterObjectTask::RegisterObjectTask, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142b4cb10  bsshader/BSMTAManager.cpp:301
 namespace ns_init_BSMTAManager_CalculateBoneMatricesTasksA {

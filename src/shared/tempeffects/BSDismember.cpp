@@ -1,4 +1,5 @@
 // Functions of shared/tempeffects/BSDismember in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include <float.h>
@@ -105,6 +106,7 @@
 #include "layout/NiPointer_BSSubIndexTriShape.h"
 #include "layout/hknpBody.h"
 #include "layout/hknpCollisionFlags.h"
+#include "BSTArray.inl"
 
 // @f4 0x1402acc00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSDismember_lambda_3917b636_operator_call {
@@ -11618,82 +11620,11 @@ void* VATSCommand_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 
 // @f4 0x1402bdb00  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSDismember_DismemberCSData_BSTArrayHeapAllocator_Add {
-
-class BSTArrayHeapAllocator
-{
-public:
-    Form** entries;
-    uint32_t capacity;
-};
-
-template<class Allocator>
-class BSTArrayAllocatorFunctor
-{
-public:
-    explicit BSTArrayAllocatorFunctor(Allocator& source) : allocator(&source) {}
-
-    virtual bool Allocate(uint32_t capacity, uint32_t elementSize);
-    virtual bool Resize(uint32_t capacity, uint32_t preserveCount, uint32_t skipCount,
-                        uint32_t copyOffset, uint32_t elementSize);
-
-private:
-    Allocator* allocator;
-};
-
-struct BSTArray_BSDismember_DismemberCSData_ptr : BSTArrayHeapAllocator
-{
-    uint32_t size;
-};
-
-uint32_t BSTArrayBase_AddUninitialized(uint32_t* size, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>* allocator,
-                       uint32_t capacity, uint32_t elementSize);
-
-uint32_t BSTArray_BSDismember_DismemberCSData_BSTArrayHeapAllocator_Add(BSTArray_BSDismember_DismemberCSData_ptr* array, Form* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(*array);
-    const uint32_t iindex = BSTArrayBase_AddUninitialized(&array->size, &allocator, array->capacity, sizeof(Form*));
-    if (iindex != uint32_t(-1))
-    {
-        Form** slot = array->entries + iindex;
-        if (slot)
-            *slot = aValue;
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSDismember_DismemberCSData_BSTArrayHeapAllocator_Add
+namespace ns_BSTArray_BSDismember_DismemberCSData_BSTArrayHeapAllocator_Add { struct DismemberCSData; }   // BSDismember::DismemberCSData
+template unsigned int BSTArray<ns_BSTArray_BSDismember_DismemberCSData_BSTArrayHeapAllocator_Add::DismemberCSData*, BSTArrayHeapAllocator>::Add(ns_BSTArray_BSDismember_DismemberCSData_BSTArrayHeapAllocator_Add::DismemberCSData* const&);
 
 // @f4 0x1402bdb60  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiNode_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_NiNode_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiNode_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<NiNode*, BSScrapArrayAllocator>::Add(NiNode* const&);
 
 // @f4 0x1402bdbc0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSDismember {
@@ -11908,40 +11839,11 @@ void BSDismembermentExtraData::AddObjectForBodyPart(int32_t aeBodyPart, NiAVObje
 
 // @f4 0x1402bde80  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSDismember(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
+namespace BSDismember { struct DismemberCSData; }
+template unsigned int BSTArray<BSDismember::DismemberCSData*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402bdec0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiNode_BSScrapArrayAllocator_AddUninitialized {
-struct NiNode;  // NiNode
-class ScrapHeap;
-
-// BSTArray<NiNode*, BSScrapArrayAllocator>
-struct NiNodePtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiNodePtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiNode*));
-}
-}   // namespace ns_BSTArray_NiNode_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<NiNode*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1402bdf00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_SeveredLimbData {
@@ -11957,22 +11859,7 @@ uint32_t AppendAlignedEntryOfSizeC0(uint8_t* fields) {
 }   // namespace ns_BSTArray_AddUninitialized_SeveredLimbData
 
 // @f4 0x1402bdf40  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSSubIndexTriShape {
-struct NiPointerBSSubIndexTriShape;  // NiPointer<BSSubIndexTriShape>
-
-// BSTArray<NiPointer<BSSubIndexTriShape>, BSTArrayHeapAllocator>
-struct NiPointerBSSubIndexTriShapeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerBSSubIndexTriShapeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<BSSubIndexTriShape>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSSubIndexTriShape
+template unsigned int BSTArray<NiPointer<BSSubIndexTriShape>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402bdf80  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_NiPointer {
@@ -12151,51 +12038,11 @@ uint64_t* BuildChunkIteratorAtBoundary700(const uintptr_t* fields, uint64_t* res
 }
 
 // @f4 0x1402be290  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSDismember_DismemberCSData_BSTArrayHeapAllocator_Clear {
-struct BSDismember_DismemberCSData;  // BSDismember::DismemberCSData
-
-// BSTArray<BSDismember::DismemberCSData*, BSTArrayHeapAllocator>
-struct BSDismember_DismemberCSDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSDismember_DismemberCSDataPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSDismember_DismemberCSData_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_BSDismember_DismemberCSData_BSTArrayHeapAllocator_Clear { struct DismemberCSData; }   // BSDismember::DismemberCSData
+template void BSTArray<ns_BSTArray_BSDismember_DismemberCSData_BSTArrayHeapAllocator_Clear::DismemberCSData*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1402be2c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiNode_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_NiNode_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_NiNode_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiNode_BSScrapArrayAllocator_Clear
+template void BSTArray<NiNode*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1402be2f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSDismember {
@@ -12252,45 +12099,7 @@ void BSTArray::BSTArray_Clear_BSDismember(bool abFreeMemory)
 }   // namespace ns_BSTArray_Clear_BSDismember
 
 // @f4 0x1402be370  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_BSSubIndexTriShape_BSTArrayHeapAllocator_Clear {
-struct NiPointer_BSSubIndexTriShape {
-    RefBase* m_pObject;
-};
-struct Elem16 {
-    RefBase* obj;
-    uint64_t unk08;
-};
-
-struct BSTArray_NiPointer_BSSubIndexTriShape {
-    NiPointer_BSSubIndexTriShape* pBuffer;
-    uint64_t cap;
-    uint32_t iSize;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_NiPointer_BSSubIndexTriShape_BSTArrayHeapAllocator_Clear(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void BSTArray_NiPointer_BSSubIndexTriShape::BSTArray_NiPointer_BSSubIndexTriShape_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    NiPointer_BSSubIndexTriShape* p = pBuffer;
-    if (p) {
-        if (iSize) {
-            size_t i = iSize;
-            do {
-                if (p->m_pObject) {
-                    p->m_pObject->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (abFreeMemory) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_BSSubIndexTriShape_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<BSSubIndexTriShape>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1402be3f0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_NiAVObject {
@@ -12946,25 +12755,7 @@ void BSTArray_DestructItems_BSDismember(BSTArray* array, uint32_t aiStartIndex, 
 }   // namespace ns_BSTArray_DestructItems_BSDismember
 
 // @f4 0x1402bebf0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_BSSubIndexTriShape {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
-
-void BSTArray_DestructItems_BSSubIndexTriShape(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
-{
-	NiRefObject** ppEntry = *apThis + aiStartIndex;
-	for (unsigned int i = 0; i < aiCount; ++i)
-	{
-		NiRefObject* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
-			pObject->DeleteThis();
-	}
-}
-}   // namespace ns_BSTArray_DestructItems_BSSubIndexTriShape
+template void BSTArray<NiPointer<BSSubIndexTriShape>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1402bee90  shared/tempeffects/BSDismember.cpp:397
 namespace ns_BSDismember_FindRootFunctor_DoFind {

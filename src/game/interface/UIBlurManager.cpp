@@ -1,4 +1,5 @@
 // Functions of game/interface/UIBlurManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -10,6 +11,7 @@
 #include "BSTEventSink.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/BlurEvent_BlurEventType.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct BlurEvent;
@@ -577,61 +579,13 @@ UIBlurManager* UIBlurManager_scalar_deleting_dtor(UIBlurManager* manager, uint32
 }
 
 // @f4 0x1412b8c70  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_Add {
-// BSTArray<void*, BSTArrayHeapAllocator>
-struct PtrArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-// Appends a pointer and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_Add(PtrArray* array, void* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-        ::new (static_cast<void**>(array->data) + iindex) void*(aValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<BlurEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BlurEvent>* const&);
 
 // @f4 0x1412b8cd0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_AddUninitialized {
-struct BSTEventSinkBlurEvent;  // BSTEventSink<BlurEvent>
-
-// BSTArray<BSTEventSink<BlurEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBlurEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBlurEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBlurEvent*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSTEventSink<BlurEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1412b8d10  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkBlurEvent;  // BSTEventSink<BlurEvent>
-
-// BSTArray<BSTEventSink<BlurEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBlurEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBlurEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<BlurEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1412b8d60  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BlurEvent {
@@ -686,20 +640,7 @@ void BSTGlobalEvent_EventSourceBlurEventSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BlurEvent
 
 // @f4 0x1412b8dc0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkBlurEvent;  // BSTEventSink<BlurEvent>
-
-// BSTArray<BSTEventSink<BlurEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBlurEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBlurEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBlurEvent*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTEventSink<BlurEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1412b8df0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_BlurEvent_ProcessEvent {
@@ -823,21 +764,7 @@ void BSTEventSource_BlurEvent_RegisterSink(BSTEventSource_BlurEvent* lists, void
 }   // namespace ns_BSTEventSource_BlurEvent_RegisterSink
 
 // @f4 0x1412b9030  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_RemoveFast
+template void BSTArray<BSTEventSink<BlurEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1412b9090  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BlurEvent_UnregisterSink {

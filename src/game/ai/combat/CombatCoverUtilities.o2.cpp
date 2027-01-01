@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatCoverUtilities in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSPathingLocation.h"
@@ -64,6 +65,7 @@
 #include "layout/CombatPathingGoalPolicyFindCover.h"
 #include "layout/CombatPathingSearchPolicyStandard.h"
 #include "layout/NiPointer_CombatCoverSearch.h"
+#include "BSTArray.inl"
 
 // @f4 0x14101f4e0  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
@@ -658,70 +660,13 @@ bool IsRecordValueNegative(const Record* record)
 }
 
 // @f4 0x14101faf0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve {
-// BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 88-byte items, with a functor
-// that lets it grow or free the array's BSTArrayHeapAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count);
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;  // 10
-};
-
-void Array::BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 88);
-}
-}   // namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<CombatCoverEdge, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14101fb30  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve {
-// BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 8-byte items, with a functor
-// that lets it grow or free the array's BSTArrayHeapAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count);
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;  // 10
-};
-
-void Array::BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<CombatCoverEdgeLocation, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14101fb70  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve {
-// BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 24-byte items, with a functor
-// that lets it grow or free the array's BSTArrayHeapAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count);
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;  // 10
-};
-
-void Array::BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
-}
-}   // namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<CombatCoverEdgeSegment, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14101fdf0  game/ai/combat/CombatPath.inl:207
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindCover {
@@ -3470,32 +3415,11 @@ void Array::BSTArray_SetAllocSize_bhkCollisionQueryResultHandle(uint32_t aiAlloc
 
 // @f4 0x141021d90  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_EdgeData {
-class CountedArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    bool BSTArray_SetSize_EdgeData(uint32_t count);
+struct EdgeData {
+    uint32_t f[9];   // size 0x24
 };
-bool BSTArrayHeapAllocator_Allocate(CountedArray* self, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(CountedArray* self, uint32_t count, uint32_t oldCount,
-                   uint32_t frontCount, uint32_t backCount, uint32_t itemSize);
-bool CountedArray::BSTArray_SetSize_EdgeData(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (this->data != nullptr)
-            this->size = aiNewSize;
-    } else if (aiNewSize == this->size) {
-        bres = true;
-    } else if (aiNewSize > this->capacity) {
-        if (this->capacity == 0)
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 0x24);
-        else
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, this->size, 0, 0, 0x24);
-    }
-    if (bres)
-        this->size = aiNewSize;
-    return bres;
-}
 }   // namespace ns_BSTArray_SetSize_EdgeData
+template bool BSTArray<ns_BSTArray_SetSize_EdgeData::EdgeData, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x141021e20  game/ai/combat/CombatPath.h:269
 namespace ns_CombatPathT_SetupDestination_CombatCoverUtilities {

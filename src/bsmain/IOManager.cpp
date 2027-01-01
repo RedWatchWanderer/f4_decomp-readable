@@ -1,4 +1,5 @@
 // Functions of bsmain/IOManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <windows.h>
@@ -28,6 +29,7 @@
 #include "types/IOManagerScheduleAccess.h"
 #include "types/IOSystemTask.h"
 #include "enums/BS_TASK_STATE.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -4540,27 +4542,7 @@ void* DeleteIOTask(void* object, uint32_t flags) {
 }   // namespace ns_IOTask_scalar_deleting_dtor
 
 // @f4 0x141ca64d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSTaskManagerTaskCycleComleteEvent {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTaskManagerTaskCycleComleteEvent(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_BSTaskManagerTaskCycleComleteEvent(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSTaskManagerTaskCycleComleteEvent
+template unsigned int BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTaskManagerTaskCycleComleteEvent>* const&);
 
 // @f4 0x141ca6530  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_BSTaskManagerWaitAction_BSTArrayHeapAllocator_Add {
@@ -4584,22 +4566,7 @@ uint32_t BSTEventSinkBSTaskManagerWaitActionPtrArray::Add(BSTEventSinkBSTaskMana
 }   // namespace ns_BSTArray_BSTEventSink_BSTaskManagerWaitAction_BSTArrayHeapAllocator_Add
 
 // @f4 0x141ca6590  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTaskManagerTaskCycleComleteEvent {
-struct BSTEventSinkBSTaskManagerTaskCycleComleteEvent;  // BSTEventSink<BSTaskManagerTaskCycleComleteEvent>
-
-// BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSTaskManagerTaskCycleComleteEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTaskManagerTaskCycleComleteEvent
+template unsigned int BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141ca65d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTaskManagerWaitAction {
@@ -4621,42 +4588,14 @@ uint32_t BSTEventSinkBSTaskManagerWaitActionPtrArray::AddUninitialized()
 
 // @f4 0x141ca6610  bscore/BSTArray.inl:731
 namespace ns_BSTArray_IOManager_DBEntry_BSTArrayHeapAllocator_AddUninitialized {
-struct IOManager_DBEntry;  // IOManager::DBEntry
-
-// BSTArray<IOManager::DBEntry, BSTArrayHeapAllocator>
-struct IOManager_DBEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct DBEntry {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t IOManager_DBEntryArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(IOManager::DBEntry) */);
-}
 }   // namespace ns_BSTArray_IOManager_DBEntry_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_IOManager_DBEntry_BSTArrayHeapAllocator_AddUninitialized::DBEntry, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141ca6660  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTaskManagerTaskCycleComleteEvent {
-struct BSTEventSinkBSTaskManagerTaskCycleComleteEvent;  // BSTEventSink<BSTaskManagerTaskCycleComleteEvent>
-
-// BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTaskManagerTaskCycleComleteEvent
+template void BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141ca6690  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTaskManagerWaitAction {
@@ -4681,24 +4620,11 @@ void BSTEventSinkBSTaskManagerWaitActionPtrArray::Clear(bool abFreeMemory)
 
 // @f4 0x141ca66c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_IOManager_DBEntry_BSTArrayHeapAllocator_Clear {
-struct IOManager_DBEntry;  // IOManager::DBEntry
-
-// BSTArray<IOManager::DBEntry, BSTArrayHeapAllocator>
-struct IOManager_DBEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct DBEntry {
+    uint64_t f[3];   // size 0x18
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IOManager_DBEntryArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_IOManager_DBEntry_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_IOManager_DBEntry_BSTArrayHeapAllocator_Clear::DBEntry, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141ca66f0  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Clear {
@@ -4814,20 +4740,7 @@ void BSTIntrusiveRBTree<IOTask, uint64_t, IOManagerScheduleAccess>::Insert(
 }   // namespace ns_BSTIntrusiveRBTree_IOTask_unsigned_int64_IOManagerScheduleAccess_Insert
 
 // @f4 0x141ca6910  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTaskManagerTaskCycleComleteEvent {
-struct BSTEventSinkBSTaskManagerTaskCycleComleteEvent;  // BSTEventSink<BSTaskManagerTaskCycleComleteEvent>
-
-// BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTaskManagerTaskCycleComleteEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTaskManagerTaskCycleComleteEvent
+template void BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141ca6940  bscore/BSTArray.inl:1478
 struct ArrayEntry;
@@ -5316,35 +5229,8 @@ void UnlinkTaggedRBNode(IOTask* node) {
 }   // namespace ns_BSTIntrusiveRBTree_IOTask_unsigned_int64_IOManagerScheduleAccess_Remove
 
 // @f4 0x141ca7280  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTaskManagerTaskCycleComleteEvent {
 // Element type for this array of task-cycle event sinks.
-template <class EventType>
-class BSTEventSink;
-
-class BSTaskManagerTaskCycleComleteEvent;
-
-// Layout for BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent>*, BSTArrayHeapAllocator>.
-// The allocator block is at offset 0x00, the base element count at 0x10.
-// src: PDB 1.10.155 class layout
-struct BSTArray_EventSinkPtr {
-    BSTArrayHeapAllocator allocator; // offset 0x00
-    BSTArrayBase base;               // offset 0x10
-};
-
-// BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *, BSTArrayHeapAllocator>::RemoveFast
-// src: PDB 1.10.155
-void BSTArray_RemoveFast_BSTaskManagerTaskCycleComleteEvent(BSTArray_EventSinkPtr *array,
-                   unsigned int aiIndex, unsigned int aiHowMany)
-{
-    unsigned int auiCount = aiHowMany;
-
-    if (array->base.size - aiIndex - aiHowMany < aiHowMany)
-        auiCount = array->base.size - aiIndex - aiHowMany;
-
-    array->base.MoveItems(array->allocator.data, aiIndex, array->base.size - auiCount, auiCount, 8u);
-    array->base.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTaskManagerTaskCycleComleteEvent
+template void BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141ca72e0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTaskManagerWaitAction(void* storage, uint32_t first, uint32_t count)

@@ -1,4 +1,5 @@
 // Functions of bsshader/BSFadeNode in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -30,6 +31,7 @@
 #include "types/NiTimeController.h"
 #include "types/ShadowSceneNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
 
 // @f4 0x1427d0380  bsshader/BSFadeNode.cpp:375
 namespace ns_BSFadeNode_CreateClone {
@@ -1555,21 +1557,11 @@ unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 
 // @f4 0x1427d3090  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSFadeNode {
-struct BSFadeNode_FlattenedGeometryData;  // BSFadeNode::FlattenedGeometryData
-
-// BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>
-struct BSFadeNode_FlattenedGeometryDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct FlattenedGeometryData {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSFadeNode_FlattenedGeometryDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(BSFadeNode::FlattenedGeometryData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BSFadeNode
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1427d30d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Clear {

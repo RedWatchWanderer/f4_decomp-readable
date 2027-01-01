@@ -79,6 +79,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x141d23a20  bsgraphics/BSGraphicsUtility.cpp:102
 namespace ns_BSGraphics_Utility_CalculateBoneMatrices {
@@ -5936,40 +5937,8 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
 }
 
 // @f4 0x141d2f720  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_Add_BSGraphicsUtility {
 // src: PDB 1.10.155
-
-class BSTriShape;
-
-extern "C" void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern "C" void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-struct LocalFunctor {
-    void* vftable;
-    BSScrapArrayAllocator* allocator;
-    __forceinline LocalFunctor(BSScrapArrayAllocator* a) : vftable(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable), allocator(a) {}
-    __forceinline ~LocalFunctor() { vftable = BSTArrayBase_IAllocatorFunctor_vftable; }
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& item);
-};
-
-template <>
-uint32_t BSTArray<BSTriShape*, BSScrapArrayAllocator>::Add(BSTriShape* const& aValue) {
-    uint32_t iindex;
-    {
-        LocalFunctor func(this);
-        iindex = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), capacity, sizeof(BSTriShape*));
-    }
-    if (iindex != 0xffffffffu) {
-        ::new (static_cast<BSTriShape**>(data) + iindex) BSTriShape*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_Add_BSGraphicsUtility
+template unsigned int BSTArray<BSTriShape*, BSScrapArrayAllocator>::Add(BSTriShape* const&);
 
 // @f4 0x141d2f790  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Add {

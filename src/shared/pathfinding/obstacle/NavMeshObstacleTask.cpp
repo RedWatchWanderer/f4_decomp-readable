@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/obstacle/NavMeshObstacleTask in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -21,6 +22,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x140766510  bsmain/BSModelDB.h:365
 // Capture object for the obstacle-task navigation-mesh operation lambda.
@@ -965,21 +967,7 @@ uint32_t EntryArray::Add(const ObstacleTaskNavMeshOperation* amValue)
 }   // namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Add
 
 // @f4 0x140767bc0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ObstacleTaskNavMeshOperation {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized_ObstacleTaskNavMeshOperation();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_ObstacleTaskNavMeshOperation()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 24);
-}
-}   // namespace ns_BSTArray_AddUninitialized_ObstacleTaskNavMeshOperation
+template unsigned int BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140767c00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Clear {
@@ -1089,20 +1077,7 @@ void BSTArray_DestructItems_ObstacleTaskNavMeshOperation(BSTArray_ObstacleTaskNa
 }   // namespace ns_BSTArray_DestructItems_ObstacleTaskNavMeshOperation
 
 // @f4 0x140767d10  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_MoveItems {
-struct ObstacleTaskNavMeshOperation;  // ObstacleTaskNavMeshOperation
-
-// BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator>
-struct ObstacleTaskNavMeshOperationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void ObstacleTaskNavMeshOperationArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 24  /* sizeof(ObstacleTaskNavMeshOperation) */);
-}
-}   // namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140767d40  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Remove {

@@ -129,6 +129,7 @@
 #include "layout/NiPointer_CombatCoverSearchResult.h"
 #include "layout/NiPointer_CombatPath.h"
 #include "layout/NiPointer_CombatSuppressiveFireBehavior.h"
+#include "BSTArray.inl"
 
 // @f4 0x1408ab200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoveredPath_lambda_3917b636_operator_call {
@@ -9826,19 +9827,11 @@ uint32_t BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_AddUninitialized
 
 // @f4 0x1408b6a50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_AddUninitialized {
-// A BSTArray of 0x28-byte items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapArray28 : public BSScrapArrayAllocator, public BSTArrayBase {
+struct CombatNavmeshSearchNode {
+    uint64_t f[5];   // size 0x28
 };
-
-// src: reasoned name (BSScrapArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x28-byte item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_AddUninitialized(ScrapArray28* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x28);
-}
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_AddUninitialized::CombatNavmeshSearchNode, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1408b6a90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_GenericShape {
@@ -10120,29 +10113,11 @@ void CombatCoverEdgeSegmentArray::Clear(bool abFreeMemory)
 
 // @f4 0x1408b6f70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct CombatNavmeshSearchNode {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_Clear::CombatNavmeshSearchNode, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1408b6fa0  bscore/BSTArray.inl:1188
 // BSTArray_Clear_GenericShape: empties a small array that has a block: frees the block when asked, and zeroes the count.
@@ -12447,24 +12422,11 @@ void Array::BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_InitialReserv
 
 // @f4 0x1408bc160  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_InitialReserve(uint32_t count);
+struct CombatNavmeshSearchNode {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 40);
-}
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_InitialReserve::CombatNavmeshSearchNode, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1408bc400  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel {
@@ -13001,31 +12963,19 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 
 // @f4 0x1408bcb10  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_MoveItems {
-// A BSTArray of 0x18-byte items on the engine heap (allocator at +0, count at +0x10).
-struct HeapArray18 : public BSTArrayHeapAllocator, public BSTArrayBase {
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-// src: reasoned name (BSTArray<T>::MoveItems, one instance of the template). Moves count 0x18-byte items from
-// srcIndex to destIndex inside the block.
-void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_MoveItems(HeapArray18* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, 0x18);
-}
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_MoveItems::BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1408bcb40  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_MoveItems {
-// A BSTArray of 0x28-byte items on the engine heap (allocator at +0, count at +0x10).
-struct HeapArray28 : public BSTArrayHeapAllocator, public BSTArrayBase {
+struct CombatNavmeshSearchNode {
+    uint64_t f[5];   // size 0x28
 };
-
-// src: reasoned name (BSTArray<T>::MoveItems, one instance of the template). Moves count 0x28-byte items from
-// srcIndex to destIndex inside the block.
-void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_MoveItems(HeapArray28* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, 0x28);
-}
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_MoveItems::CombatNavmeshSearchNode, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1408bcdc0  game/ai/combat/CombatPathBuilder.h:367
 extern "C" void* CombatNavmeshSearchT_QSearchPolicy_CombatPathingSearchPolicyCovered(void* self)
@@ -14883,23 +14833,11 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyS
 
 // @f4 0x1408be7f0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+struct CombatNavmeshSearchNode {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 40);
-}
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_SetAllocSize::CombatNavmeshSearchNode, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1408be830  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_CombatMathUtilities {
@@ -15090,41 +15028,11 @@ bool BSTArray<DebugDataEntry, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize
 
 // @f4 0x1408beae0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetSize {
-struct BSFastNavmeshEdgeHandle;  // BSFastNavmeshEdgeHandle
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>
-struct BSFastNavmeshEdgeHandleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSFastNavmeshEdgeHandleArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(BSFastNavmeshEdgeHandle) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(BSFastNavmeshEdgeHandle) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetSize::BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1408beb70  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_SetSize {

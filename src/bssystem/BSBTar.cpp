@@ -1,4 +1,5 @@
 // Functions of bssystem/BSBTar in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
@@ -15,6 +16,7 @@
 #include "shared/BSSystemFile.h"
 #include "enums/BSStorageDefs.h"
 #include "layout/std_unique_ptr_unsigned_char_0.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -605,21 +607,11 @@ uint32_t __fastcall BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Add
 
 // @f4 0x141b628b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BTar {
-struct BTar_ArchiveInfo_FileInfo;  // BTar::ArchiveInfo::FileInfo
-
-// BSTArray<BTar::ArchiveInfo::FileInfo, BSTArrayHeapAllocator>
-struct BTar_ArchiveInfo_FileInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct FileInfo {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BTar_ArchiveInfo_FileInfoArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BTar::ArchiveInfo::FileInfo) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BTar
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BTar::FileInfo, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141b628f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Clear {

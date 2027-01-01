@@ -1,4 +1,5 @@
 // Functions of bscore/BSCore in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <windows.h>
@@ -10,6 +11,7 @@
 #include "BSTArray.h"
 #include "shared/BSTArrayIterator.h"
 #include "types/BSTGlobalEvent.h"
+#include "BSTArray.inl"
 
 // @f4 0x141b1afc0  bscore/bscore.cpp:19
 extern unsigned char bCoreInitialized;
@@ -378,25 +380,9 @@ BSTGlobalEvent* BSTGlobalEvent_scalar_deleting_dtor(BSTGlobalEvent* event, uint3
 }   // namespace ns_BSTGlobalEvent_scalar_deleting_dtor
 
 // @f4 0x141b1b4a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTGlobalEvent {
-struct BSTEventSinkBSTGlobalEvent_KillSDMEvent;  // BSTEventSink<BSTGlobalEvent::KillSDMEvent>
-
-// BSTArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTGlobalEvent
+template<class T0> class BSTEventSink;
+namespace ns_BSTArray_Clear_BSTGlobalEvent { struct KillSDMEvent; }   // BSTGlobalEvent::KillSDMEvent
+template void BSTArray<BSTEventSink<ns_BSTArray_Clear_BSTGlobalEvent::KillSDMEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141b1b4f0  bscore/bstsingleton.h:184
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSTGlobalEvent_QBuffer_cBuffer[];

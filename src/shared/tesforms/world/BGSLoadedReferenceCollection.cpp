@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/BGSLoadedReferenceCollection in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -41,6 +42,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTScatterTableBase_unsigned_int_BSPointerHandle_TESObjectREFR.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x140379940  bsmain/BSModelDB.h:365
 namespace ns_BGSLoadedReferenceCollection_lambda_3763db3e_ctor {
@@ -2467,72 +2469,18 @@ extern "C" ObjectData* FindObjectIterator_ObjectData_scalar_deleting_dtor(Object
 }   // namespace ns_FindObjectIterator_ObjectData_scalar_deleting_dtor
 
 // @f4 0x14037c920  bscore/BSTArray.inl:602
-namespace ns_BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator
-{
-    BSTArrayBase count;
-};
-
-// Appends a pointer and hands back its index.
-uint32_t BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& amValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->count.AddUninitialized(allocator, available, sizeof(amValue));
-    new (array->elements + iindex) void*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<LoadedReferenceMap*, BSScrapArrayAllocator>::Add(LoadedReferenceMap*&&);
 
 // @f4 0x14037c980  bscore/BSTArray.inl:731
-namespace ns_BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_AddUninitialized {
-struct LoadedReferenceMap;  // LoadedReferenceMap
-class ScrapHeap;
-
-// BSTArray<LoadedReferenceMap*, BSScrapArrayAllocator>
-struct LoadedReferenceMapPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t LoadedReferenceMapPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(LoadedReferenceMap*));
-}
-}   // namespace ns_BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<LoadedReferenceMap*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14037c9c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_FindObjectIterator {
-struct FindObjectIterator_ObjectData;  // FindObjectIterator::ObjectData
-class ScrapHeap;
-
-// BSTArray<FindObjectIterator::ObjectData, BSScrapArrayAllocator>
-struct FindObjectIterator_ObjectDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ObjectData {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t FindObjectIterator_ObjectDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(FindObjectIterator::ObjectData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_FindObjectIterator
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_FindObjectIterator::ObjectData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14037ca00  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSLoadedReferenceCollection {
@@ -2551,30 +2499,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSLoadedReferenceCollection(void*, 
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSLoadedReferenceCollection
 
 // @f4 0x14037ca90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_Clear
+template void BSTArray<LoadedReferenceMap*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14037cac0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_FindObjectIterator_ObjectData_BSScrapArrayAllocator_Clear {
@@ -2810,25 +2735,7 @@ uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex_BGSLoadedReferenceC
 }
 
 // @f4 0x14037cd60  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<LoadedReferenceMap*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14037ce50  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR {

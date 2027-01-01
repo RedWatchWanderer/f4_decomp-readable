@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/TESObjectARMO in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -49,6 +50,7 @@
 #include "layout/BSTArray_ArmorAddon.h"
 #include "layout/TESObjectARMO.h"
 #include "layout/TESObjectARMO_InstanceData.h"
+#include "BSTArray.inl"
 
 // @f4 0x140330b60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectARMO_lambda_3917b636_operator_call {
@@ -5011,76 +5013,29 @@ void* TESObjectARMO_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140335240  bscore/BSTArray.inl:602
 namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add {
-// TESObjectARMO::ArmorAddon
-struct TESObjectARMO_ArmorAddon {
-    TESObjectARMO_ArmorAddon(const TESObjectARMO_ArmorAddon& other)
-    {
-        value0 = other.value0;
-        value1 = other.value1;
-    }
-
-    uint64_t value0;
-    uint64_t value1;
+struct ArmorAddon {
+    uint64_t f[2];   // size 0x10
 };
-
-// BSTArray<TESObjectARMO::ArmorAddon, BSTArrayHeapAllocator>
-struct TESObjectARMO_ArmorAddonArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(TESObjectARMO_ArmorAddon&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t TESObjectARMO_ArmorAddonArray::Add(TESObjectARMO_ArmorAddon&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectARMO_ArmorAddon));
-    new (&static_cast<TESObjectARMO_ArmorAddon*>(data)[iindex]) TESObjectARMO_ArmorAddon(amValue);
-    return iindex;
-}
 }   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add
+// TESObjectARMO::ArmorAddon
+template unsigned int BSTArray<ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add::ArmorAddon, BSTArrayHeapAllocator>::Add(ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add::ArmorAddon&&);
 
 // @f4 0x1403352a0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add_2 {
-// One element of the array: two words.  src: reasoned name
-struct ArmorAddon
-{
-    void* first;
-    void* pArmorAddon;
+struct ArmorAddon {
+    uint64_t f[2];   // size 0x10
 };
-
-// BSTArray<PairEntry, BSTArrayHeapAllocator>
-struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-// Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add(PairEntryArray* array, const ArmorAddon& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-        ::new (static_cast<ArmorAddon*>(array->data) + iindex) ArmorAddon(aValue);
-    return iindex;
-}
 }   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add_2
+// One element of the array: two words.  src: reasoned name
+template unsigned int BSTArray<ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add_2::ArmorAddon, BSTArrayHeapAllocator>::Add(const ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add_2::ArmorAddon&);
 
 // @f4 0x140335310  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_AddUninitialized {
-struct TESObjectARMO_ArmorAddon;  // TESObjectARMO::ArmorAddon
-
-// BSTArray<TESObjectARMO::ArmorAddon, BSTArrayHeapAllocator>
-struct TESObjectARMO_ArmorAddonArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ArmorAddon {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESObjectARMO_ArmorAddonArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(TESObjectARMO::ArmorAddon) */);
-}
 }   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_AddUninitialized::ArmorAddon, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140335350  shared/tesforms/objects/BGSMod_Bridge.h:105
 namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_ApplyMods_BGSObjectInstanceExtra {
@@ -5223,24 +5178,11 @@ void BGSMod::Property::Bridge<TESObjectARMO::InstanceData>::ApplyMods(
 
 // @f4 0x140335450  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Clear {
-struct TESObjectARMO_ArmorAddon;  // TESObjectARMO::ArmorAddon
-
-// BSTArray<TESObjectARMO::ArmorAddon, BSTArrayHeapAllocator>
-struct TESObjectARMO_ArmorAddonArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct ArmorAddon {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESObjectARMO_ArmorAddonArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Clear::ArmorAddon, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1403354a0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectARMO_29_Create {
@@ -5703,130 +5645,23 @@ void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t aiDestIndex, uint32_t a
 
 // @f4 0x140335920  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_RemoveFast {
-struct TESObjectARMO_ArmorAddon;  // TESObjectARMO::ArmorAddon
-
-// BSTArray<TESObjectARMO::ArmorAddon, BSTArrayHeapAllocator>
-struct TESObjectARMO_ArmorAddonArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+struct ArmorAddon {
+    uint64_t f[2];   // size 0x10
 };
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void TESObjectARMO_ArmorAddonArray::BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, 16  /* sizeof(TESObjectARMO::ArmorAddon) */);
-    size -= aiHowMany;
-}
 }   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_RemoveFast
+template void BSTArray<ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_RemoveFast::ArmorAddon, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1403359c0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140335a00  bscore/BSTArray.inl:451
-namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_EnchantmentItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140335a50  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140335ae0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_EnchantmentItem_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1429c5120  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO {

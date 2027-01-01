@@ -1,4 +1,6 @@
 // Functions of shared/misc/BGSInventoryList in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
@@ -48,6 +50,8 @@
 #include "layout/BSTArray_BGSInventoryItem.h"
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x1401aafd0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -4781,175 +4785,35 @@ void* BGSInventoryItem_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BGSInventoryItem_scalar_deleting_dtor
 
 // @f4 0x1401b0620  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BGSInventoryListEvent {
-struct BSTEventSinkBGSInventoryListEvent_Event;  // BSTEventSink<BGSInventoryListEvent::Event>
-
-// BSTArray<BSTEventSink<BGSInventoryListEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSInventoryListEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BGSInventoryListEvent(BSTEventSinkBGSInventoryListEvent_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSInventoryListEvent_EventPtrArray::BSTArray_Add_BGSInventoryListEvent(BSTEventSinkBGSInventoryListEvent_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSInventoryListEvent_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBGSInventoryListEvent_Event**>(data)[iindex]) BSTEventSinkBGSInventoryListEvent_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BGSInventoryListEvent
+namespace BGSInventoryListEvent { struct Event; }
+template unsigned int BSTArray<BSTEventSink<BGSInventoryListEvent::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BGSInventoryListEvent::Event>* const&);
 
 // @f4 0x1401b0680  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Add
+namespace ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Add { class Stack; }   // BGSInventoryItem::Stack
+template unsigned int BSTArray<ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Add::Stack*, BSScrapArrayAllocator>::Add(ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Add::Stack* const&);
 
 // @f4 0x1401b06e0  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BGSInventoryListEvent(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
+namespace BGSInventoryListEvent { struct Event; }
+template unsigned int BSTArray<BSTEventSink<BGSInventoryListEvent::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1401b0720  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_AddUninitialized {
-struct BGSInventoryItem_Stack;  // BGSInventoryItem::Stack
-class ScrapHeap;
-
-// BSTArray<BGSInventoryItem::Stack*, BSScrapArrayAllocator>
-struct BGSInventoryItem_StackPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSInventoryItem_StackPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSInventoryItem_Stack*));
-}
-}   // namespace ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_AddUninitialized
+namespace ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_AddUninitialized { class Stack; }   // BGSInventoryItem::Stack
+template unsigned int BSTArray<ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_AddUninitialized::Stack*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1401b0760  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTTuple_uint_BSScrapArrayAllocator {
-struct BSTTupleUintUint;  // BSTTuple<uint,uint>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<uint,uint>, BSScrapArrayAllocator>
-struct BSTTupleUintUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleUintUintArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTTuple<uint,uint>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTTuple_uint_BSScrapArrayAllocator
+template unsigned int BSTArray<BSTTuple<unsigned int,unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1401b07a0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSInventoryItem;  // BGSInventoryItem
-
-// BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>
-struct BGSInventoryItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSInventoryItemArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSInventoryItem) */);
-}
-}   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1401b07e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BGSInventoryListEvent {
-struct BSTEventSinkBGSInventoryListEvent_Event;  // BSTEventSink<BGSInventoryListEvent::Event>
-
-// BSTArray<BSTEventSink<BGSInventoryListEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSInventoryListEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSInventoryListEvent_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BGSInventoryListEvent
+namespace BGSInventoryListEvent { struct Event; }
+template void BSTArray<BSTEventSink<BGSInventoryListEvent::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1401b0810  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Clear {
-struct BSTArray_BGSInventoryItem_Stack_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t pad14;
-    uint32_t iSize;
-};
-
-extern void BSScrapArrayAllocator_Deallocate(BSTArray_BGSInventoryItem_Stack_ptr_BSScrapArrayAllocator* buffer);
-
-// src: reasoned name (empties the buffer, optionally releasing its storage)
-void BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Clear(BSTArray_BGSInventoryItem_Stack_ptr_BSScrapArrayAllocator* buffer, bool abFreeMemory)
-{
-    if (buffer->pBuffer) {
-        if (abFreeMemory)
-            BSScrapArrayAllocator_Deallocate(buffer);
-        buffer->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Clear
+namespace ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Clear { class Stack; }   // BGSInventoryItem::Stack
+template void BSTArray<ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Clear::Stack*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1401b0840  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Clear {
@@ -5125,36 +4989,11 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefA
 }
 
 // @f4 0x1401b0b50  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BGSInventoryListEvent {
-struct BSTEventSinkBGSInventoryListEvent_Event;  // BSTEventSink<BGSInventoryListEvent::Event>
-
-// BSTArray<BSTEventSink<BGSInventoryListEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSInventoryListEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSInventoryListEvent_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSInventoryListEvent_Event*));
-}
-}   // namespace ns_BSTArray_MoveItems_BGSInventoryListEvent
+namespace BGSInventoryListEvent { struct Event; }
+template void BSTArray<BSTEventSink<BGSInventoryListEvent::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1401b0b80  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_MoveItems {
-struct BGSInventoryItem;  // BGSInventoryItem
-
-// BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>
-struct BGSInventoryItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSInventoryItemArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BGSInventoryItem) */);
-}
-}   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1401b0bb0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BGSInventoryListEvent_Event_Notify {
@@ -5445,23 +5284,8 @@ float BGSInventoryList_InventoryWeightFunctor_QWeight(float* self)
 }
 
 // @f4 0x1401b0fa0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BGSInventoryListEvent {
-struct BSTEventSinkBGSInventoryListEvent_Event;  // BSTEventSink<BGSInventoryListEvent::Event>
-
-// BSTArray<BSTEventSink<BGSInventoryListEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSInventoryListEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_BGSInventoryListEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSInventoryListEvent_EventPtrArray::BSTArray_RemoveFast_BGSInventoryListEvent(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSInventoryListEvent_Event*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BGSInventoryListEvent
+namespace BGSInventoryListEvent { struct Event; }
+template void BSTArray<BSTEventSink<BGSInventoryListEvent::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1401b1000  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_RemoveFast {
@@ -5672,68 +5496,18 @@ void SetTimeLeftFunctor::SetTimeLeftFunctor_WriteDataImpl(TESBoundObject&, BGSIn
 }   // namespace ns_SetTimeLeftFunctor_WriteDataImpl
 
 // @f4 0x1401b1200  bscore/BSTArray.inl:286
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct Owner_1401b1200 {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
-};
-
-void* BSTArray_begin_BGSInventoryListEvent(Owner_1401b1200* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
+namespace BGSInventoryListEvent { struct Event; }
+template BSTArrayIterator<BSTEventSink<BGSInventoryListEvent::Event>*> BSTArray<BSTEventSink<BGSInventoryListEvent::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x1401b1220  bscore/BSTArray.inl:286
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct Owner_1401b1220 {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
-};
-
-void* BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_begin(Owner_1401b1220* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
+template BSTArrayIterator<BGSInventoryItem> BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x1401b1240  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_end_BGSInventoryListEvent(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace BGSInventoryListEvent { struct Event; }
+template BSTArrayIterator<BSTEventSink<BGSInventoryListEvent::Event>*> BSTArray<BSTEventSink<BGSInventoryListEvent::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x1401b1270  bscore/BSTArray.inl:308
-uint64_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_end(layout::BSTArray_BGSInventoryItem* arg1, uint64_t arg2)
-{
-    const uint32_t value1 = arg1->iSize;
-    if (!(value1 != 0)) {
-        *reinterpret_cast<uint64_t*>(arg2) = 0;
-        return arg2;
-    }
-    const uint64_t value2 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(value1) << 4) + value2);
-    return arg2;
-}
+template BSTArrayIterator<BGSInventoryItem> BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::end();
 
 // @f4 0x1429af0e0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];

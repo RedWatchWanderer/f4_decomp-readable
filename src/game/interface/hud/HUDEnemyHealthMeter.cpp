@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDEnemyHealthMeter in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -24,6 +25,7 @@
 #include "types/HUDEnemyHealthDisplayData.h"
 #include "BSFixedString.h"
 #include "enums/BSEventNotifyControl.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class Event> class BSTValueRequestEvent;
@@ -1257,128 +1259,27 @@ void* HUDEnemyHealthMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDEnemyHealthMeter_scalar_deleting_dtor
 
 // @f4 0x140a2cfc0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent
+template<class T0> class BSTValueRequestEvent;
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>>* const&);
 
 // @f4 0x140a2d020  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSTEventSink_HUDEnemyHealthDisplayEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_HUDEnemyHealthDisplayEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSTEventSink_HUDEnemyHealthDisplayEvent
+template unsigned int BSTArray<BSTEventSink<HUDEnemyHealthDisplayEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDEnemyHealthDisplayEvent>* const&);
 
 // @f4 0x140a2d080  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent {
-struct BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent
+template<class T0> class BSTValueRequestEvent;
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a2d0c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDEnemyHealthDisplayEvent {
-struct BSTEventSinkHUDEnemyHealthDisplayEvent;  // BSTEventSink<HUDEnemyHealthDisplayEvent>
-
-// BSTArray<BSTEventSink<HUDEnemyHealthDisplayEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHUDEnemyHealthDisplayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkHUDEnemyHealthDisplayEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkHUDEnemyHealthDisplayEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDEnemyHealthDisplayEvent
+template unsigned int BSTArray<BSTEventSink<HUDEnemyHealthDisplayEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a2d100  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent {
-struct BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent
+template<class T0> class BSTValueRequestEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a2d130  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTEventSink_HUDEnemyHealthDisplayEvent {
-struct BSTEventSinkHUDEnemyHealthDisplayEvent;  // BSTEventSink<HUDEnemyHealthDisplayEvent>
-
-// BSTArray<BSTEventSink<HUDEnemyHealthDisplayEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHUDEnemyHealthDisplayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkHUDEnemyHealthDisplayEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTEventSink_HUDEnemyHealthDisplayEvent
+template void BSTArray<BSTEventSink<HUDEnemyHealthDisplayEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a2d160  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_HUDEnemyHealthDisplayData_ClearValue {
@@ -1565,36 +1466,11 @@ void BSTGlobalEvent_EventSourceHUDEnemyHealthDisplayEventSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_HUDEnemyHealthDisplayEvent
 
 // @f4 0x140a2d3f0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent {
-struct BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventHUDEnemyHealthDisplayEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent
+template<class T0> class BSTValueRequestEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a2d420  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTEventSink_HUDEnemyHealthDisplayEvent {
-struct BSTEventSinkHUDEnemyHealthDisplayEvent;  // BSTEventSink<HUDEnemyHealthDisplayEvent>
-
-// BSTArray<BSTEventSink<HUDEnemyHealthDisplayEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHUDEnemyHealthDisplayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkHUDEnemyHealthDisplayEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkHUDEnemyHealthDisplayEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTEventSink_HUDEnemyHealthDisplayEvent
+template void BSTArray<BSTEventSink<HUDEnemyHealthDisplayEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a2d450  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_Notify {
@@ -1975,36 +1851,11 @@ void BSTEventSource_HUDEnemyHealthDisplayEvent_RegisterSink(BSTEventSource_HUDEn
 }   // namespace ns_BSTEventSource_HUDEnemyHealthDisplayEvent_RegisterSink
 
 // @f4 0x140a2db70  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template<class T0> class BSTValueRequestEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a2dbd0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDEnemyHealthDisplayEvent {
-void BSTArray_RemoveFast_BSTEventSink_HUDEnemyHealthDisplayEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDEnemyHealthDisplayEvent
+template void BSTArray<BSTEventSink<HUDEnemyHealthDisplayEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a2dc30  bscore/BSTOptional.h:242
 namespace ns_BSTOptional_HUDEnemyHealthDisplayData_SetValue {

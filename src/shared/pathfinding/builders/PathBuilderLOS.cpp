@@ -1,10 +1,12 @@
 // Functions of shared/pathfinding/builders/PathBuilderLOS in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "shared/PolymorphicObject.h"
 #include "types/PathingRequestLOS.h"
+#include "BSTArray.inl"
 
 // @f4 0x1407a5650  bspathfinding/BSPathfind.h:553
 class PathBuilderLOS
@@ -266,66 +268,27 @@ unsigned int BSPathingSolution_GetVirtualNodeCount(C* self)
 
 // @f4 0x1407a5ab0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
-}
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialReserve::BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1407a5af0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
+struct BSFastNavmeshTriLocation {
+    uint64_t f[4];   // size 0x20
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 32);
-}
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_InitialReserve::BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1407a5b30  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialSetup {
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize); // allocates the block
-
-// src: modding community (BSTArray of 24-byte elements)
-class LocalBSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialSetup(uint32_t capacity, uint32_t count);
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-// Empties the array, allocates room for max(capacity, count) elements and, on success, sets the size to count.
-void LocalBSTArray::BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialSetup(uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    size = 0;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    if (BSTArrayBase_InitialReserve(this, functor, aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize, 0x18) && aiInitialSize)
-    {
-        size = aiInitialSize;
-    }
-}
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialSetup
+template bool BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialSetup::BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x1407a5b90  bscore/BSTArray.inl:1495
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];

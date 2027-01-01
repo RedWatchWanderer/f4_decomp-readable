@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDModes in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -10,6 +11,7 @@
 #include "shared/PointerEntry.h"
 #include "shared/StringHandle.h"
 #include "types/HUDModeType.h"
+#include "BSTArray.inl"
 
 // @f4 0x140a4ede0  game/interface/hud/HUDModes.cpp:512
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
@@ -1498,60 +1500,13 @@ void* HUDModeType_ctor_char(void* apArg1)
 }   // namespace ns_HUDModeType_ctor_char
 
 // @f4 0x140a50b40  bscore/BSTArray.inl:731
-namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_AddUninitialized {
-struct HUDModeType;  // HUDModeType
-
-// BSTArray<HUDModeType, BSTArrayHeapAllocator>
-struct HUDModeTypeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HUDModeTypeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(HUDModeType) */);
-}
-}   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<HUDModeType, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a50b90  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_InitialReserve {
-// A BSTArray on the engine heap, seen as its allocator and base parts.
-struct HeapArrayParts {
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;                // 10
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
-                   uint32_t itemSize);  // reserves room for count items
-
-// src: reasoned name (BSTArray<T>::reserve, one instance of the template). Makes room for count items of 0x8 bytes
-// through a temporary heap-allocator functor.
-void BSTArray_HUDModeType_BSTArrayHeapAllocator_InitialReserve(HeapArrayParts* array, uint32_t aiReserveSize)
-{
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), aiReserveSize, 0x8);
-}
-}   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<HUDModeType, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140a50be0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_SetAllocSize {
-// A BSTArray on the engine heap (allocator first, then the count).
-struct HeapArrayForResize : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity,
-                   uint32_t count, uint32_t itemSize);  // sets the capacity for count items
-
-// src: reasoned name (one instance of a BSTArray template). Passes the current capacity and the wanted count of
-// 0x8-byte items to 0x141b10f40 with a heap-allocator functor.
-void BSTArray_HUDModeType_BSTArrayHeapAllocator_SetAllocSize(HeapArrayForResize* array, uint32_t aiAllocSize)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_SetAllocSize(&(*array), allocator, capacity, aiAllocSize, 0x8);
-}
-}   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<HUDModeType, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142a7b0b0  game/interface/hud/HUDModes.cpp:169
 namespace ns_init_pActivatePromptModesA {

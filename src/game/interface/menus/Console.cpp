@@ -52,6 +52,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 #include "layout/ButtonEvent.h"
+#include "BSTArray.inl"
 
 template <class T0, class T1> class BSPointerHandle;
 template <int V0, int V1> class BSUntypedPointerHandle;
@@ -3543,23 +3544,7 @@ uint32_t ConsoleMacroArray::Add()
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Add
 
 // @f4 0x141262000  bscore/BSTArray.inl:731
-uint32_t BSTArrayBase_AddUninitialized(char*, void*, uint32_t, uint32_t);
-extern char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_ConsoleCommand_BSTArrayHeapAllocator_AddUninitialized(char* self)
-{
-    struct Local20 {
-        char* f0;
-        char* f8;
-    };
-    Local20 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
-    out1.f8 = self;
-    out1.f0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, value1, 0x100);
-    return result2;
-}
+template unsigned int BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141262040  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_AddUninitialized {

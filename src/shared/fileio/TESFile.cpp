@@ -1,4 +1,5 @@
 // Functions of shared/fileio/TESFile in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -49,6 +50,7 @@
 #include "layout/BSFile.h"
 #include "layout/BSTScatterTableBase_unsigned_int_ENUM_FORM_ID.h"
 #include "layout/TESFile.h"
+#include "BSTArray.inl"
 
 // @f4 0x14012d650  shared/fileio/TESFile.cpp:4365
 namespace ns_TESPageCache_ctor {
@@ -6287,30 +6289,12 @@ void* BSFile_PageCache_scalar_deleting_dtor(void* object, unsigned int flags)
 
 // @f4 0x1401350a0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_Add {
-// TESFile::InteriorCellOffsetDataStruct
 struct InteriorCellOffsetDataStruct {
-    uint32_t uiCellID;
-    uint32_t uiTempOffset;
-    uint32_t uiInteriorOffset;
+    uint32_t f[3];   // size 0xc
 };
-
-// BSTArray<TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>
-struct TESFile_InteriorCellOffsetDataStructArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const InteriorCellOffsetDataStruct& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t TESFile_InteriorCellOffsetDataStructArray::Add(const InteriorCellOffsetDataStruct& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(InteriorCellOffsetDataStruct));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<InteriorCellOffsetDataStruct*>(data)[iindex]) InteriorCellOffsetDataStruct(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_Add
+// TESFile::InteriorCellOffsetDataStruct
+template unsigned int BSTArray<ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_Add::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>::Add(const ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_Add::InteriorCellOffsetDataStruct&);
 
 // @f4 0x140135120  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_FORM_GROUP_AddHead {
@@ -6458,20 +6442,11 @@ void BSSimpleList_ULARGE_INTEGER_ptr::BSSimpleList_ULARGE_INTEGER_AddTail(void* 
 
 // @f4 0x140135360  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_InteriorCellOffsetDataStruct {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized_TESFile();
+struct InteriorCellOffsetDataStruct {
+    uint32_t f[3];   // size 0xc
 };
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_TESFile()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 12);
-}
 }   // namespace ns_BSTArray_AddUninitialized_InteriorCellOffsetDataStruct
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_InteriorCellOffsetDataStruct::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1401353a0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESFile_BSTScatterTableDefaultKVStorage {
@@ -6585,24 +6560,11 @@ extern "C" int BSFileTimeToLocalSystemTime(_SYSTEMTIME& arSystemTime, const _FIL
 
 // @f4 0x1401354c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESFile {
-struct TESFile_InteriorCellOffsetDataStruct;  // TESFile::InteriorCellOffsetDataStruct
-
-// BSTArray<TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>
-struct TESFile_InteriorCellOffsetDataStructArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct InteriorCellOffsetDataStruct {
+    uint32_t f[3];   // size 0xc
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESFile_InteriorCellOffsetDataStructArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_TESFile
+template void BSTArray<ns_BSTArray_Clear_TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140135530  gamebryo/corelibs/nimain/nitmapbase.inl:197
 namespace ns_NiTMapBase_ClearValue_uint_TESFile {
@@ -8064,22 +8026,11 @@ bool BSTScatterTableBase::BSTScatterTableBase_RemoveImpl_ENUM_FORM_ID(const uint
 
 // @f4 0x140136a40  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_TESFile {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_TESFile(uint32_t count);
+struct InteriorCellOffsetDataStruct {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_TESFile(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 12);
-}
 }   // namespace ns_BSTArray_SetAllocSize_TESFile
+template bool BSTArray<ns_BSTArray_SetAllocSize_TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140136aa0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESFile_BSTScatterTableHeapAllocator {

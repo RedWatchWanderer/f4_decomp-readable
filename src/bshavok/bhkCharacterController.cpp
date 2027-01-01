@@ -1,4 +1,5 @@
 // Functions of bshavok/bhkCharacterController in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -65,6 +66,7 @@
 #include "enums/COL_LAYER.h"
 #include "enums/SHAPE_TYPES.h"
 #include "types/hknpCharacterState.h"
+#include "BSTArray.inl"
 
 struct hknpCollisionQueryContext;
 struct hknpClosestPointsQuery;
@@ -7810,190 +7812,10 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpCharacterState_scalar_deleting_dtor
 
 // @f4 0x141da2df0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add {
-// bstarray-template.h: BSTArray<T, Allocator>, the engine's dynamic array template, written over the shared base
-// types of kit include/BSTArray.h (standards Q5: BSTArrayBase, BSTArrayHeapAllocator and BSTArrayAllocatorFunctor
-// come from there and are never redefined here).
-//
-// Layout (PC_PDB_2019 class records: 24 bytes for the heap form, 32 for the scrap form, header bscore/bstarray.h):
-//   class BSTArray<T, A> : public A, public BSTArrayBase    A at +0, BSTArrayBase (size) after it
-//   BSTArrayHeapAllocator  { void* data; uint32_t capacity; }                     BSTArrayBase at +0x10
-//   BSScrapArrayAllocator  { ScrapHeap* heap; void* data; uint32_t capacity; }    BSTArrayBase at +0x18
-//
-// Member and parameter names are the game's (PC_PDB_2019): Add(aValue) in a const& and an && form, AddUninitialized()
-// and DestructItems(aiStartIndex, aiCount) (both private), Clear(abFreeMemory), the copy constructor (out of line).
-// Every member is inline, so a function that uses them gets the code the game's compiler inlined. An out-of-line copy
-// of a member is matched by explicit instantiation under its real name, e.g.
-//   class bhkPhysicsSystem;
-//   // src: PC_PDB_2019 0x141d93e40
-//   template uint32_t BSTArray<bhkPhysicsSystem*, BSScrapArrayAllocator>::Add(bhkPhysicsSystem* const&);
-// (forward declarations are enough for pointer elements), or by a FUN_ wrapper that calls the member.
-//
-// The base constructors and destructors are out of line in the game, but kit BSTArray.h does not declare them yet, so
-// they are called by placeholder (as the kit header says). That is exact for functions WITHOUT an exception frame.
-// Functions WITH a frame, and the append sites of rule R1450, need the kit change in the notes at the end.
-//
-// Needs, before this text: #include "f4_common.h", #include <new>, #include "BSTArray.h".
-
-// ---------------------------------------------------------------------------------------------------------------
-// Out-of-line base constructors and destructors (bound in the shared symbol map under their real names).
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);   // BSTArrayHeapAllocator::BSTArrayHeapAllocator()
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);   // BSTArrayHeapAllocator::~BSTArrayHeapAllocator() (protected)
-void BSTArrayBase_ctor(BSTArrayBase* base);                 // BSTArrayBase::BSTArrayBase()
-void BSTArrayBase_dtor(BSTArrayBase* base);                 // BSTArrayBase::~BSTArrayBase() (protected)
-
-// ---------------------------------------------------------------------------------------------------------------
-// The thread scrap-heap allocator. Its constructor is inline in the game (three zero stores); Deallocate is out of
-// line (0x141b114b0, bound by name). No destructor runs for it.  src: RTTI (class key), PC_PDB_2019 (Deallocate)
-class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
-    void Deallocate();
-
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
-
-// Allocator-specific halves of the BSTArray constructor and destructor (overloads, so no traits types are needed).
-inline void BSTArrayConstructAllocator(BSTArrayHeapAllocator* allocator) { BSTArrayHeapAllocator_ctor(allocator); }
-inline void BSTArrayConstructAllocator(BSScrapArrayAllocator*) {}
-inline void BSTArrayDestroyAllocator(BSTArrayHeapAllocator* allocator) { BSTArrayHeapAllocator_dtor(allocator); }
-inline void BSTArrayDestroyAllocator(BSScrapArrayAllocator*) {}
-
-// ---------------------------------------------------------------------------------------------------------------
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    // In a constructor body the compiler null-tests `this` before converting it to a base pointer (measured: 53 bytes
-    // instead of 32). The base subobject starts at its only member, so its address is taken there instead. This goes
-    // away with the kit change (base constructors declared): then the body is empty.
-    BSTArray()
-    {
-        BSTArrayConstructAllocator(this);
-        BSTArrayBase_ctor(&size);
-    }
-
-    ~BSTArray()
-    {
-        Clear(true);
-        BSTArrayBase_dtor(this);
-        BSTArrayDestroyAllocator(this);
-    }
-
-    // Out of line in the game (one per element type, bound by its real name where the symbol map has it, e.g.
-    // BSTArray<NVFlex::DebrisTemplate*>::BSTArray(const BSTArray&) at 0x140260820).
-    BSTArray(const BSTArray& aRhs);
-
-    T& operator[](uint32_t aIndex) const { return this->data[aIndex]; }
-
-    // push_back: grow by one through the allocator's functor, then copy-construct in place unless the grow failed.
-    uint32_t Add(const T& aValue)
-    {
-        uint32_t iindex = AddUninitialized();
-        if (iindex != 0xFFFFFFFF) {
-            new (&static_cast<T*>(this->data)[iindex]) T(aValue);
-        }
-        return iindex;
-    }
-
-    // The rvalue overload. It has no -1 test in the game (0x141ce8f70, 0x1402617d0, 0x141d7a2e0); with no move
-    // constructor in T it copy-constructs.
-    uint32_t Add(T&& aValue)
-    {
-        uint32_t index = AddUninitialized();
-        new (&this->data[index]) T(aValue);
-        return index;
-    }
-
-    // Destroys the items, frees the block only when asked; the size drops to 0 either way (if there is a block).
-    void Clear(bool abFreeMemory)
-    {
-        if (this->data) {
-            DestructItems(0, size);
-            if (abFreeMemory) {
-                this->Deallocate();
-            }
-            size = 0;
-        }
-    }
-
-    // BSTArrayBase::MoveItems over this array's block and element size.
-    void MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-    {
-        BSTArrayBase::MoveItems(this->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(T));
-    }
-
-private:
-    // The capacity is read before the functor is built: the other order moves `this` to rax (measured, 0x14005f340).
-    // (The EH-framed copies, e.g. 0x141d2f7c0, have the other order; they need the kit change anyway.)
-    uint32_t AddUninitialized()
-    {
-        uint32_t capacity = this->capacity;
-        BSTArrayAllocatorFunctor<Allocator> functor(this);
-        return BSTArrayBase::AddUninitialized(functor, capacity, sizeof(T));
-    }
-
-    // Exactly this loop: a count-down, an end pointer or a do/while each give a different size (measured, 0x14005f400).
-    void DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
-    {
-        T* item = this->data + aiStartIndex;
-        for (uint32_t i = 0; i < aiCount; ++i) {
-            item[i].~T();
-        }
-    }
-};
-
-// ---------------------------------------------------------------------------------------------------------------
-// Notes
-// - Kit change that unlocks the rest (measured with a local copy of the kit header carrying it): declare in
-//   kit BSTArray.h
-//     BSTArrayHeapAllocator();            protected: ~BSTArrayHeapAllocator();     (0x141b10fd0, 0x141b11250)
-//     BSTArrayBase();                     protected: ~BSTArrayBase();              (0x141b10d00, 0x141b10fc0)
-//     IAllocatorFunctor: virtual ~IAllocatorFunctor() {}    (the vtables' fourth entry, the scalar deleting dtor)
-//   and drop the placeholders here (empty constructor body, destructor body Clear(true) only). Measured: the EH-framed
-//   constructor 0x141d23650, destructor 0x141d236d0, scrap destructor 0x142935d80 and Add 0x141d344e0 match; the
-//   R1450 append site 0x1402617d0 matches (the functor's base destructor gives the IAllocatorFunctor vtable store);
-//   and the non-EH copies 0x140e0d490, 0x141722190, 0x141d93e40, 0x140010660, 0x1406fd5f0 still match (checked
-//   without /EHsc, as the verifier does). That covers rule R1450 (1,074 open functions) and the EH-framed users (112).
-// - NiPointer<T> elements: the copy constructor that matches the game stores the pointer, re-reads the source,
-//   counts, and stores again (0x141da2df0).
-// - Near miss: Clear of NiPointer elements (0x14005f380, 0x141da3020): only the register-save slots differ (the game
-//   leaves `this`'s home slot unused); not solved by six spellings of Clear and four of DestructItems.
-
-
-class bhkNPCollisionObject : public NiRefObject {
-};
-
-// src: PC_PDB_2019 0x141da2df0
-template uint32_t BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::Add(const NiPointer<bhkNPCollisionObject>&);
-}   // namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::Add(const NiPointer<bhkNPCollisionObject>&);
 
 // @f4 0x141da2e80  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator {
-class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pAllocator;     // 00
-    void* data;           // 08
-    uint32_t capacity;    // 10
-};
-class bhkNPCollisionObject;
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-private:
-    uint32_t AddUninitialized();
-};
-
-// src: PC_PDB_2019 0x141da2e80
-template <>
-uint32_t BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>::AddUninitialized() {
-    uint32_t uiCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kFunctor(this);
-    return BSTArrayBase::AddUninitialized(kFunctor, uiCapacity, sizeof(NiPointer<bhkNPCollisionObject>));
-}
-}   // namespace ns_BSTArray_AddUninitialized_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator
+template unsigned int BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141da2ee0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_DamageImpactData {
@@ -8013,143 +7835,18 @@ void BSTScatterTableHeapAllocator_Allocate_DamageImpactData(uint64_t self,uint32
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_DamageImpactData
 
 // @f4 0x141da2f90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_bhkCharacterMoveFinishEvent {
-// BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
-struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the element pointers need no destructor, so only the
-// block is released, and only when freeMemory is set.
-void BSTArray_Clear_bhkCharacterMoveFinishEvent(BGSKeywordPtrArray* array, bool abFreeMemory)
-{
-    if (array->data) {
-        if (abFreeMemory) {
-            array->Deallocate();
-        }
-        array->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_bhkCharacterMoveFinishEvent
+class bhkCharacterMoveFinishEvent;
+template void BSTArray<BSTEventSink<bhkCharacterMoveFinishEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141da2fc0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_bhkNonSupportContactEvent {
-struct BSTArray_BSTEventSink_bhkNonSupportContactEvent__ptr;
-
-struct BSTArray_BSTEventSink_bhkNonSupportContactEvent__ptr
-{
-    void* pBuffer; // +0x0
-    uint8_t pad8[0x8];
-    int iSize; // +0x10
-};
-
-void BSTArrayHeapAllocator_Deallocate(BSTArray_BSTEventSink_bhkNonSupportContactEvent__ptr*, unsigned char);
-
-void BSTArray_Clear_bhkNonSupportContactEvent(BSTArray_BSTEventSink_bhkNonSupportContactEvent__ptr* apArg1, unsigned char abFreeMemory)
-{
-    if (apArg1->pBuffer != 0)
-    {
-        if (abFreeMemory != 0)
-        {
-            BSTArrayHeapAllocator_Deallocate(apArg1, abFreeMemory);
-        }
-        apArg1->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_bhkNonSupportContactEvent
+class bhkNonSupportContactEvent;
+template void BSTArray<BSTEventSink<bhkNonSupportContactEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141da2ff0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_Clear {
-struct BSTArray_hknpBody_ptr_BSScrapArrayAllocator;
-
-struct BSTArray_hknpBody_ptr_BSScrapArrayAllocator
-{
-    uint8_t pad0[0x8];
-    void* pBuffer; // +0x8
-    uint8_t pad10[0x8];
-    int iSize; // +0x18
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_hknpBody_ptr_BSScrapArrayAllocator*, unsigned char);
-
-void BSTArray_hknpBody_BSScrapArrayAllocator_Clear(BSTArray_hknpBody_ptr_BSScrapArrayAllocator* apArg1, unsigned char abFreeMemory)
-{
-    if (apArg1->pBuffer != 0)
-    {
-        if (abFreeMemory != 0)
-        {
-            BSScrapArrayAllocator_Deallocate(apArg1, abFreeMemory);
-        }
-        apArg1->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_Clear
+template void BSTArray<hknpBody const*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x141da3020  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_Clear {
-struct BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator;
-struct Object2;
-struct NiRefObject;
-
-struct BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator
-{
-    uint8_t pad0[0x8];
-    void* pBuffer; // +0x8
-    uint8_t pad10[0x8];
-    int iSize; // +0x18
-};
-
-struct Object2
-{
-    NiRefObject* m0; // +0x0
-};
-
-struct NiRefObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    int m_uiRefCount; // +0x8
-};
-
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator*);
-
-void BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_Clear(BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator* apArg1, unsigned char abFreeMemory)
-{
-    Object2* value7 = (Object2*)apArg1->pBuffer;
-    if (apArg1->pBuffer != 0)
-    {
-        Object2* value6 = (Object2*)apArg1->pBuffer;
-        if (apArg1->iSize != 0)
-        {
-            void* value = apArg1->pBuffer;
-            int value2 = apArg1->iSize;
-            Object2* cur = (Object2*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
-            do
-            {
-                if (cur->m0 != 0)
-                {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
-                    if (count0 == 0)
-                    {
-                        value5->vf1();
-                    }
-                }
-                cur = (Object2*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
-            } while ((cur2) != 0);
-            value6 = cur;
-        }
-        if (abFreeMemory != 0)
-        {
-            BSScrapArrayAllocator_Deallocate(apArg1);
-        }
-        apArg1->iSize = 0;
-        value7 = value6;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_Clear
+template void BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x141da3110  bshavok/bhkCharacterController.cpp:196
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -8516,39 +8213,7 @@ void BSTScatterTableHeapAllocator_Deallocate_DamageImpactData(void* apArg1, void
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_DamageImpactData
 
 // @f4 0x141da3e00  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator {
-
-
-class BSScrapArrayAllocator
-{
-public:
-	ScrapHeap* pScrapHeap;  // 00
-	void* pData;       // 08
-	uint32_t uiAllocSize;
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator
-{
-public:
-	void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-	uint32_t uiSize;
-};
-
-// src: PC_PDB_2019 0x141da3e00
-template <>
-void BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
-{
-	NiPointer<bhkNPCollisionObject>* ploc = static_cast<NiPointer<bhkNPCollisionObject>*>(pData) + aiStartIndex;
-	if (aiCount) {
-		size_t i = aiCount;
-		do {
-			ploc->~NiPointer<bhkNPCollisionObject>();
-			++ploc;
-		} while (--i);
-	}
-}
-}   // namespace ns_BSTArray_DestructItems_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator
+template void BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x141da3ed0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_bhkCharacterController_2 {
@@ -8730,32 +8395,7 @@ void BSTSingletonSDMBase_InitSDM_bhkCharacterControllerShapeManager()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_bhkCharacterControllerShapeManager
 
 // @f4 0x141da49c0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_InitialReserve {
-struct StackObj20
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void*, void*, int, int);
-
-void BSTArray_hknpBody_BSScrapArrayAllocator_InitialReserve(Object* apArg1, int aiReserveSize)
-{
-    StackObj20 tmp;
-    tmp.m8 = apArg1;
-    tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    BSTArrayBase_InitialReserve(&apArg1->m18, &tmp, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<hknpBody const*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141da4a50  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_bhkCharacterControllerShapeManager {
@@ -9337,35 +8977,7 @@ void* BSTHashMapBase_RemoveAt_float_BSTScatterTableBase(Object* apArg1, void* ap
 }   // namespace ns_BSTHashMapBase_RemoveAt_float_BSTScatterTableBase
 
 // @f4 0x141da4f80  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_bhkNPCollisionObject {
-extern "C" bool BSTArrayBase_SetAllocSize(void* self, void* functor, unsigned int n, unsigned int allocSize, unsigned int elemSize);
-extern "C" char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-
-struct Functor
-{
-    void* m_vtable;
-    void* m_owner;
-};
-
-class BSTArray
-{
-public:
-    bool SetAllocSize(unsigned int allocSize);
-    char m_pad[0x10];
-    unsigned int uiAllocSize;
-};
-
-// src: PC_PDB_2019 0x141da4f80
-bool BSTArray::SetAllocSize(unsigned int aiAllocSize)
-{
-    unsigned int n = uiAllocSize;
-    void* vt = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    Functor f;
-    f.m_vtable = vt;
-    f.m_owner = this;
-    return BSTArrayBase_SetAllocSize((char*)this + 0x18, &f, n, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_SetAllocSize_bhkNPCollisionObject
+template bool BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x141da4fd0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_bhkNPCollisionObject_DamageImpactData_BSTScatterTableHeapAllocator {

@@ -1,4 +1,5 @@
 // Functions of game/interface/PipboyPlayerInfoData in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -30,6 +31,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -3301,66 +3303,14 @@ void* ScalarDeletingDestructor(PipboyPlayerInfoData* object, unsigned int flags)
 }   // namespace ns_PipboyPlayerInfoData_scalar_deleting_dtor
 
 // @f4 0x140c3eb30  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PerkPointIncreaseEvent>* const&);
 
 // @f4 0x140c3eb90  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_PerkPointIncreaseEvent {
-struct BSTEventSinkPerkPointIncreaseEvent;  // BSTEventSink<PerkPointIncreaseEvent>
-
-// BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPerkPointIncreaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkPerkPointIncreaseEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkPerkPointIncreaseEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_PerkPointIncreaseEvent
+template unsigned int BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140c3ebd0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkPerkPointIncreaseEvent;  // BSTEventSink<PerkPointIncreaseEvent>
-
-// BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPerkPointIncreaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkPerkPointIncreaseEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140c3ec20  game/interface/PipboyPrimitiveValue.h:232
 namespace ns_PipboyPrimitiveValue_char_GetType {
@@ -3432,20 +3382,7 @@ void BSTGlobalEvent_EventSourcePerkPointIncreaseEventSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_PerkPointIncreaseEvent
 
 // @f4 0x140c3ec90  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_PerkPointIncreaseEvent {
-struct BSTEventSinkPerkPointIncreaseEvent;  // BSTEventSink<PerkPointIncreaseEvent>
-
-// BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPerkPointIncreaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPerkPointIncreaseEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPerkPointIncreaseEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_PerkPointIncreaseEvent
+template void BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140c3ecc0  game/interface/PipboyPrimitiveValue.h:102
 void PipboyValue_SetDirty();
@@ -3595,21 +3532,7 @@ void BSTEventSource_PerkPointIncreaseEvent_RegisterSink(BSTEventSource_PerkPoint
 }   // namespace ns_BSTEventSource_PerkPointIncreaseEvent_RegisterSink
 
 // @f4 0x140c3ef10  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_PerkPointIncreaseEvent {
-void BSTArray_RemoveFast_PerkPointIncreaseEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_PerkPointIncreaseEvent
+template void BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140c3ef90  game/interface/PipboyPrimitiveValue.h:119
 namespace ns_PipboyPrimitiveValue_char_Serialize {

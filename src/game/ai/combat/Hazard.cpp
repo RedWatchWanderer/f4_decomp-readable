@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/Hazard in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
@@ -36,6 +37,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -3281,26 +3283,7 @@ void* ScalarDeletingDestructor(Hazard* object, unsigned int flags)
 }   // namespace ns_Hazard_scalar_deleting_dtor
 
 // @f4 0x140fbd900  bscore/BSTArray.inl:584
-struct UInt32Array
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t PushBack(const uint32_t& item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(uint32_t));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<uint32_t*>(allocator.data)[index]) uint32_t(item);
-		return index;
-	}
-};
-
-// Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_Add_Hazard(UInt32Array* array, const layout::BSPointerHandle_Hazard* value)
-{
-	return array->PushBack(value->iBits);
-}
+template unsigned int BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Add(const BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>&);
 
 // @f4 0x140fbd960  bsmain/bspointerhandlemanager.h:383
 namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_Destroy {
@@ -3389,35 +3372,10 @@ bool BGSHazard_IsFlagSet_Object::BGSHazard_IsFlagSet(uint32_t aeFlag)
 }
 
 // @f4 0x140fbda90  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_Hazard {
-struct BSPointerHandleHazardBSUntypedPointerHandle215;  // BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleHazardBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSPointerHandleHazardBSUntypedPointerHandle215Array::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4  /* sizeof(BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>) */);
-}
-}   // namespace ns_BSTArray_MoveItems_Hazard
+template void BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140fbdc00  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_Hazard(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 4);
-    array->elements.size -= count;
-}
+template void BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x142ab5380  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard {

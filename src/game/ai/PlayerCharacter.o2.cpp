@@ -1,4 +1,5 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <cstdint>
@@ -48,6 +49,7 @@
 #include "layout/NiPointer_NiLight.h"
 #include "layout/hkRefPtr_hkbFootIkDriver.h"
 #include "layout/hkbCharacter.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace SpeechChallengeSucceeded { struct Event; }
@@ -11801,808 +11803,159 @@ void* ViewCaster_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x140edf130  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BobbleheadCollected {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BobbleheadCollected(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BobbleheadCollected
+namespace BobbleheadCollected { struct Event; }
+template unsigned int BSTArray<BSTEventSink<BobbleheadCollected::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BobbleheadCollected::Event>* const&);
 
 // @f4 0x140edf190  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_Add
+namespace Bounty { struct Event; }
+template unsigned int BSTArray<BSTEventSink<Bounty::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<Bounty::Event>* const&);
 
 // @f4 0x140edf1f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_Add
+namespace ChestLooted { struct Event; }
+template unsigned int BSTArray<BSTEventSink<ChestLooted::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ChestLooted::Event>* const&);
 
 // @f4 0x140edf250  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkCorpseEaten_Event;  // BSTEventSink<CorpseEaten::Event>
-
-// BSTArray<BSTEventSink<CorpseEaten::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCorpseEaten_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkCorpseEaten_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkCorpseEaten_EventPtrArray::Add(BSTEventSinkCorpseEaten_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkCorpseEaten_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkCorpseEaten_Event**>(data)[iindex]) BSTEventSinkCorpseEaten_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_Add
+namespace CorpseEaten { struct Event; }
+template unsigned int BSTArray<BSTEventSink<CorpseEaten::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<CorpseEaten::Event>* const&);
 
 // @f4 0x140edf2b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkCriticalHitEvent_Event;  // BSTEventSink<CriticalHitEvent::Event>
-
-// BSTArray<BSTEventSink<CriticalHitEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCriticalHitEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkCriticalHitEvent_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkCriticalHitEvent_EventPtrArray::Add(BSTEventSinkCriticalHitEvent_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkCriticalHitEvent_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkCriticalHitEvent_Event**>(data)[iindex]) BSTEventSinkCriticalHitEvent_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_Add
+namespace CriticalHitEvent { struct Event; }
+template unsigned int BSTArray<BSTEventSink<CriticalHitEvent::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<CriticalHitEvent::Event>* const&);
 
 // @f4 0x140edf310  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_CustomMarkerUpdate_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkCustomMarkerUpdate_Event;  // BSTEventSink<CustomMarkerUpdate::Event>
-
-// BSTArray<BSTEventSink<CustomMarkerUpdate::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCustomMarkerUpdate_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkCustomMarkerUpdate_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkCustomMarkerUpdate_EventPtrArray::Add(BSTEventSinkCustomMarkerUpdate_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkCustomMarkerUpdate_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkCustomMarkerUpdate_Event**>(data)[iindex]) BSTEventSinkCustomMarkerUpdate_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_CustomMarkerUpdate_Event_BSTArrayHeapAllocator_Add
+namespace CustomMarkerUpdate { struct Event; }
+template unsigned int BSTArray<BSTEventSink<CustomMarkerUpdate::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<CustomMarkerUpdate::Event>* const&);
 
 // @f4 0x140edf370  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkDaysJailed_Event;  // BSTEventSink<DaysJailed::Event>
-
-// BSTArray<BSTEventSink<DaysJailed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDaysJailed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkDaysJailed_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkDaysJailed_EventPtrArray::Add(BSTEventSinkDaysJailed_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkDaysJailed_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkDaysJailed_Event**>(data)[iindex]) BSTEventSinkDaysJailed_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_Add
+namespace DaysJailed { struct Event; }
+template unsigned int BSTArray<BSTEventSink<DaysJailed::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<DaysJailed::Event>* const&);
 
 // @f4 0x140edf3d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkFatmanDeaths_Event;  // BSTEventSink<FatmanDeaths::Event>
-
-// BSTArray<BSTEventSink<FatmanDeaths::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFatmanDeaths_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkFatmanDeaths_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkFatmanDeaths_EventPtrArray::Add(BSTEventSinkFatmanDeaths_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkFatmanDeaths_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkFatmanDeaths_Event**>(data)[iindex]) BSTEventSinkFatmanDeaths_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_Add
+namespace FatmanDeaths { struct Event; }
+template unsigned int BSTArray<BSTEventSink<FatmanDeaths::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<FatmanDeaths::Event>* const&);
 
 // @f4 0x140edf430  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkFinePaid_Event;  // BSTEventSink<FinePaid::Event>
-
-// BSTArray<BSTEventSink<FinePaid::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFinePaid_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkFinePaid_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkFinePaid_EventPtrArray::Add(BSTEventSinkFinePaid_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkFinePaid_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkFinePaid_Event**>(data)[iindex]) BSTEventSinkFinePaid_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_Add
+namespace FinePaid { struct Event; }
+template unsigned int BSTArray<BSTEventSink<FinePaid::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<FinePaid::Event>* const&);
 
 // @f4 0x140edf490  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_FirstThirdPersonSwitch {
-struct BSTEventSinkFirstThirdPersonSwitch_Event;  // BSTEventSink<FirstThirdPersonSwitch::Event>
-
-// BSTArray<BSTEventSink<FirstThirdPersonSwitch::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFirstThirdPersonSwitch_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkFirstThirdPersonSwitch_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkFirstThirdPersonSwitch_EventPtrArray::Add(BSTEventSinkFirstThirdPersonSwitch_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkFirstThirdPersonSwitch_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkFirstThirdPersonSwitch_Event**>(data)[iindex]) BSTEventSinkFirstThirdPersonSwitch_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_FirstThirdPersonSwitch
+namespace FirstThirdPersonSwitch { struct Event; }
+template unsigned int BSTArray<BSTEventSink<FirstThirdPersonSwitch::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<FirstThirdPersonSwitch::Event>* const&);
 
 // @f4 0x140edf4f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_FusionCoreConsumed_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkFusionCoreConsumed_Event;  // BSTEventSink<FusionCoreConsumed::Event>
-
-// BSTArray<BSTEventSink<FusionCoreConsumed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFusionCoreConsumed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkFusionCoreConsumed_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkFusionCoreConsumed_EventPtrArray::Add(BSTEventSinkFusionCoreConsumed_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkFusionCoreConsumed_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkFusionCoreConsumed_Event**>(data)[iindex]) BSTEventSinkFusionCoreConsumed_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_FusionCoreConsumed_Event_BSTArrayHeapAllocator_Add
+namespace FusionCoreConsumed { struct Event; }
+template unsigned int BSTArray<BSTEventSink<FusionCoreConsumed::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<FusionCoreConsumed::Event>* const&);
 
 // @f4 0x140edf550  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_FusionCoreEjected_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkFusionCoreEjected_Event;  // BSTEventSink<FusionCoreEjected::Event>
-
-// BSTArray<BSTEventSink<FusionCoreEjected::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFusionCoreEjected_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkFusionCoreEjected_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkFusionCoreEjected_EventPtrArray::Add(BSTEventSinkFusionCoreEjected_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkFusionCoreEjected_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkFusionCoreEjected_Event**>(data)[iindex]) BSTEventSinkFusionCoreEjected_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_FusionCoreEjected_Event_BSTArrayHeapAllocator_Add
+namespace FusionCoreEjected { struct Event; }
+template unsigned int BSTArray<BSTEventSink<FusionCoreEjected::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<FusionCoreEjected::Event>* const&);
 
 // @f4 0x140edf5b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_HolotapeStateChanged {
-struct BSTEventSinkHolotapeStateChanged_Event;  // BSTEventSink<HolotapeStateChanged::Event>
-
-// BSTArray<BSTEventSink<HolotapeStateChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHolotapeStateChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkHolotapeStateChanged_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkHolotapeStateChanged_EventPtrArray::Add(BSTEventSinkHolotapeStateChanged_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkHolotapeStateChanged_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkHolotapeStateChanged_Event**>(data)[iindex]) BSTEventSinkHolotapeStateChanged_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_HolotapeStateChanged
+namespace HolotapeStateChanged { struct Event; }
+template unsigned int BSTArray<BSTEventSink<HolotapeStateChanged::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HolotapeStateChanged::Event>* const&);
 
 // @f4 0x140edf610  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkInvestmentMade_Event;  // BSTEventSink<InvestmentMade::Event>
-
-// BSTArray<BSTEventSink<InvestmentMade::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkInvestmentMade_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkInvestmentMade_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkInvestmentMade_EventPtrArray::Add(BSTEventSinkInvestmentMade_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkInvestmentMade_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkInvestmentMade_Event**>(data)[iindex]) BSTEventSinkInvestmentMade_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_Add
+namespace InvestmentMade { struct Event; }
+template unsigned int BSTArray<BSTEventSink<InvestmentMade::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<InvestmentMade::Event>* const&);
 
 // @f4 0x140edf670  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkItemCrafted_Event;  // BSTEventSink<ItemCrafted::Event>
-
-// BSTArray<BSTEventSink<ItemCrafted::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkItemCrafted_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkItemCrafted_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkItemCrafted_EventPtrArray::Add(BSTEventSinkItemCrafted_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkItemCrafted_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkItemCrafted_Event**>(data)[iindex]) BSTEventSinkItemCrafted_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_Add
+namespace ItemCrafted { struct Event; }
+template unsigned int BSTArray<BSTEventSink<ItemCrafted::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ItemCrafted::Event>* const&);
 
 // @f4 0x140edf6d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkItemPickpocketed_Event;  // BSTEventSink<ItemPickpocketed::Event>
-
-// BSTArray<BSTEventSink<ItemPickpocketed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkItemPickpocketed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkItemPickpocketed_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkItemPickpocketed_EventPtrArray::Add(BSTEventSinkItemPickpocketed_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkItemPickpocketed_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkItemPickpocketed_Event**>(data)[iindex]) BSTEventSinkItemPickpocketed_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_Add
+namespace ItemPickpocketed { struct Event; }
+template unsigned int BSTArray<BSTEventSink<ItemPickpocketed::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ItemPickpocketed::Event>* const&);
 
 // @f4 0x140edf730  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkItemSteal_Event;  // BSTEventSink<ItemSteal::Event>
-
-// BSTArray<BSTEventSink<ItemSteal::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkItemSteal_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkItemSteal_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkItemSteal_EventPtrArray::Add(BSTEventSinkItemSteal_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkItemSteal_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkItemSteal_Event**>(data)[iindex]) BSTEventSinkItemSteal_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_Add
+namespace ItemSteal { struct Event; }
+template unsigned int BSTArray<BSTEventSink<ItemSteal::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ItemSteal::Event>* const&);
 
 // @f4 0x140edf790  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkJailEscape_Event;  // BSTEventSink<JailEscape::Event>
-
-// BSTArray<BSTEventSink<JailEscape::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkJailEscape_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkJailEscape_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkJailEscape_EventPtrArray::Add(BSTEventSinkJailEscape_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkJailEscape_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkJailEscape_Event**>(data)[iindex]) BSTEventSinkJailEscape_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_Add
+namespace JailEscape { struct Event; }
+template unsigned int BSTArray<BSTEventSink<JailEscape::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<JailEscape::Event>* const&);
 
 // @f4 0x140edf7f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkJailing_Event;  // BSTEventSink<Jailing::Event>
-
-// BSTArray<BSTEventSink<Jailing::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkJailing_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkJailing_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkJailing_EventPtrArray::Add(BSTEventSinkJailing_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkJailing_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkJailing_Event**>(data)[iindex]) BSTEventSinkJailing_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_Add
+namespace Jailing { struct Event; }
+template unsigned int BSTArray<BSTEventSink<Jailing::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<Jailing::Event>* const&);
 
 // @f4 0x140edf850  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkJunkItemFound_Event;  // BSTEventSink<JunkItemFound::Event>
-
-// BSTArray<BSTEventSink<JunkItemFound::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkJunkItemFound_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkJunkItemFound_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkJunkItemFound_EventPtrArray::Add(BSTEventSinkJunkItemFound_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkJunkItemFound_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkJunkItemFound_Event**>(data)[iindex]) BSTEventSinkJunkItemFound_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_Add
+namespace JunkItemFound { struct Event; }
+template unsigned int BSTArray<BSTEventSink<JunkItemFound::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<JunkItemFound::Event>* const&);
 
 // @f4 0x140edf8b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkLevelIncrease_Event;  // BSTEventSink<LevelIncrease::Event>
-
-// BSTArray<BSTEventSink<LevelIncrease::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLevelIncrease_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkLevelIncrease_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkLevelIncrease_EventPtrArray::Add(BSTEventSinkLevelIncrease_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkLevelIncrease_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkLevelIncrease_Event**>(data)[iindex]) BSTEventSinkLevelIncrease_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_Add
+namespace LevelIncrease { struct Event; }
+template unsigned int BSTArray<BSTEventSink<LevelIncrease::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<LevelIncrease::Event>* const&);
 
 // @f4 0x140edf910  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_LocationMarkerArrayUpdate {
-struct BSTEventSinkLocationMarkerArrayUpdate_Event;  // BSTEventSink<LocationMarkerArrayUpdate::Event>
-
-// BSTArray<BSTEventSink<LocationMarkerArrayUpdate::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocationMarkerArrayUpdate_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkLocationMarkerArrayUpdate_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkLocationMarkerArrayUpdate_EventPtrArray::Add(BSTEventSinkLocationMarkerArrayUpdate_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkLocationMarkerArrayUpdate_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkLocationMarkerArrayUpdate_Event**>(data)[iindex]) BSTEventSinkLocationMarkerArrayUpdate_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_LocationMarkerArrayUpdate
+namespace LocationMarkerArrayUpdate { struct Event; }
+template unsigned int BSTArray<BSTEventSink<LocationMarkerArrayUpdate::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<LocationMarkerArrayUpdate::Event>* const&);
 
 // @f4 0x140edf970  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkMineDisarmed_Event;  // BSTEventSink<MineDisarmed::Event>
-
-// BSTArray<BSTEventSink<MineDisarmed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMineDisarmed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkMineDisarmed_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkMineDisarmed_EventPtrArray::Add(BSTEventSinkMineDisarmed_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkMineDisarmed_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkMineDisarmed_Event**>(data)[iindex]) BSTEventSinkMineDisarmed_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_Add
+namespace MineDisarmed { struct Event; }
+template unsigned int BSTArray<BSTEventSink<MineDisarmed::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<MineDisarmed::Event>* const&);
 
 // @f4 0x140edf9d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_MysteriousStrangerVisits {
-struct BSTEventSinkMysteriousStrangerVisits_Event;  // BSTEventSink<MysteriousStrangerVisits::Event>
-
-// BSTArray<BSTEventSink<MysteriousStrangerVisits::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMysteriousStrangerVisits_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkMysteriousStrangerVisits_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkMysteriousStrangerVisits_EventPtrArray::Add(BSTEventSinkMysteriousStrangerVisits_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkMysteriousStrangerVisits_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkMysteriousStrangerVisits_Event**>(data)[iindex]) BSTEventSinkMysteriousStrangerVisits_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_MysteriousStrangerVisits
+namespace MysteriousStrangerVisits { struct Event; }
+template unsigned int BSTArray<BSTEventSink<MysteriousStrangerVisits::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<MysteriousStrangerVisits::Event>* const&);
 
 // @f4 0x140edfa30  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_PlayerActiveEffectChanged {
-struct BSTEventSinkPlayerActiveEffectChanged_Event;  // BSTEventSink<PlayerActiveEffectChanged::Event>
-
-// BSTArray<BSTEventSink<PlayerActiveEffectChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerActiveEffectChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkPlayerActiveEffectChanged_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkPlayerActiveEffectChanged_EventPtrArray::Add(BSTEventSinkPlayerActiveEffectChanged_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPlayerActiveEffectChanged_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPlayerActiveEffectChanged_Event**>(data)[iindex]) BSTEventSinkPlayerActiveEffectChanged_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_PlayerActiveEffectChanged
+namespace PlayerActiveEffectChanged { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PlayerActiveEffectChanged::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerActiveEffectChanged::Event>* const&);
 
 // @f4 0x140edfa90  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkPlayerAddicted_Event;  // BSTEventSink<PlayerAddicted::Event>
-
-// BSTArray<BSTEventSink<PlayerAddicted::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerAddicted_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkPlayerAddicted_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkPlayerAddicted_EventPtrArray::Add(BSTEventSinkPlayerAddicted_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPlayerAddicted_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPlayerAddicted_Event**>(data)[iindex]) BSTEventSinkPlayerAddicted_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_Add
+namespace PlayerAddicted { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PlayerAddicted::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerAddicted::Event>* const&);
 
 // @f4 0x140edfaf0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_PlayerCharacterQuestEvent {
-struct BSTEventSinkPlayerCharacterQuestEvent_Event;  // BSTEventSink<PlayerCharacterQuestEvent::Event>
-
-// BSTArray<BSTEventSink<PlayerCharacterQuestEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerCharacterQuestEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkPlayerCharacterQuestEvent_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkPlayerCharacterQuestEvent_EventPtrArray::Add(BSTEventSinkPlayerCharacterQuestEvent_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPlayerCharacterQuestEvent_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPlayerCharacterQuestEvent_Event**>(data)[iindex]) BSTEventSinkPlayerCharacterQuestEvent_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_PlayerCharacterQuestEvent
+namespace PlayerCharacterQuestEvent { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PlayerCharacterQuestEvent::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerCharacterQuestEvent::Event>* const&);
 
 // @f4 0x140edfb50  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_PlayerDifficultySettingChanged {
-struct BSTEventSinkPlayerDifficultySettingChanged_Event;  // BSTEventSink<PlayerDifficultySettingChanged::Event>
-
-// BSTArray<BSTEventSink<PlayerDifficultySettingChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerDifficultySettingChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkPlayerDifficultySettingChanged_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkPlayerDifficultySettingChanged_EventPtrArray::Add(BSTEventSinkPlayerDifficultySettingChanged_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPlayerDifficultySettingChanged_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPlayerDifficultySettingChanged_Event**>(data)[iindex]) BSTEventSinkPlayerDifficultySettingChanged_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_PlayerDifficultySettingChanged
+namespace PlayerDifficultySettingChanged { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PlayerDifficultySettingChanged::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerDifficultySettingChanged::Event>* const&);
 
 // @f4 0x140edfbb0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_PlayerInDialogueChanged {
-struct BSTEventSinkPlayerInDialogueChanged_Event;  // BSTEventSink<PlayerInDialogueChanged::Event>
-
-// BSTArray<BSTEventSink<PlayerInDialogueChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerInDialogueChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkPlayerInDialogueChanged_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkPlayerInDialogueChanged_EventPtrArray::Add(BSTEventSinkPlayerInDialogueChanged_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPlayerInDialogueChanged_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPlayerInDialogueChanged_Event**>(data)[iindex]) BSTEventSinkPlayerInDialogueChanged_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_PlayerInDialogueChanged
+namespace PlayerInDialogueChanged { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PlayerInDialogueChanged::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerInDialogueChanged::Event>* const&);
 
 // @f4 0x140edfc10  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_PlayerLifeStateChanged {
-struct BSTEventSinkPlayerLifeStateChanged_Event;  // BSTEventSink<PlayerLifeStateChanged::Event>
-
-// BSTArray<BSTEventSink<PlayerLifeStateChanged::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerLifeStateChanged_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkPlayerLifeStateChanged_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkPlayerLifeStateChanged_EventPtrArray::Add(BSTEventSinkPlayerLifeStateChanged_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPlayerLifeStateChanged_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPlayerLifeStateChanged_Event**>(data)[iindex]) BSTEventSinkPlayerLifeStateChanged_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_PlayerLifeStateChanged
+namespace PlayerLifeStateChanged { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PlayerLifeStateChanged::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerLifeStateChanged::Event>* const&);
 
 // @f4 0x140edfc70  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkPoisonedWeapon_Event;  // BSTEventSink<PoisonedWeapon::Event>
-
-// BSTArray<BSTEventSink<PoisonedWeapon::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPoisonedWeapon_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkPoisonedWeapon_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkPoisonedWeapon_EventPtrArray::Add(BSTEventSinkPoisonedWeapon_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPoisonedWeapon_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPoisonedWeapon_Event**>(data)[iindex]) BSTEventSinkPoisonedWeapon_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_Add
+namespace PoisonedWeapon { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PoisonedWeapon::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PoisonedWeapon::Event>* const&);
 
 // @f4 0x140edfcd0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_RelationshipChange_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkRelationshipChange_Event;  // BSTEventSink<RelationshipChange::Event>
-
-// BSTArray<BSTEventSink<RelationshipChange::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRelationshipChange_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkRelationshipChange_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkRelationshipChange_EventPtrArray::Add(BSTEventSinkRelationshipChange_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkRelationshipChange_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkRelationshipChange_Event**>(data)[iindex]) BSTEventSinkRelationshipChange_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_RelationshipChange_Event_BSTArrayHeapAllocator_Add
+namespace RelationshipChange { struct Event; }
+template unsigned int BSTArray<BSTEventSink<RelationshipChange::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<RelationshipChange::Event>* const&);
 
 // @f4 0x140edfd30  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkRicochetHit_Event;  // BSTEventSink<RicochetHit::Event>
-
-// BSTArray<BSTEventSink<RicochetHit::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRicochetHit_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkRicochetHit_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkRicochetHit_EventPtrArray::Add(BSTEventSinkRicochetHit_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkRicochetHit_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkRicochetHit_Event**>(data)[iindex]) BSTEventSinkRicochetHit_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_Add
+namespace RicochetHit { struct Event; }
+template unsigned int BSTArray<BSTEventSink<RicochetHit::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<RicochetHit::Event>* const&);
 
 // @f4 0x140edfd90  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkSandmanKill_Event;  // BSTEventSink<SandmanKill::Event>
-
-// BSTArray<BSTEventSink<SandmanKill::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSandmanKill_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkSandmanKill_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkSandmanKill_EventPtrArray::Add(BSTEventSinkSandmanKill_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkSandmanKill_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkSandmanKill_Event**>(data)[iindex]) BSTEventSinkSandmanKill_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_Add
+namespace SandmanKill { struct Event; }
+template unsigned int BSTArray<BSTEventSink<SandmanKill::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<SandmanKill::Event>* const&);
 
 // @f4 0x140edfdf0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_SpeechChallengeSucceeded {
-struct BSTEventSinkSpeechChallengeSucceeded_Event;  // BSTEventSink<SpeechChallengeSucceeded::Event>
-
-// BSTArray<BSTEventSink<SpeechChallengeSucceeded::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSpeechChallengeSucceeded_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkSpeechChallengeSucceeded_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkSpeechChallengeSucceeded_EventPtrArray::Add(BSTEventSinkSpeechChallengeSucceeded_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkSpeechChallengeSucceeded_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkSpeechChallengeSucceeded_Event**>(data)[iindex]) BSTEventSinkSpeechChallengeSucceeded_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_SpeechChallengeSucceeded
+namespace SpeechChallengeSucceeded { struct Event; }
+template unsigned int BSTArray<BSTEventSink<SpeechChallengeSucceeded::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<SpeechChallengeSucceeded::Event>* const&);
 
 // @f4 0x140edfe50  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkTerminalHacked_Event;  // BSTEventSink<TerminalHacked::Event>
-
-// BSTArray<BSTEventSink<TerminalHacked::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTerminalHacked_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkTerminalHacked_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTerminalHacked_EventPtrArray::Add(BSTEventSinkTerminalHacked_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTerminalHacked_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTerminalHacked_Event**>(data)[iindex]) BSTEventSinkTerminalHacked_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_Add
+namespace TerminalHacked { struct Event; }
+template unsigned int BSTArray<BSTEventSink<TerminalHacked::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<TerminalHacked::Event>* const&);
 
 // @f4 0x140edfeb0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_TravelMarkerStateChange {
-struct BSTEventSinkTravelMarkerStateChange_Event;  // BSTEventSink<TravelMarkerStateChange::Event>
-
-// BSTArray<BSTEventSink<TravelMarkerStateChange::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkTravelMarkerStateChange_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkTravelMarkerStateChange_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTravelMarkerStateChange_EventPtrArray::Add(BSTEventSinkTravelMarkerStateChange_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTravelMarkerStateChange_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkTravelMarkerStateChange_Event**>(data)[iindex]) BSTEventSinkTravelMarkerStateChange_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_TravelMarkerStateChange
+namespace TravelMarkerStateChange { struct Event; }
+template unsigned int BSTArray<BSTEventSink<TravelMarkerStateChange::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<TravelMarkerStateChange::Event>* const&);
 
 // @f4 0x140edff10  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkWeaponAttack_Event;  // BSTEventSink<WeaponAttack::Event>
-
-// BSTArray<BSTEventSink<WeaponAttack::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkWeaponAttack_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkWeaponAttack_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkWeaponAttack_EventPtrArray::Add(BSTEventSinkWeaponAttack_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkWeaponAttack_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkWeaponAttack_Event**>(data)[iindex]) BSTEventSinkWeaponAttack_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_Add
+namespace WeaponAttack { struct Event; }
+template unsigned int BSTArray<BSTEventSink<WeaponAttack::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<WeaponAttack::Event>* const&);
 
 // @f4 0x140edff70  bscore/BSTArray.inl:584
 namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Add {
@@ -12734,151 +12087,33 @@ unsigned int BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add(
 }   // namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add
 
 // @f4 0x140ee00d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSPointerHandle_Projectile {
-struct UInt32Array
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t PushBack(const uint32_t& item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(uint32_t));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<uint32_t*>(allocator.data)[index]) uint32_t(item);
-		return index;
-	}
-};
-
-// Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_Add_BSPointerHandle_Projectile(UInt32Array* array, const layout::BSPointerHandle_Projectile* aValue)
-{
-	return array->PushBack(aValue->iBits);
-}
-}   // namespace ns_BSTArray_Add_BSPointerHandle_Projectile
+template unsigned int BSTArray<BSPointerHandle<Projectile,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Add(const BSPointerHandle<Projectile,BSUntypedPointerHandle<21,5>>&);
 
 // @f4 0x140ee0130  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BobbleheadCollected {
-struct BSTEventSinkBobbleheadCollected_Event;  // BSTEventSink<BobbleheadCollected::Event>
-
-// BSTArray<BSTEventSink<BobbleheadCollected::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBobbleheadCollected_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBobbleheadCollected_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBobbleheadCollected_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BobbleheadCollected
+namespace BobbleheadCollected { struct Event; }
+template unsigned int BSTArray<BSTEventSink<BobbleheadCollected::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140ee0170  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_Bounty {
-struct BSTEventSinkBounty_Event;  // BSTEventSink<Bounty::Event>
-
-// BSTArray<BSTEventSink<Bounty::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBounty_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBounty_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBounty_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_Bounty
+namespace Bounty { struct Event; }
+template unsigned int BSTArray<BSTEventSink<Bounty::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140ee01b0  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
-struct ArrayEntry;
-
-// A BSTArray of element pointers: the heap block followed by the element count.
-struct ArrayEntryPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_ChestLooted(ArrayEntryPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(ArrayEntry*));
-}
+namespace ChestLooted { struct Event; }
+template unsigned int BSTArray<BSTEventSink<ChestLooted::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140ee01f0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CorpseEaten {
-struct BSTEventSinkCorpseEaten_Event;  // BSTEventSink<CorpseEaten::Event>
-
-// BSTArray<BSTEventSink<CorpseEaten::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCorpseEaten_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkCorpseEaten_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkCorpseEaten_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_CorpseEaten
+namespace CorpseEaten { struct Event; }
+template unsigned int BSTArray<BSTEventSink<CorpseEaten::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140ee0230  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CriticalHitEvent {
-struct BSTEventSinkCriticalHitEvent_Event;  // BSTEventSink<CriticalHitEvent::Event>
-
-// BSTArray<BSTEventSink<CriticalHitEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCriticalHitEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkCriticalHitEvent_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkCriticalHitEvent_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_CriticalHitEvent
+namespace CriticalHitEvent { struct Event; }
+template unsigned int BSTArray<BSTEventSink<CriticalHitEvent::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140ee0270  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CustomMarkerUpdate {
-struct BSTEventSinkCustomMarkerUpdate_Event;  // BSTEventSink<CustomMarkerUpdate::Event>
-
-// BSTArray<BSTEventSink<CustomMarkerUpdate::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCustomMarkerUpdate_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkCustomMarkerUpdate_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkCustomMarkerUpdate_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_CustomMarkerUpdate
+namespace CustomMarkerUpdate { struct Event; }
+template unsigned int BSTArray<BSTEventSink<CustomMarkerUpdate::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140ee02b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_DaysJailed {
-struct BSTEventSinkDaysJailed_Event;  // BSTEventSink<DaysJailed::Event>
-
-// BSTArray<BSTEventSink<DaysJailed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDaysJailed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkDaysJailed_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkDaysJailed_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_DaysJailed
+namespace DaysJailed { struct Event; }
+template unsigned int BSTArray<BSTEventSink<DaysJailed::Event>*, BSTArrayHeapAllocator>::AddUninitialized();

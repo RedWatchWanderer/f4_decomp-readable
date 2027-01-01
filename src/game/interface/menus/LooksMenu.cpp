@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/LooksMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
@@ -43,6 +44,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/ButtonEvent.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct ChargenCharacterUpdateEvent;
@@ -2704,86 +2706,18 @@ void *ObjectStub::LooksMenu_scalar_deleting_dtor(unsigned int flag)
 }
 
 // @f4 0x140b448a0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_ChargenCharacterUpdateEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_ChargenCharacterUpdateEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_ChargenCharacterUpdateEvent
+template unsigned int BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ChargenCharacterUpdateEvent>* const&);
 
 // @f4 0x140b44900  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<LooksMenuEvent>* const&);
 
 // @f4 0x140b44960  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ChargenCharacterUpdateEvent {
-struct BSTEventSinkChargenCharacterUpdateEvent;  // BSTEventSink<ChargenCharacterUpdateEvent>
-
-// BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkChargenCharacterUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkChargenCharacterUpdateEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkChargenCharacterUpdateEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_ChargenCharacterUpdateEvent
+template unsigned int BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b449a0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_LooksMenuEvent {
-struct BSTEventSinkLooksMenuEvent;  // BSTEventSink<LooksMenuEvent>
-
-// BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLooksMenuEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkLooksMenuEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkLooksMenuEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_LooksMenuEvent
+template unsigned int BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b449e0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_HeadPartType {
@@ -2807,46 +2741,10 @@ void* BSTScatterTableHeapAllocator_Allocate_HeadPartType(ArrayAllocator*, uint32
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_HeadPartType
 
 // @f4 0x140b44af0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_Clear {
-struct Uchar;  // uchar
-
-// BSTArray<uchar, BSTArrayHeapAllocator>
-struct UcharArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void UcharArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_Clear
+template void BSTArray<unsigned char, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140b44b20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkLooksMenuEvent;  // BSTEventSink<LooksMenuEvent>
-
-// BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLooksMenuEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkLooksMenuEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140b44c50  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_HeadPartType {
@@ -2868,24 +2766,16 @@ void BSTScatterTableHeapAllocator_Deallocate_HeadPartType(void*, void* apBlock)
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_HeadPartType
 
 // @f4 0x140b44ca0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_unsigned_char_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<unsigned char, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140b44cb0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_ChargenCharacterUpdateEvent()
-{
-}
+template void BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140b44cc0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140b44cd0  bscore/BSTScatterTable.h:1340
 struct SourceContainer
@@ -3072,33 +2962,10 @@ int BSTScatterTableDefaultHashPolicy_BGSHeadPart_HeadPartType_Hash(void* apThis,
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSHeadPart_HeadPartType_Hash
 
 // @f4 0x140b44e50  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_ChargenCharacterUpdateEvent {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_MoveItems_ChargenCharacterUpdateEvent(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_MoveItems_ChargenCharacterUpdateEvent
+template void BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140b44e80  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkLooksMenuEvent;  // BSTEventSink<LooksMenuEvent>
-
-// BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLooksMenuEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkLooksMenuEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkLooksMenuEvent*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140b44eb0  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
@@ -3619,36 +3486,10 @@ void BSTScatterTableBase_Rehash_HeadPartType(Table_BSTScatterTableBase_Rehash_He
 }   // namespace ns_BSTScatterTableBase_Rehash_HeadPartType
 
 // @f4 0x140b45990  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_ChargenCharacterUpdateEvent {
-void BSTArray_RemoveFast_ChargenCharacterUpdateEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_ChargenCharacterUpdateEvent
+template void BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140b459f0  bscore/BSTArray.inl:1146
-void BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140b45a50  game/interface/menus/LooksMenu.h:85
 namespace ns_LooksMenuEventHelper_SendEvent {
@@ -3742,42 +3583,7 @@ void BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTable
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableHeapAllocator
 
 // @f4 0x140b45d00  bscore/BSTArray.inl:380
-namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_SetSize {
-struct Uchar;  // uchar
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<uchar, BSTArrayHeapAllocator>
-struct UcharArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool UcharArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 1  /* sizeof(uchar) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 1  /* sizeof(uchar) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<unsigned char, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140b45dd0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_ChargenCharacterUpdateEvent_UnregisterSink {

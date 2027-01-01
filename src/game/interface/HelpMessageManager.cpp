@@ -1,4 +1,5 @@
 // Functions of game/interface/HelpMessageManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -16,6 +17,7 @@
 #include "types/ControlsRemappedEvent.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "BSTArray.inl"
 
 // @f4 0x141276af0  game/interface/HelpMessageManager.cpp:118
 struct Actor_141276af0;
@@ -1013,21 +1015,11 @@ uint32_t InsertHeapArrayValueOfSize40(uint8_t* fields, const void* value) {
 
 // @f4 0x141277fb0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_AddUninitialized {
-struct HelpMessageManager_Data;  // HelpMessageManager::Data
-
-// BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>
-struct HelpMessageManager_DataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Data {
+    uint64_t f[8];   // size 0x40
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HelpMessageManager_DataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 64  /* sizeof(HelpMessageManager::Data) */);
-}
 }   // namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_AddUninitialized::Data, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141277ff0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_HelpMessageManager {
@@ -1087,19 +1079,11 @@ void BSTArray_HelpMessageManager_Data::BSTArray_ConstructDefaultItems_HelpMessag
 
 // @f4 0x141278080  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_MoveItems {
-struct HelpMessageManager_Data;  // HelpMessageManager::Data
-
-// BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>
-struct HelpMessageManager_DataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct Data {
+    uint64_t f[8];   // size 0x40
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void HelpMessageManager_DataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 64  /* sizeof(HelpMessageManager::Data) */);
-}
 }   // namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_MoveItems::Data, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1412780c0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Remove {

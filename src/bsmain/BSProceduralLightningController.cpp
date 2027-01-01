@@ -1,4 +1,5 @@
 // Functions of bsmain/BSProceduralLightningController in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -40,6 +41,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiStream.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
 
 // @f4 0x141cf5110  bsmain/BSProceduralLightningController.cpp:498
 namespace ns_BSProceduralLightningController_CreateClone {
@@ -2107,25 +2109,8 @@ void* Jobber_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_Jobber_scalar_deleting_dtor
 
 // @f4 0x141cf6f90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkBSProceduralGeomEvent;  // BSTEventSink<BSProceduralGeomEvent>
-
-// BSTArray<BSTEventSink<BSProceduralGeomEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSProceduralGeomEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSProceduralGeomEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_Clear
+class BSProceduralGeomEvent;
+template void BSTArray<BSTEventSink<BSProceduralGeomEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141cf6fc0  bscore/bstsingleton.h:217
 namespace ns_BSTSingletonSDMOpStaticBuffer_Jobber_Create {

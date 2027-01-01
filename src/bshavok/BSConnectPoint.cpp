@@ -54,6 +54,7 @@
 #include "shared/NiTNewInterface.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "BSTArray.inl"
 
 // @f4 0x141d66700  bshavok/BSConnectPoint.cpp:215
 void* BSConnectPoint_Children_CreateClone(void* value)
@@ -5613,51 +5614,10 @@ void* BSConnectPoint_Parents_scalar_deleting_dtor(Parents* apArg1, int apArg2)
 }   // namespace ns_BSConnectPoint_Parents_scalar_deleting_dtor
 
 // @f4 0x141d6b430  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSGeometry_BSScrapArrayAllocator_AddUninitialized {
-// The allocator a scratch array takes its blocks from: block, count and capacity, then two more words.
-// src: RTTI (the symbol map names the vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-
-// An array of 8-byte items grown on demand; the element count lives in its base.
-class ItemArray : public BSScrapArrayAllocator
-{
-public:
-    BSTArrayBase base;  // 0x18
-};
-
-// Adds one uninitialised element and returns its index.
-uint32_t BSTArray_BSGeometry_BSScrapArrayAllocator_AddUninitialized(ItemArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->base.AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BSGeometry_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BSGeometry*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141d6b4f0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSGeometry_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSGeometry_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSGeometry_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSGeometry_BSScrapArrayAllocator_Clear
+template void BSTArray<BSGeometry*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x141d6b550  bscore/BSTScatterTable.h:209
 void BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef(int64_t *apEntry,int64_t apNext,int64_t *aKey,int64_t *aValue)
@@ -5962,25 +5922,7 @@ void ConnectPointName::Init(const FixedString* arName)
 }   // namespace ns_BSConnectPoint_ConnectPointName_Init
 
 // @f4 0x141d6b890  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSGeometry_BSScrapArrayAllocator_InitialReserve {
-
-extern uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of 8-byte elements: scrap allocator followed by the shared base.
-struct BSScrapArray8 {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void Reserve(uint32_t capacity);
-};
-
-// src: reasoned name (BSScrapArray::reserve for an 8-byte element)
-void BSScrapArray8::Reserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_BSGeometry_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<BSGeometry*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141d6b8d0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSConnectPoint {

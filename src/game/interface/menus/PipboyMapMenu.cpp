@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/PipboyMapMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdint.h>
@@ -32,6 +33,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace LocalMapCameraUpdate { struct Event; }
@@ -3871,214 +3873,58 @@ void* ScalarDeletingDestructor(PipboyMapMenu* object, unsigned int flags)
 }   // namespace ns_PipboyMapMenu_scalar_deleting_dtor
 
 // @f4 0x140b8ba40  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_LocalMapCameraUpdate {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_LocalMapCameraUpdate(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_LocalMapCameraUpdate
+namespace LocalMapCameraUpdate { struct Event; }
+template unsigned int BSTArray<BSTEventSink<LocalMapCameraUpdate::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<LocalMapCameraUpdate::Event>* const&);
 
 // @f4 0x140b8baa0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_LocalMapPostRendered {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_LocalMapPostRendered(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_LocalMapPostRendered
+namespace LocalMapPostRendered { struct Event; }
+template unsigned int BSTArray<BSTEventSink<LocalMapPostRendered::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<LocalMapPostRendered::Event>* const&);
 
 // @f4 0x140b8bb00  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_LocalMapRendered_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_LocalMapRendered_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_LocalMapRendered_Event_BSTArrayHeapAllocator_Add
+namespace LocalMapRendered { struct Event; }
+template unsigned int BSTArray<BSTEventSink<LocalMapRendered::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<LocalMapRendered::Event>* const&);
 
 // @f4 0x140b8bb60  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_LocalMapCameraUpdate {
-struct BSTEventSinkLocalMapCameraUpdate_Event;  // BSTEventSink<LocalMapCameraUpdate::Event>
-
-// BSTArray<BSTEventSink<LocalMapCameraUpdate::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocalMapCameraUpdate_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkLocalMapCameraUpdate_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkLocalMapCameraUpdate_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_LocalMapCameraUpdate
+namespace LocalMapCameraUpdate { struct Event; }
+template unsigned int BSTArray<BSTEventSink<LocalMapCameraUpdate::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b8bba0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_LocalMapPostRendered {
-struct BSTEventSinkLocalMapPostRendered_Event;  // BSTEventSink<LocalMapPostRendered::Event>
-
-// BSTArray<BSTEventSink<LocalMapPostRendered::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocalMapPostRendered_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkLocalMapPostRendered_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkLocalMapPostRendered_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_LocalMapPostRendered
+namespace LocalMapPostRendered { struct Event; }
+template unsigned int BSTArray<BSTEventSink<LocalMapPostRendered::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b8bbe0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_LocalMapRendered {
-struct BSTEventSinkLocalMapRendered_Event;  // BSTEventSink<LocalMapRendered::Event>
-
-// BSTArray<BSTEventSink<LocalMapRendered::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocalMapRendered_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkLocalMapRendered_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkLocalMapRendered_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_LocalMapRendered
+namespace LocalMapRendered { struct Event; }
+template unsigned int BSTArray<BSTEventSink<LocalMapRendered::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b8bca0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_LocalMapCameraUpdate {
-struct BSTEventSinkLocalMapCameraUpdate_Event;  // BSTEventSink<LocalMapCameraUpdate::Event>
-
-// BSTArray<BSTEventSink<LocalMapCameraUpdate::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocalMapCameraUpdate_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkLocalMapCameraUpdate_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_LocalMapCameraUpdate
+namespace LocalMapCameraUpdate { struct Event; }
+template void BSTArray<BSTEventSink<LocalMapCameraUpdate::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140b8bcd0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_LocalMapPostRendered {
-struct BSTEventSinkLocalMapPostRendered_Event;  // BSTEventSink<LocalMapPostRendered::Event>
-
-// BSTArray<BSTEventSink<LocalMapPostRendered::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocalMapPostRendered_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkLocalMapPostRendered_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_LocalMapPostRendered
+namespace LocalMapPostRendered { struct Event; }
+template void BSTArray<BSTEventSink<LocalMapPostRendered::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140b8bd00  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_LocalMapRendered_Event_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkLocalMapRendered_Event;  // BSTEventSink<LocalMapRendered::Event>
-
-// BSTArray<BSTEventSink<LocalMapRendered::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocalMapRendered_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkLocalMapRendered_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_LocalMapRendered_Event_BSTArrayHeapAllocator_Clear
+namespace LocalMapRendered { struct Event; }
+template void BSTArray<BSTEventSink<LocalMapRendered::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140b8bd30  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_LocalMapCameraUpdate {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_LocalMapCameraUpdate()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_LocalMapCameraUpdate
+namespace LocalMapCameraUpdate { struct Event; }
+template void BSTArray<BSTEventSink<LocalMapCameraUpdate::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140b8bd40  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_LocalMapPostRendered {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_LocalMapPostRendered()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_LocalMapPostRendered
+namespace LocalMapPostRendered { struct Event; }
+template void BSTArray<BSTEventSink<LocalMapPostRendered::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140b8bd50  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_LocalMapRendered {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_LocalMapRendered()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_LocalMapRendered
+namespace LocalMapRendered { struct Event; }
+template void BSTArray<BSTEventSink<LocalMapRendered::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140b8bd60  bscore/BSTScatterTable.h:1340
 namespace ns_BSTScatterTableBase_EndImpl_MapMarkerData {
@@ -4209,52 +4055,16 @@ void* PipboyMapData::GetWorldMapExtents() { return pWorldMapExtents; }
 }   // namespace ns_PipboyMapData_GetWorldMapExtents
 
 // @f4 0x140b8be20  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_LocalMapCameraUpdate {
-struct BSTEventSinkLocalMapCameraUpdate_Event;  // BSTEventSink<LocalMapCameraUpdate::Event>
-
-// BSTArray<BSTEventSink<LocalMapCameraUpdate::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocalMapCameraUpdate_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkLocalMapCameraUpdate_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkLocalMapCameraUpdate_Event*));
-}
-}   // namespace ns_BSTArray_MoveItems_LocalMapCameraUpdate
+namespace LocalMapCameraUpdate { struct Event; }
+template void BSTArray<BSTEventSink<LocalMapCameraUpdate::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140b8be50  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_LocalMapPostRendered {
-struct BSTEventSinkLocalMapPostRendered_Event;  // BSTEventSink<LocalMapPostRendered::Event>
-
-// BSTArray<BSTEventSink<LocalMapPostRendered::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocalMapPostRendered_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkLocalMapPostRendered_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkLocalMapPostRendered_Event*));
-}
-}   // namespace ns_BSTArray_MoveItems_LocalMapPostRendered
+namespace LocalMapPostRendered { struct Event; }
+template void BSTArray<BSTEventSink<LocalMapPostRendered::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140b8be80  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_LocalMapRendered {
-struct BSTEventSinkLocalMapRendered_Event;  // BSTEventSink<LocalMapRendered::Event>
-
-// BSTArray<BSTEventSink<LocalMapRendered::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocalMapRendered_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkLocalMapRendered_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkLocalMapRendered_Event*));
-}
-}   // namespace ns_BSTArray_MoveItems_LocalMapRendered
+namespace LocalMapRendered { struct Event; }
+template void BSTArray<BSTEventSink<LocalMapRendered::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140b8beb0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_LocalMapCameraUpdate_Event_Notify {
@@ -4968,55 +4778,16 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 }   // namespace ns_BSTEventSource_LocalMapRendered_Event_RegisterSink
 
 // @f4 0x140b8cd40  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_LocalMapCameraUpdate {
-void BSTArray_RemoveFast_LocalMapCameraUpdate(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_LocalMapCameraUpdate
+namespace LocalMapCameraUpdate { struct Event; }
+template void BSTArray<BSTEventSink<LocalMapCameraUpdate::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140b8cda0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_LocalMapPostRendered {
-void BSTArray_RemoveFast_LocalMapPostRendered(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_LocalMapPostRendered
+namespace LocalMapPostRendered { struct Event; }
+template void BSTArray<BSTEventSink<LocalMapPostRendered::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140b8ce00  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_LocalMapRendered {
-void BSTArray_RemoveFast_LocalMapRendered(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_LocalMapRendered
+namespace LocalMapRendered { struct Event; }
+template void BSTArray<BSTEventSink<LocalMapRendered::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140b8ce60  bscore/bstevent.h:166
 namespace ns_BSTEventSource_LocalMapCameraUpdate_Event_UnregisterSink {

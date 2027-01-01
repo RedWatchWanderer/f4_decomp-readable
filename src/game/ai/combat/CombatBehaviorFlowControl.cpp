@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorFlowControl in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -29,6 +30,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 
 // @f4 0x1410c35e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorFlowControl_lambda_3917b636_operator_call {
@@ -1949,25 +1952,7 @@ BSTTupleUintFloatScrapBSTArray* BSTTupleUintFloatScrapBSTArray::BSTArray(uint32_
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_ctor_CombatBehaviorFlowControl
 
 // @f4 0x1410c5590  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_CombatBehaviorFlowControl {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_InitialReserve_CombatBehaviorFlowControl(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_CombatBehaviorFlowControl(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_InitialReserve_CombatBehaviorFlowControl
+template bool BSTArray<BSTTuple<unsigned int,float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1410c5600  bscore/BSTArray.inl:1076
 struct Iterator {

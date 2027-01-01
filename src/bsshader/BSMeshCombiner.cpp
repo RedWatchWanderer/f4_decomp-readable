@@ -1,4 +1,5 @@
 // Functions of bsshader/BSMeshCombiner in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
@@ -36,6 +37,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTBTreePolicy_BSTriShape.h"
 #include "layout/BSTBTreePolicy_void.h"
+#include "BSTArray.inl"
 
 // @f4 0x14283b5a0  bsshader/BSMeshCombiner.cpp:142
 namespace ns_BSMeshCombiner_AddLODTriShape {
@@ -2068,39 +2070,19 @@ unsigned int BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add(Object
 
 // @f4 0x142840a90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSMeshCombiner_DescEntry_BSTArrayHeapAllocator_AddUninitialized {
-struct BSMeshCombiner_DescEntry;  // BSMeshCombiner::DescEntry
-
-// BSTArray<BSMeshCombiner::DescEntry, BSTArrayHeapAllocator>
-struct BSMeshCombiner_DescEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct DescEntry {
+    uint64_t f[12];   // size 0x60
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSMeshCombiner_DescEntryArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 96  /* sizeof(BSMeshCombiner::DescEntry) */);
-}
 }   // namespace ns_BSTArray_BSMeshCombiner_DescEntry_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSMeshCombiner_DescEntry_BSTArrayHeapAllocator_AddUninitialized::DescEntry, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142840ad0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSMeshCombiner {
-struct BSMeshCombiner_ShapeEntry;  // BSMeshCombiner::ShapeEntry
-
-// BSTArray<BSMeshCombiner::ShapeEntry, BSTArrayHeapAllocator>
-struct BSMeshCombiner_ShapeEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ShapeEntry {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSMeshCombiner_ShapeEntryArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSMeshCombiner::ShapeEntry) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BSMeshCombiner
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSMeshCombiner::ShapeEntry, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142840b10  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSTriShape {
@@ -2146,24 +2128,11 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_MeshOffsetsEntry(BSTBTreePolicy_En
 
 // @f4 0x142840bb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ShapeData {
-struct BSPackedCombinedGeomDataExtra_ShapeData;  // BSPackedCombinedGeomDataExtra::ShapeData
-
-// BSTArray<BSPackedCombinedGeomDataExtra::ShapeData, BSTArrayHeapAllocator>
-struct BSPackedCombinedGeomDataExtra_ShapeDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct ShapeData {
+    uint64_t f[5];   // size 0x28
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPackedCombinedGeomDataExtra_ShapeDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_ShapeData
+template void BSTArray<ns_BSTArray_Clear_ShapeData::ShapeData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142840be0  bscore/bsthashmap.h:283
 namespace ns_BSTHashMapBase_Clear_BSTriShape {

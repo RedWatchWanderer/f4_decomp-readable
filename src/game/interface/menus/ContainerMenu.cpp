@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/ContainerMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <intrin.h>
@@ -42,6 +43,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_Stack.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -2925,40 +2927,14 @@ void* IUIMessageData::OpenContainerMenuMessage_scalar_deleting_dtor(unsigned int
 
 // @f4 0x141269990  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_nsContainerMenu {
-struct NsContainerMenu_BatteryCollector_Data;  // nsContainerMenu::BatteryCollector::Data
-
-// BSTArray<nsContainerMenu::BatteryCollector::Data, BSTArrayHeapAllocator>
-struct NsContainerMenu_BatteryCollector_DataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Data {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NsContainerMenu_BatteryCollector_DataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(nsContainerMenu::BatteryCollector::Data) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_nsContainerMenu
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_nsContainerMenu::Data, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1412699d0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ContainerMenu {
-struct InventoryUserUIInterfaceEntry;  // InventoryUserUIInterfaceEntry
-class ScrapHeap;
-
-// BSTArray<InventoryUserUIInterfaceEntry, BSScrapArrayAllocator>
-struct InventoryUserUIInterfaceEntryArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t InventoryUserUIInterfaceEntryArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(InventoryUserUIInterfaceEntry) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_ContainerMenu
+template unsigned int BSTArray<InventoryUserUIInterfaceEntry, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141269a10  game/interface/menus/ContainerMenu.h:105
 namespace ns_ContainerMenu_CanTransferItem {
@@ -2973,24 +2949,11 @@ bool ContainerMenu_CanTransferItem()
 
 // @f4 0x141269a30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_nsContainerMenu {
-struct NsContainerMenu_BatteryCollector_Data;  // nsContainerMenu::BatteryCollector::Data
-
-// BSTArray<nsContainerMenu::BatteryCollector::Data, BSTArrayHeapAllocator>
-struct NsContainerMenu_BatteryCollector_DataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct Data {
+    uint64_t f[3];   // size 0x18
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NsContainerMenu_BatteryCollector_DataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_nsContainerMenu
+template void BSTArray<ns_BSTArray_Clear_nsContainerMenu::Data, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141269c30  bscore/BSTArray.inl:745
 namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Insert {

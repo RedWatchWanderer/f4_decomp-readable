@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/HolotapeMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
@@ -45,6 +46,7 @@
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/NiPointer_TESObjectREFR.h"
 #include "layout/Ptr_Movie.h"
+#include "BSTArray.inl"
 
 // @f4 0x140b81d00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HolotapeMenu_lambda_3917b636_operator_call {
@@ -2160,21 +2162,11 @@ uint32_t Unknown_Array::Push(const Unknown_Item& aValue)
 
 // @f4 0x140b84820  bscore/BSTArray.inl:731
 namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_AddUninitialized {
-struct HolotapeSaveData;  // HolotapeSaveData
-
-// BSTArray<HolotapeSaveData, BSTArrayHeapAllocator>
-struct HolotapeSaveDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct HolotapeSaveData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HolotapeSaveDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(HolotapeSaveData) */);
-}
 }   // namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_AddUninitialized::HolotapeSaveData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b84860  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear {

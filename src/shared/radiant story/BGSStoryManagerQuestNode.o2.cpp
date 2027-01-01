@@ -1,8 +1,10 @@
 // Functions of shared/radiant story/BGSStoryManagerQuestNode in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
 #include <string.h>
+#include "BSTArray.inl"
 
 // @f4 0x1407f4de0  shared/radiant story/BGSStoryManagerQuestNode.cpp:36
 namespace ns_BGSStoryManagerQuestNode_AddChild {
@@ -60,104 +62,22 @@ void BGSStoryManagerQuestNode::BGSStoryManagerQuestNode_AddChild(Entry* apChild,
 
 // @f4 0x1407f7690  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_TESQuest_BSTArrayHeapAllocator_Add_BGSStoryManagerQuestNode(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+class TESQuest;
+template unsigned int BSTArray<TESQuest*, BSTArrayHeapAllocator>::Add(TESQuest*&&);
 
 // @f4 0x1407f76f0  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_TESQuest_BSTArrayHeapAllocator_Add_BGSStoryManagerQuestNode_2(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return iindex;
-}
+class TESQuest;
+template unsigned int BSTArray<TESQuest*, BSTArrayHeapAllocator>::Add(TESQuest* const&);
 
 // @f4 0x1407f7750  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_AddUninitialized {
-struct TESQuest;  // TESQuest
-
-// BSTArray<TESQuest*, BSTArrayHeapAllocator>
-struct TESQuestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESQuestPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESQuest*));
-}
-}   // namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_AddUninitialized
+class TESQuest;
+template unsigned int BSTArray<TESQuest*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407f7df0  bscore/BSTArray.inl:745
-namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_Insert {
-// Array object: the allocator (block pointer and capacity) followed by the element count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_TESQuest_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (bres) {
-        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
-        if (element != nullptr) {
-            *element = *aValue;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_Insert
+class TESQuest;
+template bool BSTArray<TESQuest*, BSTArrayHeapAllocator>::Insert(unsigned int, TESQuest* const&);
 
 // @f4 0x1407f7e60  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_TESQuest_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_TESQuest_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
-}
-}   // namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_InsertUninitialized
+class TESQuest;
+template bool BSTArray<TESQuest*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);

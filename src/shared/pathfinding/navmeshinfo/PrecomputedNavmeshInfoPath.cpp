@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/navmeshinfo/PrecomputedNavmeshInfoPath in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -23,6 +24,7 @@
 #include "enums/BSContainer.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class BSNavmeshInfo;
@@ -1243,24 +1245,7 @@ int Functor::FindRoadMarkersFunctor_operator_call(TESObjectREFR* apReference)
 #pragma pop_macro("LocalBSTObjectArena")
 
 // @f4 0x140756260  bscore/BSTArray.inl:584
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Add_PrecomputedNavmeshInfoPath(ScrapArray* array, void** element)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *element;
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::Add(const BSNavmeshInfo* const&);
 
 // @f4 0x1407562c0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_PrecomputedNavmeshInfoPath {
@@ -1277,22 +1262,7 @@ uint32_t BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_Precompute
 }   // namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_PrecomputedNavmeshInfoPath
 
 // @f4 0x1407562f0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_AddUninitialized_PrecomputedNavmeshInfoPath {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_AddUninitialized_PrecomputedNavmeshInfoPath
+template unsigned int BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140756330  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Begin_PrecomputedNavmeshInfoPath {
@@ -1456,25 +1426,7 @@ void BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectAren
 }   // namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_ClearFront_PrecomputedNavmeshInfoPath
 
 // @f4 0x1407565c0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InitialReserve_PrecomputedNavmeshInfoPath {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InitialReserve_PrecomputedNavmeshInfoPath(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InitialReserve_PrecomputedNavmeshInfoPath(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InitialReserve_PrecomputedNavmeshInfoPath
+template bool BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140756640  bscore/BSTObjectArena.h:105
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);

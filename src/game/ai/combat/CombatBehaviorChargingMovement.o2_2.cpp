@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSPathingLocation.h"
@@ -89,6 +90,7 @@
 #include "layout/CombatBehaviorThread.h"
 #include "layout/CombatFlagsT_int.h"
 #include "layout/CombatNavmeshSearch.h"
+#include "BSTArray.inl"
 
 // @f4 0x14086ead0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge {
@@ -155,15 +157,12 @@ void BSTArray_DestructItems_AStarNode()
 
 // @f4 0x14086eb70  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<CombatBehaviorTreeNode*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14086eb80  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_CombatStaticBlackboardMemberBase()
-{
-}
+class CombatStaticBlackboardMemberBase;
+template void BSTArray<CombatStaticBlackboardMemberBase const*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14086eb90  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -185,9 +184,7 @@ void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_DestructItems()
 
 // @f4 0x14086ebc0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14086ebd0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -4573,32 +4570,17 @@ bool CombatBehaviorAccessors::GetFailed()
 
 
 // @f4 0x140872610  bscore/BSTArray.inl:510
-namespace ns_BSTArray_GetFirst_BSPointerHandle {
 // src: reasoned name. An object with a void* field at +0x0.
-struct BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5 {
-    void* pBuffer;  // 0
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* BSTArray_GetFirst_BSPointerHandle(const BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5* holder)
-{
-    return holder->pBuffer;
-}
-}   // namespace ns_BSTArray_GetFirst_BSPointerHandle
+template const BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>& BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::GetFirst() const;
 
 // @f4 0x140872620  bscore/BSTArray.inl:519
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst {
-// src: reasoned name. An object with a void* field at +0x0.
-struct BSTArray_CombatNavmeshSearchNode {
-    void* pBuffer;  // 0
+struct CombatNavmeshSearchNode {
+    uint64_t f[5];   // size 0x28
 };
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst(const BSTArray_CombatNavmeshSearchNode* holder)
-{
-    return holder->pBuffer;
-}
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst
+// src: reasoned name. An object with a void* field at +0x0.
+template ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst::CombatNavmeshSearchNode& BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst::CombatNavmeshSearchNode, BSTArrayHeapAllocator>::GetFirst();
 
 // @f4 0x140872630  game/ai/combat/CombatPathingPolicy.h:38
 
@@ -4787,23 +4769,7 @@ int64_t BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_GetIndex(
 
 // @f4 0x140872900  bscore/BSTArray.inl:546
 // src: reasoned name. A 0x28-byte item.
-struct Item28 {
-    char bytes[0x28];
-};
-
-// src: reasoned name. An array of 0x28-byte items (block at +0, count at +0x10).
-struct Item28Array {
-    Item28* pBuffer;       // 00
-    uint32_t iAllocSize;  // 08
-    uint32_t pad0C;     // 0C
-    uint32_t iSize;      // 10
-};
-
-// src: reasoned name (BSTArray<T>::back, one instance of the template). Returns the last item.
-Item28* BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetLast(Item28Array* array)
-{
-    return &array->pBuffer[array->iSize - 1];
-}
+template CombatNavmeshSearchNode& BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator>::GetLast();
 
 // @f4 0x140872920  game/ai/combat/CombatDefs.h:41
 // Returns the bits of *value that are also set in mask.
@@ -7532,43 +7498,19 @@ void BSTArray_InsertUninitialized_float_bool(ScrapArrayForResize* array, uint32_
 
 // @f4 0x140876aa0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_BSFastNavmeshEdgeHandle {
-// A BSTArray on the engine heap (allocator first, then the count).
-struct HeapArrayForResize : public BSTArrayHeapAllocator, public BSTArrayBase {
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, void* data,
-                   uint32_t capacity, uint32_t count, uint32_t itemSize);  // sets the item count, growing the block
-
-// src: reasoned name (BSTArray<T>::resize, one instance of the template). Sets the count to the given number of
-// 0x18-byte items, passing the current block and capacity with a heap-allocator functor.
-void BSTArray_InsertUninitialized_BSFastNavmeshEdgeHandle(HeapArrayForResize* array, uint32_t aiIndex)
-{
-    uint32_t capacity = array->capacity;
-    void* data = array->data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_InsertUninitialized(&(*array), allocator, data, capacity, aiIndex, 0x18);
-}
 }   // namespace ns_BSTArray_InsertUninitialized_BSFastNavmeshEdgeHandle
+template bool BSTArray<ns_BSTArray_InsertUninitialized_BSFastNavmeshEdgeHandle::BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140876ae0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_CombatNavmeshSearchNode {
-// A BSTArray on the engine heap (allocator first, then the count).
-struct HeapArrayForResize : public BSTArrayHeapAllocator, public BSTArrayBase {
+struct CombatNavmeshSearchNode {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, void* data,
-                   uint32_t capacity, uint32_t count, uint32_t itemSize);  // sets the item count, growing the block
-
-// src: reasoned name (BSTArray<T>::resize, one instance of the template). Sets the count to the given number of
-// 0x28-byte items, passing the current block and capacity with a heap-allocator functor.
-void BSTArray_InsertUninitialized_CombatNavmeshSearchNode(HeapArrayForResize* array, uint32_t aiIndex)
-{
-    uint32_t capacity = array->capacity;
-    void* data = array->data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_InsertUninitialized(&(*array), allocator, data, capacity, aiIndex, 0x28);
-}
 }   // namespace ns_BSTArray_InsertUninitialized_CombatNavmeshSearchNode
+template bool BSTArray<ns_BSTArray_InsertUninitialized_CombatNavmeshSearchNode::CombatNavmeshSearchNode, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140876b20  game/ai/combat/CombatBehaviorChargingMovement.cpp:1154
 namespace ns_CombatPathingGoalPolicyCharge_IsGoal {
@@ -10273,17 +10215,11 @@ void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_MoveItems(SmallAr
 
 // @f4 0x140878d20  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_MoveItems {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+struct Target {
+    uint64_t f[1];   // size 0x8
 };
-
-// src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
-// destIndex inside the block.
-void BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_MoveItems(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
-}
 }   // namespace ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_MoveItems::Target, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140878d50  bscore/bstbtree.h:952
 // BSTBTreePolicy_MoveToNode_CombatNavmeshSearchNode: copies a run of slots from one store to another: count entries of the first array (16 bytes each)
@@ -12175,25 +12111,7 @@ void BSTArray_RemoveFast_CombatProblematicTargets_Target_uint(void* storage, uin
 
 // @f4 0x14087ada0  bscore/BSTArray.h:588
 // Removes the first element of an array of 32-bit values (clearing it when that was the only one).
-
-struct UInt32Array
-{
-	void BSTArray_RemoveFirst_BSPointerHandle();
-
-	BSTArrayHeapAllocator allocator;  // 00
-	BSTArrayBase base;                // 10
-};
-
-void UInt32Array::BSTArray_RemoveFirst_BSPointerHandle()
-{
-	if (base.size == 1) {
-		if (allocator.data)
-			base.size = 0;
-	} else {
-		base.MoveItems(allocator.data, 0, 1, base.size - 1, sizeof(uint32_t));
-		--base.size;
-	}
-}
+template void BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::RemoveFirst();
 
 // @f4 0x14087adf0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_CombatNavmeshSearchNode {

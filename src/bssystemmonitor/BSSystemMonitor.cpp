@@ -1,4 +1,5 @@
 // Functions of bssystemmonitor/BSSystemMonitor in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <algorithm>
 #include <string.h>
@@ -22,6 +23,7 @@
 #include "enums/BSSystemMonitor_TIMER.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
 
 // @f4 0x142924b50
 struct Bounds {
@@ -2039,25 +2041,8 @@ void* BSSystemMonitor_SocketThread_scalar_deleting_dtor(void* apArg1, int apArg2
 }   // namespace ns_BSSystemMonitor_SocketThread_scalar_deleting_dtor
 
 // @f4 0x1429291c0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkBSSysMonFrameCaptured;  // BSTEventSink<BSSysMonFrameCaptured>
-
-// BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSSysMonFrameCapturedPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkBSSysMonFrameCaptured* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSSysMonFrameCapturedPtrArray::Add(BSTEventSinkBSSysMonFrameCaptured* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSSysMonFrameCaptured*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSSysMonFrameCaptured**>(data)[iindex]) BSTEventSinkBSSysMonFrameCaptured*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_Add
+struct BSSysMonFrameCaptured;
+template unsigned int BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSSysMonFrameCaptured>* const&);
 
 // @f4 0x142929220  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps {
@@ -2236,22 +2221,8 @@ void AppendRecord(BSSystemMonitorMessageMemOps* array, const Record& arMemOpC)
 }   // namespace ns_BSSystemMonitorMessageMemOps_AddMemOp
 
 // @f4 0x142929400  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSSysMonFrameCaptured {
-struct BSTEventSinkBSSysMonFrameCaptured;  // BSTEventSink<BSSysMonFrameCaptured>
-
-// BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSSysMonFrameCapturedPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSSysMonFrameCapturedPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSSysMonFrameCaptured*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSSysMonFrameCaptured
+struct BSSysMonFrameCaptured;
+template unsigned int BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142929450  bscore/win32/bscoreutils_win32.inl:122
 namespace ns_BSCaptureStackBackTrace {
@@ -2270,25 +2241,8 @@ void BSCaptureStackBackTrace(StackTrace* arStackTrace, uint32_t auiFramesToSkip,
 }   // namespace ns_BSCaptureStackBackTrace
 
 // @f4 0x142929480  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkBSSysMonFrameCaptured;  // BSTEventSink<BSSysMonFrameCaptured>
-
-// BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSSysMonFrameCapturedPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSSysMonFrameCapturedPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_Clear
+struct BSSysMonFrameCaptured;
+template void BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1429294b0  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemMonitorMessageMemOps {
@@ -2313,17 +2267,8 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Clear_
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemMonitorMessageMemOps
 
 // @f4 0x1429295b0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSSysMonFrameCaptured {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_MoveItems_BSSysMonFrameCaptured(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSSysMonFrameCaptured
+struct BSSysMonFrameCaptured;
+template void BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1429295e0  bscore/bstlocklessqueue.h:289
 struct RingQueueCursor {
@@ -2583,21 +2528,8 @@ void BSTEventSource_BSSysMonFrameCaptured_RegisterSink(BSTEventSource_BSSysMonFr
 }   // namespace ns_BSTEventSource_BSSysMonFrameCaptured_RegisterSink
 
 // @f4 0x142929be0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSSysMonFrameCaptured {
-void BSTArray_RemoveFast_BSSysMonFrameCaptured(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSSysMonFrameCaptured
+struct BSSysMonFrameCaptured;
+template void BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x142929c60  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSSysMonFrameCaptured_UnregisterSink {

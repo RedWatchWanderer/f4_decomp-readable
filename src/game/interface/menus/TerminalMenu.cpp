@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/TerminalMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
@@ -71,6 +72,7 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/HackingGame_WordMapping.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace HackingGame { class WordBucket; }
@@ -5878,27 +5880,8 @@ void* HackingGame_WordMapping_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HackingGame_WordMapping_scalar_deleting_dtor
 
 // @f4 0x140bd1d30  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSTerminal_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSTerminal_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSTerminal_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BGSTerminal*, BSTArrayHeapAllocator>::Add(BGSTerminal* const&);
 
 // @f4 0x140bd1d90  bscore/BSTArray.inl:602
 namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Add {
@@ -5993,94 +5976,34 @@ uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add(BSTObjec
 }   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x140bd1ee0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSTerminal_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSTerminal;  // BGSTerminal
-
-// BSTArray<BGSTerminal*, BSTArrayHeapAllocator>
-struct BGSTerminalPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSTerminalPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSTerminal*));
-}
-}   // namespace ns_BSTArray_BGSTerminal_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSTerminal*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140bd1f20  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TerminalMenu_ListItem_BSTArrayHeapAllocator_AddUninitialized {
-struct TerminalMenu_ListItem;  // TerminalMenu::ListItem
-
-// BSTArray<TerminalMenu::ListItem, BSTArrayHeapAllocator>
-struct TerminalMenu_ListItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ListItem {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TerminalMenu_ListItemArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(TerminalMenu::ListItem) */);
-}
 }   // namespace ns_BSTArray_TerminalMenu_ListItem_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_TerminalMenu_ListItem_BSTArrayHeapAllocator_AddUninitialized::ListItem, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140bd1f60  bscore/BSTArray.inl:731
 namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_AddUninitialized {
-struct HackingGame_WordMapping;  // HackingGame::WordMapping
-
-// BSTArray<HackingGame::WordMapping, BSTArrayHeapAllocator>
-struct HackingGame_WordMappingArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct WordMapping {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HackingGame_WordMappingArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(HackingGame::WordMapping) */);
-}
 }   // namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_AddUninitialized::WordMapping, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140bd1fa0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_AddUninitialized {
-struct BSFixedStringCS;  // BSFixedStringCS
-
-// BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>
-struct BSFixedStringCSArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSFixedStringCSArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSFixedStringCS) */);
-}
-}   // namespace ns_BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140bd1fe0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_AddUninitialized {
-struct HackingGame_WordBucket;  // HackingGame::WordBucket
-
-// BSTArray<HackingGame::WordBucket, BSTArrayHeapAllocator>
-struct HackingGame_WordBucketArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct WordBucket {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HackingGame_WordBucketArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(HackingGame::WordBucket) */);
-}
 }   // namespace ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_AddUninitialized::WordBucket, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140bd2030  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TerminalMenu {
@@ -6152,46 +6075,15 @@ bool HolotapeMenuItemHandler_CheckActivateOptionText(HolotapeMenuItemHandler* ob
 }   // namespace ns_HolotapeMenuItemHandler_CheckActivateOptionText
 
 // @f4 0x140bd2140  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSTerminal_BSTArrayHeapAllocator_Clear {
-struct BGSTerminal;  // BGSTerminal
-
-// BSTArray<BGSTerminal*, BSTArrayHeapAllocator>
-struct BGSTerminalPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSTerminalPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSTerminal_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSTerminal*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140bd2170  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TerminalMenu_ListItem_BSTArrayHeapAllocator_Clear {
-struct TerminalMenu_ListItem;  // TerminalMenu::ListItem
-
-// BSTArray<TerminalMenu::ListItem, BSTArrayHeapAllocator>
-struct TerminalMenu_ListItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct ListItem {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TerminalMenu_ListItemArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_TerminalMenu_ListItem_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_TerminalMenu_ListItem_BSTArrayHeapAllocator_Clear::ListItem, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140bd21a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Clear {
@@ -6786,12 +6678,7 @@ uint64_t MenuItem::BGSTerminal_MenuItem_GetDisplayText()
 }   // namespace ns_BGSTerminal_MenuItem_GetDisplayText
 
 // @f4 0x140bd2ac0  bscore/BSTArray.inl:546
-uint64_t BSTArray_BGSTerminal_BSTArrayHeapAllocator_GetLast(uint64_t self)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    return value2 + (static_cast<uint64_t>((value1 - 1)) * 8);
-}
+template BGSTerminal*& BSTArray<BGSTerminal*, BSTArrayHeapAllocator>::GetLast();
 
 // @f4 0x140bd2ad0  game/interface/menus/TerminalMenu.cpp:471
 namespace ns_HackingGame_GetLockedOut {

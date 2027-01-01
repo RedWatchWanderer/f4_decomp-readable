@@ -1,4 +1,5 @@
 // Functions of game/interface/UI3DSceneManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -33,6 +34,7 @@
 #include "NiPoint2.h"
 #include "enums/INTERFACE_LIGHT_SCHEME.h"
 #include "types/BSShaderProperty.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1527,198 +1529,28 @@ MenuLight* MenuLight_scalar_deleting_dtor(MenuLight* apThis, unsigned int auiFla
 }   // namespace ns_MenuLight_scalar_deleting_dtor
 
 // @f4 0x1412b7d40  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_Clear {
-struct MenuLight;  // MenuLight
-
-// BSTArray<MenuLight*, BSTArrayHeapAllocator>
-struct MenuLightPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void MenuLightPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_Clear
+template void BSTArray<MenuLight*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1412b7d70  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_ImageSpaceModifierInstance {
-struct NiPointer_ImageSpaceModifierInstance {
-    RefBase* m_pObject;
-};
-struct Elem16 {
-    RefBase* obj;
-    uint64_t unk08;
-};
-
-struct BSTArray_NiPointer_ImageSpaceModifierInstance {
-    NiPointer_ImageSpaceModifierInstance* pBuffer;
-    uint64_t cap;
-    uint32_t iSize;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_Clear_ImageSpaceModifierInstance(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void BSTArray_NiPointer_ImageSpaceModifierInstance::BSTArray_Clear_ImageSpaceModifierInstance(bool abFreeMemory) {
-    NiPointer_ImageSpaceModifierInstance* p = pBuffer;
-    if (p) {
-        if (iSize) {
-            size_t i = iSize;
-            do {
-                if (p->m_pObject) {
-                    p->m_pObject->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (abFreeMemory) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_ImageSpaceModifierInstance
+template void BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1412b7df0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Clear {
-struct INTERFACE_LIGHT_SCHEME;  // INTERFACE_LIGHT_SCHEME
-
-// BSTArray<INTERFACE_LIGHT_SCHEME, BSTArrayHeapAllocator>
-struct INTERFACE_LIGHT_SCHEMEArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void INTERFACE_LIGHT_SCHEMEArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Clear
+template void BSTArray<INTERFACE_LIGHT_SCHEME, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1412b7e40  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_ImageSpaceModifierInstance {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
-
-void BSTArray_DestructItems_ImageSpaceModifierInstance(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
-{
-	NiRefObject** ppEntry = *apThis + aiStartIndex;
-	for (unsigned int i = 0; i < aiCount; ++i)
-	{
-		NiRefObject* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
-			pObject->DeleteThis();
-	}
-}
-}   // namespace ns_BSTArray_DestructItems_ImageSpaceModifierInstance
+template void BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1412b7ef0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_ImageSpaceModifierInstance {
-struct NiPointerImageSpaceModifierInstance;  // NiPointer<ImageSpaceModifierInstance>
-
-// BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>
-struct NiPointerImageSpaceModifierInstanceArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void NiPointerImageSpaceModifierInstanceArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<ImageSpaceModifierInstance>) */);
-}
-}   // namespace ns_BSTArray_MoveItems_ImageSpaceModifierInstance
+template void BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1412b7f20  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_MoveItems {
-struct INTERFACE_LIGHT_SCHEME;  // INTERFACE_LIGHT_SCHEME
-
-// BSTArray<INTERFACE_LIGHT_SCHEME, BSTArrayHeapAllocator>
-struct INTERFACE_LIGHT_SCHEMEArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void INTERFACE_LIGHT_SCHEMEArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4  /* sizeof(INTERFACE_LIGHT_SCHEME) */);
-}
-}   // namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<INTERFACE_LIGHT_SCHEME, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1412b7fa0  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_Remove_ImageSpaceModifierInstance {
-extern "C" long _InterlockedDecrement(long volatile* value);
-
-
-template <class T, class Allocator> class BSTArray;
-template <> class BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>
-    : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void Remove(unsigned int aiIndex, unsigned int aiHowMany);
-};
-
-// src: PC_PDB_2019 0x1412b7fa0
-void BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>::Remove(unsigned int aiIndex, unsigned int aiHowMany)
-{
-    typedef NiPointer<ImageSpaceModifierInstance> Item;
-    if (aiHowMany == size) {
-        Item* item = static_cast<Item*>(data);
-        if (item) {
-            const unsigned total = size;
-            for (unsigned i = 0; i < total; ++i)
-                item[i].~Item();
-            size = 0;
-        }
-    } else {
-        Item* item = static_cast<Item*>(data) + aiIndex;
-        if (aiHowMany) {
-            size_t count = aiHowMany;
-            do {
-                item->~Item();
-                ++item;
-            } while (--count);
-        }
-        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(Item));
-        size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_Remove_ImageSpaceModifierInstance
+template void BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1412b8080  bscore/BSTArray.inl:1040
-void BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 4);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<INTERFACE_LIGHT_SCHEME, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1412b80e0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_RemoveAt {
@@ -1782,54 +1614,7 @@ template BSTArrayIterator<INTERFACE_LIGHT_SCHEME> BSTArray<INTERFACE_LIGHT_SCHEM
 }   // namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x1412b8180  bscore/BSTArray.inl:380
-namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_SetSize {
-struct PointerStorage
-{
-    void** pBuffer;
-    uint32_t iAllocSize;
-};
-
-bool BSTArrayHeapAllocator_Allocate(PointerStorage* storage, uint32_t capacity, uint32_t entrySize);
-bool BSTArrayHeapAllocator_Reallocate(PointerStorage* storage, uint32_t capacity, uint32_t count,
-                   uint32_t firstMovedEntry, uint32_t firstNewEntry, uint32_t entrySize);
-
-struct BSTArray_MenuLight_ptr
-{
-    PointerStorage storage;
-    uint32_t iSize;
-
-    void Clear()
-    {
-        if (storage.pBuffer)
-            iSize = 0;
-    }
-
-    bool BSTArray_MenuLight_BSTArrayHeapAllocator_SetSize(uint32_t newCount);
-};
-
-bool BSTArray_MenuLight_ptr::BSTArray_MenuLight_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0)
-    {
-        Clear();
-    }
-    else if (aiNewSize == iSize)
-    {
-        bres = aiNewSize == iSize;
-    }
-    else if (aiNewSize > storage.iAllocSize)
-    {
-        bres = storage.iAllocSize == 0
-            ? BSTArrayHeapAllocator_Allocate(&storage, aiNewSize, sizeof(void*))
-            : BSTArrayHeapAllocator_Reallocate(&storage, aiNewSize, iSize, 0, 0, sizeof(void*));
-    }
-
-    if (bres)
-        iSize = aiNewSize;
-    return bres;
-}
-}   // namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<MenuLight*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x142acf9d0  game/interface/UI3DSceneManager.cpp:40
 namespace ns_init_UI3DSceneManager_fBookLightDimmerValue {

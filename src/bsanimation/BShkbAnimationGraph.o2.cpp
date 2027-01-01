@@ -1,4 +1,5 @@
 // Functions of bsanimation/BShkbAnimationGraph in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include <intrin.h>
@@ -55,6 +56,8 @@
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/hkRefPtr_hkbBehaviorGraph.h"
 #include "layout/hkRefPtr_hknpPhysicsSystem.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 namespace BShkbUtils { struct SavedStateMachineData; }
 namespace BShkbUtils { struct SavedSyncClipGenData; }
@@ -3252,47 +3255,19 @@ uint64_t* BSTArray::BSTArray_operator_index_BShkbAnimationGraph_2(uint32_t aiInd
 
 // @f4 0x14163a380  bscore/BSTArray.inl:462
 namespace ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph {
-struct Item
-{
-    uint64_t spBaseObj;
-    uint64_t unk08;
+struct BSFlattenedBoneRef {
+    uint64_t f[2];   // size 0x10
 };
-
-struct BSTArray_BSFlattenedBoneRef
-{
-    Item* BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph(uint32_t index) const;
-
-    Item* pBuffer; // 0x00
-};
-
-// The address of the item at the index.
-Item* BSTArray_BSFlattenedBoneRef::BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph(uint32_t aiIndex) const
-{
-    return &pBuffer[aiIndex];
-}
 }   // namespace ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph
+template ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph::BSFlattenedBoneRef& BSTArray<ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph::BSFlattenedBoneRef, BSTArrayHeapAllocator>::operator[](unsigned int);
 
 // @f4 0x14163a390  bscore/BSTArray.inl:471
 namespace ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph_2 {
-struct Item
-{
-    uint64_t spBaseObj;
-    uint64_t unk08;
+struct BSFlattenedBoneRef {
+    uint64_t f[2];   // size 0x10
 };
-
-struct BSTArray_BSFlattenedBoneRef
-{
-    Item* BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph_2(uint32_t index) const;
-
-    Item* pBuffer; // 0x00
-};
-
-// The address of the item at the index.
-Item* BSTArray_BSFlattenedBoneRef::BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph_2(uint32_t aiIndex) const
-{
-    return &pBuffer[aiIndex];
-}
 }   // namespace ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph_2
+template const ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph_2::BSFlattenedBoneRef& BSTArray<ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_operator_index_BShkbAnimationGraph_2::BSFlattenedBoneRef, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 
 // @f4 0x14163a3a0  Havok/common/base/container/array/hkarray.inl:20
 // A run of 16-bit values that starts at the pointer at +0x0, indexed by a signed slot number.
@@ -5768,25 +5743,8 @@ void* hkbStringEventPayload_scalar_deleting_dtor(hkbStringEventPayload* apArg1, 
 }   // namespace ns_hkbStringEventPayload_scalar_deleting_dtor
 
 // @f4 0x14163c060  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BShkNonTransformController_BSTArrayHeapAllocator_Add {
-struct BShkNonTransformController;  // BShkNonTransformController
-
-// BSTArray<BShkNonTransformController*, BSTArrayHeapAllocator>
-struct BShkNonTransformControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BShkNonTransformController* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BShkNonTransformControllerPtrArray::Add(BShkNonTransformController* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BShkNonTransformController*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BShkNonTransformController**>(data)[iindex]) BShkNonTransformController*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BShkNonTransformController_BSTArrayHeapAllocator_Add
+class BShkNonTransformController;
+template unsigned int BSTArray<BShkNonTransformController*, BSTArrayHeapAllocator>::Add(BShkNonTransformController* const&);
 
 // @f4 0x14163c0c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_Add {
@@ -6115,22 +6073,8 @@ uint32_t BSTArray_BShkbAnimationGraph_DeferredMove_BSTArrayHeapAllocator_AddN(BS
 }   // namespace ns_BSTArray_BShkbAnimationGraph_DeferredMove_BSTArrayHeapAllocator_AddN
 
 // @f4 0x14163c750  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BShkNonTransformController {
-struct BShkNonTransformController;  // BShkNonTransformController
-
-// BSTArray<BShkNonTransformController*, BSTArrayHeapAllocator>
-struct BShkNonTransformControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BShkNonTransformControllerPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BShkNonTransformController*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BShkNonTransformController
+class BShkNonTransformController;
+template unsigned int BSTArray<BShkNonTransformController*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14163c790  bscore/BSTArray.inl:731
 namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_AddUninitialized {
@@ -6185,41 +6129,19 @@ uint32_t Array::BSTArray_AddUninitialized_PushedSpeedContourInfo()
 
 // @f4 0x14163c810  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_SavedLayerData {
-struct BShkbUtils_SavedLayerData;  // BShkbUtils::SavedLayerData
-class ScrapHeap;
-
-// BSTArray<BShkbUtils::SavedLayerData, BSScrapArrayAllocator>
-struct BShkbUtils_SavedLayerDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct SavedLayerData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BShkbUtils_SavedLayerDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BShkbUtils::SavedLayerData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_SavedLayerData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_SavedLayerData::SavedLayerData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14163c850  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_SavedLookAtModifierBoneData {
-struct BShkbUtils_SavedLookAtModifierBoneData;  // BShkbUtils::SavedLookAtModifierBoneData
-class ScrapHeap;
-
-// BSTArray<BShkbUtils::SavedLookAtModifierBoneData, BSScrapArrayAllocator>
-struct BShkbUtils_SavedLookAtModifierBoneDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct SavedLookAtModifierBoneData {
+    uint32_t f[63];   // size 0xfc
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BShkbUtils_SavedLookAtModifierBoneDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 252  /* sizeof(BShkbUtils::SavedLookAtModifierBoneData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_SavedLookAtModifierBoneData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_SavedLookAtModifierBoneData::SavedLookAtModifierBoneData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14163c890  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTSmartPointer_BShkbAnimationGraph {
@@ -7207,88 +7129,20 @@ ChunkPosition ChunkReader::BSTObjectArena_Begin_SavedLayerData() const
 }
 
 // @f4 0x14163d880  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTEventSink_BSMovementDataChangedEvent {
-struct BSTEventSinkBSMovementDataChangedEvent;  // BSTEventSink<BSMovementDataChangedEvent>
-
-// BSTArray<BSTEventSink<BSMovementDataChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSMovementDataChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSMovementDataChangedEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTEventSink_BSMovementDataChangedEvent
+struct BSMovementDataChangedEvent;
+template void BSTArray<BSTEventSink<BSMovementDataChangedEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14163d8b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSSubGraphActivationUpdate {
-struct BSTEventSinkBSSubGraphActivationUpdate;  // BSTEventSink<BSSubGraphActivationUpdate>
-
-// BSTArray<BSTEventSink<BSSubGraphActivationUpdate>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSSubGraphActivationUpdatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSSubGraphActivationUpdatePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSSubGraphActivationUpdate
+struct BSSubGraphActivationUpdate;
+template void BSTArray<BSTEventSink<BSSubGraphActivationUpdate>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14163d8e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_BSTransformDeltaEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkBSTransformDeltaEvent;  // BSTEventSink<BSTransformDeltaEvent>
-
-// BSTArray<BSTEventSink<BSTransformDeltaEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTransformDeltaEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTransformDeltaEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSTransformDeltaEvent_BSTArrayHeapAllocator_Clear
+class BSTransformDeltaEvent;
+template void BSTArray<BSTEventSink<BSTransformDeltaEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14163d910  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BShkNonTransformController_BSTArrayHeapAllocator_Clear {
-struct BShkNonTransformController;  // BShkNonTransformController
-
-// BSTArray<BShkNonTransformController*, BSTArrayHeapAllocator>
-struct BShkNonTransformControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BShkNonTransformControllerPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BShkNonTransformController_BSTArrayHeapAllocator_Clear
+class BShkNonTransformController;
+template void BSTArray<BShkNonTransformController*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14163d940  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_PushediStateInfo {
@@ -7330,45 +7184,19 @@ void BSTArray::BSTArray_Clear_PushediStateInfo(bool abFreeMemory)
 
 // @f4 0x14163d980  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_Clear {
-struct BSBoneLODSetting;  // BSBoneLODSetting
-
-// BSTArray<BSBoneLODSetting, BSTArrayHeapAllocator>
-struct BSBoneLODSettingArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct BSBoneLODSetting {
+    uint64_t f[1];   // size 0x8
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSBoneLODSettingArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_Clear::BSBoneLODSetting, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14163d9b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BShkbAnimationGraph_DeferredMove_BSTArrayHeapAllocator_Clear {
-struct BShkbAnimationGraph_DeferredMove;  // BShkbAnimationGraph::DeferredMove
-
-// BSTArray<BShkbAnimationGraph::DeferredMove, BSTArrayHeapAllocator>
-struct BShkbAnimationGraph_DeferredMoveArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct DeferredMove {
+    uint64_t f[6];   // size 0x30
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BShkbAnimationGraph_DeferredMoveArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BShkbAnimationGraph_DeferredMove_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BShkbAnimationGraph_DeferredMove_BSTArrayHeapAllocator_Clear::DeferredMove, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14163d9e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_PushedSpeedContourInfo {
@@ -7522,29 +7350,11 @@ void NamedEntryArray::BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_C
 
 // @f4 0x14163dbf0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_SavedLookAtModifierBoneData {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct SavedLookAtModifierBoneData {
+    uint32_t f[63];   // size 0xfc
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_SavedLookAtModifierBoneData(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_SavedLookAtModifierBoneData(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_SavedLookAtModifierBoneData
+template void BSTArray<ns_BSTArray_Clear_SavedLookAtModifierBoneData::SavedLookAtModifierBoneData, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14163dc20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTSmartPointer_BShkbAnimationGraph {
@@ -11474,91 +11284,35 @@ BSTScatterTableEntry_BSFixedString_bool* BSTScatterTableKernel::GetNewEntry(BSTS
 
 // @f4 0x1416420b0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_SavedActiveTransitionInfo {
-// BSTArray_InitialReserve_SavedActiveTransitionInfo: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 72-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_InitialReserve_SavedActiveTransitionInfo(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
+struct SavedActiveTransitionInfo {
+    uint64_t f[9];   // size 0x48
 };
-
-void Array::BSTArray_InitialReserve_SavedActiveTransitionInfo(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 72);
-}
 }   // namespace ns_BSTArray_InitialReserve_SavedActiveTransitionInfo
+template bool BSTArray<ns_BSTArray_InitialReserve_SavedActiveTransitionInfo::SavedActiveTransitionInfo, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1416420f0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_SavedIntervalTransitionInfo {
-// BSTArray_InitialReserve_SavedIntervalTransitionInfo: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 24-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_InitialReserve_SavedIntervalTransitionInfo(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
+struct SavedIntervalTransitionInfo {
+    uint64_t f[3];   // size 0x18
 };
-
-void Array::BSTArray_InitialReserve_SavedIntervalTransitionInfo(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
-}
 }   // namespace ns_BSTArray_InitialReserve_SavedIntervalTransitionInfo
+template bool BSTArray<ns_BSTArray_InitialReserve_SavedIntervalTransitionInfo::SavedIntervalTransitionInfo, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141642130  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_InitialReserve {
-// BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 16-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_InitialReserve(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
+struct SavedLayerData {
+    uint64_t f[2];   // size 0x10
 };
-
-void Array::BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
 }   // namespace ns_BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_InitialReserve::SavedLayerData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141642170  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_SavedLookAtModifierBoneData {
-// BSTArray_InitialReserve_SavedLookAtModifierBoneData: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 252-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_InitialReserve_SavedLookAtModifierBoneData(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
+struct SavedLookAtModifierBoneData {
+    uint32_t f[63];   // size 0xfc
 };
-
-void Array::BSTArray_InitialReserve_SavedLookAtModifierBoneData(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 252);
-}
 }   // namespace ns_BSTArray_InitialReserve_SavedLookAtModifierBoneData
+template bool BSTArray<ns_BSTArray_InitialReserve_SavedLookAtModifierBoneData::SavedLookAtModifierBoneData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1416421b0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_InitialSetup_SavedActiveTransitionInfo {
@@ -11820,19 +11574,7 @@ void BSTTupleIntBShkbAnimationGraph_PushediStateInfoArraySmall24::MoveItems(uint
 }   // namespace ns_BSTArray_MoveItems_PushediStateInfo
 
 // @f4 0x1416427f0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSFixedString_BSScrapArrayAllocator {
-struct Array
-{
-	BSTArrayHeapAllocator kAlloc;
-	BSTArrayBase kBase;
-};
-
-void BSTArray_MoveItems_BSTTuple_BSFixedString(char* apThis, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-	Array* pArray = reinterpret_cast<Array*>(apThis + 8);
-	pArray->kBase.MoveItems(pArray->kAlloc.data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
-}
-}   // namespace ns_BSTArray_MoveItems_BSFixedString_BSScrapArrayAllocator
+template void BSTArray<BSTTuple<BSFixedString,BSFixedString>, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141642820  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_PushedSpeedContourInfo {

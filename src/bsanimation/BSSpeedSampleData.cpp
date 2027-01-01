@@ -1,4 +1,5 @@
 // Functions of bsanimation/BSSpeedSampleData in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include <windows.h>
@@ -6,6 +7,7 @@
 #include <cstddef>
 #include <new>
 #include "BSTArray.h"
+#include "BSTArray.inl"
 
 // @f4 0x141897ad0  bsanimation/BSSpeedSampleData.cpp:14
 namespace ns_BSSpeedSampleStateData_ctor {
@@ -288,51 +290,4 @@ bool BSTArray_DirectionSampleData::BSTArray_SetSize_BSSpeedSampleStateData(uint3
 }   // namespace ns_BSTArray_SetSize_BSSpeedSampleStateData
 
 // @f4 0x141897ef0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_SetSize {
-
-extern "C" bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-extern "C" bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount,
-                               uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t aiNewSize);
-
-private:
-    bool CommitSize(uint32_t count, bool succeeded)
-    {
-        if (succeeded)
-            size = count;
-        return succeeded;
-    }
-};
-
-// src: PC_PDB_2019 0x141897ef0
-template <>
-bool BSTArray<NiPoint2, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0)
-    {
-        if (data)
-            size = 0;
-    }
-    else
-    {
-        const uint32_t oldSize = size;
-        if (aiNewSize == oldSize)
-            bres = true;
-        else if (aiNewSize > capacity)
-        {
-            if (capacity == 0)
-                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(NiPoint2));
-            else
-                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, oldSize, 0, 0, sizeof(NiPoint2));
-        }
-    }
-
-    return CommitSize(aiNewSize, bres);
-}
-}   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<NiPoint2, BSTArrayHeapAllocator>::SetSize(unsigned int);

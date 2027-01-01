@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -49,6 +50,8 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
 #include "layout/BSTArray_BSPathingNode_BSTArrayHeapAllocator.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x140860af0  game/ai/combat/combatdelegate.h:31
 namespace ns_CombatDelegateBase_ctor_CombatBehaviorThread {
@@ -9786,35 +9789,19 @@ uint32_t BSTArray_AddUninitialized_CombatDelegateBase_48(SmallArray30* array)
 
 // @f4 0x14086a6c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_AddUninitialized {
-// A BSTArray of 0x28-byte items on the engine heap (allocator at +0, count at +0x10).
-struct HeapArray28 : public BSTArrayHeapAllocator, public BSTArrayBase {
+struct CombatNavmeshSearchNode {
+    uint64_t f[5];   // size 0x28
 };
-
-// src: reasoned name (BSTArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x28-byte item through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_AddUninitialized(HeapArray28* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x28);
-}
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_AddUninitialized::CombatNavmeshSearchNode, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14086a700  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CombatProblematicTargets {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+struct Target {
+    uint64_t f[1];   // size 0x8
 };
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_CombatProblematicTargets(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
 }   // namespace ns_BSTArray_AddUninitialized_CombatProblematicTargets
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CombatProblematicTargets::Target, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14086a740  game/ai/combat/CombatState.h:172
 namespace ns_CombatState_AddUnreachableTarget_CombatBehaviorChargingMovement {
@@ -10738,72 +10725,14 @@ void BSTArray_Clear_AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(Sm
 }   // namespace ns_BSTArray_Clear_AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle
 
 // @f4 0x14086c460  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_Clear {
-struct CombatBehaviorTreeNode;  // CombatBehaviorTreeNode
-
-// BSTArray<CombatBehaviorTreeNode*, BSTArrayHeapAllocator>
-struct CombatBehaviorTreeNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatBehaviorTreeNodePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_Clear
+template void BSTArray<CombatBehaviorTreeNode*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14086c490  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CombatStaticBlackboardMemberBase_BSTArrayHeapAllocator_Clear {
-struct CombatStaticBlackboardMemberBase;  // CombatStaticBlackboardMemberBase
-
-// BSTArray<CombatStaticBlackboardMemberBase*, BSTArrayHeapAllocator>
-struct CombatStaticBlackboardMemberBasePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatStaticBlackboardMemberBasePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_CombatStaticBlackboardMemberBase_BSTArrayHeapAllocator_Clear
+class CombatStaticBlackboardMemberBase;
+template void BSTArray<CombatStaticBlackboardMemberBase const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14086c4c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_float_uint {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_float_uint(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_float_uint(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_float_uint
+template void BSTArray<BSTTuple<float,BSTTuple<unsigned int,bool>>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14086c4f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle {
@@ -10869,45 +10798,19 @@ void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Clear(SmallArrayC
 
 // @f4 0x14086c560  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Clear {
-struct CombatNavmeshSearchNode;  // CombatNavmeshSearchNode
-
-// BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator>
-struct CombatNavmeshSearchNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CombatNavmeshSearchNode {
+    uint64_t f[5];   // size 0x28
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatNavmeshSearchNodeArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Clear::CombatNavmeshSearchNode, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14086c590  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_Clear {
-struct CombatProblematicTargets_Target;  // CombatProblematicTargets::Target
-
-// BSTArray<CombatProblematicTargets::Target, BSTArrayHeapAllocator>
-struct CombatProblematicTargets_TargetArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct Target {
+    uint64_t f[1];   // size 0x8
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatProblematicTargets_TargetArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_Clear::Target, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14086c5e0  bscore/bsthashmap.h:283
 namespace ns_BSTHashMapBase_Clear_CombatNavmeshSearchNode {

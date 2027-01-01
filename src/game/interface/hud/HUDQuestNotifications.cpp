@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDQuestNotifications in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -32,6 +33,7 @@
 #include "Scaleform_GFx_Value.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTOptional_HUDNotificationDisplayData.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class ObjectivesInWayOfXP;
@@ -2264,86 +2266,18 @@ void* HUDQuestVaultBoy_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDQuestVaultBoy_scalar_deleting_dtor
 
 // @f4 0x140a86e00  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_ObjectivesInWayOfXP {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_ObjectivesInWayOfXP(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_ObjectivesInWayOfXP
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>>* const&);
 
 // @f4 0x140a86e60  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ObjectivesInWayOfXP_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_ObjectivesInWayOfXP_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ObjectivesInWayOfXP_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<ObjectivesInWayOfXP>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ObjectivesInWayOfXP>* const&);
 
 // @f4 0x140a86ec0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ObjectivesInWayOfXP {
-struct BSTEventSinkBSTValueRequestEventObjectivesInWayOfXP;  // BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSTValueRequestEventObjectivesInWayOfXP*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ObjectivesInWayOfXP
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a86f00  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTEventSink_ObjectivesInWayOfXP {
-struct BSTEventSinkObjectivesInWayOfXP;  // BSTEventSink<ObjectivesInWayOfXP>
-
-// BSTArray<BSTEventSink<ObjectivesInWayOfXP>*, BSTArrayHeapAllocator>
-struct BSTEventSinkObjectivesInWayOfXPPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkObjectivesInWayOfXPPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkObjectivesInWayOfXP*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ObjectivesInWayOfXP
+template unsigned int BSTArray<BSTEventSink<ObjectivesInWayOfXP>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a86f40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSGFxShaderFXTarget_64 {
@@ -2500,46 +2434,10 @@ void BSTValueEventSource_ObjectivesInWayOfXP_BroadcastEvent(BSTValueEventSource_
 }   // namespace ns_BSTValueEventSource_ObjectivesInWayOfXP_BroadcastEvent
 
 // @f4 0x140a87120  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_ObjectivesInWayOfXP {
-struct BSTEventSinkBSTValueRequestEventObjectivesInWayOfXP;  // BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_ObjectivesInWayOfXP
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a87150  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_ObjectivesInWayOfXP_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkObjectivesInWayOfXP;  // BSTEventSink<ObjectivesInWayOfXP>
-
-// BSTArray<BSTEventSink<ObjectivesInWayOfXP>*, BSTArrayHeapAllocator>
-struct BSTEventSinkObjectivesInWayOfXPPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkObjectivesInWayOfXPPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_ObjectivesInWayOfXP_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<ObjectivesInWayOfXP>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a87180  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSGFxShaderFXTarget_64 {
@@ -2906,36 +2804,10 @@ void BSTGlobalEvent_EventSourceObjectivesInWayOfXPSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ObjectivesInWayOfXP
 
 // @f4 0x140a876a0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ObjectivesInWayOfXP {
-struct BSTEventSinkBSTValueRequestEventObjectivesInWayOfXP;  // BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventObjectivesInWayOfXPPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventObjectivesInWayOfXP*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ObjectivesInWayOfXP
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a876d0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTEventSink_ObjectivesInWayOfXP {
-struct BSTEventSinkObjectivesInWayOfXP;  // BSTEventSink<ObjectivesInWayOfXP>
-
-// BSTArray<BSTEventSink<ObjectivesInWayOfXP>*, BSTArrayHeapAllocator>
-struct BSTEventSinkObjectivesInWayOfXPPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkObjectivesInWayOfXPPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkObjectivesInWayOfXP*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTEventSink_ObjectivesInWayOfXP
+template void BSTArray<BSTEventSink<ObjectivesInWayOfXP>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a87700  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent_Notify {
@@ -4524,36 +4396,10 @@ void BSTEventSource_ShowingExperienceEvent_RegisterSink(BSTEventSource_ShowingEx
 }   // namespace ns_BSTEventSource_ShowingExperienceEvent_RegisterSink
 
 // @f4 0x140a893b0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ObjectivesInWayOfXP {
-void BSTArray_RemoveFast_BSTValueRequestEvent_ObjectivesInWayOfXP(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ObjectivesInWayOfXP
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a89410  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSTEventSink_ObjectivesInWayOfXP(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<BSTEventSink<ObjectivesInWayOfXP>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a895d0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_CanDisplayNextHUDObjective {

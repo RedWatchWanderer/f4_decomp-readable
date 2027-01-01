@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSMaterialSwap in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
@@ -26,6 +27,7 @@
 #include "MemoryManager.h"
 #include "types/ScrapHeap.h"
 #include "enums/OBJECT_TYPE.h"
+#include "BSTArray.inl"
 
 // @f4 0x1402d62f0  shared/tesforms/gameplay/BGSMaterialSwap.cpp:25
 namespace ns_BGSMaterialSwap_ctor {
@@ -1875,91 +1877,18 @@ BGSMaterialSwap* BGSMaterialSwap_scalar_deleting_dtor(BGSMaterialSwap* materialS
 }   // namespace ns_BGSMaterialSwap_scalar_deleting_dtor
 
 // @f4 0x1402d8250  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Add {
-struct BGSMaterialSwap;  // BGSMaterialSwap
-
-// BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>
-struct BGSMaterialSwapPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Add(BGSMaterialSwap* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BGSMaterialSwapPtrArray::BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Add(BGSMaterialSwap* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BGSMaterialSwap*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BGSMaterialSwap**>(data)[iindex]) BGSMaterialSwap*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Add
+class BGSMaterialSwap;
+template unsigned int BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>::Add(BGSMaterialSwap* const&);
 
 // @f4 0x1402d82b0  bscore/BSTArray.inl:602
-namespace ns_BSTArray_char_BSScrapArrayAllocator_Add_BGSMaterialSwap {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator
-{
-    BSTArrayBase count;
-};
-
-// Appends a pointer and hands back its index.
-uint32_t BSTArray_char_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& amValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->count.AddUninitialized(allocator, available, sizeof(amValue));
-    new (array->elements + iindex) void*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_char_BSScrapArrayAllocator_Add_BGSMaterialSwap
+template unsigned int BSTArray<char const*, BSScrapArrayAllocator>::Add(const char*&&);
 
 // @f4 0x1402d8310  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSMaterialSwap;  // BGSMaterialSwap
-
-// BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>
-struct BGSMaterialSwapPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSMaterialSwapPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSMaterialSwap*));
-}
-}   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_AddUninitialized
+class BGSMaterialSwap;
+template unsigned int BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402d8350  bscore/BSTArray.inl:731
-namespace ns_BSTArray_char_BSScrapArrayAllocator_AddUninitialized_BGSMaterialSwap {
-class ScrapHeap;
-
-// BSTArray<char*, BSScrapArrayAllocator>
-struct CharPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CharPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(char*));
-}
-}   // namespace ns_BSTArray_char_BSScrapArrayAllocator_AddUninitialized_BGSMaterialSwap
+template unsigned int BSTArray<char const*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1402d8390  bscore/BSTScatterTable.h:1665
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1976,51 +1905,11 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSMaterialSwap(void*, uint32_t auiC
 }
 
 // @f4 0x1402d8420  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Clear {
-struct BGSMaterialSwap;  // BGSMaterialSwap
-
-// BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>
-struct BGSMaterialSwapPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSMaterialSwapPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Clear
+class BGSMaterialSwap;
+template void BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1402d8450  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_char_BSScrapArrayAllocator_Clear_BGSMaterialSwap {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_char_BSScrapArrayAllocator_Clear_BGSMaterialSwap(bool enable);
-};
-
-void NiCamera::BSTArray_char_BSScrapArrayAllocator_Clear_BGSMaterialSwap(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_char_BSScrapArrayAllocator_Clear_BGSMaterialSwap
+template void BSTArray<char const*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1402d84b0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_BGSMaterialSwap {
@@ -2409,17 +2298,8 @@ void BSTScatterTableKernel_InitializeTable_BGSMaterialSwap(char* apThis, Entry20
 }
 
 // @f4 0x1402d88a0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_MoveItems
+class BGSMaterialSwap;
+template void BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1402d88d0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSMaterialSwap {
@@ -2537,32 +2417,8 @@ void BSTScatterTableBase_Rehash_BGSMaterialSwap(unsigned char* table)
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x1402d8a40  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Remove {
-struct BSTArray_BGSMaterialSwap_ptr
-{
-    void** pBuffer;
-    void* allocator;
-    uint32_t iSize;
-};
-
-void BSTArrayBase_MoveItems(uint32_t* size, void** entries, uint32_t destination,
-                   uint32_t source, uint32_t count, uint32_t elementSize);
-
-void BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Remove(BSTArray_BGSMaterialSwap_ptr* array, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    if (aiHowMany == array->iSize)
-    {
-        if (array->pBuffer)
-            array->iSize = 0;
-    }
-    else
-    {
-        BSTArrayBase_MoveItems(&array->iSize, array->pBuffer, aiIndex, aiIndex + aiHowMany,
-                      array->iSize - aiIndex - aiHowMany, sizeof(*array->pBuffer));
-        array->iSize -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Remove
+class BGSMaterialSwap;
+template void BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1402d8aa0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_RemoveAt {

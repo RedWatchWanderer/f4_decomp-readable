@@ -27,6 +27,7 @@
 #include "types/BSPathingSolution.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "types/NavmeshBoundsBuildObstacleOperation.h"
+#include "BSTArray.inl"
 
 // @f4 0x142548fc0  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:57
 namespace ns_MovementPlannerAgentNavmeshBounds_ctor {
@@ -1793,29 +1794,7 @@ void* MovementPlannerAgentNavmeshBounds_scalar_deleting_dtor(void* apArg1, int a
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_scalar_deleting_dtor
 
 // @f4 0x14254ab70  bscore/BSTArray.inl:616
-namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_Add {
-class BGSKeyword;
-class ScrapHeap;
-
-// BSTTuple<BGSKeyword*, uint>
-struct BSTTupleBGSKeywordUint {
-    BGSKeyword* first;   // 0x00
-    uint32_t second;     // 0x08
-};
-
-// BSTArray<BSTTuple<BGSKeyword*,uint>, BSScrapArrayAllocator>
-struct BSTTupleBGSKeywordUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-};
-
-// Makes room for one more item at the end, growing the block when needed;
-// returns its index, or -1.
-uint32_t BSTArray_NiPoint3A_BSScrapArrayAllocator_Add(BSTTupleBGSKeywordUintArrayScrap* array)
-{
-    uint32_t currentCapacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    return array->AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSKeywordUint));
-}
-}   // namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<NiPoint3A, BSScrapArrayAllocator>::Add();
 
 // @f4 0x14254abb0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_ObstaclePolygon {
@@ -1844,46 +1823,10 @@ extern "C" uint32_t BSTObjectArena_Add_ObstaclePolygon(BSTObjectArena* self, Obs
 }   // namespace ns_BSTObjectArena_Add_ObstaclePolygon
 
 // @f4 0x14254ac00  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_AddUninitialized {
-struct Array : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-// Adds one uninitialised 16-byte item to a scrap-heap array; returns its index.
-uint32_t BSTArray_NiPoint3A_BSScrapArrayAllocator_AddUninitialized(Array* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x10);
-}
-}   // namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<NiPoint3A, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14254ac50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_Clear {
-struct ScrapArray
-{
-    void* heap;
-    void* elements;
-    uint32_t capacity;
-    uint32_t allocationFlags;
-    uint32_t count;
-
-    void BSTArray_NiPoint3A_BSScrapArrayAllocator_Clear(bool releaseStorage);
-};
-
-void BSScrapArrayAllocator_Deallocate(ScrapArray* array);
-
-void ScrapArray::BSTArray_NiPoint3A_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (elements)
-    {
-        if (abFreeMemory)
-        {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        count = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_Clear
+template void BSTArray<NiPoint3A, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14254ac90  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle_672 {
@@ -1954,31 +1897,10 @@ void BSTDerivedCreator_Destroy_MovementPlannerAgentNavmeshBounds(void*, Movement
 
 // @f4 0x14254ad60  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_NiPoint3A_BSScrapArrayAllocator_DestructItems()
-{
-}
+template void BSTArray<NiPoint3A, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14254ad70  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_InitialReserve {
-// BSTArray_NiPoint3A_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 16-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_NiPoint3A_BSScrapArrayAllocator_InitialReserve(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
-};
-
-void Array::BSTArray_NiPoint3A_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
-}   // namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<NiPoint3A, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14254ae40  bspathfinding/bspathingstreamhelper.h:239
 namespace ns_BSPathingStream_Trait_Read_VelocityObstacle {

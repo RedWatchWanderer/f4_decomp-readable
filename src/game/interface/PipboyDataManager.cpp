@@ -1,4 +1,5 @@
 // Functions of game/interface/PipboyDataManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -26,6 +27,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTScatterTableBase_BSTTuple_TESQuest_BSTArray_BGSInstancedQuestObjective.h"
+#include "BSTArray.inl"
 
 // @f4 0x140c05ae0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyDataManager_lambda_3917b636_operator_call {
@@ -4373,25 +4375,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ENUM_FORM_ID_BSTSetKeyValuePolic
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy
 
 // @f4 0x140c09b50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_Clear {
-struct PipboyObject;  // PipboyObject
-
-// BSTArray<PipboyObject*, BSTArrayHeapAllocator>
-struct PipboyObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void PipboyObjectPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_Clear
+template void BSTArray<PipboyObject*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140c09b80  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyInventoryData {

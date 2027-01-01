@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedureHeadtrack in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSScrapArray.h"
@@ -32,6 +33,7 @@
 #include "types/ScrapHeap.h"
 #include "types/EquippedWeaponData.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x14000f410  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureHeadtrack_lambda_3917b636_operator_call {
@@ -2082,41 +2084,19 @@ uint32_t BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(BSTArray_EquippedWeap
 
 // @f4 0x140011660  bscore/BSTArray.inl:731
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_AddUninitialized {
-struct EquippedItem;  // EquippedItem
-class ScrapHeap;
-
-// BSTArray<EquippedItem, BSScrapArrayAllocator>
-struct EquippedItemArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct EquippedItem {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t EquippedItemArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(EquippedItem) */);
-}
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_EquippedItem_BSScrapArrayAllocator_AddUninitialized::EquippedItem, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1400116a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_AddUninitialized {
-struct EquippedWeapon;  // EquippedWeapon
-class ScrapHeap;
-
-// BSTArray<EquippedWeapon, BSScrapArrayAllocator>
-struct EquippedWeaponArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct EquippedWeapon {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t EquippedWeaponArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(EquippedWeapon) */);
-}
 }   // namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_AddUninitialized::EquippedWeapon, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1400116e0  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSScrapArrayAllocator_Allocate {

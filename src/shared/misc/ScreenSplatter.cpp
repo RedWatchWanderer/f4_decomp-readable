@@ -1,4 +1,5 @@
 // Functions of shared/misc/ScreenSplatter in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIREFOBJECTDECREF_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
@@ -13,6 +14,7 @@
 #include "BSTSingletonImplicit.h"
 #include "types/NiRTTI.h"
 #include "types/ScreenSplatter.h"
+#include "BSTArray.inl"
 
 // @f4 0x1401e4ab0  shared/misc/ScreenSplatter.cpp:47
 namespace ns_BSSplatterExtraData_InitSDM {
@@ -376,25 +378,7 @@ bool BSRandom_Bool_float(float afPercentTrue)
 }   // namespace ns_BSRandom_Bool_float
 
 // @f4 0x1401e6610  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_Clear {
-struct Ushort;  // ushort
-
-// BSTArray<ushort, BSTArrayHeapAllocator>
-struct UshortArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void UshortArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_Clear
+template void BSTArray<unsigned short, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1401e66a0  shared/misc/ScreenSplatter.h:51
 extern const NiRTTI BSSplatterExtraData_ms_RTTI;
@@ -426,56 +410,10 @@ void* BSSplatterExtraData::GetValue() {
 }   // namespace ns_BSSplatterExtraData_GetValue
 
 // @f4 0x1401e66c0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialReserve {
-// BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 2-byte items, with a functor
-// that lets it grow or free the array's BSTArrayHeapAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count);
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;  // 10
-};
-
-void Array::BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 2);
-}
-}   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<unsigned short, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1401e6700  bscore/BSTArray.inl:1495
-namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialSetup {
-struct BSTArray_unsigned_short { char pad00[0x10]; unsigned int iSize; };   // the members used here
-
-uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
-
-extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-void BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialSetup(BSTArray_unsigned_short* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    localState1.value2 = reinterpret_cast<uint64_t>(self);
-    self->iSize = 0;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InitialReserve(reinterpret_cast<uint64_t>(self) + 0x10, reinterpret_cast<uintptr_t>(&localState1), (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize, 2);
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        if (!(aiInitialSize == 0)) {
-            self->iSize = aiInitialSize;
-            return;
-        }
-        return;
-    }
-    return;
-}
-}   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialSetup
+template bool BSTArray<unsigned short, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x1401e6770  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance {

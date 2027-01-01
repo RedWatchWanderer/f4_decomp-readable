@@ -1,4 +1,5 @@
 // Functions of shared/nvflex/utility in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
@@ -33,6 +34,7 @@
 #include "types/FlexCollisionGeometry.h"
 #include "layout/bhkWorld.h"
 #include "layout/hkRefPtr_hknpBSWorld.h"
+#include "BSTArray.inl"
 
 // @f4 0x1402745e0  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:1154
 namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH_utility {
@@ -1302,47 +1304,11 @@ void* hkGeometry::hkGeometry_scalar_deleting_dtor(unsigned flags) {
 }   // namespace ns_hkGeometry_scalar_deleting_dtor
 
 // @f4 0x14027e970  bscore/BSTArray.inl:602
-namespace ns_BSTArray_int_BSTArrayHeapAllocator_Add_utility {
-// BSTArray<int, BSTArrayHeapAllocator>
-struct IntArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(int&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t IntArray::Add(int&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(int));
-    new (&static_cast<int*>(data)[iindex]) int(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_Add_utility
+template unsigned int BSTArray<int, BSTArrayHeapAllocator>::Add(int&&);
 
 // @f4 0x14027e9d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_int_BSTArrayHeapAllocator_Add_utility_2 {
 // A growable array of 32-bit values: the heap block plus the element count.
-struct UInt32Array
-{
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    inline uint32_t PushBack(const uint32_t& item)
-    {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-        uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(uint32_t));
-        if (index != 0xFFFFFFFF)
-            new (&static_cast<uint32_t*>(allocator.data)[index]) uint32_t(item);
-        return index;
-    }
-};
-
-// Appends one value to the array, growing it through the heap allocator when it is full.
-uint32_t BSTArray_int_BSTArrayHeapAllocator_Add(UInt32Array* array, const uint32_t* aValue)
-{
-    return array->PushBack(*aValue);
-}
-}   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_Add_utility_2
+template unsigned int BSTArray<int, BSTArrayHeapAllocator>::Add(const int&);
 
 // @f4 0x14027ea30  bscore/BSTArray.inl:616
 namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_Add {
@@ -1427,71 +1393,15 @@ uint32_t NVFlexQuaternionArray::Add()
 
 // @f4 0x14027eb10  bscore/BSTArray.inl:602
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add {
-extern "C" uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-
 struct Triangle {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
+    uint32_t f[3];   // size 0xc
 };
-
-struct BSTArray_NVFlex_Triangle {
-    Triangle* pBuffer;
-    uint32_t iAllocSize;
-    uint32_t pad0c;
-    BSTArrayBase base;
-};
-
-extern "C" uint32_t BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add(BSTArray_NVFlex_Triangle* self, Triangle* amValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    *reinterpret_cast<void**>(&functor) = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    uint32_t iindex = BSTArrayBase_AddUninitialized(&self->base, functor, self->iAllocSize, 0xc);
-    Triangle* ploc = reinterpret_cast<Triangle*>(
-        reinterpret_cast<uint8_t*>(self->pBuffer) + static_cast<uint64_t>(iindex) * 0xc);
-    if (ploc != nullptr) {
-        ploc->a = amValue->a;
-        ploc->b = amValue->b;
-        ploc->c = amValue->c;
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add::Triangle, BSTArrayHeapAllocator>::Add(ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add::Triangle&&);
 
 // @f4 0x14027eb80  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_utility {
 // NiPoint3
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other)
-    {
-        value0 = other.value0;
-        value1 = other.value1;
-        value2 = other.value2;
-    }
-
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-};
-
-// BSTArray<NiPoint3, BSTArrayHeapAllocator>
-struct NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const NiPoint3& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t NiPoint3Array::Add(const NiPoint3& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPoint3));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiPoint3*>(data)[iindex]) NiPoint3(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_utility
+template unsigned int BSTArray<NiPoint3, BSTArrayHeapAllocator>::Add(const NiPoint3&);
 
 // @f4 0x14027ec00  bscore/BSTArray.inl:616
 namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_Add {
@@ -1507,20 +1417,7 @@ uint32_t AppendPinnedEntryOfSize10(uint8_t* fields) {
 }   // namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_Add
 
 // @f4 0x14027ec40  bscore/BSTArray.inl:731
-namespace ns_BSTArray_int_BSTArrayHeapAllocator_AddUninitialized {
-// BSTArray<int, BSTArrayHeapAllocator>
-struct IntArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t IntArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(int) */);
-}
-}   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<int, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14027ec80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_AddUninitialized {
@@ -1563,21 +1460,11 @@ uint32_t AppendPinnedEntryOfSize10(uint8_t* fields) {
 
 // @f4 0x14027ed40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_AddUninitialized {
-struct NVFlex_Triangle;  // NVFlex::Triangle
-
-// BSTArray<NVFlex::Triangle, BSTArrayHeapAllocator>
-struct NVFlex_TriangleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Triangle {
+    uint32_t f[3];   // size 0xc
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NVFlex_TriangleArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(NVFlex::Triangle) */);
-}
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_AddUninitialized::Triangle, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14027ed80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_AddUninitialized {
@@ -1611,24 +1498,11 @@ void* Allocate24ByteEntries(void*, uint32_t auiCount)
 
 // @f4 0x14027ee10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Clear {
-struct NVFlex_Triangle;  // NVFlex::Triangle
-
-// BSTArray<NVFlex::Triangle, BSTArrayHeapAllocator>
-struct NVFlex_TriangleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct Triangle {
+    uint32_t f[3];   // size 0xc
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NVFlex_TriangleArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Clear::Triangle, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14027ee70  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ConstructDefaultItems {
@@ -1783,41 +1657,10 @@ uint32_t BSTScatterTableDefaultHashPolicy_NiPoint3_Hash(void* object, void* aKey
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_NiPoint3_Hash
 
 // @f4 0x14027f1f0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_NiPoint3_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_NiPoint3_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 12);
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<NiPoint3, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14027f230  bscore/BSTArray.inl:1495
-namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_InitialSetup {
-extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED resets the count and reserves at least the new count before restoring it on success.
-void ResetAndReserveHeapArrayForCByteEntries(uint8_t* fields, uint32_t aiReserveSize, uint32_t aiInitialSize) {
-    uint32_t capacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    entries->size = 0;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, fields};
-    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0xc) && aiInitialSize) {
-        entries->size = aiInitialSize;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_InitialSetup
+template bool BSTArray<NiPoint3, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x14027f3f0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint {

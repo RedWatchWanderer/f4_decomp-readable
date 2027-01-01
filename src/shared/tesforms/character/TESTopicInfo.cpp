@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESTopicInfo in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
@@ -65,6 +66,7 @@
 #include "enums/DIALOGUE_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x14061ef80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTopicInfo_lambda_3917b636_operator_call {
@@ -12135,25 +12137,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESTopicInfo_Hash(Context* context, Ke
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESTopicInfo_Hash
 
 // @f4 0x14062bc00  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSFixedStringCS_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_BSFixedStringCS_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BSFixedStringCS_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BSFixedStringCS_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<BSFixedStringCS, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14062bdb0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESTopicInfo_uint {

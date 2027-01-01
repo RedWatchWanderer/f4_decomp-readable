@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/PowerArmorModMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
@@ -60,6 +61,7 @@
 #include "layout/PowerArmorModMenu.h"
 #include "layout/Template_Item.h"
 #include "layout/WorkbenchMenuBase_ModChoiceData.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -5200,30 +5202,8 @@ void* BSTScatterTableHeapAllocator_Allocate_PowerArmorModMenu(ArrayAllocator*, u
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PowerArmorModMenu
 
 // @f4 0x140ba7ea0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Clear_PowerArmorModMenu {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Clear_PowerArmorModMenu(bool enable);
-};
-
-void NiCamera::BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Clear_PowerArmorModMenu(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Clear_PowerArmorModMenu
+namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Clear_PowerArmorModMenu { class Mod; }   // BGSMod::Attachment::Mod
+template void BSTArray<ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Clear_PowerArmorModMenu::Mod*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140ba8010  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_PowerArmorModMenu_2 {

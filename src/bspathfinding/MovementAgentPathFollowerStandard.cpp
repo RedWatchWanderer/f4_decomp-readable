@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementAgentPathFollowerStandard in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include <intrin.h>
@@ -57,6 +58,7 @@
 #include "types/BSPathingGoal.h"
 #include "layout/BSPathingRequest.h"
 #include "layout/BSTSmartPointer_BSPathingRequest.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -5349,80 +5351,13 @@ void* ReleaseSubobjectsAndFree(void* object, uint32_t flags)
 }   // namespace ns_PathIdleData_scalar_deleting_dtor
 
 // @f4 0x14250bf40  bscore/BSTArray.inl:584
-namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<ICheckEndReachedFunctor const*, BSScrapArrayAllocator>::Add(const ICheckEndReachedFunctor* const&);
 
 // @f4 0x14250bfa0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_AddUninitialized {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ICheckEndReachedFunctor const*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14250bfe0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Clear
+template void BSTArray<ICheckEndReachedFunctor const*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14250c060  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementAgentPathFollowerStandard_MovementAgent_Create {
@@ -5470,12 +5405,8 @@ void BSTDerivedCreator_Destroy_MovementAgentPathFollowerStandard(void*, Movement
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x14250c0d0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_DestructItems
+template void BSTArray<ICheckEndReachedFunctor const*, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14250c0e0  bspathfinding/MovementAgentPathFollowerStandard.cpp:2427
 namespace ns_CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorFromIndex {
@@ -5545,25 +5476,7 @@ bool BSPathingNode::BSPathingNode_HasActionAtNode() const
 }   // namespace ns_BSPathingNode_HasActionAtNode
 
 // @f4 0x14250c160  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ICheckEndReachedFunctor const*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14250c220  bspathfinding/bspathingstreamhelper.h:339
 namespace ns_BSPathingStream_Trait_NiPoint3A_Read {

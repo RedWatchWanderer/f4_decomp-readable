@@ -41,6 +41,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace PerkAdded { struct Event; }
@@ -4770,86 +4771,22 @@ void* MainStatusHandler_scalar_deleting_dtor_BGSPerk(PolymorphicObject* object, 
 }
 
 // @f4 0x140573380  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_Add
+namespace PerkAdded { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PerkAdded::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PerkAdded::Event>* const&);
 
 // @f4 0x1405733e0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_PerkEntryUpdatedEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_PerkEntryUpdatedEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_PerkEntryUpdatedEvent
+namespace PerkValueEvents { struct PerkEntryUpdatedEvent; }
+template unsigned int BSTArray<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>* const&);
 
 // @f4 0x140573440  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_PerkAdded {
-struct BSTEventSinkPerkAdded_Event;  // BSTEventSink<PerkAdded::Event>
-
-// BSTArray<BSTEventSink<PerkAdded::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPerkAdded_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkPerkAdded_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkPerkAdded_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_PerkAdded
+namespace PerkAdded { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PerkAdded::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140573480  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_PerkEntryUpdatedEvent {
-struct BSTEventSinkPerkValueEvents_PerkEntryUpdatedEvent;  // BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>
-
-// BSTArray<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPerkValueEvents_PerkEntryUpdatedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkPerkValueEvents_PerkEntryUpdatedEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkPerkValueEvents_PerkEntryUpdatedEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_PerkEntryUpdatedEvent
+namespace PerkValueEvents { struct PerkEntryUpdatedEvent; }
+template unsigned int BSTArray<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1405734c0  shared/tesforms/character/BGSPerk.h:116
 namespace ns_BGSPerkEntry_CheckConditionFilters {
@@ -4862,67 +4799,15 @@ bool BGSPerkEntry_CheckConditionFilters(const BGSPerkEntry*)
 }   // namespace ns_BGSPerkEntry_CheckConditionFilters
 
 // @f4 0x1405734d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkPerkAdded_Event;  // BSTEventSink<PerkAdded::Event>
-
-// BSTArray<BSTEventSink<PerkAdded::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPerkAdded_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkPerkAdded_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_Clear
+namespace PerkAdded { struct Event; }
+template void BSTArray<BSTEventSink<PerkAdded::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140573500  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_PerkEntryUpdatedEvent {
-struct BSTEventSinkPerkValueEvents_PerkEntryUpdatedEvent;  // BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>
-
-// BSTArray<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPerkValueEvents_PerkEntryUpdatedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkPerkValueEvents_PerkEntryUpdatedEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_PerkEntryUpdatedEvent
+namespace PerkValueEvents { struct PerkEntryUpdatedEvent; }
+template void BSTArray<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140573530  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Clear {
-struct BGSPerkEntry;  // BGSPerkEntry
-
-// BSTArray<BGSPerkEntry*, BSTArrayHeapAllocator>
-struct BGSPerkEntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSPerkEntryPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSPerkEntry*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140573560  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_Clear {
@@ -5047,24 +4932,18 @@ TESForm* BGSPerkFormFactory::Create()
 }   // namespace ns_ConcreteFormFactory_BGSPerk_95_Create
 
 // @f4 0x140573680  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_PerkAdded {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_PerkAdded()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_PerkAdded
+namespace PerkAdded { struct Event; }
+template void BSTArray<BSTEventSink<PerkAdded::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140573690  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_PerkValueEvents()
-{
-}
+namespace PerkValueEvents { struct PerkEntryUpdatedEvent; }
+template void BSTArray<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1405736a0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<BGSPerkEntry*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1405736b0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_DestructItems {
@@ -5338,50 +5217,10 @@ void BGSPerkEntry::InitItem()
 }   // namespace ns_BGSPerkEntry_InitItem
 
 // @f4 0x140573840  bscore/BSTArray.inl:745
-namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Insert {
-// Array object: the allocator (block pointer and capacity) followed by the element count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (bres) {
-        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
-        if (element != nullptr) {
-            *element = *aValue;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Insert
+template bool BSTArray<BGSPerkEntry*, BSTArrayHeapAllocator>::Insert(unsigned int, BGSPerkEntry* const&);
 
 // @f4 0x1405738b0  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_InsertUninitialized {
-uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
-
-extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-uint64_t BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_InsertUninitialized(uint64_t self, uint64_t aiIndex)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    localState1.value2 = self;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 8);
-    return callResult1;
-}
-}   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<BGSPerkEntry*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1405738f0  shared/tesforms/character/BGSPerk.h:133
 namespace ns_BGSPerkEntry_Load {
@@ -5401,52 +5240,15 @@ bool BGSPerkEntry::Load()
 }   // namespace ns_BGSPerkEntry_Load
 
 // @f4 0x140573900  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkPerkAdded_Event;  // BSTEventSink<PerkAdded::Event>
-
-// BSTArray<BSTEventSink<PerkAdded::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPerkAdded_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPerkAdded_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPerkAdded_Event*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_MoveItems
+namespace PerkAdded { struct Event; }
+template void BSTArray<BSTEventSink<PerkAdded::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140573930  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_PerkEntryUpdatedEvent {
-struct BSTEventSinkPerkValueEvents_PerkEntryUpdatedEvent;  // BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>
-
-// BSTArray<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPerkValueEvents_PerkEntryUpdatedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPerkValueEvents_PerkEntryUpdatedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPerkValueEvents_PerkEntryUpdatedEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_PerkEntryUpdatedEvent
+namespace PerkValueEvents { struct PerkEntryUpdatedEvent; }
+template void BSTArray<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140573960  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_MoveItems {
-struct BGSPerkEntry;  // BGSPerkEntry
-
-// BSTArray<BGSPerkEntry*, BSTArrayHeapAllocator>
-struct BGSPerkEntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSPerkEntryPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSPerkEntry*));
-}
-}   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSPerkEntry*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140573990  bscore/bstevent.h:207
 namespace ns_BSTEventSource_PerkAdded_Event_Notify {
@@ -5815,55 +5617,15 @@ void BSTEventSource_PerkAdded_Event_RegisterSink(BSTEventSource_PerkAdded_Event*
 }   // namespace ns_BSTEventSource_PerkAdded_Event_RegisterSink
 
 // @f4 0x140574190  bscore/BSTArray.inl:1040
-void BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BGSPerkEntry*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1405741f0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_RemoveFast
+namespace PerkAdded { struct Event; }
+template void BSTArray<BSTEventSink<PerkAdded::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140574250  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_PerkEntryUpdatedEvent(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+namespace PerkValueEvents { struct PerkEntryUpdatedEvent; }
+template void BSTArray<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1405742b0  shared/tesforms/character/BGSPerk.h:134
 // Does nothing (an empty override or callback).

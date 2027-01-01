@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorFlight in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
@@ -77,6 +78,7 @@
 #include "layout/CombatBehaviorThread.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_CombatPath.h"
+#include "BSTArray.inl"
 
 // @f4 0x14114e930  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -8404,22 +8406,11 @@ uint32_t Array::BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_AddUninitialized(
 
 // @f4 0x1411596a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_AddUninitialized {
-struct BSPathingGoal;  // BSPathingGoal
-class ScrapHeap;
-
-// BSTArray<BSPathingGoal, BSScrapArrayAllocator>
-struct BSPathingGoalArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSPathingGoal {
+    uint64_t f[10];   // size 0x50
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathingGoalArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 80  /* sizeof(BSPathingGoal) */);
-}
 }   // namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_AddUninitialized::BSPathingGoal, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1411596e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_Clear {

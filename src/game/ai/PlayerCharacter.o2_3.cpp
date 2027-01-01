@@ -1,4 +1,6 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint2.h"
@@ -28,6 +30,8 @@
 #include "layout/BSPointerHandle_Actor.h"
 #include "layout/PlayerCharacter.h"
 #include "layout/hkRefPtr_hkbFootIkDriver.h"
+#include "TESObjectREFR.h"
+#include "BSTArray.inl"
 
 // @f4 0x140eee710  bscore/bstevent.h:131
 namespace ns_BSTEventSource_DaysJailed_Event_RegisterSink {
@@ -4034,650 +4038,156 @@ ScatterIterator* BSTScatterTableBase_RemoveAtImpl_SayOnceTimeStampStruct(Scatter
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_SayOnceTimeStampStruct
 
 // @f4 0x140ef2fb0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BobbleheadCollected {
-void BSTArray_RemoveFast_BobbleheadCollected(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BobbleheadCollected
+namespace BobbleheadCollected { struct Event; }
+template void BSTArray<BSTEventSink<BobbleheadCollected::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3010  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_RemoveFast
+namespace Bounty { struct Event; }
+template void BSTArray<BSTEventSink<Bounty::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3070  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_RemoveFast
+namespace ChestLooted { struct Event; }
+template void BSTArray<BSTEventSink<ChestLooted::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef30d0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_RemoveFast
+namespace CorpseEaten { struct Event; }
+template void BSTArray<BSTEventSink<CorpseEaten::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3130  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_CriticalHitEvent {
-void BSTArray_RemoveFast_CriticalHitEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_CriticalHitEvent
+namespace CriticalHitEvent { struct Event; }
+template void BSTArray<BSTEventSink<CriticalHitEvent::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3190  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_CustomMarkerUpdate {
-void BSTArray_RemoveFast_CustomMarkerUpdate(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_CustomMarkerUpdate
+namespace CustomMarkerUpdate { struct Event; }
+template void BSTArray<BSTEventSink<CustomMarkerUpdate::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef31f0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_RemoveFast
+namespace DaysJailed { struct Event; }
+template void BSTArray<BSTEventSink<DaysJailed::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3250  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_FatmanDeaths {
-void BSTArray_RemoveFast_FatmanDeaths(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_FatmanDeaths
+namespace FatmanDeaths { struct Event; }
+template void BSTArray<BSTEventSink<FatmanDeaths::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef32b0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_RemoveFast
+namespace FinePaid { struct Event; }
+template void BSTArray<BSTEventSink<FinePaid::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3310  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_FirstThirdPersonSwitch {
-void BSTArray_RemoveFast_FirstThirdPersonSwitch(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_FirstThirdPersonSwitch
+namespace FirstThirdPersonSwitch { struct Event; }
+template void BSTArray<BSTEventSink<FirstThirdPersonSwitch::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3370  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_FusionCoreConsumed {
-void BSTArray_RemoveFast_FusionCoreConsumed(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_FusionCoreConsumed
+namespace FusionCoreConsumed { struct Event; }
+template void BSTArray<BSTEventSink<FusionCoreConsumed::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef33d0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_FusionCoreEjected {
-void BSTArray_RemoveFast_FusionCoreEjected(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_FusionCoreEjected
+namespace FusionCoreEjected { struct Event; }
+template void BSTArray<BSTEventSink<FusionCoreEjected::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3430  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_HolotapeStateChanged {
-void BSTArray_RemoveFast_HolotapeStateChanged(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_HolotapeStateChanged
+namespace HolotapeStateChanged { struct Event; }
+template void BSTArray<BSTEventSink<HolotapeStateChanged::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3490  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_InvestmentMade {
-void BSTArray_RemoveFast_InvestmentMade(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_InvestmentMade
+namespace InvestmentMade { struct Event; }
+template void BSTArray<BSTEventSink<InvestmentMade::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef34f0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_RemoveFast
+namespace ItemCrafted { struct Event; }
+template void BSTArray<BSTEventSink<ItemCrafted::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3550  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_ItemPickpocketed {
-void BSTArray_RemoveFast_ItemPickpocketed(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_ItemPickpocketed
+namespace ItemPickpocketed { struct Event; }
+template void BSTArray<BSTEventSink<ItemPickpocketed::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef35b0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_RemoveFast
+namespace ItemSteal { struct Event; }
+template void BSTArray<BSTEventSink<ItemSteal::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3610  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_RemoveFast
+namespace JailEscape { struct Event; }
+template void BSTArray<BSTEventSink<JailEscape::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3670  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_RemoveFast
+namespace Jailing { struct Event; }
+template void BSTArray<BSTEventSink<Jailing::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef36d0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_JunkItemFound {
-void BSTArray_RemoveFast_JunkItemFound(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_JunkItemFound
+namespace JunkItemFound { struct Event; }
+template void BSTArray<BSTEventSink<JunkItemFound::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3730  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_LevelIncrease {
-void BSTArray_RemoveFast_LevelIncrease(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_LevelIncrease
+namespace LevelIncrease { struct Event; }
+template void BSTArray<BSTEventSink<LevelIncrease::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3790  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_LocationMarkerArrayUpdate {
-void BSTArray_RemoveFast_LocationMarkerArrayUpdate(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_LocationMarkerArrayUpdate
+namespace LocationMarkerArrayUpdate { struct Event; }
+template void BSTArray<BSTEventSink<LocationMarkerArrayUpdate::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef37f0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_MineDisarmed {
-void BSTArray_RemoveFast_MineDisarmed(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_MineDisarmed
+namespace MineDisarmed { struct Event; }
+template void BSTArray<BSTEventSink<MineDisarmed::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3850  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_MysteriousStrangerVisits {
-void BSTArray_RemoveFast_MysteriousStrangerVisits(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_MysteriousStrangerVisits
+namespace MysteriousStrangerVisits { struct Event; }
+template void BSTArray<BSTEventSink<MysteriousStrangerVisits::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef38b0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_PlayerActiveEffectChanged {
-void BSTArray_RemoveFast_PlayerActiveEffectChanged(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_PlayerActiveEffectChanged
+namespace PlayerActiveEffectChanged { struct Event; }
+template void BSTArray<BSTEventSink<PlayerActiveEffectChanged::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3910  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_PlayerAddicted {
-void BSTArray_RemoveFast_PlayerAddicted(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_PlayerAddicted
+namespace PlayerAddicted { struct Event; }
+template void BSTArray<BSTEventSink<PlayerAddicted::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3970  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_PlayerCharacterQuestEvent {
-void BSTArray_RemoveFast_PlayerCharacterQuestEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_PlayerCharacterQuestEvent
+namespace PlayerCharacterQuestEvent { struct Event; }
+template void BSTArray<BSTEventSink<PlayerCharacterQuestEvent::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef39d0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_PlayerDifficultySettingChanged {
-void BSTArray_RemoveFast_PlayerDifficultySettingChanged(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_PlayerDifficultySettingChanged
+namespace PlayerDifficultySettingChanged { struct Event; }
+template void BSTArray<BSTEventSink<PlayerDifficultySettingChanged::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3a30  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_PlayerInDialogueChanged {
-void BSTArray_RemoveFast_PlayerInDialogueChanged(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_PlayerInDialogueChanged
+namespace PlayerInDialogueChanged { struct Event; }
+template void BSTArray<BSTEventSink<PlayerInDialogueChanged::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3a90  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_PlayerLifeStateChanged {
-void BSTArray_RemoveFast_PlayerLifeStateChanged(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_PlayerLifeStateChanged
+namespace PlayerLifeStateChanged { struct Event; }
+template void BSTArray<BSTEventSink<PlayerLifeStateChanged::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3af0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_PoisonedWeapon {
-void BSTArray_RemoveFast_PoisonedWeapon(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_PoisonedWeapon
+namespace PoisonedWeapon { struct Event; }
+template void BSTArray<BSTEventSink<PoisonedWeapon::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3b50  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_RelationshipChange {
-void BSTArray_RemoveFast_RelationshipChange(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_RelationshipChange
+namespace RelationshipChange { struct Event; }
+template void BSTArray<BSTEventSink<RelationshipChange::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3bb0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_RemoveFast
+namespace RicochetHit { struct Event; }
+template void BSTArray<BSTEventSink<RicochetHit::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3c10  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_RemoveFast
+namespace SandmanKill { struct Event; }
+template void BSTArray<BSTEventSink<SandmanKill::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3c70  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_SpeechChallengeSucceeded {
-void BSTArray_RemoveFast_SpeechChallengeSucceeded(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_SpeechChallengeSucceeded
+namespace SpeechChallengeSucceeded { struct Event; }
+template void BSTArray<BSTEventSink<SpeechChallengeSucceeded::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3cd0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_TerminalHacked {
-void BSTArray_RemoveFast_TerminalHacked(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_TerminalHacked
+namespace TerminalHacked { struct Event; }
+template void BSTArray<BSTEventSink<TerminalHacked::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3d30  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_TravelMarkerStateChange {
-void BSTArray_RemoveFast_TravelMarkerStateChange(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_TravelMarkerStateChange
+namespace TravelMarkerStateChange { struct Event; }
+template void BSTArray<BSTEventSink<TravelMarkerStateChange::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3d90  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_WeaponAttack {
-void BSTArray_RemoveFast_WeaponAttack(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_WeaponAttack
+namespace WeaponAttack { struct Event; }
+template void BSTArray<BSTEventSink<WeaponAttack::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef3df0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_RemoveFast_BSTArrayIterator {
@@ -4864,19 +4374,7 @@ void BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_RemoveFast_uint(BSTArray
 }   // namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_RemoveFast_uint
 
 // @f4 0x140ef40e0  bscore/BSTArray.inl:1146
-void BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 16);
-    array->elements.size -= count;
-}
+template void BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ef4140  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_Crime_RemoveHead {
@@ -5372,44 +4870,10 @@ void BSTScatterTableDefaultKVStorage_unsigned_int_SayOnceTimeStampStruct_Set_Pla
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_SayOnceTimeStampStruct_Set_PlayerCharacter_2
 
 // @f4 0x140ef4490  bscore/BSTArray.inl:451
-namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_NiAVObject_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_NiAVObject_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<NiAVObject*, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140ef44d0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_TESObjectREFR(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_TESObjectREFR(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 4);
-}
-}   // namespace ns_BSTArray_SetAllocSize_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator
+template bool BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140ef4510  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_SetAllocSize {
@@ -6146,113 +5610,15 @@ void TESObjectREFR_SetPlayerRefr(TESObjectREFR* apPlayer) {
 }   // namespace ns_TESObjectREFR_SetPlayerRefr
 
 // @f4 0x140ef55a0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_SetSize {
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<uint, BSScrapArrayAllocator>
-struct UintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool UintArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 4  /* sizeof(uint) */);
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(uint) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_SetSize
+template bool BSTArray<unsigned int, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x140ef5630  bscore/BSTArray.inl:380
-namespace ns_BSTArray_ImageSpaceModifierInstanceForm_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_ImageSpaceModifierInstanceForm_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_ImageSpaceModifierInstanceForm_BSTArrayHeapAllocator_SetSize
+class ImageSpaceModifierInstanceForm;
+template bool BSTArray<ImageSpaceModifierInstanceForm*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140ef56c0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_SetSize
+class TESImageSpaceModifier;
+template bool BSTArray<TESImageSpaceModifier*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140ef5750  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSTTuple_NiPoint3_AITimeStamp_BSTArrayHeapAllocator_SetSize {
@@ -10885,993 +10251,234 @@ uint64_t* BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_begin(BSTArray_uns
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_begin
 
 // @f4 0x140ef9f70  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_BGSActorCellEvent__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_BGSActorCellEvent__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_begin
+struct BGSActorCellEvent;
+template BSTArrayIterator<BSTEventSink<BGSActorCellEvent>*> BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140ef9f90  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_BGSActorDeathEvent__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_BGSActorDeathEvent__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_begin
+struct BGSActorDeathEvent;
+template BSTArrayIterator<BSTEventSink<BGSActorDeathEvent>*> BSTArray<BSTEventSink<BGSActorDeathEvent>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140ef9fb0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_BobbleheadCollected {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_BobbleheadCollected_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_BobbleheadCollected(BSTArray_BSTEventSink_BobbleheadCollected_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_BobbleheadCollected
+namespace BobbleheadCollected { struct Event; }
+template BSTArrayIterator<BSTEventSink<BobbleheadCollected::Event>*> BSTArray<BSTEventSink<BobbleheadCollected::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140ef9fd0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_Bounty_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_Bounty_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_begin
+namespace Bounty { struct Event; }
+template BSTArrayIterator<BSTEventSink<Bounty::Event>*> BSTArray<BSTEventSink<Bounty::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140ef9ff0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_ChestLooted_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_ChestLooted_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_begin
+namespace ChestLooted { struct Event; }
+template BSTArrayIterator<BSTEventSink<ChestLooted::Event>*> BSTArray<BSTEventSink<ChestLooted::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa010  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_CorpseEaten_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_CorpseEaten_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_begin
+namespace CorpseEaten { struct Event; }
+template BSTArrayIterator<BSTEventSink<CorpseEaten::Event>*> BSTArray<BSTEventSink<CorpseEaten::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa030  bscore/BSTArray.inl:286
 // A value that is only valid while its guard is nonzero.
-struct GuardedValue
-{
-    __int64 pBuffer;      // 0x00
-    char pad[0x08];     // 0x08
-    int iSize;          // 0x10
-};
-
-// Copies the guarded value into *out (or zero when the guard is clear) and returns out.
-__int64* BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_begin(GuardedValue* obj, __int64* out)
-{
-    if (obj->iSize == 0)
-    {
-        *out = 0;
-    }
-    else
-    {
-        *out = obj->pBuffer;
-    }
-    return out;
-}
+namespace CriticalHitEvent { struct Event; }
+template BSTArrayIterator<BSTEventSink<CriticalHitEvent::Event>*> BSTArray<BSTEventSink<CriticalHitEvent::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa050  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_CustomMarkerUpdate {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_CustomMarkerUpdate_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_CustomMarkerUpdate(BSTArray_BSTEventSink_CustomMarkerUpdate_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_CustomMarkerUpdate
+namespace CustomMarkerUpdate { struct Event; }
+template BSTArrayIterator<BSTEventSink<CustomMarkerUpdate::Event>*> BSTArray<BSTEventSink<CustomMarkerUpdate::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa070  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_DaysJailed_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_DaysJailed_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_begin
+namespace DaysJailed { struct Event; }
+template BSTArrayIterator<BSTEventSink<DaysJailed::Event>*> BSTArray<BSTEventSink<DaysJailed::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa090  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_FatmanDeaths_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_FatmanDeaths_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_begin
+namespace FatmanDeaths { struct Event; }
+template BSTArrayIterator<BSTEventSink<FatmanDeaths::Event>*> BSTArray<BSTEventSink<FatmanDeaths::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa0b0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_FinePaid_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_FinePaid_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_begin
+namespace FinePaid { struct Event; }
+template BSTArrayIterator<BSTEventSink<FinePaid::Event>*> BSTArray<BSTEventSink<FinePaid::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa0d0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_FirstThirdPersonSwitch {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_FirstThirdPersonSwitch_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_FirstThirdPersonSwitch(BSTArray_BSTEventSink_FirstThirdPersonSwitch_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_FirstThirdPersonSwitch
+namespace FirstThirdPersonSwitch { struct Event; }
+template BSTArrayIterator<BSTEventSink<FirstThirdPersonSwitch::Event>*> BSTArray<BSTEventSink<FirstThirdPersonSwitch::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa0f0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_FusionCoreConsumed {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_FusionCoreConsumed_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_FusionCoreConsumed(BSTArray_BSTEventSink_FusionCoreConsumed_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_FusionCoreConsumed
+namespace FusionCoreConsumed { struct Event; }
+template BSTArrayIterator<BSTEventSink<FusionCoreConsumed::Event>*> BSTArray<BSTEventSink<FusionCoreConsumed::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa110  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_FusionCoreEjected {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_FusionCoreEjected_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_FusionCoreEjected(BSTArray_BSTEventSink_FusionCoreEjected_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_FusionCoreEjected
+namespace FusionCoreEjected { struct Event; }
+template BSTArrayIterator<BSTEventSink<FusionCoreEjected::Event>*> BSTArray<BSTEventSink<FusionCoreEjected::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa130  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_HolotapeStateChanged {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_HolotapeStateChanged_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_HolotapeStateChanged(BSTArray_BSTEventSink_HolotapeStateChanged_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_HolotapeStateChanged
+namespace HolotapeStateChanged { struct Event; }
+template BSTArrayIterator<BSTEventSink<HolotapeStateChanged::Event>*> BSTArray<BSTEventSink<HolotapeStateChanged::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa150  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_InvestmentMade_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_InvestmentMade_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_begin
+namespace InvestmentMade { struct Event; }
+template BSTArrayIterator<BSTEventSink<InvestmentMade::Event>*> BSTArray<BSTEventSink<InvestmentMade::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa170  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_begin {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_BSTEventSink_ItemCrafted_Event__ptr {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
-};
-
-void* BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_ItemCrafted_Event__ptr* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_begin
+namespace ItemCrafted { struct Event; }
+template BSTArrayIterator<BSTEventSink<ItemCrafted::Event>*> BSTArray<BSTEventSink<ItemCrafted::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa190  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_ItemPickpocketed_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_ItemPickpocketed_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_begin
+namespace ItemPickpocketed { struct Event; }
+template BSTArrayIterator<BSTEventSink<ItemPickpocketed::Event>*> BSTArray<BSTEventSink<ItemPickpocketed::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa1b0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_ItemSteal_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_ItemSteal_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_begin
+namespace ItemSteal { struct Event; }
+template BSTArrayIterator<BSTEventSink<ItemSteal::Event>*> BSTArray<BSTEventSink<ItemSteal::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa1d0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_JailEscape_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_JailEscape_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_begin
+namespace JailEscape { struct Event; }
+template BSTArrayIterator<BSTEventSink<JailEscape::Event>*> BSTArray<BSTEventSink<JailEscape::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa1f0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_Jailing_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_Jailing_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_begin
+namespace Jailing { struct Event; }
+template BSTArrayIterator<BSTEventSink<Jailing::Event>*> BSTArray<BSTEventSink<Jailing::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa210  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_JunkItemFound_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_JunkItemFound_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_begin
+namespace JunkItemFound { struct Event; }
+template BSTArrayIterator<BSTEventSink<JunkItemFound::Event>*> BSTArray<BSTEventSink<JunkItemFound::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa230  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_LevelIncrease_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_LevelIncrease_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_begin
+namespace LevelIncrease { struct Event; }
+template BSTArrayIterator<BSTEventSink<LevelIncrease::Event>*> BSTArray<BSTEventSink<LevelIncrease::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa250  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_LocationMarkerArrayUpdate {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_LocationMarkerArrayUpdate_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_LocationMarkerArrayUpdate(BSTArray_BSTEventSink_LocationMarkerArrayUpdate_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_LocationMarkerArrayUpdate
+namespace LocationMarkerArrayUpdate { struct Event; }
+template BSTArrayIterator<BSTEventSink<LocationMarkerArrayUpdate::Event>*> BSTArray<BSTEventSink<LocationMarkerArrayUpdate::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa270  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_MineDisarmed_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_MineDisarmed_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_begin
+namespace MineDisarmed { struct Event; }
+template BSTArrayIterator<BSTEventSink<MineDisarmed::Event>*> BSTArray<BSTEventSink<MineDisarmed::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa290  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_MysteriousStrangerVisits {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_MysteriousStrangerVisits_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_MysteriousStrangerVisits(BSTArray_BSTEventSink_MysteriousStrangerVisits_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_MysteriousStrangerVisits
+namespace MysteriousStrangerVisits { struct Event; }
+template BSTArrayIterator<BSTEventSink<MysteriousStrangerVisits::Event>*> BSTArray<BSTEventSink<MysteriousStrangerVisits::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa2b0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_PlayerActiveEffectChanged {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_PlayerActiveEffectChanged_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_PlayerActiveEffectChanged(BSTArray_BSTEventSink_PlayerActiveEffectChanged_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_PlayerActiveEffectChanged
+namespace PlayerActiveEffectChanged { struct Event; }
+template BSTArrayIterator<BSTEventSink<PlayerActiveEffectChanged::Event>*> BSTArray<BSTEventSink<PlayerActiveEffectChanged::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa2d0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_PlayerAddicted_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_PlayerAddicted_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_begin
+namespace PlayerAddicted { struct Event; }
+template BSTArrayIterator<BSTEventSink<PlayerAddicted::Event>*> BSTArray<BSTEventSink<PlayerAddicted::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa2f0  bscore/BSTArray.inl:286
-struct Obj { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
-// Writes the held pointer to out when the count is nonzero, else null.
-void** BSTArray_begin_PlayerCharacterQuestEvent(Obj* a, void** out)
-{
-    if (a->iSize == 0) {
-        *out = 0;
-        return out;
-    }
-    *out = a->pBuffer;
-    return out;
-}
+namespace PlayerCharacterQuestEvent { struct Event; }
+template BSTArrayIterator<BSTEventSink<PlayerCharacterQuestEvent::Event>*> BSTArray<BSTEventSink<PlayerCharacterQuestEvent::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa310  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_PlayerDifficultySettingChanged {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_PlayerDifficultySettingChanged_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_PlayerDifficultySettingChanged(BSTArray_BSTEventSink_PlayerDifficultySettingChanged_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_PlayerDifficultySettingChanged
+namespace PlayerDifficultySettingChanged { struct Event; }
+template BSTArrayIterator<BSTEventSink<PlayerDifficultySettingChanged::Event>*> BSTArray<BSTEventSink<PlayerDifficultySettingChanged::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa330  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_PlayerInDialogueChanged {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_PlayerInDialogueChanged_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_PlayerInDialogueChanged(BSTArray_BSTEventSink_PlayerInDialogueChanged_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_PlayerInDialogueChanged
+namespace PlayerInDialogueChanged { struct Event; }
+template BSTArrayIterator<BSTEventSink<PlayerInDialogueChanged::Event>*> BSTArray<BSTEventSink<PlayerInDialogueChanged::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa350  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_PlayerLifeStateChanged {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_PlayerLifeStateChanged_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_PlayerLifeStateChanged(BSTArray_BSTEventSink_PlayerLifeStateChanged_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_PlayerLifeStateChanged
+namespace PlayerLifeStateChanged { struct Event; }
+template BSTArrayIterator<BSTEventSink<PlayerLifeStateChanged::Event>*> BSTArray<BSTEventSink<PlayerLifeStateChanged::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa370  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_PoisonedWeapon_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_PoisonedWeapon_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_begin
+namespace PoisonedWeapon { struct Event; }
+template BSTArrayIterator<BSTEventSink<PoisonedWeapon::Event>*> BSTArray<BSTEventSink<PoisonedWeapon::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa390  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_RelationshipChange {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_RelationshipChange_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_RelationshipChange(BSTArray_BSTEventSink_RelationshipChange_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_RelationshipChange
+namespace RelationshipChange { struct Event; }
+template BSTArrayIterator<BSTEventSink<RelationshipChange::Event>*> BSTArray<BSTEventSink<RelationshipChange::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa3b0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_RicochetHit_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_RicochetHit_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_begin
+namespace RicochetHit { struct Event; }
+template BSTArrayIterator<BSTEventSink<RicochetHit::Event>*> BSTArray<BSTEventSink<RicochetHit::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa3d0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_SandmanKill_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_SandmanKill_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_begin
+namespace SandmanKill { struct Event; }
+template BSTArrayIterator<BSTEventSink<SandmanKill::Event>*> BSTArray<BSTEventSink<SandmanKill::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa3f0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_SpeechChallengeSucceeded {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_SpeechChallengeSucceeded_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_SpeechChallengeSucceeded(BSTArray_BSTEventSink_SpeechChallengeSucceeded_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_SpeechChallengeSucceeded
+namespace SpeechChallengeSucceeded { struct Event; }
+template BSTArrayIterator<BSTEventSink<SpeechChallengeSucceeded::Event>*> BSTArray<BSTEventSink<SpeechChallengeSucceeded::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa410  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_TerminalHacked_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_TerminalHacked_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_begin
+namespace TerminalHacked { struct Event; }
+template BSTArrayIterator<BSTEventSink<TerminalHacked::Event>*> BSTArray<BSTEventSink<TerminalHacked::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa430  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_TravelMarkerStateChange {
-struct Entry;
-
-struct Iterator
-{
-    Entry* current;
-
-    explicit Iterator(Entry* entry) : current(entry) {}
-};
-
-struct EntryArray
-{
-    Entry* entries;
-    uint32_t capacity;
-    uint32_t allocatorState;
-    uint32_t count;
-
-    Iterator BSTArray_begin_TravelMarkerStateChange() const;
-};
-
-Iterator EntryArray::BSTArray_begin_TravelMarkerStateChange() const
-{
-    if (count == 0)
-        return Iterator(0);
-    return Iterator(entries);
-}
-}   // namespace ns_BSTArray_begin_TravelMarkerStateChange
+namespace TravelMarkerStateChange { struct Event; }
+template BSTArrayIterator<BSTEventSink<TravelMarkerStateChange::Event>*> BSTArray<BSTEventSink<TravelMarkerStateChange::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa450  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_WeaponAttack_Event__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_WeaponAttack_Event__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_begin
+namespace WeaponAttack { struct Event; }
+template BSTArrayIterator<BSTEventSink<WeaponAttack::Event>*> BSTArray<BSTEventSink<WeaponAttack::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa470  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_PerkPointIncreaseEvent__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_PerkPointIncreaseEvent__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_begin
+struct PerkPointIncreaseEvent;
+template BSTArrayIterator<BSTEventSink<PerkPointIncreaseEvent>*> BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa490  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_PositionPlayerEvent__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_begin(BSTArray_BSTEventSink_PositionPlayerEvent__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_begin
+struct PositionPlayerEvent;
+template BSTArrayIterator<BSTEventSink<PositionPlayerEvent>*> BSTArray<BSTEventSink<PositionPlayerEvent>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa4b0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_QueueSurvivalBumpDownMessage {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_QueueSurvivalBumpDownMessage__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_QueueSurvivalBumpDownMessage(BSTArray_BSTEventSink_QueueSurvivalBumpDownMessage__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_QueueSurvivalBumpDownMessage
+struct QueueSurvivalBumpDownMessage;
+template BSTArrayIterator<BSTEventSink<QueueSurvivalBumpDownMessage>*> BSTArray<BSTEventSink<QueueSurvivalBumpDownMessage>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa4d0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_RevertPlayerCharacterEvent {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_RevertPlayerCharacterEvent__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_RevertPlayerCharacterEvent(BSTArray_BSTEventSink_RevertPlayerCharacterEvent__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_RevertPlayerCharacterEvent
+struct RevertPlayerCharacterEvent;
+template BSTArrayIterator<BSTEventSink<RevertPlayerCharacterEvent>*> BSTArray<BSTEventSink<RevertPlayerCharacterEvent>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa4f0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_HUDExperienceUpdateEvent {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_HUDExperienceUpdateEvent__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_HUDExperienceUpdateEvent(BSTArray_BSTEventSink_HUDExperienceUpdateEvent__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_HUDExperienceUpdateEvent
+class HUDExperienceUpdateEvent;
+template BSTArrayIterator<BSTEventSink<HUDExperienceUpdateEvent>*> BSTArray<BSTEventSink<HUDExperienceUpdateEvent>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa510  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_PlayerAutoAimActorEvent {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_PlayerAutoAimActorEvent__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_PlayerAutoAimActorEvent(BSTArray_BSTEventSink_PlayerAutoAimActorEvent__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_PlayerAutoAimActorEvent
+class PlayerAutoAimActorEvent;
+template BSTArrayIterator<BSTEventSink<PlayerAutoAimActorEvent>*> BSTArray<BSTEventSink<PlayerAutoAimActorEvent>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa530  bscore/BSTArray.inl:286
-namespace ns_BSTArray_Actor_BSScrapArrayAllocator_begin {
-
-extern "C" uint64_t* BSTArray_Actor_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
-{
-    SourceStruct* pSelf = self;
-    uint32_t* pUnk18 = (uint32_t*)((uint8_t*)pSelf + 0x18);
-
-    if (*pUnk18 == 0)
-    {
-        *dest = 0;
-    }
-    else
-    {
-        uint64_t* pUnk08 = (uint64_t*)((uint8_t*)pSelf + 0x8);
-        uint64_t val = *pUnk08;
-        *dest = val;
-    }
-    return dest;
-}
-}   // namespace ns_BSTArray_Actor_BSScrapArrayAllocator_begin
+template BSTArrayIterator<Actor*> BSTArray<Actor*, BSScrapArrayAllocator>::begin();
 
 // @f4 0x140efa550  bscore/BSTArray.inl:286
 struct TaggedPointer
@@ -11940,25 +10547,8 @@ void* BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_begin(BSTAr
 }   // namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_begin
 
 // @f4 0x140efa5c0  bscore/BSTArray.inl:276
-namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BGSInstancedQuestObjective {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_begin(BSTArray_BGSInstancedQuestObjective* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_begin
+template BSTArrayConstIterator<BGSInstancedQuestObjective> BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x140efa5e0  bscore/BSTArray.inl:297
 namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_end {
@@ -11993,741 +10583,191 @@ Iterator BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16::BSTArray_unsigned_
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_end
 
 // @f4 0x140efa620  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+struct BGSActorCellEvent;
+template BSTArrayIterator<BSTEventSink<BGSActorCellEvent>*> BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa650  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+struct BGSActorDeathEvent;
+template BSTArrayIterator<BSTEventSink<BGSActorDeathEvent>*> BSTArray<BSTEventSink<BGSActorDeathEvent>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa680  bscore/BSTArray.inl:308
-namespace ns_BSTArray_end_BobbleheadCollected {
-extern "C" uint64_t* BSTArray_end_BobbleheadCollected(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
-}   // namespace ns_BSTArray_end_BobbleheadCollected
+namespace BobbleheadCollected { struct Event; }
+template BSTArrayIterator<BSTEventSink<BobbleheadCollected::Event>*> BSTArray<BSTEventSink<BobbleheadCollected::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa6b0  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace Bounty { struct Event; }
+template BSTArrayIterator<BSTEventSink<Bounty::Event>*> BSTArray<BSTEventSink<Bounty::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa6e0  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace ChestLooted { struct Event; }
+template BSTArrayIterator<BSTEventSink<ChestLooted::Event>*> BSTArray<BSTEventSink<ChestLooted::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa710  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace CorpseEaten { struct Event; }
+template BSTArrayIterator<BSTEventSink<CorpseEaten::Event>*> BSTArray<BSTEventSink<CorpseEaten::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa740  bscore/BSTArray.inl:308
-namespace ns_BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_end {
-extern "C" uint64_t* BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
-}   // namespace ns_BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_end
+namespace CriticalHitEvent { struct Event; }
+template BSTArrayIterator<BSTEventSink<CriticalHitEvent::Event>*> BSTArray<BSTEventSink<CriticalHitEvent::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa770  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_CustomMarkerUpdate_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace CustomMarkerUpdate { struct Event; }
+template BSTArrayIterator<BSTEventSink<CustomMarkerUpdate::Event>*> BSTArray<BSTEventSink<CustomMarkerUpdate::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa7a0  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace DaysJailed { struct Event; }
+template BSTArrayIterator<BSTEventSink<DaysJailed::Event>*> BSTArray<BSTEventSink<DaysJailed::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa7d0  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace FatmanDeaths { struct Event; }
+template BSTArrayIterator<BSTEventSink<FatmanDeaths::Event>*> BSTArray<BSTEventSink<FatmanDeaths::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa800  bscore/BSTArray.inl:308
-namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_end {
-extern "C" uint64_t* BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
-}   // namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_end
+namespace FinePaid { struct Event; }
+template BSTArrayIterator<BSTEventSink<FinePaid::Event>*> BSTArray<BSTEventSink<FinePaid::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa830  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_end_FirstThirdPersonSwitch(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace FirstThirdPersonSwitch { struct Event; }
+template BSTArrayIterator<BSTEventSink<FirstThirdPersonSwitch::Event>*> BSTArray<BSTEventSink<FirstThirdPersonSwitch::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa860  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_FusionCoreConsumed_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace FusionCoreConsumed { struct Event; }
+template BSTArrayIterator<BSTEventSink<FusionCoreConsumed::Event>*> BSTArray<BSTEventSink<FusionCoreConsumed::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa890  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_FusionCoreEjected_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace FusionCoreEjected { struct Event; }
+template BSTArrayIterator<BSTEventSink<FusionCoreEjected::Event>*> BSTArray<BSTEventSink<FusionCoreEjected::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa8c0  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_end_HolotapeStateChanged(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace HolotapeStateChanged { struct Event; }
+template BSTArrayIterator<BSTEventSink<HolotapeStateChanged::Event>*> BSTArray<BSTEventSink<HolotapeStateChanged::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa8f0  bscore/BSTArray.inl:308
-namespace ns_BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_end {
-extern "C" uint64_t* BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
-}   // namespace ns_BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_end
+namespace InvestmentMade { struct Event; }
+template BSTArrayIterator<BSTEventSink<InvestmentMade::Event>*> BSTArray<BSTEventSink<InvestmentMade::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa920  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace ItemCrafted { struct Event; }
+template BSTArrayIterator<BSTEventSink<ItemCrafted::Event>*> BSTArray<BSTEventSink<ItemCrafted::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa950  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace ItemPickpocketed { struct Event; }
+template BSTArrayIterator<BSTEventSink<ItemPickpocketed::Event>*> BSTArray<BSTEventSink<ItemPickpocketed::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa980  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace ItemSteal { struct Event; }
+template BSTArrayIterator<BSTEventSink<ItemSteal::Event>*> BSTArray<BSTEventSink<ItemSteal::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa9b0  bscore/BSTArray.inl:308
-namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_end {
-extern "C" uint64_t* BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
-}   // namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_end
+namespace JailEscape { struct Event; }
+template BSTArrayIterator<BSTEventSink<JailEscape::Event>*> BSTArray<BSTEventSink<JailEscape::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efa9e0  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace Jailing { struct Event; }
+template BSTArrayIterator<BSTEventSink<Jailing::Event>*> BSTArray<BSTEventSink<Jailing::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efaa10  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace JunkItemFound { struct Event; }
+template BSTArrayIterator<BSTEventSink<JunkItemFound::Event>*> BSTArray<BSTEventSink<JunkItemFound::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efaa40  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace LevelIncrease { struct Event; }
+template BSTArrayIterator<BSTEventSink<LevelIncrease::Event>*> BSTArray<BSTEventSink<LevelIncrease::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efaa70  bscore/BSTArray.inl:308
-namespace ns_BSTArray_end_LocationMarkerArrayUpdate {
-extern "C" uint64_t* BSTArray_end_LocationMarkerArrayUpdate(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
-}   // namespace ns_BSTArray_end_LocationMarkerArrayUpdate
+namespace LocationMarkerArrayUpdate { struct Event; }
+template BSTArrayIterator<BSTEventSink<LocationMarkerArrayUpdate::Event>*> BSTArray<BSTEventSink<LocationMarkerArrayUpdate::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efaaa0  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace MineDisarmed { struct Event; }
+template BSTArrayIterator<BSTEventSink<MineDisarmed::Event>*> BSTArray<BSTEventSink<MineDisarmed::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efaad0  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_end_MysteriousStrangerVisits(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace MysteriousStrangerVisits { struct Event; }
+template BSTArrayIterator<BSTEventSink<MysteriousStrangerVisits::Event>*> BSTArray<BSTEventSink<MysteriousStrangerVisits::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efab00  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_end_PlayerActiveEffectChanged(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace PlayerActiveEffectChanged { struct Event; }
+template BSTArrayIterator<BSTEventSink<PlayerActiveEffectChanged::Event>*> BSTArray<BSTEventSink<PlayerActiveEffectChanged::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efab30  bscore/BSTArray.inl:308
-namespace ns_BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_end {
-extern "C" uint64_t* BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_end
+namespace PlayerAddicted { struct Event; }
+template BSTArrayIterator<BSTEventSink<PlayerAddicted::Event>*> BSTArray<BSTEventSink<PlayerAddicted::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efab60  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_end_PlayerCharacterQuestEvent(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace PlayerCharacterQuestEvent { struct Event; }
+template BSTArrayIterator<BSTEventSink<PlayerCharacterQuestEvent::Event>*> BSTArray<BSTEventSink<PlayerCharacterQuestEvent::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efab90  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_end_PlayerDifficultySettingChanged(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace PlayerDifficultySettingChanged { struct Event; }
+template BSTArrayIterator<BSTEventSink<PlayerDifficultySettingChanged::Event>*> BSTArray<BSTEventSink<PlayerDifficultySettingChanged::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efabc0  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_end_PlayerInDialogueChanged(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace PlayerInDialogueChanged { struct Event; }
+template BSTArrayIterator<BSTEventSink<PlayerInDialogueChanged::Event>*> BSTArray<BSTEventSink<PlayerInDialogueChanged::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efabf0  bscore/BSTArray.inl:308
-namespace ns_BSTArray_end_PlayerLifeStateChanged {
-extern "C" uint64_t* BSTArray_end_PlayerLifeStateChanged(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
-}   // namespace ns_BSTArray_end_PlayerLifeStateChanged
+namespace PlayerLifeStateChanged { struct Event; }
+template BSTArrayIterator<BSTEventSink<PlayerLifeStateChanged::Event>*> BSTArray<BSTEventSink<PlayerLifeStateChanged::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efac20  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace PoisonedWeapon { struct Event; }
+template BSTArrayIterator<BSTEventSink<PoisonedWeapon::Event>*> BSTArray<BSTEventSink<PoisonedWeapon::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efac50  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_RelationshipChange_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace RelationshipChange { struct Event; }
+template BSTArrayIterator<BSTEventSink<RelationshipChange::Event>*> BSTArray<BSTEventSink<RelationshipChange::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efac80  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace RicochetHit { struct Event; }
+template BSTArrayIterator<BSTEventSink<RicochetHit::Event>*> BSTArray<BSTEventSink<RicochetHit::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efacb0  bscore/BSTArray.inl:308
-namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_end {
-extern "C" uint64_t* BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
-}   // namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_end
+namespace SandmanKill { struct Event; }
+template BSTArrayIterator<BSTEventSink<SandmanKill::Event>*> BSTArray<BSTEventSink<SandmanKill::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140eface0  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_end_SpeechChallengeSucceeded(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace SpeechChallengeSucceeded { struct Event; }
+template BSTArrayIterator<BSTEventSink<SpeechChallengeSucceeded::Event>*> BSTArray<BSTEventSink<SpeechChallengeSucceeded::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efad10  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace TerminalHacked { struct Event; }
+template BSTArrayIterator<BSTEventSink<TerminalHacked::Event>*> BSTArray<BSTEventSink<TerminalHacked::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efad40  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_end_TravelMarkerStateChange(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace TravelMarkerStateChange { struct Event; }
+template BSTArrayIterator<BSTEventSink<TravelMarkerStateChange::Event>*> BSTArray<BSTEventSink<TravelMarkerStateChange::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efad70  bscore/BSTArray.inl:308
-namespace ns_BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_end {
-extern "C" uint64_t* BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_end
+namespace WeaponAttack { struct Event; }
+template BSTArrayIterator<BSTEventSink<WeaponAttack::Event>*> BSTArray<BSTEventSink<WeaponAttack::Event>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efada0  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+struct PerkPointIncreaseEvent;
+template BSTArrayIterator<BSTEventSink<PerkPointIncreaseEvent>*> BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efadd0  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+struct PositionPlayerEvent;
+template BSTArrayIterator<BSTEventSink<PositionPlayerEvent>*> BSTArray<BSTEventSink<PositionPlayerEvent>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efae00  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_end_QueueSurvivalBumpDownMessage(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+struct QueueSurvivalBumpDownMessage;
+template BSTArrayIterator<BSTEventSink<QueueSurvivalBumpDownMessage>*> BSTArray<BSTEventSink<QueueSurvivalBumpDownMessage>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efae30  bscore/BSTArray.inl:308
-namespace ns_BSTArray_end_RevertPlayerCharacterEvent {
-extern "C" uint64_t* BSTArray_end_RevertPlayerCharacterEvent(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
-}   // namespace ns_BSTArray_end_RevertPlayerCharacterEvent
+struct RevertPlayerCharacterEvent;
+template BSTArrayIterator<BSTEventSink<RevertPlayerCharacterEvent>*> BSTArray<BSTEventSink<RevertPlayerCharacterEvent>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efae60  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_HUDExperienceUpdateEvent_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+class HUDExperienceUpdateEvent;
+template BSTArrayIterator<BSTEventSink<HUDExperienceUpdateEvent>*> BSTArray<BSTEventSink<HUDExperienceUpdateEvent>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efae90  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTEventSink_PlayerAutoAimActorEvent_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+class PlayerAutoAimActorEvent;
+template BSTArrayIterator<BSTEventSink<PlayerAutoAimActorEvent>*> BSTArray<BSTEventSink<PlayerAutoAimActorEvent>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efaec0  bscore/BSTArray.inl:308
-namespace ns_BSTArray_Actor_BSScrapArrayAllocator_end {
-struct BSTArray_Actor_ptr_BSScrapArrayAllocator {
-    uint64_t pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t field_0x14;
-    uint32_t iSize;
-};
-
-extern "C" void* BSTArray_Actor_BSScrapArrayAllocator_end(BSTArray_Actor_ptr_BSScrapArrayAllocator* self, void* dest) {
-    uint32_t count = self->iSize;
-
-    if (count == 0) {
-        *(void**)dest = nullptr;
-    } else {
-        void* base = self->pBuffer;
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *(void**)dest = (static_cast<uint8_t*>(base) + offset);
-    }
-
-    return dest;
-}
-}   // namespace ns_BSTArray_Actor_BSScrapArrayAllocator_end
+template BSTArrayIterator<Actor*> BSTArray<Actor*, BSScrapArrayAllocator>::end();
 
 // @f4 0x140efaef0  bscore/BSTArray.inl:308
 struct SmallBufferArray {
@@ -12790,18 +10830,7 @@ extern "C" uint64_t* BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAlloca
 }
 
 // @f4 0x140efaf80  bscore/BSTArray.inl:297
-extern "C" uint64_t* BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t offset = static_cast<uint64_t>(count) << 4;
-        *dest = self->unk_0x00 + offset;
-    }
-
-    return dest;
-}
+template BSTArrayConstIterator<BGSInstancedQuestObjective> BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::end() const;
 
 // @f4 0x140efafa0  Havok/behavior/behavior/character/hkbCharacter.inl:35
 struct UnkObject {

@@ -1,4 +1,5 @@
 // Functions of game/interface/CompanionListener in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
@@ -23,6 +24,7 @@
 #include "types/TBO_InstanceData.h"
 #include "TESObjectREFR.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class CompanionMenuEnabled;
@@ -919,43 +921,11 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_CompanionMenuEnab
 }   // namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_scalar_deleting_dtor
 
 // @f4 0x140a00b70  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<CompanionMenuEnabled>*, BSTArrayHeapAllocator>::Add(BSTEventSink<CompanionMenuEnabled>* const&);
 
 // @f4 0x140a00bd0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTEventSink_CompanionMenuEnabled {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_CompanionMenuEnabled(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_CompanionMenuEnabled
+template unsigned int BSTArray<BSTEventSink<CompanionMenuEnabled>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a00c10  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent {
@@ -1068,25 +1038,7 @@ void BSTValueEventSource_CompanionMenuEnabled::BSTValueEventSource_CompanionMenu
 }   // namespace ns_BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent
 
 // @f4 0x140a00ce0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkCompanionMenuEnabled;  // BSTEventSink<CompanionMenuEnabled>
-
-// BSTArray<BSTEventSink<CompanionMenuEnabled>*, BSTArrayHeapAllocator>
-struct BSTEventSinkCompanionMenuEnabledPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkCompanionMenuEnabledPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_CompanionMenuEnabled_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<CompanionMenuEnabled>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a00d60  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_CompanionMenuEnabled {
@@ -1141,18 +1093,7 @@ void BSTGlobalEvent_EventSourceCompanionMenuEnabledSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_CompanionMenuEnabled
 
 // @f4 0x140a00dc0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTEventSink_CompanionMenuEnabled {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
-// destIndex inside the block.
-void BSTArray_MoveItems_CompanionMenuEnabled(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTEventSink_CompanionMenuEnabled
+template void BSTArray<BSTEventSink<CompanionMenuEnabled>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a00df0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_CompanionMenuEnabled_Notify {
@@ -1348,19 +1289,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<CompanionMenuEnabled >::Process
 }   // namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_ProcessEvent
 
 // @f4 0x140a011b0  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSTEventSink_CompanionMenuEnabled(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<BSTEventSink<CompanionMenuEnabled>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a01280  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent {

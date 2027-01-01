@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDPerkVaultBoyModel in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -27,6 +28,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class Event> class BSTValueRequestEvent;
@@ -2944,116 +2946,25 @@ void* HUDPerkVaultBoyModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x140a7e1b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_HUDPerkVaultBoyData_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_HUDPerkVaultBoyData_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_HUDPerkVaultBoyData_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<HUDPerkVaultBoyData>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDPerkVaultBoyData>* const&);
 
 // @f4 0x140a7e210  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
-struct ArrayItem;
-
-// A BSTArray of 8-byte items on the heap allocator.
-struct ItemPointerArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t BSTArray_Add_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(ArrayItem* const& item);
-};
-
-// Appends a copy of item to the end of the array and returns its index (0xFFFFFFFF when it could not grow).
-uint32_t ItemPointerArray::BSTArray_Add_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(ArrayItem* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    uint32_t iindex = AddUninitialized(functor, capacity, sizeof(ArrayItem*));
-    if (iindex != 0xFFFFFFFF)
-    {
-        new (static_cast<ArrayItem**>(data) + iindex) ArrayItem*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
+template<class T0> class BSTValueRequestEvent;
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>* const&);
 
 // @f4 0x140a7e270  bscore/BSTArray.inl:584
 // The array object: the heap block first, then the element count.
-struct BSTArrayObject {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one 8-byte element, returning its index or the failure value of AddUninitialized.
-uint32_t BSTArray_Add_ShowingVATSCritAnim(BSTArrayObject* self, const uint64_t* item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&self->allocator);
-    uint32_t iindex = self->base.AddUninitialized(functor, self->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        uint64_t* slot = static_cast<uint64_t*>(self->allocator.data) + iindex;
-        if (slot) {
-            *slot = *item;
-        }
-    }
-    return iindex;
-}
+template<class T0> class BSTValueRequestEvent;
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>* const&);
 
 // @f4 0x140a7e2d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSTEventSink_ShowingDialogueSpeechChallengeAnim {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_ShowingDialogueSpeechChallengeAnim(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSTEventSink_ShowingDialogueSpeechChallengeAnim
+template unsigned int BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ShowingDialogueSpeechChallengeAnim>* const&);
 
 // @f4 0x140a7e330  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ShowingVATSCritAnim_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_ShowingVATSCritAnim_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ShowingVATSCritAnim_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<ShowingVATSCritAnim>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ShowingVATSCritAnim>* const&);
 
 // @f4 0x140a7e390  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Add {
@@ -3081,94 +2992,21 @@ extern "C" uint32_t BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_3
 }   // namespace ns_BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Add
 
 // @f4 0x140a7e400  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_HUDPerkVaultBoyData {
-struct BSTEventSinkHUDPerkVaultBoyData;  // BSTEventSink<HUDPerkVaultBoyData>
-
-// BSTArray<BSTEventSink<HUDPerkVaultBoyData>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHUDPerkVaultBoyDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkHUDPerkVaultBoyDataPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkHUDPerkVaultBoyData*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_HUDPerkVaultBoyData
+template unsigned int BSTArray<BSTEventSink<HUDPerkVaultBoyData>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a7e440  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
-struct BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnimPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnimPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnim*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
+template<class T0> class BSTValueRequestEvent;
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a7e480  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingVATSCritAnim {
-struct BSTEventSinkBSTValueRequestEventShowingVATSCritAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventShowingVATSCritAnimPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSTValueRequestEventShowingVATSCritAnimPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSTValueRequestEventShowingVATSCritAnim*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingVATSCritAnim
+template<class T0> class BSTValueRequestEvent;
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a7e4c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTEventSink_ShowingDialogueSpeechChallengeAnim {
-struct BSTEventSinkShowingDialogueSpeechChallengeAnim;  // BSTEventSink<ShowingDialogueSpeechChallengeAnim>
-
-// BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim>*, BSTArrayHeapAllocator>
-struct BSTEventSinkShowingDialogueSpeechChallengeAnimPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkShowingDialogueSpeechChallengeAnimPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkShowingDialogueSpeechChallengeAnim*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ShowingDialogueSpeechChallengeAnim
+template unsigned int BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a7e500  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTEventSink_ShowingVATSCritAnim {
-struct BSTEventSinkShowingVATSCritAnim;  // BSTEventSink<ShowingVATSCritAnim>
-
-// BSTArray<BSTEventSink<ShowingVATSCritAnim>*, BSTArrayHeapAllocator>
-struct BSTEventSinkShowingVATSCritAnimPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkShowingVATSCritAnimPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkShowingVATSCritAnim*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ShowingVATSCritAnim
+template unsigned int BSTArray<BSTEventSink<ShowingVATSCritAnim>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a7e540  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_BroadcastEvent {
@@ -3253,109 +3091,21 @@ void __fastcall LocalTarget(BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent* 
 }   // namespace ns_BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_BroadcastEvent
 
 // @f4 0x140a7e670  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_HUDPerkVaultBoyData_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkHUDPerkVaultBoyData;  // BSTEventSink<HUDPerkVaultBoyData>
-
-// BSTArray<BSTEventSink<HUDPerkVaultBoyData>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHUDPerkVaultBoyDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkHUDPerkVaultBoyDataPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_HUDPerkVaultBoyData_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<HUDPerkVaultBoyData>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a7e6a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
-struct BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnimPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnimPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
+template<class T0> class BSTValueRequestEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a7e6d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_ShowingVATSCritAnim {
-struct BSTEventSinkBSTValueRequestEventShowingVATSCritAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventShowingVATSCritAnimPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventShowingVATSCritAnimPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_ShowingVATSCritAnim
+template<class T0> class BSTValueRequestEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a7e700  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTEventSink_ShowingDialogueSpeechChallengeAnim {
-struct BSTEventSinkShowingDialogueSpeechChallengeAnim;  // BSTEventSink<ShowingDialogueSpeechChallengeAnim>
-
-// BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim>*, BSTArrayHeapAllocator>
-struct BSTEventSinkShowingDialogueSpeechChallengeAnimPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkShowingDialogueSpeechChallengeAnimPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTEventSink_ShowingDialogueSpeechChallengeAnim
+template void BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a7e730  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_ShowingVATSCritAnim_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkShowingVATSCritAnim;  // BSTEventSink<ShowingVATSCritAnim>
-
-// BSTArray<BSTEventSink<ShowingVATSCritAnim>*, BSTArrayHeapAllocator>
-struct BSTEventSinkShowingVATSCritAnimPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkShowingVATSCritAnimPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_ShowingVATSCritAnim_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<ShowingVATSCritAnim>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a7e760  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Clear {
@@ -3947,84 +3697,21 @@ void BSTGlobalEvent_EventSourceShowingVATSCritAnimSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ShowingVATSCritAnim
 
 // @f4 0x140a7ed70  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_HUDPerkVaultBoyData {
-struct BSTEventSinkHUDPerkVaultBoyData;  // BSTEventSink<HUDPerkVaultBoyData>
-
-// BSTArray<BSTEventSink<HUDPerkVaultBoyData>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHUDPerkVaultBoyDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkHUDPerkVaultBoyDataPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkHUDPerkVaultBoyData*));
-}
-}   // namespace ns_BSTArray_MoveItems_HUDPerkVaultBoyData
+template void BSTArray<BSTEventSink<HUDPerkVaultBoyData>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a7eda0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim {
-struct BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnimPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnimPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventShowingDialogueSpeechChallengeAnim*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
+template<class T0> class BSTValueRequestEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a7edd0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingVATSCritAnim {
-struct BSTEventSinkBSTValueRequestEventShowingVATSCritAnim;  // BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventShowingVATSCritAnimPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventShowingVATSCritAnimPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventShowingVATSCritAnim*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingVATSCritAnim
+template<class T0> class BSTValueRequestEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a7ee00  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingDialogueSpeechChallengeAnim {
-struct BSTEventSinkShowingDialogueSpeechChallengeAnim;  // BSTEventSink<ShowingDialogueSpeechChallengeAnim>
-
-// BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim>*, BSTArrayHeapAllocator>
-struct BSTEventSinkShowingDialogueSpeechChallengeAnimPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkShowingDialogueSpeechChallengeAnimPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkShowingDialogueSpeechChallengeAnim*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingDialogueSpeechChallengeAnim
+template void BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a7ee30  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingVATSCritAnim {
-struct BSTEventSinkShowingVATSCritAnim;  // BSTEventSink<ShowingVATSCritAnim>
-
-// BSTArray<BSTEventSink<ShowingVATSCritAnim>*, BSTArrayHeapAllocator>
-struct BSTEventSinkShowingVATSCritAnimPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkShowingVATSCritAnimPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkShowingVATSCritAnim*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingVATSCritAnim
+template void BSTArray<BSTEventSink<ShowingVATSCritAnim>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a7ee60  bscore/bstevent.h:207
 namespace ns_BSTEventSource_Notify_ShowingDialogueSpeechChallengeAnim {
@@ -5590,85 +5277,21 @@ void BSTEventSource_ShowingVATSCritAnim_RegisterSink(BSTEventSource_ShowingVATSC
 }   // namespace ns_BSTEventSource_ShowingVATSCritAnim_RegisterSink
 
 // @f4 0x140a80960  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_HUDPerkVaultBoyData {
-void BSTArray_RemoveFast_HUDPerkVaultBoyData(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_HUDPerkVaultBoyData
+template void BSTArray<BSTEventSink<HUDPerkVaultBoyData>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a809c0  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template<class T0> class BSTValueRequestEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a80a20  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingVATSCritAnim(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template<class T0> class BSTValueRequestEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a80a80  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingDialogueSpeechChallengeAnim {
-void BSTArray_RemoveFast_BSTEventSink_ShowingDialogueSpeechChallengeAnim(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingDialogueSpeechChallengeAnim
+template void BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a80ae0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingVATSCritAnim {
-void BSTArray_RemoveFast_BSTEventSink_ShowingVATSCritAnim(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingVATSCritAnim
+template void BSTArray<BSTEventSink<ShowingVATSCritAnim>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a80b40  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_HUDPerkVaultBoyData {

@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSActorBindings in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -100,6 +101,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/NiTFlags_unsigned_int.h"
+#include "BSTArray.inl"
 
 // @f4 0x141386200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActorBindings_lambda_3917b636_operator_call {
@@ -16552,30 +16554,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESObjectREFR(BSSc
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESObjectREFR
 
 // @f4 0x14139ee00  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BGSEquipSlot_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BGSEquipSlot_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_Clear
+template void BSTArray<BGSEquipSlot const*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14139ee30  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_AttachAshPileFunctor {

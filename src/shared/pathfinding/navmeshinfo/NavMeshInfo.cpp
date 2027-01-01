@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/navmeshinfo/NavMeshInfo in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -16,6 +17,7 @@
 #include "types/ScrapHeap.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "BSTArray.inl"
 
 // @f4 0x14074c1b0  shared/pathfinding/navmeshinfo/NavMeshInfo.cpp:33
 void BSNavmeshInfo_ctor(void* apThis);
@@ -412,57 +414,11 @@ uint32_t BSTSmartPointerBSPathingDoorBSTSmartPointerIntrusiveRefCountArrayScrap:
 }   // namespace ns_BSTArray_AddUninitialized_BSTSmartPointer_BSPathingDoor
 
 // @f4 0x14074d860  bscore/BSTArray.inl:745
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Insert_NavMeshInfo {
 // src: RTTI (class name)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;                 // 0x00
-    uint32_t* data;             // 0x08
-    uint32_t capacity;          // 0x10
-};
-
-class ScrapArray : public BSScrapArrayAllocator
-{
-public:
-    BSTArrayBase base;          // 0x18
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_unsigned_int_BSScrapArrayAllocator_Insert(ScrapArray* array, uint32_t aiIndex, const uint32_t* aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->data, array->capacity, aiIndex, sizeof(uint32_t));
-    if (bres)
-    {
-        uint32_t* slot = &array->data[aiIndex];
-        if (slot)
-            *slot = *aValue;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Insert_NavMeshInfo
+template bool BSTArray<unsigned int, BSScrapArrayAllocator>::Insert(unsigned int, const unsigned int&);
 
 // @f4 0x14074d8d0  bscore/BSTArray.inl:1024
-uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
-
-extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-uint64_t BSTArray_unsigned_int_BSScrapArrayAllocator_InsertUninitialized(uint64_t self, uint64_t aiIndex)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    localState1.value2 = self;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 4);
-    return callResult1;
-}
+template bool BSTArray<unsigned int, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x142a64af0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshInfo {

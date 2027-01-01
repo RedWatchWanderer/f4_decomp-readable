@@ -1,4 +1,5 @@
 // Functions of game/interface/SubtitleManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -26,6 +27,7 @@
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x1412b2ed0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SubtitleManager_lambda_3917b636_operator_call {
@@ -598,31 +600,10 @@ uint64_t SubtitleInfo_ctor_BSPointerHandle(uint64_t self, uint64_t ahSpeaker, ui
 }
 
 // @f4 0x1412b4700  bscore/BSTArray.inl:731
-namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_AddUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_SubtitleInfo_BSTArrayHeapAllocator_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 32);
-}
-}   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1412b47f0  bscore/BSTArray.inl:1478
-void BSTArrayBase_MoveItems(char*, char*, uint32_t, uint32_t, uint32_t, uint32_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BSTArray_SubtitleInfo_BSTArrayHeapAllocator_MoveItems(char* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    char* v1 = *reinterpret_cast<char**>(self);
-    BSTArrayBase_MoveItems((self + 0x10), v1, aiDestIndex, aiSrcIndex, aiCount, 0x20);
-}
+template void BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1412b4820  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Remove {

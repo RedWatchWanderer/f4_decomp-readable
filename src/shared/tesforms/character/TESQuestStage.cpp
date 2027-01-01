@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESQuestStage in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "BSPointerHandle.h"
@@ -31,6 +32,7 @@
 #include "types/TESQuest.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1623,66 +1625,14 @@ void* TESQuestStageItem_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESQuestStageItem_scalar_deleting_dtor
 
 // @f4 0x1405fa680  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<TESQuestStageItem*, BSTArrayHeapAllocator>::Add(TESQuestStageItem* const&);
 
 // @f4 0x1405fa6e0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_AddUninitialized {
-struct TESQuestStageItem;  // TESQuestStageItem
-
-// BSTArray<TESQuestStageItem*, BSTArrayHeapAllocator>
-struct TESQuestStageItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESQuestStageItemPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESQuestStageItem*));
-}
-}   // namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<TESQuestStageItem*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1405fa720  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_Clear {
-struct TESQuestStageItem;  // TESQuestStageItem
-
-// BSTArray<TESQuestStageItem*, BSTArrayHeapAllocator>
-struct TESQuestStageItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESQuestStageItemPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_Clear
+template void BSTArray<TESQuestStageItem*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405fa750  shared/tesforms/world/TESObjectREFR_Events.h:100
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_StageItemFinishedCallback {
@@ -1946,36 +1896,10 @@ bool StageItemFinishedCallback::Load(BSStorage* akStorage)
 }   // namespace ns_StageItemFinishedCallback_Load
 
 // @f4 0x1405fa900  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<TESQuestStageItem*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1405fa930  bscore/BSTArray.inl:1040
-void BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<TESQuestStageItem*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1405fa990  shared/tesforms/character/TESQuestStage.cpp:50
 namespace ns_StageItemFinishedCallback_Save {

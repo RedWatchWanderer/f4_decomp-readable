@@ -1,4 +1,6 @@
 // Functions of game/misc/ActorUtils in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdint.h>
@@ -57,6 +59,7 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/TESObjectARMO_InstanceData.h"
 #include "layout/TESObjectREFR.h"
+#include "BSTArray.inl"
 
 // @f4 0x140ca5280  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorUtils_lambda_3917b636_operator_call {
@@ -5176,23 +5179,11 @@ void* BSTObjectArena_Reserve_ActorValueInfo(BSTObjectArena* q) {
 
 // @f4 0x140caa770  bscore/BSTArray.inl:451
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_EquippedItem_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+struct EquippedItem {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_EquippedItem_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 40);
-}
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_EquippedItem_BSScrapArrayAllocator_SetAllocSize::EquippedItem, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140caa7c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamageType {
@@ -5427,24 +5418,7 @@ bool ArmorRatingVisitorBase::ShouldProcess() const
 }   // namespace ns_ActorUtils_ArmorRatingVisitorBase_ShouldProcess
 
 // @f4 0x140caab00  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_begin {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_BGSKeyword_ptr {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
-};
-
-void* BSTArray_BGSKeyword_BSTArrayHeapAllocator_begin(BSTArray_BGSKeyword_ptr* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_begin
+template BSTArrayIterator<BGSKeyword*> BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140caab20  bscore/BSTArray.inl:286
 
@@ -5467,21 +5441,7 @@ extern "C" uint64_t* BSTArray_EquippedItem_BSScrapArrayAllocator_begin(SourceStr
 }
 
 // @f4 0x140caab40  bscore/BSTArray.inl:308
-namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_end {
-extern "C" uint64_t* BSTArray_BGSKeyword_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_end
+template BSTArrayIterator<BGSKeyword*> BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140caab70  bscore/BSTArray.inl:308
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_end {

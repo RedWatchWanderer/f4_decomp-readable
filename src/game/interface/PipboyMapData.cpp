@@ -1,4 +1,5 @@
 // Functions of game/interface/PipboyMapData in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -60,6 +61,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTScatterTableBase_unsigned_int_BSPointerHandle_TESObjectREFR.h"
 #include "layout/BSTTuple_BGSLocationRefType.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct PlayerUpdateEvent;
@@ -6379,125 +6381,25 @@ void* ScalarDeletingDestructor(PipboyMapData* object, unsigned int flags)
 }   // namespace ns_PipboyMapData_scalar_deleting_dtor
 
 // @f4 0x140c2db80  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BGSActorCellEvent>* const&);
 
 // @f4 0x140c2dbe0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerUpdateEvent>* const&);
 
 // @f4 0x140c2dc40  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_PipboyObject_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+template unsigned int BSTArray<PipboyObject*, BSTArrayHeapAllocator>::Add(PipboyObject*&&);
 
 // @f4 0x140c2dcb0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSActorCellEvent {
-struct BSTEventSinkBGSActorCellEvent;  // BSTEventSink<BGSActorCellEvent>
-
-// BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSActorCellEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBGSActorCellEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSActorCellEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSActorCellEvent
+template unsigned int BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140c2dcf0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_PlayerUpdateEvent {
-struct BSTEventSinkPlayerUpdateEvent;  // BSTEventSink<PlayerUpdateEvent>
-
-// BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkPlayerUpdateEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkPlayerUpdateEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_PlayerUpdateEvent
+template unsigned int BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140c2dd30  bscore/BSTArray.inl:731
-namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_AddUninitialized {
-struct PipboyObject;  // PipboyObject
-
-// BSTArray<PipboyObject*, BSTArrayHeapAllocator>
-struct PipboyObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t PipboyObjectPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(PipboyObject*));
-}
-}   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<PipboyObject*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140c2dd70  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_MapMarkerData {
@@ -6563,25 +6465,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_TESObjectREFR_BSUnty
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSetKeyValuePolicy
 
 // @f4 0x140c2df10  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkPlayerUpdateEvent;  // BSTEventSink<PlayerUpdateEvent>
-
-// BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkPlayerUpdateEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140c2e0a0  bscore/bsscraplist.h:58
 namespace ns_BSTListScrapAllocator_NiPointer_TESObjectREFR_Deallocate {
@@ -7124,36 +7008,10 @@ void BSTGlobalEvent_EventSourcePlayerUpdateEventSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_PlayerUpdateEvent
 
 // @f4 0x140c2ea60  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkBGSActorCellEvent;  // BSTEventSink<BGSActorCellEvent>
-
-// BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSActorCellEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSActorCellEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSActorCellEvent*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140c2ea90  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkPlayerUpdateEvent;  // BSTEventSink<PlayerUpdateEvent>
-
-// BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPlayerUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPlayerUpdateEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPlayerUpdateEvent*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140c2eac0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_PipboyMapData {
@@ -7889,38 +7747,10 @@ Iterator* BSTScatterTableBase_RemoveAtImpl_TESObjectREFR_PipboyObject(BSTScatter
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_TESObjectREFR_PipboyObject
 
 // @f4 0x140c2f510  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_RemoveFast
+template void BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140c2f570  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PlayerUpdateEvent_BSTArrayHeapAllocator_RemoveFast
+template void BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140c2f620  game/interface/PipboyPrimitiveValue.h:159
 namespace ns_PipboyPrimitiveValue_SerialiseString {

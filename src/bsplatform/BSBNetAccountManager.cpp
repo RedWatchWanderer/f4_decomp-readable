@@ -1,4 +1,6 @@
 // Functions of bsplatform/BSBNetAccountManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -36,6 +38,7 @@
 #include "shared/BSStringT.h"
 #include "enums/BSPlatform.h"
 #include "enums/bnet_LoggerSeverity.h"
+#include "BSTArray.inl"
 
 // @f4 0x1425b3760  bsplatform/BSBNetAccountManager.cpp:628
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -14479,24 +14482,12 @@ Item* Allocator::std_allocator_allocate_Bind_BSBNetAccountManager(size_t _Count)
 
 // @f4 0x1425c25a0  bscore/BSTArray.inl:276
 namespace ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_begin {
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSPlatform_BSEntitlement {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
+struct BSEntitlement {
+    uint64_t f[6];   // size 0x30
 };
-
-void* BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_begin(BSTArray_BSPlatform_BSEntitlement* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
 }   // namespace ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_begin
+// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
+template BSTArrayConstIterator<ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_begin::BSEntitlement> BSTArray<ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_begin::BSEntitlement, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x1425c25c0  VC/vector:986
 namespace ns_std_vector_begin_Entitlements {

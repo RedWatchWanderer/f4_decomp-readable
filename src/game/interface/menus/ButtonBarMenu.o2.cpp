@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/ButtonBarMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -14,6 +15,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "layout/BSTOptional_SaveLoadMessageStringData.h"
 #include "layout/std_unique_ptr_ButtonHintDataVector.h"
+#include "BSTArray.inl"
 
 // @f4 0x140b07020  bsmenu/components/BSGFxFunctionHandler.h:88
 namespace ns_BSTFunction_ButtonHintDataWithClone_ctor {
@@ -797,45 +799,13 @@ ButtonHintDataWithClone* ButtonHintDataWithClone_scalar_deleting_dtor(ButtonHint
 }   // namespace ns_ButtonHintDataWithClone_scalar_deleting_dtor
 
 // @f4 0x140b07f70  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ButtonBarMenuUpdateEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_ButtonBarMenuUpdateEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ButtonBarMenuUpdateEvent_BSTArrayHeapAllocator_Add
+class ButtonBarMenuUpdateEvent;
+template unsigned int BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ButtonBarMenuUpdateEvent>* const&);
 
 // @f4 0x140b07fd0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ButtonBarMenuUpdateEvent {
-struct BSTEventSinkButtonBarMenuUpdateEvent;  // BSTEventSink<ButtonBarMenuUpdateEvent>
-
-// BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkButtonBarMenuUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkButtonBarMenuUpdateEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkButtonBarMenuUpdateEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_ButtonBarMenuUpdateEvent
+class ButtonBarMenuUpdateEvent;
+template unsigned int BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140b08010  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ButtonHintDataWithClone {
@@ -900,25 +870,8 @@ bool IMenu_CheckFlags(UnkMaskHolder* holder, uint32_t auiFlags)
 }
 
 // @f4 0x140b08080  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_ButtonBarMenuUpdateEvent {
-struct BSTEventSinkButtonBarMenuUpdateEvent;  // BSTEventSink<ButtonBarMenuUpdateEvent>
-
-// BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkButtonBarMenuUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkButtonBarMenuUpdateEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_ButtonBarMenuUpdateEvent
+class ButtonBarMenuUpdateEvent;
+template void BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140b080b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ButtonHintDataWithClone {
@@ -1076,20 +1029,8 @@ void BSTGlobalEvent_EventSourceButtonBarMenuUpdateEventSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_ButtonBarMenuUpdateEvent
 
 // @f4 0x140b08420  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_ButtonBarMenuUpdateEvent {
-struct BSTEventSinkButtonBarMenuUpdateEvent;  // BSTEventSink<ButtonBarMenuUpdateEvent>
-
-// BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkButtonBarMenuUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkButtonBarMenuUpdateEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkButtonBarMenuUpdateEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_ButtonBarMenuUpdateEvent
+class ButtonBarMenuUpdateEvent;
+template void BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140b08450  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_SaveLoadMessageStringEvent_Notify {
@@ -1587,21 +1528,8 @@ void BSTEventSource_SaveLoadMessageStringEvent_RegisterSink(BSTEventSource_SaveL
 }   // namespace ns_BSTEventSource_SaveLoadMessageStringEvent_RegisterSink
 
 // @f4 0x140b08f80  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_ButtonBarMenuUpdateEvent {
-void BSTArray_RemoveFast_ButtonBarMenuUpdateEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_ButtonBarMenuUpdateEvent
+class ButtonBarMenuUpdateEvent;
+template void BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140b09010  Scaleform/src/gfx/gfx_player.h:944
 namespace ns_Scaleform_GFx_Value_SetUndefined {

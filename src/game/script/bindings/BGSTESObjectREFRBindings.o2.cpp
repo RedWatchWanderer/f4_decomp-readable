@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSTESObjectREFRBindings in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -27,6 +28,7 @@
 #include "types/GameScript_DelayFunctor.h"
 #include "TESForm.h"
 #include "layout/BSTSmartPointer_IVirtualMachine.h"
+#include "BSTArray.inl"
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -12277,36 +12279,7 @@ void* GameScript_WaitForResourceRecalcFunctor_scalar_deleting_dtor(WaitForResour
 }   // namespace ns_GameScript_WaitForResourceRecalcFunctor_scalar_deleting_dtor
 
 // @f4 0x1414325b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BGSLocationRefType_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<BGSLocationRefType*, BSScrapArrayAllocator>::Add(BGSLocationRefType* const&);
 
 // @f4 0x141432610  bscore/BSTArray.inl:602
 namespace ns_BSTArray_GameScript_AnimCallbackMgr_AnimEvent_BSTArrayHeapAllocator_Add_BGSTESObjectREFRBindings {
@@ -12396,42 +12369,10 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_GameScript_Fade
 }   // namespace ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_Add_BGSTESObjectREFRBindings_2
 
 // @f4 0x141432750  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_AddUninitialized {
-struct BGSLocationRefType;  // BGSLocationRefType
-class ScrapHeap;
-
-// BSTArray<BGSLocationRefType*, BSScrapArrayAllocator>
-struct BGSLocationRefTypePtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSLocationRefTypePtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSLocationRefType*));
-}
-}   // namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BGSLocationRefType*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141432790  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSComponent_BSScrapArrayAllocator_AddUninitialized {
-struct BGSComponent;  // BGSComponent
-class ScrapHeap;
-
-// BSTArray<BGSComponent*, BSScrapArrayAllocator>
-struct BGSComponentPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSComponentPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSComponent*));
-}
-}   // namespace ns_BSTArray_BGSComponent_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BGSComponent const*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1414327d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_AddUninitialized {

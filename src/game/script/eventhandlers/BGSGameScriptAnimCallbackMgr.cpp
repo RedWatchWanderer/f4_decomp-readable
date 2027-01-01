@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptAnimCallbackMgr in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -54,6 +55,7 @@
 #include "layout/BSTSmartPointer_AnimationEventCallback.h"
 #include "layout/BSTSmartPointer_CallbackList.h"
 #include "layout/BSTSmartPointer_Object.h"
+#include "BSTArray.inl"
 
 // @f4 0x1412c8d80  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:274
 namespace ns_GameScript_Internal_LatentAnimationCallback_Load {
@@ -6745,21 +6747,11 @@ uint32_t BSTObjectArena_Add_GameScript(BSTObjectArena* self, BSTSmartPointer_Gam
 
 // @f4 0x1412d19f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AnimCallbackMgr {
-struct GameScript_AnimCallbackMgr_AnimEvent;  // GameScript::AnimCallbackMgr::AnimEvent
-
-// BSTArray<GameScript::AnimCallbackMgr::AnimEvent, BSTArrayHeapAllocator>
-struct GameScript_AnimCallbackMgr_AnimEventArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct AnimEvent {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t GameScript_AnimCallbackMgr_AnimEventArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(GameScript::AnimCallbackMgr::AnimEvent) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_AnimCallbackMgr
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_AnimCallbackMgr::AnimEvent, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1412d1a30  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_LatentAnimationCallback {

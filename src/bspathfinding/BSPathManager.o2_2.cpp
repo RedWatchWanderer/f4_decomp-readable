@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -18,6 +19,7 @@
 #include "types/BSPathingRequest.h"
 #include "types/BSPathingSolution.h"
 #include "types/PathingTaskData.h"
+#include "BSTArray.inl"
 
 // @f4 0x1424aa230
 namespace ns_BSTCommonStaticMessageQueue_scalar_deleting_dtor_NiPointer {
@@ -326,46 +328,10 @@ void* PathingTaskData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_PathingTaskData_scalar_deleting_dtor
 
 // @f4 0x1424aa660  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSRayCastPath_BSTArrayHeapAllocator_Add {
-struct BSRayCastPath;  // BSRayCastPath
-
-// BSTArray<BSRayCastPath*, BSTArrayHeapAllocator>
-struct BSRayCastPathPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSRayCastPath* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSRayCastPathPtrArray::Add(BSRayCastPath* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSRayCastPath*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSRayCastPath**>(data)[iindex]) BSRayCastPath*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSRayCastPath_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSRayCastPath*, BSTArrayHeapAllocator>::Add(BSRayCastPath* const&);
 
 // @f4 0x1424aa6c0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSRayCastPathRequest_BSTArrayHeapAllocator_Add {
-struct BSRayCastPathRequest;  // BSRayCastPathRequest
-
-// BSTArray<BSRayCastPathRequest*, BSTArrayHeapAllocator>
-struct BSRayCastPathRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSRayCastPathRequest* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSRayCastPathRequestPtrArray::Add(BSRayCastPathRequest* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSRayCastPathRequest*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSRayCastPathRequest**>(data)[iindex]) BSRayCastPathRequest*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSRayCastPathRequest_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSRayCastPathRequest*, BSTArrayHeapAllocator>::Add(BSRayCastPathRequest* const&);
 
 // @f4 0x1424aa720  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add {
@@ -620,40 +586,10 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0
 }
 
 // @f4 0x1424aa9d0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSRayCastPath_BSTArrayHeapAllocator_AddUninitialized {
-struct BSRayCastPath;  // BSRayCastPath
-
-// BSTArray<BSRayCastPath*, BSTArrayHeapAllocator>
-struct BSRayCastPathPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSRayCastPathPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSRayCastPath*));
-}
-}   // namespace ns_BSTArray_BSRayCastPath_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSRayCastPath*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1424aaa10  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSRayCastPathRequest_BSTArrayHeapAllocator_AddUninitialized {
-struct BSRayCastPathRequest;  // BSRayCastPathRequest
-
-// BSTArray<BSRayCastPathRequest*, BSTArrayHeapAllocator>
-struct BSRayCastPathRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSRayCastPathRequestPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSRayCastPathRequest*));
-}
-}   // namespace ns_BSTArray_BSRayCastPathRequest_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSRayCastPathRequest*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1424aaa50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSActorPathingMessage {
@@ -684,40 +620,19 @@ uint32_t Array::BSTArray_AddUninitialized_BSActorPathingMessage()
 
 // @f4 0x1424aaa90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_AddUninitialized {
-struct BSPathingNode;  // BSPathingNode
-class ScrapHeap;
-
-// BSTArray<BSPathingNode, BSScrapArrayAllocator>
-struct BSPathingNodeArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSPathingNode {
+    uint64_t f[9];   // size 0x48
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathingNodeArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 72  /* sizeof(BSPathingNode) */);
-}
 }   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_AddUninitialized::BSPathingNode, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1424aaad0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_AddUninitialized {
-struct PathManagerMessage;  // PathManagerMessage
-
-// BSTArray<PathManagerMessage, BSTArrayHeapAllocator>
-struct PathManagerMessageArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct PathManagerMessage {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t PathManagerMessageArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(PathManagerMessage) */);
-}
 }   // namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_AddUninitialized::PathManagerMessage, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1424aab20  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_PathingTaskData {
@@ -846,46 +761,10 @@ unsigned char BSPathManager::CheckUpdateTime()
 }
 
 // @f4 0x1424aace0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSRayCastPath_BSTArrayHeapAllocator_Clear {
-struct BSRayCastPath;  // BSRayCastPath
-
-// BSTArray<BSRayCastPath*, BSTArrayHeapAllocator>
-struct BSRayCastPathPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSRayCastPathPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSRayCastPath_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSRayCastPath*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1424aad10  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSRayCastPathRequest_BSTArrayHeapAllocator_Clear {
-struct BSRayCastPathRequest;  // BSRayCastPathRequest
-
-// BSTArray<BSRayCastPathRequest*, BSTArrayHeapAllocator>
-struct BSRayCastPathRequestPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSRayCastPathRequestPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSRayCastPathRequest_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSRayCastPathRequest*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1424aad40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Clear {

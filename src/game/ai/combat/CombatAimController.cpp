@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatAimController in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -58,6 +59,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x140fef050  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAimController_lambda_3917b636_operator_call {
@@ -7576,25 +7578,8 @@ void* CombatProjectileDebugData_ProjectileData_scalar_deleting_dtor(ProjectileDa
 }   // namespace ns_CombatProjectileDebugData_ProjectileData_scalar_deleting_dtor
 
 // @f4 0x140ff8b20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_CombatProjectileDebugData {
-struct CombatProjectileDebugData_ProjectileData;  // CombatProjectileDebugData::ProjectileData
-
-// BSTArray<CombatProjectileDebugData::ProjectileData*, BSTArrayHeapAllocator>
-struct CombatProjectileDebugData_ProjectileDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatProjectileDebugData_ProjectileDataPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_CombatProjectileDebugData
+namespace ns_BSTArray_Clear_CombatProjectileDebugData { struct ProjectileData; }   // CombatProjectileDebugData::ProjectileData
+template void BSTArray<ns_BSTArray_Clear_CombatProjectileDebugData::ProjectileData*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140ff8b50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_Clear {
@@ -8775,39 +8760,8 @@ void BGSSaveGameBuffer::SaveData(const NiPoint2* apData, unsigned int auiSize, u
 }
 
 // @f4 0x140ff9380  bscore/BSTArray.inl:380
-namespace ns_BSTArray_SetSize_CombatProjectileDebugData {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_SetSize_CombatProjectileDebugData(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_SetSize_CombatProjectileDebugData
+namespace ns_BSTArray_SetSize_CombatProjectileDebugData { struct ProjectileData; }   // CombatProjectileDebugData::ProjectileData
+template bool BSTArray<ns_BSTArray_SetSize_CombatProjectileDebugData::ProjectileData*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140ff9410  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_SetSize {

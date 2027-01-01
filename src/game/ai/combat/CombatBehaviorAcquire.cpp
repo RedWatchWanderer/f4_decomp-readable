@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorAcquire in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -98,6 +99,7 @@
 #include "layout/NiPointer_CombatPath.h"
 #include "layout/OBJ_REFR.h"
 #include "layout/TESObjectREFR.h"
+#include "BSTArray.inl"
 
 // @f4 0x1410cc4e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorAcquire_lambda_3917b636_operator_call {
@@ -6888,37 +6890,7 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>* n
 }
 
 // @f4 0x1410d71a0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_float_BSScrapArrayAllocator_Add_CombatBehaviorAcquire {
-// The same machine code as BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,BSScrapArrayAllocator>::Add(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>&) (0x14023eec0); the declarations below are named after that copy's types.
-
-// BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215 {
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215(const BSPointerHandleTESObjectREFRBSUntypedPointerHandle215& other)
-    {
-        value0 = other.value0;
-    }
-
-    uint32_t value0;
-};
-class ScrapHeap;
-
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSScrapArrayAllocator>
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t BSTArray_float_BSScrapArrayAllocator_Add_CombatBehaviorAcquire(const BSPointerHandleTESObjectREFRBSUntypedPointerHandle215& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap::BSTArray_float_BSScrapArrayAllocator_Add_CombatBehaviorAcquire(const BSPointerHandleTESObjectREFRBSUntypedPointerHandle215& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSPointerHandleTESObjectREFRBSUntypedPointerHandle215*>(data)[iindex]) BSPointerHandleTESObjectREFRBSUntypedPointerHandle215(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_float_BSScrapArrayAllocator_Add_CombatBehaviorAcquire
+template unsigned int BSTArray<float, BSScrapArrayAllocator>::Add(const float&);
 
 // @f4 0x1410d7200  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator {
@@ -6941,21 +6913,11 @@ uint32_t BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215FloatArray
 
 // @f4 0x1410d7240  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CombatBehaviorFindObject {
-struct CombatBehaviorFindObject_ObjectData;  // CombatBehaviorFindObject::ObjectData
-
-// BSTArray<CombatBehaviorFindObject::ObjectData, BSTArrayHeapAllocator>
-struct CombatBehaviorFindObject_ObjectDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ObjectData {
+    uint64_t f[13];   // size 0x68
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatBehaviorFindObject_ObjectDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 104  /* sizeof(CombatBehaviorFindObject::ObjectData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_CombatBehaviorFindObject
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CombatBehaviorFindObject::ObjectData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1410d7290  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator {
@@ -8234,27 +8196,19 @@ char* GetThreadScopedEntryAddress()
 
 // @f4 0x1410d8440  bscore/BSTArray.inl:519
 namespace ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_GetFirst {
-struct BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator {
-    uint64_t pScrapHeap;
-    void* pBuffer;
+struct EntryPoint {
+    uint64_t f[6];   // size 0x30
 };
-
-void* BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_GetFirst(BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator* self) {
-    return self->pBuffer;
-}
 }   // namespace ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_GetFirst
+template ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_GetFirst::EntryPoint& BSTArray<ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_GetFirst::EntryPoint, BSScrapArrayAllocator>::GetFirst();
 
 // @f4 0x1410d8450  bscore/BSTArray.inl:519
 namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_GetFirst {
-struct BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator {
-    uint64_t pScrapHeap;
-    void* pBuffer;
+struct MarkerData {
+    uint64_t f[5];   // size 0x28
 };
-
-void* BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_GetFirst(BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator* self) {
-    return self->pBuffer;
-}
 }   // namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_GetFirst
+template ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_GetFirst::MarkerData& BSTArray<ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_GetFirst::MarkerData, BSScrapArrayAllocator>::GetFirst();
 
 // @f4 0x1410d8460  bscore/BSTArray.inl:519
 __int64 BSTArray_GetFirst_CombatBehaviorFindObject(const __int64* value)

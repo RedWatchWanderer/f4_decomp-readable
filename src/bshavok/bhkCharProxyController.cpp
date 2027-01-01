@@ -1,4 +1,5 @@
 // Functions of bshavok/bhkCharProxyController in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
@@ -29,6 +30,7 @@
 #include "layout/hkRefPtr_hkReferencedObject.h"
 #include "layout/hknpBSWorld.h"
 #include "layout/hknpCharacterProxyCinfo.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0> class BSTEventSink;
@@ -3326,25 +3328,8 @@ void* hknpCharacterProxyListener::hknpCharacterProxyListener_scalar_deleting_dto
 }   // namespace ns_hknpCharacterProxyListener_scalar_deleting_dtor
 
 // @f4 0x141dc73e0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_bhkNonSupportContactEvent {
-struct BSTEventSinkBhkNonSupportContactEvent;  // BSTEventSink<bhkNonSupportContactEvent>
-
-// BSTArray<BSTEventSink<bhkNonSupportContactEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBhkNonSupportContactEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkBhkNonSupportContactEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBhkNonSupportContactEventPtrArray::Add(BSTEventSinkBhkNonSupportContactEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBhkNonSupportContactEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBhkNonSupportContactEvent**>(data)[iindex]) BSTEventSinkBhkNonSupportContactEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_bhkNonSupportContactEvent
+template<class T0> class BSTEventSink;
+template unsigned int BSTArray<BSTEventSink<bhkNonSupportContactEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<bhkNonSupportContactEvent>* const&);
 
 // @f4 0x141dc7440  bscore/BSTArray.inl:584
 namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Add {
@@ -3389,35 +3374,7 @@ uint32_t BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Add(Smal
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Add
 
 // @f4 0x141dc74c0  bscore/BSTArray.inl:602
-namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator
-{
-    BSTArrayBase count;
-};
-
-// Appends a pointer and hands back its index.
-uint32_t BSTArray_hknpBody_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& amValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->count.AddUninitialized(allocator, available, sizeof(amValue));
-    new (array->elements + iindex) void*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<hknpBody const*, BSScrapArrayAllocator>::Add(const hknpBody*&&);
 
 // @f4 0x141dc7520  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_AddDynamicBodyContactCmd {
@@ -3613,22 +3570,8 @@ template uint32_t BSTArray<bhkCharProxyManager::TriggerVolumeEventCmd, BSTAligne
 }   // namespace ns_BSTArray_Add_TriggerVolumeEventCmd
 
 // @f4 0x141dc7730  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_bhkNonSupportContactEvent {
-struct BSTEventSinkBhkNonSupportContactEvent;  // BSTEventSink<bhkNonSupportContactEvent>
-
-// BSTArray<BSTEventSink<bhkNonSupportContactEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBhkNonSupportContactEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBhkNonSupportContactEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBhkNonSupportContactEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_bhkNonSupportContactEvent
+template<class T0> class BSTEventSink;
+template unsigned int BSTArray<BSTEventSink<bhkNonSupportContactEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141dc7770  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_bhkCharProxyController {
@@ -3663,23 +3606,7 @@ uint32_t BhkCharProxyControllerPtrArraySmall160::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_bhkCharProxyController
 
 // @f4 0x141dc77b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_AddUninitialized {
-struct HknpBody;  // hknpBody
-class ScrapHeap;
-
-// BSTArray<hknpBody*, BSScrapArrayAllocator>
-struct HknpBodyPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HknpBodyPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(HknpBody*));
-}
-}   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<hknpBody const*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141dc77f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AddDynamicBodyContactCmd {
@@ -4084,20 +4011,8 @@ hkVector4f* bhkCharacterProxy::GethkPosition()
 }   // namespace ns_bhkCharacterProxy_GethkPosition
 
 // @f4 0x141dc7d00  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_bhkNonSupportContactEvent {
-struct BSTEventSinkBhkNonSupportContactEvent;  // BSTEventSink<bhkNonSupportContactEvent>
-
-// BSTArray<BSTEventSink<bhkNonSupportContactEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBhkNonSupportContactEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBhkNonSupportContactEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBhkNonSupportContactEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_bhkNonSupportContactEvent
+template<class T0> class BSTEventSink;
+template void BSTArray<BSTEventSink<bhkNonSupportContactEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141dc7d30  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_MoveItems {
@@ -4486,21 +4401,8 @@ void BSTEventSource_bhkNonSupportContactEvent_RegisterSink(BSTEventSource_bhkNon
 }   // namespace ns_BSTEventSource_bhkNonSupportContactEvent_RegisterSink
 
 // @f4 0x141dc8640  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_bhkNonSupportContactEvent {
-void BSTArray_RemoveFast_bhkNonSupportContactEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_bhkNonSupportContactEvent
+template<class T0> class BSTEventSink;
+template void BSTArray<BSTEventSink<bhkNonSupportContactEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141dc86a0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_bhkCharProxyController {
@@ -4532,26 +4434,7 @@ void SmallArray::BSTArray_RemoveFast_bhkCharProxyController(uint32_t aiIndex, ui
 }   // namespace ns_BSTArray_RemoveFast_bhkCharProxyController
 
 // @f4 0x141dc8710  bscore/BSTArray.inl:451
-namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_SetAllocSize {
-struct HknpBody;  // hknpBody
-class ScrapHeap;
-
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<hknpBody*, BSScrapArrayAllocator>
-struct HknpBodyPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void HknpBodyPtrArrayScrap::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, sizeof(HknpBody*));
-}
-}   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<hknpBody const*, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x141dc8770  bshavok/bhkCharacterProxy.h:240
 namespace ns_bhkCharacterProxy_SetPosition {

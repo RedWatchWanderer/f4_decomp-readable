@@ -1,4 +1,6 @@
 // Functions of bsplatform/BSBNetAccountInfo in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -11,6 +13,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include "havok_base.h"
+#include "BSTArray.inl"
 
 // @f4 0x14256bd40  bsplatform/BSBNetAccountInfo.cpp:33
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -291,45 +294,10 @@ bool Array::BSTArray_int_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize
 
 // @f4 0x14256c1d0  bscore/BSTArray.inl:276
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct Source {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_int_BSTArrayHeapAllocator_begin(Source* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
+template BSTArrayConstIterator<int> BSTArray<int, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x14256c1f0  bscore/BSTArray.inl:297
-struct SourceStruct {
-    uint64_t pBuffer;
-    uint64_t unk08;
-    uint32_t iSize;
-    uint32_t unk14;
-};
-
-extern "C" uint64_t* BSTArray_int_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    if (self->iSize == 0) {
-        *dest = 0;
-    } else {
-
-        uint32_t count = self->iSize;
-        uintptr_t* base = (uintptr_t*)self;
-        uintptr_t first_element = base[0];
-
-        *dest = (uint64_t)(first_element + (uint64_t)count * 4);
-    }
-
-    return dest;
-}
+template BSTArrayConstIterator<int> BSTArray<int, BSTArrayHeapAllocator>::end() const;
 
 // @f4 0x142b40be0  bscore/bscoremath.h:46
 extern float DEG_1_BSBNetAccountInfo;

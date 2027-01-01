@@ -1,4 +1,5 @@
 // Functions of game/interface/BSIdleInputWatcher in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <windows.h>
 #include "BSTArray.h"
@@ -15,6 +16,7 @@
 #include "types/MenuOpenCloseEvent.h"
 #include "enums/INPUT_DEVICE.h"
 #include "enums/BSEventNotifyControl.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct IdleInputEvent;
@@ -518,78 +520,17 @@ BSIdleInputWatcher* BSIdleInputWatcher_ScalarDeletingDestructor(BSIdleInputWatch
 }   // namespace ns_BSIdleInputWatcher_scalar_deleting_dtor
 
 // @f4 0x1409e67e0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<IdleInputEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<IdleInputEvent>* const&);
 
 // @f4 0x1409e6840  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_IdleInputEvent {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_IdleInputEvent(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_IdleInputEvent
+template unsigned int BSTArray<BSTEventSink<IdleInputEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1409e6880  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkIdleInputEvent;  // BSTEventSink<IdleInputEvent>
-
-// BSTArray<BSTEventSink<IdleInputEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkIdleInputEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkIdleInputEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<IdleInputEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1409e68e0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_MoveItems {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
-// destIndex inside the block.
-void BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_MoveItems(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTEventSink<IdleInputEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1409e6910  bscore/bstevent.h:207
 namespace ns_BSTEventSource_IdleInputEvent_Notify {
@@ -734,16 +675,4 @@ void BSTEventSource_IdleInputEvent::BSTEventSource_IdleInputEvent_Notify(const U
 }   // namespace ns_BSTEventSource_IdleInputEvent_Notify
 
 // @f4 0x1409e6c50  bscore/BSTArray.inl:1146
-void BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<BSTEventSink<IdleInputEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);

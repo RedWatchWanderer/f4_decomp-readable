@@ -1,4 +1,5 @@
 // Functions of bsanimation/BSUniqueBehaviorServer in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <atomic>
@@ -35,6 +36,7 @@
 #include "enums/ProcessResult.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSTLocklessQueue_PtrMultiProdCons_hkbBehaviorGraph.h"
+#include "BSTArray.inl"
 
 // @f4 0x141717820  bsanimation/BSUniqueBehaviorServer.cpp:159
 namespace ns_UniqueBehaviorServer_InitSDM {
@@ -2251,23 +2253,8 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BS
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSTSmartPointerHavokRefCount
 
 // @f4 0x141719940  bscore/BSTArray.inl:731
-namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_AddUninitialized {
-
 // An array of 8-byte items grown on demand; the element count lives in its base.
-class ItemArray : public BSScrapArrayAllocator
-{
-public:
-    BSTArrayBase base;  // 0x18
-};
-
-// Adds one uninitialised element and returns its index.
-uint32_t BSTArray_LoadedBehavior_BSScrapArrayAllocator_AddUninitialized(ItemArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->base.AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<LoadedBehavior, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141719980  bscore/bstlocklessqueue.h:358
 namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTSmartPointerHavokRefCount {
@@ -3495,25 +3482,7 @@ void BSTSingletonSDMBase_InitSDM_UniqueBehaviorServerHelper(void)
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_UniqueBehaviorServerHelper
 
 // @f4 0x14171ab80  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_LoadedBehavior_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_LoadedBehavior_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<LoadedBehavior, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14171ac00  bssystem/IDeferredDeleter.h:595
 namespace ns_CleanupQueue_ItemCount_BehaviorGraphQueuePolicy {

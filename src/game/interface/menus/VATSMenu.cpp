@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/VATSMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <string.h>
@@ -96,6 +97,7 @@
 #include "layout/hkRefPtr_hknpBSWorld.h"
 #include "layout/hknpBSWorld.h"
 #include "layout/hknpBodyManager.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -10611,21 +10613,11 @@ uint32_t VATSMenuPrivate_ActionInfoArraySmall168::AddUninitialized()
 
 // @f4 0x140be5ba0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PotentialVATSTarget {
-struct VATSMenuPrivate_PotentialVATSTarget;  // VATSMenuPrivate::PotentialVATSTarget
-
-// BSTArray<VATSMenuPrivate::PotentialVATSTarget, BSTArrayHeapAllocator>
-struct VATSMenuPrivate_PotentialVATSTargetArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct PotentialVATSTarget {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t VATSMenuPrivate_PotentialVATSTargetArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(VATSMenuPrivate::PotentialVATSTarget) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_PotentialVATSTarget
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_PotentialVATSTarget::PotentialVATSTarget, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140be5be0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_3_2944 {
@@ -11054,24 +11046,11 @@ void BSTArray_VATSMenuPrivate_PotentialVATSTarget_BSTArrayHeapAllocator_Clear(En
 
 // @f4 0x140be60a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_VATSMenuPrivate_TargetHeading_BSTArrayHeapAllocator_Clear {
-struct VATSMenuPrivate_TargetHeading;  // VATSMenuPrivate::TargetHeading
-
-// BSTArray<VATSMenuPrivate::TargetHeading, BSTArrayHeapAllocator>
-struct VATSMenuPrivate_TargetHeadingArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct TargetHeading {
+    uint64_t f[1];   // size 0x8
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void VATSMenuPrivate_TargetHeadingArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_VATSMenuPrivate_TargetHeading_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_VATSMenuPrivate_TargetHeading_BSTArrayHeapAllocator_Clear::TargetHeading, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140be60d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ActionInfo {
@@ -13435,23 +13414,11 @@ void BSTArray_RemoveLast_BSTSmallArray(BSTArray* apThis)
 
 // @f4 0x140be86c0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_VATSMenuPrivate {
-struct VATSMenuPrivate_PotentialVATSTarget;  // VATSMenuPrivate::PotentialVATSTarget
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<VATSMenuPrivate::PotentialVATSTarget, BSTArrayHeapAllocator>
-struct VATSMenuPrivate_PotentialVATSTargetArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct PotentialVATSTarget {
+    uint64_t f[4];   // size 0x20
 };
-
-// Grows or shrinks the block to room for newSize items.
-void VATSMenuPrivate_PotentialVATSTargetArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 32  /* sizeof(VATSMenuPrivate::PotentialVATSTarget) */);
-}
 }   // namespace ns_BSTArray_SetAllocSize_VATSMenuPrivate
+template bool BSTArray<ns_BSTArray_SetAllocSize_VATSMenuPrivate::PotentialVATSTarget, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140be8810  bscore/BSTArray.inl:380
 namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_SetSize {

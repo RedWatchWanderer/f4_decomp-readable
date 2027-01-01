@@ -1,4 +1,5 @@
 // Functions of shared/events/BGSStoryEventManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -26,6 +27,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
+#include "BSTArray.inl"
 
 // @f4 0x1407ecf10  shared/events/BGSStoryEventManager.cpp:34
 namespace ns_BGSRegisteredStoryEvent_ctor_char {
@@ -1209,25 +1211,7 @@ void BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear(BSTArray_BGSRe
 }   // namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1407ee0d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Clear {
-struct BGSStoryEvent;  // BGSStoryEvent
-
-// BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>
-struct BGSStoryEventArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSStoryEventArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1407ee100  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ConstructDefaultItems {

@@ -1,4 +1,5 @@
 // Functions of game/audio/TESAudio in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -21,6 +22,7 @@
 #include "shared/ScatterEntry.h"
 #include "BSTSingletonImplicit.h"
 #include "BSSoundHandle.h"
+#include "BSTArray.inl"
 
 // @f4 0x140c9e080  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_TESAudio_RepeaterData_Release {
@@ -614,21 +616,8 @@ bool BSTSetBase_RemoveElement_TESAudio(UnkOwner* a_this, const uint32_t* arElem)
 }   // namespace ns_BSTSetBase_RemoveElement_TESAudio
 
 // @f4 0x140c9e710  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_MenuModeCounterChangedEvent {
-void BSTArray_RemoveFast_MenuModeCounterChangedEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_MenuModeCounterChangedEvent
+class MenuModeCounterChangedEvent;
+template void BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140c9e770  bscore/BSTArray.inl:1121
 // addr: 0x140fdee10

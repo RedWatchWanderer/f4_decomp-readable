@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/BGSShaderParticleGeometryData in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -19,6 +20,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "types/BGSShaderParticleGeometryData.h"
 #include "layout/BSParticleShaderCubeEmitter.h"
+#include "BSTArray.inl"
 
 // @f4 0x14038e7e0  shared/tesforms/world/BGSShaderParticleGeometryData.cpp:31
 namespace ns_BGSShaderParticleGeometryData_ctor {
@@ -1276,130 +1278,27 @@ void* BSParticleShaderSnowEmitter_scalar_deleting_dtor(void* object, uint32_t fl
 }
 
 // @f4 0x1403906a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSEffectShaderPropertyColorController {
-struct BSEffectShaderPropertyColorController;  // BSEffectShaderPropertyColorController
-
-// BSTArray<BSEffectShaderPropertyColorController*, BSTArrayHeapAllocator>
-struct BSEffectShaderPropertyColorControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSEffectShaderPropertyColorControllerPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSEffectShaderPropertyColorController
+class BSEffectShaderPropertyColorController;
+template void BSTArray<BSEffectShaderPropertyColorController*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1403906d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSEffectShaderPropertyFloatController {
-struct BSEffectShaderPropertyFloatController;  // BSEffectShaderPropertyFloatController
-
-// BSTArray<BSEffectShaderPropertyFloatController*, BSTArrayHeapAllocator>
-struct BSEffectShaderPropertyFloatControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSEffectShaderPropertyFloatControllerPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSEffectShaderPropertyFloatController
+class BSEffectShaderPropertyFloatController;
+template void BSTArray<BSEffectShaderPropertyFloatController*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140390700  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSLightingShaderPropertyColorController {
-struct BSLightingShaderPropertyColorController;  // BSLightingShaderPropertyColorController
-
-// BSTArray<BSLightingShaderPropertyColorController*, BSTArrayHeapAllocator>
-struct BSLightingShaderPropertyColorControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSLightingShaderPropertyColorControllerPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSLightingShaderPropertyColorController
+class BSLightingShaderPropertyColorController;
+template void BSTArray<BSLightingShaderPropertyColorController*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140390730  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSLightingShaderPropertyFloatController {
-struct BSLightingShaderPropertyFloatController;  // BSLightingShaderPropertyFloatController
-
-// BSTArray<BSLightingShaderPropertyFloatController*, BSTArrayHeapAllocator>
-struct BSLightingShaderPropertyFloatControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSLightingShaderPropertyFloatControllerPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSLightingShaderPropertyFloatController
+class BSLightingShaderPropertyFloatController;
+template void BSTArray<BSLightingShaderPropertyFloatController*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140390760  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSLightingShaderPropertyUShortController {
-struct BSLightingShaderPropertyUShortController;  // BSLightingShaderPropertyUShortController
-
-// BSTArray<BSLightingShaderPropertyUShortController*, BSTArrayHeapAllocator>
-struct BSLightingShaderPropertyUShortControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSLightingShaderPropertyUShortControllerPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSLightingShaderPropertyUShortController
+class BSLightingShaderPropertyUShortController;
+template void BSTArray<BSLightingShaderPropertyUShortController*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140390790  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_Clear {
-struct SETTING_VALUE;  // SETTING_VALUE
-
-// BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>
-struct SETTING_VALUEArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void SETTING_VALUEArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_Clear
+template void BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1403907d0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSShaderParticleGeometryData_59_Create {
@@ -1807,39 +1706,7 @@ void BSParticleShaderCubeEmitter_SetRotationVelocity(layout::BSParticleShaderCub
 }
 
 // @f4 0x140390b50  bscore/BSTArray.inl:380
-namespace ns_BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1429cb0d0  shared/tesforms/world/BGSShaderParticleGeometryData.cpp:26
 extern void* sShaderPGFactory;

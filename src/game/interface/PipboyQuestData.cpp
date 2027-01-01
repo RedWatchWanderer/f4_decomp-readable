@@ -1,4 +1,5 @@
 // Functions of game/interface/PipboyQuestData in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
@@ -39,6 +40,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTScatterTableBase_BSTTuple_TESQuest_BSTArray_BGSInstancedQuestObjective.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0, class T1> struct BSTTuple;
@@ -2209,39 +2212,7 @@ void* PipboyQuestData_scalar_deleting_dtor(PipboyQuestData* apArg1, int apArg2)
 }   // namespace ns_PipboyQuestData_scalar_deleting_dtor
 
 // @f4 0x140c39de0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_Add {
-struct BSTTuple_TESQuest_ptr_unsigned_int
-{
-    BSTTuple_TESQuest_ptr_unsigned_int(const BSTTuple_TESQuest_ptr_unsigned_int& o) : First(o.First), Second(o.Second) {}
-    void* First;                // 0x00
-    uint32_t Second;            // 0x08
-};
-class ScrapHeap;
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;                 // 0x00
-    BSTTuple_TESQuest_ptr_unsigned_int* data;      // 0x08
-    uint32_t capacity;          // 0x10
-};
-
-class ScrapArray : public BSScrapArrayAllocator
-{
-public:
-    uint32_t BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_Add(const BSTTuple_TESQuest_ptr_unsigned_int& value);
-
-    BSTArrayBase base;          // 0x18
-};
-
-uint32_t ScrapArray::BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_Add(const BSTTuple_TESQuest_ptr_unsigned_int& aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t iindex = base.AddUninitialized(functor, capacity, sizeof(BSTTuple_TESQuest_ptr_unsigned_int));
-    if (iindex != 0xffffffff)
-        new (&data[iindex]) BSTTuple_TESQuest_ptr_unsigned_int(aValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAllocator>::Add(const BSTTuple<TESQuest*,unsigned int>&);
 
 // @f4 0x140c39e50  bscore/BSTObjectArena.h:176
 void** BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
@@ -2256,29 +2227,7 @@ uint32_t BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Add(PointerBloc
 }
 
 // @f4 0x140c39e80  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_TESQuest {
-class BGSKeyword;
-class ScrapHeap;
-
-// BSTTuple<BGSKeyword*, uint>
-struct BSTTupleBGSKeywordUint {
-    BGSKeyword* first;   // 0x00
-    uint32_t second;     // 0x08
-};
-
-// BSTArray<BSTTuple<BGSKeyword*,uint>, BSScrapArrayAllocator>
-struct BSTTupleBGSKeywordUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-};
-
-// Makes room for one more item at the end, growing the block when needed;
-// returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_TESQuest(BSTTupleBGSKeywordUintArrayScrap* array)
-{
-    uint32_t currentCapacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    return array->AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSKeywordUint));
-}
-}   // namespace ns_BSTArray_AddUninitialized_TESQuest
+template unsigned int BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140c39ec0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSInstancedQuestObjective {
@@ -2302,51 +2251,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSInstancedQuestObjective(ArrayAllo
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSInstancedQuestObjective
 
 // @f4 0x140c39f50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140c39f80  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Clear {
-struct BGSInstancedQuestObjective;  // BGSInstancedQuestObjective
-
-// BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>
-struct BGSInstancedQuestObjectiveArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSInstancedQuestObjectiveArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140c39fd0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Clear {
@@ -2672,70 +2580,13 @@ uint32_t BSTScatterTableDefaultHashPolicy_BSTTuple_TESQuest_unsigned_int64_Hash(
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSTTuple_TESQuest_unsigned_int64_Hash
 
 // @f4 0x140c3a460  bscore/BSTArray.inl:745
-namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Insert {
-// BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Insert: inserts a 16-byte element at a given index of an engine array.
-// src: RTTI (?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@)
-
-
-class ElementArray {
-public:
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor,
-                   void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Insert(ElementArray* array, uint32_t aiIndex, const BGSInstancedQuestObjective& aValue)
-{
-    void* data = array->allocator.data;
-    uint32_t capacity = array->allocator.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, capacity, aiIndex, sizeof(BGSInstancedQuestObjective));
-    if (bres) {
-        BGSInstancedQuestObjective* slot = static_cast<BGSInstancedQuestObjective*>(array->allocator.data) + aiIndex;
-        if (slot)
-            *slot = aValue;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Insert
+template bool BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::Insert(unsigned int, const BGSInstancedQuestObjective&);
 
 // @f4 0x140c3a4e0  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_InsertUninitialized_BGSInstancedQuestObjective {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_InsertUninitialized_BGSInstancedQuestObjective(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_BGSInstancedQuestObjective(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 16);
-}
-}   // namespace ns_BSTArray_InsertUninitialized_BGSInstancedQuestObjective
+template bool BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140c3a520  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_MoveItems {
-struct BGSInstancedQuestObjective;  // BGSInstancedQuestObjective
-
-// BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>
-struct BGSInstancedQuestObjectiveArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSInstancedQuestObjectiveArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BGSInstancedQuestObjective) */);
-}
-}   // namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140c3a550  game/interface/PipboyPrimitiveValue.h:102
 void PipboyValue_SetDirty();
@@ -2911,22 +2762,7 @@ void BSTScatterTableBase_Rehash_BGSInstancedQuestObjective(Table_BSTScatterTable
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective
 
 // @f4 0x140c3a6f0  bscore/BSTArray.inl:1040
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase elements;
-};
-
-void BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Remove(ArrayStorage* array, uint32_t first, uint32_t count)
-{
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 16);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140c3a750  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_BGSInstancedQuestObjective {

@@ -1,4 +1,5 @@
 // Functions of shared/misc/VatsEffectControl in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiBound.h"
@@ -48,6 +49,7 @@
 #include "layout/NiPointer_BSGeometrySegmentData.h"
 #include "layout/NiTPrimitiveArray_ImageSpaceEffect.h"
 #include "layout/VatsEffectTarget.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -4364,21 +4366,11 @@ template class BSTArray<NiPointer<NiAVObject>, BSTSmallArrayHeapAllocator<32> >;
 
 // @f4 0x1401ecbf0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_GeometrySegmentState {
-struct VatsEffectTarget_GeometrySegmentState;  // VatsEffectTarget::GeometrySegmentState
-
-// BSTArray<VatsEffectTarget::GeometrySegmentState, BSTArrayHeapAllocator>
-struct VatsEffectTarget_GeometrySegmentStateArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct GeometrySegmentState {
+    uint64_t f[8];   // size 0x40
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t VatsEffectTarget_GeometrySegmentStateArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 64  /* sizeof(VatsEffectTarget::GeometrySegmentState) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_GeometrySegmentState
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_GeometrySegmentState::GeometrySegmentState, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1401ecc30  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTSmartPointer_VatsEffectTarget {
@@ -4399,23 +4391,7 @@ uint32_t BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountArray::A
 }   // namespace ns_BSTArray_AddUninitialized_BSTSmartPointer_VatsEffectTarget
 
 // @f4 0x1401ecc70  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSGeometrySegmentData {
-struct NiPointerBSGeometrySegmentData;  // NiPointer<BSGeometrySegmentData>
-class ScrapHeap;
-
-// BSTArray<NiPointer<BSGeometrySegmentData>, BSScrapArrayAllocator>
-struct NiPointerBSGeometrySegmentDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerBSGeometrySegmentDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<BSGeometrySegmentData>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSGeometrySegmentData
+template unsigned int BSTArray<NiPointer<BSGeometrySegmentData>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1401eccb0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_NiAVObject_32 {
@@ -4610,52 +4586,7 @@ void Array::BSTArray_Clear_BSTSmartPointer_VatsEffectTarget(bool abFreeMemory)
 }   // namespace ns_BSTArray_Clear_BSTSmartPointer_VatsEffectTarget
 
 // @f4 0x1401ece50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_BSGeometrySegmentData_BSScrapArrayAllocator_Clear {
-struct NiRefObject {
-    virtual void DeleteThis();
-    virtual void DeleteThisWithFlag();
-    uint32_t m_uiRefCount;
-
-    uint32_t DecRefCount()
-    {
-        uint32_t count = static_cast<uint32_t>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-        if (count == 0) {
-            DeleteThisWithFlag();
-        }
-        return count;
-    }
-};
-
-struct RefCountedArray {
-    uint64_t pScrapHeap;
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-void BSScrapArrayAllocator_Deallocate(void*);
-
-void BSTArray_NiPointer_BSGeometrySegmentData_BSScrapArrayAllocator_Clear(RefCountedArray* array, bool abFreeMemory)
-{
-    if (array->allocator.data) {
-        uint32_t count = array->base.size;
-        if (count != 0) {
-            size_t remaining = count;
-            NiRefObject** entry = static_cast<NiRefObject**>(array->allocator.data);
-            do {
-                NiRefObject* object = *entry;
-                if (object) {
-                    object->DecRefCount();
-                }
-                ++entry;
-            } while (--remaining != 0);
-        }
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(array);
-        }
-        array->base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_BSGeometrySegmentData_BSScrapArrayAllocator_Clear
+template void BSTArray<NiPointer<BSGeometrySegmentData>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1401eced0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTSmallArrayHeapAllocator_32_Clear {
@@ -4901,11 +4832,7 @@ void BSTArray_DestructItems_VatsEffectTarget(BSTArray* buffer, uint32_t aiStartI
 }   // namespace ns_BSTArray_DestructItems_BSTSmartPointer_VatsEffectTarget
 
 // @f4 0x1401ed1f0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_BSGeometrySegmentData {
-class NiRefObject { public: virtual ~NiRefObject(); virtual void DeleteThis(); volatile long refCount; };
-struct BSTArray_NiPointer_BSGeometrySegmentData_BSScrapArrayAllocator { void* pScrapHeap; NiRefObject** pBuffer; void ReleaseRange(uint32_t index, uint32_t count); };
-void BSTArray_NiPointer_BSGeometrySegmentData_BSScrapArrayAllocator::ReleaseRange(uint32_t aiStartIndex, uint32_t aiCount) { NiRefObject** p = pBuffer + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { NiRefObject* o = p[i]; if (o && _InterlockedDecrement(&o->refCount) == 0) o->DeleteThis(); } }
-}   // namespace ns_BSTArray_DestructItems_BSGeometrySegmentData
+template void BSTArray<NiPointer<BSGeometrySegmentData>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1401ed240  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_NiAVObject {
@@ -4990,25 +4917,7 @@ void VatsEffectTarget::HighlightPart(unsigned int auiPart, unsigned int auiSubSe
 }   // namespace ns_VatsEffectTarget_HighlightPart_VatsEffectControl
 
 // @f4 0x1401ed370  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BSGeometrySegmentData {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_InitialReserve_BSGeometrySegmentData(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_BSGeometrySegmentData(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_InitialReserve_BSGeometrySegmentData
+template bool BSTArray<NiPointer<BSGeometrySegmentData>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1401ed3b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_VatsEffectTarget {
@@ -5505,23 +5414,11 @@ void BSGeometrySegmentFlagData::SetAllSegmentBoneNames(const BSFixedString& arBo
 
 // @f4 0x1401ed950  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_GeometrySegmentState {
-struct VatsEffectTarget_GeometrySegmentState;  // VatsEffectTarget::GeometrySegmentState
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<VatsEffectTarget::GeometrySegmentState, BSTArrayHeapAllocator>
-struct VatsEffectTarget_GeometrySegmentStateArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct GeometrySegmentState {
+    uint64_t f[8];   // size 0x40
 };
-
-// Grows or shrinks the block to room for newSize items.
-void VatsEffectTarget_GeometrySegmentStateArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 64  /* sizeof(VatsEffectTarget::GeometrySegmentState) */);
-}
 }   // namespace ns_BSTArray_SetAllocSize_GeometrySegmentState
+template bool BSTArray<ns_BSTArray_SetAllocSize_GeometrySegmentState::GeometrySegmentState, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1401ed990  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSTSmartPointer_VatsEffectTarget {

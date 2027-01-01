@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSDefaultObjectManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -12,6 +13,7 @@
 #include "BSTSingletonImplicit.h"
 #include "types/ScrapHeap.h"
 #include "ENUM_FORM_ID.h"
+#include "BSTArray.inl"
 
 // @f4 0x1404a8e20  shared/tesforms/gameplay/BGSDefaultObjectManager.cpp:36
 namespace ns_DefaultObjectsReadyEvent_RegisterSink {
@@ -652,91 +654,30 @@ void* DeleteBGSDefaultObjectManager(void* object, uint32_t flags) {
 }   // namespace ns_BGSDefaultObjectManager_scalar_deleting_dtor
 
 // @f4 0x1404a9750  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_DefaultObjectsReadyEvent {
-struct Item;
-
-// A BSTArray of item pointers: the heap block, its capacity and the element count.
-struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-// Appends a pointer to the array; returns its index, or UINT32_MAX when no slot could be added.
-uint32_t BSTArray_Add_DefaultObjectsReadyEvent(ItemArray* array, Item* const& aValue)
-{
-    uint32_t iindex = array->AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(array), array->capacity,
-                                             sizeof(Item*));
-    if (iindex != UINT32_MAX)
-    {
-        Item** slot = static_cast<Item**>(array->data) + iindex;
-        if (slot)
-        {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_DefaultObjectsReadyEvent
+template<class T0> class BSTEventSink;
+namespace DefaultObjectsReadyEvent { struct Event; }
+template unsigned int BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<DefaultObjectsReadyEvent::Event>* const&);
 
 // @f4 0x1404a97b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_DefaultObjectsReadyEvent {
-struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
-
-// BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkDefaultObjectsReadyEvent_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_DefaultObjectsReadyEvent
+template<class T0> class BSTEventSink;
+namespace DefaultObjectsReadyEvent { struct Event; }
+template unsigned int BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1404a97f0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_DefaultObjectsReadyEvent {
-struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
-
-// BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_DefaultObjectsReadyEvent
+template<class T0> class BSTEventSink;
+namespace DefaultObjectsReadyEvent { struct Event; }
+template void BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1404a9820  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_DefaultObjectsReadyEvent()
-{
-}
+template<class T0> class BSTEventSink;
+namespace DefaultObjectsReadyEvent { struct Event; }
+template void BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1404a9830  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_DefaultObjectsReadyEvent {
-struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
-
-// BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkDefaultObjectsReadyEvent_Event*));
-}
-}   // namespace ns_BSTArray_MoveItems_DefaultObjectsReadyEvent
+template<class T0> class BSTEventSink;
+namespace DefaultObjectsReadyEvent { struct Event; }
+template void BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1404a9860  bscore/bstevent.h:207
 namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_Notify {
@@ -972,23 +913,9 @@ void BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(BSTEventSource_D
 }   // namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink
 
 // @f4 0x1404a9d10  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_DefaultObjectsReadyEvent {
-struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
-
-// BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_DefaultObjectsReadyEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::BSTArray_RemoveFast_DefaultObjectsReadyEvent(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkDefaultObjectsReadyEvent_Event*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_DefaultObjectsReadyEvent
+template<class T0> class BSTEventSink;
+namespace DefaultObjectsReadyEvent { struct Event; }
+template void BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1404a9d70  bscore/bstevent.h:166
 namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink {

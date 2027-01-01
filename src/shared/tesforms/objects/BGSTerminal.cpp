@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/BGSTerminal in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -28,6 +29,7 @@
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x140306cf0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2085,39 +2087,19 @@ uint32_t AddRecord(RecordArray* self)
 
 // @f4 0x1403094c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSTerminal_BodyTextItem;  // BGSTerminal::BodyTextItem
-
-// BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator>
-struct BGSTerminal_BodyTextItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BodyTextItem {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSTerminal_BodyTextItemArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSTerminal::BodyTextItem) */);
-}
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_AddUninitialized::BodyTextItem, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140309500  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSTerminal_MenuItem;  // BGSTerminal::MenuItem
-
-// BSTArray<BGSTerminal::MenuItem, BSTArrayHeapAllocator>
-struct BGSTerminal_MenuItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct MenuItem {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSTerminal_MenuItemArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(BGSTerminal::MenuItem) */);
-}
 }   // namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_AddUninitialized::MenuItem, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140309540  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear {
@@ -2652,41 +2634,19 @@ uint32_t MenuItem::BGSTerminal_MenuItem_QResultIsText() const
 
 // @f4 0x140309970  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct BodyTextItem {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_SetAllocSize::BodyTextItem, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1403099b0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct MenuItem {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 40);
-}
 }   // namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_SetAllocSize::MenuItem, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1429c2ae0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];

@@ -1,4 +1,5 @@
 // Functions of bsaudio/xaudio2/BSXAudio2Audio in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -26,6 +27,7 @@
 #include "BSFixedString.h"
 #include "types/BSAudioListener.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x141af1270  bsaudio/xaudio2/BSXAudio2Audio.cpp:775
 namespace ns_BSXAudio2Audio_GetSystemName {
@@ -1943,29 +1945,11 @@ int CXAPOBase_CalcOutputFrames(int, int InputFrameCount) { return InputFrameCoun
 
 // @f4 0x141af3420  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct XAUDIO2_SEND_DESCRIPTOR {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Clear::XAUDIO2_SEND_DESCRIPTOR, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x141af3450  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Clear {

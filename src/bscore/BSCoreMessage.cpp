@@ -1,4 +1,5 @@
 // Functions of bscore/BSCoreMessage in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <windows.h>
@@ -8,6 +9,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BSTEventSink.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BSCoreMessage { struct Event; }
@@ -506,79 +508,20 @@ void BSTEventSource_BSCoreMessage_Event_dtor(LockedArrays* object)
 }   // namespace ns_BSTEventSource_BSCoreMessage_Event_dtor
 
 // @f4 0x141b16410  bscore/BSTArray.inl:584
-struct BSTHeapPointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase elements;
-};
-
-// src: reasoned name from adding an uninitialized pointer slot and copying the supplied pointer.
-uint32_t AppendBSTHeapPointer(BSTHeapPointerArray* array, void* const& value)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->allocator);
-    const uint32_t iindex = array->elements.AddUninitialized(allocator, array->allocator.capacity, sizeof(value));
-    if (iindex != UINT32_MAX) {
-        void** slot = static_cast<void**>(array->allocator.data) + iindex;
-        if (slot) {
-            *slot = value;
-        }
-    }
-    return iindex;
-}
+namespace BSCoreMessage { struct Event; }
+template unsigned int BSTArray<BSTEventSink<BSCoreMessage::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSCoreMessage::Event>* const&);
 
 // @f4 0x141b16470  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSCoreMessage {
-struct BSTEventSinkBSCoreMessage_Event;  // BSTEventSink<BSCoreMessage::Event>
-
-// BSTArray<BSTEventSink<BSCoreMessage::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSCoreMessage_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSCoreMessage_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSCoreMessage_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSCoreMessage
+namespace BSCoreMessage { struct Event; }
+template unsigned int BSTArray<BSTEventSink<BSCoreMessage::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141b164b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_BSCoreMessage_Event_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkBSCoreMessage_Event;  // BSTEventSink<BSCoreMessage::Event>
-
-// BSTArray<BSTEventSink<BSCoreMessage::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSCoreMessage_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSCoreMessage_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSCoreMessage_Event_BSTArrayHeapAllocator_Clear
+namespace BSCoreMessage { struct Event; }
+template void BSTArray<BSTEventSink<BSCoreMessage::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141b164f0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSCoreMessage {
-struct BSTEventSinkBSCoreMessage_Event;  // BSTEventSink<BSCoreMessage::Event>
-
-// BSTArray<BSTEventSink<BSCoreMessage::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSCoreMessage_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSCoreMessage_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSCoreMessage_Event*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSCoreMessage
+namespace BSCoreMessage { struct Event; }
+template void BSTArray<BSTEventSink<BSCoreMessage::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141b16520  bscore/bstsingleton.h:412
 extern "C" {
@@ -705,21 +648,8 @@ void BSTEventSource_BSCoreMessage_Event::BSTEventSource_BSCoreMessage_Event_Regi
 }   // namespace ns_BSTEventSource_BSCoreMessage_Event_RegisterSink
 
 // @f4 0x141b16750  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSCoreMessage {
-void BSTArray_RemoveFast_BSCoreMessage(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSCoreMessage
+namespace BSCoreMessage { struct Event; }
+template void BSTArray<BSTEventSink<BSCoreMessage::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141b167b0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSCoreMessage_Event_UnregisterSink {

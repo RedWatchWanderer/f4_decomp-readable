@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectREFR_Animation in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -10,6 +11,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "types/NiCamera.h"
 #include "ENUM_FORM_ID.h"
+#include "BSTArray.inl"
 
 // @f4 0x140430ae0  shared/tesforms/world/TESObjectREFR_Animation.cpp:95
 namespace ns_TESObjectREFR_InitAnimation {
@@ -182,43 +184,13 @@ void TESObjectREFR::InitAnimation()
 }   // namespace ns_TESObjectREFR_InitAnimation
 
 // @f4 0x1404334f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSActiveGraphIfInactiveEvent {
-struct BSTEventSinkBSActiveGraphIfInactiveEvent;  // BSTEventSink<BSActiveGraphIfInactiveEvent>
-
-// BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSActiveGraphIfInactiveEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSActiveGraphIfInactiveEvent(BSTEventSinkBSActiveGraphIfInactiveEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSActiveGraphIfInactiveEventPtrArray::BSTArray_Add_BSActiveGraphIfInactiveEvent(BSTEventSinkBSActiveGraphIfInactiveEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSActiveGraphIfInactiveEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSActiveGraphIfInactiveEvent**>(data)[iindex]) BSTEventSinkBSActiveGraphIfInactiveEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSActiveGraphIfInactiveEvent
+struct BSActiveGraphIfInactiveEvent;
+template unsigned int BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSActiveGraphIfInactiveEvent>* const&);
 
 // @f4 0x1404335f0  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSActiveGraphIfInactiveEvent(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
+struct BSActiveGraphIfInactiveEvent;
+template unsigned int BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1404338f0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSAnimationGraphEvent_RegisterSink {

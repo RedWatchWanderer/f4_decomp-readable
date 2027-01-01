@@ -1,4 +1,5 @@
 // Functions of bssystem/IDeferredDeleter in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <stdlib.h>
@@ -14,6 +15,7 @@
 #include "types/gz_header_s.h"
 #include "types/ct_data_s.h"
 #include "types/tree_desc_s.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -20495,70 +20497,13 @@ bool RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(PointerArray* 
 
 // @f4 0x141b66f80  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_IGCQueue_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+template unsigned int BSTArray<IGCQueue*, BSTArrayHeapAllocator>::Add(IGCQueue*&&);
 
 // @f4 0x141b66fe0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_AddUninitialized {
-struct IGCQueue;  // IGCQueue
-
-// BSTArray<IGCQueue*, BSTArrayHeapAllocator>
-struct IGCQueuePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t IGCQueuePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(IGCQueue*));
-}
-}   // namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<IGCQueue*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141b67020  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_MoveItems {
-struct IGCQueue;  // IGCQueue
-
-// BSTArray<IGCQueue*, BSTArrayHeapAllocator>
-struct IGCQueuePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void IGCQueuePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(IGCQueue*));
-}
-}   // namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<IGCQueue*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141b67050  bscore/BSTArray.inl:1146
-void BSTArray_IGCQueue_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<IGCQueue*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);

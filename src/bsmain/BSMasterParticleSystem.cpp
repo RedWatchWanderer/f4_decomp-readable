@@ -1,4 +1,5 @@
 // Functions of bsmain/BSMasterParticleSystem in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -25,6 +26,7 @@
 #include "types/NiCamera.h"
 #include "types/NiUpdateData.h"
 #include "types/BSMasterParticleSystem.h"
+#include "BSTArray.inl"
 
 // @f4 0x141cf9d80  bsmain/BSMasterParticleSystem.cpp:437
 namespace ns_BSMasterParticleSystem_CopyMembers {
@@ -1429,63 +1431,13 @@ void* BSMasterParticleSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141cfb260  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_NiParticles_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+template unsigned int BSTArray<NiParticles*, BSTArrayHeapAllocator>::Add(NiParticles*&&);
 
 // @f4 0x141cfb2c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_AddUninitialized {
-struct NiParticles;  // NiParticles
-
-// BSTArray<NiParticles*, BSTArrayHeapAllocator>
-struct NiParticlesPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiParticlesPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiParticles*));
-}
-}   // namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiParticles*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141cfb300  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_Clear {
-struct NiParticles;  // NiParticles
-
-// BSTArray<NiParticles*, BSTArrayHeapAllocator>
-struct NiParticlesPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiParticlesPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiParticles*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141cfb370  bsmain/BSMasterParticleSystem.h:34
 namespace ns_BSMasterParticleSystem_GetRTTI {
@@ -1692,39 +1644,7 @@ EntryIterator ReferenceArray::BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocato
 }
 
 // @f4 0x141cfb5c0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_NiParticles_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<NiParticles*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x142af5840  bsmain/BSMasterParticleSystem.cpp:21
 struct TypeRegistration;

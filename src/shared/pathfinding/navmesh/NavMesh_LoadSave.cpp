@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/navmesh/NavMesh_LoadSave in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -29,6 +30,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTArray_unsigned_short.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1084,51 +1086,15 @@ void* NavMeshWarningData_scalar_deleting_dtor(void* apArg1, unsigned char apArg2
 }
 
 // @f4 0x14074b370  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_unsigned_short_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_unsigned_short_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_Clear
+template void BSTArray<unsigned short, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14074b3a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_Clear {
-struct NavMeshWarningData;  // NavMeshWarningData
-
-// BSTArray<NavMeshWarningData, BSTArrayHeapAllocator>
-struct NavMeshWarningDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct NavMeshWarningData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NavMeshWarningDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_Clear::NavMeshWarningData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14074b430  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).

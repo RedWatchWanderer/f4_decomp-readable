@@ -1,4 +1,6 @@
 // Functions of game/ai/PowerArmor in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -100,6 +102,7 @@
 #include "layout/BSTSmartPointer_BipedAnim.h"
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/TESObjectARMO.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -14847,62 +14850,11 @@ LoadWatcher_scalar_deleting_dtor::LoadWatcher_scalar_deleting_dtor(int flag)
 }
 
 // @f4 0x1409dc9f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_Add {
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_TESObjectARMO_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<TESObjectARMO*, BSScrapArrayAllocator>::Add(TESObjectARMO* const&);
 
 // @f4 0x1409dca50  bscore/BSTArray.inl:602
-namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_PowerArmor {
-struct Object;
-struct Arg1;
-struct Elem2_8;
-
-struct Object
-{
-	BSScrapArrayAllocator k0;
-	BSTArrayBase k18;
-};
-
-struct Arg1
-{
-	unsigned __int64 u0;
-};
-
-struct Elem2_8
-{
-	unsigned __int64 u0;
-};
-
-unsigned int BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_PowerArmor(Object* apThis, Arg1* amValue)
-{
-	unsigned int capacity2 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
-	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
-	if (v1)
-	{
-	v1->u0 = amValue->u0;
-	}
-	return iindex;
-}
-}   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_PowerArmor
+namespace BGSMod { namespace Attachment { class Mod; } }
+template unsigned int BSTArray<BGSMod::Attachment::Mod const*, BSScrapArrayAllocator>::Add(const BGSMod::Attachment::Mod*&&);
 
 // @f4 0x1409dcab0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add {
@@ -14941,20 +14893,7 @@ extern "C" uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add(LocalBST
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add
 
 // @f4 0x1409dcb30  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_AddUninitialized {
-// A BSTArray of pointer-sized items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapPointerArray : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSScrapArray<T*>::AddUninitialized, one instance of the template). Makes room for one more
-// item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_TESObjectARMO_BSScrapArrayAllocator_AddUninitialized(ScrapPointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<TESObjectARMO*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1409dcb70  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESObjectARMO {
@@ -14973,30 +14912,7 @@ uint32_t BSTArray_AddUninitialized_TESObjectARMO(ScrapArray10* array)
 }   // namespace ns_BSTArray_AddUninitialized_TESObjectARMO
 
 // @f4 0x1409dcbb0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_TESObjectARMO_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_TESObjectARMO_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_Clear
+template void BSTArray<TESObjectARMO*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1409dcbe0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_Clear {
@@ -15067,46 +14983,10 @@ unsigned int LoadedReferenceMap::GetCount()
 }   // namespace ns_LoadedReferenceMap_GetCount
 
 // @f4 0x1409dcc80  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_TESForm_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_TESForm_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<TESForm*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1409dccc0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_TESObjectARMO_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_TESObjectARMO_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<TESObjectARMO*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1409dcd00  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_TESObjectARMO {
@@ -15131,18 +15011,11 @@ void Array::BSTArray_InitialReserve_TESObjectARMO(uint32_t aiReserveSize)
 
 // @f4 0x1409dcd40  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve {
-// BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve: reserves storage for a 16-byte-element BSTArray by allocating
-// through a temporary allocator functor.  src: reasoned from the vtable store.
-
-extern "C" void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator,
-                              uint32_t count, uint32_t itemSize);
-
-void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve(BSTArrayHeapAllocator* p, uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(p);
-    BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(p + 1), functor, aiReserveSize, 0x10);
-}
+struct BGSInventoryItem {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve::BGSInventoryItem, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1409dcd80  game/ai/PowerArmor.cpp:149
 namespace ns_LoadWatcher_ProcessEvent {
@@ -15308,43 +15181,7 @@ void FindPowerArmorUnwearablesConditionFunctor::FindPowerArmorUnwearablesConditi
 }   // namespace ns_FindPowerArmorUnwearablesConditionFunctor_QueueAllFound
 
 // @f4 0x1409dcfa0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_float_BSScrapArrayAllocator_SetSize {
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<float, BSScrapArrayAllocator>
-struct FloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool FloatArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 4  /* sizeof(float) */);
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(float) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_float_BSScrapArrayAllocator_SetSize
+template bool BSTArray<float, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x1409dd040  game/ai/PowerArmor.cpp:2124
 namespace ns_FindPowerArmorUnwearablesConditionFunctor_UnequipAllFound {
@@ -15381,24 +15218,7 @@ bool RemoveLeveledExtraFunctor_WriteDataImpl(void* a, void* b, Stack* arStack) {
 }   // namespace ns_RemoveLeveledExtraFunctor_WriteDataImpl
 
 // @f4 0x1409dd070  bscore/BSTArray.inl:286
-
-extern "C" uint64_t* BSTArray_TESObjectARMO_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
-{
-    SourceStruct* pSelf = self;
-    uint32_t* pUnk18 = (uint32_t*)((uint8_t*)pSelf + 0x18);
-
-    if (*pUnk18 == 0)
-    {
-        *dest = 0;
-    }
-    else
-    {
-        uint64_t* pUnk08 = (uint64_t*)((uint8_t*)pSelf + 0x8);
-        uint64_t val = *pUnk08;
-        *dest = val;
-    }
-    return dest;
-}
+template BSTArrayIterator<TESObjectARMO*> BSTArray<TESObjectARMO*, BSScrapArrayAllocator>::begin();
 
 // @f4 0x1409dd090  bscore/BSTArray.inl:286
 
@@ -15422,45 +15242,14 @@ extern "C" uint64_t* BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAl
 
 // @f4 0x1409dd0b0  bscore/BSTArray.inl:276
 namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_begin {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_Explosion_ExplodedLimb {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
+struct ExplodedLimb {
+    uint64_t f[3];   // size 0x18
 };
-
-void* BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_begin(BSTArray_Explosion_ExplodedLimb* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
 }   // namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_begin
+template BSTArrayConstIterator<ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_begin::ExplodedLimb> BSTArray<ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_begin::ExplodedLimb, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x1409dd0d0  bscore/BSTArray.inl:308
-// Private stand-in type for BSTArray_TESObjectARMO_BSScrapArrayAllocator_end (Q5 debt until shared headers land).
-struct Container {
-    char pad0000[8];
-    void** pBuffer;              // 0x08
-    char pad0010[8];
-    unsigned int iSize;        // 0x18
-};
-
-// Copies a pointer to the selected element slot (or null when the container
-// is empty) into the caller's slot, and returns that slot.
-void** BSTArray_TESObjectARMO_BSScrapArrayAllocator_end(Container* self, void** out)
-{
-    if (self->iSize == 0) {
-        *out = NULL;
-        return out;
-    }
-
-    *out = self->pBuffer + self->iSize;
-    return out;
-}
+template BSTArrayIterator<TESObjectARMO*> BSTArray<TESObjectARMO*, BSScrapArrayAllocator>::end();
 
 // @f4 0x1409dd100  bscore/BSTArray.inl:308
 // 16-byte array element.

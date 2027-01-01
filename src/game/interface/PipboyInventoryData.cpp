@@ -1,4 +1,5 @@
 // Functions of game/interface/PipboyInventoryData in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
@@ -78,6 +79,7 @@
 #include "layout/BSTList_StackEntry.h"
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/PipboyPrimitiveValue_unsigned_int.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace FavoriteMgr_Events { struct ComponentFavoriteEvent; }
@@ -9617,37 +9619,8 @@ void* PipboyInventoryData_StackEntry_scalar_deleting_dtor(void* apArg1, int apAr
 }   // namespace ns_PipboyInventoryData_StackEntry_scalar_deleting_dtor
 
 // @f4 0x140c195b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_Add
+namespace ns_BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_Add { struct StackEntry; }   // PipboyInventoryData::StackEntry
+template unsigned int BSTArray<ns_BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_Add::StackEntry*, BSScrapArrayAllocator>::Add(ns_BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_Add::StackEntry* const&);
 
 // @f4 0x140c19610  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_FavoriteMgr_Events {
@@ -9782,23 +9755,8 @@ bool BSTList<BSGraphics::RenderTargetManager::TargetHandle*, BSTListHeapAllocato
 }   // namespace ns_BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_AddBack
 
 // @f4 0x140c19870  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_PipboyInventoryData {
-struct PipboyInventoryData_StackEntry;  // PipboyInventoryData::StackEntry
-class ScrapHeap;
-
-// BSTArray<PipboyInventoryData::StackEntry*, BSScrapArrayAllocator>
-struct PipboyInventoryData_StackEntryPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t PipboyInventoryData_StackEntryPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(PipboyInventoryData_StackEntry*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_PipboyInventoryData
+namespace ns_BSTArray_AddUninitialized_PipboyInventoryData { struct StackEntry; }   // PipboyInventoryData::StackEntry
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_PipboyInventoryData::StackEntry*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140c198b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_FavoriteMgr_Events {
@@ -9958,30 +9916,8 @@ void* BSTScatterTableHeapAllocator_Allocate_ENUM_FORM_ID_BSTSetKeyValuePolicy(Ar
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ENUM_FORM_ID_BSTSetKeyValuePolicy
 
 // @f4 0x140c19c20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_Clear
+namespace ns_BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_Clear { struct StackEntry; }   // PipboyInventoryData::StackEntry
+template void BSTArray<ns_BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_Clear::StackEntry*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140c19c90  bscore/bstlist.inl:970
 namespace ns_BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_Clear {
@@ -10777,48 +10713,10 @@ extern "C" int ItemEntrySorter_HealthSorter(void* self, void* apItem1, uint32_t 
 }   // namespace ns_ItemEntrySorter_HealthSorter
 
 // @f4 0x140c1a900  bscore/BSTArray.inl:745
-namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_Insert {
-// Array object: the allocator (block pointer and capacity) followed by the element count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_PipboyObject_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (bres) {
-        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
-        if (element != nullptr) {
-            *element = *aValue;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_Insert
+template bool BSTArray<PipboyObject*, BSTArrayHeapAllocator>::Insert(unsigned int, PipboyObject* const&);
 
 // @f4 0x140c1a970  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_PipboyObject_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_PipboyObject_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
-}
-}   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<PipboyObject*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140c1ab50  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_FavoriteMgr_Events {
@@ -10866,20 +10764,7 @@ void BSTEventSinkPerkValueEvents_PerkValueChangedEventPtrArray::MoveItems(uint32
 }   // namespace ns_BSTArray_MoveItems_PerkValueChangedEvent
 
 // @f4 0x140c1abe0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_MoveItems {
-struct PipboyObject;  // PipboyObject
-
-// BSTArray<PipboyObject*, BSTArrayHeapAllocator>
-struct PipboyObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void PipboyObjectPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(PipboyObject*));
-}
-}   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<PipboyObject*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140c1ac10  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
@@ -11821,23 +11706,7 @@ void BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy(Table_BSTScatt
 }   // namespace ns_BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy
 
 // @f4 0x140c1bcb0  bscore/BSTArray.inl:1040
-void BSTArray_PipboyObject_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<PipboyObject*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140c1bd10  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_PipboyInventoryData {

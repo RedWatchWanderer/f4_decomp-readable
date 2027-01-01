@@ -1,4 +1,5 @@
 // Functions of shared/distantterrain/BGSDistantTreeBlock in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -50,6 +51,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "NiPoint3.h"
+#include "BSTArray.inl"
 
 // @f4 0x1407af6e0  shared/distantterrain/BGSDistantTreeBlock.cpp:712
 namespace ns_BGSBttDB_DBTraits_Destroy {
@@ -4262,27 +4264,8 @@ void BSResource_REntryCache_AcquireWriteCtrl_BGSDistantTreeBlock(Ctrl* apCtrl, B
 }   // namespace ns_BSResource_REntryCache_AcquireWriteCtrl_BGSDistantTreeBlock
 
 // @f4 0x1407b4880  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Add
+namespace ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Add { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template unsigned int BSTArray<ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Add::TreeGroup*, BSTArrayHeapAllocator>::Add(ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Add::TreeGroup* const&);
 
 // @f4 0x1407b48e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSDistantTreeBlock_InstanceData_BSTArrayHeapAllocator_Add {
@@ -4490,58 +4473,24 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BG
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSDistantTreeBlock
 
 // @f4 0x1407b4b50  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_TreeGroup {
-struct BGSDistantTreeBlock_TreeGroup;  // BGSDistantTreeBlock::TreeGroup
-
-// BSTArray<BGSDistantTreeBlock::TreeGroup*, BSTArrayHeapAllocator>
-struct BGSDistantTreeBlock_TreeGroupPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSDistantTreeBlock_TreeGroupPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSDistantTreeBlock_TreeGroup*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_TreeGroup
+namespace ns_BSTArray_AddUninitialized_TreeGroup { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_TreeGroup::TreeGroup*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407b4b90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_InstanceData {
-struct BGSDistantTreeBlock_InstanceData;  // BGSDistantTreeBlock::InstanceData
-
-// BSTArray<BGSDistantTreeBlock::InstanceData, BSTArrayHeapAllocator>
-struct BGSDistantTreeBlock_InstanceDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct InstanceData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSDistantTreeBlock_InstanceDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSDistantTreeBlock::InstanceData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_InstanceData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_InstanceData::InstanceData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407b4bd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TreeType {
-struct BGSDistantTreeBlock_TreeType;  // BGSDistantTreeBlock::TreeType
-
-// BSTArray<BGSDistantTreeBlock::TreeType, BSTArrayHeapAllocator>
-struct BGSDistantTreeBlock_TreeTypeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct TreeType {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSDistantTreeBlock_TreeTypeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(BGSDistantTreeBlock::TreeType) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_TreeType
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_TreeType::TreeType, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407b4c20  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_InstanceData {
@@ -4700,46 +4649,16 @@ void BSResource_EntryDB_BGSBttDB_DBTraits_CancelLoads(Object* apArg1)
 }   // namespace ns_BSResource_EntryDB_BGSBttDB_DBTraits_CancelLoads
 
 // @f4 0x1407b4dd0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Clear {
-struct BGSDistantTreeBlock_TreeGroup;  // BGSDistantTreeBlock::TreeGroup
-
-// BSTArray<BGSDistantTreeBlock::TreeGroup*, BSTArrayHeapAllocator>
-struct BGSDistantTreeBlock_TreeGroupPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSDistantTreeBlock_TreeGroupPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Clear { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template void BSTArray<ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Clear::TreeGroup*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1407b4e00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSDistantTreeBlock_InstanceData_BSTArrayHeapAllocator_Clear {
-struct BGSDistantTreeBlock_InstanceData;  // BGSDistantTreeBlock::InstanceData
-
-// BSTArray<BGSDistantTreeBlock::InstanceData, BSTArrayHeapAllocator>
-struct BGSDistantTreeBlock_InstanceDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct InstanceData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSDistantTreeBlock_InstanceDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BGSDistantTreeBlock_InstanceData_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BGSDistantTreeBlock_InstanceData_BSTArrayHeapAllocator_Clear::InstanceData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1407b4e30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Clear {
@@ -7282,23 +7201,11 @@ HashKey** BSResource_REntryCache_Search_BGSDistantTreeBlock(BSResource_REntryCac
 
 // @f4 0x1407b7f40  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BGSDistantTreeBlock {
-struct BGSDistantTreeBlock_InstanceData;  // BGSDistantTreeBlock::InstanceData
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BGSDistantTreeBlock::InstanceData, BSTArrayHeapAllocator>
-struct BGSDistantTreeBlock_InstanceDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct InstanceData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Grows or shrinks the block to room for newSize items.
-void BGSDistantTreeBlock_InstanceDataArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 16  /* sizeof(BGSDistantTreeBlock::InstanceData) */);
-}
 }   // namespace ns_BSTArray_SetAllocSize_BGSDistantTreeBlock
+template bool BSTArray<ns_BSTArray_SetAllocSize_BGSDistantTreeBlock::InstanceData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1407b7fa0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_InstanceData_BSTScatterTableHeapAllocator {

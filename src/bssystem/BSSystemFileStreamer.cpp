@@ -1,4 +1,5 @@
 // Functions of bssystem/BSSystemFileStreamer in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <windows.h>
 #include "BSTArray.h"
@@ -24,6 +25,7 @@
 #include "layout/BSTArray_unsigned_int64.h"
 #include "layout/BSTAtomicValue_unsigned_int64.h"
 #include "layout/ControlRequestTree_Node.h"
+#include "BSTArray.inl"
 
 // @f4 0x141b48000  bssystem/BSSystemFileStreamer.cpp:2690
 namespace ns_BSSystemFileStreamer_Enable {
@@ -6176,37 +6178,7 @@ bool BSTScatterTableKernel_SetAt_BSSystemFileStreamer(BSTScatterTableKernel* tab
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSSystemFileStreamer
 
 // @f4 0x141b4e680  bscore/BSTArray.inl:380
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_unsigned_int64_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
-{
-    bool bres = true;
-    if (count == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (count == array->base.size) {
-        bres = true;
-    } else if (count > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = count;
-    }
-    return bres;
-}
+template bool BSTArray<unsigned __int64, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x141b4e770  bssystem/BSSystemFileStreamer.cpp:804
 namespace ns_BSSystemFileStreamer_Streamer_SetThreadEventFlag {

@@ -1,4 +1,5 @@
 // Functions of shared/nvflex/Simulation in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -18,6 +19,8 @@
 #include "NiAVObject.h"
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/hknpBodyId.h"
+#include "BSTArray.inl"
+#include "NiPoint4.h"
 
 // @f4 0x14026b180  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Simulation_lambda_3917b636_operator_call {
@@ -2178,21 +2181,11 @@ uint32_t BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add(UInt32Array* array, const
 
 // @f4 0x14026fbc0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_Simulation_Explosion {
-struct NVFlex_Simulation_Explosion;  // NVFlex::Simulation::Explosion
-
-// BSTArray<NVFlex::Simulation::Explosion, BSTArrayHeapAllocator>
-struct NVFlex_Simulation_ExplosionArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Explosion {
+    uint32_t f[9];   // size 0x24
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NVFlex_Simulation_ExplosionArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 36  /* sizeof(NVFlex::Simulation::Explosion) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_Simulation_Explosion
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_Simulation_Explosion::Explosion, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14026fc00  bscore/BSTArray.inl:731
 uint64_t BSTArrayBase_AddUninitialized(uint64_t, uint64_t, uint32_t, uint32_t);
@@ -2215,39 +2208,19 @@ uint64_t BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_AddUninitialized
 
 // @f4 0x14026fc40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_Simulation_Instance {
-struct NVFlex_Simulation_Instance;  // NVFlex::Simulation::Instance
-
-// BSTArray<NVFlex::Simulation::Instance, BSTArrayHeapAllocator>
-struct NVFlex_Simulation_InstanceArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Instance {
+    uint64_t f[8];   // size 0x40
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NVFlex_Simulation_InstanceArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 64  /* sizeof(NVFlex::Simulation::Instance) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_Simulation_Instance
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_Simulation_Instance::Instance, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14026fc80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_AddUninitialized {
-struct HknpBodyId;  // hknpBodyId
-
-// BSTArray<hknpBodyId, BSTArrayHeapAllocator>
-struct HknpBodyIdArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct hknpBodyId {
+    uint32_t f[1];   // size 0x4
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HknpBodyIdArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(hknpBodyId) */);
-}
 }   // namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_AddUninitialized::hknpBodyId, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14026fcc0  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Allocate {
@@ -2271,23 +2244,7 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAll
 }   // namespace ns_BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Allocate
 
 // @f4 0x14026fcd0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_int_BSTArrayHeapAllocator_Clear {
-// BSTArray<int, BSTArrayHeapAllocator>
-struct IntArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IntArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_Clear
+template void BSTArray<int, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14026fd00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_Clear {
@@ -2309,24 +2266,11 @@ void BSTArray_float_NVFlex_PinnedArrayAllocator_Clear(BSTArray_float_NVFlex_Pinn
 
 // @f4 0x14026fd30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Clear {
-struct NVFlex_Simulation_Explosion;  // NVFlex::Simulation::Explosion
-
-// BSTArray<NVFlex::Simulation::Explosion, BSTArrayHeapAllocator>
-struct NVFlex_Simulation_ExplosionArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct Explosion {
+    uint32_t f[9];   // size 0x24
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NVFlex_Simulation_ExplosionArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Clear::Explosion, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14026fd60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_Clear {
@@ -2425,72 +2369,26 @@ void BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Clear(BSTArray_NV
 
 // @f4 0x14026fe10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_Clear {
-struct NVFlex_Quaternion;  // NVFlex::Quaternion
-
-// BSTArray<NVFlex::Quaternion, BSTArrayHeapAllocator>
-struct NVFlex_QuaternionArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct Quaternion {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NVFlex_QuaternionArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_Clear::Quaternion, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14026fe40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_Clear {
-struct HknpBodyId;  // hknpBodyId
-
-// BSTArray<hknpBodyId, BSTArrayHeapAllocator>
-struct HknpBodyIdArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct hknpBodyId {
+    uint32_t f[1];   // size 0x4
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void HknpBodyIdArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_Clear::hknpBodyId, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14026fe70  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_Clear {
-struct NiPoint4;  // NiPoint4
-
-// BSTArray<NiPoint4, BSTArrayHeapAllocator>
-struct NiPoint4Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiPoint4Array::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPoint4, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140270000  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
-void BSTArray_int_BSTArrayHeapAllocator_ConstructDefaultItems()
-{
-}
+template void BSTArray<int, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 
 // @f4 0x140270010  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
@@ -2564,9 +2462,7 @@ void BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_ConstructDefaultItems(Entr
 
 // @f4 0x140270080  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
-void BSTArray_NiPoint3_BSTArrayHeapAllocator_ConstructDefaultItems()
-{
-}
+template void BSTArray<NiPoint3, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 
 // @f4 0x140270090  bscore/BSTArray.inl:1313
 // Empty no-op stub.
@@ -2574,9 +2470,7 @@ void __stdcall BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ConstructDefaultIte
 
 // @f4 0x1402700a0  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
-void BSTArray_NiPoint4_BSTArrayHeapAllocator_ConstructDefaultItems()
-{
-}
+template void BSTArray<NiPoint4, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 
 // @f4 0x1402700b0  bscore/BSTArray.h:847
 namespace ns_BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Deallocate {
@@ -2601,9 +2495,7 @@ void BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator::BSTArrayAllocatorFunc
 
 // @f4 0x1402700c0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_int_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<int, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1402700d0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -2741,19 +2633,11 @@ void BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_InitialReserve(void* self, ui
 
 // @f4 0x140270310  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_MoveItems {
-struct NVFlex_Simulation_Explosion;  // NVFlex::Simulation::Explosion
-
-// BSTArray<NVFlex::Simulation::Explosion, BSTArrayHeapAllocator>
-struct NVFlex_Simulation_ExplosionArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct Explosion {
+    uint32_t f[9];   // size 0x24
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void NVFlex_Simulation_ExplosionArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 36  /* sizeof(NVFlex::Simulation::Explosion) */);
-}
 }   // namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_MoveItems::Explosion, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140270340  sdk/nvidia/include/flexext.h:418
 struct FlexExtSmoothTimeStepper
@@ -2909,41 +2793,7 @@ void BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Remove(void* sto
 }
 
 // @f4 0x140270660  bscore/BSTArray.inl:380
-namespace ns_BSTArray_int_BSTArrayHeapAllocator_SetSize {
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<int, BSTArrayHeapAllocator>
-struct IntArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool IntArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 4  /* sizeof(int) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(int) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<int, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1402706f0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_SetSize {
@@ -3127,42 +2977,7 @@ bool BSTArray_NVFlex_Quaternion::BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocato
 }   // namespace ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x1402709b0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize {
-struct NiPoint3;  // NiPoint3
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<NiPoint3, BSTArrayHeapAllocator>
-struct NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool NiPoint3Array::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 12  /* sizeof(NiPoint3) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(NiPoint3) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<NiPoint3, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140270a40  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_SetSize {
@@ -3203,42 +3018,7 @@ bool NiPoint3Array::BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_SetSize(uint32
 }   // namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_SetSize
 
 // @f4 0x140270ad0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_SetSize {
-struct NiPoint4;  // NiPoint4
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<NiPoint4, BSTArrayHeapAllocator>
-struct NiPoint4Array : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool NiPoint4Array::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(NiPoint4) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(NiPoint4) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<NiPoint4, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140270cb0  Havok/physics/physics/dynamics/world/hknpWorld.inl:128
 

@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptObjectBindPolicy in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -26,6 +27,7 @@
 #include "layout/BSTScatterTableKernel_BSFixedString_BoundScript.h"
 #include "layout/BSTSmartPointer_BoundScript.h"
 #include "layout/BoundScript_SimpleValue.h"
+#include "BSTArray.inl"
 
 // @f4 0x1426ea270  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_MergedBoundScript {
@@ -1503,23 +1505,11 @@ void** BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Reserve(BlockPo
 
 // @f4 0x1426eb300  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+struct MergedBoundScript {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
 }   // namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_SetAllocSize::MergedBoundScript, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1426eb380  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy_2 {

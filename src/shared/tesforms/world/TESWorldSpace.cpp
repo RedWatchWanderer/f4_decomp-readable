@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESWorldSpace in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
@@ -74,6 +75,7 @@
 #include "layout/NiTMapBase_DFALL_NiTMapItem_TESFile.h"
 #include "layout/TESObjectREFR.h"
 #include "layout/TESWorldSpace.h"
+#include "BSTArray.inl"
 
 // @f4 0x140490160  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWorldSpace_lambda_3917b636_operator_call {
@@ -8811,32 +8813,7 @@ void NiCamera::BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear(bool ab
 }   // namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear
 
 // @f4 0x14049c6c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Clear {
-// Array whose storage lives behind an allocator header.
-struct BSTArray_NiPoint3_BSScrapArrayAllocator
-{
-    void* pScrapHeap;    // 0x00
-    void* pBuffer;         // 0x08
-    uint32_t uiAllocSize;  // 0x10
-    uint32_t pad14;
-    uint32_t iSize;      // 0x18
-
-    void BSTArray_NiPoint3_BSScrapArrayAllocator_Clear(bool freeMemory);
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_NiPoint3_BSScrapArrayAllocator* array);
-
-// Empties the array, releasing its block first when asked to.
-void BSTArray_NiPoint3_BSScrapArrayAllocator::BSTArray_NiPoint3_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (pBuffer)
-    {
-        if (abFreeMemory)
-            BSScrapArrayAllocator_Deallocate(this);
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Clear
+template void BSTArray<NiPoint3, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14049c720  gamebryo/corelibs/nimain/nitmapbase.inl:197
 class WorldSpaceOffsetMap

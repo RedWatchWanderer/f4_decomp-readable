@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptInternalCodeTasklet in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -12,6 +13,7 @@
 #include "shared/StringHandle.h"
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "BSTArray.inl"
 
 // @f4 0x142784e90  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_GetErrorMsg {
@@ -2052,39 +2054,19 @@ void BSScript::Array::InsertElement(unsigned int auiPos, Variable&& arNewValue)
 
 // @f4 0x142787480  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSScript_Variable_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
+struct Variable {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_BSScript_Variable_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 16);
-}
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_InsertUninitialized::Variable, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1427874e0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_MoveItems {
-struct BSScript_Variable;  // BSScript::Variable
-
-// BSTArray<BSScript::Variable, BSTArrayHeapAllocator>
-struct BSScript_VariableArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct Variable {
+    uint64_t f[2];   // size 0x10
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSScript_VariableArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BSScript::Variable) */);
-}
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_MoveItems::Variable, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x142787580  bsscript/BSScriptStack.h:341
 namespace ns_BSScript_Stack_QReturnValue {
@@ -2211,23 +2193,11 @@ void Array::BSScript_Array_RemoveLastElement()
 
 // @f4 0x1427876e0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_SetAllocSize {
-struct BSScript_Variable;  // BSScript::Variable
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BSScript::Variable, BSTArrayHeapAllocator>
-struct BSScript_VariableArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct Variable {
+    uint64_t f[2];   // size 0x10
 };
-
-// Grows or shrinks the block to room for newSize items.
-void BSScript_VariableArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 16  /* sizeof(BSScript::Variable) */);
-}
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_SetAllocSize::Variable, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142787810  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_14bc8f35 {

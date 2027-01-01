@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSDefaultObject in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stdint.h>
@@ -10,6 +11,7 @@
 #include "types/BGSDefaultObject.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -271,43 +273,10 @@ void* DeleteDefaultObjectFormFactory(void* object, uint32_t flags) {
 }   // namespace ns_DefaultObjectFormFactory_scalar_deleting_dtor
 
 // @f4 0x1402d2360  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Add {
-struct BGSDefaultObject;  // BGSDefaultObject
-
-// BSTArray<BGSDefaultObject*, BSTArrayHeapAllocator>
-struct BGSDefaultObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Add(BGSDefaultObject* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BGSDefaultObjectPtrArray::BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Add(BGSDefaultObject* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BGSDefaultObject*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BGSDefaultObject**>(data)[iindex]) BGSDefaultObject*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BGSDefaultObject*, BSTArrayHeapAllocator>::Add(BGSDefaultObject* const&);
 
 // @f4 0x1402d23c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSDefaultObject;  // BGSDefaultObject
-
-// BSTArray<BGSDefaultObject*, BSTArrayHeapAllocator>
-struct BGSDefaultObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSDefaultObjectPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSDefaultObject*));
-}
-}   // namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSDefaultObject*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402d2400  shared/tesforms/gameplay/BGSDefaultObject.cpp:34
 namespace ns_DefaultObjectFormFactory_Create {
@@ -399,39 +368,10 @@ int DefaultObjectFormFactory_GetObjectType()
 }
 
 // @f4 0x1402d24c0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_MoveItems {
-struct BGSDefaultObject;  // BGSDefaultObject
-
-// BSTArray<BGSDefaultObject*, BSTArrayHeapAllocator>
-struct BGSDefaultObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSDefaultObjectPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSDefaultObject*));
-}
-}   // namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSDefaultObject*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1402d24f0  bscore/BSTArray.inl:1040
-void BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BGSDefaultObject*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1402d2550  shared/tesforms/gameplay/BGSDefaultObject.h:81
 extern "C" void* BSFixedString_ctor_char(void* string, const char* str);

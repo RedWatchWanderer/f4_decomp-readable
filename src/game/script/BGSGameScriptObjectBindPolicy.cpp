@@ -1,4 +1,5 @@
 // Functions of game/script/BGSGameScriptObjectBindPolicy in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
@@ -51,6 +52,7 @@
 #include "layout/BSTSmartPointer_Object.h"
 #include "layout/BSTSmartPointer_StructTypeInfo.h"
 #include "layout/BoundScript_SimpleValue.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -6799,62 +6801,18 @@ uint32_t BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BGSGameSc
 }   // namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BGSGameScriptObjectBindPolicy
 
 // @f4 0x141324a50  bscore/BSTArray.inl:584
-namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_Add {
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-uint32_t BSTArray_unsigned_int64_BSTArrayHeapAllocator_Add(PointerArray* array, void** aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<unsigned __int64, BSTArrayHeapAllocator>::Add(const unsigned __int64&);
 
 // @f4 0x141324ab0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MergedBoundScript {
-struct BSScript_MergedBoundScript;  // BSScript::MergedBoundScript
-class ScrapHeap;
-
-// BSTArray<BSScript::MergedBoundScript, BSScrapArrayAllocator>
-struct BSScript_MergedBoundScriptArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct MergedBoundScript {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSScript_MergedBoundScriptArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSScript::MergedBoundScript) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_MergedBoundScript
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_MergedBoundScript::MergedBoundScript, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141324af0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_AddUninitialized {
-struct UInt64;  // unsigned___int64
-
-// BSTArray<unsigned___int64, BSTArrayHeapAllocator>
-struct UInt64Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t UInt64Array::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(unsigned___int64) */);
-}
-}   // namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<unsigned __int64, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141324b30  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_ObjectBindPolicy {
@@ -7009,25 +6967,7 @@ void BSTArray_BSScript_BoundScript_SimpleValue_BSScrapArrayAllocator_Clear(BSTAr
 }   // namespace ns_BSTArray_BSScript_BoundScript_SimpleValue_BSScrapArrayAllocator_Clear
 
 // @f4 0x141324d50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_Clear {
-struct UInt64;  // unsigned___int64
-
-// BSTArray<unsigned___int64, BSTArrayHeapAllocator>
-struct UInt64Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void UInt64Array::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_Clear
+template void BSTArray<unsigned __int64, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141324da0  bscore/bstsmallsharedarray.h:297
 namespace ns_BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_Clear {
@@ -8022,38 +7962,14 @@ unsigned int BSScript::StructTypeInfo::GetVariableIndex(const BSFixedString& asN
 
 // @f4 0x141325aa0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_InitialReserve {
-// BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 16-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_InitialReserve(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
+struct MergedBoundScript {
+    uint64_t f[2];   // size 0x10
 };
-
-void Array::BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
 }   // namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_InitialReserve::MergedBoundScript, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141325b20  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_unsigned_int64_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<unsigned __int64, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141325b50  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_SimpleValue {
@@ -8612,23 +8528,7 @@ void ReleaseReferencedResourceStorage(Struct* apPtr)
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_Struct_Release
 
 // @f4 0x141325ff0  bscore/BSTArray.inl:1040
-void BSTArray_unsigned_int64_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<unsigned __int64, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x141326050  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_ObjectBindPolicy {

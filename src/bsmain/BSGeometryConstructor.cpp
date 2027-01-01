@@ -1,4 +1,5 @@
 // Functions of bsmain/BSGeometryConstructor in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -24,6 +25,8 @@
 #include "types/BSNiLinesConstructor.h"
 #include "types/BSGeometryConstructor.h"
 #include "NiRefObject.h"
+#include "BSScrapArray.h"
+#include "BSTArray.inl"
 
 // @f4 0x141ce1f20  bsmain/BSGeometryConstructor.cpp:23
 uint64_t BSNiTriShapeConstructor_ctor();
@@ -1297,30 +1300,7 @@ void BSNiLinesConstructor_AddLine_BSGeometryConstructor(unsigned __int64 auiArg0
 }   // namespace ns_BSNiLinesConstructor_AddLine_BSGeometryConstructor
 
 // @f4 0x141ce4e10  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_NiColorA_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_NiColorA_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_Clear
+template void BSTArray<NiColorA, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x141ce4e70  bsmain/BSShapeConstructor.h:234
 namespace ns_BSSupportedShapeConstructor_CreateTriangleData {

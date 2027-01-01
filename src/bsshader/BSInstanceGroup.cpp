@@ -1,4 +1,5 @@
 // Functions of bsshader/BSInstanceGroup in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "BSTArray.h"
@@ -22,6 +23,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/NiPointer_NiProperty.h"
 #include "layout/NiTFlags_unsigned_int64.h"
+#include "BSTArray.inl"
 
 // @f4 0x1428a1180  bsshader/BSInstanceGroup.cpp:32
 namespace ns_BSInstanceGroup_ctor {
@@ -858,35 +860,10 @@ const NiRTTI* BSInstanceGroup_GetRTTI(const BSInstanceGroup*)
 }   // namespace ns_BSInstanceGroup_GetRTTI
 
 // @f4 0x1428a2410  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_MoveItems {
-struct BSGeometry;  // BSGeometry
-
-// BSTArray<BSGeometry*, BSTArrayHeapAllocator>
-struct BSGeometryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSGeometryPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSGeometry*));
-}
-}   // namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSGeometry*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1428a2440  bscore/BSTArray.inl:1146
-void BSTArray_BSGeometry_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<BSGeometry*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x142b4f640  bsshader/BSInstanceGroup.cpp:29
 namespace ns_init_BSInstanceGroup_ms_RTTI {

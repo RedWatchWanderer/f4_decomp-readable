@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDMessagesModel in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -33,6 +34,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -2236,50 +2238,12 @@ void* ThrottleMessageData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_ThrottleMessageData_scalar_deleting_dtor
 
 // @f4 0x140a4b540  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSTEventSink_HUDInventoryChangeMessageEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_HUDInventoryChangeMessageEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSTEventSink_HUDInventoryChangeMessageEvent
+template unsigned int BSTArray<BSTEventSink<HUDInventoryChangeMessageEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDInventoryChangeMessageEvent>* const&);
 
 // @f4 0x140a4b5a0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ShowHUDMessageEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_ShowHUDMessageEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ShowHUDMessageEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<ShowHUDMessageEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ShowHUDMessageEvent>* const&);
 
 // @f4 0x140a4b600  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_Add {
@@ -2314,82 +2278,16 @@ extern "C" uint32_t BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8
 }   // namespace ns_BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_Add
 
 // @f4 0x140a4b6d0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDInventoryChangeMessageEvent {
-struct BSTEventSinkHUDInventoryChangeMessageEvent;  // BSTEventSink<HUDInventoryChangeMessageEvent>
-
-// BSTArray<BSTEventSink<HUDInventoryChangeMessageEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHUDInventoryChangeMessageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkHUDInventoryChangeMessageEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkHUDInventoryChangeMessageEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDInventoryChangeMessageEvent
+template unsigned int BSTArray<BSTEventSink<HUDInventoryChangeMessageEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a4b710  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ShowHUDMessageEvent {
-struct BSTEventSinkShowHUDMessageEvent;  // BSTEventSink<ShowHUDMessageEvent>
-
-// BSTArray<BSTEventSink<ShowHUDMessageEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkShowHUDMessageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkShowHUDMessageEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkShowHUDMessageEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_ShowHUDMessageEvent
+template unsigned int BSTArray<BSTEventSink<ShowHUDMessageEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a4b890  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTEventSink_HUDInventoryChangeMessageEvent {
-struct BSTEventSinkHUDInventoryChangeMessageEvent;  // BSTEventSink<HUDInventoryChangeMessageEvent>
-
-// BSTArray<BSTEventSink<HUDInventoryChangeMessageEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHUDInventoryChangeMessageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkHUDInventoryChangeMessageEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTEventSink_HUDInventoryChangeMessageEvent
+template void BSTArray<BSTEventSink<HUDInventoryChangeMessageEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a4b8c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_ShowHUDMessageEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkShowHUDMessageEvent;  // BSTEventSink<ShowHUDMessageEvent>
-
-// BSTArray<BSTEventSink<ShowHUDMessageEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkShowHUDMessageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkShowHUDMessageEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_ShowHUDMessageEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<ShowHUDMessageEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a4ba40  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Clear {
@@ -2825,36 +2723,10 @@ void BSTGlobalEvent_EventSourceShowHUDMessageEventSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_ShowHUDMessageEvent
 
 // @f4 0x140a4bf40  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_HUDInventoryChangeMessageEvent {
-struct BSTEventSinkHUDInventoryChangeMessageEvent;  // BSTEventSink<HUDInventoryChangeMessageEvent>
-
-// BSTArray<BSTEventSink<HUDInventoryChangeMessageEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHUDInventoryChangeMessageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkHUDInventoryChangeMessageEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkHUDInventoryChangeMessageEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_HUDInventoryChangeMessageEvent
+template void BSTArray<BSTEventSink<HUDInventoryChangeMessageEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a4bf70  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_ShowHUDMessageEvent {
-struct BSTEventSinkShowHUDMessageEvent;  // BSTEventSink<ShowHUDMessageEvent>
-
-// BSTArray<BSTEventSink<ShowHUDMessageEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkShowHUDMessageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkShowHUDMessageEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkShowHUDMessageEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_ShowHUDMessageEvent
+template void BSTArray<BSTEventSink<ShowHUDMessageEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a4bfa0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDMessage_Notify {
@@ -4036,38 +3908,10 @@ void BSTEventSource_HasHUDMessagesEvent_RegisterSink(BSTEventSource_HasHUDMessag
 }   // namespace ns_BSTEventSource_HasHUDMessagesEvent_RegisterSink
 
 // @f4 0x140a4d5d0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_HUDInventoryChangeMessageEvent {
-void BSTArray_RemoveFast_HUDInventoryChangeMessageEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_HUDInventoryChangeMessageEvent
+template void BSTArray<BSTEventSink<HUDInventoryChangeMessageEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a4d630  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_ShowHUDMessageEvent {
-void BSTArray_RemoveFast_ShowHUDMessageEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_ShowHUDMessageEvent
+template void BSTArray<BSTEventSink<ShowHUDMessageEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a4d690  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_ShowHUDMessageEvent {

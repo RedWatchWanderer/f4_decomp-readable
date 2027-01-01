@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatTargetMap in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -109,6 +110,7 @@
 #include "layout/CombatPathingGoalPolicyFindTargetLocation.h"
 #include "layout/CombatTargetLocationSearch.h"
 #include "layout/NiPointer_CombatTargetLocationSearch.h"
+#include "BSTArray.inl"
 
 // @f4 0x141091de0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatTargetMap_lambda_3917b636_operator_call {
@@ -9418,112 +9420,36 @@ void* Holder::CombatTargetReservation_scalar_deleting_dtor(uint32_t flags)
 
 // @f4 0x14109c140  bscore/BSTArray.inl:602
 namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add_CombatTargetMap {
-struct Object;
-struct CombatTargetArc;
-struct Elem2_8;
-
-struct Object
-{
-	BSScrapArrayAllocator k0;
-	BSTArrayBase k18;
+struct CombatTargetArc {
+    uint64_t f[3];   // size 0x18
 };
-
-struct CombatTargetArc
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-};
-
-struct Elem2_8
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-};
-
-unsigned int BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add(Object* apThis, CombatTargetArc* amValue)
-{
-	unsigned int capacity2 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
-	Elem2_8* ploc = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
-	if (ploc)
-	{
-	ploc->u0 = amValue->u0;
-	ploc->u8 = amValue->u8;
-	ploc->u10 = amValue->u10;
-	}
-	return r0;
-}
 }   // namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add_CombatTargetMap
+template unsigned int BSTArray<ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add_CombatTargetMap::CombatTargetArc, BSScrapArrayAllocator>::Add(ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add_CombatTargetMap::CombatTargetArc&&);
 
 // @f4 0x14109c1b0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add_CombatTargetMap_2 {
-
-// BSTArray<CombatTargetArc, BSScrapArrayAllocator>
-struct CombatTargetArcArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const CombatTargetArc& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+struct CombatTargetArc {
+    uint64_t f[3];   // size 0x18
 };
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t CombatTargetArcArrayScrap::Add(const CombatTargetArc& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatTargetArc));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<CombatTargetArc*>(data)[iindex]) CombatTargetArc(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add_CombatTargetMap_2
+template unsigned int BSTArray<ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add_CombatTargetMap_2::CombatTargetArc, BSScrapArrayAllocator>::Add(const ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add_CombatTargetMap_2::CombatTargetArc&);
 
 // @f4 0x14109c230  bscore/BSTArray.inl:602
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap {
-
-// BSTArray<CombatTargetArc, BSTArrayHeapAllocator>
-struct CombatTargetArcArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(CombatTargetArc&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+struct CombatTargetArc {
+    uint64_t f[3];   // size 0x18
 };
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t CombatTargetArcArray::Add(CombatTargetArc&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatTargetArc));
-    new (&static_cast<CombatTargetArc*>(data)[index]) CombatTargetArc(amValue);
-    return index;
-}
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap
+template unsigned int BSTArray<ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap::CombatTargetArc, BSTArrayHeapAllocator>::Add(ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap::CombatTargetArc&&);
 
 // @f4 0x14109c2a0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap_2 {
-// CombatTargetArc
 struct CombatTargetArc {
-    uint64_t value0;
-    uint64_t value1;
-    uint64_t pTargetLocation;
+    uint64_t f[3];   // size 0x18
 };
-
-// BSTArray<CombatTargetArc, BSTArrayHeapAllocator>
-struct CombatTargetArcArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const CombatTargetArc& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t CombatTargetArcArray::Add(const CombatTargetArc& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatTargetArc));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<CombatTargetArc*>(data)[iindex]) CombatTargetArc(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap_2
+// CombatTargetArc
+template unsigned int BSTArray<ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap_2::CombatTargetArc, BSTArrayHeapAllocator>::Add(const ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap_2::CombatTargetArc&);
 
 // @f4 0x14109cd70  game/ai/combat/CombatPathBuilder.inl:229
 namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
@@ -9613,77 +9539,35 @@ void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindTargetLocatio
 
 // @f4 0x14109ce30  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_AddUninitialized {
-struct CombatTargetLocationData;  // CombatTargetLocationData
-
-// BSTArray<CombatTargetLocationData, BSTArrayHeapAllocator>
-struct CombatTargetLocationDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CombatTargetLocationData {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatTargetLocationDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(CombatTargetLocationData) */);
-}
 }   // namespace ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_AddUninitialized::CombatTargetLocationData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14109ce70  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_AddUninitialized {
-struct CombatTargetArc;  // CombatTargetArc
-class ScrapHeap;
-
-// BSTArray<CombatTargetArc, BSScrapArrayAllocator>
-struct CombatTargetArcArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CombatTargetArc {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatTargetArcArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(CombatTargetArc) */);
-}
 }   // namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_AddUninitialized::CombatTargetArc, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14109ceb0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_AddUninitialized {
-struct CombatTargetArc;  // CombatTargetArc
-
-// BSTArray<CombatTargetArc, BSTArrayHeapAllocator>
-struct CombatTargetArcArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CombatTargetArc {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatTargetArcArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(CombatTargetArc) */);
-}
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_AddUninitialized::CombatTargetArc, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14109cef0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CombatTargetLocationAngle {
-struct CombatTargetLocationAngle;  // CombatTargetLocationAngle
-class ScrapHeap;
-
-// BSTArray<CombatTargetLocationAngle, BSScrapArrayAllocator>
-struct CombatTargetLocationAngleArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CombatTargetLocationAngle {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatTargetLocationAngleArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(CombatTargetLocationAngle) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_CombatTargetLocationAngle
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CombatTargetLocationAngle::CombatTargetLocationAngle, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14109cf30  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatTargetReservation {
@@ -9830,97 +9714,35 @@ void NiCamera::BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Clear(
 
 // @f4 0x14109d3b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_Clear {
-struct CombatTargetLocationData;  // CombatTargetLocationData
-
-// BSTArray<CombatTargetLocationData, BSTArrayHeapAllocator>
-struct CombatTargetLocationDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CombatTargetLocationData {
+    uint64_t f[4];   // size 0x20
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatTargetLocationDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_Clear::CombatTargetLocationData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14109d3e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct CombatTargetArc {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_CombatTargetArc_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_CombatTargetArc_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Clear::CombatTargetArc, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14109d410  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Clear {
-struct CombatTargetArc;  // CombatTargetArc
-
-// BSTArray<CombatTargetArc, BSTArrayHeapAllocator>
-struct CombatTargetArcArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CombatTargetArc {
+    uint64_t f[3];   // size 0x18
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatTargetArcArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Clear::CombatTargetArc, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14109d440  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct CombatTargetLocationAngle {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Clear::CombatTargetLocationAngle, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14109d570  game/ai/combat/CombatPath.h:277
 namespace ns_CombatPathT_CloneRequest_CombatTargetMap {
@@ -10002,15 +9824,11 @@ void BSTArray_ConstructDefaultItems_CombatTargetLocationData()
 
 // @f4 0x14109d5c0  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
-void BSTArray_CombatTargetArc_BSScrapArrayAllocator_ConstructDefaultItems()
-{
-}
+template void BSTArray<CombatTargetArc, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 
 // @f4 0x14109d5d0  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
-void BSTArray_CombatTargetArc_BSTArrayHeapAllocator_ConstructDefaultItems()
-{
-}
+template void BSTArray<CombatTargetArc, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 
 // @f4 0x14109d5e0  bscore/BSTScatterTable.h:209
 void BSTScatterTableKernel_ConstructEntry_CombatTargetReservation(void* apEntry, void* apNext, void* aKey, void* aValue)
@@ -10813,21 +10631,15 @@ void BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_DestructItems()
 
 // @f4 0x14109e4b0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_CombatTargetArc_BSScrapArrayAllocator_DestructItems()
-{
-}
+template void BSTArray<CombatTargetArc, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14109e4c0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_CombatTargetArc_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<CombatTargetArc, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14109e4d0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_DestructItems()
-{
-}
+template void BSTArray<CombatTargetLocationAngle, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14109e4e0  game/ai/combat/CombatPathBuilder.inl:378
 namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
@@ -12076,30 +11888,12 @@ bool BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Insert(ScrapArra
 
 // @f4 0x1410a0120  bscore/BSTArray.inl:763
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Insert {
-// A BSTArray of 24-byte items laid out as the engine's arrays are.
-struct Item24Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
+struct CombatTargetArc {
+    uint64_t f[3];   // size 0x18
 };
-
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* items, uint32_t capacity,
-                   uint32_t index, uint32_t itemSize);
-
-bool BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Insert(Item24Array* array, uint32_t aiIndex, const CombatTargetArc* amValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex,
-                                  sizeof(CombatTargetArc));
-    if (bres) {
-        CombatTargetArc* ploc = &static_cast<CombatTargetArc*>(array->allocator.data)[aiIndex];
-        if (ploc) {
-            *ploc = *amValue;
-        }
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Insert
+// A BSTArray of 24-byte items laid out as the engine's arrays are.
+template bool BSTArray<ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Insert::CombatTargetArc, BSTArrayHeapAllocator>::Insert(unsigned int, ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Insert::CombatTargetArc&&);
 
 // @f4 0x1410a01b0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_InsertUninitialized {
@@ -12145,23 +11939,11 @@ uint32_t BSTArray_InsertUninitialized_CombatTargetMap(char* self, uint32_t aiInd
 
 // @f4 0x1410a0230  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_CombatTargetArc_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
+struct CombatTargetArc {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_CombatTargetArc_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 24);
-}
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_InsertUninitialized::CombatTargetArc, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1410a0270  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
@@ -12571,25 +12353,15 @@ void CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, Comb
 
 // @f4 0x1410a0c00  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize18(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), aiDestIndex, aiSrcIndex, aiCount, 0x18);
-}
+template void BSTArray<CombatTargetArc, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1410a0c30  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_MoveItems {
-struct CombatTargetArc;  // CombatTargetArc
-
-// BSTArray<CombatTargetArc, BSTArrayHeapAllocator>
-struct CombatTargetArcArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct CombatTargetArc {
+    uint64_t f[3];   // size 0x18
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void CombatTargetArcArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 24  /* sizeof(CombatTargetArc) */);
-}
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_MoveItems::CombatTargetArc, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1410a0c60  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatTargetReservation {
@@ -13418,38 +13190,10 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatTargetReservation() {
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatTargetReservation
 
 // @f4 0x1410a1160  bscore/BSTArray.inl:1040
-void BSTArray_CombatTargetArc_BSScrapArrayAllocator_Remove(void* self, uint32_t index, uint32_t count)
-{
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
-    if (count == base->size) {
-        if (*reinterpret_cast<void**>(raw + 0x8) != nullptr) {
-            base->size = 0;
-        }
-    } else {
-        base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, index + count, base->size - index - count, 0x18);
-        base->size -= count;
-    }
-}
+template void BSTArray<CombatTargetArc, BSScrapArrayAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1410a11d0  bscore/BSTArray.inl:1040
-void BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 24);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<CombatTargetArc, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1410a1230  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_CombatTargetReservation {
@@ -14264,62 +14008,27 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
 
 // @f4 0x1410a1fb0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_CombatTargetArc_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+struct CombatTargetArc {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_CombatTargetArc_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 24);
-}
 }   // namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_SetAllocSize::CombatTargetArc, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1410a1ff0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_CombatTargetArc_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct CombatTargetArc {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_CombatTargetArc_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 24);
-}
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_SetAllocSize::CombatTargetArc, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1410a2030  bscore/BSTArray.inl:451
 namespace ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+struct CombatTargetLocationAngle {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
 }   // namespace ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_SetAllocSize::CombatTargetLocationAngle, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1410a2080  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_CombatTargetReservation_BSTScatterTableHeapAllocator {
@@ -14398,119 +14107,27 @@ void BSTScatterTableBase_SetAtImpl_uint_CombatTargetReservation_BSTScatterTableH
 
 // @f4 0x1410a22d0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_SetSize {
-struct CombatTargetLocationData;  // CombatTargetLocationData
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<CombatTargetLocationData, BSTArrayHeapAllocator>
-struct CombatTargetLocationDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct CombatTargetLocationData {
+    uint64_t f[4];   // size 0x20
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool CombatTargetLocationDataArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 32  /* sizeof(CombatTargetLocationData) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 32  /* sizeof(CombatTargetLocationData) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_SetSize::CombatTargetLocationData, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1410a2360  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_SetSize {
-struct CombatTargetArc;  // CombatTargetArc
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<CombatTargetArc, BSScrapArrayAllocator>
-struct CombatTargetArcArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct CombatTargetArc {
+    uint64_t f[3];   // size 0x18
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool CombatTargetArcArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 24  /* sizeof(CombatTargetArc) */);
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(CombatTargetArc) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_SetSize
+template bool BSTArray<ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_SetSize::CombatTargetArc, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x1410a23f0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_SetSize {
-struct CombatTargetArc;  // CombatTargetArc
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<CombatTargetArc, BSTArrayHeapAllocator>
-struct CombatTargetArcArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct CombatTargetArc {
+    uint64_t f[3];   // size 0x18
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool CombatTargetArcArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(CombatTargetArc) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(CombatTargetArc) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_SetSize::CombatTargetArc, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1410a24c0  game/ai/combat/CombatPath.h:269
 namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatTargetMap {

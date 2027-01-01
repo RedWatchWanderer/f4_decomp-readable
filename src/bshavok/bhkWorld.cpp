@@ -1,4 +1,5 @@
 // Functions of bshavok/bhkWorld in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -72,6 +73,7 @@
 #include "layout/BSAutoLock_BSReadWriteLock.h"
 #include "layout/bhkWorld.h"
 #include "layout/hkRefPtr_hknpBSWorld.h"
+#include "BSTArray.inl"
 
 namespace bhkWorldNS { struct ObjectRecData; }
 template <class L, class R> struct ArrayEqualFunctor;
@@ -11689,27 +11691,8 @@ uint64_t * hknpBackfaceCollisionModifier_scalar_deleting_dtor(uint64_t *argument
 }   // namespace ns_hknpBackfaceCollisionModifier_scalar_deleting_dtor
 
 // @f4 0x141d7a280  bscore/BSTArray.inl:602
-namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& amValue)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<bhkIWorldStepListener*, BSTArrayHeapAllocator>::Add(bhkIWorldStepListener*&&);
 
 // @f4 0x141d7a360  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_hknpSetBodyMassCommand {
@@ -12003,22 +11986,7 @@ void BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0::BSTLockle
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Add
 
 // @f4 0x141d7a650  bscore/BSTArray.inl:731
-namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_AddUninitialized {
-struct BhkIWorldStepListener;  // bhkIWorldStepListener
-
-// BSTArray<bhkIWorldStepListener*, BSTArrayHeapAllocator>
-struct BhkIWorldStepListenerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BhkIWorldStepListenerPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BhkIWorldStepListener*));
-}
-}   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<bhkIWorldStepListener*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141d7a690  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_hknpBSScaleConvexShapeCommand {
@@ -12130,67 +12098,15 @@ void* BSTScatterTableHeapAllocator_Allocate_hknpBSWorld(ArrayAllocator*, uint32_
 }
 
 // @f4 0x141d7a970  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_Clear {
-struct BhkCharProxyController;  // bhkCharProxyController
-
-// BSTArray<bhkCharProxyController*, BSTArrayHeapAllocator>
-struct BhkCharProxyControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BhkCharProxyControllerPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_Clear
+class bhkCharProxyController;
+template void BSTArray<bhkCharProxyController*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141d7a9a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_Clear {
-struct BhkCharRigidBodyController;  // bhkCharRigidBodyController
-
-// BSTArray<bhkCharRigidBodyController*, BSTArrayHeapAllocator>
-struct BhkCharRigidBodyControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BhkCharRigidBodyControllerPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_Clear
+class bhkCharRigidBodyController;
+template void BSTArray<bhkCharRigidBodyController*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141d7a9d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Clear {
-struct BhkIWorldStepListener;  // bhkIWorldStepListener
-
-// BSTArray<bhkIWorldStepListener*, BSTArrayHeapAllocator>
-struct BhkIWorldStepListenerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BhkIWorldStepListenerPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Clear
+template void BSTArray<bhkIWorldStepListener*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141d7aa00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_hknpBSScaleConvexShapeCommand {
@@ -13522,20 +13438,7 @@ void HknpBackfaceCollisionModifierSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_hknpBackfaceCollisionModifier
 
 // @f4 0x141d7bc80  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_MoveItems {
-struct BhkIWorldStepListener;  // bhkIWorldStepListener
-
-// BSTArray<bhkIWorldStepListener*, BSTArrayHeapAllocator>
-struct BhkIWorldStepListenerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BhkIWorldStepListenerPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BhkIWorldStepListener*));
-}
-}   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<bhkIWorldStepListener*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141d7bcb0  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Next {
@@ -13860,25 +13763,7 @@ void BSTScatterTableBase_Rehash_hknpBSWorld(Table_BSTScatterTableBase_Rehash_hkn
 }   // namespace ns_BSTScatterTableBase_Rehash_hknpBSWorld
 
 // @f4 0x141d7c320  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Remove {
-void BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (aiHowMany == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
-                                  array->elements.size - aiIndex - aiHowMany, 8);
-        array->elements.size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Remove
+template void BSTArray<bhkIWorldStepListener*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x141d7c380  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_hknpBSWorld {

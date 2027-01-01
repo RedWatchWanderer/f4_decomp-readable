@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSEquipSlot in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <intrin.h>
@@ -18,6 +19,7 @@
 #include "shared/IFormFactory.h"
 #include "ENUM_FORM_ID.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x1405639a0  shared/tesforms/character/BGSEquipSlot.cpp:28
 namespace ns_BGSEquipSlot_ctor {
@@ -1993,25 +1995,8 @@ BGSEquipSlot* BGSEquipSlot_scalar_deleting_dtor(BGSEquipSlot* slot, uint32_t del
 }
 
 // @f4 0x140565d70  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_Clear {
-struct BGSEquipSlot;  // BGSEquipSlot
-
-// BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator>
-struct BGSEquipSlotPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSEquipSlotPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_Clear
+class BGSEquipSlot;
+template void BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140565e50  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSEquipSlot_124_GetFormID {
@@ -2096,72 +2081,16 @@ OBJECT_TYPE GetObjectType(const BGSEquipSlotObjectFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_GetObjectType
 
 // @f4 0x140565ea0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_MoveItems {
-struct BGSEquipSlot;  // BGSEquipSlot
-
-// BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator>
-struct BGSEquipSlotPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSEquipSlotPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSEquipSlot*));
-}
-}   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_MoveItems
+class BGSEquipSlot;
+template void BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140565ee0  bscore/BSTArray.inl:1040
-void BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+class BGSEquipSlot;
+template void BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140565f60  bscore/BSTArray.inl:380
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t count)
-{
-    bool bres = true;
-    if (count == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (count == array->base.size) {
-        bres = true;
-    } else if (count > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = count;
-    }
-    return bres;
-}
+class BGSEquipSlot;
+template bool BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1429d3aa0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEquipSlot {

@@ -1,4 +1,5 @@
 // Functions of bsmain/BSMultiStreamInstanceTriShape in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "NiTransform.h"
@@ -24,6 +25,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/IRendererResourceManager.h"
 #include "types/BSMultiStreamInstanceTriShape.h"
+#include "BSTArray.inl"
 
 // @f4 0x141cc2f80  bsmain/BSMultiStreamInstanceTriShape.cpp:158
 extern "C" void BSTriShape_CopyMembers(void* self, void* other);
@@ -1058,111 +1060,41 @@ void* BSMultiStreamInstanceTriShape_InstanceGroup_scalar_deleting_dtor(InstanceG
 }   // namespace ns_BSMultiStreamInstanceTriShape_InstanceGroup_scalar_deleting_dtor
 
 // @f4 0x141cc5610  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSMultiStreamInstanceTriShape_InstanceGroup {
-struct BSMultiStreamInstanceTriShape_InstanceGroup;  // BSMultiStreamInstanceTriShape::InstanceGroup
-
-// BSTArray<BSMultiStreamInstanceTriShape::InstanceGroup*, BSTArrayHeapAllocator>
-struct BSMultiStreamInstanceTriShape_InstanceGroupPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSMultiStreamInstanceTriShape_InstanceGroup* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSMultiStreamInstanceTriShape_InstanceGroupPtrArray::Add(BSMultiStreamInstanceTriShape_InstanceGroup* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSMultiStreamInstanceTriShape_InstanceGroup*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSMultiStreamInstanceTriShape_InstanceGroup**>(data)[iindex]) BSMultiStreamInstanceTriShape_InstanceGroup*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSMultiStreamInstanceTriShape_InstanceGroup
+namespace ns_BSTArray_Add_BSMultiStreamInstanceTriShape_InstanceGroup { struct InstanceGroup; }   // BSMultiStreamInstanceTriShape::InstanceGroup
+template unsigned int BSTArray<ns_BSTArray_Add_BSMultiStreamInstanceTriShape_InstanceGroup::InstanceGroup*, BSTArrayHeapAllocator>::Add(ns_BSTArray_Add_BSMultiStreamInstanceTriShape_InstanceGroup::InstanceGroup* const&);
 
 // @f4 0x141cc5670  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_InstanceGroup {
-struct BSMultiStreamInstanceTriShape_InstanceGroup;  // BSMultiStreamInstanceTriShape::InstanceGroup
-
-// BSTArray<BSMultiStreamInstanceTriShape::InstanceGroup*, BSTArrayHeapAllocator>
-struct BSMultiStreamInstanceTriShape_InstanceGroupPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSMultiStreamInstanceTriShape_InstanceGroupPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSMultiStreamInstanceTriShape_InstanceGroup*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_InstanceGroup
+namespace ns_BSTArray_AddUninitialized_InstanceGroup { struct InstanceGroup; }   // BSMultiStreamInstanceTriShape::InstanceGroup
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_InstanceGroup::InstanceGroup*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141cc56b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_GroupAttachTask {
-struct BSMultiStreamInstanceTriShape_GroupAttachTask;  // BSMultiStreamInstanceTriShape::GroupAttachTask
-
-// BSTArray<BSMultiStreamInstanceTriShape::GroupAttachTask, BSTArrayHeapAllocator>
-struct BSMultiStreamInstanceTriShape_GroupAttachTaskArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct GroupAttachTask {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSMultiStreamInstanceTriShape_GroupAttachTaskArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(BSMultiStreamInstanceTriShape::GroupAttachTask) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_GroupAttachTask
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_GroupAttachTask::GroupAttachTask, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141cc56f0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_InstanceGroup {
-struct BSMultiStreamInstanceTriShape_InstanceGroup;  // BSMultiStreamInstanceTriShape::InstanceGroup
-
-// BSTArray<BSMultiStreamInstanceTriShape::InstanceGroup*, BSTArrayHeapAllocator>
-struct BSMultiStreamInstanceTriShape_InstanceGroupPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSMultiStreamInstanceTriShape_InstanceGroupPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_InstanceGroup
+namespace ns_BSTArray_Clear_InstanceGroup { struct InstanceGroup; }   // BSMultiStreamInstanceTriShape::InstanceGroup
+template void BSTArray<ns_BSTArray_Clear_InstanceGroup::InstanceGroup*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141cc5720  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_GroupAttachTask {
-struct BSMultiStreamInstanceTriShape_GroupAttachTask;  // BSMultiStreamInstanceTriShape::GroupAttachTask
-
-// BSTArray<BSMultiStreamInstanceTriShape::GroupAttachTask, BSTArrayHeapAllocator>
-struct BSMultiStreamInstanceTriShape_GroupAttachTaskArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct GroupAttachTask {
+    uint64_t f[3];   // size 0x18
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSMultiStreamInstanceTriShape_GroupAttachTaskArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_GroupAttachTask
+template void BSTArray<ns_BSTArray_Clear_GroupAttachTask::GroupAttachTask, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141cc5760  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSMultiStreamInstanceTriShape {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSMultiStreamInstanceTriShape()
-{
-}
+struct GroupAttachTask {
+    uint64_t f[3];   // size 0x18
+};
 }   // namespace ns_BSTArray_DestructItems_BSMultiStreamInstanceTriShape
+// Does nothing (an empty override or callback).
+template void BSTArray<ns_BSTArray_DestructItems_BSMultiStreamInstanceTriShape::GroupAttachTask, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x141cc5770  bsmain/BSInstanceTriShape.h:38
 namespace ns_BSInstanceTriShape_GetRTTI {
@@ -1200,39 +1132,19 @@ const NiRTTI* BSMultiStreamInstanceTriShape::GetRTTI() const
 
 // @f4 0x141cc5790  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSMultiStreamInstanceTriShape {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_BSMultiStreamInstanceTriShape(uint32_t count);
+struct GroupAttachTask {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BSMultiStreamInstanceTriShape(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
-}
 }   // namespace ns_BSTArray_InitialReserve_BSMultiStreamInstanceTriShape
+template bool BSTArray<ns_BSTArray_InitialReserve_BSMultiStreamInstanceTriShape::GroupAttachTask, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141cc57d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSMultiStreamInstanceTriShape {
-struct BSMultiStreamInstanceTriShape_GroupAttachTask;  // BSMultiStreamInstanceTriShape::GroupAttachTask
-
-// BSTArray<BSMultiStreamInstanceTriShape::GroupAttachTask, BSTArrayHeapAllocator>
-struct BSMultiStreamInstanceTriShape_GroupAttachTaskArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct GroupAttachTask {
+    uint64_t f[3];   // size 0x18
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSMultiStreamInstanceTriShape_GroupAttachTaskArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 24  /* sizeof(BSMultiStreamInstanceTriShape::GroupAttachTask) */);
-}
 }   // namespace ns_BSTArray_MoveItems_BSMultiStreamInstanceTriShape
+template void BSTArray<ns_BSTArray_MoveItems_BSMultiStreamInstanceTriShape::GroupAttachTask, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141cc5820  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSMultiStreamInstanceTriShape(void* storage, uint32_t first, uint32_t count)

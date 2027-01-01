@@ -1,4 +1,5 @@
 // Functions of bsmenu/components/BSGFxShaderFXTarget in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -20,6 +21,7 @@
 #include "BSTEventSink.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/BackgroundColorTypes.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct ApplyColorUpdateEvent;
@@ -1317,43 +1319,10 @@ void* BSGFxShaderFXTarget_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSGFxShaderFXTarget_scalar_deleting_dtor
 
 // @f4 0x1420f3a00  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ApplyColorUpdateEvent_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkApplyColorUpdateEvent;  // BSTEventSink<ApplyColorUpdateEvent>
-
-// BSTArray<BSTEventSink<ApplyColorUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkApplyColorUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkApplyColorUpdateEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkApplyColorUpdateEventPtrArray::Add(BSTEventSinkApplyColorUpdateEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkApplyColorUpdateEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkApplyColorUpdateEvent**>(data)[iindex]) BSTEventSinkApplyColorUpdateEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ApplyColorUpdateEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<ApplyColorUpdateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ApplyColorUpdateEvent>* const&);
 
 // @f4 0x1420f3a60  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ApplyColorUpdateEvent {
-struct BSTEventSinkApplyColorUpdateEvent;  // BSTEventSink<ApplyColorUpdateEvent>
-
-// BSTArray<BSTEventSink<ApplyColorUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkApplyColorUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkApplyColorUpdateEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkApplyColorUpdateEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_ApplyColorUpdateEvent
+template unsigned int BSTArray<BSTEventSink<ApplyColorUpdateEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1420f3aa0  bscore/BSTObjectArena.h:554
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
@@ -1383,31 +1352,7 @@ uint64_t* BuildChunkIteratorAtBoundary280(const uintptr_t* fields, uint64_t* res
 }
 
 // @f4 0x1420f3b10  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_ApplyColorUpdateEvent_BSTArrayHeapAllocator_Clear {
-struct ArrayStorage
-{
-    void* pBuffer;
-    uint32_t iAllocSize;
-};
-
-struct BSTArray_BSTEventSink_ApplyColorUpdateEvent__ptr
-{
-    ArrayStorage storage;
-    uint32_t iSize;
-};
-
-void BSTArrayHeapAllocator_Deallocate(ArrayStorage* storage);
-
-void BSTArray_BSTEventSink_ApplyColorUpdateEvent_BSTArrayHeapAllocator_Clear(BSTArray_BSTEventSink_ApplyColorUpdateEvent__ptr* array, bool abFreeMemory)
-{
-    if (array->storage.pBuffer)
-    {
-        if (abFreeMemory)
-            BSTArrayHeapAllocator_Deallocate(&array->storage);
-        array->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_ApplyColorUpdateEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<ApplyColorUpdateEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1420f3b40  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSGFxShaderFXTarget {
@@ -1620,20 +1565,7 @@ void BSTGlobalEvent_EventSourceApplyColorUpdateEventSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_ApplyColorUpdateEvent
 
 // @f4 0x1420f3e10  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_ApplyColorUpdateEvent {
-struct BSTEventSinkApplyColorUpdateEvent;  // BSTEventSink<ApplyColorUpdateEvent>
-
-// BSTArray<BSTEventSink<ApplyColorUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkApplyColorUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkApplyColorUpdateEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkApplyColorUpdateEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_ApplyColorUpdateEvent
+template void BSTArray<BSTEventSink<ApplyColorUpdateEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1420f3e40  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ApplyColorUpdateEvent_Notify {
@@ -1898,21 +1830,7 @@ void BSTEventSource_ApplyColorUpdateEvent_RegisterSink(BSTEventSource_ApplyColor
 }   // namespace ns_BSTEventSource_ApplyColorUpdateEvent_RegisterSink
 
 // @f4 0x1420f43c0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_ApplyColorUpdateEvent {
-void BSTArray_RemoveFast_ApplyColorUpdateEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_ApplyColorUpdateEvent
+template void BSTArray<BSTEventSink<ApplyColorUpdateEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1420f4420  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BSGFxShaderFXTarget {

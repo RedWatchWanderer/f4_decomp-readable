@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptQuestCallbackMgr in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdio.h>
 #include <stdarg.h>
@@ -23,6 +24,7 @@
 #include "BSScript_IVirtualMachine.h"
 #include "enums/BSStorageDefs.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "BSTArray.inl"
 
 // @f4 0x1413496c0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -4664,21 +4666,11 @@ uint32_t GameScript_Anonymous_namespace_ScriptWithStageArray::AddUninitialized()
 
 // @f4 0x141351300  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_SuspendedScript {
-struct GameScript_SuspendedScript;  // GameScript::SuspendedScript
-
-// BSTArray<GameScript::SuspendedScript, BSTArrayHeapAllocator>
-struct GameScript_SuspendedScriptArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct SuspendedScript {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t GameScript_SuspendedScriptArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(GameScript::SuspendedScript) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_SuspendedScript
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_SuspendedScript::SuspendedScript, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141351340  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:556
 namespace ns_GameScript_QuestMgrInternal_WaitingOnProcessEventScripts_AddWaitingScript {

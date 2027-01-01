@@ -22,4 +22,13 @@ public:
     BSTArray<BSTEventSink<T0> *,BSTArrayHeapAllocator> pPendingRegistersA;   // 0x20
     BSTArray<BSTEventSink<T0> *,BSTArrayHeapAllocator> pPendingUnregistersA;   // 0x38
     unsigned char cNotifying;   // 0x50
+
+    // the original's member functions (1 Jan 2027, from the type records); their bodies are in BSTEventSource.inl.
+    // The constructor is opt-in: write #define BSTEVENTSOURCE_SPECIAL_MEMBERS before the first #include.
+#if defined(BSTEVENTSOURCE_SPECIAL_MEMBERS)
+    BSTEventSource();
+#endif
+    void RegisterSink(BSTEventSink<T0>* apSink);
+    void UnregisterSink(BSTEventSink<T0>* apSink);
+    void Notify(const T0& arEvent);
 };

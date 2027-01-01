@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSRefAlias in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -45,6 +46,8 @@
 #include "layout/BGSRefAlias_GenericFillData.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x140579de0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSRefAlias_lambda_3917b636_operator_call {
@@ -5180,127 +5183,27 @@ void* BGSRefAlias_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BGSRefAlias_scalar_deleting_dtor
 
 // @f4 0x140583a00  bscore/BSTArray.inl:602
-namespace ns_BSTArray_SpellItem_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_SpellItem_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& amValue)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_SpellItem_BSTArrayHeapAllocator_Add
+class SpellItem;
+template unsigned int BSTArray<SpellItem*, BSTArrayHeapAllocator>::Add(SpellItem*&&);
 
 // @f4 0x140583a60  bscore/BSTArray.inl:602
-namespace ns_BSTArray_TESFaction_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_TESFaction_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& amValue)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESFaction_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<TESFaction*, BSTArrayHeapAllocator>::Add(TESFaction*&&);
 
 // @f4 0x140583ac0  bscore/BSTArray.inl:602
-namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_Add_BGSRefAlias {
 // The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_TESPackage_BSTArrayHeapAllocator_Add_BGSRefAlias(KeywordPointerArray* array, Keyword* const& amValue)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_Add_BGSRefAlias
+template unsigned int BSTArray<TESPackage*, BSTArrayHeapAllocator>::Add(TESPackage*&&);
 
 // @f4 0x140583b20  bscore/BSTArray.inl:731
-namespace ns_BSTArray_SpellItem_BSTArrayHeapAllocator_AddUninitialized {
-struct SpellItem;  // SpellItem
-
-// BSTArray<SpellItem*, BSTArrayHeapAllocator>
-struct SpellItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t SpellItemPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(SpellItem*));
-}
-}   // namespace ns_BSTArray_SpellItem_BSTArrayHeapAllocator_AddUninitialized
+class SpellItem;
+template unsigned int BSTArray<SpellItem*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140583b60  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESFaction_BSTArrayHeapAllocator_AddUninitialized {
-struct TESFaction;  // TESFaction
-
-// BSTArray<TESFaction*, BSTArrayHeapAllocator>
-struct TESFactionPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESFactionPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESFaction*));
-}
-}   // namespace ns_BSTArray_TESFaction_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<TESFaction*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140583ba0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_AddUninitialized {
-struct TESPackage;  // TESPackage
-
-// BSTArray<TESPackage*, BSTArrayHeapAllocator>
-struct TESPackagePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESPackagePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESPackage*));
-}
-}   // namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<TESPackage*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140583be0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_SpellItem {
@@ -5511,67 +5414,14 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSRefAlias_TESLevItem(ArrayAllocato
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSRefAlias_TESLevItem
 
 // @f4 0x140583f00  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_SpellItem_BSTArrayHeapAllocator_Clear {
-struct SpellItem;  // SpellItem
-
-// BSTArray<SpellItem*, BSTArrayHeapAllocator>
-struct SpellItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void SpellItemPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_SpellItem_BSTArrayHeapAllocator_Clear
+class SpellItem;
+template void BSTArray<SpellItem*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140583f30  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESFaction_BSTArrayHeapAllocator_Clear {
-struct TESFaction;  // TESFaction
-
-// BSTArray<TESFaction*, BSTArrayHeapAllocator>
-struct TESFactionPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESFactionPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESFaction_BSTArrayHeapAllocator_Clear
+template void BSTArray<TESFaction*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140583f60  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_Clear {
-struct TESPackage;  // TESPackage
-
-// BSTArray<TESPackage*, BSTArrayHeapAllocator>
-struct TESPackagePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESPackagePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_Clear
+template void BSTArray<TESPackage*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405842e0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSBaseAlias_BSTArray {
@@ -6425,52 +6275,14 @@ BSTScatterTableEntry_BGSRefAlias_ptr_TESLevItem_ptr* BSTScatterTableKernel_GetNe
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSRefAlias_TESLevItem
 
 // @f4 0x1405854d0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_SpellItem_BSTArrayHeapAllocator_MoveItems {
-struct SpellItem;  // SpellItem
-
-// BSTArray<SpellItem*, BSTArrayHeapAllocator>
-struct SpellItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void SpellItemPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(SpellItem*));
-}
-}   // namespace ns_BSTArray_SpellItem_BSTArrayHeapAllocator_MoveItems
+class SpellItem;
+template void BSTArray<SpellItem*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140585500  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESFaction_BSTArrayHeapAllocator_MoveItems {
-struct TESFaction;  // TESFaction
-
-// BSTArray<TESFaction*, BSTArrayHeapAllocator>
-struct TESFactionPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void TESFactionPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESFaction*));
-}
-}   // namespace ns_BSTArray_TESFaction_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<TESFaction*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140585530  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_MoveItems {
-struct TESPackage;  // TESPackage
-
-// BSTArray<TESPackage*, BSTArrayHeapAllocator>
-struct TESPackagePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void TESPackagePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESPackage*));
-}
-}   // namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<TESPackage*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140585560  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSBaseAlias_uint {
@@ -7872,61 +7684,14 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_BGSRefAlias_TESLevItem()
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSRefAlias_TESLevItem
 
 // @f4 0x1405864e0  bscore/BSTArray.inl:1040
-void BSTArray_SpellItem_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+class SpellItem;
+template void BSTArray<SpellItem*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140586540  bscore/BSTArray.inl:1040
-void BSTArray_TESFaction_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<TESFaction*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1405865a0  bscore/BSTArray.inl:1040
-void BSTArray_TESPackage_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<TESPackage*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140586600  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_SpellItem {
@@ -8296,23 +8061,7 @@ void BSTScatterTableBase_RemoveImpl_BGSRefAlias_TESLevItem(char* apThis, unsigne
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSRefAlias_TESLevItem
 
 // @f4 0x140586b00  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_BSTTuple_BGSKeyword {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_BSTTuple_BGSKeyword(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSTTuple_BGSKeyword(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
-}   // namespace ns_BSTArray_SetAllocSize_BSTTuple_BGSKeyword
+template bool BSTArray<BSTTuple<BGSKeyword*,unsigned int>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140586c10  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSRefAlias_BSTArray_SpellItem_BSTScatterTableHeapAllocator {

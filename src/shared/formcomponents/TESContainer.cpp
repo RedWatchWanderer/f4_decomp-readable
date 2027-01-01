@@ -1,4 +1,5 @@
 // Functions of shared/formcomponents/TESContainer in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "ActorValueOwner.h"
 #include <stdint.h>
@@ -49,6 +50,7 @@
 #include "layout/BGSProjectile.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x14014e1a0  bsmain/BSModelDB.h:365
 namespace ns_TESContainer_lambda_3763db3e_ctor {
@@ -1144,42 +1146,10 @@ TESContainer_scalar_deleting_dtor::TESContainer_scalar_deleting_dtor(int flag)
 }   // namespace ns_TESContainer_scalar_deleting_dtor
 
 // @f4 0x14014f920  bscore/BSTArray.inl:584
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_ContainerObject_BSScrapArrayAllocator_Add(ScrapArray* array, void** element)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *element;
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<ContainerObject*, BSScrapArrayAllocator>::Add(ContainerObject* const&);
 
 // @f4 0x14014f980  bscore/BSTArray.inl:731
-namespace ns_BSTArray_ContainerObject_BSScrapArrayAllocator_AddUninitialized {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_ContainerObject_BSScrapArrayAllocator_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_ContainerObject_BSScrapArrayAllocator_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_ContainerObject_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ContainerObject*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14014f9e0  shared/formcomponents/TESContainer.h:113
 namespace ns_TESContainer_GetFormComponentType {

@@ -1,4 +1,5 @@
 // Functions of shared/radiant story/BGSStoryManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -38,6 +39,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x1407ee510  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryManager_lambda_3917b636_operator_call {
@@ -2119,25 +2121,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSRegisteredStoryEvent(ArrayAllocat
 }
 
 // @f4 0x1407f08b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSStoryManagerTreeForm_BSTArrayHeapAllocator_Clear {
-struct BGSStoryManagerTreeForm;  // BGSStoryManagerTreeForm
-
-// BSTArray<BGSStoryManagerTreeForm*, BSTArrayHeapAllocator>
-struct BGSStoryManagerTreeFormPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSStoryManagerTreeFormPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSStoryManagerTreeForm_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSStoryManagerTreeForm*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1407f0930  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSStoryManagerQuestNode {

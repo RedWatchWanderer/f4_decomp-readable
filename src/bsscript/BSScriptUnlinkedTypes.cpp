@@ -27,6 +27,7 @@
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSStorageDefs.h"
 #include "layout/BSTScatterTableKernel_unsigned_int_unsigned_int.h"
+#include "BSTArray.inl"
 
 // @f4 0x14278aa00  bsscript/BSScriptUnlinkedTypes.cpp:459
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_ctor_uint {
@@ -6412,56 +6413,12 @@ void* BSScript_UnlinkedTypes_WriteInstructionsFunctor_scalar_deleting_dtor(void*
 }   // namespace ns_BSScript_UnlinkedTypes_WriteInstructionsFunctor_scalar_deleting_dtor
 
 // @f4 0x142792d40  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_UnlinkedTypes_PropertyGroupInfo {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_UnlinkedTypes_PropertyGroupInfo(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_UnlinkedTypes_PropertyGroupInfo(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_UnlinkedTypes_PropertyGroupInfo
+namespace ns_BSTArray_Clear_UnlinkedTypes_PropertyGroupInfo { struct PropertyGroupInfo; }   // BSScript::UnlinkedTypes::PropertyGroupInfo
+template void BSTArray<ns_BSTArray_Clear_UnlinkedTypes_PropertyGroupInfo::PropertyGroupInfo*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x142792d70  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_StructOrderInfo {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_StructOrderInfo(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_StructOrderInfo(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_StructOrderInfo
+namespace ns_BSTArray_Clear_StructOrderInfo { struct StructOrderInfo; }   // BSScript::UnlinkedTypes::StructOrderInfo
+template void BSTArray<ns_BSTArray_Clear_StructOrderInfo::StructOrderInfo*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x142792da0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_Clear {

@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSPackageDataObjectList in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -40,6 +41,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/OBJ_REFR.h"
 #include "layout/TESObjectREFR.h"
+#include "BSTArray.inl"
 
 struct ObjectListValidTargetFunctor;
 
@@ -2426,131 +2428,13 @@ void* ObjectListItem_scalar_deleting_dtor(ObjectListItem* apArg1, unsigned char 
 }   // namespace ns_ObjectListItem_scalar_deleting_dtor
 
 // @f4 0x1406b09b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Add {
-class TESBoundObject;
-
-// A handle's packed index/age bits.  src: PC_PDB_2019 (name)
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
-
-
-
-// One entry of a package's object list, kept sorted by acquire type, then by distance.  src: PC_PDB_2019 (layout)
-class ObjectListItem : public IAITarget {
-public:
-    // Orders by acquire type, then by sort distance.
-    bool operator>(const ObjectListItem& arRHS) const {
-        return uiAcquireType == arRHS.uiAcquireType ? fSortDist > arRHS.fSortDist : uiAcquireType > arRHS.uiAcquireType;
-    }
-
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;   // 10
-    TESBoundObject* pObject;                                                // 18
-    int iAmount;                                                            // 20
-    unsigned int uiAcquireType;                                             // 24
-    float fSortDist;                                                        // 28
-    float fRadius;                                                          // 2C
-};
-
-// The engine's dynamic array: the allocator holds the buffer, BSTArrayBase the element count.  src: PC_PDB_2019 (layout)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* QData() { return static_cast<T*>(this->data); }
-
-    unsigned int Add(const T& aValue);
-
-private:
-    // Copy-constructs uiCount items from aP0, starting at uiStart (the out-of-line ObjectListItem copy at 0x1406afcf0
-    // compiles byte-exact from this loop).  src: PC_PDB_2019 (BSTArray::ConstructItems<P0>)
-    template <class P0>
-    void ConstructItems(unsigned int uiStart, unsigned int uiCount, P0 aP0) {
-        T* pItem = QData() + uiStart;
-        for (unsigned int i = 0; i < uiCount; ++i, ++pItem) {
-            new (pItem) T(aP0);
-        }
-    }
-};
-
-// Appends a copy of aValue, growing the buffer through the allocator functor; returns the new element's index, or -1
-// when the buffer could not grow. The capacity is read before the functor is built (as an inline accessor evaluated
-// first would); that read's temporary is what gives the game's register choice for the new element's address.
-// src: PC_PDB_2019 0x1406b09b0
-template <>
-unsigned int BSTArray<ObjectListItem, BSTArrayHeapAllocator>::Add(const ObjectListItem& aValue)
-{
-    unsigned int uiCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    unsigned int iindex = AddUninitialized(functor, uiCapacity, sizeof(ObjectListItem));
-    if (iindex != (unsigned int)-1) {
-        ConstructItems<const ObjectListItem&>(iindex, 1, aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ObjectListItem, BSTArrayHeapAllocator>::Add(const ObjectListItem&);
 
 // @f4 0x1406b0a50  bscore/BSTArray.inl:731
-namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_AddUninitialized {
-struct ObjectListItem;  // ObjectListItem
-
-// BSTArray<ObjectListItem, BSTArrayHeapAllocator>
-struct ObjectListItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ObjectListItemArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 48  /* sizeof(ObjectListItem) */);
-}
-}   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ObjectListItem, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1406b0a90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Clear {
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* self);
-
-struct Element {
-    void** vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t pObject;
-    uint64_t unk20;
-    uint64_t unk28;
-};
-
-struct BSTArray_ObjectListItem {
-    Element* pBuffer;
-    uint32_t iAllocSize;
-    uint32_t pad0c;
-    uint32_t iSize;
-};
-
-extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Clear(BSTArray_ObjectListItem* self, uint8_t abFreeMemory)
-{
-    Element* data = self->pBuffer;
-    if (data != nullptr) {
-        uint32_t size = self->iSize;
-        if (size != 0) {
-            Element* p = data;
-            for (uint32_t i = 0; i < size; ++i) {
-                void** vtable = p->vtable;
-                typedef void (*Dtor)(void*, void*);
-                Dtor dtor = reinterpret_cast<Dtor>(vtable[0]);
-                dtor(p, nullptr);
-                p = reinterpret_cast<Element*>(reinterpret_cast<uint8_t*>(p) + 0x30);
-            }
-        }
-        if (abFreeMemory != 0) {
-            BSTArrayHeapAllocator_Deallocate(self);
-        }
-        self->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Clear
+template void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1406b0b00  shared/ai/BGSPackageDataObjectList.h:83
 // Always true (a trivial override).
@@ -2642,33 +2526,7 @@ void BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Destroy(void*, IPac
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406b0c10  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems {
-struct ObjectListItem
-{
-    virtual void unk00(int flags) = 0;
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t pObject;
-    uint64_t unk20;
-    uint64_t unk28;
-};
-
-struct BSTArray_ObjectListItem
-{
-    ObjectListItem* pBuffer;
-};
-
-void BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems(BSTArray_ObjectListItem* owner, uint32_t aiStartIndex, uint32_t aiCount)
-{
-    ObjectListItem* ploc = &owner->pBuffer[aiStartIndex];
-    for (uint32_t i = 0; i < aiCount; ++i)
-    {
-        ploc->unk00(0);
-        ++ploc;
-    }
-}
-}   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1406b0c50  shared/ai/BGSPackageDataObjectList.h:100
 // Does nothing (an empty override or callback).
@@ -2677,15 +2535,7 @@ void ObjectListItem_GetDescription()
 }
 
 // @f4 0x1406b0c60  bscore/BSTArray.inl:510
-namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_GetFirst {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
-    uint64_t pBuffer;
-};
-
-// Reads the value through argument 1.
-uint64_t BSTArray_ObjectListItem_BSTArrayHeapAllocator_GetFirst(Owner* p) { return p->pBuffer; }
-}   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_GetFirst
+template const ObjectListItem& BSTArray<ObjectListItem, BSTArrayHeapAllocator>::GetFirst() const;
 
 // @f4 0x1406b0c70  shared/ai/BGSPackageDataObjectList.h:204
 struct UnkObject {
@@ -2706,51 +2556,10 @@ void ObjectListItem_InitItem()
 }
 
 // @f4 0x1406b0c90  bscore/BSTArray.inl:745
-namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert {
-
-
-
-struct ObjectList : public BSTArrayHeapAllocator
-{
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(ObjectList* array, uint32_t aiIndex, const ObjectListItem* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    void* data = array->data;
-    uint32_t cap = array->capacity;
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, cap, aiIndex, sizeof(ObjectListItem));
-    if (bres) {
-        ObjectListItem* slot = (ObjectListItem*)array->data + aiIndex;
-        if (slot)
-            new (slot) ObjectListItem(*aValue);
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert
+template bool BSTArray<ObjectListItem, BSTArrayHeapAllocator>::Insert(unsigned int, const ObjectListItem&);
 
 // @f4 0x1406b0d40  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_ObjectListItem_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_ObjectListItem_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 48);
-}
-}   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<ObjectListItem, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1406b0d80  shared/ai/BGSPackageDataObjectList.h:80
 // Does nothing (an empty override or callback).
@@ -2759,20 +2568,7 @@ void ObjectListItem_Load()
 }
 
 // @f4 0x1406b0d90  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_MoveItems {
-struct ObjectListItem;  // ObjectListItem
-
-// BSTArray<ObjectListItem, BSTArrayHeapAllocator>
-struct ObjectListItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void ObjectListItemArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 48  /* sizeof(ObjectListItem) */);
-}
-}   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1406b0dd0  shared/ai/BGSPackageDataObjectList.h:178
 namespace ns_BGSPackageDataObjectList_QType {
@@ -2805,50 +2601,7 @@ void* AIWorldLocationContext::QUser()
 }
 
 // @f4 0x1406b0df0  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove {
-struct ObjectListItem {
-    virtual void Destroy(bool free);
-    uint8_t unk08[0x28];
-};
-
-struct BSTArray_ObjectListItem {
-    ObjectListItem* pBuffer;
-    uint32_t iAllocSize;
-    uint32_t unk0C;
-    BSTArrayBase base;
-};
-
-void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove(BSTArray_ObjectListItem* arr, uint32_t aiIndex, uint32_t aiHowMany) {
-    uint32_t size = arr->base.size;
-    if (aiHowMany == size) {
-        ObjectListItem* it = arr->pBuffer;
-        if (it) {
-            if (size) {
-                size_t i = size;
-                do {
-                    it->Destroy(false);
-                    ++it;
-                    --i;
-                } while (i);
-            }
-            arr->base.size = 0;
-        }
-        return;
-    }
-    ObjectListItem* it = arr->pBuffer + aiIndex;
-    if (aiHowMany) {
-        size_t i = aiHowMany;
-        do {
-            it->Destroy(false);
-            ++it;
-            --i;
-        } while (i);
-    }
-    uint32_t moveCount = arr->base.size - aiIndex - aiHowMany;
-    arr->base.MoveItems(arr->pBuffer, aiIndex, aiIndex + aiHowMany, moveCount, sizeof(ObjectListItem));
-    arr->base.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove
+template void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1406b0ec0  shared/ai/BGSPackageDataObjectList.h:79
 // Does nothing (an empty override or callback).
@@ -2857,97 +2610,10 @@ void ObjectListItem_Save()
 }
 
 // @f4 0x1406b0ed0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 48);
-}
-}   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ObjectListItem, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1406b0f10  bscore/BSTArray.inl:380
-namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize {
-extern "C" {
-bool __fastcall BSTArrayHeapAllocator_Allocate(void*, uint32_t, uint32_t);
-bool __fastcall BSTArrayHeapAllocator_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
-void __fastcall BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems(void*, uint32_t, uint32_t);
-void __fastcall BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems(void*, uint32_t, uint32_t);
-}
-
-typedef void (*ElemDtorFn)(void*, uint32_t);
-struct ArrElem {
-    void** vtbl;
-    uint8_t rest[0x28];
-    __forceinline ~ArrElem() {
-        ((ElemDtorFn)vtbl[0])(this, 0);
-    }
-};
-
-struct ArrAlloc {
-    ArrElem* data;
-    uint32_t capacity;
-    uint32_t pad;
-};
-
-struct BSTArray_ObjectListItem : public ArrAlloc {
-    uint32_t iSize;
-
-    __forceinline void Clear() {
-        if (data) {
-            ArrElem* p = data;
-            uint32_t count = iSize;
-            if (count != 0) {
-                size_t i = count;
-                do {
-                    p->~ArrElem();
-                    ++p;
-                } while (--i);
-            }
-            iSize = 0;
-        }
-    }
-
-    // Resizes the array, allocating/reallocating and constructing or destructing elements.
-    // src: PC_PDB_2019 0x1406b0f10
-    bool BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(uint32_t newSize);
-};
-
-bool BSTArray_ObjectListItem::BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize) {
-    bool bres = true;
-    if (aiNewSize == 0) {
-        Clear();
-    } else if (aiNewSize == iSize) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ArrElem));
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, iSize, 0, 0, sizeof(ArrElem));
-        }
-        if (bres) {
-            BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems(this, iSize, aiNewSize - iSize);
-        }
-    } else if (aiNewSize < iSize) {
-        BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems(this, aiNewSize, iSize - aiNewSize);
-    } else {
-        BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems(this, iSize, aiNewSize - iSize);
-    }
-    if (bres) {
-        iSize = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ObjectListItem, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x142a569d0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_BGSPackageDataObjectList {

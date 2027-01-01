@@ -1,4 +1,5 @@
 // Functions of shared/formcomponents/TESFileContainer in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "TESForm.h"
@@ -8,6 +9,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "layout/BSStaticArray_TESFile.h"
+#include "BSTArray.inl"
 
 // @f4 0x140150960  shared/formcomponents/TESFileContainer.cpp:94
 namespace ns_TESFileArray_GetFileArrayByIndex {
@@ -573,43 +575,10 @@ extern "C" TESFileArray* TESFileArray_scalar_deleting_dtor(TESFileArray* self, u
 }   // namespace ns_TESFileArray_scalar_deleting_dtor
 
 // @f4 0x140151830  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_Add {
-struct TESFileArray;  // TESFileArray
-
-// BSTArray<TESFileArray*, BSTArrayHeapAllocator>
-struct TESFileArrayPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_TESFileArray_BSTArrayHeapAllocator_Add(TESFileArray* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t TESFileArrayPtrArray::BSTArray_TESFileArray_BSTArrayHeapAllocator_Add(TESFileArray* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(TESFileArray*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<TESFileArray**>(data)[iindex]) TESFileArray*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<TESFileArray const*, BSTArrayHeapAllocator>::Add(const TESFileArray* const&);
 
 // @f4 0x140151890  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_AddUninitialized {
-struct TESFileArray;  // TESFileArray
-
-// BSTArray<TESFileArray*, BSTArrayHeapAllocator>
-struct TESFileArrayPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESFileArrayPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESFileArray*));
-}
-}   // namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<TESFileArray const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1401518d0  bscore/bsstaticarray.h:78
 namespace ns_BSStaticArray_TESFile_AllocateElements {
@@ -640,25 +609,7 @@ extern "C" void BSStaticArray_TESFile_AllocateElements(BSStaticArray_TESFile_ptr
 }   // namespace ns_BSStaticArray_TESFile_AllocateElements
 
 // @f4 0x140151940  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_Clear {
-struct TESFileArray;  // TESFileArray
-
-// BSTArray<TESFileArray*, BSTArrayHeapAllocator>
-struct TESFileArrayPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESFileArrayPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_Clear
+template void BSTArray<TESFileArray const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140151980  bscore/bsstaticarray.h:95
 extern int MemoryManager_Instance_uiinitFence;
@@ -681,12 +632,8 @@ void BSStaticArray_TESFile_DeallocateElements(layout::BSStaticArray_TESFile* apA
 }
 
 // @f4 0x1401519f0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_TESFileArray_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<TESFileArray const*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140151a00  bscore/bsstaticarray.h:41
 // Returns the pointer stored at the start of the object.

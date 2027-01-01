@@ -1,4 +1,5 @@
 // Functions of shared/speedtree/BSTreeManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -32,6 +33,8 @@
 #include "types/BSTreeManager.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "BSTArray.inl"
+#include "NiMatrix3.h"
 
 // @f4 0x140694e90  shared/speedtree/BSTreeManager.cpp:98
 namespace ns_BSTreeManager_ctor {
@@ -1119,27 +1122,8 @@ NiCullingProcess* BSFadeNodeCuller_scalar_deleting_dtor(NiCullingProcess* proces
 }
 
 // @f4 0x140698230  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTreeNode_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTreeNode*, BSTArrayHeapAllocator>::Add(BSTreeNode* const&);
 
 // @f4 0x140698290  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_Add {
@@ -1183,76 +1167,16 @@ uint32_t BSTArray<NiMatrix3, BSTArrayHeapAllocator>::Add(const NiMatrix3& aValue
 }   // namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_Add
 
 // @f4 0x140698320  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_AddUninitialized {
-struct BSTreeNode;  // BSTreeNode
-
-// BSTArray<BSTreeNode*, BSTArrayHeapAllocator>
-struct BSTreeNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTreeNodePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTreeNode*));
-}
-}   // namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSTreeNode*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140698360  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_AddUninitialized {
-struct NiPointerBSLeafAnimNode;  // NiPointer<BSLeafAnimNode>
-
-// BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator>
-struct NiPointerBSLeafAnimNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerBSLeafAnimNodeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<BSLeafAnimNode>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1406983a0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_AddUninitialized {
-struct NiPointerBSTreeNode;  // NiPointer<BSTreeNode>
-
-// BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>
-struct NiPointerBSTreeNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerBSTreeNodeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<BSTreeNode>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1406983e0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_AddUninitialized {
-struct NiMatrix3;  // NiMatrix3
-
-// BSTArray<NiMatrix3, BSTArrayHeapAllocator>
-struct NiMatrix3Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiMatrix3Array::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 48  /* sizeof(NiMatrix3) */);
-}
-}   // namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiMatrix3, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140698420  gamebryo/corelibs/nimain/NiCullingProcess.h:226
 extern void (*imp_DebugBreak)(void);
@@ -1264,107 +1188,13 @@ void NiCullingProcess_AppendVirtual(void)
 }
 
 // @f4 0x140698430  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_Clear {
-struct BSTreeNode;  // BSTreeNode
-
-// BSTArray<BSTreeNode*, BSTArrayHeapAllocator>
-struct BSTreeNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTreeNodePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTreeNode*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140698460  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Clear {
-struct NiPointer_BSLeafAnimNode {
-    RefBase* m_pObject;
-};
-struct Elem16 {
-    RefBase* obj;
-    uint64_t unk08;
-};
-
-struct BSTArray_NiPointer_BSLeafAnimNode {
-    NiPointer_BSLeafAnimNode* pBuffer;
-    uint64_t cap;
-    uint32_t iSize;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Clear(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void BSTArray_NiPointer_BSLeafAnimNode::BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    NiPointer_BSLeafAnimNode* p = pBuffer;
-    if (p) {
-        if (iSize) {
-            size_t i = iSize;
-            do {
-                if (p->m_pObject) {
-                    p->m_pObject->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (abFreeMemory) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1406984e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Clear {
-struct NiPointer_BSTreeNode {
-    RefBase* m_pObject;
-};
-struct Elem16 {
-    RefBase* obj;
-    uint64_t unk08;
-};
-
-struct BSTArray_NiPointer_BSTreeNode {
-    NiPointer_BSTreeNode* pBuffer;
-    uint64_t cap;
-    uint32_t iSize;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Clear(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void BSTArray_NiPointer_BSTreeNode::BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    NiPointer_BSTreeNode* p = pBuffer;
-    if (p) {
-        if (iSize) {
-            size_t i = iSize;
-            do {
-                if (p->m_pObject) {
-                    p->m_pObject->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (abFreeMemory) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140698580  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_DestructItems {
@@ -1388,25 +1218,7 @@ void BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_DestructItems(NiRef
 }   // namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1406985d0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_DestructItems {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
-
-void BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_DestructItems(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
-{
-	NiRefObject** ppEntry = *apThis + aiStartIndex;
-	for (unsigned int i = 0; i < aiCount; ++i)
-	{
-		NiRefObject* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
-			pObject->DeleteThis();
-	}
-}
-}   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140698620  bscore/BSPrecisionTimer.h:45
 namespace ns_BSPrecisionTimer_ElapsedTime {
@@ -1471,40 +1283,19 @@ void UpdateTreeAnimationsFunctor_InitCamV(LocalHkVector4& out, const UpdateTreeA
 
 // @f4 0x1406986c0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BoneData_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
+struct BoneData {
+    uint64_t f[8];   // size 0x40
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BoneData_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 64);
-}
 }   // namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BoneData_BSTArrayHeapAllocator_InitialReserve::BoneData, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140698700  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_InitialSetup {
-extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED resets the count and reserves at least the new count before restoring it on success.
-void ResetAndReserveHeapArrayFor40ByteEntries(uint8_t* fields, uint32_t aiReserveSize, uint32_t aiInitialSize) {
-    uint32_t capacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    entries->size = 0;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, fields};
-    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0x40) && aiInitialSize) {
-        entries->size = aiInitialSize;
-    }
-}
+struct BoneData {
+    uint64_t f[8];   // size 0x40
+};
 }   // namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_InitialSetup
+template bool BSTArray<ns_BSTArray_BoneData_BSTArrayHeapAllocator_InitialSetup::BoneData, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x140698760  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 class BSFadeNodeCuller;
@@ -1725,102 +1516,16 @@ int NiCullingProcess_IsbhkNPCollisionObject(const BSFadeNodeCuller*)
 }   // namespace ns_NiCullingProcess_IsbhkNPCollisionObject
 
 // @f4 0x1406988d0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_MoveItems {
-struct NiPointerBSLeafAnimNode;  // NiPointer<BSLeafAnimNode>
-
-// BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator>
-struct NiPointerBSLeafAnimNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void NiPointerBSLeafAnimNodeArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<BSLeafAnimNode>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140698900  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_MoveItems {
-struct NiPointerBSTreeNode;  // NiPointer<BSTreeNode>
-
-// BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>
-struct NiPointerBSTreeNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void NiPointerBSTreeNodeArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<BSTreeNode>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1406989d0  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Remove {
-
-
-// BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator>
-struct NiPointerBSLeafAnimNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Remove(uint32_t index, uint32_t count);  // BSTArray::Remove  // src: modding community (Buffout 4 PDB)
-};
-
-// src: PC_PDB_2019 0x1406989d0
-// Removes count items from index: releases them and closes the gap (removing them all just empties the array).
-void NiPointerBSLeafAnimNodeArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    if (aiHowMany == size) {
-        if (data) {
-            NiPointer<BSLeafAnimNode>* items = (NiPointer<BSLeafAnimNode>*)data;
-            uint32_t total = size;
-            for (uint32_t i = 0; i < total; i++) {
-                items[i].~NiPointer<BSLeafAnimNode>();
-            }
-            size = 0;
-        }
-    } else {
-        NiPointer<BSLeafAnimNode>* items = (NiPointer<BSLeafAnimNode>*)data + aiIndex;
-        for (uint32_t i = 0; i < aiHowMany; i++) {
-            items[i].~NiPointer<BSLeafAnimNode>();
-        }
-        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(NiPointer<BSLeafAnimNode>));
-        size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Remove
+template void BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140698ab0  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Remove {
-
-
-// BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>
-struct NiPointerBSTreeNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Remove(uint32_t index, uint32_t count);  // BSTArray::Remove  // src: modding community (Buffout 4 PDB)
-};
-
-// src: PC_PDB_2019 0x140698ab0
-// Removes count items from index: releases them and closes the gap (removing them all just empties the array).
-void NiPointerBSTreeNodeArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    if (aiHowMany == size) {
-        if (data) {
-            NiPointer<BSTreeNode>* items = (NiPointer<BSTreeNode>*)data;
-            uint32_t total = size;
-            for (uint32_t i = 0; i < total; i++) {
-                items[i].~NiPointer<BSTreeNode>();
-            }
-            size = 0;
-        }
-    } else {
-        NiPointer<BSTreeNode>* items = (NiPointer<BSTreeNode>*)data + aiIndex;
-        for (uint32_t i = 0; i < aiHowMany; i++) {
-            items[i].~NiPointer<BSTreeNode>();
-        }
-        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(NiPointer<BSTreeNode>));
-        size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Remove
+template void BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140698e50  WindowsKits/8.0/include/um/directxmathvector.inl:4549
 namespace ns_DirectX_XMVectorSinCosEst {

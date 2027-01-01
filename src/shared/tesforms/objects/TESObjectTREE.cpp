@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/TESObjectTREE in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -17,6 +18,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/TESObjectTREE.h"
+#include "BSTArray.inl"
 
 // @f4 0x140346fb0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1043,45 +1045,19 @@ void* TESObjectTREE_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140347e20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_Clear {
-struct BoneData;  // BoneData
-
-// BSTArray<BoneData, BSTArrayHeapAllocator>
-struct BoneDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct BoneData {
+    uint64_t f[8];   // size 0x40
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BoneDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BoneData_BSTArrayHeapAllocator_Clear::BoneData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140347e50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_Clear {
-struct NiMatrix3;  // NiMatrix3
-
-// BSTArray<NiMatrix3, BSTArrayHeapAllocator>
-struct NiMatrix3Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct NiMatrix3 {
+    uint64_t f[6];   // size 0x30
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiMatrix3Array::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_Clear::NiMatrix3, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140347e80  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectTREE_40_Create {

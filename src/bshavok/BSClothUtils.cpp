@@ -1,4 +1,5 @@
 // Functions of bshavok/BSClothUtils in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -51,6 +52,7 @@
 #include "types/BSShaderProperty.h"
 #include "types/hclInstantiationUtil.h"
 #include "enums/BSVisit.h"
+#include "BSTArray.inl"
 
 // @f4 0x141daae30  bshavok/BSClothUtils.cpp:2445
 namespace ns_BSClothUtils_CreateClothFor3d {
@@ -4279,45 +4281,14 @@ uint64_t BSTObjectArena_Allocate_BSClothUtils()
 
 // @f4 0x141db2e30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSClothUtils {
-struct BSClothUtils_BSTransformSet_DeformationBone;  // BSClothUtils::BSTransformSet::DeformationBone
-
-// BSTArray<BSClothUtils::BSTransformSet::DeformationBone, BSTArrayHeapAllocator>
-struct BSClothUtils_BSTransformSet_DeformationBoneArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct DeformationBone {
+    uint64_t f[8];   // size 0x40
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSClothUtils_BSTransformSet_DeformationBoneArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_BSClothUtils
+template void BSTArray<ns_BSTArray_Clear_BSClothUtils::DeformationBone, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141db2e60  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_Clear {
-struct NiPoint3A;  // NiPoint3A
-
-// BSTArray<NiPoint3A, BSTArrayHeapAllocator>
-struct NiPoint3AArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiPoint3AArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPoint3A, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141db2f70  bscore/BSTObjectArena.h:72
 struct Pool;
@@ -4378,72 +4349,7 @@ void* PoolAlloc(Pool* pool)
 }
 
 // @f4 0x141db3000  bscore/BSTArray.inl:380
-namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_SetSize {
-// src: PC_PDB_2019 0x141b10ff0 (BSTArrayHeapAllocator::Allocate; the shared header does not declare it yet)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// src: PC_PDB_2019 0x141b11070 (BSTArrayHeapAllocator::Reallocate; the shared header does not declare it yet)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-
-// The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t newSize);
-
-private:
-    // src: PC_PDB_2019
-    void ConstructDefaultItems(uint32_t index, uint32_t count)
-    {
-        T* items = static_cast<T*>(this->data) + index;
-        for (uint32_t i = 0; i < count; ++i) {
-            new (&items[i]) T();
-        }
-    }
-    // src: PC_PDB_2019
-    void DestructItems(uint32_t index, uint32_t count);
-};
-
-// Sets the element count, growing the block and building or destroying elements as needed.
-// src: PC_PDB_2019 0x141db3000
-template <class T, class Allocator>
-bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        T* items = static_cast<T*>(this->data);
-        if (items) {
-            uint32_t count = size;
-            for (uint32_t i = 0; i < count; ++i) {
-                items[i].~T();
-            }
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > this->capacity) {
-        if (this->capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
-        }
-        if (bres) {
-            ConstructDefaultItems(size, aiNewSize - size);
-        }
-    } else if (aiNewSize < size) {
-        DestructItems(aiNewSize, size - aiNewSize);
-    } else {
-        ConstructDefaultItems(size, aiNewSize - size);
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-
-template bool BSTArray<NiPointer<NiAVObject> , BSTArrayHeapAllocator>::SetSize(uint32_t);
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x141db3150  Havok/common/base/container/array/hkarray.inl:169
 template void hkArrayBase<hclTransformSetUsage::TransformTracker>::_clearAndDeallocate(hkMemoryAllocator&);

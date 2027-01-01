@@ -69,6 +69,7 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/TESObjectCELL.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct AutoLoadDoorRolloverEvent;
@@ -5191,184 +5192,37 @@ void* TESObjectDOOR_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESObjectDOOR_scalar_deleting_dtor
 
 // @f4 0x140342980  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSTEventSink_AutoLoadDoorRolloverEvent {
-struct BSTEventSinkAutoLoadDoorRolloverEvent;  // BSTEventSink<AutoLoadDoorRolloverEvent>
-
-// BSTArray<BSTEventSink<AutoLoadDoorRolloverEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAutoLoadDoorRolloverEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_AutoLoadDoorRolloverEvent(BSTEventSinkAutoLoadDoorRolloverEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAutoLoadDoorRolloverEventPtrArray::BSTArray_Add_BSTEventSink_AutoLoadDoorRolloverEvent(BSTEventSinkAutoLoadDoorRolloverEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAutoLoadDoorRolloverEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAutoLoadDoorRolloverEvent**>(data)[iindex]) BSTEventSinkAutoLoadDoorRolloverEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSTEventSink_AutoLoadDoorRolloverEvent
+template unsigned int BSTArray<BSTEventSink<AutoLoadDoorRolloverEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<AutoLoadDoorRolloverEvent>* const&);
 
 // @f4 0x1403429e0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ClearQuickContainerEvent_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkClearQuickContainerEvent;  // BSTEventSink<ClearQuickContainerEvent>
-
-// BSTArray<BSTEventSink<ClearQuickContainerEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkClearQuickContainerEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSTEventSink_ClearQuickContainerEvent_BSTArrayHeapAllocator_Add(BSTEventSinkClearQuickContainerEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkClearQuickContainerEventPtrArray::BSTArray_BSTEventSink_ClearQuickContainerEvent_BSTArrayHeapAllocator_Add(BSTEventSinkClearQuickContainerEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkClearQuickContainerEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkClearQuickContainerEvent**>(data)[iindex]) BSTEventSinkClearQuickContainerEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ClearQuickContainerEvent_BSTArrayHeapAllocator_Add
+struct ClearQuickContainerEvent;
+template unsigned int BSTArray<BSTEventSink<ClearQuickContainerEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ClearQuickContainerEvent>* const&);
 
 // @f4 0x140342a40  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkDoorLockpick_Event;  // BSTEventSink<DoorLockpick::Event>
-
-// BSTArray<BSTEventSink<DoorLockpick::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDoorLockpick_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_Add(BSTEventSinkDoorLockpick_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkDoorLockpick_EventPtrArray::BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_Add(BSTEventSinkDoorLockpick_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkDoorLockpick_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkDoorLockpick_Event**>(data)[iindex]) BSTEventSinkDoorLockpick_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_Add
+namespace DoorLockpick { struct Event; }
+template unsigned int BSTArray<BSTEventSink<DoorLockpick::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<DoorLockpick::Event>* const&);
 
 // @f4 0x140342aa0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTEventSink_AutoLoadDoorRolloverEvent {
-struct BSTEventSinkAutoLoadDoorRolloverEvent;  // BSTEventSink<AutoLoadDoorRolloverEvent>
-
-// BSTArray<BSTEventSink<AutoLoadDoorRolloverEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAutoLoadDoorRolloverEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkAutoLoadDoorRolloverEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkAutoLoadDoorRolloverEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_AutoLoadDoorRolloverEvent
+template unsigned int BSTArray<BSTEventSink<AutoLoadDoorRolloverEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140342ae0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ClearQuickContainerEvent {
-struct BSTEventSinkClearQuickContainerEvent;  // BSTEventSink<ClearQuickContainerEvent>
-
-// BSTArray<BSTEventSink<ClearQuickContainerEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkClearQuickContainerEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkClearQuickContainerEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkClearQuickContainerEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_ClearQuickContainerEvent
+struct ClearQuickContainerEvent;
+template unsigned int BSTArray<BSTEventSink<ClearQuickContainerEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140342b20  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_DoorLockpick {
-struct BSTEventSinkDoorLockpick_Event;  // BSTEventSink<DoorLockpick::Event>
-
-// BSTArray<BSTEventSink<DoorLockpick::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDoorLockpick_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkDoorLockpick_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkDoorLockpick_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_DoorLockpick
+namespace DoorLockpick { struct Event; }
+template unsigned int BSTArray<BSTEventSink<DoorLockpick::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140342b60  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTEventSink_AutoLoadDoorRolloverEvent {
-struct BSTEventSinkAutoLoadDoorRolloverEvent;  // BSTEventSink<AutoLoadDoorRolloverEvent>
-
-// BSTArray<BSTEventSink<AutoLoadDoorRolloverEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAutoLoadDoorRolloverEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkAutoLoadDoorRolloverEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTEventSink_AutoLoadDoorRolloverEvent
+template void BSTArray<BSTEventSink<AutoLoadDoorRolloverEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140342b90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_ClearQuickContainerEvent {
-struct BSTEventSinkClearQuickContainerEvent;  // BSTEventSink<ClearQuickContainerEvent>
-
-// BSTArray<BSTEventSink<ClearQuickContainerEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkClearQuickContainerEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkClearQuickContainerEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_ClearQuickContainerEvent
+struct ClearQuickContainerEvent;
+template void BSTArray<BSTEventSink<ClearQuickContainerEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140342bc0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkDoorLockpick_Event;  // BSTEventSink<DoorLockpick::Event>
-
-// BSTArray<BSTEventSink<DoorLockpick::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDoorLockpick_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkDoorLockpick_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_Clear
+namespace DoorLockpick { struct Event; }
+template void BSTArray<BSTEventSink<DoorLockpick::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140342bf0  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_AutoLoadDoorRolloverData_ClearValue {
@@ -5430,12 +5284,9 @@ TESObjectDOOR* ConcreteFormFactory<TESObjectDOOR, static_cast<ENUM_FORM_ID>(32)>
 }   // namespace ns_ConcreteFormFactory_TESObjectDOOR_32_Create
 
 // @f4 0x140342cf0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_DoorLockpick {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_DoorLockpick()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_DoorLockpick
+namespace DoorLockpick { struct Event; }
+template void BSTArray<BSTEventSink<DoorLockpick::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140342d00  bscore/BSTOptional.h:368
 namespace ns_BSTOptional_AutoLoadDoorRolloverData_DestructValue {
@@ -5688,52 +5539,15 @@ void BSTGlobalEvent_EventSourceClearQuickContainerEventSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_ClearQuickContainerEvent
 
 // @f4 0x140342e90  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTEventSink_AutoLoadDoorRolloverEvent {
-struct BSTEventSinkAutoLoadDoorRolloverEvent;  // BSTEventSink<AutoLoadDoorRolloverEvent>
-
-// BSTArray<BSTEventSink<AutoLoadDoorRolloverEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAutoLoadDoorRolloverEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkAutoLoadDoorRolloverEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkAutoLoadDoorRolloverEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTEventSink_AutoLoadDoorRolloverEvent
+template void BSTArray<BSTEventSink<AutoLoadDoorRolloverEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140342ec0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_ClearQuickContainerEvent {
-struct BSTEventSinkClearQuickContainerEvent;  // BSTEventSink<ClearQuickContainerEvent>
-
-// BSTArray<BSTEventSink<ClearQuickContainerEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkClearQuickContainerEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkClearQuickContainerEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkClearQuickContainerEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_ClearQuickContainerEvent
+struct ClearQuickContainerEvent;
+template void BSTArray<BSTEventSink<ClearQuickContainerEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140342ef0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkDoorLockpick_Event;  // BSTEventSink<DoorLockpick::Event>
-
-// BSTArray<BSTEventSink<DoorLockpick::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDoorLockpick_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkDoorLockpick_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkDoorLockpick_Event*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_MoveItems
+namespace DoorLockpick { struct Event; }
+template void BSTArray<BSTEventSink<DoorLockpick::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140342f20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_AutoLoadDoorRolloverEvent_Notify {
@@ -6499,61 +6313,15 @@ BSTArrayIterator_TESForm_ptr PointerArray::BSTArray_TESForm_BSTArrayHeapAllocato
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x140343db0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTEventSink_AutoLoadDoorRolloverEvent {
-struct BSTEventSinkAutoLoadDoorRolloverEvent;  // BSTEventSink<AutoLoadDoorRolloverEvent>
-
-// BSTArray<BSTEventSink<AutoLoadDoorRolloverEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAutoLoadDoorRolloverEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_BSTEventSink_AutoLoadDoorRolloverEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkAutoLoadDoorRolloverEventPtrArray::BSTArray_RemoveFast_BSTEventSink_AutoLoadDoorRolloverEvent(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkAutoLoadDoorRolloverEvent*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_AutoLoadDoorRolloverEvent
+template void BSTArray<BSTEventSink<AutoLoadDoorRolloverEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140343e10  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_ClearQuickContainerEvent {
-struct BSTEventSinkClearQuickContainerEvent;  // BSTEventSink<ClearQuickContainerEvent>
-
-// BSTArray<BSTEventSink<ClearQuickContainerEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkClearQuickContainerEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_ClearQuickContainerEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkClearQuickContainerEventPtrArray::BSTArray_RemoveFast_ClearQuickContainerEvent(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkClearQuickContainerEvent*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_ClearQuickContainerEvent
+struct ClearQuickContainerEvent;
+template void BSTArray<BSTEventSink<ClearQuickContainerEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140343e70  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_DoorLockpick {
-struct BSTEventSinkDoorLockpick_Event;  // BSTEventSink<DoorLockpick::Event>
-
-// BSTArray<BSTEventSink<DoorLockpick::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDoorLockpick_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_DoorLockpick(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkDoorLockpick_EventPtrArray::BSTArray_RemoveFast_DoorLockpick(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkDoorLockpick_Event*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_DoorLockpick
+namespace DoorLockpick { struct Event; }
+template void BSTArray<BSTEventSink<DoorLockpick::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140343ed0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {

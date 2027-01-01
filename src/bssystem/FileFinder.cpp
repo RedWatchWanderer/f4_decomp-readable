@@ -1,4 +1,5 @@
 // Functions of bssystem/FileFinder in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <windows.h>
 #include <intrin.h>
@@ -13,6 +14,7 @@
 #include "BSTArray_inst.h"
 #include "enums/ARCHIVE_TYPE.h"
 #include "enums/FileFinder_FILE_LOCATION.h"
+#include "BSTArray.inl"
 
 // @f4 0x141b4ec90  bssystem/FileFinder.cpp:54
 namespace ns_FileFinder_ctor {
@@ -580,52 +582,13 @@ void* BSSimpleList_char_scalar_deleting_dtor_FileFinder(void* apArg1, int apArg2
 }   // namespace ns_BSSimpleList_char_scalar_deleting_dtor_FileFinder
 
 // @f4 0x141b4fef0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_char_BSTArrayHeapAllocator_AddUninitialized_FileFinder {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_char_BSTArrayHeapAllocator_AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CharPtrArray::BSTArray_char_BSTArrayHeapAllocator_AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(char*));
-}
-}   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_AddUninitialized_FileFinder
+template unsigned int BSTArray<char const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141b4ff40  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_char_BSTArrayHeapAllocator_Clear_FileFinder {
-// BSTArray<T*, BSTArrayHeapAllocator> with a plain-pointer element: the allocator block, a spare word,
-// then the element count.  src: modding community (array layout)
-struct BSTArrayOfPointerEntries : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the elements are plain pointers, so only the block may need freeing.
-void BSTArray_char_BSTArrayHeapAllocator_Clear(BSTArrayOfPointerEntries* self, bool abFreeMemory)
-{
-    if (self->data != nullptr) {
-        if (abFreeMemory) {
-            self->Deallocate();
-        }
-        self->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_Clear_FileFinder
+template void BSTArray<char const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141b4ffa0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_char_BSTArrayHeapAllocator_MoveItems_FileFinder {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_char_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_MoveItems_FileFinder
+template void BSTArray<char const*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141b50000  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_char_RemoveAll_FileFinder {
@@ -660,27 +623,7 @@ void BSSimpleList_char_RemoveAll_FileFinder(BSSimpleList_char_ptr* list, NodeCal
 // @f4 0x141b50090  bscore/BSTArray.inl:1146
 // Removes count items from index on in an array of pointers without keeping the order: the gap is filled from
 // the end of the array.
-
-
-class Item;
-
-// A BSTArray of item pointers; a private stand-in until include/ has the BSTArray template.
-class ItemArray
-{
-public:
-    void BSTArray_char_BSTArrayHeapAllocator_RemoveFast_FileFinder(uint32_t index, uint32_t count);
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase items;
-};
-
-void ItemArray::BSTArray_char_BSTArrayHeapAllocator_RemoveFast_FileFinder(uint32_t index, uint32_t count)
-{
-    uint32_t after = items.size - index - count;
-    uint32_t moved = after < count ? after : count;
-    items.MoveItems(allocator.data, index, items.size - moved, moved, sizeof(Item*));
-    items.size -= count;
-}
+template void BSTArray<char const*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141b500f0  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_char_RemoveHead_FileFinder {

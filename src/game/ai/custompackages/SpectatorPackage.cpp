@@ -1,4 +1,5 @@
 // Functions of game/ai/custompackages/SpectatorPackage in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
@@ -36,6 +37,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x140f588e0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2124,24 +2126,7 @@ void BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator>::ConstructDefaultItems
 }   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x140f5b7b0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 64);
-}
-}   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140f5b7f0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialSetup {
@@ -2171,20 +2156,7 @@ extern "C" bool BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialSetup(
 }   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialSetup
 
 // @f4 0x140f5b880  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_MoveItems {
-struct SpectatorThreatInfo;  // SpectatorThreatInfo
-
-// BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator>
-struct SpectatorThreatInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void SpectatorThreatInfoArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 64  /* sizeof(SpectatorThreatInfo) */);
-}
-}   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140f5b8c0  bscore/BSTArray.inl:1146
 extern void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_DestructItems(void* self, uint32_t index, uint32_t count);
@@ -2201,24 +2173,7 @@ void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_RemoveFast(void* self, u
 }
 
 // @f4 0x140f5b940  bscore/BSTArray.inl:451
-namespace ns_BSTArray_Actor_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_Actor_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_Actor_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_Actor_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<Actor*, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140f5b9a0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize {

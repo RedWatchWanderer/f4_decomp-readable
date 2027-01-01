@@ -1,4 +1,5 @@
 // Functions of bsshader/shaders/BSLightingShaderProperty in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include <stdint.h>
@@ -40,6 +41,7 @@
 #include "types/BSLightingShaderProperty.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSShaderAccumulator.h"
+#include "BSTArray.inl"
 
 // @f4 0x1427cc240  bsshader/shaders/BSLightingShaderProperty.cpp:708
 namespace ns_BSLightingShaderProperty_CopyMembers {
@@ -1756,72 +1758,17 @@ void* BSLightingShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x1427d0000  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_Add {
-
-// BSTArray<NiColor, BSTArrayHeapAllocator>
-struct NiColorArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const NiColor& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t NiColorArray::Add(const NiColor& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiColor));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiColor*>(data)[iindex]) NiColor(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiColor, BSTArrayHeapAllocator>::Add(const NiColor&);
 
 // @f4 0x1427d0080  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_AddUninitialized {
-struct NiColor;  // NiColor
-
-// BSTArray<NiColor, BSTArrayHeapAllocator>
-struct NiColorArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiColorArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(NiColor) */);
-}
-}   // namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiColor, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1427d00c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_Clear {
-struct NiColor;  // NiColor
-
-// BSTArray<NiColor, BSTArrayHeapAllocator>
-struct NiColorArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiColorArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiColor, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1427d00f0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_NiColor_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<NiColor, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1427d0100  bsshader/shaders/BSLightingShaderProperty.h:83
 namespace ns_BSLightingShaderProperty_GetBaseTexture {

@@ -82,6 +82,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTArray_BSTArray_Entry.h"
 #include "layout/BSTArray_Group.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BGSCharacterTint { namespace Template { class Group; } }
@@ -12451,25 +12452,7 @@ void BSTArrayBGSCharacterTint_Template_EntryBSTArrayHeapAllocatorArray::Clear(bo
 }   // namespace ns_BSTArray_Clear_BGSCharacterTint_Template
 
 // @f4 0x140cb85b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_ChargenCharacterUpdateEvent {
-struct BSTEventSinkChargenCharacterUpdateEvent;  // BSTEventSink<ChargenCharacterUpdateEvent>
-
-// BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkChargenCharacterUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkChargenCharacterUpdateEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_ChargenCharacterUpdateEvent
+template void BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cb85e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSCharacterMorph_Group_BSTArrayHeapAllocator_Clear_ChargenUtils {
@@ -14004,23 +13987,11 @@ uint32_t BSCStringHashPolicy::operator()(const char* const& aKey) const
 
 // @f4 0x140cb9c60  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
+struct Preset {
+    uint64_t f[4];   // size 0x20
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 32);
-}
 }   // namespace ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_InitialReserve::Preset, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140cb9d90  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_float {

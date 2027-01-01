@@ -1,4 +1,5 @@
 // Functions of game/ai/AIProcess in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
@@ -64,6 +65,7 @@
 #include "enums/PTYPE.h"
 #include "layout/AIProcess.h"
 #include "layout/BGSInventoryItem.h"
+#include "BSTArray.inl"
 
 // @f4 0x140e27ec0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_lambda_3917b636_operator_call {
@@ -7650,22 +7652,11 @@ void BSSimpleList_ObjectstoAcquire_AddHead(ValueChainNode* head, void** item, Va
 
 // @f4 0x140e34070  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_AddUninitialized {
-struct ObjectstoAcquire;  // ObjectstoAcquire
-class ScrapHeap;
-
-// BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>
-struct ObjectstoAcquireArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ObjectstoAcquire {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ObjectstoAcquireArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(ObjectstoAcquire) */);
-}
 }   // namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_AddUninitialized::ObjectstoAcquire, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140e340b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Clear {
@@ -7985,39 +7976,19 @@ bool BSTArray_EquippedItem_BSTArrayHeapAllocator_Insert(Object* array, uint32_t 
 
 // @f4 0x140e344c0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_EquippedItem_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
+struct EquippedItem {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_EquippedItem_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 40);
-}
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_InsertUninitialized::EquippedItem, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140e34540  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_MoveItems {
-struct EquippedItem;  // EquippedItem
-
-// BSTArray<EquippedItem, BSTArrayHeapAllocator>
-struct EquippedItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct EquippedItem {
+    uint64_t f[5];   // size 0x28
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void EquippedItemArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 40  /* sizeof(EquippedItem) */);
-}
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_MoveItems::EquippedItem, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140e34610  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_ObjectstoAcquire_Remove {

@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/TESObjectBOOK in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -52,6 +53,7 @@
 #include "TESObjectREFR.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "BSTArray.inl"
 
 // @f4 0x140335c80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectBOOK_lambda_3917b636_operator_call {
@@ -2497,62 +2499,16 @@ void* TESObjectBOOK_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESObjectBOOK_scalar_deleting_dtor
 
 // @f4 0x140337f70  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkBooksRead_Event;  // BSTEventSink<BooksRead::Event>
-
-// BSTArray<BSTEventSink<BooksRead::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBooksRead_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Add(BSTEventSinkBooksRead_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBooksRead_EventPtrArray::BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Add(BSTEventSinkBooksRead_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBooksRead_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBooksRead_Event**>(data)[iindex]) BSTEventSinkBooksRead_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Add
+namespace BooksRead { struct Event; }
+template unsigned int BSTArray<BSTEventSink<BooksRead::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BooksRead::Event>* const&);
 
 // @f4 0x140337fd0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BooksRead {
-struct BSTEventSinkBooksRead_Event;  // BSTEventSink<BooksRead::Event>
-
-// BSTArray<BSTEventSink<BooksRead::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBooksRead_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBooksRead_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBooksRead_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BooksRead
+namespace BooksRead { struct Event; }
+template unsigned int BSTArray<BSTEventSink<BooksRead::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140338020  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Clear {
-// BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
-struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the element pointers need no destructor, so only the
-// block is released, and only when freeMemory is set.
-void BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Clear(BGSKeywordPtrArray* array, bool abFreeMemory)
-{
-    if (array->data) {
-        if (abFreeMemory) {
-            array->Deallocate();
-        }
-        array->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Clear
+namespace BooksRead { struct Event; }
+template void BSTArray<BSTEventSink<BooksRead::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140338050  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectBOOK_30_Create {
@@ -2594,12 +2550,9 @@ TESObjectBOOK* ConcreteFormFactory<TESObjectBOOK, static_cast<ENUM_FORM_ID>(30)>
 }   // namespace ns_ConcreteFormFactory_TESObjectBOOK_30_Create
 
 // @f4 0x1403380a0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_BooksRead {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BooksRead()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_BooksRead
+namespace BooksRead { struct Event; }
+template void BSTArray<BSTEventSink<BooksRead::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1403380b0  shared/tesforms/objects/TESObjectBOOK.h:252
 namespace ns_TESObjectBOOK_GetAddsPerk {
@@ -2824,20 +2777,8 @@ void OLD_DATA::OLD_DATA_LoadFrom(ScrapStreamer& arStreamer)
 }   // namespace ns_OLD_DATA_LoadFrom
 
 // @f4 0x140338240  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkBooksRead_Event;  // BSTEventSink<BooksRead::Event>
-
-// BSTArray<BSTEventSink<BooksRead::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBooksRead_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBooksRead_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBooksRead_Event*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_MoveItems
+namespace BooksRead { struct Event; }
+template void BSTArray<BSTEventSink<BooksRead::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140338270  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BooksRead_Event_Notify {
@@ -3052,23 +2993,8 @@ void BSTEventSource_BooksRead_Event_RegisterSink(BSTEventSource_BooksRead_Event*
 }   // namespace ns_BSTEventSource_BooksRead_Event_RegisterSink
 
 // @f4 0x140338720  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_RemoveFast {
-struct BSTEventSinkBooksRead_Event;  // BSTEventSink<BooksRead::Event>
-
-// BSTArray<BSTEventSink<BooksRead::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBooksRead_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBooksRead_EventPtrArray::BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBooksRead_Event*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_RemoveFast
+namespace BooksRead { struct Event; }
+template void BSTArray<BSTEventSink<BooksRead::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140338780  shared/tesforms/objects/TESObjectBOOK.h:253
 namespace ns_TESObjectBOOK_SetAddsPerk {

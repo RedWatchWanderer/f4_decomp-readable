@@ -1,4 +1,5 @@
 // Functions of bsshader/BSCubeMapCamera in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -22,6 +23,7 @@
 #include "types/BSSubIndexTriShape.h"
 #include "types/BSTriShape.h"
 #include "NiPoint3.h"
+#include "BSTArray.inl"
 
 // @f4 0x14288ae20  bsshader/BSCubeMapCamera.cpp:53
 namespace ns_BSCubeMapCamera_dtor {
@@ -629,24 +631,11 @@ const NiRTTI* BSCubeMapCamera_GetRTTI(const BSCubeMapCamera*)
 
 // @f4 0x14288bb60  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialReserve(uint32_t count);
+struct BSCullingGroup {
+    uint64_t f[46];   // size 0x170
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 368);
-}
 }   // namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialReserve::BSCullingGroup, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14288bba0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup {

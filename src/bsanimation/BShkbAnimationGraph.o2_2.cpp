@@ -1,4 +1,5 @@
 // Functions of bsanimation/BShkbAnimationGraph in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -31,6 +32,7 @@
 #include "types/ScrapHeap.h"
 #include "types/hkbEventPayload.h"
 #include "enums/BSAnimGraphVisit.h"
+#include "BSTArray.inl"
 
 // @f4 0x141643b90  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_ClipGeneratorSaveData {
@@ -1977,44 +1979,16 @@ void BShkbAnimationGraphLoadScrapper_ScrapLoadDataImpl(void*, unsigned __int64 a
 }
 
 // @f4 0x1416453e0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BShkNonTransformController_BSTArrayHeapAllocator_SetAllocSize {
-struct BShkNonTransformController;  // BShkNonTransformController
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BShkNonTransformController*, BSTArrayHeapAllocator>
-struct BShkNonTransformControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void BShkNonTransformControllerPtrArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, sizeof(BShkNonTransformController*));
-}
-}   // namespace ns_BSTArray_BShkNonTransformController_BSTArrayHeapAllocator_SetAllocSize
+class BShkNonTransformController;
+template bool BSTArray<BShkNonTransformController*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x141645420  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_DeferredMove {
-struct BShkbAnimationGraph_DeferredMove;  // BShkbAnimationGraph::DeferredMove
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BShkbAnimationGraph::DeferredMove, BSTArrayHeapAllocator>
-struct BShkbAnimationGraph_DeferredMoveArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct DeferredMove {
+    uint64_t f[6];   // size 0x30
 };
-
-// Grows or shrinks the block to room for newSize items.
-void BShkbAnimationGraph_DeferredMoveArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 48  /* sizeof(BShkbAnimationGraph::DeferredMove) */);
-}
 }   // namespace ns_BSTArray_SetAllocSize_DeferredMove
+template bool BSTArray<ns_BSTArray_SetAllocSize_DeferredMove::DeferredMove, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x141645460  bscore/BSTArray.inl:451
 namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_SetAllocSize {
@@ -2052,25 +2026,11 @@ void LoadedBehaviorArraySmall8::SetAllocSize(uint32_t aiAllocSize)
 
 // @f4 0x1416454a0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_SavedLookAtModifierBoneData {
-struct BShkbUtils_SavedLookAtModifierBoneData;  // BShkbUtils::SavedLookAtModifierBoneData
-class ScrapHeap;
-
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BShkbUtils::SavedLookAtModifierBoneData, BSScrapArrayAllocator>
-struct BShkbUtils_SavedLookAtModifierBoneDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct SavedLookAtModifierBoneData {
+    uint32_t f[63];   // size 0xfc
 };
-
-// Grows or shrinks the block to room for newSize items.
-void BShkbUtils_SavedLookAtModifierBoneDataArrayScrap::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 252  /* sizeof(BShkbUtils::SavedLookAtModifierBoneData) */);
-}
 }   // namespace ns_BSTArray_SetAllocSize_SavedLookAtModifierBoneData
+template bool BSTArray<ns_BSTArray_SetAllocSize_SavedLookAtModifierBoneData::SavedLookAtModifierBoneData, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1416455e0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_short_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator {

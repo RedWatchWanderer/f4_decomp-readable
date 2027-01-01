@@ -1,4 +1,5 @@
 // Functions of bsresource/BSResourceCacheDrive in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
@@ -18,6 +19,7 @@
 #include "enums/BSResource.h"
 #include "types/BSResource_ICacheDriveOp.h"
 #include "types/BSResource_LooseFileLocation.h"
+#include "BSTArray.inl"
 
 // @f4 0x141b88680  bsresource/BSResourceCacheDrive.cpp:37
 namespace ns_BSResource_ICacheDriveOp_dtor {
@@ -3576,25 +3578,8 @@ extern "C" void BSResource_CacheDrive_Impl_Begin(Impl* self)
 }   // namespace ns_BSResource_CacheDrive_Impl_Begin
 
 // @f4 0x141b8c040  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkBSResource_CacheEvent;  // BSTEventSink<BSResource::CacheEvent>
-
-// BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_CacheEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSResource_CacheEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_Clear
+namespace BSResource { class CacheEvent; }
+template void BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141b8c070  bscore/BSTArray.inl:1188
 struct RefCountedObject {

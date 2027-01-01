@@ -1,4 +1,5 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
@@ -65,6 +66,7 @@
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 #include "layout/DetectionLevels.h"
 #include "layout/NiPointer_Actor.h"
+#include "BSTArray.inl"
 
 // @f4 0x140dde260  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4f954974 {
@@ -11517,38 +11519,7 @@ uint32_t BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_Add(SmallPointerArray* 
 }   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_Add
 
 // @f4 0x140de8a20  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_Add {
-// The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;                 // 0x00
-    void** data;                // 0x08
-    uint32_t capacity;          // 0x10
-};
-
-class ScrapArray : public BSScrapArrayAllocator
-{
-public:
-    uint32_t BSTArray_TESPackage_BSScrapArrayAllocator_Add(void* const* value);
-
-    BSTArrayBase base;          // 0x18
-};
-
-// Appends a pointer; returns its index (0xFFFFFFFF on failure).
-uint32_t ScrapArray::BSTArray_TESPackage_BSScrapArrayAllocator_Add(void* const* aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t iindex = base.AddUninitialized(functor, capacity, sizeof(void*));
-    if (iindex != 0xffffffff)
-    {
-        void** item = data + iindex;
-        if (item)
-            *item = *aValue;
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<TESPackage*, BSScrapArrayAllocator>::Add(TESPackage* const&);
 
 // @f4 0x140de8a80  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_Add {
@@ -11891,42 +11862,15 @@ uint32_t BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_AddUninitialized(SmallA
 }   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_AddUninitialized
 
 // @f4 0x140de8f10  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_AddUninitialized {
-struct TESPackage;  // TESPackage
-class ScrapHeap;
-
-// BSTArray<TESPackage*, BSScrapArrayAllocator>
-struct TESPackagePtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESPackagePtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESPackage*));
-}
-}   // namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<TESPackage*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140de8f50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_AddUninitialized {
-struct BGSObjectInstance;  // BGSObjectInstance
-class ScrapHeap;
-
-// BSTArray<BGSObjectInstance, BSScrapArrayAllocator>
-struct BGSObjectInstanceArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BGSObjectInstance {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSObjectInstanceArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSObjectInstance) */);
-}
 }   // namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_AddUninitialized::BGSObjectInstance, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140de9010  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSResponse {
@@ -12107,25 +12051,7 @@ void BSTArray_float_BSTSmallArrayHeapAllocator_24::BSTArray_float_BSTSmallArrayH
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_24_Clear
 
 // @f4 0x140de9270  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkActorCPMEvent;  // BSTEventSink<ActorCPMEvent>
-
-// BSTArray<BSTEventSink<ActorCPMEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkActorCPMEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkActorCPMEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<ActorCPMEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140de92a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_Clear {
@@ -12317,46 +12243,11 @@ void BSTEventSinkMurderCrime_EventPtrArray::Clear(bool abFreeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_MurderCrime_Event_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140de9450  bscore/BSTArray.inl:1188
-struct EntryArray
-{
-    void* entries;
-    uint32_t capacity;
-    uint32_t allocatorState;
-    uint32_t count;
-};
-
-void BSTArrayHeapAllocator_Deallocate(EntryArray* array);
-
-void BSTArray_Clear_PerkValueEvents(EntryArray* array, bool releaseStorage)
-{
-    if (array->entries)
-    {
-        if (releaseStorage)
-            BSTArrayHeapAllocator_Deallocate(array);
-        array->count = 0;
-    }
-}
+namespace PerkValueEvents { struct PerkValueChangedEvent; }
+template void BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140de9480  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_MovementMessageUpdateRequestImmediate {
-struct BSTEventSinkMovementMessageUpdateRequestImmediate;  // BSTEventSink<MovementMessageUpdateRequestImmediate>
-
-// BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_MovementMessageUpdateRequestImmediate
+template void BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140de94b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_bhkCharacterStateChangeEvent {
@@ -12416,30 +12307,7 @@ void BSTArray_SpellItem_ptr_BSTSmallArrayHeapAllocator_8::BSTArray_SpellItem_BST
 }   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_Clear
 
 // @f4 0x140de9520  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_TESPackage_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_TESPackage_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_Clear
+template void BSTArray<TESPackage*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140de9550  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSPathingRequest {
@@ -12627,29 +12495,11 @@ void BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Clear(BSTArray_IDL
 
 // @f4 0x140de9770  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct RequestedSpeed {
+    uint32_t f[1];   // size 0x4
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator
+template void BSTArray<ns_BSTArray_Clear_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator::RequestedSpeed, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140de97a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_Clear {
@@ -13505,12 +13355,8 @@ void BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_DestructItems()
 }
 
 // @f4 0x140dea490  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_TESPackage_BSScrapArrayAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_DestructItems
+template void BSTArray<TESPackage*, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140dea4a0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSPathingRequest {

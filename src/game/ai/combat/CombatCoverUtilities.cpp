@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatCoverUtilities in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -115,6 +116,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/CombatCoverSearch.h"
+#include "BSTArray.inl"
 
 // @f4 0x141007f70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoverUtilities_lambda_3917b636_operator_call {
@@ -17270,25 +17272,7 @@ uint32_t BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384_Add(Reco
 }   // namespace ns_BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384_Add
 
 // @f4 0x14101b3e0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_Add {
-
-// BSTArray<CombatCoverEdgeSegment, BSTArrayHeapAllocator>
-struct CombatCoverEdgeSegmentArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const CombatCoverEdgeSegment& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t CombatCoverEdgeSegmentArray::Add(const CombatCoverEdgeSegment& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatCoverEdgeSegment));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<CombatCoverEdgeSegment*>(data)[iindex]) CombatCoverEdgeSegment(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<CombatCoverEdgeSegment, BSTArrayHeapAllocator>::Add(const CombatCoverEdgeSegment&);
 
 // @f4 0x14101b470  game/ai/combat/CombatCoverUtilities.h:396
 namespace ns_CombatCoverSearch_AddCoverLocationKey {
@@ -17535,39 +17519,19 @@ uint32_t BSTArray_AddUninitialized_CombatConnectedCoverLocation(Owner* self)
 
 // @f4 0x14101c3f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_AddUninitialized {
-struct CombatCoverEdge;  // CombatCoverEdge
-
-// BSTArray<CombatCoverEdge, BSTArrayHeapAllocator>
-struct CombatCoverEdgeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CombatCoverEdge {
+    uint64_t f[11];   // size 0x58
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatCoverEdgeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 88  /* sizeof(CombatCoverEdge) */);
-}
 }   // namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_AddUninitialized::CombatCoverEdge, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14101c430  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_AddUninitialized {
-struct CombatCoverEdgeLocation;  // CombatCoverEdgeLocation
-
-// BSTArray<CombatCoverEdgeLocation, BSTArrayHeapAllocator>
-struct CombatCoverEdgeLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CombatCoverEdgeLocation {
+    uint64_t f[1];   // size 0x8
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatCoverEdgeLocationArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(CombatCoverEdgeLocation) */);
-}
 }   // namespace ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_AddUninitialized::CombatCoverEdgeLocation, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14101c470  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CombatCoverEdgeSegment {
@@ -17603,21 +17567,11 @@ uint32_t CombatCoverEdgeSegmentArraySmall384::AddUninitialized()
 
 // @f4 0x14101c4b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_AddUninitialized {
-struct CombatCoverEdgeSegment;  // CombatCoverEdgeSegment
-
-// BSTArray<CombatCoverEdgeSegment, BSTArrayHeapAllocator>
-struct CombatCoverEdgeSegmentArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CombatCoverEdgeSegment {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatCoverEdgeSegmentArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(CombatCoverEdgeSegment) */);
-}
 }   // namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_AddUninitialized::CombatCoverEdgeSegment, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14101c4f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CoverSegment_BSTSmallArrayHeapAllocator_384_AddUninitialized {
@@ -17937,24 +17891,11 @@ void BSTTupleBhkCollisionQueryResultHandleFloatArray::Clear(bool abFreeMemory)
 
 // @f4 0x14101ca20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatCoverSearchDebugData_EdgeData_BSTArrayHeapAllocator_Clear {
-struct CombatCoverSearchDebugData_EdgeData;  // CombatCoverSearchDebugData::EdgeData
-
-// BSTArray<CombatCoverSearchDebugData::EdgeData, BSTArrayHeapAllocator>
-struct CombatCoverSearchDebugData_EdgeDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct EdgeData {
+    uint32_t f[9];   // size 0x24
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CombatCoverSearchDebugData_EdgeDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_CombatCoverSearchDebugData_EdgeData_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_CombatCoverSearchDebugData_EdgeData_BSTArrayHeapAllocator_Clear::EdgeData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14101ca50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384_Clear {
@@ -19418,11 +19359,12 @@ void BSTArray_DestructItems_bhkCollisionQueryResultHandle()
 
 // @f4 0x14101ddf0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_EdgeData {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_CombatCoverSearchDebugData()
-{
-}
+struct EdgeData {
+    uint32_t f[9];   // size 0x24
+};
 }   // namespace ns_BSTArray_DestructItems_EdgeData
+// Does nothing (an empty override or callback).
+template void BSTArray<ns_BSTArray_DestructItems_EdgeData::EdgeData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14101de00  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).

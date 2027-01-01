@@ -1,4 +1,5 @@
 // Functions of game/ai/detection/ActorKnowledge in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -28,6 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiPointer_ActorKnowledge.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1197,226 +1199,29 @@ void* ActorKnowledge_scalar_deleting_dtor(ActorKnowledge* apArg1, int apArg2)
 
 // @f4 0x140f5eea0  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_AddUninitialized(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
+template unsigned int BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140f5eee0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_DetectionListener {
-struct NiPointerDetectionListener;  // NiPointer<DetectionListener>
-
-// BSTArray<NiPointer<DetectionListener>, BSTArrayHeapAllocator>
-struct NiPointerDetectionListenerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerDetectionListenerArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<DetectionListener>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_DetectionListener
+template unsigned int BSTArray<NiPointer<DetectionListener>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140f5ef20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_Clear {
-struct NiPointer_ActorKnowledge {
-    RefBase* m_pObject;
-};
-struct Elem16 {
-    RefBase* obj;
-    uint64_t unk08;
-};
-
-struct BSTArray_NiPointer_ActorKnowledge {
-    NiPointer_ActorKnowledge* pBuffer;
-    uint64_t cap;
-    uint32_t iSize;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_Clear(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void BSTArray_NiPointer_ActorKnowledge::BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    NiPointer_ActorKnowledge* p = pBuffer;
-    if (p) {
-        if (iSize) {
-            size_t i = iSize;
-            do {
-                if (p->m_pObject) {
-                    p->m_pObject->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (abFreeMemory) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140f5efa0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_Clear {
-struct NiPointer_DetectionListener {
-    RefBase* m_pObject;
-};
-struct Elem16 {
-    RefBase* obj;
-    uint64_t unk08;
-};
-
-struct BSTArray_NiPointer_DetectionListener {
-    NiPointer_DetectionListener* pBuffer;
-    uint64_t cap;
-    uint32_t iSize;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_Clear(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void BSTArray_NiPointer_DetectionListener::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    NiPointer_DetectionListener* p = pBuffer;
-    if (p) {
-        if (iSize) {
-            size_t i = iSize;
-            do {
-                if (p->m_pObject) {
-                    p->m_pObject->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (abFreeMemory) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<DetectionListener>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140f5f020  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_DestructItems {
 // Object with an intrusive reference count at 0x08.
-struct NiRefObject
-{
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 0x08
-
-    void DecRef()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-};
-
-// Array of counted pointers.
-struct BSTArray_NiPointer_ActorKnowledge
-{
-    NiRefObject** pBuffer;
-};
-
-// Drops the references held by count entries starting at first.
-void BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_DestructItems(BSTArray_NiPointer_ActorKnowledge* array, uint32_t aiStartIndex, uint32_t aiCount)
-{
-    NiRefObject** ploc = &array->pBuffer[aiStartIndex];
-    for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
-        if (*ploc)
-            (*ploc)->DecRef();
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140f5f070  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_DestructItems {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
-
-void BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_DestructItems(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
-{
-	NiRefObject** ppEntry = *apThis + aiStartIndex;
-	for (unsigned int i = 0; i < aiCount; ++i)
-	{
-		NiRefObject* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
-			pObject->DeleteThis();
-	}
-}
-}   // namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<NiPointer<DetectionListener>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140f5f0f0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_MoveItems {
-struct NiPointerDetectionListener;  // NiPointer<DetectionListener>
-
-// BSTArray<NiPointer<DetectionListener>, BSTArrayHeapAllocator>
-struct NiPointerDetectionListenerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void NiPointerDetectionListenerArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<DetectionListener>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<NiPointer<DetectionListener>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140f5f140  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_Remove {
-
-
-
-// BSTArray<NiPointer<DetectionListener>, BSTArrayHeapAllocator>
-struct NiPointerDetectionListenerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Remove(uint32_t index, uint32_t count);  // BSTArray::Remove  // src: modding community (Buffout 4 PDB)
-};
-
-// src: PC_PDB_2019 0x140f5f140
-// Removes count items from index: releases them and closes the gap (removing them all just empties the array).
-void NiPointerDetectionListenerArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    if (aiHowMany == size) {
-        if (data) {
-            NiPointer<DetectionListener>* items = (NiPointer<DetectionListener>*)data;
-            uint32_t total = size;
-            for (uint32_t i = 0; i < total; i++) {
-                items[i].~NiPointer<DetectionListener>();
-            }
-            size = 0;
-        }
-    } else {
-        NiPointer<DetectionListener>* items = (NiPointer<DetectionListener>*)data + aiIndex;
-        for (uint32_t i = 0; i < aiHowMany; i++) {
-            items[i].~NiPointer<DetectionListener>();
-        }
-        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(NiPointer<DetectionListener>));
-        size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_Remove
+template void BSTArray<NiPointer<DetectionListener>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140f5f220  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveAt {

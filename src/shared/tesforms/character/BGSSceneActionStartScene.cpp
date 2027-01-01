@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSSceneActionStartScene in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "TESForm.h"
@@ -17,6 +18,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "enums/BSContainer.h"
 #include "enums/SCENE_ACTION_TYPE.h"
+#include "BSTArray.inl"
 
 // @f4 0x1402c8390  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionStartScene_lambda_3917b636_operator_call {
@@ -831,64 +833,13 @@ extern "C" void* STARTSCENEACTIONDATA_scalar_deleting_dtor(void* self, uint32_t 
 }   // namespace ns_STARTSCENEACTIONDATA_scalar_deleting_dtor
 
 // @f4 0x1402c96f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Add {
-struct STARTSCENEACTIONDATA;  // STARTSCENEACTIONDATA
-
-// BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>
-struct STARTSCENEACTIONDATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Add(STARTSCENEACTIONDATA* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t STARTSCENEACTIONDATAPtrArray::BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Add(STARTSCENEACTIONDATA* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(STARTSCENEACTIONDATA*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<STARTSCENEACTIONDATA**>(data)[iindex]) STARTSCENEACTIONDATA*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>::Add(STARTSCENEACTIONDATA* const&);
 
 // @f4 0x1402c9750  bscore/BSTArray.inl:731
-namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_AddUninitialized {
-struct STARTSCENEACTIONDATA;  // STARTSCENEACTIONDATA
-
-// BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>
-struct STARTSCENEACTIONDATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t STARTSCENEACTIONDATAPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(STARTSCENEACTIONDATA*));
-}
-}   // namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402c9790  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Clear {
-struct STARTSCENEACTIONDATA;  // STARTSCENEACTIONDATA
-
-// BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>
-struct STARTSCENEACTIONDATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void STARTSCENEACTIONDATAPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Clear
+template void BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1402c97e0  bscore/BSTScatterTable.h:301
 struct HashTable {

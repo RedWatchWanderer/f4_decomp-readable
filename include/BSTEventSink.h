@@ -5,6 +5,10 @@
 #include "f4_common.h"
 
 template<class T0> class BSTEventSink;
+#if defined(BSTEVENTSOURCE_SPECIAL_MEMBERS)
+template<class T0> class BSTEventSource;
+#include "enums/BSEventNotifyControl.h"
+#endif
 
 // generic: one definition for 17 instance(s) here (BSTEventSink<BSActiveGraphIfInactiveEvent>; BSTEventSink<BSAnimationGraphEvent>; BSTEventSink<BGSInventoryListEvent::Event>; BSTEventSink<BSMovementDataChangedEvent>; BSTEventSink<BSTransformDeltaEvent>; BSTEventSink<BSSubGraphActivationUpdate>; BSTEventSink<bhkCharacterMoveFinishEvent>; BSTEventSin)
 // bscore/bstevent.h:107  (size 0x8)
@@ -13,4 +17,8 @@ template<class T0> class BSTEventSink
 public:
     // virtual list not emitted: no vftable symbol for BSTEventSink in the symbol map
     virtual ~BSTEventSink();   // the vptr at 0 (declared only)
+#if defined(BSTEVENTSOURCE_SPECIAL_MEMBERS)
+    // opt-in (1 Jan 2027, for BSTEventSource.inl): slot 1 as in the original record; it makes the class abstract
+    virtual BSEventNotifyControl ProcessEvent(const T0& arEvent, BSTEventSource<T0>* apSource) = 0;
+#endif
 };

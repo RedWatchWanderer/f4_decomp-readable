@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptErrorLogger in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -21,6 +22,7 @@
 #include "shared/ScatterEntry.h"
 #include "shared/FixedString.h"
 #include "shared/HashEntry.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0> class BSTEventSink;
@@ -2192,45 +2194,14 @@ void* BSScript_ICachedErrorMessage_scalar_deleting_dtor(void** self, uint32_t fl
 }
 
 // @f4 0x14270c650  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_Add {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_Add
+template<class T0> class BSTEventSink;
+namespace BSScript { struct LogEvent; }
+template unsigned int BSTArray<BSTEventSink<BSScript::LogEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSScript::LogEvent>* const&);
 
 // @f4 0x14270c6b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_LogEvent {
-struct BSTEventSinkBSScript_LogEvent;  // BSTEventSink<BSScript::LogEvent>
-
-// BSTArray<BSTEventSink<BSScript::LogEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSScript_LogEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSScript_LogEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSScript_LogEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_LogEvent
+template<class T0> class BSTEventSink;
+namespace BSScript { struct LogEvent; }
+template unsigned int BSTArray<BSTEventSink<BSScript::LogEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14270c6f0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_PerThreadErrorCounts {
@@ -2254,25 +2225,9 @@ void* BSTScatterTableHeapAllocator_Allocate_PerThreadErrorCounts(ArrayAllocator*
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PerThreadErrorCounts
 
 // @f4 0x14270c780  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkBSScript_LogEvent;  // BSTEventSink<BSScript::LogEvent>
-
-// BSTArray<BSTEventSink<BSScript::LogEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSScript_LogEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSScript_LogEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_Clear
+template<class T0> class BSTEventSink;
+namespace BSScript { struct LogEvent; }
+template void BSTArray<BSTEventSink<BSScript::LogEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14270c810  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_PerThreadErrorCounts {
@@ -2489,17 +2444,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PerThreadErrorCounts
 
 // @f4 0x14270cba0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_MoveItems
+template<class T0> class BSTEventSink;
+namespace BSScript { struct LogEvent; }
+template void BSTArray<BSTEventSink<BSScript::LogEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14270cbd0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_PerThreadErrorCounts {
@@ -2731,19 +2678,9 @@ void BSTScatterTableBase_Rehash_PerThreadErrorCounts(Table_BSTScatterTableBase_R
 }   // namespace ns_BSTScatterTableBase_Rehash_PerThreadErrorCounts
 
 // @f4 0x14270d040  bscore/BSTArray.inl:1146
-void BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template<class T0> class BSTEventSink;
+namespace BSScript { struct LogEvent; }
+template void BSTArray<BSTEventSink<BSScript::LogEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14270d0b0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_BSTScatterTableHeapAllocator {

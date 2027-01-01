@@ -1,4 +1,5 @@
 // Functions of shared/nvflex/DebrisInstanceManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <cstdio>
 #include <stdio.h>
@@ -33,6 +34,7 @@
 #include "types/BSGeometry.h"
 #include "NiObject.h"
 #include "enums/BSVisit.h"
+#include "BSTArray.inl"
 
 // @f4 0x140263af0  shared/nvflex/DebrisInstanceManager.cpp:35
 namespace ns_NVFlex_DebrisInstanceManager_ctor {
@@ -1410,23 +1412,7 @@ NVFlex::DebrisInstanceManager* NVFlex::DebrisInstanceManager::NVFlex_DebrisInsta
 }   // namespace ns_NVFlex_DebrisInstanceManager_scalar_deleting_dtor
 
 // @f4 0x1402651b0  bscore/BSTArray.inl:731
-uint64_t BSTArrayBase_AddUninitialized(uint64_t, uint64_t, uint32_t, uint32_t);
-
-extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-uint64_t BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_AddUninitialized(uint64_t self)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    localState1.value2 = self;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_AddUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value1, 8);
-    return callResult1;
-}
+template unsigned int BSTArray<NiPointer<BSGeometry>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1402651f0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_DebrisInstanceGroup {
@@ -1471,52 +1457,7 @@ void* Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntryAllocator::BSTScat
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_DebrisInstanceGroup
 
 // @f4 0x140265240  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Clear {
-struct NiRefObject {
-    virtual void DeleteThis();
-    virtual void DeleteThisWithFlag();
-    uint32_t m_uiRefCount;
-
-    uint32_t DecRefCount()
-    {
-        uint32_t count = static_cast<uint32_t>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-        if (count == 0) {
-            DeleteThisWithFlag();
-        }
-        return count;
-    }
-};
-
-struct RefCountedArray {
-    uint64_t pScrapHeap;
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-void BSScrapArrayAllocator_Deallocate(void*);
-
-void BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Clear(RefCountedArray* array, bool abFreeMemory)
-{
-    if (array->allocator.data) {
-        uint32_t count = array->base.size;
-        if (count != 0) {
-            size_t remaining = count;
-            NiRefObject** entry = static_cast<NiRefObject**>(array->allocator.data);
-            do {
-                NiRefObject* object = *entry;
-                if (object) {
-                    object->DecRefCount();
-                }
-                ++entry;
-            } while (--remaining != 0);
-        }
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(array);
-        }
-        array->base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Clear
+template void BSTArray<NiPointer<BSGeometry>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140265320  bscore/BSTScatterTable.h:1666
 class MemoryManager;
@@ -1536,9 +1477,7 @@ void BSTScatterTableHeapAllocator_Deallocate_DebrisInstanceGroup(void*, void* ap
 }
 
 // @f4 0x140265380  bscore/BSTArray.inl:1452
-class RefCounted { public: virtual ~RefCounted(); virtual void DeleteThis(); volatile long refCount; };
-struct RefPtrArray { void* pScrapHeap; RefCounted** pBuffer; void ReleaseRange(uint32_t aiStartIndex, uint32_t aiCount); };
-void RefPtrArray::ReleaseRange(uint32_t aiStartIndex, uint32_t aiCount) { RefCounted** p = pBuffer + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { RefCounted* o = p[i]; if (o && _InterlockedDecrement(&o->refCount) == 0) o->DeleteThis(); } }
+template void BSTArray<NiPointer<BSGeometry>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1402653d0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_DebrisInstanceGroup {

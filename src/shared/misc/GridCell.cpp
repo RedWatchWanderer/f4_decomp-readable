@@ -1,4 +1,5 @@
 // Functions of shared/misc/GridCell in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdint.h>
@@ -19,6 +20,7 @@
 #include "types/NiNode.h"
 #include "layout/GridCellArray.h"
 #include "layout/TES.h"
+#include "BSTArray.inl"
 
 // @f4 0x1401d2c30  shared/misc/GridCell.cpp:73
 namespace ns_GridCellArray_dtor {
@@ -1536,200 +1538,77 @@ void* GridCellArray_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1401d4800  bscore/BSTArray.inl:584
 namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add {
-// The stored pair.
 struct QueuedAttach {
-    uint64_t pCell;
-    uint64_t value;
+    uint64_t f[2];   // size 0x10
 };
-
-// A BSTArray of 16-byte entries: the heap block followed by the element count.
-struct EntryArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Appends a copy of the entry, growing the block when needed; returns its index, or -1.
-uint32_t BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add(EntryArray* array, const QueuedAttach* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    uint32_t iindex = array->base.AddUninitialized(allocator, array->heap.capacity, sizeof(QueuedAttach));
-    if (iindex != uint32_t(-1)) {
-        QueuedAttach* slot = static_cast<QueuedAttach*>(array->heap.data) + iindex;
-        if (slot)
-            *slot = *aValue;
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add
+// The stored pair.
+template unsigned int BSTArray<ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add::QueuedAttach, BSTArrayHeapAllocator>::Add(const ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add::QueuedAttach&);
 
 // @f4 0x1401d4870  bscore/BSTArray.inl:584
 namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add {
-// One element of the array: two words.  src: reasoned name
-struct QueuedDetach
-{
-    void* pCell;
-    void* second;
+struct QueuedDetach {
+    uint64_t f[2];   // size 0x10
 };
-
-// BSTArray<PairEntry, BSTArrayHeapAllocator>
-struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-// Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add(PairEntryArray* array, const QueuedDetach& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-        ::new (static_cast<QueuedDetach*>(array->data) + iindex) QueuedDetach(aValue);
-    return iindex;
-}
 }   // namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add
+// One element of the array: two words.  src: reasoned name
+template unsigned int BSTArray<ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add::QueuedDetach, BSTArrayHeapAllocator>::Add(const ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add::QueuedDetach&);
 
 // @f4 0x1401d48e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_QueuedAttach {
-struct GridCellArray_QueuedAttach;  // GridCellArray::QueuedAttach
-
-// BSTArray<GridCellArray::QueuedAttach, BSTArrayHeapAllocator>
-struct GridCellArray_QueuedAttachArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct QueuedAttach {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t GridCellArray_QueuedAttachArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(GridCellArray::QueuedAttach) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_QueuedAttach
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_QueuedAttach::QueuedAttach, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1401d4920  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_QueuedDetach {
-struct GridCellArray_QueuedDetach;  // GridCellArray::QueuedDetach
-
-// BSTArray<GridCellArray::QueuedDetach, BSTArrayHeapAllocator>
-struct GridCellArray_QueuedDetachArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct QueuedDetach {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t GridCellArray_QueuedDetachArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(GridCellArray::QueuedDetach) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_QueuedDetach
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_QueuedDetach::QueuedDetach, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1401d4960  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Clear {
-struct GridCellArray_QueuedAttach;  // GridCellArray::QueuedAttach
-
-// BSTArray<GridCellArray::QueuedAttach, BSTArrayHeapAllocator>
-struct GridCellArray_QueuedAttachArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct QueuedAttach {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void GridCellArray_QueuedAttachArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Clear::QueuedAttach, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1401d4990  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Clear {
-struct GridCellArray_QueuedDetach;  // GridCellArray::QueuedDetach
-
-// BSTArray<GridCellArray::QueuedDetach, BSTArrayHeapAllocator>
-struct GridCellArray_QueuedDetachArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct QueuedDetach {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void GridCellArray_QueuedDetachArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Clear::QueuedDetach, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1401d49e0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_MoveItems {
-struct GridCellArray_QueuedAttach;  // GridCellArray::QueuedAttach
-
-// BSTArray<GridCellArray::QueuedAttach, BSTArrayHeapAllocator>
-struct GridCellArray_QueuedAttachArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct QueuedAttach {
+    uint64_t f[2];   // size 0x10
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void GridCellArray_QueuedAttachArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(GridCellArray::QueuedAttach) */);
-}
 }   // namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_MoveItems::QueuedAttach, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1401d4a10  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_MoveItems {
-struct GridCellArray_QueuedDetach;  // GridCellArray::QueuedDetach
-
-// BSTArray<GridCellArray::QueuedDetach, BSTArrayHeapAllocator>
-struct GridCellArray_QueuedDetachArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct QueuedDetach {
+    uint64_t f[2];   // size 0x10
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void GridCellArray_QueuedDetachArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(GridCellArray::QueuedDetach) */);
-}
 }   // namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_MoveItems::QueuedDetach, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1401d4a40  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Remove {
-struct ArrayEntry;
-
-struct EntryArray
-{
-    ArrayEntry* entries;
-    uint32_t capacity;
-    uint32_t allocationFlags;
-    uint32_t count;
-
-    void BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Remove(uint32_t first, uint32_t removeCount);
+struct QueuedAttach {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_MoveItems(uint32_t* count, ArrayEntry* entries, uint32_t destination,
-    uint32_t source, uint32_t moveCount, uint32_t entrySize);
-
-void EntryArray::BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t* countField = &count;
-    if (aiHowMany == *countField)
-    {
-        if (entries)
-            *countField = 0;
-    }
-    else
-    {
-        BSTArrayBase_MoveItems(countField, entries, aiIndex, aiIndex + aiHowMany,
-            *countField - aiIndex - aiHowMany, 16);
-        *countField -= aiHowMany;
-    }
-}
 }   // namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Remove
+template void BSTArray<ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Remove::QueuedAttach, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1401d4aa0  bscore/BSTArray.inl:1040
 void BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)

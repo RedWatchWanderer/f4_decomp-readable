@@ -1,4 +1,5 @@
 // Functions of game/misc/BGSImpactManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -35,6 +36,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTList_CollisionSoundHistoryItem.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class BGSFootstepSet;
@@ -1654,45 +1656,15 @@ BSContainer::ForEachResult FindImpactEffectFunctor::operator()(TESForm* apForm)
 }   // namespace ns_FindImpactEffectFunctor_operator_call
 
 // @f4 0x140d1ca50  bscore/BSTArray.inl:584
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_BGSFootstepSet_BSScrapArrayAllocator_Add(ScrapArray* array, void** element)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *element;
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<BGSFootstepSet*, BSScrapArrayAllocator>::Add(BGSFootstepSet* const&);
 
 // @f4 0x140d1cab0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_BGSImpactManager {
-// The same machine code as BSTArray<CombatTargetArc,BSTArrayHeapAllocator>::Add(CombatTargetArc&&) (0x14109c230); the declarations below are named after that copy's types.
-
-
-// BSTArray<CombatTargetArc, BSTArrayHeapAllocator>
-struct CombatTargetArcArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BGSImpactManager(CombatTargetArc&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+struct HandleEntry {
+    uint64_t f[3];   // size 0x18
 };
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t CombatTargetArcArray::BSTArray_Add_BGSImpactManager(CombatTargetArc&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatTargetArc));
-    new (&static_cast<CombatTargetArc*>(data)[index]) CombatTargetArc(amValue);
-    return index;
-}
 }   // namespace ns_BSTArray_Add_BGSImpactManager
+template unsigned int BSTArray<ns_BSTArray_Add_BGSImpactManager::HandleEntry, BSTArrayHeapAllocator>::Add(ns_BSTArray_Add_BGSImpactManager::HandleEntry&&);
 
 // @f4 0x140d1cb50  bscore/bstlist.inl:311
 namespace ns_BSTList_AddBack_BGSImpactManager {
@@ -1806,40 +1778,15 @@ template bool BSTList<BGSImpactManager::CollisionSoundHistoryItem, BSTListHeapAl
 }   // namespace ns_BSTList_AddBack_BGSImpactManager
 
 // @f4 0x140d1cc40  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSFootstepSet_BSScrapArrayAllocator_AddUninitialized {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_BGSFootstepSet_BSScrapArrayAllocator_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_BGSFootstepSet_BSScrapArrayAllocator_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_BGSFootstepSet_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BGSFootstepSet*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140d1cc80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSImpactManager {
-struct BGSImpactManager_SoundHandlePool_HandleEntry;  // BGSImpactManager::SoundHandlePool::HandleEntry
-
-// BSTArray<BGSImpactManager::SoundHandlePool::HandleEntry, BSTArrayHeapAllocator>
-struct BGSImpactManager_SoundHandlePool_HandleEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct HandleEntry {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSImpactManager_SoundHandlePool_HandleEntryArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(BGSImpactManager::SoundHandlePool::HandleEntry) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BGSImpactManager
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BGSImpactManager::HandleEntry, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140d1ccc0  bscore/bstlist.inl:1306
 namespace ns_BSTListHeapAllocator_BGSImpactManager_CollisionSoundHistoryItem_Allocate {
@@ -1861,72 +1808,23 @@ void* BSTListHeapAllocator_BGSImpactManager_CollisionSoundHistoryItem_Allocate()
 }   // namespace ns_BSTListHeapAllocator_BGSImpactManager_CollisionSoundHistoryItem_Allocate
 
 // @f4 0x140d1cd20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSFootstepSet_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BGSFootstepSet_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BGSFootstepSet_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSFootstepSet_BSScrapArrayAllocator_Clear
+template void BSTArray<BGSFootstepSet*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140d1cd50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_Clear {
-struct BGSImpactManagerDebugDatum;  // BGSImpactManagerDebugDatum
-
-// BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>
-struct BGSImpactManagerDebugDatumArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct BGSImpactManagerDebugDatum {
+    uint64_t f[4];   // size 0x20
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSImpactManagerDebugDatumArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_Clear::BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d1cd80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSImpactManager {
-struct BGSImpactManager_SoundHandlePool_HandleEntry;  // BGSImpactManager::SoundHandlePool::HandleEntry
-
-// BSTArray<BGSImpactManager::SoundHandlePool::HandleEntry, BSTArrayHeapAllocator>
-struct BGSImpactManager_SoundHandlePool_HandleEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct HandleEntry {
+    uint64_t f[3];   // size 0x18
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSImpactManager_SoundHandlePool_HandleEntryArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_BGSImpactManager
+template void BSTArray<ns_BSTArray_Clear_BGSImpactManager::HandleEntry, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d1cdb0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum {
@@ -2076,11 +1974,12 @@ void BSTListHeapAllocator_Deallocate_BGSImpactManager(void*, void* apNode)
 
 // @f4 0x140d1cf40  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BGSImpactManager {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BGSImpactManager()
-{
-}
+struct HandleEntry {
+    uint64_t f[3];   // size 0x18
+};
 }   // namespace ns_BSTArray_DestructItems_BGSImpactManager
+// Does nothing (an empty override or callback).
+template void BSTArray<ns_BSTArray_DestructItems_BGSImpactManager::HandleEntry, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140d1cf50  bscore/bstlist.inl:504
 void* BSTList_End_BGSImpactManager(layout::BSTList_CollisionSoundHistoryItem* src, void* dst)
@@ -2190,23 +2089,11 @@ BGSSoundDescriptorForm* BGSImpactData::GetSound2()
 
 // @f4 0x140d1cfd0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BGSImpactManager {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_BGSImpactManager(uint32_t count);
+struct HandleEntry {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BGSImpactManager(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
-}
 }   // namespace ns_BSTArray_InitialReserve_BGSImpactManager
+template bool BSTArray<ns_BSTArray_InitialReserve_BGSImpactManager::HandleEntry, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140d1d010  game/misc/BGSImpactManager.cpp:197
 namespace ns_PlayOneShot {

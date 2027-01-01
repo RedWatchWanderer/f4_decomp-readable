@@ -1,4 +1,5 @@
 // Functions of bscore/BSThread in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <windows.h>
@@ -10,6 +11,7 @@
 #include <new>
 #include <intrin.h>
 #include "shared/BSTArrayIterator.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0> class BSTEventSink;
@@ -460,66 +462,19 @@ void* BSThreadEvent_Source_scalar_deleting_dtor(Source* apArg1, int apArg2)
 }   // namespace ns_BSThreadEvent_Source_scalar_deleting_dtor
 
 // @f4 0x141b1d640  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSThreadEvent {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSThreadEvent(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_BSThreadEvent(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSThreadEvent
+template<class T0> class BSTEventSink;
+namespace BSThreadEvent { struct ThreadEvent; }
+template unsigned int BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSThreadEvent::ThreadEvent>* const&);
 
 // @f4 0x141b1d6a0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSThreadEvent {
-struct BSTEventSinkBSThreadEvent_ThreadEvent;  // BSTEventSink<BSThreadEvent::ThreadEvent>
-
-// BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSThreadEvent_ThreadEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSThreadEvent_ThreadEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSThreadEvent_ThreadEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSThreadEvent
+template<class T0> class BSTEventSink;
+namespace BSThreadEvent { struct ThreadEvent; }
+template unsigned int BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141b1d6e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSThreadEvent {
-struct BSTEventSinkBSThreadEvent_ThreadEvent;  // BSTEventSink<BSThreadEvent::ThreadEvent>
-
-// BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSThreadEvent_ThreadEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSThreadEvent_ThreadEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSThreadEvent
+template<class T0> class BSTEventSink;
+namespace BSThreadEvent { struct ThreadEvent; }
+template void BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141b1d740  bscore/bstsingleton.h:184
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSThreadEvent_Source_QBuffer_cBuffer[];
@@ -600,20 +555,9 @@ void BSThreadEvent_Anonymous_namespace_SourceSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSThreadEvent
 
 // @f4 0x141b1d800  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSThreadEvent {
-struct BSTEventSinkBSThreadEvent_ThreadEvent;  // BSTEventSink<BSThreadEvent::ThreadEvent>
-
-// BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSThreadEvent_ThreadEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSThreadEvent_ThreadEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSThreadEvent_ThreadEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSThreadEvent
+template<class T0> class BSTEventSink;
+namespace BSThreadEvent { struct ThreadEvent; }
+template void BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141b1d830  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_Notify {
@@ -828,19 +772,9 @@ void BSTEventSource_BSThreadEvent_ThreadEvent_RegisterSink(BSTEventSource_BSThre
 }   // namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_RegisterSink
 
 // @f4 0x141b1dd30  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSThreadEvent(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template<class T0> class BSTEventSink;
+namespace BSThreadEvent { struct ThreadEvent; }
+template void BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141b1dd90  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_UnregisterSink {

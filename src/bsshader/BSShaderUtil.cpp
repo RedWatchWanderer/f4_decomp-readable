@@ -1,4 +1,5 @@
 // Functions of bsshader/BSShaderUtil in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
@@ -54,6 +55,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSStaticArray_unsigned_int.h"
+#include "BSTArray.inl"
 
 // @f4 0x14281a880  bsshader/BSShaderUtil.cpp:114
 namespace ns_BSShaderUtil_SetMaterialAlpha {
@@ -5425,30 +5427,8 @@ QueuePosition ChunkedQueue200Reader::BSTObjectArena_Begin_BSShaderUtil()
 }
 
 // @f4 0x142824850  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_Clear
+namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_Clear { class TriShape; }   // BSGraphics::TriShape
+template void BSTArray<ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_Clear::TriShape*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x142824880  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSShaderUtil {
@@ -5612,9 +5592,8 @@ void Renderer::DepthStencilStateSetExMode(DepthStencilExtraMode aeMode)
 
 // @f4 0x142824ac0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_DestructItems()
-{
-}
+namespace BSGraphics { class TriShape; }
+template void BSTArray<BSGraphics::TriShape*, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x142824ad0  bscore/BSTObjectArena.h:535
 struct ResultPair
@@ -5751,55 +5730,12 @@ int BSShaderAccumulator::GetRenderMode() { return eRenderMode; }
 }   // namespace ns_BSShaderAccumulator_GetRenderMode
 
 // @f4 0x142824bb0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialReserve
+namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialReserve { class TriShape; }   // BSGraphics::TriShape
+template bool BSTArray<ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialReserve::TriShape*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x142824bf0  bscore/BSTArray.inl:1495
-namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup {
-struct BSTArray_BSGraphics_TriShape_ptr_BSScrapArrayAllocator { char pad00[0x18]; unsigned int iSize; };   // the members used here
-
-uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
-
-extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup(BSTArray_BSGraphics_TriShape_ptr_BSScrapArrayAllocator* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    localState1.value2 = reinterpret_cast<uint64_t>(self);
-    self->iSize = 0;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InitialReserve(reinterpret_cast<uint64_t>(self) + 0x18, reinterpret_cast<uintptr_t>(&localState1), (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize, 8);
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        if (!(aiInitialSize == 0)) {
-            self->iSize = aiInitialSize;
-            return;
-        }
-        return;
-    }
-    return;
-}
-}   // namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup
+namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup { class TriShape; }   // BSGraphics::TriShape
+template bool BSTArray<ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup::TriShape*, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x142824cc0  gamebryo/corelibs/nimain/NiCullingProcess.h:140
     struct NiCullingProcess { char m_pad[1];

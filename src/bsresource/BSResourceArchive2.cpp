@@ -1,4 +1,5 @@
 // Functions of bsresource/BSResourceArchive2 in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -41,6 +42,7 @@
 #include "enums/BSThreadEvent.h"
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 #include "types/BSResource_Stream.h"
+#include "BSTArray.inl"
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
 template <class L, class R> struct ArrayEqualFunctor;
@@ -5864,109 +5866,24 @@ void* ScalarDeletingDestructor(BSResource::SDirectory2::ThreadCursor* object, un
 }   // namespace ns_BSResource_SDirectory2_ThreadCursor_scalar_deleting_dtor
 
 // @f4 0x141b76560  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_ArchiveRegisteredEvent {
-struct BSTEventSinkBSResource_ArchiveRegisteredEvent;  // BSTEventSink<BSResource::ArchiveRegisteredEvent>
-
-// BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_ArchiveRegisteredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkBSResource_ArchiveRegisteredEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSResource_ArchiveRegisteredEventPtrArray::Add(BSTEventSinkBSResource_ArchiveRegisteredEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSResource_ArchiveRegisteredEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSResource_ArchiveRegisteredEvent**>(data)[iindex]) BSTEventSinkBSResource_ArchiveRegisteredEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_ArchiveRegisteredEvent
+namespace BSResource { struct ArchiveRegisteredEvent; }
+template unsigned int BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSResource::ArchiveRegisteredEvent>* const&);
 
 // @f4 0x141b765c0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_ClearRegistryEvent {
-struct BSTEventSinkBSResource_Archive2_ClearRegistryEvent;  // BSTEventSink<BSResource::Archive2::ClearRegistryEvent>
-
-// BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkBSResource_Archive2_ClearRegistryEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray::Add(BSTEventSinkBSResource_Archive2_ClearRegistryEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSResource_Archive2_ClearRegistryEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSResource_Archive2_ClearRegistryEvent**>(data)[iindex]) BSTEventSinkBSResource_Archive2_ClearRegistryEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_ClearRegistryEvent
+namespace BSResource { namespace Archive2 { struct ClearRegistryEvent; } }
+template unsigned int BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSResource::Archive2::ClearRegistryEvent>* const&);
 
 // @f4 0x141b76620  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_RegisteredEvent {
-struct BSTEventSinkBSResource_Archive2_RegisteredEvent;  // BSTEventSink<BSResource::Archive2::RegisteredEvent>
-
-// BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_Archive2_RegisteredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkBSResource_Archive2_RegisteredEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSResource_Archive2_RegisteredEventPtrArray::Add(BSTEventSinkBSResource_Archive2_RegisteredEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSResource_Archive2_RegisteredEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSResource_Archive2_RegisteredEvent**>(data)[iindex]) BSTEventSinkBSResource_Archive2_RegisteredEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_RegisteredEvent
+namespace BSResource { namespace Archive2 { class RegisteredEvent; } }
+template unsigned int BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSResource::Archive2::RegisteredEvent>* const&);
 
 // @f4 0x141b76680  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_StreamOpenedEvent {
-struct BSTEventSinkBSResource_Archive2_StreamOpenedEvent;  // BSTEventSink<BSResource::Archive2::StreamOpenedEvent>
-
-// BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkBSResource_Archive2_StreamOpenedEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray::Add(BSTEventSinkBSResource_Archive2_StreamOpenedEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSResource_Archive2_StreamOpenedEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSResource_Archive2_StreamOpenedEvent**>(data)[iindex]) BSTEventSinkBSResource_Archive2_StreamOpenedEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_StreamOpenedEvent
+namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
+template unsigned int BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSResource::Archive2::StreamOpenedEvent>* const&);
 
 // @f4 0x141b766e0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Add {
-struct BSResource_SDirectory2_Cursor;  // BSResource::SDirectory2::Cursor
-
-// BSTArray<BSResource::SDirectory2::Cursor*, BSTArrayHeapAllocator>
-struct BSResource_SDirectory2_CursorPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSResource_SDirectory2_Cursor* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSResource_SDirectory2_CursorPtrArray::Add(BSResource_SDirectory2_Cursor* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSResource_SDirectory2_Cursor*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSResource_SDirectory2_Cursor**>(data)[iindex]) BSResource_SDirectory2_Cursor*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Add
+namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Add { class Cursor; }   // BSResource::SDirectory2::Cursor
+template unsigned int BSTArray<ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Add::Cursor*, BSTArrayHeapAllocator>::Add(ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Add::Cursor* const&);
 
 // @f4 0x141b76740  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_Archive2 {
@@ -6214,94 +6131,24 @@ namespace BSResource
 }   // namespace ns_BSResource_Archive2_Index_AddDataFile
 
 // @f4 0x141b76d90  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ArchiveRegisteredEvent {
-struct BSTEventSinkBSResource_ArchiveRegisteredEvent;  // BSTEventSink<BSResource::ArchiveRegisteredEvent>
-
-// BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_ArchiveRegisteredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSResource_ArchiveRegisteredEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSResource_ArchiveRegisteredEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_ArchiveRegisteredEvent
+namespace BSResource { struct ArchiveRegisteredEvent; }
+template unsigned int BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141b76dd0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ClearRegistryEvent {
-struct BSTEventSinkBSResource_Archive2_ClearRegistryEvent;  // BSTEventSink<BSResource::Archive2::ClearRegistryEvent>
-
-// BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSResource_Archive2_ClearRegistryEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_ClearRegistryEvent
+namespace BSResource { namespace Archive2 { struct ClearRegistryEvent; } }
+template unsigned int BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141b76e10  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_RegisteredEvent {
-struct BSTEventSinkBSResource_Archive2_RegisteredEvent;  // BSTEventSink<BSResource::Archive2::RegisteredEvent>
-
-// BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_Archive2_RegisteredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSResource_Archive2_RegisteredEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSResource_Archive2_RegisteredEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_RegisteredEvent
+namespace BSResource { namespace Archive2 { class RegisteredEvent; } }
+template unsigned int BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141b76e50  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_StreamOpenedEvent {
-struct BSTEventSinkBSResource_Archive2_StreamOpenedEvent;  // BSTEventSink<BSResource::Archive2::StreamOpenedEvent>
-
-// BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSResource_Archive2_StreamOpenedEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_StreamOpenedEvent
+namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
+template unsigned int BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141b76e90  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_SDirectory2 {
-struct BSResource_SDirectory2_Cursor;  // BSResource::SDirectory2::Cursor
-
-// BSTArray<BSResource::SDirectory2::Cursor*, BSTArrayHeapAllocator>
-struct BSResource_SDirectory2_CursorPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSResource_SDirectory2_CursorPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSResource_SDirectory2_Cursor*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_SDirectory2
+namespace ns_BSTArray_AddUninitialized_SDirectory2 { class Cursor; }   // BSResource::SDirectory2::Cursor
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_SDirectory2::Cursor*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141b772f0  bscore/BSTSmallIndexScatterTable.h:115
 namespace ns_BSTSmallIndexScatterTable_BaseInsert_BSResource {
@@ -6534,109 +6381,24 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::StandardContext::Begin
 }   // namespace ns_BSResource_Archive2_ReaderStream_StandardContext_BeginMultiplexed
 
 // @f4 0x141b77580  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_ArchiveRegisteredEvent {
-struct BSTEventSinkBSResource_ArchiveRegisteredEvent;  // BSTEventSink<BSResource::ArchiveRegisteredEvent>
-
-// BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_ArchiveRegisteredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSResource_ArchiveRegisteredEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_ArchiveRegisteredEvent
+namespace BSResource { struct ArchiveRegisteredEvent; }
+template void BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141b775b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_ClearRegistryEvent {
-struct BSTEventSinkBSResource_Archive2_ClearRegistryEvent;  // BSTEventSink<BSResource::Archive2::ClearRegistryEvent>
-
-// BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_ClearRegistryEvent
+namespace BSResource { namespace Archive2 { struct ClearRegistryEvent; } }
+template void BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141b775e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_RegisteredEvent {
-struct BSTEventSinkBSResource_Archive2_RegisteredEvent;  // BSTEventSink<BSResource::Archive2::RegisteredEvent>
-
-// BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_Archive2_RegisteredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSResource_Archive2_RegisteredEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_RegisteredEvent
+namespace BSResource { namespace Archive2 { class RegisteredEvent; } }
+template void BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141b77610  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_StreamOpenedEvent {
-struct BSTEventSinkBSResource_Archive2_StreamOpenedEvent;  // BSTEventSink<BSResource::Archive2::StreamOpenedEvent>
-
-// BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_StreamOpenedEvent
+namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
+template void BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141b77640  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Clear {
-struct BSResource_SDirectory2_Cursor;  // BSResource::SDirectory2::Cursor
-
-// BSTArray<BSResource::SDirectory2::Cursor*, BSTArrayHeapAllocator>
-struct BSResource_SDirectory2_CursorPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSResource_SDirectory2_CursorPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Clear { class Cursor; }   // BSResource::SDirectory2::Cursor
+template void BSTArray<ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Clear::Cursor*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141b77670  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_Archive2 {
@@ -8736,24 +8498,8 @@ void BSTSingletonSDMBase_InitSDM_SDirectory2()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_SDirectory2
 
 // @f4 0x141b78da0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_SDirectory2 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_SDirectory2(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_SDirectory2(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_InitialReserve_SDirectory2
+namespace ns_BSTArray_InitialReserve_SDirectory2 { class Cursor; }   // BSResource::SDirectory2::Cursor
+template bool BSTArray<ns_BSTArray_InitialReserve_SDirectory2::Cursor*, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141b78e10  bscore/BSTSmallIndexScatterTable.h:250
 namespace ns_BSTSmallIndexScatterTable_Insert_BSResource {
@@ -8936,84 +8682,24 @@ void BSResource_SDirectory2_ThreadCursorSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_SDirectory2
 
 // @f4 0x141b792b0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_ArchiveRegisteredEvent {
-struct BSTEventSinkBSResource_ArchiveRegisteredEvent;  // BSTEventSink<BSResource::ArchiveRegisteredEvent>
-
-// BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_ArchiveRegisteredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSResource_ArchiveRegisteredEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSResource_ArchiveRegisteredEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_ArchiveRegisteredEvent
+namespace BSResource { struct ArchiveRegisteredEvent; }
+template void BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141b792e0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_ClearRegistryEvent {
-struct BSTEventSinkBSResource_Archive2_ClearRegistryEvent;  // BSTEventSink<BSResource::Archive2::ClearRegistryEvent>
-
-// BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSResource_Archive2_ClearRegistryEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_ClearRegistryEvent
+namespace BSResource { namespace Archive2 { struct ClearRegistryEvent; } }
+template void BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141b79310  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_RegisteredEvent {
-struct BSTEventSinkBSResource_Archive2_RegisteredEvent;  // BSTEventSink<BSResource::Archive2::RegisteredEvent>
-
-// BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_Archive2_RegisteredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSResource_Archive2_RegisteredEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSResource_Archive2_RegisteredEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_RegisteredEvent
+namespace BSResource { namespace Archive2 { class RegisteredEvent; } }
+template void BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141b79340  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_StreamOpenedEvent {
-struct BSTEventSinkBSResource_Archive2_StreamOpenedEvent;  // BSTEventSink<BSResource::Archive2::StreamOpenedEvent>
-
-// BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSResource_Archive2_StreamOpenedEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_StreamOpenedEvent
+namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
+template void BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141b79370  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_MoveItems {
-struct BSResource_SDirectory2_Cursor;  // BSResource::SDirectory2::Cursor
-
-// BSTArray<BSResource::SDirectory2::Cursor*, BSTArrayHeapAllocator>
-struct BSResource_SDirectory2_CursorPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSResource_SDirectory2_CursorPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSResource_SDirectory2_Cursor*));
-}
-}   // namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_MoveItems
+namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_MoveItems { class Cursor; }   // BSResource::SDirectory2::Cursor
+template void BSTArray<ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_MoveItems::Cursor*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141b793e0  bssystem/BSTBTreeFile.h:324
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveLeft {
@@ -10410,93 +10096,24 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 }   // namespace ns_BSTEventSource_BSResource_Archive2_StreamOpenedEvent_RegisterSink
 
 // @f4 0x141b7b400  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Remove {
-void BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (aiHowMany == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
-                                  array->elements.size - aiIndex - aiHowMany, 8);
-        array->elements.size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Remove
+namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Remove { class Cursor; }   // BSResource::SDirectory2::Cursor
+template void BSTArray<ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Remove::Cursor*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x141b7b460  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_ArchiveRegisteredEvent {
-void BSTArray_RemoveFast_ArchiveRegisteredEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_ArchiveRegisteredEvent
+namespace BSResource { struct ArchiveRegisteredEvent; }
+template void BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141b7b4c0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_ClearRegistryEvent {
-void BSTArray_RemoveFast_ClearRegistryEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_ClearRegistryEvent
+namespace BSResource { namespace Archive2 { struct ClearRegistryEvent; } }
+template void BSTArray<BSTEventSink<BSResource::Archive2::ClearRegistryEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141b7b520  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_RegisteredEvent {
-void BSTArray_RemoveFast_RegisteredEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_RegisteredEvent
+namespace BSResource { namespace Archive2 { class RegisteredEvent; } }
+template void BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141b7b580  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_StreamOpenedEvent {
-void BSTArray_RemoveFast_StreamOpenedEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_StreamOpenedEvent
+namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
+template void BSTArray<BSTEventSink<BSResource::Archive2::StreamOpenedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141b7b5e0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_Archive2 {

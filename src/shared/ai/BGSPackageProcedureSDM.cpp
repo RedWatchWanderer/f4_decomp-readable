@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSPackageProcedureSDM in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <stdint.h>
@@ -36,6 +37,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x1406b2da0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -10274,24 +10276,7 @@ void* IProcedureTreeItem_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 
 // @f4 0x1406bd0b0  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Add_BGSPackageProcedureSDM(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator>::Add(IProcedureTreeItem* const&);
 
 // @f4 0x1406bd110  shared/ai/BGSProcedureTree.h:164
 namespace ns_BGSProcedureTreeBranch_AddChild {
@@ -10347,22 +10332,7 @@ void BGSProcedureTreeBranch::AddChild(IProcedureTreeItem* apChild)
 }   // namespace ns_BGSProcedureTreeBranch_AddChild
 
 // @f4 0x1406bd170  bscore/BSTArray.inl:731
-namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_AddUninitialized {
-struct IProcedureTreeItem;  // IProcedureTreeItem
-
-// BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator>
-struct IProcedureTreeItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t IProcedureTreeItemPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(IProcedureTreeItem*));
-}
-}   // namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1406bd1e0  shared/ai/BGSProcedureTree.h:177
 namespace ns_BGSProcedureTreeBranch_CanHaveFlagOverrides {
@@ -10457,46 +10427,15 @@ void BGSProcedureTreeSimultaneousExecState_CleanUp(BGSProcedureTreeSimultaneousE
 }   // namespace ns_BGSProcedureTreeSimultaneousExecState_CleanUp
 
 // @f4 0x1406bd290  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Clear {
-struct IProcedureTreeItem;  // IProcedureTreeItem
-
-// BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator>
-struct IProcedureTreeItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IProcedureTreeItemPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Clear
+template void BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1406bd2c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSProcedureTreeSimultaneousExecState {
-struct BGSProcedureTreeSimultaneousExecState_ChildInfo;  // BGSProcedureTreeSimultaneousExecState::ChildInfo
-
-// BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>
-struct BGSProcedureTreeSimultaneousExecState_ChildInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct ChildInfo {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSProcedureTreeSimultaneousExecState_ChildInfoArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_BGSProcedureTreeSimultaneousExecState
+template void BSTArray<ns_BSTArray_Clear_BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1406bd2f0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_IAIWorldLocation {

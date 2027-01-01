@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedureTree in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -47,6 +48,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x140705700  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -4915,24 +4917,7 @@ void* BGSProcedureTreeProcedure_scalar_deleting_dtor(BGSProcedureTreeProcedure* 
 
 // @f4 0x140708d50  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Add_BGSProcedureTree(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+template unsigned int BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator>::Add(IProcedureTreeItem*&&);
 
 // @f4 0x140708db0  shared/ai/BGSProcedureTree.h:117
 
@@ -5138,73 +5123,27 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 
 // @f4 0x140708ff0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_Insert_BGSProcedureTreeSimultaneousExecState {
-// BSTArray_Insert_BGSProcedureTreeSimultaneousExecState: inserts a 16-byte element at a given index of an engine array.
-// src: RTTI (?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@)
-
 struct ChildInfo {
-    void* first;
-    void* pExecState;
+    uint64_t f[2];   // size 0x10
 };
-
-class ElementArray {
-public:
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor,
-                   void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_Insert_BGSProcedureTreeSimultaneousExecState(ElementArray* array, uint32_t aiIndex, const ChildInfo& aValue)
-{
-    void* data = array->allocator.data;
-    uint32_t capacity = array->allocator.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, capacity, aiIndex, sizeof(ChildInfo));
-    if (bres) {
-        ChildInfo* slot = static_cast<ChildInfo*>(array->allocator.data) + aiIndex;
-        if (slot)
-            *slot = aValue;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_Insert_BGSProcedureTreeSimultaneousExecState
+template bool BSTArray<ns_BSTArray_Insert_BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::Insert(unsigned int, const ns_BSTArray_Insert_BGSProcedureTreeSimultaneousExecState::ChildInfo&);
 
 // @f4 0x140709070  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_BGSProcedureTreeSimultaneousExecState {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_InsertUninitialized_BGSProcedureTreeSimultaneousExecState(uint32_t count);
+struct ChildInfo {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_BGSProcedureTreeSimultaneousExecState(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 16);
-}
 }   // namespace ns_BSTArray_InsertUninitialized_BGSProcedureTreeSimultaneousExecState
+template bool BSTArray<ns_BSTArray_InsertUninitialized_BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1407090b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSProcedureTreeSimultaneousExecState {
-struct BGSProcedureTreeSimultaneousExecState_ChildInfo;  // BGSProcedureTreeSimultaneousExecState::ChildInfo
-
-// BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>
-struct BGSProcedureTreeSimultaneousExecState_ChildInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct ChildInfo {
+    uint64_t f[2];   // size 0x10
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSProcedureTreeSimultaneousExecState_ChildInfoArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BGSProcedureTreeSimultaneousExecState::ChildInfo) */);
-}
 }   // namespace ns_BSTArray_MoveItems_BGSProcedureTreeSimultaneousExecState
+template void BSTArray<ns_BSTArray_MoveItems_BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140709190  shared/ai/BGSTypedItem.h:46
 namespace ns_BGSTypedItem_QType_BGSProcedureTreeProcedure {
@@ -5284,23 +5223,7 @@ void BSTArray_Remove_BGSProcedureTreeSimultaneousExecState(void* storage, uint32
 }
 
 // @f4 0x140709220  bscore/BSTArray.inl:451
-namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1407092a0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BGSProcedureTreeSimultaneousExecState {

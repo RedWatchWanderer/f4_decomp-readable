@@ -1,4 +1,5 @@
 // Functions of bsanimation/BSSubBehaviorGraphSingleton in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -41,6 +42,7 @@
 #include "layout/BSTArray_BSFixedString_BSTArrayHeapAllocator.h"
 #include "layout/BSTLocklessQueue_PtrMultiProdCons_BSSubBehaviorGraphSingletonData.h"
 #include "layout/hkStringPtr.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -3533,24 +3535,7 @@ extern "C" void* QueuedSubBehaviorHandles_scalar_deleting_dtor(QueuedSubBehavior
 }   // namespace ns_QueuedSubBehaviorHandles_scalar_deleting_dtor
 
 // @f4 0x141714fc0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_Add {
-// BSTArray<uchar, BSTArrayHeapAllocator>
-struct UcharArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const uint8_t& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t UcharArray::Add(const uint8_t& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint8_t));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<uint8_t*>(data)[iindex]) uint8_t(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<unsigned char, BSTArrayHeapAllocator>::Add(const unsigned char&);
 
 // @f4 0x141715020  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_BSSubBehaviorGraphSingletonData {
@@ -3686,21 +3671,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BS
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSSubBehaviorGraphSingletonData
 
 // @f4 0x141715170  bscore/BSTArray.inl:731
-namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_AddUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_unsigned_char_BSTArrayHeapAllocator_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_unsigned_char_BSTArrayHeapAllocator_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 1);
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<unsigned char, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1417151b0  bscore/bstlocklessqueue.h:358
 namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSSubBehaviorGraphSingletonData {
@@ -4654,24 +4625,7 @@ void BSTSingletonSDMBase_InitSDM_BSSubBehaviorGraphSingleton()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSSubBehaviorGraphSingleton
 
 // @f4 0x141715e00  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_unsigned_char_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_unsigned_char_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 1);
-}
-}   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<unsigned char, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141715e80  bssystem/IDeferredDeleter.h:595
 namespace ns_CleanupQueue_ItemCount_BSSubBehaviorGraphSingletonDataQueuePolicy {

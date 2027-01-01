@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/LoadingMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -47,6 +48,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -2117,159 +2119,25 @@ void *LoadingMenu::LoadingMenu_scalar_deleting_dtor(unsigned int flag)
 }   // namespace ns_LoadingMenu_scalar_deleting_dtor
 
 // @f4 0x14129b9f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_TESLoadScreen_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<TESLoadScreen*, BSScrapArrayAllocator>::Add(TESLoadScreen* const&);
 
 // @f4 0x14129ba50  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Add {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>::Add(TESLoadScreen* const&);
 
 // @f4 0x14129bab0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_AddUninitialized {
-struct TESLoadScreen;  // TESLoadScreen
-class ScrapHeap;
-
-// BSTArray<TESLoadScreen*, BSScrapArrayAllocator>
-struct TESLoadScreenPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESLoadScreenPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESLoadScreen*));
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<TESLoadScreen*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14129baf0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_AddUninitialized {
-struct TESLoadScreen;  // TESLoadScreen
-
-// BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>
-struct TESLoadScreenPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESLoadScreenPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESLoadScreen*));
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14129bb30  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_TESLoadScreen_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_TESLoadScreen_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_Clear
+template void BSTArray<TESLoadScreen*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14129bb60  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Clear {
-struct TESLoadScreen;  // TESLoadScreen
-
-// BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>
-struct TESLoadScreenPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESLoadScreenPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Clear
+template void BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14129bc90  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_MoveItems {
-struct TESLoadScreen;  // TESLoadScreen
-
-// BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>
-struct TESLoadScreenPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void TESLoadScreenPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESLoadScreen*));
-}
-}   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14129bd70  bsdevices/UserEventDefines.h:212
 namespace ns_UserEvents_QVATS {
@@ -2292,23 +2160,7 @@ void* UserEvents_QVATS()
 }   // namespace ns_UserEvents_QVATS
 
 // @f4 0x14129bdd0  bscore/BSTArray.inl:1040
-void BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x142acb660  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu {

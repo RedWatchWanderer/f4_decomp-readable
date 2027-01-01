@@ -1,4 +1,5 @@
 // Functions of game/misc/calendar in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
@@ -11,6 +12,7 @@
 #include "shared/Scratch.h"
 #include "types/Calendar.h"
 #include "enums/CALENDAR_MONTH.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0> class BSTEventSink;
@@ -1248,176 +1250,58 @@ void BSTEventSource_HourPassed_Event_dtor(BSTEventSource_HourPassed_Event* objec
 }   // namespace ns_BSTEventSource_HourPassed_Event_dtor
 
 // @f4 0x140d1f000  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_Add
+template<class T0> class BSTEventSink;
+namespace DaysPassed { struct Event; }
+template unsigned int BSTArray<BSTEventSink<DaysPassed::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<DaysPassed::Event>* const&);
 
 // @f4 0x140d1f060  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_Add
+template<class T0> class BSTEventSink;
+namespace HourPassed { struct Event; }
+template unsigned int BSTArray<BSTEventSink<HourPassed::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HourPassed::Event>* const&);
 
 // @f4 0x140d1f0c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_DaysPassed {
-struct BSTEventSinkDaysPassed_Event;  // BSTEventSink<DaysPassed::Event>
-
-// BSTArray<BSTEventSink<DaysPassed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDaysPassed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkDaysPassed_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkDaysPassed_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_DaysPassed
+template<class T0> class BSTEventSink;
+namespace DaysPassed { struct Event; }
+template unsigned int BSTArray<BSTEventSink<DaysPassed::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140d1f100  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_HourPassed {
-struct BSTEventSinkHourPassed_Event;  // BSTEventSink<HourPassed::Event>
-
-// BSTArray<BSTEventSink<HourPassed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHourPassed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkHourPassed_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkHourPassed_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_HourPassed
+template<class T0> class BSTEventSink;
+namespace HourPassed { struct Event; }
+template unsigned int BSTArray<BSTEventSink<HourPassed::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140d1f140  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkDaysPassed_Event;  // BSTEventSink<DaysPassed::Event>
-
-// BSTArray<BSTEventSink<DaysPassed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDaysPassed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkDaysPassed_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_Clear
+template<class T0> class BSTEventSink;
+namespace DaysPassed { struct Event; }
+template void BSTArray<BSTEventSink<DaysPassed::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d1f170  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkHourPassed_Event;  // BSTEventSink<HourPassed::Event>
-
-// BSTArray<BSTEventSink<HourPassed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHourPassed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkHourPassed_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_Clear
+template<class T0> class BSTEventSink;
+namespace HourPassed { struct Event; }
+template void BSTArray<BSTEventSink<HourPassed::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d1f1a0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_DaysPassed {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_DaysPassed()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_DaysPassed
+template<class T0> class BSTEventSink;
+namespace DaysPassed { struct Event; }
+template void BSTArray<BSTEventSink<DaysPassed::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140d1f1b0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_HourPassed {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_HourPassed()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_HourPassed
+template<class T0> class BSTEventSink;
+namespace HourPassed { struct Event; }
+template void BSTArray<BSTEventSink<HourPassed::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140d1f1c0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkDaysPassed_Event;  // BSTEventSink<DaysPassed::Event>
-
-// BSTArray<BSTEventSink<DaysPassed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDaysPassed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkDaysPassed_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkDaysPassed_Event*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_MoveItems
+template<class T0> class BSTEventSink;
+namespace DaysPassed { struct Event; }
+template void BSTArray<BSTEventSink<DaysPassed::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140d1f1f0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkHourPassed_Event;  // BSTEventSink<HourPassed::Event>
-
-// BSTArray<BSTEventSink<HourPassed::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHourPassed_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkHourPassed_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkHourPassed_Event*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_MoveItems
+template<class T0> class BSTEventSink;
+namespace HourPassed { struct Event; }
+template void BSTArray<BSTEventSink<HourPassed::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140d1f220  bscore/bstevent.h:207
 namespace ns_BSTEventSource_DaysPassed_Event_Notify {
@@ -1864,38 +1748,14 @@ void BSTEventSource_HourPassed_Event_RegisterSink(BSTEventSource_HourPassed_Even
 }   // namespace ns_BSTEventSource_HourPassed_Event_RegisterSink
 
 // @f4 0x140d1fb80  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_RemoveFast
+template<class T0> class BSTEventSink;
+namespace DaysPassed { struct Event; }
+template void BSTArray<BSTEventSink<DaysPassed::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140d1fbe0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_RemoveFast
+template<class T0> class BSTEventSink;
+namespace HourPassed { struct Event; }
+template void BSTArray<BSTEventSink<HourPassed::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140d1fc40  bscore/bstevent.h:166
 namespace ns_BSTEventSource_DaysPassed_Event_UnregisterSink {

@@ -1,4 +1,6 @@
 // Functions of shared/havok/TESTrapListener in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
@@ -39,6 +41,7 @@
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -2825,21 +2828,11 @@ uint32_t SmallArray::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add(const 
 
 // @f4 0x140643b00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ActiveTriggers {
-struct ActiveTriggers_TrapTriggerInfo;  // ActiveTriggers::TrapTriggerInfo
-
-// BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>
-struct ActiveTriggers_TrapTriggerInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct TrapTriggerInfo {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ActiveTriggers_TrapTriggerInfoArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(ActiveTriggers::TrapTriggerInfo) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_ActiveTriggers
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140643b40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_AddUninitialized {
@@ -3245,19 +3238,11 @@ bool ReserveInlineArrayFor4ByteEntries(uint8_t* fields, uint32_t aiReserveSize) 
 
 // @f4 0x140644110  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_MoveItems {
-struct ActiveTriggers_TrapTriggerInfo;  // ActiveTriggers::TrapTriggerInfo
-
-// BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>
-struct ActiveTriggers_TrapTriggerInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct TrapTriggerInfo {
+    uint64_t f[5];   // size 0x28
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void ActiveTriggers_TrapTriggerInfoArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 40  /* sizeof(ActiveTriggers::TrapTriggerInfo) */);
-}
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_MoveItems::TrapTriggerInfo, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140644140  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_MoveItems {
@@ -3539,32 +3524,11 @@ bool bhkTrapListener_contactPointRemovedCallback(const bhkTrapListener*)
 
 // @f4 0x140644680  bscore/BSTArray.inl:308
 namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end {
-struct BSTArray_ActiveTriggers_TrapTriggerInfo;
-struct Arg1;
-
-struct BSTArray_ActiveTriggers_TrapTriggerInfo
-{
-	unsigned __int64 pBuffer;
-	char pad08[0x8];
-	unsigned int iSize;
+struct TrapTriggerInfo {
+    uint64_t f[5];   // size 0x28
 };
-
-struct Arg1
-{
-	unsigned __int64 pCurrent;
-};
-
-Arg1* BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end(BSTArray_ActiveTriggers_TrapTriggerInfo* apThis, Arg1* apArg1)
-{
-	if (!apThis->iSize)
-	{
-	apArg1->pCurrent = 0;
-	return apArg1;
-	}
-	apArg1->pCurrent = apThis->pBuffer + (((unsigned __int64)apThis->iSize * 5) * 8);
-	return apArg1;
-}
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end
+template BSTArrayIterator<ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end::TrapTriggerInfo> BSTArray<ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end::TrapTriggerInfo, BSTArrayHeapAllocator>::end();
 
 // @f4 0x1406446b0  bscore/BSTArray.inl:297
 struct Cls {

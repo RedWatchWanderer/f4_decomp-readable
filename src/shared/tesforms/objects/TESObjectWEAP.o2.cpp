@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/TESObjectWEAP in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -32,6 +33,7 @@
 #include "layout/TESObjectWEAP.h"
 #include "layout/TESObjectWEAP_Data.h"
 #include "layout/TESObjectWEAP_InstanceData.h"
+#include "BSTArray.inl"
 
 // @f4 0x1403592e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear {
@@ -79,27 +81,7 @@ void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear(BSTArray_NiPointe
 }   // namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear
 
 // @f4 0x140359370  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_Clear {
-struct BSTArray_NiPoint2_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t pad14;
-    uint32_t iSize;
-};
-
-extern void BSScrapArrayAllocator_Deallocate(BSTArray_NiPoint2_BSScrapArrayAllocator* buffer);
-
-// src: reasoned name (empties the buffer, optionally releasing its storage)
-void BSTArray_NiPoint2_BSScrapArrayAllocator_Clear(BSTArray_NiPoint2_BSScrapArrayAllocator* buffer, bool abFreeMemory)
-{
-    if (buffer->pBuffer) {
-        if (abFreeMemory)
-            BSScrapArrayAllocator_Deallocate(buffer);
-        buffer->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_Clear
+template void BSTArray<NiPoint2, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1403593d0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectWEAP_43_Create {
@@ -1364,17 +1346,8 @@ void WeaponUtils_InitializeArrays()
 }   // namespace ns_WeaponUtils_InitializeArrays
 
 // @f4 0x14035a0d0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_MoveItems
+class WeaponFiredEvent;
+template void BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14035a100  bscore/bstbtree.h:952
 // Copies a run of elements to the destination, then the matching run seven elements further on.
@@ -1807,23 +1780,8 @@ void Table::BSTScatterTableBase_RemoveAtImpl_MELEE_ATTACK_SPEED(const uint32_t& 
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_MELEE_ATTACK_SPEED
 
 // @f4 0x14035ad00  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast {
-struct BSTEventSinkWeaponFiredEvent;  // BSTEventSink<WeaponFiredEvent>
-
-// BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkWeaponFiredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkWeaponFiredEventPtrArray::BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkWeaponFiredEvent*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast
+class WeaponFiredEvent;
+template void BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14035add0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator {
@@ -2023,43 +1981,7 @@ void BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableHeapAl
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator
 
 // @f4 0x14035b240  bscore/BSTArray.inl:380
-namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_SetSize {
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<NiPoint2, BSScrapArrayAllocator>
-struct NiPoint2ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool NiPoint2ArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 8  /* sizeof(NiPoint2) */);
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 8  /* sizeof(NiPoint2) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_SetSize
+template bool BSTArray<NiPoint2, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x14035b330  bscore/bstbtree.h:883
 // Shifts the slots above index up by one in both 64-bit arrays.

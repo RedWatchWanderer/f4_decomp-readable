@@ -1,4 +1,5 @@
 // Functions of bsaudio/BSAudioManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -40,6 +41,7 @@
 #include "layout/BSTBTreePolicy_BSGameSound.h"
 #include "layout/BSTList_BSGameSound.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "BSTArray.inl"
 
 // @f4 0x141ae28c0  bscore/bstlist.inl:1314
 namespace ns_BSTListHeapAllocator_BSGameSound_Deallocate {
@@ -2952,25 +2954,8 @@ bool ReserveInlineArrayFor8ByteEntries(uint8_t* fields, uint32_t aiReserveSize) 
 }   // namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_InitialReserve
 
 // @f4 0x141ae5180  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSGameSound_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_BSGameSound_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BSGameSound_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BSGameSound_BSScrapArrayAllocator_InitialReserve
+class BSGameSound;
+template bool BSTArray<BSGameSound*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141ae51c0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_InitialReserve {
@@ -2993,33 +2978,8 @@ void Array::BSTArray_PendingAudioIO_BSTArrayHeapAllocator_InitialReserve(uint32_
 }   // namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_InitialReserve
 
 // @f4 0x141ae5400  bscore/BSTArray.inl:763
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Insert_BSAudioManager {
-
 // BSTArrayBase with the insert entry point (not in the shared header yet).
-struct BSTArrayBaseInsert : BSTArrayBase {
-    // Opens a gap of one item at index, growing the block through the functor when needed.  src: modding community
-    bool BSTArrayBase_InsertUninitialized(const IAllocatorFunctor& allocator, void* items, uint32_t capacity, uint32_t index, uint32_t itemSize);
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBaseInsert {
-public:
-    bool Insert(uint32_t aiIndex, T&& amValue);
-};
-
-// Inserts amValue at aiIndex.  src: PC_PDB_2019 0x141ae5400
-template <class T, class Allocator>
-bool BSTArray<T, Allocator>::Insert(uint32_t aiIndex, T&& amValue)
-{
-    BSTArrayAllocatorFunctor<Allocator> functor(this);
-    bool bres = this->BSTArrayBase_InsertUninitialized(functor, this->data, this->capacity, aiIndex, sizeof(T));
-    if (bres)
-        new (static_cast<T*>(this->data) + aiIndex) T(static_cast<T&&>(amValue));
-    return bres;
-}
-
-template bool BSTArray<uint32_t, BSScrapArrayAllocator>::Insert(uint32_t aiIndex, uint32_t&& amValue);
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Insert_BSAudioManager
+template bool BSTArray<unsigned int, BSScrapArrayAllocator>::Insert(unsigned int, unsigned int&&);
 
 // @f4 0x141ae5480  bsaudio/BSSoundMessageContainers.h:55
 namespace ns_SoundMessageList_IsEmpty {
@@ -3318,36 +3278,12 @@ void SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_MoveItems(ui
 }
 
 // @f4 0x141ae5620  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSAudioUtil {
-struct BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent;  // BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>
-
-// BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSAudioUtil_MasterVolumeChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSAudioUtil_MasterVolumeChangedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSAudioUtil
+namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
+template void BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141ae5650  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTSmallArray_unsigned_int_2_BSTArrayHeapAllocator_MoveItems {
-struct BSTSmallArrayUint2;  // BSTSmallArray<uint,2>
-
-// BSTArray<BSTSmallArray<uint,2>*, BSTArrayHeapAllocator>
-struct BSTSmallArrayUint2PtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTSmallArrayUint2PtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTSmallArrayUint2*));
-}
-}   // namespace ns_BSTArray_BSTSmallArray_unsigned_int_2_BSTArrayHeapAllocator_MoveItems
+template<class T0, int T1> class BSTSmallArray;
+template void BSTArray<BSTSmallArray<unsigned int,2>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141ae5680  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_MoveItems {
@@ -5966,36 +5902,12 @@ void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_RemoveFast(BSTSmallArray
 }
 
 // @f4 0x141ae8450  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSAudioUtil {
-void BSTArray_RemoveFast_BSAudioUtil(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSAudioUtil
+namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
+template void BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141ae84b0  bscore/BSTArray.inl:1146
-void BSTArray_BSTSmallArray_unsigned_int_2_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template<class T0, int T1> class BSTSmallArray;
+template void BSTArray<BSTSmallArray<unsigned int,2>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141ae8510  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {

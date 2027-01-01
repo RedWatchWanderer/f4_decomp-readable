@@ -1,4 +1,5 @@
 // Functions of shared/animation/AnimationEventLookupSingleton in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -30,6 +31,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "layout/BSResource_ID.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct AnimationDataCleanupEvent;
@@ -3321,139 +3323,29 @@ void* ImportantEventData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_ImportantEventData_scalar_deleting_dtor
 
 // @f4 0x14002e2d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_AnimationDataCleanupEvent {
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_AnimationDataCleanupEvent(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_AnimationDataCleanupEvent(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_AnimationDataCleanupEvent
+template unsigned int BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>* const&);
 
 // @f4 0x14002e330  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_AnimationDataSetupEvent_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkAnimationDataSetupEvent;  // BSTEventSink<AnimationDataSetupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataSetupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataSetupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSTEventSink_AnimationDataSetupEvent_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataSetupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataSetupEventPtrArray::BSTArray_BSTEventSink_AnimationDataSetupEvent_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataSetupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataSetupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataSetupEvent**>(data)[iindex]) BSTEventSinkAnimationDataSetupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_AnimationDataSetupEvent_BSTArrayHeapAllocator_Add
+struct AnimationDataSetupEvent;
+template unsigned int BSTArray<BSTEventSink<AnimationDataSetupEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataSetupEvent>* const&);
 
 // @f4 0x14002e390  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSTGlobalEvent {
-struct BSTEventSinkBSTGlobalEvent_KillSDMEvent;  // BSTEventSink<BSTGlobalEvent::KillSDMEvent>
-
-// BSTArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTGlobalEvent(BSTEventSinkBSTGlobalEvent_KillSDMEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray::BSTArray_Add_BSTGlobalEvent(BSTEventSinkBSTGlobalEvent_KillSDMEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSTGlobalEvent_KillSDMEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSTGlobalEvent_KillSDMEvent**>(data)[iindex]) BSTEventSinkBSTGlobalEvent_KillSDMEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSTGlobalEvent
+namespace ns_BSTArray_Add_BSTGlobalEvent { struct KillSDMEvent; }   // BSTGlobalEvent::KillSDMEvent
+template unsigned int BSTArray<BSTEventSink<ns_BSTArray_Add_BSTGlobalEvent::KillSDMEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ns_BSTArray_Add_BSTGlobalEvent::KillSDMEvent>* const&);
 
 // @f4 0x14002e480  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_AnimationDataCleanupEvent {
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_AnimationDataCleanupEvent
+template unsigned int BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14002e4c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_AnimationDataSetupEvent {
-struct BSTEventSinkAnimationDataSetupEvent;  // BSTEventSink<AnimationDataSetupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataSetupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataSetupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkAnimationDataSetupEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkAnimationDataSetupEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_AnimationDataSetupEvent
+struct AnimationDataSetupEvent;
+template unsigned int BSTArray<BSTEventSink<AnimationDataSetupEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14002e500  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTGlobalEvent {
-struct BSTEventSinkBSTGlobalEvent_KillSDMEvent;  // BSTEventSink<BSTGlobalEvent::KillSDMEvent>
-
-// BSTArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSTGlobalEvent_KillSDMEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTGlobalEvent
+namespace ns_BSTArray_AddUninitialized_BSTGlobalEvent { struct KillSDMEvent; }   // BSTGlobalEvent::KillSDMEvent
+template unsigned int BSTArray<BSTEventSink<ns_BSTArray_AddUninitialized_BSTGlobalEvent::KillSDMEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14002e540  bscore/BSTArray.inl:731
-namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_AddUninitialized {
-struct ImportantEventData;  // ImportantEventData
-
-// BSTArray<ImportantEventData, BSTArrayHeapAllocator>
-struct ImportantEventDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ImportantEventDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(ImportantEventData) */);
-}
-}   // namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ImportantEventData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14002e580  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_AddUninitialized {
@@ -3545,44 +3437,11 @@ bool BSstrempty(const char* apString)
 }   // namespace ns_BSstrempty
 
 // @f4 0x14002e660  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_AnimationDataCleanupEvent {
-// BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
-struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the element pointers need no destructor, so only the
-// block is released, and only when freeMemory is set.
-void BSTArray_Clear_AnimationDataCleanupEvent(BGSKeywordPtrArray* array, bool abFreeMemory)
-{
-    if (array->data) {
-        if (abFreeMemory) {
-            array->Deallocate();
-        }
-        array->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_AnimationDataCleanupEvent
+template void BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14002e690  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_AnimationDataSetupEvent {
-struct BSTEventSinkAnimationDataSetupEvent;  // BSTEventSink<AnimationDataSetupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataSetupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataSetupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkAnimationDataSetupEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_AnimationDataSetupEvent
+struct AnimationDataSetupEvent;
+template void BSTArray<BSTEventSink<AnimationDataSetupEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14002e6c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_Clear {
@@ -4076,52 +3935,15 @@ void Anonymous_namespace_BehaviorGraphSpecificDataLookupSingletonSDMBase::KillSD
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BehaviorGraphSpecificDataLookupSingleton
 
 // @f4 0x14002ede0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_AnimationDataCleanupEvent {
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkAnimationDataCleanupEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_AnimationDataCleanupEvent
+template void BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14002ee10  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_AnimationDataSetupEvent {
-struct BSTEventSinkAnimationDataSetupEvent;  // BSTEventSink<AnimationDataSetupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataSetupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataSetupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkAnimationDataSetupEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkAnimationDataSetupEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_AnimationDataSetupEvent
+struct AnimationDataSetupEvent;
+template void BSTArray<BSTEventSink<AnimationDataSetupEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14002ee40  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTGlobalEvent {
-struct BSTEventSinkBSTGlobalEvent_KillSDMEvent;  // BSTEventSink<BSTGlobalEvent::KillSDMEvent>
-
-// BSTArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTGlobalEvent_KillSDMEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTGlobalEvent
+namespace ns_BSTArray_MoveItems_BSTGlobalEvent { struct KillSDMEvent; }   // BSTGlobalEvent::KillSDMEvent
+template void BSTArray<BSTEventSink<ns_BSTArray_MoveItems_BSTGlobalEvent::KillSDMEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14002ee70  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
@@ -4573,81 +4395,18 @@ void BSTScatterTable<uint64_t, uint64_t, EarlyFormTableTag>::Grow() {
 }   // namespace ns_BSTScatterTableBase_Rehash_BehaviorGraphSpecificData
 
 // @f4 0x14002f790  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_AnimationDataCleanupEvent {
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_AnimationDataCleanupEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_RemoveFast_AnimationDataCleanupEvent(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_AnimationDataCleanupEvent
+template void BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14002f7f0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_AnimationDataSetupEvent {
-struct BSTEventSinkAnimationDataSetupEvent;  // BSTEventSink<AnimationDataSetupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataSetupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataSetupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_AnimationDataSetupEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkAnimationDataSetupEventPtrArray::BSTArray_RemoveFast_AnimationDataSetupEvent(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkAnimationDataSetupEvent*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_AnimationDataSetupEvent
+struct AnimationDataSetupEvent;
+template void BSTArray<BSTEventSink<AnimationDataSetupEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14002f850  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTGlobalEvent {
-struct BSTEventSinkBSTGlobalEvent_KillSDMEvent;  // BSTEventSink<BSTGlobalEvent::KillSDMEvent>
-
-// BSTArray<BSTEventSink<BSTGlobalEvent::KillSDMEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_BSTGlobalEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray::BSTArray_RemoveFast_BSTGlobalEvent(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBSTGlobalEvent_KillSDMEvent*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTGlobalEvent
+namespace ns_BSTArray_RemoveFast_BSTGlobalEvent { struct KillSDMEvent; }   // BSTGlobalEvent::KillSDMEvent
+template void BSTArray<BSTEventSink<ns_BSTArray_RemoveFast_BSTGlobalEvent::KillSDMEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14002f8b0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_SetAllocSize {
-struct ImportantEventData;  // ImportantEventData
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<ImportantEventData, BSTArrayHeapAllocator>
-struct ImportantEventDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void ImportantEventDataArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 40  /* sizeof(ImportantEventData) */);
-}
-}   // namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ImportantEventData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14002f900  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificData_BSTScatterTableHeapAllocator {

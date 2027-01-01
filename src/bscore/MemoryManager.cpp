@@ -1,4 +1,5 @@
 // Functions of bscore/MemoryManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -15,6 +16,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/MemoryStats.h"
 #include "layout/MemoryManager_AutoScrapBuffer.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0> class BSTEventSink;
@@ -1706,64 +1708,19 @@ void BSTEventSource_MemoryManagement_PMPEvent_dtor(BSTEventSource_MemoryManageme
 }   // namespace ns_BSTEventSource_MemoryManagement_PMPEvent_dtor
 
 // @f4 0x141b0fa50  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_MemoryManagement {
-struct BSTEventSinkMemoryManagement_PMPEvent;  // BSTEventSink<MemoryManagement::PMPEvent>
-
-// BSTArray<BSTEventSink<MemoryManagement::PMPEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMemoryManagement_PMPEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkMemoryManagement_PMPEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkMemoryManagement_PMPEventPtrArray::Add(BSTEventSinkMemoryManagement_PMPEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkMemoryManagement_PMPEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkMemoryManagement_PMPEvent**>(data)[iindex]) BSTEventSinkMemoryManagement_PMPEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_MemoryManagement
+template<class T0> class BSTEventSink;
+namespace MemoryManagement { struct PMPEvent; }
+template unsigned int BSTArray<BSTEventSink<MemoryManagement::PMPEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<MemoryManagement::PMPEvent>* const&);
 
 // @f4 0x141b0fab0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_MemoryManagement {
-struct BSTEventSinkMemoryManagement_PMPEvent;  // BSTEventSink<MemoryManagement::PMPEvent>
-
-// BSTArray<BSTEventSink<MemoryManagement::PMPEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMemoryManagement_PMPEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkMemoryManagement_PMPEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkMemoryManagement_PMPEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_MemoryManagement
+template<class T0> class BSTEventSink;
+namespace MemoryManagement { struct PMPEvent; }
+template unsigned int BSTArray<BSTEventSink<MemoryManagement::PMPEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141b0fb00  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_MemoryManagement {
-struct BSTEventSinkMemoryManagement_PMPEvent;  // BSTEventSink<MemoryManagement::PMPEvent>
-
-// BSTArray<BSTEventSink<MemoryManagement::PMPEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMemoryManagement_PMPEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkMemoryManagement_PMPEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_MemoryManagement
+template<class T0> class BSTEventSink;
+namespace MemoryManagement { struct PMPEvent; }
+template void BSTArray<BSTEventSink<MemoryManagement::PMPEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141b0fb30  bscore/IMemoryStore.h:243
 class Allocator {
@@ -1784,20 +1741,9 @@ void IMemoryStore_DeallocateAlign(Allocator* allocator, void* unused1, void* unu
 }
 
 // @f4 0x141b0fb60  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_MemoryManagement {
-struct BSTEventSinkMemoryManagement_PMPEvent;  // BSTEventSink<MemoryManagement::PMPEvent>
-
-// BSTArray<BSTEventSink<MemoryManagement::PMPEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMemoryManagement_PMPEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkMemoryManagement_PMPEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkMemoryManagement_PMPEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_MemoryManagement
+template<class T0> class BSTEventSink;
+namespace MemoryManagement { struct PMPEvent; }
+template void BSTArray<BSTEventSink<MemoryManagement::PMPEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141b0fb90  bscore/bstevent.h:207
 namespace ns_BSTEventSource_MemoryManagement_PMPEvent_Notify {
@@ -2109,21 +2055,9 @@ void BSTEventSource_MemoryManagement_PMPEvent_RegisterSink(BSTEventSource_Memory
 }   // namespace ns_BSTEventSource_MemoryManagement_PMPEvent_RegisterSink
 
 // @f4 0x141b101f0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_MemoryManagement {
-void BSTArray_RemoveFast_MemoryManagement(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_MemoryManagement
+template<class T0> class BSTEventSink;
+namespace MemoryManagement { struct PMPEvent; }
+template void BSTArray<BSTEventSink<MemoryManagement::PMPEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141b10260  bscore/bstevent.h:166
 namespace ns_BSTEventSource_MemoryManagement_PMPEvent_UnregisterSink {

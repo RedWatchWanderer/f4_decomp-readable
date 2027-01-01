@@ -1,4 +1,6 @@
 // Functions of shared/misc/BipedAnim in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include <intrin.h>
@@ -72,6 +74,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/hkRefPtr_hclBSWorld.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -5797,89 +5800,13 @@ uint32_t BSTArray_AddUninitialized_BSConnectPoint(BhkNPCollisionObjectPtrArray* 
 }   // namespace ns_BSTArray_AddUninitialized_BSConnectPoint
 
 // @f4 0x1401c8410  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_AddUninitialized {
-struct NiPointerNiAVObject;  // NiPointer<NiAVObject>
-class ScrapHeap;
-
-// BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>
-struct NiPointerNiAVObjectArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerNiAVObjectArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<NiAVObject>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1401c8450  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSObjectInstance;  // BGSObjectInstance
-
-// BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>
-struct BGSObjectInstanceArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSObjectInstanceArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSObjectInstance) */);
-}
-}   // namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1401c8530  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Clear {
-struct NiRefObject {
-    virtual void DeleteThis();
-    virtual void DeleteThisWithFlag();
-    uint32_t m_uiRefCount;
-
-    uint32_t DecRefCount()
-    {
-        uint32_t count = static_cast<uint32_t>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-        if (count == 0) {
-            DeleteThisWithFlag();
-        }
-        return count;
-    }
-};
-
-struct RefCountedArray {
-    uint64_t pScrapHeap;
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-void BSScrapArrayAllocator_Deallocate(void*);
-
-void BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Clear(RefCountedArray* array, bool abFreeMemory)
-{
-    if (array->allocator.data) {
-        uint32_t count = array->base.size;
-        if (count != 0) {
-            size_t remaining = count;
-            NiRefObject** entry = static_cast<NiRefObject**>(array->allocator.data);
-            do {
-                NiRefObject* object = *entry;
-                if (object) {
-                    object->DecRefCount();
-                }
-                ++entry;
-            } while (--remaining != 0);
-        }
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(array);
-        }
-        array->base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Clear
+template void BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1401c85b0  bsmain/BSModelDB.h:385
 namespace ns_BSModelDB_HandleListHead_Clear {
@@ -6169,11 +6096,7 @@ void BSFlattenedBoneRef::DemandBoneNode()
 }
 
 // @f4 0x1401c88d0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_DestructItems {
-class NiRefObject { public: virtual ~NiRefObject(); virtual void DeleteThis(); volatile long refCount; };
-struct BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator { void* pScrapHeap; NiRefObject** pBuffer; void ReleaseRange(uint32_t index, uint32_t count); };
-void BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator::ReleaseRange(uint32_t aiStartIndex, uint32_t aiCount) { NiRefObject** p = pBuffer + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { NiRefObject* o = p[i]; if (o && _InterlockedDecrement(&o->refCount) == 0) o->DeleteThis(); } }
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_DestructItems
+template void BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1401c8930  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_DynamicCast_BipedAnim {
@@ -6240,25 +6163,7 @@ finish:
 }   // namespace ns_NiObject_DynamicCast_BipedAnim_2
 
 // @f4 0x1401c8af0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1401c8c10  shared/tesforms/gameplay/BGSTextureSet.h:79
 namespace ns_BGSTextureSet_QHasMaterial {
@@ -6462,39 +6367,10 @@ void TESRace::TESRace_UseBipedObjectFor1stPerson()
 }   // namespace ns_TESRace_UseBipedObjectFor1stPerson
 
 // @f4 0x1401c8f20  bscore/BSTArray.inl:276
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BipedAnim {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_NiAVObject_ptr {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
-};
-
-void* BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BipedAnim(BSTArray_NiAVObject_ptr* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BipedAnim
+template BSTArrayConstIterator<NiAVObject const*> BSTArray<NiAVObject const*, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x1401c8f40  bscore/BSTArray.inl:297
-extern "C" uint64_t* BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BipedAnim(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+template BSTArrayConstIterator<NiAVObject const*> BSTArray<NiAVObject const*, BSTArrayHeapAllocator>::end() const;
 
 // @f4 0x1401c8f70  Havok/common/base/types/hkrefptr.inl:127
 namespace ns_hkRefPtr_hclBSWorld_val {

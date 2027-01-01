@@ -1,4 +1,5 @@
 // Functions of bsshader/BSDistantObjectInstanceRenderer in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <float.h>
@@ -20,6 +21,7 @@
 #include "types/BSDistantObjectInstanceRenderer.h"
 #include "shared/BSShader.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
 
 // @f4 0x14282fb00  bsshader/BSDistantObjectInstanceRenderer.cpp:23
 namespace ns_BSDistantObjectInstanceRenderer_ctor {
@@ -1368,89 +1370,36 @@ InstancedGeom* BSDistantObjectInstanceRenderer_InstancedGeom_scalar_deleting_dto
 
 // @f4 0x1428311c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_InstanceBlock {
-// BSDistantObjectInstanceRenderer::InstanceBlock
 struct InstanceBlock {
-    uint64_t value0;
-    uint64_t value1;
-    uint64_t pTransforms;
-    uint64_t pVisibility;
-    uint64_t pIDs;
-    uint64_t value5;
+    uint64_t f[6];   // size 0x30
 };
-
-// BSTArray<BSDistantObjectInstanceRenderer::InstanceBlock, BSTArrayHeapAllocator>
-struct BSDistantObjectInstanceRenderer_InstanceBlockArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const InstanceBlock& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSDistantObjectInstanceRenderer_InstanceBlockArray::Add(const InstanceBlock& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(InstanceBlock));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<InstanceBlock*>(data)[iindex]) InstanceBlock(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_Add_InstanceBlock
+// BSDistantObjectInstanceRenderer::InstanceBlock
+template unsigned int BSTArray<ns_BSTArray_Add_InstanceBlock::InstanceBlock, BSTArrayHeapAllocator>::Add(const ns_BSTArray_Add_InstanceBlock::InstanceBlock&);
 
 // @f4 0x1428312f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_InstanceBlock {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized_BSDistantObjectInstanceRenderer();
+struct InstanceBlock {
+    uint64_t f[6];   // size 0x30
 };
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_BSDistantObjectInstanceRenderer()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 48);
-}
 }   // namespace ns_BSTArray_AddUninitialized_InstanceBlock
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_InstanceBlock::InstanceBlock, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142831330  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_InstancedGeom {
-struct BSDistantObjectInstanceRenderer_InstancedGeom;  // BSDistantObjectInstanceRenderer::InstancedGeom
-
-// BSTArray<BSDistantObjectInstanceRenderer::InstancedGeom, BSTArrayHeapAllocator>
-struct BSDistantObjectInstanceRenderer_InstancedGeomArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct InstancedGeom {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSDistantObjectInstanceRenderer_InstancedGeomArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(BSDistantObjectInstanceRenderer::InstancedGeom) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_InstancedGeom
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_InstancedGeom::InstancedGeom, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142831370  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_InstanceBlock {
-struct BSDistantObjectInstanceRenderer_InstanceBlock;  // BSDistantObjectInstanceRenderer::InstanceBlock
-
-// BSTArray<BSDistantObjectInstanceRenderer::InstanceBlock, BSTArrayHeapAllocator>
-struct BSDistantObjectInstanceRenderer_InstanceBlockArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct InstanceBlock {
+    uint64_t f[6];   // size 0x30
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSDistantObjectInstanceRenderer_InstanceBlockArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_InstanceBlock
+template void BSTArray<ns_BSTArray_Clear_InstanceBlock::InstanceBlock, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1428313a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_InstancedGeom {
@@ -1541,39 +1490,19 @@ void BSTArray<BSDistantObjectInstanceRenderer::InstancedGeom, BSTArrayHeapAlloca
 
 // @f4 0x1428314e0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSDistantObjectInstanceRenderer {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_BSDistantObjectInstanceRenderer(uint32_t count);
+struct InstanceBlock {
+    uint64_t f[6];   // size 0x30
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BSDistantObjectInstanceRenderer(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 48);
-}
 }   // namespace ns_BSTArray_InitialReserve_BSDistantObjectInstanceRenderer
+template bool BSTArray<ns_BSTArray_InitialReserve_BSDistantObjectInstanceRenderer::InstanceBlock, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x142831520  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSDistantObjectInstanceRenderer {
-struct BSDistantObjectInstanceRenderer_InstanceBlock;  // BSDistantObjectInstanceRenderer::InstanceBlock
-
-// BSTArray<BSDistantObjectInstanceRenderer::InstanceBlock, BSTArrayHeapAllocator>
-struct BSDistantObjectInstanceRenderer_InstanceBlockArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct InstanceBlock {
+    uint64_t f[6];   // size 0x30
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSDistantObjectInstanceRenderer_InstanceBlockArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 48  /* sizeof(BSDistantObjectInstanceRenderer::InstanceBlock) */);
-}
 }   // namespace ns_BSTArray_MoveItems_BSDistantObjectInstanceRenderer
+template void BSTArray<ns_BSTArray_MoveItems_BSDistantObjectInstanceRenderer::InstanceBlock, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x142831590  bscore/BSTArray.inl:1040
 void BSTArray_Remove_BSDistantObjectInstanceRenderer(void* self, uint32_t index, uint32_t count)

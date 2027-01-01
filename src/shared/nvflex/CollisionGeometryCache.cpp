@@ -1,4 +1,5 @@
 // Functions of shared/nvflex/CollisionGeometryCache in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdio.h>
@@ -37,6 +38,7 @@
 #include "layout/CollisionGeometryCache_ShapeRef.h"
 #include "layout/hknpBodyId.h"
 #include "layout/std_list_pair_double.h"
+#include "BSTArray.inl"
 
 // @f4 0x140256b70  shared/nvflex/CollisionGeometryCache.cpp:381
 namespace ns_NVFlex_CollisionGeometryCache_PushToDevice {
@@ -3429,38 +3431,19 @@ BSTScatterTableEntry_hknpBodyId_unsigned_int* BSTScatterTableEntry_hknpBodyId_un
 
 // @f4 0x14025b0b0  bscore/BSTArray.inl:616
 namespace ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_Add {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_Add();
+struct CollisionObjectInfo {
+    uint32_t f[7];   // size 0x1c
 };
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_Add()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 28);
-}
 }   // namespace ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_Add::CollisionObjectInfo, BSTArrayHeapAllocator>::Add();
 
 // @f4 0x14025b0f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CollisionObjectInfo {
-struct NVFlex_CollisionObjectInfo;  // NVFlex::CollisionObjectInfo
-
-// BSTArray<NVFlex::CollisionObjectInfo, BSTArrayHeapAllocator>
-struct NVFlex_CollisionObjectInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CollisionObjectInfo {
+    uint32_t f[7];   // size 0x1c
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NVFlex_CollisionObjectInfoArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 28  /* sizeof(NVFlex::CollisionObjectInfo) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_CollisionObjectInfo
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CollisionObjectInfo::CollisionObjectInfo, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14025b130  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CachedShape {
@@ -3549,24 +3532,11 @@ void BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_Clear(BSTArray_F
 
 // @f4 0x14025b300  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_Clear {
-struct NVFlex_CollisionObjectInfo;  // NVFlex::CollisionObjectInfo
-
-// BSTArray<NVFlex::CollisionObjectInfo, BSTArrayHeapAllocator>
-struct NVFlex_CollisionObjectInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CollisionObjectInfo {
+    uint32_t f[7];   // size 0x1c
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NVFlex_CollisionObjectInfoArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_Clear::CollisionObjectInfo, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14025b330  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_Clear {
@@ -4861,41 +4831,11 @@ bool ResizeSixteenByteRecordArray(RecordArrayStorage* array, unsigned int aiNewS
 
 // @f4 0x14025ca50  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_SetSize {
-struct NVFlex_CollisionObjectInfo;  // NVFlex::CollisionObjectInfo
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<NVFlex::CollisionObjectInfo, BSTArrayHeapAllocator>
-struct NVFlex_CollisionObjectInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct CollisionObjectInfo {
+    uint32_t f[7];   // size 0x1c
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool NVFlex_CollisionObjectInfoArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 28  /* sizeof(NVFlex::CollisionObjectInfo) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 28  /* sizeof(NVFlex::CollisionObjectInfo) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_SetSize::CollisionObjectInfo, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x14025cae0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_SetSize {

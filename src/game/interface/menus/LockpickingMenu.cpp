@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/LockpickingMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -29,6 +30,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace LocksPicked { struct Event; }
@@ -1408,72 +1410,21 @@ void *ObjectStub::LockpickingMenu_scalar_deleting_dtor(unsigned int flag)
 }
 
 // @f4 0x14129f520  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
-
-// BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocksPicked_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkLocksPicked_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkLocksPicked_EventPtrArray::Add(BSTEventSinkLocksPicked_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkLocksPicked_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkLocksPicked_Event**>(data)[iindex]) BSTEventSinkLocksPicked_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_Add
+namespace LocksPicked { struct Event; }
+template unsigned int BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<LocksPicked::Event>* const&);
 
 // @f4 0x14129f580  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_LocksPicked {
-struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
-
-// BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocksPicked_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkLocksPicked_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkLocksPicked_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_LocksPicked
+namespace LocksPicked { struct Event; }
+template unsigned int BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14129f5c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
-
-// BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocksPicked_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkLocksPicked_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_Clear
+namespace LocksPicked { struct Event; }
+template void BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14129f670  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_LocksPicked {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_LocksPicked()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_LocksPicked
+namespace LocksPicked { struct Event; }
+template void BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14129f680  bsgraphics/BSGraphicsState.h:140
 
@@ -1486,20 +1437,8 @@ bool BSGraphics_State_GetWideScreen(uint64_t self)
 }
 
 // @f4 0x14129f6b0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
-
-// BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocksPicked_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkLocksPicked_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkLocksPicked_Event*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_MoveItems
+namespace LocksPicked { struct Event; }
+template void BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14129f6e0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_LocksPicked_Event_Notify {
@@ -1714,19 +1653,8 @@ void BSTEventSource_LocksPicked_Event_RegisterSink(BSTEventSource_LocksPicked_Ev
 }   // namespace ns_BSTEventSource_LocksPicked_Event_RegisterSink
 
 // @f4 0x14129fbb0  bscore/BSTArray.inl:1146
-void BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+namespace LocksPicked { struct Event; }
+template void BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14129fc30  bscore/bstevent.h:166
 namespace ns_BSTEventSource_LocksPicked_Event_UnregisterSink {

@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/PlayBinkMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdint.h>
@@ -17,6 +18,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct BinkMovieStoppedPlayingEvent;
@@ -877,66 +879,14 @@ PlayBinkMenu* PlayBinkMenu_Destroy(PlayBinkMenu* self, uint32_t flag)
 }   // namespace ns_PlayBinkMenu_scalar_deleting_dtor
 
 // @f4 0x140ba2640  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BinkMovieStoppedPlayingEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BinkMovieStoppedPlayingEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BinkMovieStoppedPlayingEvent
+template unsigned int BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BinkMovieStoppedPlayingEvent>* const&);
 
 // @f4 0x140ba26a0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BinkMovieStoppedPlayingEvent {
-struct BSTEventSinkBinkMovieStoppedPlayingEvent;  // BSTEventSink<BinkMovieStoppedPlayingEvent>
-
-// BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBinkMovieStoppedPlayingEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBinkMovieStoppedPlayingEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BinkMovieStoppedPlayingEvent
+template unsigned int BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140ba26f0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BinkMovieStoppedPlayingEvent {
-struct BSTEventSinkBinkMovieStoppedPlayingEvent;  // BSTEventSink<BinkMovieStoppedPlayingEvent>
-
-// BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBinkMovieStoppedPlayingEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BinkMovieStoppedPlayingEvent
+template void BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140ba27d0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BinkMovieStoppedPlayingEvent {
@@ -991,20 +941,7 @@ void BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEventSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba2830  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BinkMovieStoppedPlayingEvent {
-struct BSTEventSinkBinkMovieStoppedPlayingEvent;  // BSTEventSink<BinkMovieStoppedPlayingEvent>
-
-// BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBinkMovieStoppedPlayingEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBinkMovieStoppedPlayingEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BinkMovieStoppedPlayingEvent
+template void BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140ba2860  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ProcessEvent {
@@ -1153,21 +1090,7 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 }   // namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_RegisterSink
 
 // @f4 0x140ba2ab0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent {
-void BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent
+template void BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140ba2b10  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_UnregisterSink {

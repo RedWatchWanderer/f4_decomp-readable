@@ -1,4 +1,5 @@
 // Functions of shared/misc/LocalMap in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -53,6 +54,7 @@
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/TESWorldSpace.h"
 #include "NiPointer.h"
+#include "BSTArray.inl"
 
 // @f4 0x1401dc720  bsmain/BSModelDB.h:365
 namespace ns_LocalMap_lambda_3763db3e_ctor {
@@ -2126,42 +2128,10 @@ void* TESCameraState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
 // @f4 0x1401e0280  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::Add(TESObjectCELL* const&);
 
 // @f4 0x1401e02e0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_AddUninitialized {
-struct TESObjectCELL;  // TESObjectCELL
-
-// BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>
-struct TESObjectCELLPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESObjectCELLPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectCELL*));
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1401e0320  bsgraphics/win32/BSGraphicsRenderer.inl:352
 namespace ns_BSGraphics_Renderer_AlphaBlendStateSetWriteMode {
@@ -2862,26 +2832,7 @@ void BSInputEventUser::OnThumbstickEvent(const ThumbstickEvent*)
 }   // namespace ns_BSInputEventUser_HandleEvent_ThumbstickEvent
 
 // @f4 0x1401e0790  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve {
-// BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 8-byte items, with a functor
-// that lets it grow or free the array's BSTArrayHeapAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count);
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;  // 10
-};
-
-void Array::BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1401e07d0  gamebryo/corelibs/nimain/NiColor.inl:150
 namespace ns_NiColor_Linearize {

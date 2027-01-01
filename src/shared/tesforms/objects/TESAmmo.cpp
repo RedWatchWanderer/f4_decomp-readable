@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/objects/TESAmmo in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -24,6 +26,7 @@
 #include "enums/BSVisit.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x14030c560  bsmain/BSModelDB.h:365
 namespace ns_TESAmmo_lambda_3763db3e_ctor {
@@ -2500,22 +2503,11 @@ uint32_t AppendDefaultScrapEntryOfSize28(uint8_t* fields) {
 
 // @f4 0x14030e550  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_bhkUtilFunctions {
-struct BhkUtilFunctions_SystemIndexData;  // bhkUtilFunctions::SystemIndexData
-class ScrapHeap;
-
-// BSTArray<bhkUtilFunctions::SystemIndexData, BSScrapArrayAllocator>
-struct BhkUtilFunctions_SystemIndexDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct SystemIndexData {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BhkUtilFunctions_SystemIndexDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(bhkUtilFunctions::SystemIndexData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_bhkUtilFunctions
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_bhkUtilFunctions::SystemIndexData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14030e590  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Clear {
@@ -2775,24 +2767,11 @@ uint8_t TESAmmo::HasCountBased3D()
 
 // @f4 0x14030e840  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_bhkUtilFunctions {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_bhkUtilFunctions(uint32_t count);
+struct SystemIndexData {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_bhkUtilFunctions(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 40);
-}
 }   // namespace ns_BSTArray_InitialReserve_bhkUtilFunctions
+template bool BSTArray<ns_BSTArray_InitialReserve_bhkUtilFunctions::SystemIndexData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14030e8b0  shared/tesforms/objects/TESAmmo.h:174
 namespace ns_TESAmmo_QSupportsCountPerInstance {
@@ -2819,52 +2798,19 @@ void TESAmmo::SetProjectile(BGSProjectile* apProjectile) { data_pProjectile = ap
 
 // @f4 0x14030e8d0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_begin {
-struct BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator
-{
-    uint8_t unknown000[0x8];
-    uint64_t pBuffer;
-    uint8_t unknown010[0x8];
-    uint32_t iSize;
+struct SystemIndexData {
+    uint64_t f[5];   // size 0x28
 };
-
-uint64_t* BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_begin(BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator* object, uint64_t* result)
-{
-    if (object->iSize == 0)
-    {
-        *result = 0;
-    }
-    else
-    {
-        *result = object->pBuffer;
-    }
-    return result;
-}
 }   // namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_begin
+template BSTArrayIterator<ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_begin::SystemIndexData> BSTArray<ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_begin::SystemIndexData, BSScrapArrayAllocator>::begin();
 
 // @f4 0x14030e8f0  bscore/BSTArray.inl:308
 namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_end {
-struct BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator
-{
-    uint8_t unknown000[0x8];
-    uint64_t* pBuffer;
-    uint8_t unknown010[0x8];
-    uint32_t iSize;
-
-    uint64_t** BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_end(uint64_t** result);
+struct SystemIndexData {
+    uint64_t f[5];   // size 0x28
 };
-
-uint64_t** BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator::BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_end(uint64_t** result)
-{
-    if (iSize == 0)
-    {
-        *result = 0;
-        return result;
-    }
-    uint64_t index = (uint64_t)iSize * 5;
-    *result = pBuffer + index;
-    return result;
-}
 }   // namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_end
+template BSTArrayIterator<ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_end::SystemIndexData> BSTArray<ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_end::SystemIndexData, BSScrapArrayAllocator>::end();
 
 // @f4 0x1429c30f0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo {

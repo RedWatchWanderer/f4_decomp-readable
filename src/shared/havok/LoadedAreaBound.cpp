@@ -1,4 +1,5 @@
 // Functions of shared/havok/LoadedAreaBound in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
@@ -43,6 +44,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/hknpBodyId.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 
 // @f4 0x1406364b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LoadedAreaBound_lambda_3917b636_operator_call {
@@ -1811,25 +1814,7 @@ void* BSTScatterTableHeapAllocator_Allocate_hknpBodyId_BSTSetKeyValuePolicy(Arra
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hknpBodyId_BSTSetKeyValuePolicy
 
 // @f4 0x14063a470  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_Clear {
-struct BSTTupleHknpBodyIdHknpBodyId;  // BSTTuple<hknpBodyId,hknpBodyId>
-
-// BSTArray<BSTTuple<hknpBodyId,hknpBodyId>, BSTArrayHeapAllocator>
-struct BSTTupleHknpBodyIdHknpBodyIdArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleHknpBodyIdHknpBodyIdArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTTuple<hknpBodyId,hknpBodyId>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14063a4f0  bscore/BSTScatterTable.h:1666
 class MemoryManager;
@@ -1849,12 +1834,8 @@ void BSTScatterTableHeapAllocator_Deallocate_hknpBodyId_BSTSetKeyValuePolicy(voi
 }
 
 // @f4 0x14063a540  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_hknpBodyId {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_hknpBodyId()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_hknpBodyId
+template void BSTArray<BSTTuple<hknpBodyId,hknpBodyId>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14063a550  bscore/BSTScatterTable.h:1340
 namespace ns_BSTScatterTableBase_EndImpl_hknpBodyId {

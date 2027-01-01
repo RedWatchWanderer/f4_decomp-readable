@@ -1,4 +1,5 @@
 // Functions of game/savegame/BGSSaveLoadHistory in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
@@ -18,6 +19,7 @@
 #include "types/BGSSaveLoadFile.h"
 #include "enums/BSContainer.h"
 #include "layout/BSTArray_char.h"
+#include "BSTArray.inl"
 
 // @f4 0x140ce9b70  game/savegame/BGSSaveLoadHistory.cpp:20
 void BSTArrayHeapAllocator_ctor();
@@ -489,107 +491,20 @@ int BSContainer_ArrayDeleteArrayElements_char_operator_call(void* apArg1, void* 
 }
 
 // @f4 0x140cea3b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_BGSSaveLoadHistory {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_char_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_BGSSaveLoadHistory
+template unsigned int BSTArray<char*, BSTArrayHeapAllocator>::Add(char* const&);
 
 // @f4 0x140cea410  bscore/BSTArray.inl:731
-namespace ns_BSTArray_char_BSTArrayHeapAllocator_AddUninitialized_BGSSaveLoadHistory {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CharPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(char*));
-}
-}   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_AddUninitialized_BGSSaveLoadHistory
+template unsigned int BSTArray<char*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140cea450  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_char_BSTArrayHeapAllocator_Clear_BGSSaveLoadHistory {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CharPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_Clear_BGSSaveLoadHistory
+template void BSTArray<char*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cea4c0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_char_BSTArrayHeapAllocator_MoveItems_BGSSaveLoadHistory {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void CharPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_MoveItems_BGSSaveLoadHistory
+template void BSTArray<char*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140cea500  bscore/BSTArray.inl:1146
-void BSTArray_char_BSTArrayHeapAllocator_RemoveFast_BGSSaveLoadHistory(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<char*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140cea560  bscore/BSTArray.inl:451
-namespace ns_BSTArray_char_BSTArrayHeapAllocator_SetAllocSize_BGSSaveLoadHistory {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_char_BSTArrayHeapAllocator_SetAllocSize_BGSSaveLoadHistory(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_char_BSTArrayHeapAllocator_SetAllocSize_BGSSaveLoadHistory(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_SetAllocSize_BGSSaveLoadHistory
+template bool BSTArray<char*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);

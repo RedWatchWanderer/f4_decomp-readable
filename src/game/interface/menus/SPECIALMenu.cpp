@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/SPECIALMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
@@ -22,6 +23,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace SPECIALMenuEvent { struct NameChangedEvent; }
@@ -1492,88 +1494,26 @@ void *ObjectStub::SPECIALMenu_scalar_deleting_dtor(unsigned int flag)
 }
 
 // @f4 0x140bbb0b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_SPECIALMenuEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_SPECIALMenuEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_SPECIALMenuEvent
+namespace SPECIALMenuEvent { struct NameChangedEvent; }
+template unsigned int BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<SPECIALMenuEvent::NameChangedEvent>* const&);
 
 // @f4 0x140bbb110  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_SPECIALMenuEvent {
-struct BSTEventSinkSPECIALMenuEvent_NameChangedEvent;  // BSTEventSink<SPECIALMenuEvent::NameChangedEvent>
-
-// BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkSPECIALMenuEvent_NameChangedEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_SPECIALMenuEvent
+namespace SPECIALMenuEvent { struct NameChangedEvent; }
+template unsigned int BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140bbb150  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_SPECIALMenuEvent {
-struct BSTEventSinkSPECIALMenuEvent_NameChangedEvent;  // BSTEventSink<SPECIALMenuEvent::NameChangedEvent>
-
-// BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_SPECIALMenuEvent
+namespace SPECIALMenuEvent { struct NameChangedEvent; }
+template void BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140bbb200  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_SPECIALMenuEvent()
-{
-}
+namespace SPECIALMenuEvent { struct NameChangedEvent; }
+template void BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140bbb210  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_SPECIALMenuEvent {
-struct BSTEventSinkSPECIALMenuEvent_NameChangedEvent;  // BSTEventSink<SPECIALMenuEvent::NameChangedEvent>
-
-// BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkSPECIALMenuEvent_NameChangedEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_SPECIALMenuEvent
+namespace SPECIALMenuEvent { struct NameChangedEvent; }
+template void BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140bbb240  bscore/bstevent.h:207
 namespace ns_BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify {
@@ -1846,21 +1786,8 @@ void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_RegisterSink(BSTEventSourc
 }   // namespace ns_BSTEventSource_SPECIALMenuEvent_NameChangedEvent_RegisterSink
 
 // @f4 0x140bbb710  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_SPECIALMenuEvent {
-void BSTArray_RemoveFast_SPECIALMenuEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_SPECIALMenuEvent
+namespace SPECIALMenuEvent { struct NameChangedEvent; }
+template void BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140bbb770  bscore/bstevent.h:166
 namespace ns_BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink {

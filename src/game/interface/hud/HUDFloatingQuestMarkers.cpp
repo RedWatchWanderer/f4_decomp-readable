@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDFloatingQuestMarkers in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -20,6 +21,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x140a36c20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDFloatingQuestMarkers_lambda_3917b636_operator_call {
@@ -1064,87 +1066,18 @@ void* HUDFloatingQuestMarkers_QuestMarker_scalar_deleting_dtor(QuestMarker* obje
 }   // namespace ns_HUDFloatingQuestMarkers_QuestMarker_scalar_deleting_dtor
 
 // @f4 0x140a380c0  bscore/BSTArray.inl:602
-namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator
-{
-    BSTArrayBase count;
-};
-
-// Appends a pointer and hands back its index.
-uint32_t BSTArray_HUDMarkerData_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& amValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->count.AddUninitialized(allocator, available, sizeof(amValue));
-    new (array->elements + iindex) void*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<HUDMarkerData*, BSScrapArrayAllocator>::Add(HUDMarkerData*&&);
 
 // @f4 0x140a38120  bscore/BSTArray.inl:602
-namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Add {
-class ArrayItem;
-
-// BSTArray<ArrayItem*, BSScrapArrayAllocator>
-struct ScrapItemArray : BSScrapArrayAllocator, BSTArrayBase
-{
-    uint32_t BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Add(ArrayItem* const& item);
-};
-
-// Appends one pointer, growing the scrap block when needed, and returns its index.
-uint32_t ScrapItemArray::BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Add(ArrayItem* const& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t iindex = AddUninitialized(functor, currentCapacity, sizeof(ArrayItem*));
-    new (static_cast<ArrayItem**>(data) + iindex) ArrayItem*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Add
+namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Add { class QuestMarker; }   // HUDFloatingQuestMarkers::QuestMarker
+template unsigned int BSTArray<ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Add::QuestMarker*, BSScrapArrayAllocator>::Add(ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Add::QuestMarker*&&);
 
 // @f4 0x140a38180  bscore/BSTArray.inl:731
-namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_AddUninitialized_HUDFloatingQuestMarkers {
-// A BSTArray of pointer-sized items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapPointerArray : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSScrapArray<T*>::AddUninitialized, one instance of the template). Makes room for one more
-// item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_HUDMarkerData_BSScrapArrayAllocator_AddUninitialized_HUDFloatingQuestMarkers(ScrapPointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_AddUninitialized_HUDFloatingQuestMarkers
+template unsigned int BSTArray<HUDMarkerData*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140a381c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator {
-// A BSTArray of pointer-sized items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapPointerArray : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSScrapArray<T*>::AddUninitialized, one instance of the template). Makes room for one more
-// item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDFloatingQuestMarkers(ScrapPointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator
+namespace ns_BSTArray_AddUninitialized_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator { class QuestMarker; }   // HUDFloatingQuestMarkers::QuestMarker
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator::QuestMarker*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140a38200  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_unique_ptr_HUDFloatingQuestMarkers_QuestMarker {
@@ -1165,47 +1098,11 @@ uint32_t Std_unique_ptrHUDFloatingQuestMarkers_QuestMarkerArray::AddUninitialize
 }   // namespace ns_BSTArray_AddUninitialized_unique_ptr_HUDFloatingQuestMarkers_QuestMarker
 
 // @f4 0x140a38240  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_Clear_HUDFloatingQuestMarkers {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_HUDMarkerData_BSScrapArrayAllocator_Clear_HUDFloatingQuestMarkers(bool enable);
-};
-
-void NiCamera::BSTArray_HUDMarkerData_BSScrapArrayAllocator_Clear_HUDFloatingQuestMarkers(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_Clear_HUDFloatingQuestMarkers
+template void BSTArray<HUDMarkerData*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140a38270  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Clear {
-struct ScrapArray : BSScrapArrayAllocator, BSTArrayBase {
-    void BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Clear(bool freeMemory);
-};
-
-// Empties the array, optionally releasing its block.
-void ScrapArray::BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory)
-            Deallocate();
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Clear
+namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Clear { class QuestMarker; }   // HUDFloatingQuestMarkers::QuestMarker
+template void BSTArray<ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Clear::QuestMarker*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140a382a0  bscore/BSTArray.inl:1188
 struct OwnedObject
@@ -1276,46 +1173,11 @@ void BSTArray_DestructItems_HUDFloatingQuestMarkers(OwnedSlotArray* array, uint3
 }
 
 // @f4 0x140a383b0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_InitialReserve_HUDFloatingQuestMarkers {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_HUDMarkerData_BSScrapArrayAllocator_InitialReserve_HUDFloatingQuestMarkers(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_HUDMarkerData_BSScrapArrayAllocator_InitialReserve_HUDFloatingQuestMarkers(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_InitialReserve_HUDFloatingQuestMarkers
+template bool BSTArray<HUDMarkerData*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140a383f0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_HUDFloatingQuestMarkers {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_InitialReserve_HUDFloatingQuestMarkers(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_HUDFloatingQuestMarkers(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_InitialReserve_HUDFloatingQuestMarkers
+namespace ns_BSTArray_InitialReserve_HUDFloatingQuestMarkers { class QuestMarker; }   // HUDFloatingQuestMarkers::QuestMarker
+template bool BSTArray<ns_BSTArray_InitialReserve_HUDFloatingQuestMarkers::QuestMarker*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x142a7a500  bscore/bscoremath.h:47
 extern float DEG_1_HUDFloatingQuestMarkers;

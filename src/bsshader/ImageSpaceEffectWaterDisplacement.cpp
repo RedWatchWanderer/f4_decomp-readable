@@ -1,4 +1,5 @@
 // Functions of bsshader/ImageSpaceEffectWaterDisplacement in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include <xmmintrin.h>
@@ -8,6 +9,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "types/MemoryManager.h"
+#include "BSTArray.inl"
 
 // @f4 0x14288ee50  bsshader/ImageSpaceEffectWaterDisplacement.cpp:85
 namespace ns_ImageSpaceEffectWaterDisplacement_dtor {
@@ -290,24 +292,7 @@ void* ImageSpaceEffectWaterDisplacement_scalar_deleting_dtor(void* apArg1, int a
 }
 
 // @f4 0x142890030  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_NiPoint2_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_NiPoint2_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<NiPoint2, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x142890070  bsshader/ImageSpaceEffectWaterDisplacement.h:76
 class ImageSpaceEffectWaterDisplacement;

@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptPathingCallbackMgr in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
@@ -18,6 +19,7 @@
 #include "BSTSingletonSDM.h"
 #include "BSTArray_inst.h"
 #include "enums/BSStorageDefs.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct BSPathEvent;
@@ -1215,43 +1217,10 @@ void* GameScript_PathingCallbackMgr_scalar_deleting_dtor(PathingCallbackMgr* apA
 }   // namespace ns_GameScript_PathingCallbackMgr_scalar_deleting_dtor
 
 // @f4 0x1413415b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkBSPathEvent;  // BSTEventSink<BSPathEvent>
-
-// BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSPathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkBSPathEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSPathEventPtrArray::Add(BSTEventSinkBSPathEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSPathEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSPathEvent**>(data)[iindex]) BSTEventSinkBSPathEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSPathEvent>* const&);
 
 // @f4 0x141341610  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_AddUninitialized {
-struct BSTEventSinkBSPathEvent;  // BSTEventSink<BSPathEvent>
-
-// BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSPathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSPathEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSPathEvent*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141341650  bscore/BSTScatterTable.h:1665
 class MemoryManager;
@@ -1474,17 +1443,7 @@ void BSTScatterTableKernel_InitializeTable_GameScript(char* apThis, Entry20* apT
 }
 
 // @f4 0x1413419d0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141341a00  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
@@ -1811,21 +1770,7 @@ uintptr_t BSTScatterTableKernel_Remove_LatentPathingCallback(void* self, void* a
 }
 
 // @f4 0x141341de0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast
+template void BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141341e40  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_LatentPathingCallback {

@@ -1,4 +1,5 @@
 // Functions of shared/misc/BGSDynamicPersistenceManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -29,6 +30,7 @@
 #include "TESForm.h"
 #include "enums/BSContainer.h"
 #include "enums/BS_TASK_STATE.h"
+#include "BSTArray.inl"
 
 // @f4 0x14018b5e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDynamicPersistenceManager_lambda_3917b636_operator_call {
@@ -2174,25 +2176,7 @@ void* QueuedPromoteReferencesTask_scalar_deleting_dtor(void* object, uint32_t fl
 }
 
 // @f4 0x14018e690  bscore/BSTArray.inl:584
-namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Add {
-
-// BSTArray<UnloadedRefData, BSTArrayHeapAllocator>
-struct UnloadedRefDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const UnloadedRefData& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t UnloadedRefDataArray::Add(const UnloadedRefData& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(UnloadedRefData));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<UnloadedRefData*>(data)[iindex]) UnloadedRefData(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::Add(const UnloadedRefData&);
 
 // @f4 0x14018e710  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator_Add {
@@ -2349,22 +2333,7 @@ uint32_t Anonymous_namespace_QueuedDemoteArray::AddUninitialized()
 }   // namespace ns_BSTArray_QueuedDemote_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x14018e870  bscore/BSTArray.inl:731
-namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_AddUninitialized {
-struct UnloadedRefData;  // UnloadedRefData
-
-// BSTArray<UnloadedRefData, BSTArrayHeapAllocator>
-struct UnloadedRefDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t UnloadedRefDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(UnloadedRefData) */);
-}
-}   // namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14018e8b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator {
@@ -2512,25 +2481,7 @@ void Anonymous_namespace_QueuedDemoteArray::Clear(bool abFreeMemory)
 }   // namespace ns_BSTArray_QueuedDemote_BSTArrayHeapAllocator_Clear
 
 // @f4 0x14018ea20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Clear {
-struct UnloadedRefData;  // UnloadedRefData
-
-// BSTArray<UnloadedRefData, BSTArrayHeapAllocator>
-struct UnloadedRefDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void UnloadedRefDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Clear
+template void BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14018ea50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator {
@@ -2810,9 +2761,7 @@ void BSTArray_QueuedDemote_BSTArrayHeapAllocator_DestructItems()
 
 // @f4 0x14018ede0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_UnloadedRefData_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14018edf0  bscore/BSTArray.inl:1452
 struct RefCountedObject

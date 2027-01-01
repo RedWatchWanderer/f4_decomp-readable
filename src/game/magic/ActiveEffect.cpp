@@ -1,4 +1,5 @@
 // Functions of game/magic/ActiveEffect in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSSoundHandle.h"
@@ -57,6 +58,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
+#include "BSTArray.inl"
 
 // @f4 0x140c4e190  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActiveEffect_lambda_3917b636_operator_call {
@@ -3287,40 +3289,7 @@ void* ScalarDeletingDestructor(StopHitEffectsVisitor* object, unsigned int flags
 }   // namespace ns_StopHitEffectsVisitor_scalar_deleting_dtor
 
 // @f4 0x140c51f70  bscore/BSTArray.inl:602
-namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect {
-struct Object;
-struct Arg1;
-struct Elem2_8;
-
-struct Object
-{
-	BSScrapArrayAllocator k0;
-	BSTArrayBase k18;
-};
-
-struct Arg1
-{
-	unsigned short u0;
-};
-
-struct Elem2_8
-{
-	unsigned short u0;
-};
-
-unsigned int BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect(Object* apThis, Arg1* amValue)
-{
-	unsigned int capacity2 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 2);
-	Elem2_8* ploc = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
-	if (ploc)
-	{
-	ploc->u0 = (unsigned short)amValue->u0;
-	}
-	return iindex;
-}
-}   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect
+template unsigned int BSTArray<unsigned short, BSScrapArrayAllocator>::Add(unsigned short&&);
 
 // @f4 0x140c51fd0  bscore/BSSimpleList.inl:93
 extern char MemoryManager_Instance_cbuffer;
@@ -3505,26 +3474,7 @@ uint16_t CollectUsedUniqueIDsFunctor::GetUnusedID()
 }   // namespace ns_CollectUsedUniqueIDsFunctor_GetUnusedID
 
 // @f4 0x140c52170  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve {
-// BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 2-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
-};
-
-void Array::BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 2);
-}
-}   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<unsigned short, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140c522f0  game/magic/ActiveEffect.h:329
 

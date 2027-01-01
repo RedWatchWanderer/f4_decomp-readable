@@ -1,4 +1,5 @@
 // Functions of bsmain/BSLog in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -16,6 +17,7 @@
 #include "MemoryManager.h"
 #include "types/BSLog.h"
 #include "shared/BSSystemFile.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -856,81 +858,16 @@ void* LogWriteThread_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_LogWriteThread_scalar_deleting_dtor
 
 // @f4 0x141cf4ee0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_Add {
-// BSTArray<void*> on the heap allocator.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    uint32_t push_back(void* const& item);
-};
-
-// src: reasoned name (BSTArray push_back: appends one slot, copies the pointer into it and returns its index)
-uint32_t PointerArray::push_back(void* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-    if (iindex != 0xFFFFFFFF) {
-        new (static_cast<void**>(allocator.data) + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSLog*, BSTArrayHeapAllocator>::Add(BSLog* const&);
 
 // @f4 0x141cf4f40  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_AddUninitialized {
-struct BSLog;  // BSLog
-
-// BSTArray<BSLog*, BSTArrayHeapAllocator>
-struct BSLogPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSLogPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSLog*));
-}
-}   // namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSLog*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141cf4f80  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_Clear {
-struct BSLog;  // BSLog
-
-// BSTArray<BSLog*, BSTArrayHeapAllocator>
-struct BSLogPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSLogPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSLog*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141cf4fc0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_MoveItems {
-struct BSLog;  // BSLog
-
-// BSTArray<BSLog*, BSTArrayHeapAllocator>
-struct BSLogPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSLogPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSLog*));
-}
-}   // namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSLog*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141cf4ff0  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_LogWriteThread_QInstance {
@@ -982,23 +919,7 @@ void* Factory::BSTSingletonImplicit_LogWriteThread_QInstance()
 }   // namespace ns_BSTSingletonImplicit_LogWriteThread_QInstance
 
 // @f4 0x141cf50a0  bscore/BSTArray.inl:1040
-void BSTArray_BSLog_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BSLog*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x142bfebc0
 namespace ns_atexit_BSTSingletonImplicit_instance_LogWriteThread {

@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPrecomputedNavmeshInfoPath in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -20,6 +21,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "enums/BSContainer.h"
 #include "types/BSPathingStreamWrite.h"
+#include "BSTArray.inl"
 
 // @f4 0x142515090  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:34
 namespace ns_BSPrecomputedNavmeshInfoPathMap_ctor {
@@ -1410,27 +1412,7 @@ void* BSPrecomputedNavmeshInfoPathMap_INavmeshInfoVisitor_scalar_deleting_dtor(v
 }   // namespace ns_BSPrecomputedNavmeshInfoPathMap_INavmeshInfoVisitor_scalar_deleting_dtor
 
 // @f4 0x142517220  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_BSPrecomputedNavmeshInfoPath {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_BSPrecomputedNavmeshInfoPath(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_BSPrecomputedNavmeshInfoPath(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_BSPrecomputedNavmeshInfoPath
+template unsigned int BSTArray<BSNavmeshInfo const*, BSTArrayHeapAllocator>::Add(const BSNavmeshInfo* const&);
 
 // @f4 0x142517280  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_BSPrecomputedNavmeshInfoPath {
@@ -1525,44 +1507,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BSNavmeshInfo_BSTScatterTableDefault
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSNavmeshInfo_BSTScatterTableDefaultKVStorage
 
 // @f4 0x142517470  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSNavmeshInfo {
-struct BSTArrayBSNavmeshInfoBSTArrayHeapAllocator;  // BSTArray<BSNavmeshInfo*,BSTArrayHeapAllocator>*
-
-// BSTArray<BSTArray<BSNavmeshInfo*,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>
-struct BSTArrayBSNavmeshInfoBSTArrayHeapAllocatorArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTArrayBSNavmeshInfoBSTArrayHeapAllocatorArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSNavmeshInfo
+template void BSTArray<BSTArray<BSNavmeshInfo const*,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1425174a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Clear_BSPrecomputedNavmeshInfoPath {
-// BSTArray<T*, BSTArrayHeapAllocator> with a plain-pointer element: the allocator block, a spare word,
-// then the element count.  src: modding community (array layout)
-struct BSTArrayOfKeywordPointers : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the elements are plain pointers, so only the block may need freeing.
-void BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Clear(BSTArrayOfKeywordPointers* self, bool abFreeMemory)
-{
-    if (self->data != nullptr) {
-        if (abFreeMemory) {
-            self->Deallocate();
-        }
-        self->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Clear_BSPrecomputedNavmeshInfoPath
+template void BSTArray<BSNavmeshInfo const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142517540  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSNavmeshInfo_uint {
@@ -2126,42 +2074,10 @@ void BSTScatterTableBase_Rehash_BSNavmeshInfo_uint(BSTScatterTableBase* table)
 }   // namespace ns_BSTScatterTableBase_Rehash_BSNavmeshInfo_uint
 
 // @f4 0x142517eb0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_BSNavmeshInfo {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_BSNavmeshInfo(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSNavmeshInfo(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_SetAllocSize_BSNavmeshInfo
+template bool BSTArray<BSTArray<BSNavmeshInfo const*,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142517ef0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetAllocSize_BSPrecomputedNavmeshInfoPath {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetAllocSize_BSPrecomputedNavmeshInfoPath(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetAllocSize_BSPrecomputedNavmeshInfoPath(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetAllocSize_BSPrecomputedNavmeshInfoPath
+template bool BSTArray<BSNavmeshInfo const*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142517f40  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshInfo_BSTScatterTableHeapAllocator {
@@ -2231,83 +2147,10 @@ void BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_uint_BSTScatterTableHeapAllocat
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_uint_BSTScatterTableHeapAllocator
 
 // @f4 0x142518120  bscore/BSTArray.inl:380
-namespace ns_BSTArray_SetSize_BSNavmeshInfo {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_SetSize_BSNavmeshInfo(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_SetSize_BSNavmeshInfo
+template bool BSTArray<BSTArray<BSNavmeshInfo const*,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1425181b0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetSize_BSPrecomputedNavmeshInfoPath {
-struct PointerArray
-{
-    void** entries;
-    uint32_t capacity;
-    uint32_t growth;
-    uint32_t size;
-};
-
-bool BSTArrayHeapAllocator_Allocate(PointerArray* array, uint32_t capacity, uint32_t entrySize);
-bool BSTArrayHeapAllocator_Reallocate(PointerArray* array, uint32_t capacity, uint32_t size,
-                  uint32_t start, uint32_t offset, uint32_t entrySize);
-
-bool BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetSize_BSPrecomputedNavmeshInfoPath(PointerArray* array, uint32_t aiNewSize)
-{
-    const uint32_t entrySize = sizeof(*array->entries);
-    bool bres = true;
-    if (!aiNewSize)
-    {
-        if (array->entries)
-            array->size = aiNewSize;
-    }
-    else
-    {
-        const uint32_t size = array->size;
-        if (aiNewSize == size)
-        {
-            bres = aiNewSize == size;
-        }
-        else if (aiNewSize > array->capacity)
-        {
-            if (!array->capacity)
-                bres = BSTArrayHeapAllocator_Allocate(array, aiNewSize, entrySize);
-            else
-                bres = BSTArrayHeapAllocator_Reallocate(array, aiNewSize, size, 0, 0, entrySize);
-        }
-    }
-    if (bres)
-        array->size = aiNewSize;
-    return bres;
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetSize_BSPrecomputedNavmeshInfoPath
+template bool BSTArray<BSNavmeshInfo const*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x142518270  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:240
 namespace ns_BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath {

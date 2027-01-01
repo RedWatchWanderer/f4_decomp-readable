@@ -1,4 +1,5 @@
 // Functions of game/interface/Interface3DRenderer in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -50,6 +51,7 @@
 #include "enums/BSVisit.h"
 #include "types/NiPick.h"
 #include "enums/Interface3D.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace Interface3D { class Renderer; }
@@ -4969,27 +4971,8 @@ void* Interface3D_Renderer_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_Interface3D_Renderer_scalar_deleting_dtor
 
 // @f4 0x140aebc10  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Add
+namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Add { class Renderer; }   // Interface3D::Renderer
+template unsigned int BSTArray<ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Add::Renderer*, BSTArrayHeapAllocator>::Add(ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Add::Renderer* const&);
 
 // @f4 0x140aebc70  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add {
@@ -5122,61 +5105,19 @@ uint32_t AlignedArray::BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_A
 }   // namespace ns_BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_Add
 
 // @f4 0x140aebdb0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Add {
-// The same machine code as BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>::Add(NiPointer<NiAVObject>&) (0x140174a10); the declarations below are named after that copy's types.
-
-
-// BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>
-struct NiAVObjectNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Add(const NiPointer<NiAVObject>& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t NiAVObjectNiPtrArray::BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Add(const NiPointer<NiAVObject>& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<NiAVObject>));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiPointer<NiAVObject>*>(data)[iindex]) NiPointer<NiAVObject>(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::Add(const NiPointer<BSGeometry>&);
 
 // @f4 0x140aebe20  bscore/BSTArray.inl:731
-namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_AddUninitialized {
-struct Interface3D_Renderer;  // Interface3D::Renderer
-
-// BSTArray<Interface3D::Renderer*, BSTArrayHeapAllocator>
-struct Interface3D_RendererPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t Interface3D_RendererPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Interface3D_Renderer*));
-}
-}   // namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_AddUninitialized
+namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_AddUninitialized { class Renderer; }   // Interface3D::Renderer
+template unsigned int BSTArray<ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_AddUninitialized::Renderer*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140aebe60  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_Interface3D {
-// A BSTArray of 0x28-byte items on the engine heap (allocator at +0, count at +0x10).
-struct HeapArray28 : public BSTArrayHeapAllocator, public BSTArrayBase {
+struct LightParams {
+    uint64_t f[5];   // size 0x28
 };
-
-// src: reasoned name (BSTArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x28-byte item through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_Interface3D(HeapArray28* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x28);
-}
 }   // namespace ns_BSTArray_AddUninitialized_Interface3D
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_Interface3D::LightParams, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140aebea0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_UIShaderFXInfo {
@@ -5215,43 +5156,11 @@ uint32_t BSTArray_AddUninitialized_UIShaderFXInfo(AlignedHeapArrayParts* array)
 }   // namespace ns_BSTArray_AddUninitialized_UIShaderFXInfo
 
 // @f4 0x140aebee0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_AddUninitialized {
-struct NiPointerBSGeometry;  // NiPointer<BSGeometry>
-
-// BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>
-struct NiPointerBSGeometryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerBSGeometryArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<BSGeometry>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140aebf20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Clear {
-struct Interface3D_Renderer;  // Interface3D::Renderer
-
-// BSTArray<Interface3D::Renderer*, BSTArrayHeapAllocator>
-struct Interface3D_RendererPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Interface3D_RendererPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Clear { class Renderer; }   // Interface3D::Renderer
+template void BSTArray<ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Clear::Renderer*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140aebfe0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_Clear {
@@ -5276,51 +5185,12 @@ void BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(BST
 }   // namespace ns_BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_Clear
 
 // @f4 0x140aec010  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Clear {
-struct NiPointer_BSGeometry {
-    RefBase* m_pObject;
-};
-struct Elem16 {
-    RefBase* obj;
-    uint64_t unk08;
-};
-
-struct BSTArray_NiPointer_BSGeometry {
-    NiPointer_BSGeometry* pBuffer;
-    uint64_t cap;
-    uint32_t iSize;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Clear(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void BSTArray_NiPointer_BSGeometry::BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    NiPointer_BSGeometry* p = pBuffer;
-    if (p) {
-        if (iSize) {
-            size_t i = iSize;
-            do {
-                if (p->m_pObject) {
-                    p->m_pObject->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (abFreeMemory) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140aec090  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_DestructItems()
-{
-}
+namespace Interface3D { class Renderer; }
+template void BSTArray<Interface3D::Renderer*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140aec0a0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_Interface3D {
@@ -5368,80 +5238,15 @@ void BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator>::Destru
 
 // @f4 0x140aec120  bscore/BSTArray.inl:1452
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
-class CountedSlotObject {
-public:
-    virtual ~CountedSlotObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
-
-// src: reasoned name. A slot holding a counted reference; destroying it releases the reference.
-struct CountedSlot {
-    ~CountedSlot()
-    {
-        CountedSlotObject* held = m_pObject;
-        if (held && _InterlockedDecrement(&held->m_uiRefCount) == 0) {
-            held->DeleteThis();
-        }
-    }
-
-    CountedSlotObject* m_pObject;  // 00
-};
-
-// src: reasoned name. An array of counted references whose block is at +0.
-struct CountedSlotArray {
-    CountedSlot* pBuffer;  // 00
-};
-
-// src: reasoned name (one instance of a BSTArray template: destroys count items from the index on, each one
-// releasing its reference).
-void BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_DestructItems(CountedSlotArray* array, uint32_t aiStartIndex, uint32_t aiCount)
-{
-    CountedSlot* ploc = array->pBuffer + aiStartIndex;
-    if (aiCount) {
-        uint64_t i = aiCount;
-        do {
-            ploc->~CountedSlot();
-            ++ploc;
-        } while (--i);
-    }
-}
+template void BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140aec1f0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_MoveItems {
-struct Interface3D_Renderer;  // Interface3D::Renderer
-
-// BSTArray<Interface3D::Renderer*, BSTArrayHeapAllocator>
-struct Interface3D_RendererPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void Interface3D_RendererPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(Interface3D_Renderer*));
-}
-}   // namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_MoveItems
+namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_MoveItems { class Renderer; }   // Interface3D::Renderer
+template void BSTArray<ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_MoveItems::Renderer*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140aec350  bscore/BSTArray.inl:1040
-void BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+namespace Interface3D { class Renderer; }
+template void BSTArray<Interface3D::Renderer*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140aec4b0  bsgraphics/win32/BSGraphicsRenderer.inl:919
 namespace ns_BSGraphics_Renderer_SetTexture_Interface3DRenderer {

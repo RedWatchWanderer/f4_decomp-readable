@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSFootstepSet in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <stdint.h>
@@ -14,6 +15,7 @@
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
 #include "types/BGSFootstepSet.h"
+#include "BSTArray.inl"
 
 // @f4 0x1404aa6d0  shared/tesforms/gameplay/BGSFootstepSet.cpp:25
 namespace ns_BGSFootstepSet_ctor {
@@ -647,64 +649,13 @@ void* BGSFootstepSet_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BGSFootstepSet_scalar_deleting_dtor
 
 // @f4 0x1404ab520  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_Add {
-struct BGSFootstep;  // BGSFootstep
-
-// BSTArray<BGSFootstep*, BSTArrayHeapAllocator>
-struct BGSFootstepPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BGSFootstep_BSTArrayHeapAllocator_Add(BGSFootstep* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BGSFootstepPtrArray::BSTArray_BGSFootstep_BSTArrayHeapAllocator_Add(BGSFootstep* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BGSFootstep*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BGSFootstep**>(data)[iindex]) BGSFootstep*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BGSFootstep*, BSTArrayHeapAllocator>::Add(BGSFootstep* const&);
 
 // @f4 0x1404ab580  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSFootstep;  // BGSFootstep
-
-// BSTArray<BGSFootstep*, BSTArrayHeapAllocator>
-struct BGSFootstepPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSFootstepPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSFootstep*));
-}
-}   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSFootstep*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1404ab5c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_Clear {
-struct BGSFootstep;  // BGSFootstep
-
-// BSTArray<BGSFootstep*, BSTArrayHeapAllocator>
-struct BGSFootstepPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSFootstepPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSFootstep*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1404ab5f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSFootstepSet_115_Create {
@@ -806,33 +757,10 @@ OBJECT_TYPE GetBGSFootstepSetFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_GetObjectType
 
 // @f4 0x1404ab6a0  bscore/BSTArray.inl:1486
-extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_BGSFootstep_BSTArrayHeapAllocator_InitialReserve(void* self, uint32_t index)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, index, 8);
-}
+template bool BSTArray<BGSFootstep*, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1404ab6f0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BGSFootstep_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BGSFootstep_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<BGSFootstep*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1429cfcd0  shared/tesforms/gameplay/BGSFootstepSet.cpp:20
 extern void* sFootstepSetFactory;

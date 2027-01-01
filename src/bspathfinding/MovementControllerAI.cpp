@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementControllerAI in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -28,6 +29,8 @@
 #include "enums/BSContainer.h"
 #include "types/MovementArbiter.h"
 #include "types/MovementPathManagerUpdateData.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 
 // @f4 0x1424ec510  bspathfinding/MovementControllerAI.cpp:185
 namespace ns_MovementControllerAI_dtor {
@@ -3415,37 +3418,8 @@ void* VelocityObstacle_ObstaclePolygon_scalar_deleting_dtor(void* thisPtr, int a
 }   // namespace ns_VelocityObstacle_ObstaclePolygon_scalar_deleting_dtor
 
 // @f4 0x1424f1ea0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_Add {
 // BSTTuple<uint,uint>
-struct BSTTuple_unsigned_int_unsigned_int {
-    BSTTuple_unsigned_int_unsigned_int(const BSTTuple_unsigned_int_unsigned_int& other)
-    {
-        First = other.First;
-        Second = other.Second;
-    }
-
-    uint32_t First;
-    uint32_t Second;
-};
-class ScrapHeap;
-
-// BSTArray<BSTTuple<uint,uint>, BSScrapArrayAllocator>
-struct BSTTupleUintUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTuple_unsigned_int_unsigned_int& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleUintUintArrayScrap::Add(const BSTTuple_unsigned_int_unsigned_int& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple_unsigned_int_unsigned_int));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTTuple_unsigned_int_unsigned_int*>(data)[iindex]) BSTTuple_unsigned_int_unsigned_int(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<BSTTuple<unsigned int,unsigned int>, BSScrapArrayAllocator>::Add(const BSTTuple<unsigned int,unsigned int>&);
 
 // @f4 0x1424f1f10  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_MovementControllerAI_ActiveAgentSmartPtr {
@@ -3558,23 +3532,7 @@ uint32_t TaggedPointerList::BSTArray_Add_ActiveArbiterSmartPtr(const ActiveArbit
 }   // namespace ns_BSTArray_Add_MovementControllerAI_ActiveArbiterSmartPtr
 
 // @f4 0x1424f2030  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_char_uint {
-struct BSTTupleCharUint;  // BSTTuple<char*,uint>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<char*,uint>, BSScrapArrayAllocator>
-struct BSTTupleCharUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleCharUintArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<char*,uint>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_char_uint
+template unsigned int BSTArray<BSTTuple<char const*,unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1424f2070  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_IMovementInterface {
@@ -3699,32 +3657,7 @@ void BSTSmallArrayHeapAllocator_176_Allocate(void* apArg1, void* auiMinNewSize, 
 int ArrayIndexMapping(int auiIndex) { return auiIndex; }
 
 // @f4 0x1424f21a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_Clear {
-struct ScratchHeap;
-
-struct ScratchArray
-{
-    ScratchHeap* heap;
-    void* entries;
-    uint32_t capacity;
-    uint32_t allocationFlags;
-    uint32_t count;
-
-    void BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_Clear(bool releaseStorage);
-};
-
-void BSScrapArrayAllocator_Deallocate(ScratchArray* array);
-
-void ScratchArray::BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (entries)
-    {
-        if (abFreeMemory)
-            BSScrapArrayAllocator_Deallocate(this);
-        count = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTTuple<char const*,unsigned int>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1424f21d0  bscore/BSTArray.inl:1188
 extern "C" {
@@ -4162,9 +4095,7 @@ void BSTSmallArrayHeapAllocator_176_Deallocate(void)
 
 // @f4 0x1424f2760  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_DestructItems()
-{
-}
+template void BSTArray<BSTTuple<char const*,unsigned int>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1424f2770  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_IMovementInterface {
@@ -4323,25 +4254,7 @@ void BSTArray<MovementControllerAI::ActiveArbiterSmartPtr, BSTSmallArrayHeapAllo
 }   // namespace ns_BSTArray_DestructItems_ActiveArbiterSmartPtr
 
 // @f4 0x1424f28d0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
-}   // namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<BSTTuple<char const*,unsigned int>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1424f2910  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_MovementArbiter {
@@ -4475,19 +4388,7 @@ uint32_t MovementControllerAI_KillArbiter(ActiveArbiterSmartPtr* arArbiter)
 }   // namespace ns_MovementControllerAI_KillArbiter
 
 // @f4 0x1424f2a20  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_MoveItems {
-struct Array
-{
-	BSTArrayHeapAllocator kAlloc;
-	BSTArrayBase kBase;
-};
-
-void BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_MoveItems(char* apThis, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-	Array* pArray = reinterpret_cast<Array*>(apThis + 8);
-	pArray->kBase.MoveItems(pArray->kAlloc.data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
-}
-}   // namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_MoveItems
+template void BSTArray<BSTTuple<char const*,unsigned int>, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1424f2a50  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_IMovementInterface {
@@ -4651,15 +4552,7 @@ void ArrayStorage::BSTArray_Remove_IMovementInterface(unsigned int aiIndex, unsi
 }   // namespace ns_BSTArray_Remove_IMovementInterface
 
 // @f4 0x1424f2e20  bscore/BSTArray.inl:1146
-void BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_RemoveFast(void* self, uint32_t index, uint32_t count)
-{
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
-    uint32_t tail = base->size - index - count;
-    uint32_t moveCount = (tail < count) ? tail : count;
-    base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, base->size - moveCount, moveCount, 0x10);
-    base->size -= count;
-}
+template void BSTArray<BSTTuple<char const*,unsigned int>, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1424f2e80  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_ActiveAgentSmartPtr {
@@ -4885,24 +4778,7 @@ void BSTObjectArena::BSTObjectArena_RemoveHeadPage_ObstaclePolygon(uint8_t abFre
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_ObstaclePolygon
 
 // @f4 0x1424f3140  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_BSTTuple_BSScrapArrayAllocator {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_BSTTuple_BSScrapArrayAllocator(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSTTuple_BSScrapArrayAllocator(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_SetAllocSize_BSTTuple_BSScrapArrayAllocator
+template bool BSTArray<BSTTuple<unsigned int,unsigned int>, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1424f3200  bspathfinding/MovementControllerAI.cpp:621
 namespace ns_TupleFirstIndexMapping {

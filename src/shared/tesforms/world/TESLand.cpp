@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESLand in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
@@ -76,6 +77,7 @@
 #include "types/INTERIOR_DATA.h"
 #include "types/NavMeshArray.h"
 #include "layout/TESObjectLAND.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -4780,185 +4782,29 @@ void* hknpBSMaterialProperties_scalar_deleting_dtor(hkReferencedObject* self, un
 }   // namespace ns_hknpBSMaterialProperties_scalar_deleting_dtor
 
 // @f4 0x1403aa340  bscore/BSTArray.inl:602
-namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_Add_TESLand {
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    uint64_t* pBuffer;
-    uint32_t uiAllocSize;
-};
-struct ScrapArray : BSScrapArrayAllocator, BSTArrayBase {
-};
-static inline uint32_t doAdd(ScrapArray* self, uint32_t cap, uint32_t itemSize) {
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(self);
-    return self->AddUninitialized(functor, cap, itemSize);
-}
-uint32_t ScrapArrayPushBack(ScrapArray* self, uint64_t* amValue) {
-    uint32_t iindex = doAdd(self, self->uiAllocSize, 8);
-    uint64_t* dest = self->pBuffer + iindex;
-    if (dest) *dest = *amValue;
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_Add_TESLand
+template unsigned int BSTArray<BGSTextureSet*, BSScrapArrayAllocator>::Add(BGSTextureSet*&&);
 
 // @f4 0x1403aa3a0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_Add_TESLand_2 {
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_BGSTextureSet_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_Add_TESLand_2
+template unsigned int BSTArray<BGSTextureSet*, BSScrapArrayAllocator>::Add(BGSTextureSet* const&);
 
 // @f4 0x1403aa400  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_Add {
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_TESGrass_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<TESGrass*, BSScrapArrayAllocator>::Add(TESGrass* const&);
 
 // @f4 0x1403aa460  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_AddUninitialized {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_BGSTextureSet_BSScrapArrayAllocator_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_BGSTextureSet_BSScrapArrayAllocator_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BGSTextureSet*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1403aa4a0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_AddUninitialized {
-struct TESGrass;  // TESGrass
-class ScrapHeap;
-
-// BSTArray<TESGrass*, BSScrapArrayAllocator>
-struct TESGrassPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESGrassPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESGrass*));
-}
-}   // namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<TESGrass*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1403aa4e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BGSTextureSet_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BGSTextureSet_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_Clear
+template void BSTArray<BGSTextureSet*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1403aa510  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_TESGrass_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_TESGrass_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_Clear
+template void BSTArray<TESGrass*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1403aa540  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Clear {
-
-
 // An array of counted Havok pointers.
-struct HavokPointerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Clear(bool deallocate) throw();
-};
-
-// Lets go of every object in the array and empties it, giving the memory back when asked to.
-void HavokPointerArray::BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Clear(bool abFreeMemory) throw()
-{
-    if (data) {
-        hkRefPtr<hkReferencedObject>* items = static_cast<hkRefPtr<hkReferencedObject>*>(data);
-        uint32_t count = size;
-        for (uint32_t i = 0; i < count; ++i) {
-            items[i] = hkRefPtr<hkReferencedObject>();
-        }
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Clear
+template void BSTArray<hkRefPtr<hknpShape const>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1403aa5f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectLAND_75_Create {
@@ -4988,22 +4834,7 @@ TESObjectLAND* LandFormFactory::ConcreteFormFactory_TESObjectLAND_75_Create()
 }   // namespace ns_ConcreteFormFactory_TESObjectLAND_75_Create
 
 // @f4 0x1403aa660  bscore/BSTArray.inl:1452
-
-// An hkArray of hkRefPtr<T>: only its data pointer is used here.  src: reasoned
-struct hkRefPtrArray {
-    hkReferencedObject** pBuffer;
-};
-
-// src: reasoned name (drops the references of count pointers from start and clears them)
-void ClearReferences(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned int aiCount)
-{
-    hkReferencedObject** pointers = array->pBuffer + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; i++) {
-        if (pointers[i])
-            pointers[i]->removeReference();
-        pointers[i] = 0;
-    }
-}
+template void BSTArray<hkRefPtr<hknpShape const>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1403aa760  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESObjectLAND_75_GetFormID {

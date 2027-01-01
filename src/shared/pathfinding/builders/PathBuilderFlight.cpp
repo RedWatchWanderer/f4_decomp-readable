@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/builders/PathBuilderFlight in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -36,6 +37,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTList_ActionPathData.h"
+#include "BSTArray.inl"
 
 // @f4 0x14079b400  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathBuilderFlight_lambda_3917b636_operator_call {
@@ -1445,26 +1447,7 @@ void* BSPathingNode_scalar_deleting_dtor(void* self, unsigned int flags)
 }   // namespace ns_BSPathingNode_scalar_deleting_dtor
 
 // @f4 0x1407a3680  bscore/BSTArray.inl:602
-namespace ns_BSTArray_float_BSScrapArrayAllocator_Add_PathBuilderFlight {
-// The same machine code as BSTArray<uint,BSScrapArrayAllocator>::Add(uint&&) (0x140126580); the declarations below are named after that copy's types.
-
-class ScrapHeap;
-
-// BSTArray<uint, BSScrapArrayAllocator>
-struct UintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t BSTArray_float_BSScrapArrayAllocator_Add_PathBuilderFlight(uint32_t&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t UintArrayScrap::BSTArray_float_BSScrapArrayAllocator_Add_PathBuilderFlight(uint32_t&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(uint32_t));
-    new (&static_cast<uint32_t*>(data)[iindex]) uint32_t(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_float_BSScrapArrayAllocator_Add_PathBuilderFlight
+template unsigned int BSTArray<float, BSScrapArrayAllocator>::Add(float&&);
 
 // @f4 0x1407a36e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_Add {
@@ -1535,41 +1518,15 @@ bool BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_AddBack(BSTL
 }   // namespace ns_BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_AddBack
 
 // @f4 0x1407a37f0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_float_BSScrapArrayAllocator_AddUninitialized {
-class ScrapHeap;
-
-// BSTArray<float, BSScrapArrayAllocator>
-struct FloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t FloatArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(float) */);
-}
-}   // namespace ns_BSTArray_float_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<float, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1407a3830  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PathBuilderFlight {
-struct PathBuilderFlight_ActionInfo;  // PathBuilderFlight::ActionInfo
-class ScrapHeap;
-
-// BSTArray<PathBuilderFlight::ActionInfo, BSScrapArrayAllocator>
-struct PathBuilderFlight_ActionInfoArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ActionInfo {
+    uint64_t f[6];   // size 0x30
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t PathBuilderFlight_ActionInfoArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 48  /* sizeof(PathBuilderFlight::ActionInfo) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_PathBuilderFlight
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_PathBuilderFlight::ActionInfo, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1407a3870  bscore/bsscraplist.h:51
 namespace ns_BSTListScrapAllocator_PathBuilderFlight_ActionPathData_Allocate {
@@ -1596,29 +1553,11 @@ void* BSTListScrapAllocator_PathBuilderFlight_ActionPathData_Allocate()
 
 // @f4 0x1407a3e20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct ActionInfo {
+    uint64_t f[6];   // size 0x30
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_Clear::ActionInfo, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1407a3e50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Clear {
@@ -1907,62 +1846,17 @@ void BSPathingNodeArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 
 // @f4 0x1407a42d0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_PathBuilderFlight {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_PathBuilderFlight(uint32_t count);
+struct ActionInfo {
+    uint64_t f[6];   // size 0x30
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_PathBuilderFlight(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 48);
-}
 }   // namespace ns_BSTArray_InitialReserve_PathBuilderFlight
+template bool BSTArray<ns_BSTArray_InitialReserve_PathBuilderFlight::ActionInfo, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1407a4310  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_NiPoint3_BSScrapArrayAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_NiPoint3_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 12);
-}
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<NiPoint3, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1407a4350  bscore/BSTArray.inl:1495
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_InitialSetup {
-extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED resets the count and reserves at least the new count before restoring it on success.
-void ResetAndReserveScrapArrayForCByteEntries(uint8_t* fields, uint32_t aiReserveSize, uint32_t aiInitialSize) {
-    uint32_t capacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
-    entries->size = 0;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, fields};
-    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0xc) && aiInitialSize) {
-        entries->size = aiInitialSize;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_InitialSetup
+template bool BSTArray<NiPoint3, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x1407a43d0  bscore/bstlist.inl:622
 namespace ns_BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Insert {
@@ -2114,22 +2008,11 @@ void BSPathingSolution::BSPathingSolution_PresizeVirtualPathingNodes(uint32_t au
 
 // @f4 0x1407a46d0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSPathingNode_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct BSPathingNode {
+    uint64_t f[9];   // size 0x48
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSPathingNode_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 72);
-}
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_SetAllocSize::BSPathingNode, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1407a4710  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSVirtualPathingNode {

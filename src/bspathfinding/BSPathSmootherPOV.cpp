@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathSmootherPOV in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -47,6 +48,7 @@
 #include "layout/AStarSearch_BSPathSmootherPOVNode.h"
 #include "layout/BSPathSmootherPOVNode.h"
 #include "layout/BSPrecisionTimer.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -4043,30 +4045,7 @@ bool AStarSearch_CheckSearchTimer_BSPathSmootherPOVNode(layout::AStarSearch_BSPa
 }
 
 // @f4 0x1424d4e60  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_Clear
+template void BSTArray<BSPathSmootherPOV*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1424d4e90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSPathSmootherPOVNode {
@@ -4116,108 +4095,16 @@ void BSTArray::BSTArray_Clear_BSPathSmootherPOVNode(bool abFreeMemory)
 }   // namespace ns_BSTArray_Clear_BSPathSmootherPOVNode
 
 // @f4 0x1424d4ed0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSNavmesh_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSNavmesh_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSNavmesh_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSNavmesh_BSScrapArrayAllocator_Clear
+template void BSTArray<BSNavmesh*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1424d4f00  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_AngleSinCosArc_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_AngleSinCosArc_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_Clear
+template void BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1424d4f30  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Clear
+template void BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1424d4f60  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Clear
+template void BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1424d4f90  bscore/BSTArray.inl:1188
 struct BufferHolder
@@ -4635,17 +4522,7 @@ void AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOV(char* object, void* aiKe
 }   // namespace ns_AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOV
 
 // @f4 0x1424d5860  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_MoveItems {
-struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// Moves `count` 0x14-byte items of the array at +0x8 from index `source` to index `target`.
-void BSTArray_AngleSinCosArc_BSScrapArrayAllocator_MoveItems(char* object, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    Array* array = reinterpret_cast<Array*>(object + 8);
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, 0x14);
-}
-}   // namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_MoveItems
+template void BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1424d5890  bscore/bstbtree.h:952
 namespace ns_BSTBTreePolicy_MoveToNode_BSPathSmootherPOVNode {
@@ -5014,29 +4891,7 @@ bool BSPathSmootherPOV_QVert(const BSPathSmootherPOV* value)
 }
 
 // @f4 0x1424d5ba0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_RemoveFast {
-class BSTArray_AngleSinCosArc_BSScrapArrayAllocator
-{
-public:
-	void BSTArray_AngleSinCosArc_BSScrapArrayAllocator_RemoveFast(uint32_t index, uint32_t count);
-
-	char pad00[0x8];
-	void* pBuffer;                 // 0x08
-	char pad10[0x18 - 0x10];
-	BSTArrayBase base;          // 0x18
-};
-
-void BSTArray_AngleSinCosArc_BSScrapArrayAllocator::BSTArray_AngleSinCosArc_BSScrapArrayAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
-{
-	uint32_t moved = aiHowMany;
-	uint32_t tail = base.size - aiIndex - aiHowMany;
-	if (tail < moved)
-		moved = tail;
-	uint32_t newEnd = base.size - moved;
-	base.MoveItems(pBuffer, aiIndex, newEnd, moved, 0x14);
-	base.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_RemoveFast
+template void BSTArray<AngleSinCosArc, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1424d5c00  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BSPathSmootherPOVNode {

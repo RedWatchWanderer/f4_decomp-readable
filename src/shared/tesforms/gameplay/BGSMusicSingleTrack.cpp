@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSMusicSingleTrack in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -20,6 +21,7 @@
 #include "Setting.h"
 #include "BSSoundHandle.h"
 #include "enums/BSCRC32.h"
+#include "BSTArray.inl"
 
 // @f4 0x1404b8df0  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:98
 extern int uiSingleClassKey;
@@ -1124,39 +1126,10 @@ int BGSMusicSingleTrack_GetType()
 }
 
 // @f4 0x1404b9f80  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_float_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_float_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_float_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 4);
-}
-}   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<float, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1404b9fc0  bscore/BSTArray.inl:1495
-extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED resets the count and reserves at least the new count before restoring it on success.
-void ResetAndReserveHeapArrayFor4ByteEntries(uint8_t* fields, uint32_t minimum, uint32_t count) {
-    uint32_t capacity = minimum > count ? minimum : count;
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    entries->size = 0;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, fields};
-    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0x4) && count) {
-        entries->size = count;
-    }
-}
+template bool BSTArray<float, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x1429d01d0  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:47
 namespace ns_init_fMusicDuckingSeconds {

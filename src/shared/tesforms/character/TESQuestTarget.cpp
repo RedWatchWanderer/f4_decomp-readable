@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESQuestTarget in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -30,6 +31,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "NiPointer.h"
+#include "BSTArray.inl"
 
 // @f4 0x1405fabe0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESQuestTarget_lambda_3917b636_operator_call {
@@ -1444,41 +1446,12 @@ void* TESQuestTarget_REF_DATA_scalar_deleting_dtor(REF_DATA* apArg1, int apArg2)
 }   // namespace ns_TESQuestTarget_REF_DATA_scalar_deleting_dtor
 
 // @f4 0x1405fcc30  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_Clear {
-struct TESQuestTarget_REF_DATA;  // TESQuestTarget::REF_DATA
-
-// BSTArray<TESQuestTarget::REF_DATA*, BSTArrayHeapAllocator>
-struct TESQuestTarget_REF_DATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESQuestTarget_REF_DATAPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_Clear { struct REF_DATA; }   // TESQuestTarget::REF_DATA
+template void BSTArray<ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_Clear::REF_DATA*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405fcc90  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_MoveItems {
-struct TESQuestTarget_REF_DATA;  // TESQuestTarget::REF_DATA
-
-// BSTArray<TESQuestTarget::REF_DATA*, BSTArrayHeapAllocator>
-struct TESQuestTarget_REF_DATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void TESQuestTarget_REF_DATAPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESQuestTarget_REF_DATA*));
-}
-}   // namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_MoveItems
+namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_MoveItems { struct REF_DATA; }   // TESQuestTarget::REF_DATA
+template void BSTArray<ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_MoveItems::REF_DATA*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1405fcd10  bscore/BSTArray.inl:1040
 void BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)

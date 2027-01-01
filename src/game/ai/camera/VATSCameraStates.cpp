@@ -1,4 +1,5 @@
 // Functions of game/ai/camera/VATSCameraStates in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -27,6 +28,7 @@
 #include "types/PlayerCamera.h"
 #include "NiPoint2.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x14083e400  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATSCameraStates_lambda_3917b636_operator_call {
@@ -1828,20 +1830,8 @@ StationaryCameraState* VATSCamera_StationaryCameraState_scalar_deleting_dtor(Sta
 }   // namespace ns_VATSCamera_StationaryCameraState_scalar_deleting_dtor
 
 // @f4 0x1408408a0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_AddUninitialized {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_AddUninitialized(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_AddUninitialized
+namespace ns_BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_AddUninitialized { class ModifierBase; }   // VATSCamera::ModifierBase
+template unsigned int BSTArray<ns_BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_AddUninitialized::ModifierBase*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1408408e0  game/ai/camera/VATSCameraStates.h:124
 namespace ns_VATSCamera_Modifier_Call_ModFuncEulerAngleSpring {
@@ -1993,44 +1983,12 @@ namespace VATSCamera
 }   // namespace ns_VATSCamera_Modifier_Call_ModFuncStateCopy
 
 // @f4 0x140840a00  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_Clear {
-struct VATSCamera_ModifierBase;  // VATSCamera::ModifierBase
-
-// BSTArray<VATSCamera::ModifierBase*, BSTArrayHeapAllocator>
-struct VATSCamera_ModifierBasePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void VATSCamera_ModifierBasePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_Clear { class ModifierBase; }   // VATSCamera::ModifierBase
+template void BSTArray<ns_BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_Clear::ModifierBase*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140840a60  bscore/BSTArray.inl:451
-namespace ns_BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_SetAllocSize
+namespace ns_BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_SetAllocSize { class ModifierBase; }   // VATSCamera::ModifierBase
+template bool BSTArray<ns_BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_SetAllocSize::ModifierBase*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142a6f720  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];

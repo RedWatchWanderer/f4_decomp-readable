@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorMisc in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -62,6 +63,7 @@
 #include "layout/CombatNavmeshSearch.h"
 #include "layout/CombatPathBuilder.h"
 #include "layout/CombatPathingGoalPolicyReturnToCombatArea.h"
+#include "BSTArray.inl"
 
 // @f4 0x14117c390  game/ai/combat/CombatBehaviorTreeNode.inl:25
 // src: RTTI (?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFlankDistant)
@@ -223,17 +225,8 @@ void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyReturnT
 }   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyReturnToCombatArea
 
 // @f4 0x14117c4d0  bscore/BSTArray.inl:481
-
 // src: reasoned layout from this function: an array (its data first)
-struct IndexedEntryArray {
-    CombatUnreachableTarget* pBuffer;   // 00
-};
-
-// src: the function's name is not known. Returns the address of the element at the index.
-CombatUnreachableTarget* BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_GetAt(IndexedEntryArray* array, uint32_t index)
-{
-    return &array->pBuffer[index];
-}
+template const CombatUnreachableTarget& BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x14117c4e0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_Actor_AITimeStamp {

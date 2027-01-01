@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDActiveEffectsModel in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -24,6 +25,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSEventNotifyControl.h"
 #include "types/HUDInventoryChangeMessageEvent.h"
+#include "BSTArray.inl"
 
 struct EndLoadGameEvent;
 
@@ -2015,59 +2017,16 @@ PlayerActiveEffectData* PlayerActiveEffectData_scalar_deleting_dtor(PlayerActive
 }   // namespace ns_PlayerActiveEffectData_scalar_deleting_dtor
 
 // @f4 0x140a0c230  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<EndLoadGameEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<EndLoadGameEvent>* const&);
 
 // @f4 0x140a0c290  bscore/BSTArray.inl:584
 namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
+struct ActiveEffectIcon {
+    uint64_t f[1];   // size 0x8
 };
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_Add::ActiveEffectIcon, BSScrapArrayAllocator>::Add(const ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_Add::ActiveEffectIcon&);
 
 // @f4 0x140a0c2f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add {
@@ -2134,36 +2093,15 @@ uint32_t EntryArray::BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_
 }   // namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add
 
 // @f4 0x140a0c390  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_EndLoadGameEvent {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_EndLoadGameEvent(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_EndLoadGameEvent
+template unsigned int BSTArray<BSTEventSink<EndLoadGameEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a0c3d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_AddUninitialized {
-// A BSTArray of pointer-sized items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapPointerArray : public BSScrapArrayAllocator, public BSTArrayBase {
+struct ActiveEffectIcon {
+    uint64_t f[1];   // size 0x8
 };
-
-// src: reasoned name (BSScrapArray<T*>::AddUninitialized, one instance of the template). Makes room for one more
-// item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_AddUninitialized(ScrapPointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
 }   // namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_AddUninitialized::ActiveEffectIcon, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140a0c410  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PlayerActiveEffectData {
@@ -2282,25 +2220,7 @@ void BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent(BSTValueEve
 }   // namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent
 
 // @f4 0x140a0c540  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkEndLoadGameEvent;  // BSTEventSink<EndLoadGameEvent>
-
-// BSTArray<BSTEventSink<EndLoadGameEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkEndLoadGameEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkEndLoadGameEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<EndLoadGameEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a0c570  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Clear {
@@ -2580,18 +2500,7 @@ void BSTGlobalEvent_EventSourceEndLoadGameEventSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EndLoadGameEvent
 
 // @f4 0x140a0c7f0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_MoveItems {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
-// destIndex inside the block.
-void BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_MoveItems(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTEventSink<EndLoadGameEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a0c820  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_PlayerActiveEffectData {
@@ -3128,21 +3037,7 @@ EffectIterator EffectArray::RemoveAt(EffectIterator aWhere)
 }   // namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_RemoveAt
 
 // @f4 0x140a0d200  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_RemoveFast
+template void BSTArray<BSTEventSink<EndLoadGameEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a0d260  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_BSTArrayIterator {

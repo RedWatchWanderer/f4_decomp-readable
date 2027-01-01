@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/BGSDebris in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stdint.h>
@@ -22,6 +23,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BGSDebris.h"
 #include "enums/OBJECT_TYPE.h"
+#include "BSTArray.inl"
 
 // @f4 0x1402eaba0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDebris_lambda_3917b636_operator_call {
@@ -1493,24 +1495,11 @@ void BSSimpleList_BGSDebrisData_AddHead(ValueChainNode* head, void** item, Value
 
 // @f4 0x1402ec420  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_Clear {
-struct BSResource_ID;  // BSResource::ID
-
-// BSTArray<BSResource::ID, BSTArrayHeapAllocator>
-struct BSResource_IDArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct ID {
+    uint32_t f[3];   // size 0xc
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSResource_IDArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_Clear::ID, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1402ec450  shared/formcomponents/BGSPreloadable.h:60
 // Does nothing (an empty override or callback).

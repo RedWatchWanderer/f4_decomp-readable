@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/BSSkinInstance in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -36,6 +37,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x141bb25f0  gamebryo/corelibs/nimain/BSSkinInstance.cpp:59
 namespace ns_BSSkin_BoneData_LoadBinary {
@@ -2997,44 +2999,10 @@ void* BSSkin_Instance_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSSkin_Instance_scalar_deleting_dtor
 
 // @f4 0x141bb4e50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Clear_BSSkinInstance {
-// BSTArray<T*, BSTArrayHeapAllocator> with a plain-pointer element: the allocator block, a spare word,
-// then the element count.  src: modding community (array layout)
-struct BSTArrayOfObjectPointers : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Empties the array; the elements are plain pointers, so only the block may need freeing.
-void BSTArray_NiAVObject_BSTArrayHeapAllocator_Clear(BSTArrayOfObjectPointers* self, bool abFreeMemory)
-{
-    if (self->data != nullptr) {
-        if (abFreeMemory) {
-            self->Deallocate();
-        }
-        self->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Clear_BSSkinInstance
+template void BSTArray<NiAVObject const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141bb4e80  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_Clear {
-struct NiTransform;  // NiTransform
-
-// BSTArray<NiTransform*, BSTArrayHeapAllocator>
-struct NiTransformPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiTransformPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiTransform const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141bb4eb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSSkin {
@@ -3106,20 +3074,12 @@ void BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocato
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSSkin
 
 // @f4 0x141bb4f60  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_DestructItems_BSSkinInstance {
 // Does nothing (an empty override or callback).
-void BSTArray_NiAVObject_BSTArrayHeapAllocator_DestructItems_BSSkinInstance()
-{
-}
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_DestructItems_BSSkinInstance
+template void BSTArray<NiAVObject const*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x141bb4f70  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_NiTransform_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<NiTransform const*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x141bb4f80  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSSkin {
@@ -3316,39 +3276,7 @@ bool BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(PointerArr
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance
 
 // @f4 0x141bb51a0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray_141bb51a0 {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(PointerArray_141bb51a0* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<NiTransform const*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x141bb5230  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BSSkin {

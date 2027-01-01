@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -37,6 +38,7 @@
 #include "enums/BSContainer.h"
 #include "types/BSPathingDoor.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
+#include "BSTArray.inl"
 
 // @f4 0x140513be0  shared/tesforms/world/TESObjectREFR.h:1015
 namespace ns_TESScriptFunctions_lambda_79ff84d7_operator_call {
@@ -2572,30 +2574,8 @@ void* GraphVarTypeQuery_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_GraphVarTypeQuery_scalar_deleting_dtor
 
 // @f4 0x140516940  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BGSHeadPart_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BGSHeadPart_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_Clear
+class BGSHeadPart;
+template void BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140516970  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear {
@@ -2627,56 +2607,11 @@ extern "C" void BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear(BSTArr
 }   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear
 
 // @f4 0x1405169b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESNPC_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_TESNPC_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_TESNPC_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESNPC_BSScrapArrayAllocator_Clear
+template void BSTArray<TESNPC*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1405169e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Clear_TESScriptFunctions {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Clear_TESScriptFunctions(bool enable);
-};
-
-void NiCamera::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Clear_TESScriptFunctions(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Clear_TESScriptFunctions
+class BSNavmeshInfo;
+template void BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140516a10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTSmartPointer_BSPathingDoor {
@@ -2851,16 +2786,7 @@ NamedEntry* NamedEntryOwner::SettingCollectionList_Setting_GetPtr(const char* ap
 }
 
 // @f4 0x140516e20  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_InitialReserve {
-extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_TESForm_BSTArrayHeapAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<TESForm*, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140516f50  shared/ai/ActorValue.h:222
 namespace ns_ActorValue_QIGNORE_CRIPPLED_LIMBS {

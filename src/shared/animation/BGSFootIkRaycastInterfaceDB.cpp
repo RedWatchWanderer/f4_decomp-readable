@@ -1,4 +1,5 @@
 // Functions of shared/animation/BGSFootIkRaycastInterfaceDB in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -44,6 +45,7 @@
 #include "types/hknpCollisionQueryType.h"
 #include "layout/BSTSmartPointer_BSAnimationGraphManager.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
+#include "BSTArray.inl"
 
 // @f4 0x140807640  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSFootIkRaycastInterfaceDB_lambda_3917b636_operator_call {
@@ -3131,35 +3133,7 @@ void BSTScatterTableHeapAllocator_Allocate_hkbCharacter(uint64_t self,uint32_t a
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hkbCharacter
 
 // @f4 0x14080a280  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_Clear {
-struct BSTArray_CachedRaycastData { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
-
-typedef void (*Callback2V)(uint64_t, uint64_t);
-extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
-
-void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_Clear(BSTArray_CachedRaycastData* self,char abFreeMemory)
-{
-  uint64_t *value1;
-  uint64_t value2;
-
-  value1 = (uint64_t *)self->pBuffer;
-  if (value1 != (uint64_t *)0x0) {
-    if (self->iSize != 0) {
-      value2 = (uint64_t)self->iSize;
-      do {
-        ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
-        value1 = value1 + 5;
-        value2 = value2 - 1;
-      } while (value2 != 0);
-    }
-    if (abFreeMemory != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    }
-    self->iSize = 0;
-  }
-  return;
-}
-}   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_Clear
+template void BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14080a2f0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems {
@@ -3234,30 +3208,7 @@ void BSTScatterTableHeapAllocator_Deallocate_hkbCharacter(void* apArg1, void* ap
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkbCharacter
 
 // @f4 0x14080a3d0  bscore/BSTArray.inl:1452
-struct Element
-{
-    virtual void unk00(int flags) = 0;
-
-    uint64_t unk08;
-    uint64_t pWorld;
-    uint64_t unk18;
-    uint64_t unk20;
-};
-
-struct Owner
-{
-    Element* pBuffer;
-};
-
-void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
-{
-    Element* ploc = &owner->pBuffer[aiStartIndex];
-    for (uint32_t i = 0; i < aiCount; ++i)
-    {
-        ploc->unk00(0);
-        ++ploc;
-    }
-}
+template void BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14080a410  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_hkbCharacter {
@@ -3983,79 +3934,8 @@ void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hk
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2
 
 // @f4 0x14080ac10  bscore/BSTArray.inl:380
-namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize {
 // src: PC_PDB_2019 0x14080ac10
-
-
-// The engine's dynamic array: the heap block of BSTArrayHeapAllocator, the element count of BSTArrayBase.
-template <class T, class Allocator>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t aiNewSize);
-
-private:
-    void ConstructDefaultItems(uint32_t aiStart, uint32_t aiCount);
-    void DestructItems(uint32_t aiStart, uint32_t aiCount);
-};
-
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t aiCount, uint32_t aiItemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t aiMinCount, uint32_t aiFrontCount,
-                   uint32_t aiShiftCount, uint32_t aiBackCount, uint32_t aiItemSize);
-
-// src: PC_PDB_2019 0x14080ac10
-template <class T, class Allocator>
-bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0)
-    {
-        if (data)
-        {
-            if (size)
-            {
-                T* pItem = static_cast<T*>(data);
-                size_t uiCount = size;
-                do
-                {
-                    pItem->~T();
-                    ++pItem;
-                } while (--uiCount);
-            }
-            size = 0;
-        }
-    }
-    else if (aiNewSize == size)
-    {
-        bres = true;
-    }
-    else
-    {
-        if (aiNewSize > capacity)
-        {
-            if (capacity == 0)
-                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
-            else
-                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
-            if (bres)
-                ConstructDefaultItems(size, aiNewSize - size);
-        }
-        else if (aiNewSize < size)
-        {
-            DestructItems(aiNewSize, size - aiNewSize);
-        }
-        else
-        {
-            ConstructDefaultItems(size, aiNewSize - size);
-        }
-    }
-    if (bres)
-        size = aiNewSize;
-    return bres;
-}
-
-template bool BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize);
-}   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x14080ad50  shared/animation/BGSFootIkRaycastInterfaceDB.cpp:292
 namespace ns_hknpBSFootIKCollector_addHit {

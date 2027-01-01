@@ -35,6 +35,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/CombatBehaviorResetResource.h"
 #include "layout/NiPointer_CombatBehaviorResource.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 
 // @f4 0x1410c5770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorResource_lambda_3917b636_operator_call {
@@ -2060,172 +2062,25 @@ void* ScalarDeletingDestructor(CombatBehaviorResource* object, unsigned int flag
 }   // namespace ns_CombatBehaviorResource_scalar_deleting_dtor
 
 // @f4 0x1410c7330  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_uint_CombatBehaviorThread {
-struct BSTTupleUintCombatBehaviorThread;  // BSTTuple<uint,CombatBehaviorThread*>
-
-// BSTArray<BSTTuple<uint,CombatBehaviorThread*>, BSTArrayHeapAllocator>
-struct BSTTupleUintCombatBehaviorThreadArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleUintCombatBehaviorThreadArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<uint,CombatBehaviorThread*>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_uint_CombatBehaviorThread
+template unsigned int BSTArray<BSTTuple<unsigned int,CombatBehaviorThread*>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1410c7370  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_CombatBehaviorThread {
-struct BSTTupleUintCombatBehaviorThread;  // BSTTuple<uint,CombatBehaviorThread*>
-
-// BSTArray<BSTTuple<uint,CombatBehaviorThread*>, BSTArrayHeapAllocator>
-struct BSTTupleUintCombatBehaviorThreadArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleUintCombatBehaviorThreadArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_CombatBehaviorThread
+template void BSTArray<BSTTuple<unsigned int,CombatBehaviorThread*>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1410c73d0  bscore/BSTArray.inl:745
-namespace ns_BSTArray_Insert_CombatBehaviorThread {
-struct BSTTuple_unsigned_int_CombatBehaviorThread_ptr
-{
-    uint32_t First;
-    uint32_t unk04;
-    uint64_t Second;
-};
-
-struct HeapPointerArray : BSTArrayHeapAllocator
-{
-    BSTArrayBase count;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void** items,
-                   uint32_t capacity, uint32_t position, uint32_t itemSize);
-
-bool BSTArray_Insert_CombatBehaviorThread(HeapPointerArray* array, uint32_t aiIndex, const BSTTuple_unsigned_int_CombatBehaviorThread_ptr* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->count, allocator, static_cast<void**>(array->data),
-                                  array->capacity, aiIndex, sizeof(BSTTuple_unsigned_int_CombatBehaviorThread_ptr));
-    if (bres)
-    {
-        BSTTuple_unsigned_int_CombatBehaviorThread_ptr* slot = static_cast<BSTTuple_unsigned_int_CombatBehaviorThread_ptr*>(array->data) + aiIndex;
-        if (slot != 0)
-        {
-            slot->First = aValue->First;
-            slot->Second = aValue->Second;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_Insert_CombatBehaviorThread
+template bool BSTArray<BSTTuple<unsigned int,CombatBehaviorThread*>, BSTArrayHeapAllocator>::Insert(unsigned int, const BSTTuple<unsigned int,CombatBehaviorThread*>&);
 
 // @f4 0x1410c7450  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_InsertUninitialized_CombatBehaviorThread {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_InsertUninitialized_CombatBehaviorThread(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_CombatBehaviorThread(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 16);
-}
-}   // namespace ns_BSTArray_InsertUninitialized_CombatBehaviorThread
+template bool BSTArray<BSTTuple<unsigned int,CombatBehaviorThread*>, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1410c7490  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_CombatBehaviorThread {
-struct BSTTupleUintCombatBehaviorThread;  // BSTTuple<uint,CombatBehaviorThread*>
-
-// BSTArray<BSTTuple<uint,CombatBehaviorThread*>, BSTArrayHeapAllocator>
-struct BSTTupleUintCombatBehaviorThreadArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTTupleUintCombatBehaviorThreadArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BSTTuple<uint,CombatBehaviorThread*>) */);
-}
-}   // namespace ns_BSTArray_MoveItems_CombatBehaviorThread
+template void BSTArray<BSTTuple<unsigned int,CombatBehaviorThread*>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1410c7500  bscore/BSTArray.inl:1040
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase elements;
-};
-
-void BSTArray_Remove_CombatBehaviorThread(ArrayStorage* array, uint32_t first, uint32_t count)
-{
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 16);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BSTTuple<unsigned int,CombatBehaviorThread*>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1410c7570  bscore/BSTArray.inl:380
-namespace ns_BSTArray_SetSize_CombatBehaviorThread {
-// The same machine code as BSTArray<BSTTuple<BGSKeyword*,bool>,BSTArrayHeapAllocator>::SetSize(uint) (0x1400dd3a0); the declarations below are named after that copy's types.
-
-struct BSTTupleBGSKeywordBool;  // BSTTuple<BGSKeyword*,bool>
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSTTuple<BGSKeyword*,bool>, BSTArrayHeapAllocator>
-struct BSTTupleBGSKeywordBoolArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool BSTArray_SetSize_CombatBehaviorThread(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSTTupleBGSKeywordBoolArray::BSTArray_SetSize_CombatBehaviorThread(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<BGSKeyword*,bool>) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<BGSKeyword*,bool>) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_SetSize_CombatBehaviorThread
+template bool BSTArray<BSTTuple<unsigned int,CombatBehaviorThread*>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x142abbcf0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorResource {

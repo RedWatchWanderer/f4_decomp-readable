@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/searches/NavMeshSearchLOS in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -12,6 +13,7 @@
 #include "BSTArray_inst.h"
 #include "types/BSNavmesh.h"
 #include "types/PathingRequestLOS.h"
+#include "BSTArray.inl"
 
 // @f4 0x14078a8d0  shared/pathfinding/searches/NavMeshSearchLOS.cpp:46
 namespace ns_NavMeshSearchLOS_ctor {
@@ -664,42 +666,19 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add(Object* 
 
 // @f4 0x14078bea0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_AddUninitialized {
-struct BSFastNavmeshEdgeHandle;  // BSFastNavmeshEdgeHandle
-
-// BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>
-struct BSFastNavmeshEdgeHandleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSFastNavmeshEdgeHandleArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(BSFastNavmeshEdgeHandle) */);
-}
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_AddUninitialized::BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14078bee0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Clear {
-struct BSFastNavmeshEdgeHandle;  // BSFastNavmeshEdgeHandle
-
-// BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>
-struct BSFastNavmeshEdgeHandleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSFastNavmeshEdgeHandleArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Clear::BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14078bf30  bspathfinding/BSPathingLOSMap.h:165
 namespace ns_BSPathingLOSMap_GetAt {
@@ -903,22 +882,11 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSPathingLOSMap_Release(BSPathi
 
 // @f4 0x14078c130  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 24);
-}
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetAllocSize::BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14078c170  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Swap {
