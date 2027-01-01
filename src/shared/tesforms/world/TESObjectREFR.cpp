@@ -4339,12 +4339,12 @@ struct TESObjectREFR {
     uint64_t unkD8;  // D8
     TESBoundObject* data_pObjectReference;  // E0
 
-    void TESObjectREFR_GetDangerous();
+    bool TESObjectREFR_GetDangerous();
 };
 
-void TESObjectREFR::TESObjectREFR_GetDangerous()
+bool TESObjectREFR::TESObjectREFR_GetDangerous()
 {
-    data_pObjectReference->GetDangerous();
+    return data_pObjectReference->GetDangerous();
 }
 }   // namespace ns_TESObjectREFR_GetDangerous
 
@@ -18431,12 +18431,12 @@ struct TESObjectREFR {
     uint64_t unkD8;  // D8
     TESBoundObject* data_pObjectReference;  // E0
 
-    void TESObjectREFR_GetRandomAnim();
+    bool TESObjectREFR_GetRandomAnim();
 };
 
-void TESObjectREFR::TESObjectREFR_GetRandomAnim()
+bool TESObjectREFR::TESObjectREFR_GetRandomAnim()
 {
-    data_pObjectReference->GetRandomAnim();
+    return data_pObjectReference->GetRandomAnim();
 }
 }   // namespace ns_TESObjectREFR_GetRandomAnim
 

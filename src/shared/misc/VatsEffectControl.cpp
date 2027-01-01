@@ -2537,7 +2537,7 @@ int Find_uint_ArrayEqualFunctor(const Arr* arArray, const uint32_t* arValue, uin
 }   // namespace ns_Find_uint_ArrayEqualFunctor
 
 // @f4 0x1401eb410  bscore/bstarrayalg.h:220
-void Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int(layout::BSTArray_unsigned_int* arArray,int *arValue)
+unsigned int Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int(layout::BSTArray_unsigned_int* arArray,int *arValue)
 
 {
 
@@ -2559,7 +2559,7 @@ void Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int(layout::BSTArray_unsig
 
       if (value1 != 0xffffffff) {
 
-        return;
+        return value1;
 
       }
 
@@ -2577,7 +2577,7 @@ void Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int(layout::BSTArray_unsig
 
   }
 
-  return;
+  return value1;
 
 }
 

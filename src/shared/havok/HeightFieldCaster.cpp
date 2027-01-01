@@ -6312,9 +6312,9 @@ struct hknpCollisionQueryCollector
 };
 
 
-void hknpFlippedGetClosestPointsQueryCollector_getNumHits(const hknpFlippedGetClosestPointsQueryCollector* apArg1)
+int hknpFlippedGetClosestPointsQueryCollector_getNumHits(const hknpFlippedGetClosestPointsQueryCollector* apArg1)
 {
-    apArg1->m_childCollector->getNumHits();
+    return apArg1->m_childCollector->getNumHits();
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_getNumHits
 
@@ -6710,9 +6710,9 @@ struct hknpCollisionQueryCollector
 };
 
 
-void hknpFlippedGetClosestPointsQueryCollector_hasHit(const hknpFlippedGetClosestPointsQueryCollector* apArg1)
+bool hknpFlippedGetClosestPointsQueryCollector_hasHit(const hknpFlippedGetClosestPointsQueryCollector* apArg1)
 {
-    apArg1->m_childCollector->hasHit();
+    return apArg1->m_childCollector->hasHit();
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_hasHit
 

@@ -7312,11 +7312,12 @@ extern "C" {
     };
 }
 
-void NiBinaryStream_Read(void* self) {
+unsigned __int64 NiBinaryStream_Read(void* self) {
     VTable* vtable = *(VTable**)self;
     uint64_t read = vtable->func_0x28(self);
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)self + 8);
     *field_ptr += read;
+    return read;
 }
 
 // @f4 0x140135ee0  bscore/MemoryManager.h:171
@@ -8474,11 +8475,12 @@ extern "C" {
     };
 }
 
-void NiBinaryStream_Write(void* self) {
+unsigned __int64 NiBinaryStream_Write(void* self) {
     VTable* vtable = *(VTable**)self;
     uint64_t written = vtable->func_0x30(self);
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)self + 8);
     *field_ptr += written;
+    return written;
 }
 }   // namespace ns_NiBinaryStream_Write
 

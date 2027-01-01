@@ -22871,7 +22871,7 @@
 },
 {
 "address":"0x1401eb410",
-"symbol":"?Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int@@YAXPEAUBSTArray_unsigned_int@layout@@PEAH@Z",
+"symbol":"?Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int@@YAIPEAUBSTArray_unsigned_int@layout@@PEAH@Z",
 "size":68
 },
 {

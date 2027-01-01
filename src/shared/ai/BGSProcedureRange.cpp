@@ -8973,11 +8973,10 @@ struct IMovementState {
 };
 
 
-void IMovementState_GetMovementSpeed(__int64 self)
+float IMovementState_GetMovementSpeed(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->DoGetMovementSpeed();
-    return;
+    return ((IMovementState*)((__int64)(self)))->DoGetMovementSpeed();
 }
 }   // namespace ns_IMovementState_GetMovementSpeed
 

@@ -140427,7 +140427,7 @@
 },
 {
 "address":"0x140135ec0",
-"symbol":"?NiBinaryStream_Read@@YAXPEAX@Z",
+"symbol":"?NiBinaryStream_Read@@YA_KPEAX@Z",
 "size":25
 },
 {
@@ -140572,7 +140572,7 @@
 },
 {
 "address":"0x140137210",
-"symbol":"?NiBinaryStream_Write@ns_NiBinaryStream_Write@@YAXPEAX@Z",
+"symbol":"?NiBinaryStream_Write@ns_NiBinaryStream_Write@@YA_KPEAX@Z",
 "size":25
 },
 {
@@ -152768,7 +152768,7 @@
 },
 {
 "address":"0x140052990",
-"symbol":"?TESFullName_GetFullNameLength_BGSMod_Template@ns_TESFullName_GetFullNameLength_BGSMod_Template@@YAXPEAUTESFullName@1@@Z",
+"symbol":"?TESFullName_GetFullNameLength_BGSMod_Template@ns_TESFullName_GetFullNameLength_BGSMod_Template@@YAIPEAUTESFullName@1@@Z",
 "size":9
 },
 {
@@ -162863,12 +162863,12 @@
 },
 {
 "address":"0x14014e180",
-"symbol":"?GetMessageIconTextureNameLength@BGSMessageIcon@ns_BGSMessageIcon_GetMessageIconTextureNameLength@@QEAAXXZ",
+"symbol":"?GetMessageIconTextureNameLength@BGSMessageIcon@ns_BGSMessageIcon_GetMessageIconTextureNameLength@@QEAAIXZ",
 "size":9
 },
 {
 "address":"0x14014e190",
-"symbol":"?GetTextureNameLength@TESTexture@ns_TESTexture_GetTextureNameLength_TESBipedModelForm@@QEAAXXZ",
+"symbol":"?GetTextureNameLength@TESTexture@ns_TESTexture_GetTextureNameLength_TESBipedModelForm@@QEAAIXZ",
 "size":9
 },
 {
@@ -255093,7 +255093,7 @@
 },
 {
 "address":"0x140068f90",
-"symbol":"?hknpFlippedGetClosestPointsQueryCollector_getNumHits@ns_hknpFlippedGetClosestPointsQueryCollector_getNumHits@@YAXPEBUhknpFlippedGetClosestPointsQueryCollector@1@@Z",
+"symbol":"?hknpFlippedGetClosestPointsQueryCollector_getNumHits@ns_hknpFlippedGetClosestPointsQueryCollector_getNumHits@@YAHPEBUhknpFlippedGetClosestPointsQueryCollector@1@@Z",
 "size":11
 },
 {
@@ -255188,7 +255188,7 @@
 },
 {
 "address":"0x140069100",
-"symbol":"?hknpFlippedGetClosestPointsQueryCollector_hasHit@ns_hknpFlippedGetClosestPointsQueryCollector_hasHit@@YAXPEBUhknpFlippedGetClosestPointsQueryCollector@1@@Z",
+"symbol":"?hknpFlippedGetClosestPointsQueryCollector_hasHit@ns_hknpFlippedGetClosestPointsQueryCollector_hasHit@@YA_NPEBUhknpFlippedGetClosestPointsQueryCollector@1@@Z",
 "size":11
 },
 {

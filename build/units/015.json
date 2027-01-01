@@ -142139,7 +142139,7 @@
 },
 {
 "address":"0x140001180",
-"symbol":"?BGSAIWorldLocation_GetOuterBoundRadius@ns_BGSAIWorldLocation_GetOuterBoundRadius@@YAX_J@Z",
+"symbol":"?BGSAIWorldLocation_GetOuterBoundRadius@ns_BGSAIWorldLocation_GetOuterBoundRadius@@YAM_J@Z",
 "size":7
 },
 {
@@ -142149,7 +142149,7 @@
 },
 {
 "address":"0x1400011a0",
-"symbol":"?BGSAIWorldLocation_GetHeight@ns_BGSAIWorldLocation_GetHeight@@YAX_J@Z",
+"symbol":"?BGSAIWorldLocation_GetHeight@ns_BGSAIWorldLocation_GetHeight@@YAM_J@Z",
 "size":7
 },
 {
@@ -210226,7 +210226,7 @@
 },
 {
 "address":"0x140023570",
-"symbol":"?IMovementState_GetMovementSpeed@ns_IMovementState_GetMovementSpeed@@YAX_J@Z",
+"symbol":"?IMovementState_GetMovementSpeed@ns_IMovementState_GetMovementSpeed@@YAM_J@Z",
 "size":7
 },
 {
