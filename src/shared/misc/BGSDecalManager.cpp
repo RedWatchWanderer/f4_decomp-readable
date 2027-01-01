@@ -2214,6 +2214,12 @@ void BGSDecalManager::UpdateDecalLighting(NiAVObject& arAVObject, unsigned short
 
 // @f4 0x140182d90  shared/misc/BGSDecalManager.cpp:1316
 namespace ns_BGSDecalEmitter_ctor {
+struct BSTempEffectParticle
+{
+    char pad0[0x8];
+    long m_uiRefCount; // +0x8
+};
+
 class BGSImpactData;
 class BSTempEffectParticle;
 struct BGSDecalEmitter {
@@ -2231,7 +2237,7 @@ extern "C" BGSDecalEmitter* BGSDecalEmitter_ctor(BGSDecalEmitter* self, BSTempEf
 
     if (apParticleData != nullptr)
     {
-        _InterlockedIncrement((long*)((uint8_t*)apParticleData + 8));
+        _InterlockedIncrement(&apParticleData->m_uiRefCount);
         self->spParticleData = apParticleData;
     }
 

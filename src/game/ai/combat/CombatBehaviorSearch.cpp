@@ -12823,12 +12823,18 @@ CombatBehaviorSearchInvestigateDoor* CombatBehaviorSearchInvestigateDoor_ctor(Co
 
 // @f4 0x1411a3910  game/ai/combat/CombatBehaviorSearch.h:185
 namespace ns_CombatBehaviorSearchInvestigateFromCover_ctor {
+struct CombatBehaviorSearchInvestigateFromCover
+{
+    char pad0[0x8];
+    uintptr_t spAimController; // +0x8
+};
+
 void CombatBehaviorIdle_ctor(void*);
 
 void* CombatBehaviorSearchInvestigateFromCover_ctor(void* apArg1)
 {
     CombatBehaviorIdle_ctor(apArg1);
-    *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(apArg1) + 8) = 0;
+    ((CombatBehaviorSearchInvestigateFromCover*)apArg1)->spAimController = 0;
     return apArg1;
 }
 }   // namespace ns_CombatBehaviorSearchInvestigateFromCover_ctor

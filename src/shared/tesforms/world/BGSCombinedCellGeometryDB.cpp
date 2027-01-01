@@ -6029,6 +6029,12 @@ CDXInfoKey *BGSCombinedCellGeometryDB_CDXInfoKey_ctor_BSResource(CDXInfoKey *out
 
 // @f4 0x140363e40  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:299
 namespace ns_BGSCombinedCellGeometryDB_CDXInfoKey_ctor_TESObjectCELL {
+struct TESWorldSpace
+{
+    char pad0[0x14];
+    uint32_t iFormID; // +0x14
+};
+
 extern "C" uint32_t TESObjectCELL_GetDataX(void* self);
 extern "C" uint32_t TESObjectCELL_GetDataY(void* self);
 
@@ -6057,7 +6063,7 @@ extern "C" CDXInfoKey* BGSCombinedCellGeometryDB_CDXInfoKey_ctor_TESObjectCELL(C
     }
     void* p = aCell->pWorldSpace;
     if (p != nullptr) {
-        uint32_t ebx = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x14);
+        uint32_t ebx = ((TESWorldSpace*)p)->iFormID;
         uint32_t a = TESObjectCELL_GetDataX(aCell);
         uint64_t rdi = (static_cast<uint64_t>(ebx) << 12) | (a & 0xfffU);
         rdi <<= 12;

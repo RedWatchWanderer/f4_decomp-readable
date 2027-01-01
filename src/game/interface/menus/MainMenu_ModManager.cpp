@@ -5712,6 +5712,12 @@ void ModManager_ShowDetailsPageError(const char* astrErrorText, int aErrorType, 
 
 // @f4 0x140b6f770  game/interface/menus/MainMenu_ModManager.cpp:1126
 namespace ns_ModManager_DoLinkedLogin {
+struct BSSystemUtility
+{
+    char pad0[0xA8];
+    void* pUserAuthNotificationCallback; // +0xA8
+};
+
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern "C" void BSPlatform_BSBethesdaPlatform_Logout(void* self);
 extern "C" void ModManager_ShowSpinnerText(const char* text);
@@ -5724,7 +5730,7 @@ extern "C" void ModManager_DoLinkedLogin()
     BSPlatform_BSBethesdaPlatform_Logout(BSTSingletonSDMBase_pinstanceS_BSPlatform);
     ModManager_ShowSpinnerText("$Logging you in...");
     void* obj = BSSystemUtility_QInstance();
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0xA8) = &ModManager_SteamAuthLoginCallback;
+    ((BSSystemUtility*)obj)->pUserAuthNotificationCallback = &ModManager_SteamAuthLoginCallback;
     void* obj2 = BSSystemUtility_QInstance();
     BSSystemUtility_AuthenticateUser(obj2);
 }

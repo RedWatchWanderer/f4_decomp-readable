@@ -341,6 +341,12 @@ NiAlphaProperty* NiAlphaProperty_CreateObject()
 // @f4 0x141bab2f0  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:210
 // src: PC_PDB_2019 0x141bab2f0 (declaration types; members are read and written at byte offsets)
 
+struct NiAlphaProperty
+{
+    char pad0[0x8];
+    long m_uiRefCount; // +0x8
+};
+
 extern uint64_t NiAlphaProperty_ms_spDefault;
 extern uint8_t NiAlphaProperty_vftable[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -382,7 +388,7 @@ void NiAlphaProperty_SDMInit()
         }
         NiAlphaProperty_ms_spDefault = (uint64_t)v2;
         if ((t1 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+            interlockedDecrement = _InterlockedDecrement(&((NiAlphaProperty*)t1)->m_uiRefCount);
             if ((interlockedDecrement == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
                 return;

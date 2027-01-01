@@ -755,7 +755,7 @@ uint32_t BSTArray_Add_NiPointer_bhkNPCollisionObject(Outer_cea0* self, void* obj
         if (slot) {
             *slot = obj;
             if (obj)
-                _InterlockedIncrement((long*)((char*)obj + 8));
+                _InterlockedIncrement(&((bhkNPCollisionObject*)obj)->m_uiRefCount);
         }
     }
     return iindex;

@@ -2534,8 +2534,14 @@ float CombatCoverSegment_QEnd(FloatHolder* self)
 // @f4 0x141007710  game/ai/combat/CombatCoverUtilities.h:108
 // CombatCoverData_QFlag: true if any mask bit is set in the word at 0x6.
 // src: reasoned â€” test/setne pair is a bool bit test (Q4).
+struct CombatCoverData
+{
+    char pad0[0x6];
+    unsigned short Flags; // +0x6
+};
+
 bool CombatCoverData_QFlag(void* self, unsigned short aFlags) {
-    return (*(unsigned short*)((char*)self + 6) & aFlags) != 0;
+    return (((CombatCoverData*)self)->Flags & aFlags) != 0;
 }
 
 // @f4 0x141007720  game/ai/combat/CombatCoverMap.h:44

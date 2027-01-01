@@ -22388,7 +22388,7 @@ bool* hkArrayBase_hkTaskGraph_TaskInfo_isEmpty(const hkArrayBase_hkTaskGraph_Tas
 // src: reasoned - negated dword field test at 0xc
 bool hkBlockStreamBase_Range_isEmpty(void* self)
 {
-    return !(*(int*)((char*)self + 0xc));
+    return !(((hkBlockStreamBase::Range*)self)->m_numElements);
 }
 
 // @f4 0x1414d4460  Havok/physics/physics/dynamics/constraint/hknpConstraint.h:85

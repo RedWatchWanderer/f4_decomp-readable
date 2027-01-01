@@ -8078,6 +8078,12 @@ BSGraphics::Texture* BSGraphics::Renderer::CreateTextureFromBuffer(
 
 // @f4 0x141d0f050  bsgraphics/win32/BSGraphicsRenderer.cpp:5327
 namespace ns_BSGraphics_Renderer_CreateTextureFromFile {
+struct BSD3DResourceCreator
+{
+    char pad0[0x90];
+    void* TextureCache_pAlloc; // +0x90
+};
+
 struct ID3D11Device;
 struct ID3D11ShaderResourceView;
 struct ID3D11UnorderedAccessView;
@@ -8161,7 +8167,7 @@ BSGraphics::Texture* BSGraphics::Renderer::CreateTextureFromFile(char const* apF
     if (DirectX::CreateShaderResourceView(dev, (const DirectX::Image*)image.data[9], image.data[0], data, &pview) >= 0)
     {
         void* pool = *(void**)((char*)this + 0x18);
-        void* raw = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_64_BSGraphics(*(void**)((char*)pool + 0x90));
+        void* raw = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_64_BSGraphics(((BSD3DResourceCreator*)pool)->TextureCache_pAlloc);
         if (raw)
         {
             ((unsigned long long*)raw)[0] = 0;
@@ -12156,6 +12162,14 @@ void BSGraphics_Renderer_RegisterForZPrePass(uint64_t self, uint64_t abFirstPers
 // @f4 0x141d126f0  bsgraphics/win32/BSGraphicsRenderer.cpp:10084
 namespace ns_BSGraphics_Renderer_RegisterForAlphaTestZPrePass {
 // rewrite: sign (insights R1780)
+struct NiColorA
+{
+    char pad0[0x4];
+    uint32_t g; // +0x4
+    uint32_t b; // +0x8
+    uint32_t a; // +0xC
+};
+
 
 // src: PC_PDB_2019 0x141d126f0 (declaration types; members are read and written at byte offsets)
 
@@ -12178,9 +12192,9 @@ void BSGraphics_Renderer_RegisterForAlphaTestZPrePass(uint8_t* self, bool abFirs
             *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305310) = (uint64_t)apSegmentData;
             *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305320) = (uint64_t)apTexture;
             *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305330) = *(uint32_t*)((uint8_t*)(uint8_t*)arTexCoordTransform);
-            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305334) = *(uint32_t*)((uint8_t*)(uint8_t*)arTexCoordTransform + 0x4);
-            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305338) = *(uint32_t*)((uint8_t*)(uint8_t*)arTexCoordTransform + 0x8);
-            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x630533c) = *(uint32_t*)((uint8_t*)(uint8_t*)arTexCoordTransform + 0xc);
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305334) = ((NiColorA*)arTexCoordTransform)->g;
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305338) = ((NiColorA*)arTexCoordTransform)->b;
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x630533c) = ((NiColorA*)arTexCoordTransform)->a;
             *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305328) = (uint64_t)apAlpha;
             *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305340) = aClampMode;
             *(uint16_t*)(((uint8_t*)(uint8_t*)(((uint64_t)interlockedExchangeAdd + ((uint64_t)interlockedExchangeAdd * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x630531e) = (uint16_t)aDepthBiasMode;
@@ -12198,9 +12212,9 @@ void BSGraphics_Renderer_RegisterForAlphaTestZPrePass(uint8_t* self, bool abFirs
             *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5310) = (uint64_t)apSegmentData;
             *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5320) = (uint64_t)apTexture;
             *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5330) = *(uint32_t*)((uint8_t*)(uint8_t*)arTexCoordTransform);
-            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5334) = *(uint32_t*)((uint8_t*)(uint8_t*)arTexCoordTransform + 0x4);
-            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5338) = *(uint32_t*)((uint8_t*)(uint8_t*)arTexCoordTransform + 0x8);
-            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e533c) = *(uint32_t*)((uint8_t*)(uint8_t*)arTexCoordTransform + 0xc);
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5334) = ((NiColorA*)arTexCoordTransform)->g;
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5338) = ((NiColorA*)arTexCoordTransform)->b;
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e533c) = ((NiColorA*)arTexCoordTransform)->a;
             *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5328) = (uint64_t)apAlpha;
             *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5340) = aClampMode;
             *(uint16_t*)(((uint8_t*)(uint8_t*)(((uint64_t)index + ((uint64_t)index * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e531e) = (uint16_t)aDepthBiasMode;

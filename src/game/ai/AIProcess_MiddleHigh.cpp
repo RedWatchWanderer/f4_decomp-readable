@@ -6816,13 +6816,19 @@ extern "C" void AIProcess_SetFurnitureMarkerID(AIProcess* rcx, uint32_t aiId)
 // @f4 0x140e75370  game/ai/AIProcess_MiddleHigh.cpp:4717
 namespace ns_AIProcess_GetCurrentFurniture {
 // name: callers IsCurrentFurnitureRef/Obj, CurrentFurnitureHasKeyword
+struct AIProcess
+{
+    char pad0[0x8];
+    char* pMiddleHigh; // +0x8
+};
+
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // src: reasoned name (returns the value at offset 0x3a4 of the object held at +8, or a global default)
 uint32_t* AIProcess_GetCurrentFurnitureHandle(void* self, uint32_t* out)
 {
-    char* obj = *(char**)((char*)self + 8);
+    char* obj = ((AIProcess*)self)->pMiddleHigh;
     uint32_t* value;
     if (obj) {
         value = (uint32_t*)(obj + 0x3a4);
@@ -12750,6 +12756,14 @@ extern "C" void AIProcess_StartKillMoveTimer(AIProcess_StartKillMoveTimer_Object
 }
 
 // @f4 0x140e79d90  game/ai/AIProcess_MiddleHigh.cpp:6568
+struct MiddleHighProcessData
+{
+    char pad0[0x45C];
+    float fStaggerTimer; // +0x45C
+    float fMountDismountSafetyTimer; // +0x460
+    float RangeWaypointIdleTimer; // +0x464
+};
+
 extern "C" {
     extern float fStaggerMaxDuration_uValue_str;
 }
@@ -12764,7 +12778,7 @@ extern "C" void AIProcess_StartStaggerTimer(AIProcess_StartStaggerTimer_Object* 
 
     if (target != nullptr) {
         float val = fStaggerMaxDuration_uValue_str;
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(target) + 0x45c) = val;
+        ((MiddleHighProcessData*)target)->fStaggerTimer = val;
     }
 }
 
@@ -12783,7 +12797,7 @@ extern "C" void AIProcess_StartMountDismountTimer(AIProcess_StartMountDismountTi
 
     if (target != nullptr) {
         float val = fMountDismountTimeoutG_uValue_str;
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(target) + 0x460) = val;
+        ((MiddleHighProcessData*)target)->fMountDismountSafetyTimer = val;
     }
 }
 
@@ -12865,7 +12879,7 @@ float AIProcess_GetRangeWaypointIdleTimeRemaining(void* self)
 {
     void* obj = *(void* *)&((fields::AIProcess *)self)->pMiddleHigh;
     float result = 0.0f;
-    if (obj) result = *(float*)((char*)obj + 0x464) - AITimer_fTimer;
+    if (obj) result = ((MiddleHighProcessData*)obj)->RangeWaypointIdleTimer - AITimer_fTimer;
     return result;
 }
 

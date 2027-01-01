@@ -8695,7 +8695,7 @@ NAVMESH_PORTAL *NAVMESH_PORTAL_ctor(NAVMESH_PORTAL *destination, const NAVMESH_P
 namespace ns_NAVMESH_PORTAL_ctor_ExtraDataList {
 // src: REASONED initializes the selected object fields to their observed default values.
 NAVMESH_PORTAL* InitializeFields0And8(NAVMESH_PORTAL* fields) {
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(fields) + 0) = 0;
+    fields->pNavMesh = 0;
     fields->iTriIndex = 0;
     return fields;
 }

@@ -17984,6 +17984,12 @@ void AIProcess::SetSkippedLastUpdate(bool abVal) { if (pHigh) pHigh[0x56e] = abV
 // @f4 0x140e48680  game/ai/AIProcess_High.cpp:3999
 // Sets a flag and optionally copies a dword value from a source structure.
 // src: reasoned name
+struct AIProcess
+{
+    char pad0[0x10];
+    void* pHigh; // +0x10
+};
+
 void SetFlagAndCopyValue(void* pThis, unsigned char flag, void* pSrc)
 {
     void* pTarget = *(void**)((char*)pThis + 0x10);
@@ -17998,7 +18004,7 @@ void SetFlagAndCopyValue(void* pThis, unsigned char flag, void* pSrc)
     }
 
     *(unsigned char*)((char*)*(void**)((char*)pThis + 0x10) + 0x582) = flag;
-    *(unsigned char*)((char*)*(void**)((char*)pThis + 0x10) + 0x583) = 1;
+    *(unsigned char*)((char*)((AIProcess*)pThis)->pHigh + 0x583) = 1;
 }
 
 // @f4 0x140e486c0  game/ai/AIProcess_High.cpp:4011

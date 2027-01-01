@@ -503,6 +503,12 @@ BSFixedString*BSFaceGenMorphDataHead::GetDynamicMorph(ModelOwner* arAccessor, co
 
 // @f4 0x1406840d0  shared/facegen/BSFaceGenMorphData.cpp:481
 namespace ns_BSFaceGenMorphDataHair_ctor {
+struct FffTriFileDataS
+{
+    char pad0[0x10];
+    uint32_t diffMorphList_iSize; // +0x10
+};
+
 extern "C" void* NiRefObject_vftable;
 extern "C" void* BSFaceGenMorphDataHair_vftable;
 extern "C" volatile long NiRefObject_ms_uiObjects;
@@ -523,7 +529,7 @@ extern "C" BSFaceGenMorphDataHair* BSFaceGenMorphDataHair_ctor(BSFaceGenMorphDat
     self->rTri = arFaceGenTri;
     self->vtable = &BSFaceGenMorphDataHair_vftable;
     uint32_t value = 0xFF;
-    if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arFaceGenTri) + 0x10) > 0) {
+    if (((FffTriFileDataS*)arFaceGenTri)->diffMorphList_iSize > 0) {
         value = 0;
     }
     self->uiHairMorphIndex = value;

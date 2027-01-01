@@ -3569,7 +3569,7 @@ void hkDataArrayNative_setAll_short(hkDataArrayNative* context, const uint16_t* 
     {
         uint16_t* base = context->setSize(n);
         uint16_t* scaled = hkClassMember_getClassMemberTypeProperties(hkClassMember::TYPE_INT16);
-        hkString_memCpy(*(void* *)&((fields::hkDataArrayNative *)context)->m_address, v, (int32_t)*(int16_t*)((char*)scaled + 0x10) * (int32_t)n);
+        hkString_memCpy(*(void* *)&((fields::hkDataArrayNative *)context)->m_address, v, (int32_t)((hkClassMember::TypeProperties*)scaled)->m_size * (int32_t)n);
     }
 }
 }   // namespace ns_hkDataArrayNative_setAll_short

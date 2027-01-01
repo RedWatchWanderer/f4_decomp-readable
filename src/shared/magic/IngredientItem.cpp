@@ -1099,8 +1099,14 @@ void IngredientItem::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_IngredientItem_Revert
 
 // @f4 0x140075c20  shared/magic/IngredientItem.cpp:413
+struct ActorValue
+{
+    char pad0[0x28];
+    void* pALCHEMY; // +0x28
+};
+
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
-void* IngredientItem_GetAssociatedSkill() { void* p = BSTSingletonImplicit_ActorValue_QInstance(); return *(void**)((char*)p + 0x28); }
+void* IngredientItem_GetAssociatedSkill() { void* p = BSTSingletonImplicit_ActorValue_QInstance(); return ((ActorValue*)p)->pALCHEMY; }
 
 // @f4 0x140075c70  shared/magic/IngredientItem.cpp:401
 namespace ns_IngredientItem_InitFromChunk {

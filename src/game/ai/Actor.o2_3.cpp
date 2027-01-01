@@ -7238,6 +7238,12 @@ void FindActorsToRespondToCrimeinHighListVisitor_dtor(FindActorsToRespondToCrime
 
 // @f4 0x140de4c10
 namespace ns_MovementHandlerOutputDataLargeDelta_dtor {
+struct MovementHandlerOutputDataLargeDelta
+{
+    char pad0[0x10];
+    uint32_t EventsA_iSize; // +0x10
+};
+
 extern void BSFixedString_dtor(void* elem);
 extern void BSTArrayBase_dtor(void* base);
 extern void BSTArrayHeapAllocator_dtor(void* alloc);
@@ -7246,7 +7252,7 @@ void MovementHandlerOutputDataLargeDelta_dtor(BSTArrayHeapAllocator* self)
 {
     uint8_t* data = static_cast<uint8_t*>(self->data);
     if (data != nullptr) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x10);
+        uint32_t count = ((MovementHandlerOutputDataLargeDelta*)self)->EventsA_iSize;
         if (count != 0) {
             uint64_t n = count;
             do {
@@ -7256,7 +7262,7 @@ void MovementHandlerOutputDataLargeDelta_dtor(BSTArrayHeapAllocator* self)
             } while (n != 0);
         }
         self->Deallocate();
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x10) = 0;
+        ((MovementHandlerOutputDataLargeDelta*)self)->EventsA_iSize = 0;
     }
     BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
     BSTArrayHeapAllocator_dtor(self);

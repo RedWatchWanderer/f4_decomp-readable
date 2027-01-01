@@ -1038,6 +1038,12 @@ void WorldCameraMode::SwitchWorldToLOD()
 
 // @f4 0x1408415c0  game/ai/camera/WorldCameraMode.cpp:181
 
+struct GridCellArray
+{
+    char pad0[0x10];
+    uint32_t iDimension; // +0x10
+};
+
 struct TESWorldSpace;
 struct BGSTerrainManager;
 
@@ -1128,18 +1134,18 @@ void WorldCameraMode::ReturnWorldToNormal()
         void* grid = *(void**)((uint8_t*)tes + 0x18);
 
         uint64_t cullCount = (uint64_t)row + 6;
-        if (*(uint32_t*)((uint8_t*)grid + 0x10) != 0)
+        if (((GridCellArray*)grid)->iDimension != 0)
         {
             do
             {
                 uint32_t column = 0;
-                if (*(uint32_t*)((uint8_t*)grid + 0x10) != 0)
+                if (((GridCellArray*)grid)->iDimension != 0)
                 {
                     do
                     {
                         void** entry = GridCellArray_Get(grid, row, column);
                         void* gridCell = *entry;
-                        if (gridCell != 0 && *(uint8_t*)((uint8_t*)gridCell + 0x44) == 8)
+                        if (gridCell != 0 && ((TESObjectCELL*)gridCell)->cCellState == 8)
                         {
                             uint32_t* indices = &WorldCameraMode_CulledCellNodes;
                             uint64_t count = cullCount;
@@ -1160,10 +1166,10 @@ void WorldCameraMode::ReturnWorldToNormal()
                             } while (--count != 0);
                         }
                         ++column;
-                    } while (column < *(uint32_t*)((uint8_t*)grid + 0x10));
+                    } while (column < ((GridCellArray*)grid)->iDimension);
                 }
                 ++row;
-            } while (row < *(uint32_t*)((uint8_t*)grid + 0x10));
+            } while (row < ((GridCellArray*)grid)->iDimension);
         }
 
         void* skyCell = TES_GetSkyCell(tes);

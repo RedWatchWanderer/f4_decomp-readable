@@ -1943,6 +1943,12 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 
 // @f4 0x141087c50  game/ai/combat/CombatManager.h:158
 namespace ns_CombatManager_ForEachCombatant_lambda_0170166f {
+struct CombatManager
+{
+    char pad0[0x1A];
+    unsigned short CombatGroups_m_usSize; // +0x1A
+};
+
 struct NiRefObject {
     virtual void s0();
     virtual void DeleteThis();
@@ -2036,7 +2042,7 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 self, __int64 arFunct
                     } while (v1015 < (unsigned int)*(int*)((char*)(v1014) + 48));
                 }
             }
-            v1086 = (unsigned int)(*(unsigned short*)((char*)(self) + 26));
+            v1086 = (unsigned int)(((CombatManager*)self)->CombatGroups_m_usSize);
             v1011 = (unsigned int)(v1011 + (unsigned int)1);
         } while (v1011 < v1086);
     }

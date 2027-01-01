@@ -1136,6 +1136,12 @@ EquippedItem* CopyStateAndRetain(EquippedItem* destination, const EquippedItem* 
 
 // @f4 0x140010970
 namespace ns_EquippedWeapon_ctor_BGSProcedureHeadtrack {
+struct EquippedItemData
+{
+    char pad0[0x8];
+    long m_uiRefCount; // +0x8
+};
+
 extern "C" void BGSObjectInstance_ctor(void*);
 
 struct EquippedWeapon {
@@ -1154,7 +1160,7 @@ EquippedWeapon* EquippedWeapon_ctor_BGSProcedureHeadtrack(EquippedWeapon* self, 
     self->spData = src.spData;
     void* p = src.spData;
     if (p)
-        _InterlockedIncrement((long*)((char*)p + 8));
+        _InterlockedIncrement(&((EquippedItemData*)p)->m_uiRefCount);
     self->spData = p;
     return self;
 }

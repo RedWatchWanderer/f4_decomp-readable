@@ -12091,7 +12091,7 @@ extern "C" Cls* BSTCachedCalculation_lambda_1881dc9e_operator_call(Cls* self)
         void* rax = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(rdi);
         if (rax != nullptr) {
             rax = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(rdi);
-            rax = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x18);
+            rax = ((ExtraLock*)rax)->pLock;
         } else {
             rax = TESObjectREFR_GetLock(rdi);
         }

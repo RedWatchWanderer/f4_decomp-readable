@@ -5325,7 +5325,7 @@ extern "C" void Actor_ClearWaterEffects(Actor* self)
 {
     void* rax = self->pLoadedData;
     if (rax != nullptr) {
-        rax = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x10);
+        rax = ((LOADED_REF_DATA*)rax)->pCurrentWaterType;
         if (rax != nullptr) {
             goto label34;
         }
@@ -11728,7 +11728,7 @@ unsigned char Actor_RecalcLeveledActor(__int64 self, int auiCurrentTime)
             v1084 = (__int64)(v1022);
             v1085 = (__int64)(v1006);
             ((Actor *)v1085)->SetObjectReference((TESBoundObject *)v1084);
-            uistartID = (unsigned int)(*(int*)((char*)(v1005) + 20));
+            uistartID = (unsigned int)(((TESBoundObject*)v1005)->iFormID);
             v1100 = (unsigned int)((unsigned int)0);
             v1101 = (unsigned int)((unsigned int)0);
             v1102 = (__int64)(v1006);

@@ -3058,7 +3058,7 @@ void AddToAccumArray(uint64_t apAccumA, uint64_t apNode)
         if (((*(uint64_t*)((uint8_t*)(uint8_t*)apAccumA) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
             *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)apAccumA) + ((uint64_t)addUninitialized * (uint64_t)8))) = apNode;
             if ((apNode != (uint64_t)0)) {
-                _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)apNode + 0x8));
+                _InterlockedIncrement(&((NiAVObject*)apNode)->m_uiRefCount);
                 return;
             } else {
                 return;

@@ -8674,6 +8674,12 @@ bool FormFlagTable::BSTScatterTableBase_GetAtImpl_TESObjectREFR_bool_BSTScatterT
 
 // @f4 0x140486670  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1837
 namespace ns_GetLinkedDoorFromTeleportData {
+struct DoorTeleportData
+{
+    char pad0[0x8];
+    uint32_t hLinkedDoor; // +0x8
+};
+
 class DoorTeleportData;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, void** out);
 
@@ -8685,7 +8691,7 @@ struct Obj {
 extern "C" void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSmartPointer(DoorTeleportData* self, layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* arDoor)
 {
     if (self != nullptr) {
-        uint32_t handle = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 8);
+        uint32_t handle = self->hLinkedDoor;
         void* resolved = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &resolved);
         void* old = arDoor->m_pObject;

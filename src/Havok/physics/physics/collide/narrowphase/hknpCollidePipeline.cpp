@@ -100,6 +100,14 @@ void hknpJacobianConsumer_dtor(hknpJacobianConsumer* holder)
 // @f4 0x1418f3d10  Havok/physics/physics/collide/narrowphase/hknpCollidePipeline.cpp:149
 // src: PC_PDB_2019 0x1418f3d10 (declaration types; members are read and written at byte offsets)
 
+struct hknpMotion
+{
+    char pad0[0x2C];
+    uint32_t m_solverId; // +0x2C
+    char pad30[0xE];
+    uint8_t m_cellIndex; // +0x3E
+};
+
 uint8_t* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(uint8_t*);
 
 void hknpCollidePipeline_exportActivePair(uint64_t motionA, uint64_t motionB, uint8_t* activePairWriter)
@@ -109,15 +117,15 @@ void hknpCollidePipeline_exportActivePair(uint64_t motionA, uint64_t motionB, ui
     uint8_t t1;
     uint8_t* allocateAndAccessNewBlock;
     uint32_t t3;
-    t0 = *(uint8_t*)((uint8_t*)(uint8_t*)motionA + 0x3e);
-    t1 = *(uint8_t*)((uint8_t*)(uint8_t*)motionB + 0x3e);
+    t0 = ((hknpMotion*)motionA)->m_cellIndex;
+    t1 = ((hknpMotion*)motionB)->m_cellIndex;
     if (((int32_t)((uint32_t)*(int32_t*)(activePairWriter + 0x10) + 0xc) <= 0xfe0)) {
         v0 = (uint8_t*)((*(uint64_t*)(activePairWriter + 0x8) + (uint64_t)0x20) + (uint64_t)(int64_t)*(int32_t*)(activePairWriter + 0x10));
     } else {
         allocateAndAccessNewBlock = hkBlockStreamBase_Writer_allocateAndAccessNewBlock(activePairWriter);
         v0 = allocateAndAccessNewBlock;
     }
-    t3 = *(uint32_t*)((uint8_t*)(uint8_t*)motionA + 0x2c);
+    t3 = ((hknpMotion*)motionA)->m_solverId;
     *(uint32_t*)(activePairWriter + 0x10) = (*(uint32_t*)(activePairWriter + 0x10) + 0xc);
     *(uint32_t*)(activePairWriter + 0x14) = (*(uint32_t*)(activePairWriter + 0x14) + 1);
     *(uint8_t*)(v0 + 0x8) = (uint8_t)t0;

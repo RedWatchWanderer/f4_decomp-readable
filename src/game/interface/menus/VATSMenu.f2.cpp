@@ -1079,6 +1079,12 @@ int VATSMenuPrivate_TargetHeadingComparator(const VATSMenuPrivate::TargetHeading
 
 // @f4 0x140be37c0  game/interface/menus/VATSMenu.cpp:865
 namespace ns_VATSMenuPrivate_ActionInfo_ctor_ActionPoints {
+struct NiAVObject
+{
+    char pad0[0x8];
+    long m_uiRefCount; // +0x8
+};
+
 float BSRandom_Float0To1();
 
 struct NiPointer_TESObjectREFR {
@@ -1131,7 +1137,7 @@ VATSMenuPrivate::ActionInfo::ActionInfo(int aeAction, NiPointer_TESObjectREFR co
     spAimObj.m_pObject = aim;
     aim = arTargetPart.spPartObj.m_pObject;
     if (aim != nullptr) {
-        _InterlockedIncrement((long*)((uint8_t*)aim + 0x8));
+        _InterlockedIncrement(&((NiAVObject*)aim)->m_uiRefCount);
     }
     spAimObj.m_pObject = aim;
 

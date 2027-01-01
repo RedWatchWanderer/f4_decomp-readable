@@ -2134,6 +2134,14 @@ void Workshop::RequestScrapCallback::OnAccept() {
 
 // @f4 0x140247f00  shared/misc/Workshop.cpp:11555
 namespace ns_Workshop_MainStatusHandler_ProcessEvent {
+struct ActorValue
+{
+    char pad0[0x358];
+    void* pRESOURCE_FOOD; // +0x358
+    char pad360[0x8];
+    void* pRESOURCE_SAFETY; // +0x368
+};
+
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" void Workshop_InitItemRecipeMaps();
 extern "C" void* Workshop_ppAssignmentCategoryActorValueFormsA_1;
@@ -2143,9 +2151,9 @@ extern "C" int Workshop_MainStatusHandler_ProcessEvent(void* self, uint32_t* arE
 {
     if (*arEvt == 2) {
         void* a = BSTSingletonImplicit_ActorValue_QInstance();
-        Workshop_ppAssignmentCategoryActorValueFormsA_1 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a) + 0x358);
+        Workshop_ppAssignmentCategoryActorValueFormsA_1 = ((ActorValue*)a)->pRESOURCE_FOOD;
         void* b = BSTSingletonImplicit_ActorValue_QInstance();
-        Workshop_ppAssignmentCategoryActorValueFormsA_2 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0x368);
+        Workshop_ppAssignmentCategoryActorValueFormsA_2 = ((ActorValue*)b)->pRESOURCE_SAFETY;
         Workshop_InitItemRecipeMaps();
     }
     return Continue;
@@ -9078,6 +9086,12 @@ void std_Func_impl_Do_call_lambda_c29ad068(Object* apArg1)
 
 // @f4 0x14024f6d0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_e0e04721 {
+struct ActorValue
+{
+    char pad0[0x408];
+    void* pLOGIC_OPERATION; // +0x408
+};
+
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -9089,7 +9103,7 @@ extern "C" int32_t std_Func_impl_Do_call_lambda_e0e04721(void* self, layout::Pow
         uint64_t* vtable = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(obj) + 0x58);
         float result = reinterpret_cast<float(*)(void*, void*)>(vtable[1])(
             reinterpret_cast<uint8_t*>(obj) + 0x58,
-            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr) + 0x408));
+            ((ActorValue*)mgr)->pLOGIC_OPERATION);
         if (static_cast<int32_t>(result) != 0) {
             void* mgr2 = BSTSingletonImplicit_ActorValue_QInstance();
             uint64_t* vtable2 = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(obj) + 0x58);

@@ -113,6 +113,12 @@ void PlayerCharacter::UpdateISM(unsigned short aIndex, float afValue)
 }   // namespace ns_PlayerCharacter_UpdateISM
 
 // @f4 0x140ea1ca0  game/ai/PlayerCharacter.cpp:6557
+struct ActorValue
+{
+    char pad0[0xD0];
+    void* pEXPERIENCE; // +0xD0
+};
+
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" uint16_t Actor_GetLevel(void* self);
 extern "C" float GamePlayFormulas_GetRequiredExperiencePoints(uint32_t index);
@@ -127,7 +133,7 @@ struct Cls {
 extern "C" bool PlayerCharacter_UpdateLevel(Cls* self)
 {
     void* obj = BSTSingletonImplicit_ActorValue_QInstance();
-    float f = reinterpret_cast<ActorValueOwner*>(&self->unk58)->GetActorValue(*reinterpret_cast<const ActorValueInfo*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0xd0)));
+    float f = reinterpret_cast<ActorValueOwner*>(&self->unk58)->GetActorValue(*reinterpret_cast<const ActorValueInfo*>(((ActorValue*)obj)->pEXPERIENCE));
     uint16_t idx = Actor_GetLevel(self);
     float limit = GamePlayFormulas_GetRequiredExperiencePoints(static_cast<uint32_t>(idx) + 1);
     bool result = f >= limit;
@@ -135,7 +141,7 @@ extern "C" bool PlayerCharacter_UpdateLevel(Cls* self)
         for (;;) {
             PlayerCharacter_BeginLevelUp(self);
             void* obj2 = BSTSingletonImplicit_ActorValue_QInstance();
-            float f2 = reinterpret_cast<ActorValueOwner*>(&self->unk58)->GetActorValue(*reinterpret_cast<const ActorValueInfo*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj2) + 0xd0)));
+            float f2 = reinterpret_cast<ActorValueOwner*>(&self->unk58)->GetActorValue(*reinterpret_cast<const ActorValueInfo*>(((ActorValue*)obj2)->pEXPERIENCE));
             uint16_t idx2 = Actor_GetLevel(self);
             float limit2 = GamePlayFormulas_GetRequiredExperiencePoints(static_cast<uint32_t>(idx2) + 1);
             if (f2 < limit2) {

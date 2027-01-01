@@ -3785,6 +3785,12 @@ int ActorItemEquippedToMiscStatHandler::ActorItemEquippedToMiscStatHandler_Proce
 // @f4 0x140d689e0  game/misc/TESTrackedEvents.cpp:212
 namespace ns_ActorKillToMiscStatHandler_ProcessEvent {
 // src: PC_PDB_2019 0x140d689e0 (declaration types; members are read and written at byte offsets)
+struct Actor
+{
+    char pad0[0x418];
+    uint64_t pRace; // +0x418
+};
+
 
 extern uint64_t NukaColaSpell_DO_pForm;
 extern uint64_t TESObjectREFR_pPlayerRefr;
@@ -3839,7 +3845,7 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t self, uint8_t* arEvt)
         t1 = *(uint64_t*)(arEvt);
         if ((t1 != (uint64_t)0)) {
             if ((t1 == TESObjectREFR_pPlayerRefr)) {
-                t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x418);
+                t2 = ((Actor*)t0)->pRace;
                 if ((t2 != (uint64_t)0)) {
                     *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x8) = (uint8_t)0x0;
                     BGSKeywordForm_ForEachKeyword_ActorKillToMiscStatHandler((t2 + (uint64_t)0x78), self);

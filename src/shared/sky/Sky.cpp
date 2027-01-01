@@ -2599,6 +2599,13 @@ void Sky_Revert(void* apArg1)
 // @f4 0x140655540  shared/sky/Sky.cpp:4068
 namespace ns_Sky_RemoveReferenceEffect {
 // rewrite: vol (insights L0646)
+struct Sky
+{
+    char pad0[0x420];
+    uint64_t spCurrentReferenceEffect; // +0x420
+    uint64_t spLastReferenceEffect; // +0x428
+};
+
 
 // src: PC_PDB_2019 0x140655540 (declaration types; members are read and written at byte offsets)
 
@@ -2629,7 +2636,7 @@ void Sky_RemoveReferenceEffect(uint8_t* apEffect)
         if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x420) == (uint64_t)apEffect)) {
             t1 = ((Vol_420_uint64_t*)((uint8_t*)(uint8_t*)t0))->f;
             if ((t1 != (uint64_t)0)) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x420) = (uint64_t)0;
+                ((Sky*)t0)->spCurrentReferenceEffect = (uint64_t)0;
                 interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
                 if ((interlockedDecrement == 0)) {
                     ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))(t1);
@@ -2645,7 +2652,7 @@ void Sky_RemoveReferenceEffect(uint8_t* apEffect)
             if ((t3 == (uint64_t)apEffect)) {
                 t4 = ((Vol_428_uint64_t*)((uint8_t*)(uint8_t*)t0))->f;
                 if ((t4 != (uint64_t)0)) {
-                    *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x428) = (uint64_t)0;
+                    ((Sky*)t0)->spLastReferenceEffect = (uint64_t)0;
                     interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
                     if ((interlockedDecrement2 == 0)) {
                         ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t4) + 0x8))(t4);

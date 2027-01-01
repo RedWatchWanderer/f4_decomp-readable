@@ -15676,6 +15676,12 @@ Item* std_Allocate_lambda_f84b8c60(size_t _Count)
 
 // @f4 0x14022d150  VC/xrefwrap:431
 namespace ns_std_Callable_obj_ApplyX_GridAdjacencyMapNode {
+struct ActorValue
+{
+    char pad0[0x410];
+    void* pLOGIC_OUTPUT; // +0x410
+};
+
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -15693,7 +15699,7 @@ extern "C" int32_t std_Callable_obj_ApplyX_GridAdjacencyMapNode(void* self, layo
             uint64_t* vtable2 = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(obj) + 0x58);
             reinterpret_cast<void(*)(void*, void*, float)>(vtable2[9])(
                 reinterpret_cast<uint8_t*>(obj) + 0x58,
-                *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr2) + 0x410),
+                ((ActorValue*)mgr2)->pLOGIC_OUTPUT,
                 -1.0f);
         }
     }

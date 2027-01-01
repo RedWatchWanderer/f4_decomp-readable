@@ -179,10 +179,10 @@ void BSMultiBound_SaveBinary(BSMultiBound* apThis, NiStream& arStream)
 
 // @f4 0x141caa790  bsmain/BSMultiBound.cpp:139
 namespace ns_BSMultiBound_IsEqual {
-struct NiObject;
+struct Arg1;
 struct BSMultiBound;
 
-struct NiObject
+struct Arg1
 {
 	char pad00[0x10];
 	unsigned int u10;
@@ -200,7 +200,7 @@ struct BSMultiBound
 
 void NiObject_IsEqual();
 
-unsigned char BSMultiBound_IsEqual(BSMultiBound* apThis, NiObject* apObject)
+unsigned char BSMultiBound_IsEqual(BSMultiBound* apThis, Arg1* apObject)
 {
 	NiObject_IsEqual();
 	if (apThis->spShape == apObject->spShape)

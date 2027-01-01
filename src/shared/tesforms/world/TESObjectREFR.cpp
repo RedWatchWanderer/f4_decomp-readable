@@ -11460,7 +11460,7 @@ void TESObjectREFR::AddLight()
     }
 
     ExtraDataList* extraList = *(ExtraDataList**)((uint8_t*)self + 0xe0);
-    if (extraList == nullptr || *(uint8_t*)((uint8_t*)extraList + 0x1a) != 0x22 || self == pPlayer)
+    if (extraList == nullptr || ((TESBoundObject*)extraList)->cFormType != 0x22 || self == pPlayer)
         return;
 
     if (ExtraDataList_GetLitWaterRefs(*(ExtraDataList**)((uint8_t*)self + 0x100)) != nullptr)
@@ -26447,6 +26447,12 @@ extern "C" void TESObjectREFR_HasKeywordHelper(TESObjectREFR* self, void* apKeyw
 // @f4 0x140412240  shared/tesforms/world/TESObjectREFR.cpp:15620
 namespace ns_TESObjectREFR_FreeLoadedData {
 // src: PC_PDB_2019 0x140412240 (declaration types; members are read and written at byte offsets)
+struct LOADED_REF_DATA
+{
+    char pad0[0x8];
+    uint64_t m_spData3D; // +0x8
+};
+
 
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MemoryManager_Instance_uiinitFence[];
@@ -26464,7 +26470,7 @@ void TESObjectREFR_FreeLoadedData(uint8_t* self)
     uint8_t* sayToExtra;
     t0 = *(uint64_t *)&((fields::TESObjectREFR *)self)->pLoadedData;
     if ((t0 != (uint64_t)0)) {
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
+        t1 = ((LOADED_REF_DATA*)t0)->m_spData3D;
         if ((t1 != (uint64_t)0)) {
             ((NiRefObject *)t1)->DecRefCount();
         }

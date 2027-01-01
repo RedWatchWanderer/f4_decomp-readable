@@ -369,6 +369,12 @@ void CombatBehaviorFindLateralAttackLocation::CombatBehaviorFindLateralAttackLoc
 
 // @f4 0x1411080c0  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:193
 namespace ns_CombatBehaviorFindLateralAttackLocation_SaveGame {
+struct CombatBehaviorFindLateralAttackLocation
+{
+    char pad0[0x8];
+    void* spAimController; // +0x8
+};
+
 class BGSSaveFormBuffer;
 class CombatBehaviorFindLateralAttackLocation;
 void AITimer_SaveGame(void*, void*);
@@ -377,7 +383,7 @@ void CombatObjectT_Save_CombatObject(void*, void*);
 void CombatBehaviorFindLateralAttackLocation_SaveGame(void* apArg1, void* apSaveGameBuffer)
 {
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(apArg1));
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apArg1) + 8));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, ((CombatBehaviorFindLateralAttackLocation*)apArg1)->spAimController);
     AITimer_SaveGame(reinterpret_cast<uint8_t*>(apArg1) + 0x10, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorFindLateralAttackLocation_SaveGame
@@ -717,6 +723,12 @@ extern "C" int CombatPathingGoalPolicyFindAttackLocation_CalculateKey(CombatPath
 
 // @f4 0x141108e90  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:433
 namespace ns_CombatBehaviorFindAttackLocation_SaveGame {
+struct CombatBehaviorFindAttackLocation
+{
+    char pad0[0x8];
+    void* spAimController; // +0x8
+};
+
 class BGSSaveFormBuffer;
 class CombatBehaviorFindAttackLocation;
 void AITimer_SaveGame(void*, void*);
@@ -725,7 +737,7 @@ void CombatObjectT_Save_CombatObject(void*, void*);
 void CombatBehaviorFindAttackLocation_SaveGame(void* apArg1, void* apSaveGameBuffer)
 {
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(apArg1));
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apArg1) + 8));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, ((CombatBehaviorFindAttackLocation*)apArg1)->spAimController);
     AITimer_SaveGame(reinterpret_cast<uint8_t*>(apArg1) + 0x10, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorFindAttackLocation_SaveGame

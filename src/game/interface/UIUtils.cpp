@@ -2321,6 +2321,24 @@ int UIUtils_lambda_e4d29559_operator_call(Object* apArg1, Object6* apForm)
 
 // @f4 0x1412c2a80  game/interface/UIUtils.cpp:799
 namespace ns_InitSpecialActorValuePointers_UIUtils {
+struct ActorValue
+{
+    char pad0[0x18];
+    void* pAGILITY; // +0x18
+    char pad20[0x68];
+    void* pCHARISMA; // +0x88
+    char pad90[0x30];
+    void* pENDURANCE; // +0xC0
+    char padC8[0x38];
+    void* pINTELLIGENCE; // +0x100
+    char pad108[0x38];
+    void* pLUCK; // +0x140
+    char pad148[0x28];
+    void* pPERCEPTION; // +0x170
+    char pad178[0xD0];
+    void* pSTRENGTH; // +0x248
+};
+
 extern void* pSPECIAL_ActorValues;
 extern void* pSPECIAL_ActorValues_1;
 extern void* pSPECIAL_ActorValues_2;
@@ -2333,19 +2351,19 @@ void* BSTSingletonImplicit_ActorValue_QInstance();
 void InitSpecialActorValuePointers_UIUtils()
 {
     void* ptr1 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues = *(void**)((uint8_t*)ptr1 + 0x248);
+    pSPECIAL_ActorValues = ((ActorValue*)ptr1)->pSTRENGTH;
     void* ptr2 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_1 = *(void**)((uint8_t*)ptr2 + 0x170);
+    pSPECIAL_ActorValues_1 = ((ActorValue*)ptr2)->pPERCEPTION;
     void* ptr3 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_2 = *(void**)((uint8_t*)ptr3 + 0xc0);
+    pSPECIAL_ActorValues_2 = ((ActorValue*)ptr3)->pENDURANCE;
     void* ptr4 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_3 = *(void**)((uint8_t*)ptr4 + 0x88);
+    pSPECIAL_ActorValues_3 = ((ActorValue*)ptr4)->pCHARISMA;
     void* ptr5 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_4 = *(void**)((uint8_t*)ptr5 + 0x100);
+    pSPECIAL_ActorValues_4 = ((ActorValue*)ptr5)->pINTELLIGENCE;
     void* ptr6 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_5 = *(void**)((uint8_t*)ptr6 + 0x18);
+    pSPECIAL_ActorValues_5 = ((ActorValue*)ptr6)->pAGILITY;
     void* ptr7 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_6 = *(void**)((uint8_t*)ptr7 + 0x140);
+    pSPECIAL_ActorValues_6 = ((ActorValue*)ptr7)->pLUCK;
 }
 }   // namespace ns_InitSpecialActorValuePointers_UIUtils
 
