@@ -3114,7 +3114,7 @@ void Scaleform_HashsetCachedEntry_Clear_VectorGlyphShape(Scaleform_HashsetCached
 {
     VectorGlyphShape* child = holder->Value;
     if (child != NULL)
-        child->virtualObject.unknown010();
+        child->virtualObject.Release();
     holder->NextInChain = (VirtualObject*)-2;
 }
 }   // namespace ns_Scaleform_HashsetCachedEntry_Clear_VectorGlyphShape
@@ -3803,7 +3803,7 @@ void Scaleform_HashsetCachedEntry_Free_VectorGlyphShape(Scaleform_HashsetCachedE
 {
     VectorGlyphShape* child = holder->Value;
     if (child != NULL)
-        child->virtualObject.unknown010();
+        child->virtualObject.Release();
     holder->NextInChain = (VirtualObject*)-2;
 }
 }   // namespace ns_Scaleform_HashsetCachedEntry_Free_VectorGlyphShape

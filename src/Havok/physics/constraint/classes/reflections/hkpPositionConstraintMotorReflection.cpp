@@ -197,7 +197,7 @@ void hkpConstraintMotor_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkpConstraintMotor_operator_delete
 
@@ -213,7 +213,7 @@ void hkpLimitedForceConstraintMotor_operator_delete(GameObject* object, uint64_t
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ddf6f0  Havok/physics/constraint/motor/position/hkpPositionConstraintMotor.h:28
@@ -229,7 +229,7 @@ void hkpPositionConstraintMotor_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkpPositionConstraintMotor_operator_delete
 

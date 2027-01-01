@@ -206,7 +206,7 @@ void hkSocket_ReaderAdapter_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141997a20  Havok/common/base/system/io/socket/hkSocket.h:111
@@ -221,7 +221,7 @@ void hkSocket_WriterAdapter_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141997a70  Havok/common/base/system/io/socket/hkSocket.h:33
@@ -236,7 +236,7 @@ void hkSocket_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141997ac0

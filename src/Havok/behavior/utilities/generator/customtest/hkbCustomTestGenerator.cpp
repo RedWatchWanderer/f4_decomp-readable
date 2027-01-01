@@ -1450,7 +1450,7 @@ void hkbCustomTestGenerator_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f4cdc0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:349
@@ -1465,7 +1465,7 @@ void hkbCustomTestGeneratorAnnotatedTypes_operator_delete(GameObject* object, ui
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f4ce10  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:298
@@ -1480,7 +1480,7 @@ void hkbCustomTestGeneratorBoneTypes_operator_delete(GameObject* object, uint64_
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f4ce60  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:130
@@ -1495,7 +1495,7 @@ void hkbCustomTestGeneratorComplexTypes_operator_delete(GameObject* object, uint
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f4ceb0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:24
@@ -1510,7 +1510,7 @@ void hkbCustomTestGeneratorHiddenTypes_operator_delete(GameObject* object, uint6
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f4cf00  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:285
@@ -1525,7 +1525,7 @@ void hkbCustomTestGeneratorNestedTypes_operator_delete(GameObject* object, uint6
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f4cf50  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:249
@@ -1540,7 +1540,7 @@ void hkbCustomTestGeneratorNestedTypesBase_operator_delete(GameObject* object, u
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f4cfa0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:38
@@ -1555,7 +1555,7 @@ void hkbCustomTestGeneratorSimpleTypes_operator_delete(GameObject* object, uint6
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f4cff0  Havok/common/base/container/array/hkarray.inl:583

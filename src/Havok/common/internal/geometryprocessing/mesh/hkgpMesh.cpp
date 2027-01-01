@@ -9841,7 +9841,7 @@ void hkgpAbstractMesh_operator_delete_hkgpTriangulatorType(GameObject* object, u
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141962910  Havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.h:147
@@ -9857,7 +9857,7 @@ void hkgpAbstractMesh_operator_delete_hkgpMeshBase(GameObject* p, uint64_t nbyte
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkgpAbstractMesh_operator_delete_hkgpMeshBase
 
@@ -9874,7 +9874,7 @@ void hkgpTriangulatorType_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkgpTriangulatorType_operator_delete
 
@@ -9986,7 +9986,7 @@ void hkgpMesh_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkgpMesh_operator_delete
 
@@ -10003,7 +10003,7 @@ void hkgpTriangulatorBase_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkgpTriangulatorBase_operator_delete
 

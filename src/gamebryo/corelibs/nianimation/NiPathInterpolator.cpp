@@ -1694,7 +1694,7 @@ struct NiStream
 void NiStreamSaveBinary_short(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 2);
+    uint64_t value = vo->DoWrite(context, 2);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_short_NiPathInterpolator
@@ -1710,7 +1710,7 @@ struct NiStream
 void NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathInterpolator(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 2);
+    uint64_t value = vo->DoWrite(context, 2);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathInterpolator
@@ -1726,7 +1726,7 @@ struct NiStream
 void NiStreamSaveEnum_NiPathInterpolator_BankDir(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveEnum_NiPathInterpolator_BankDir

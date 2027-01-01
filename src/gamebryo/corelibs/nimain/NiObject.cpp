@@ -922,7 +922,7 @@ OwnedRef** NiPointer_NiObject_operator_assign(OwnedRef** destination, OwnedRef* 
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

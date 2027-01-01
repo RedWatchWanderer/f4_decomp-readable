@@ -7342,7 +7342,7 @@ void hkgpAbstractMesh_operator_delete_hkgpConvexHullImpl(GameObject* object, uin
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141824f20  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.h:154
@@ -7358,7 +7358,7 @@ void hkgpConvexHull_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkgpConvexHull_operator_delete
 

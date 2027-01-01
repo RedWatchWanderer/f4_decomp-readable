@@ -3586,7 +3586,7 @@ OwnedRef** NiPointer_BSAnimNote_operator_assign_NiControllerSequence(OwnedRef** 
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -3677,7 +3677,7 @@ OwnedRef** NiPointer_NiInterpController_operator_assign_NiControllerSequence(Own
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

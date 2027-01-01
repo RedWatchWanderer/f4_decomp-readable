@@ -13679,7 +13679,7 @@ OwnedRef** NiPointer_CombatCoverLocation_operator_assign_CombatCoverUtilities(Ow
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

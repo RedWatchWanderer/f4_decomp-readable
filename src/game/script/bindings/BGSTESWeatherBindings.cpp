@@ -92,7 +92,7 @@ struct Holder {
 // Reports entry 57 as "Weather".  src: STRING "Weather"
 void GameScript_BindTESWeatherTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(57, "Weather");
+    holder->pPtr->RegisterObjectType(57, "Weather");
 }
 
 // @f4 0x14144f9f0  game/script/bindings/BGSTESWeatherBindings.cpp:73

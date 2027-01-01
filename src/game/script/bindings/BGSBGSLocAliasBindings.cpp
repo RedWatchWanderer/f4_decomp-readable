@@ -151,7 +151,7 @@ struct Holder {
 // Reports entry 162 as "LocationAlias".  src: STRING "LocationAlias"
 void GameScript_BindBGSLocAliasTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(162, "LocationAlias");
+    holder->pPtr->RegisterObjectType(162, "LocationAlias");
 }
 
 // @f4 0x1413a97c0  game/script/bindings/BGSBGSLocAliasBindings.cpp:82

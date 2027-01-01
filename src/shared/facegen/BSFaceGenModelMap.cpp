@@ -813,7 +813,7 @@ OwnedRef** NiPointer_BSFaceGenModel_operator_assign_BSFaceGenModelMap(OwnedRef**
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -831,7 +831,7 @@ OwnedRef** NiPointer_BSFaceGenModelMap_Entry_operator_assign(OwnedRef** destinat
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

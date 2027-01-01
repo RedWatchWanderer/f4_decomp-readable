@@ -1208,7 +1208,7 @@ ShapeMeshProvider** Scaleform_GFx_ShapeBaseCharacterDef_BindResourcesInStyles(Sh
 {
     ShapeMeshProvider* holder = object->pShapeMeshProvider;
     if (holder != NULL)
-        holder->unknown010.unknown008();
+        holder->unknown010.AddRef();
     *destination = object->pShapeMeshProvider;
     return destination;
 }

@@ -4037,7 +4037,7 @@ void hkbBehaviorGraph_GlobalTransitionData_operator_delete(GameObject* p, uint64
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbBehaviorGraph_GlobalTransitionData_operator_delete
 

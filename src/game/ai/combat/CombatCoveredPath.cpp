@@ -7655,7 +7655,7 @@ OwnedRef** NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath(OwnedRe
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -7808,7 +7808,7 @@ OwnedRef** NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCovered
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

@@ -5219,7 +5219,7 @@ OwnedRef** NiPointer_ModelReferenceEffect_operator_assign_BipedAnim(OwnedRef** d
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5274,7 +5274,7 @@ OwnedRef** NiPointer_NiNode_operator_assign_BipedAnim(OwnedRef** destination, Ow
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5330,7 +5330,7 @@ OwnedRef** NiPointer_NiTexture_operator_assign_BipedAnim(OwnedRef** destination,
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

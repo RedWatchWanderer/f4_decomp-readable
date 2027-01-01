@@ -10241,7 +10241,7 @@ struct NiStream
 void NiStreamSaveBinary_BSGraphics_TextureAddressMode(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_BSGraphics_TextureAddressMode
@@ -10257,7 +10257,7 @@ OwnedRef** NiPointer_BSTextureSet_operator_assign_BSLightingShaderMaterial(Owned
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

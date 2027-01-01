@@ -4601,7 +4601,7 @@ OwnedRef** NiPointer_ReferenceEffect_operator_assign_Sky(OwnedRef** destination,
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

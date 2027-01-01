@@ -3390,7 +3390,7 @@ OwnedRef** NiPointer_NiAccumulator_operator_assign_BSCullingProcess(OwnedRef** d
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

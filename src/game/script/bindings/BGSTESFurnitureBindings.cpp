@@ -18,7 +18,7 @@ struct Holder {
 // Reports entry 42 as "Furniture".  src: STRING "Furniture"
 void GameScript_BindTESFurnitureTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(42, "Furniture");
+    holder->pPtr->RegisterObjectType(42, "Furniture");
 }
 
 // @f4 0x1413f0390  game/script/bindings/BGSTESFurnitureBindings.cpp:29

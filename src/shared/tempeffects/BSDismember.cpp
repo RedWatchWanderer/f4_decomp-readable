@@ -10804,7 +10804,7 @@ OwnedRef** NiPointer_BSShaderTextureSet_operator_assign_BSDismember(OwnedRef** d
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -10886,7 +10886,7 @@ OwnedRef** NiPointer_bhkNPCollisionObject_operator_assign_BSDismember(OwnedRef**
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -10914,7 +10914,7 @@ OwnedRef** BSTScrapSet_Entry_operator_assign_NiPointer(OwnedRef** destination, O
         }
         *destination = next;
         if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
+            previous->DeleteThis();
         }
     }
     return destination;

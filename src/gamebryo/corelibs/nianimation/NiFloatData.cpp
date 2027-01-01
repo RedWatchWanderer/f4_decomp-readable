@@ -501,7 +501,7 @@ struct NiStream
 void NiStreamSaveEnum_NiAnimationKey_KeyType(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveEnum_NiAnimationKey_KeyType
@@ -517,7 +517,7 @@ OwnedRef** NiPointer_NiFloatData_operator_assign(OwnedRef** destination, OwnedRe
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

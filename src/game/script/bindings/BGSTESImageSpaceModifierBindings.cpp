@@ -68,7 +68,7 @@ struct BSTSmartPointer_BSScript_IVirtualMachine {
 // Reports entry 93 as "ImageSpaceModifier".  src: STRING "ImageSpaceModifier"
 void GameScript_BindTESImageSpaceModifierTypeToScript(BSTSmartPointer_BSScript_IVirtualMachine* apVM)
 {
-    apVM->pPtr->Report(93, "ImageSpaceModifier");
+    apVM->pPtr->RegisterObjectType(93, "ImageSpaceModifier");
 }
 }   // namespace ns_GameScript_BindTESImageSpaceModifierTypeToScript
 

@@ -53,7 +53,7 @@ struct Holder {
 // Reports entry 144 as "ObjectMod".  src: STRING "ObjectMod"
 void GameScript_BindObjectModTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(144, "ObjectMod");
+    holder->pPtr->RegisterObjectType(144, "ObjectMod");
 }
 
 // @f4 0x142adf160  bsscript/bsscriptconstants.h:46

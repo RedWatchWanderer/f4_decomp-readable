@@ -85,7 +85,7 @@ struct Holder {
 // Reports entry 11 as "GlobalVariable".  src: STRING "GlobalVariable"
 void GameScript_BindTESGlobalTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(11, "GlobalVariable");
+    holder->pPtr->RegisterObjectType(11, "GlobalVariable");
 }
 
 // @f4 0x1413f0cf0  game/script/bindings/BGSTESGlobalBindings.cpp:45

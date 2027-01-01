@@ -2929,7 +2929,7 @@ OwnedRef** NiPointer_EquippedItemData_operator_assign_BGSProcedureUseWeapon(Owne
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

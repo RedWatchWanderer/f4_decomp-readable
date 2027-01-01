@@ -1387,7 +1387,7 @@ void hkcdVertexGeometry_VPolygonCollection_operator_delete(GameObject* object, u
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141fe6b90  Havok/geometry/collide/datastructures/planar/geometry/hkcdVertexGeometry.h:133
@@ -1430,7 +1430,7 @@ void hkcdVertexGeometry_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkcdVertexGeometry_operator_delete
 

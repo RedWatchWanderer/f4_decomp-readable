@@ -5964,7 +5964,7 @@ void hkbnpRefCountedId_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418d9bd0  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:29
@@ -5980,7 +5980,7 @@ void hkbnpRefCountedId_hknpBodyId_operator_delete(GameObject* p, uint64_t nbytes
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbnpRefCountedId_hknpBodyId_operator_delete
 
@@ -5997,7 +5997,7 @@ void hknpGroupCollisionFilterBase_operator_delete(GameObject* p, uint64_t nbytes
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpGroupCollisionFilterBase_operator_delete
 
@@ -6032,7 +6032,7 @@ void hkbPhysicsInterface_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418d9d00  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:54
@@ -6048,7 +6048,7 @@ void hkbnpPhysicsInterface_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbnpPhysicsInterface_operator_delete
 
@@ -6065,7 +6065,7 @@ void hknpCharacterProxyCinfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpCharacterProxyCinfo_operator_delete
 
@@ -6082,7 +6082,7 @@ void hknpCharacterRigidBodyCinfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpCharacterRigidBodyCinfo_operator_delete
 
@@ -6098,7 +6098,7 @@ void hknpGroupCollisionFilter_operator_delete(GameObject* object, uint64_t index
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418d9e40  Havok/common/base/types/hkrefptr.inl:109

@@ -881,7 +881,7 @@ struct NiStream
 void NiStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType
@@ -897,7 +897,7 @@ struct NiStream
 void NiStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType
@@ -1208,7 +1208,7 @@ OwnedRef** NiPointer_NiGeometry_operator_assign(OwnedRef** destination, OwnedRef
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

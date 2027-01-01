@@ -1464,7 +1464,7 @@ OwnedRef** NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

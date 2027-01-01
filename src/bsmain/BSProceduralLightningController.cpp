@@ -1981,7 +1981,7 @@ OwnedRef** NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningCont
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -2035,7 +2035,7 @@ OwnedRef** NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningContro
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

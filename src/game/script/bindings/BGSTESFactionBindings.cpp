@@ -1126,7 +1126,7 @@ struct Holder {
 // Reports entry 14 as "Faction".  src: STRING "Faction"
 void GameScript_BindTESFactionTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(14, "Faction");
+    holder->pPtr->RegisterObjectType(14, "Faction");
 }
 
 // @f4 0x1413ea7b0  game/script/bindings/BGSTESFactionBindings.cpp:389

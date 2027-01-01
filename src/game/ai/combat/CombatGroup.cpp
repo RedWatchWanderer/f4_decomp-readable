@@ -15115,7 +15115,7 @@ OwnedRef** NiPointer_CombatCluster_operator_assign_CombatGroup(OwnedRef** destin
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

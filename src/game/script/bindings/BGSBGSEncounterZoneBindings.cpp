@@ -273,7 +273,7 @@ struct BSTSmartPointer_BSScript_IVirtualMachine {
 // Reports entry 106 as "EncounterZone".  src: STRING "EncounterZone"
 void GameScript_BindBGSEncounterZoneTypeToScript(BSTSmartPointer_BSScript_IVirtualMachine* apVM)
 {
-    apVM->pPtr->Report(106, "EncounterZone");
+    apVM->pPtr->RegisterObjectType(106, "EncounterZone");
 }
 }   // namespace ns_GameScript_BindBGSEncounterZoneTypeToScript
 

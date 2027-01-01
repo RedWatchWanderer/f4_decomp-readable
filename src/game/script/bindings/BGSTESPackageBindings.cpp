@@ -153,7 +153,7 @@ struct Holder {
 // Reports entry 82 as "Package".  src: STRING "Package"
 void GameScript_BindTESPackageTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(82, "Package");
+    holder->pPtr->RegisterObjectType(82, "Package");
 }
 
 // @f4 0x141447f40  game/script/bindings/BGSTESPackageBindings.cpp:50

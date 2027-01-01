@@ -5793,7 +5793,7 @@ OwnedRef** NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference(OwnedR
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

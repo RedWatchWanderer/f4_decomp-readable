@@ -775,7 +775,7 @@ void hkbManualSelectorTransitionEffect_operator_delete(GameObject* object, uint6
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141eef060  Havok/common/base/container/array/hkarray.inl:583

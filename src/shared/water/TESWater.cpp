@@ -5270,7 +5270,7 @@ OwnedRef** NiPointer_TESWaterDisplacement_operator_assign(OwnedRef** destination
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5324,7 +5324,7 @@ OwnedRef** NiPointer_TESWaterNormals_operator_assign(OwnedRef** destination, Own
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5341,7 +5341,7 @@ OwnedRef** NiPointer_TESWaterNormals_operator_assign_2(OwnedRef** destination, O
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5358,7 +5358,7 @@ OwnedRef** NiPointer_TESWaterReflections_operator_assign(OwnedRef** destination,
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

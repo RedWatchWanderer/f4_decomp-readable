@@ -12,7 +12,7 @@ struct Holder {
 // Reports entry 36 as "Static".  src: STRING "Static"
 void GameScript_BindTESObjectSTATTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(36, "Static");
+    holder->pPtr->RegisterObjectType(36, "Static");
 }
 
 // @f4 0x142adc440  bsscript/bsscriptconstants.h:46

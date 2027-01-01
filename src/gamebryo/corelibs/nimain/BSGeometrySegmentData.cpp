@@ -4501,7 +4501,7 @@ struct NiStream
 void NiStreamSaveBinary_unsigned_short(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 2);
+    uint64_t value = vo->DoWrite(context, 2);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_short_BSGeometrySegmentData

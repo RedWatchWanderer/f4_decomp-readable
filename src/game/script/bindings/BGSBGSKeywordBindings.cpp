@@ -181,7 +181,7 @@ struct Holder {
 // Reports entry 4 as "Keyword".  src: STRING "Keyword"
 void GameScript_BindBGSKeywordTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(4, "Keyword");
+    holder->pPtr->RegisterObjectType(4, "Keyword");
 }
 
 // @f4 0x1413a86f0  bsmain/BSQueuedResourceCollection.h:216

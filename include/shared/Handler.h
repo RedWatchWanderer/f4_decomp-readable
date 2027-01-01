@@ -6,5 +6,5 @@ struct Handler
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
+    virtual void blockFree(GameObject* object, unsigned int index);
 };

@@ -199,7 +199,7 @@ struct Holder {
 // Reports entry 160 as "Alias".  src: STRING "Alias"
 void GameScript_BindBGSBaseAliasTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(160, "Alias");
+    holder->pPtr->RegisterObjectType(160, "Alias");
 }
 
 // @f4 0x1413a5860  game/script/bindings/BGSBGSBaseAliasBindings.cpp:69

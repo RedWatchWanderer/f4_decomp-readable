@@ -124,7 +124,7 @@ struct Holder {
 // Reports entry 43 as "Weapon".  src: STRING "Weapon"
 void GameScript_BindTESObjectWEAPTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(43, "Weapon");
+    holder->pPtr->RegisterObjectType(43, "Weapon");
 }
 
 // @f4 0x141446c70  bsmain/BSQueuedResourceCollection.h:216

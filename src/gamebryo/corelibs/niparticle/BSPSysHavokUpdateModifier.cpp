@@ -1091,7 +1091,7 @@ OwnedRef** NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateMod
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

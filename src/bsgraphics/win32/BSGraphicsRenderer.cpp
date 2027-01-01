@@ -11102,7 +11102,7 @@ void BSGraphics_Renderer_DestroyShader_HullShader(void* context, HullShader* apS
 {
     VirtualObject* object = apShader->pShader;
     if (object != NULL)
-        object->unknown010();
+        object->Release();
 }
 }   // namespace ns_BSGraphics_Renderer_DestroyShader_HullShader
 
@@ -11388,7 +11388,7 @@ void BSGraphics_Renderer_DestroyShader_PixelShader(void* context, PixelShader* a
 {
     VirtualObject* object = apShader->pShader;
     if (object != NULL)
-        object->unknown010();
+        object->Release();
 }
 }   // namespace ns_BSGraphics_Renderer_DestroyShader_PixelShader
 
@@ -11576,7 +11576,7 @@ void BSGraphics_Renderer_DestroyShader_ComputeShader(void* context, ComputeShade
 {
     VirtualObject* object = apShader->pShader;
     if (object != NULL)
-        object->unknown010();
+        object->Release();
 }
 }   // namespace ns_BSGraphics_Renderer_DestroyShader_ComputeShader
 

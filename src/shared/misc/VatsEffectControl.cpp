@@ -4018,7 +4018,7 @@ OwnedRef** NiPointer_BSGeometrySegmentData_operator_assign_VatsEffectControl(Own
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

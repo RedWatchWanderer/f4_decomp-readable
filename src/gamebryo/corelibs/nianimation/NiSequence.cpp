@@ -743,7 +743,7 @@ OwnedRef** NiPointer_NiTransformController_operator_assign_NiSequence(OwnedRef**
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

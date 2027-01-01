@@ -1720,7 +1720,7 @@ OwnedRef** NiPointer_NiSkinData_operator_assign_NiSkinInstance(OwnedRef** destin
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -1774,7 +1774,7 @@ OwnedRef** NiPointer_NiSkinPartition_operator_assign_NiSkinInstance(OwnedRef** d
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

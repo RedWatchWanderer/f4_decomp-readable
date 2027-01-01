@@ -1484,7 +1484,7 @@ OwnedRef** NiPointer_BGSAttackData_operator_assign(OwnedRef** destination, Owned
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

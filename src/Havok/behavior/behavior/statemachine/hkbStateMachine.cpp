@@ -6504,7 +6504,7 @@ void hkbStateMachine_EventPropertyArray_operator_delete(GameObject* object, uint
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418a1dd0  Havok/behavior/behavior/statemachine/hkbStateMachine.h:491
@@ -6519,7 +6519,7 @@ void hkbStateMachine_StateInfo_operator_delete(GameObject* object, uint64_t inde
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418a1e20  Havok/behavior/behavior/statemachine/hkbStateMachine.h:440
@@ -6534,7 +6534,7 @@ void hkbStateMachine_TransitionInfoArray_operator_delete(GameObject* object, uin
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418a1e70  Havok/behavior/behavior/node/hkbBindable.h:35
@@ -6601,7 +6601,7 @@ void hkbStateMachine_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418a1f50  Havok/common/base/container/array/hkarray.inl:583

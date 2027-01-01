@@ -1820,7 +1820,7 @@ void hkcdPlanarSolid_ArrayMgr_operator_delete(GameObject* object, uint64_t index
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f01c10  Havok/geometry/collide/datastructures/planar/memory/hkcdConvexCellsCollection.h:22
@@ -1877,7 +1877,7 @@ void hkcdPlanarCsgOperand_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f01cd0  Havok/common/base/types/hkrefptr.inl:73

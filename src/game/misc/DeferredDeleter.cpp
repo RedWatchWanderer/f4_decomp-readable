@@ -6913,7 +6913,7 @@ OwnedRef** NiPointer_BSCloneReserver_operator_assign_DeferredDeleter(OwnedRef** 
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

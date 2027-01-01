@@ -17,7 +17,7 @@ struct Holder {
 // Reports entry 98 as "ActorValue".  src: STRING "ActorValue"
 void GameScript_BindActorValueTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(98, "ActorValue");
+    holder->pPtr->RegisterObjectType(98, "ActorValue");
 }
 
 // @f4 0x1413a4e40  game/script/bindings/BGSActorValueBindings.cpp:41

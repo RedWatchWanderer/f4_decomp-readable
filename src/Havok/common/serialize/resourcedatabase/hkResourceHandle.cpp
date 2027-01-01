@@ -1138,7 +1138,7 @@ void hkMemoryResourceContainer_operator_delete(GameObject* object, uint64_t inde
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ef9ee0  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:243
@@ -1153,7 +1153,7 @@ void hkMemoryResourceHandle_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ef9f30  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:39
@@ -1168,7 +1168,7 @@ void hkResourceBase_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ef9f80  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:132
@@ -1183,7 +1183,7 @@ void hkResourceContainer_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ef9fd0  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:68
@@ -1198,7 +1198,7 @@ void hkResourceHandle_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141efa020  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:218

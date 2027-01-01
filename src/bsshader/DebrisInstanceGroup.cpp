@@ -1788,7 +1788,7 @@ OwnedRef** NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGro
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

@@ -4351,7 +4351,7 @@ OwnedRef** NiPointer_BSTempEffect_operator_assign_BGSDecalManager(OwnedRef** des
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -4443,7 +4443,7 @@ OwnedRef** NiPointer_BSTriShape_operator_assign_BGSDecalManager(OwnedRef** desti
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

@@ -1326,7 +1326,7 @@ OwnedRef** NiPointer_ImageSpaceModifierInstance_operator_assign_TES(OwnedRef** d
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -1380,7 +1380,7 @@ OwnedRef** NiPointer_NiAVObject_operator_assign_TES(OwnedRef** destination, Owne
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

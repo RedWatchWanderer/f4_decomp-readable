@@ -46,7 +46,7 @@ struct NiStream
 void NiAnimationKey_SaveBinary(NiStream& stream, NiAnimationKey* pkKey)
 {
     VirtualObject* vo = stream.m_pkOstr;
-    uint64_t value = vo->unknown030(pkKey, 4);
+    uint64_t value = vo->DoWrite(pkKey, 4);
     vo->total += value;
 }
 

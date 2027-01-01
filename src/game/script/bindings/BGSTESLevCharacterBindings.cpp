@@ -168,7 +168,7 @@ struct Holder {
 // Reports entry 46 as "LeveledActor".  src: STRING "LeveledActor"
 void GameScript_BindTESLevCharacterTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(46, "LeveledActor");
+    holder->pPtr->RegisterObjectType(46, "LeveledActor");
 }
 
 // @f4 0x1413f24c0  game/script/bindings/BGSTESLevCharacterBindings.cpp:53

@@ -792,7 +792,7 @@ struct NiStream
 void NiStreamSaveBinary_BSAnimNote_AnimNoteType(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_BSAnimNote_AnimNoteType

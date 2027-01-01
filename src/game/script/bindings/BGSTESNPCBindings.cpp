@@ -142,7 +142,7 @@ struct BSTSmartPointer_BSScript_IVirtualMachine {
 // Reports entry 45 as "ActorBase".  src: STRING "ActorBase"
 void GameScript_BindTESNPCTypeToScript(BSTSmartPointer_BSScript_IVirtualMachine* apVM)
 {
-    apVM->pPtr->Report(45, "ActorBase");
+    apVM->pPtr->RegisterObjectType(45, "ActorBase");
 }
 }   // namespace ns_GameScript_BindTESNPCTypeToScript
 

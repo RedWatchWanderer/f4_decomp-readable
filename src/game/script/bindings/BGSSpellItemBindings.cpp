@@ -437,7 +437,7 @@ struct Holder {
 // Reports entry 25 as "Spell".  src: STRING "Spell"
 void GameScript_BindSpellItemTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(25, "Spell");
+    holder->pPtr->RegisterObjectType(25, "Spell");
 }
 
 // @f4 0x1413e7a90  game/script/bindings/BGSSpellItemBindings.cpp:232

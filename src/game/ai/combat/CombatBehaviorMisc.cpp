@@ -10686,7 +10686,7 @@ OwnedRef** NiPointer_CombatArea_operator_assign_CombatBehaviorMisc(OwnedRef** de
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

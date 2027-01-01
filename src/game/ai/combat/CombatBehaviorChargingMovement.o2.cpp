@@ -3448,7 +3448,7 @@ OwnedRef** NiPointer_CombatChargingSearchData_operator_assign_CombatBehaviorChar
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -3601,7 +3601,7 @@ OwnedRef** NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement(O
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -3686,7 +3686,7 @@ OwnedRef** NiPointer_CombatTargetLocationSearch_operator_assign_CombatBehaviorCh
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

@@ -586,7 +586,7 @@ struct Holder {
 // Reports entry 132 as "Sound".  src: STRING "Sound"
 void GameScript_BindBGSSoundDescriptorFormTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(132, "Sound");
+    holder->pPtr->RegisterObjectType(132, "Sound");
 }
 
 // @f4 0x14144d980  game/script/bindings/BGSBGSSoundDescriptorFormBindings.cpp:148

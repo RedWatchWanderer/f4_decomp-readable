@@ -591,7 +591,7 @@ struct Holder {
 // Reports entry 80 as "Quest".  src: STRING "Quest"
 void GameScript_BindTESQuestTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(80, "Quest");
+    holder->pPtr->RegisterObjectType(80, "Quest");
 }
 
 // @f4 0x141449980  game/script/bindings/BGSTESQuestBindings.cpp:425

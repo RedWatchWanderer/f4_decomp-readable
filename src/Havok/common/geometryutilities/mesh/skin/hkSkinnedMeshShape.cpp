@@ -1004,7 +1004,7 @@ void hkSkinnedMeshShape_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f58c90  Havok/common/geometryutilities/mesh/skin/hkSkinnedMeshShape.h:158
@@ -1019,7 +1019,7 @@ void hkStorageSkinnedMeshShape_operator_delete(GameObject* object, uint64_t inde
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f58cf0  Havok/common/base/types/hkrefptr.inl:73

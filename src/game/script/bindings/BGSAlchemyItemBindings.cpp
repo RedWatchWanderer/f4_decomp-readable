@@ -28,7 +28,7 @@ struct Holder {
 // Reports entry 48 as "Potion".  src: STRING "Potion"
 void GameScript_BindAlchemyItemTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(48, "Potion");
+    holder->pPtr->RegisterObjectType(48, "Potion");
 }
 
 // @f4 0x1413a5060  game/script/bindings/BGSAlchemyItemBindings.cpp:29

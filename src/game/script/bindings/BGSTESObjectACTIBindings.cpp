@@ -19,7 +19,7 @@ struct Holder {
 // Reports entry 27 as "Activator".  src: STRING "Activator"
 void GameScript_BindTESObjectACTITypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(27, "Activator");
+    holder->pPtr->RegisterObjectType(27, "Activator");
 }
 
 // @f4 0x1413f76a0  game/script/bindings/BGSTESObjectACTIBindings.cpp:27

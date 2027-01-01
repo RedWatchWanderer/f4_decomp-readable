@@ -26,7 +26,7 @@ struct Holder {
 // Reports entry 35 as "MiscObject".  src: STRING "MiscObject"
 void GameScript_BindTESObjectMISCTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(35, "MiscObject");
+    holder->pPtr->RegisterObjectType(35, "MiscObject");
 }
 
 // @f4 0x1413fb050
