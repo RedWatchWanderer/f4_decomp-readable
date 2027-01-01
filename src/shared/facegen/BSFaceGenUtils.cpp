@@ -2017,14 +2017,14 @@ void BSFaceGenUtils_AddHeadPartOnActor(BSFaceGenUtils* apThis, Actor* apHeadPart
     if (apThis != 0)
     {
         void* pfadenode = apThis->Get3D(0);
-        NiNode* result2 = apThis->GetFaceNodeSkinned();
+        NiNode* faceNodeSkinned = apThis->GetFaceNodeSkinned();
         void* pnpc = Actor_GetNPC(apThis);
         BSFaceGenUtils* value16 = apThis;
         if (pnpc != 0)
         {
-            BSFaceGenUtils_PrepareHeadPart(result2, apHeadPartToAdd, pnpc, (uint8_t)(((unsigned int)apThis->uiMoreFlags >> 5) & 1));
-            TESNPC_ApplyAllCustomizationMorphs(pnpc, apHeadPartToAdd, result2);
-            NiObject* result6 = result2->GetObjectByName(&apHeadPartToAdd->cFormEditorID);
+            BSFaceGenUtils_PrepareHeadPart(faceNodeSkinned, apHeadPartToAdd, pnpc, (uint8_t)(((unsigned int)apThis->uiMoreFlags >> 5) & 1));
+            TESNPC_ApplyAllCustomizationMorphs(pnpc, apHeadPartToAdd, faceNodeSkinned);
+            NiObject* result6 = faceNodeSkinned->GetObjectByName(&apHeadPartToAdd->cFormEditorID);
             BSFaceGenUtils* value13 = apThis;
             if (result6 != 0)
             {
@@ -2035,15 +2035,15 @@ void BSFaceGenUtils_AddHeadPartOnActor(BSFaceGenUtils* apThis, Actor* apHeadPart
                     if (BSFaceGenManager_bUseRaceMorph_uValue_str != 0 || BSFaceGenManager_bUseCustomizationMorphs_uValue_str != 0)
                     {
                         tmp = 1;
-                        BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(result2, &tmp);
+                        BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(faceNodeSkinned, &tmp);
                     }
-                    BSFaceGenUtils_PrepareHeadPartForShaders(result2, apHeadPartToAdd, pnpc, 0);
-                    BSFaceGenNiNode_FixSkinInstances(result2, pfadenode, ptri, 0);
+                    BSFaceGenUtils_PrepareHeadPartForShaders(faceNodeSkinned, apHeadPartToAdd, pnpc, 0);
+                    BSFaceGenNiNode_FixSkinInstances(faceNodeSkinned, pfadenode, ptri, 0);
                     UpdateData.pCamera = 0;
                     UpdateData.m10 = 0;
                     UpdateData.fTime = 0.0f;
                     UpdateData.FadeNodeDepth = 0;
-                    NiAVObject_Update(result2, &UpdateData);
+                    NiAVObject_Update(faceNodeSkinned, &UpdateData);
                 }
                 value13 = (BSFaceGenUtils*)ptri;
             }
@@ -3303,8 +3303,8 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(lambda_ba125011* self, Group* a
 {
     struct { __int64 q[38]; } id;
     Preset* morphPreset;
-    unsigned int v1027;
-    TESRace* v1028;
+    unsigned int presetMaskID;
+    TESRace* formRace;
     Entry* tintingTemplateEntryByID;
     unsigned int entryType;
     __int64 asShaderTextureSet;
@@ -3315,8 +3315,8 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(lambda_ba125011* self, Group* a
     __int64 v1116;
     __int64 v1117;
     layout::BSResource_ID* bSResourceID;
-    __int64 v1132;
-    __int64 v1133;
+    __int64 ext;
+    __int64 file;
     __int64 v1135;
     __int64 v1136;
     __int64 v1137;
@@ -3385,9 +3385,9 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(lambda_ba125011* self, Group* a
     unsigned int v1339;
     morphPreset = TESNPC_GetMorphPreset((__int64)(self->arNPC), (__int64)((__int64)(apGroup)), (int)((int)(0)));
     if (morphPreset == (__int64)0) goto LCopy;
-    v1027 = (unsigned int)(apGroup->usPresetMaskID);
-    v1028 = self->arNPC->pFormRace;
-    tintingTemplateEntryByID = TESRace_GetTintingTemplateEntryByID((__int64)(v1028), (int)((int)(v1027)), (__int64)(self->arNPC));
+    presetMaskID = (unsigned int)(apGroup->usPresetMaskID);
+    formRace = self->arNPC->pFormRace;
+    tintingTemplateEntryByID = TESRace_GetTintingTemplateEntryByID((__int64)(formRace), (int)((int)(presetMaskID)), (__int64)(self->arNPC));
     if (tintingTemplateEntryByID == (__int64)0) goto LCopy;
     entryType = (int)BGSCharacterTint_GetEntryType((int)((int)(tintingTemplateEntryByID->eSlot)));
     if (entryType != (unsigned int)0) goto LCopy;
@@ -3410,9 +3410,9 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(lambda_ba125011* self, Group* a
             v1117 = (__int64)((__int64)&id + (__int64)16);
             bSResourceID = BSResource_ID_ctor_char_BSResourceID((__int64)(v1117), (__int64)(v1116));
             *(int*)((char*)((__int64)&id) + 8) = (int)(bSResourceID->uiDir);
-            v1132 = (unsigned int)(static_cast<int>(bSResourceID->uiExt));
-            v1133 = (unsigned int)(static_cast<int>(bSResourceID->uiFile));
-            v1135 = (__int64)((__int64)(v1132 << (unsigned char)32) | v1133);
+            ext = (unsigned int)(static_cast<int>(bSResourceID->uiExt));
+            file = (unsigned int)(static_cast<int>(bSResourceID->uiFile));
+            v1135 = (__int64)((__int64)(ext << (unsigned char)32) | file);
             *(int*)((char*)((__int64)&id)) = (int)((unsigned int)(v1135));
             v1136 = (__int64)((unsigned __int64)(v1135) >> (unsigned char)32);
             *(int*)((char*)((__int64)&id) + 4) = (int)((unsigned int)(v1136));
@@ -3638,11 +3638,11 @@ uint64_t BSFixedString_operator_assign(uint64_t, uint64_t, uint32_t, uint64_t);
 
 uint32_t BSFaceGenUtils_lambda_0b47755c_operator_call(lambda_0b47755c* self, uint64_t apN)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->auiNameListIndex);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value1);
+    const uint64_t nameListIndex = reinterpret_cast<uint64_t>(self->auiNameListIndex);
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(nameListIndex);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self->apNameList);
-    *reinterpret_cast<uint32_t*>(value1) = static_cast<uint32_t>(static_cast<uint64_t>(value3) + 0x1);
-    BSFixedString_operator_assign(value4 + (static_cast<uint64_t>(value3) * 8), (apN + 16), value3, value1);
+    *reinterpret_cast<uint32_t*>(nameListIndex) = static_cast<uint32_t>(static_cast<uint64_t>(value3) + 0x1);
+    BSFixedString_operator_assign(value4 + (static_cast<uint64_t>(value3) * 8), (apN + 16), value3, nameListIndex);
     return BSVisit::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_0b47755c_operator_call
@@ -6288,22 +6288,22 @@ void TESNPC::ForEachHeadPart(CopyOutHeadParts* t)
         Object3* cur = (Object3*)value6;
         unsigned __int64 cur2 = (unsigned int)value7;
         unsigned int result4;
-        BSScrapArray_BGSHeadPart_ptr* value10;
+        BSScrapArray_BGSHeadPart_ptr* intoArray;
         void* value11;
         do
         {
-            value10 = t->rIntoArray;
+            intoArray = t->rIntoArray;
             value11 = cur->m0;
-            int value12 = t->rIntoArray->uiAllocSize;
+            int allocSize = t->rIntoArray->uiAllocSize;
             void* value13 = &t->rIntoArray->m18;
             tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-            tmp.m8 = value10;
-            result4 = BSTArrayBase_AddUninitialized(value13, &tmp, value12, 8);
+            tmp.m8 = intoArray;
+            result4 = BSTArrayBase_AddUninitialized(value13, &tmp, allocSize, 8);
             tmp.m0 = BSTArrayBase_IAllocatorFunctor_vftable;
             if (result4 != -1)
             {
                 unsigned int index = result4;
-                void* data = value10->pBuffer;
+                void* data = intoArray->pBuffer;
                 void** slot = (void**)data + index;
                 if (slot)
                 {
@@ -8256,12 +8256,12 @@ uint64_t BSReadWriteLock_UnlockRead(uint64_t);
 uint32_t NiObjectNET_GetExtraDataSize(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     uint32_t result;
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (!(value61 == 0)) {
-        BSReadWriteLock_LockForRead(value61 + 0x18, arg2, arg3, arg4);
-        const uint32_t value321 = *reinterpret_cast<const uint32_t*>(value61 + 0x10);
-        if (!(value61 + 0x18 == 0)) {
-            BSReadWriteLock_UnlockRead(value61 + 0x18);
+    const uint64_t extra = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    if (!(extra == 0)) {
+        BSReadWriteLock_LockForRead(extra + 0x18, arg2, arg3, arg4);
+        const uint32_t value321 = *reinterpret_cast<const uint32_t*>(extra + 0x10);
+        if (!(extra + 0x18 == 0)) {
+            BSReadWriteLock_UnlockRead(extra + 0x18);
         }
         result = static_cast<uint32_t>(static_cast<uint16_t>(value321));
     } else {

@@ -7146,10 +7146,10 @@ extern "C" void BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtr
 
 extern "C" void BSTScatterTableBase_RemoveAtImpl_ushort(layout::BSTScatterTableBase_unsigned_short_unsigned_short* self, uint16_t* key, void* aValue)
 {
-    uint32_t local40;
+    uint32_t crc;
     void* local48;
-    BSCRC32_GenerateCRC_2(&local40, *key, 0);
-    uint32_t r8d = local40;
+    BSCRC32_GenerateCRC_2(&crc, *key, 0);
+    uint32_t r8d = crc;
     void* rdx = self->pTable;
     local48 = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtractValueFunctor(self, rdx, r8d, key, &local48);

@@ -372,10 +372,10 @@ void QueuedReference_dtor(__int64 self)
     unsigned int interlockedDecrement;
     __int64 v1092;
     unsigned int interlockedDecrement2;
-    __int64 v1110;
+    __int64 attachDistant3DTask;
     unsigned int v1111;
     unsigned int v1113;
-    __int64 v1127;
+    __int64 oldCloned3D;
     __int64 v1142;
     __int64 t13;
     unsigned int t15;
@@ -430,22 +430,22 @@ void QueuedReference_dtor(__int64 self)
             }
         }
     }
-    v1110 = (__int64)(*(__int64*)((char*)(v1007) + 792));
+    attachDistant3DTask = (__int64)(*(__int64*)((char*)(v1007) + 792));
     v1111 = (unsigned int)((int)1);
-    if (v1110 != (__int64)0) {
-        t26 = (__int64)((__int64)&*(int*)((char*)(v1110) + 48));
+    if (attachDistant3DTask != (__int64)0) {
+        t26 = (__int64)((__int64)&*(int*)((char*)(attachDistant3DTask) + 48));
         t28 = (int)_InterlockedDecrement((long*)(t26));
         if (t28 == (int)0) {
             v1113 = (unsigned int)(v1111);
-            ((IOTask*)(v1110))->s0((int)((int)(v1113)));
+            ((IOTask*)(attachDistant3DTask))->s0((int)((int)(v1113)));
         }
     }
-    v1127 = (__int64)(*(__int64*)((char*)(v1007) + 784));
-    if (v1127 != (__int64)0) {
-        t33 = (__int64)((__int64)&*(int*)((char*)(v1127) + 8));
+    oldCloned3D = (__int64)(*(__int64*)((char*)(v1007) + 784));
+    if (oldCloned3D != (__int64)0) {
+        t33 = (__int64)((__int64)&*(int*)((char*)(oldCloned3D) + 8));
         t35 = (int)_InterlockedDecrement((long*)(t33));
         if (t35 == (int)0) {
-            ((vc3*)(v1127))->DeleteThis();
+            ((vc3*)(oldCloned3D))->DeleteThis();
         }
     }
     v1142 = (__int64)(v1007 + (__int64)1040);
@@ -1588,7 +1588,7 @@ void IOManager_ProcessQueue_dtor(uint8_t *);
 void ModelLoader_dtor(uint8_t *self)
 {
     struct { uint32_t v; } w_v1;
-    uint64_t *v2;
+    uint64_t *backgroundProcessThread;
 
     w_v1.v = etMemContextS;
     etMemContextS = 0x56;
@@ -1596,9 +1596,9 @@ void ModelLoader_dtor(uint8_t *self)
     if (uiLoaderShutdown == 0) {
         ((ModelLoader *)(self))->Shutdown();
     }
-    v2 = *(uint64_t * *)&((fields::ModelLoader *)self)->pBackgroundProcessThread;
-    if (v2 != (uint64_t *)0x0) {
-        (*(void (**)(uint64_t *, uint64_t))*v2)(v2,1);
+    backgroundProcessThread = *(uint64_t * *)&((fields::ModelLoader *)self)->pBackgroundProcessThread;
+    if (backgroundProcessThread != (uint64_t *)0x0) {
+        (*(void (**)(uint64_t *, uint64_t))*backgroundProcessThread)(backgroundProcessThread,1);
     }
     etMemContextS = w_v1.v;
     IOManager_ProcessQueue_dtor((uint8_t *)(self + 0x80));
@@ -1800,14 +1800,14 @@ uint64_t BSTaskThread_SignalTask(uint64_t);
 
 void ModelLoader_ResumeBackgroundProcessing(ModelLoader* self)
 {
-    layout::BackgroundProcessThread* value1 = self->pBackgroundProcessThread;
-    const uint32_t value2 = value1->m_ThreadID;
+    layout::BackgroundProcessThread* backgroundProcessThread = self->pBackgroundProcessThread;
+    const uint32_t threadID = backgroundProcessThread->m_ThreadID;
     const uint32_t callResult1 = static_cast<uint32_t>(GetCurrentThreadId());
-    if (value2 == callResult1) {
+    if (threadID == callResult1) {
         return;
     }
-    BSTaskThread_SignalTask(reinterpret_cast<uint64_t>(value1));
-    SetEvent(reinterpret_cast<void*>(value1->PauseEvent.hEvent));
+    BSTaskThread_SignalTask(reinterpret_cast<uint64_t>(backgroundProcessThread));
+    SetEvent(reinterpret_cast<void*>(backgroundProcessThread->PauseEvent.hEvent));
 }
 }   // namespace ns_ModelLoader_ResumeBackgroundProcessing
 
@@ -7474,15 +7474,15 @@ public:
 
 uint64_t QueuedCharacter_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x328);
-    if (value1 == 0) {
+    const uint64_t oldQueuedHead = *reinterpret_cast<const uint64_t*>(self + 0x328);
+    if (oldQueuedHead == 0) {
         return QueuedReference_dtor(self);
     }
-    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x30)->fetch_sub(1) - 1);
+    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldQueuedHead + 0x30)->fetch_sub(1) - 1);
     if (atomicValue2 != 0) {
         return QueuedReference_dtor(self);
     }
-    delete reinterpret_cast<IOTask*>(value1);
+    delete reinterpret_cast<IOTask*>(oldQueuedHead);
     return QueuedReference_dtor(self);
 }
 }   // namespace ns_QueuedCharacter_dtor
@@ -8266,16 +8266,16 @@ void* BSAutoQueuedResourceCollection_operator_arrow_BSTextureDB(BSAutoQueuedReso
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xe0, 0, 0));
+        Object2* memory = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xe0, 0, 0));
         Object2* value5;
-        if (result2 != 0)
+        if (memory != 0)
         {
-            BSTextureDB_QueuedHandles_ctor(result2, apArg1->ePriority, apArg1->pParent);
-            result2->md0 = 0;
-            result2->m0 = BSTextureDB_QueuedHandlesWithCallback_vftable_QueuedFile;
-            result2->md8 = 0;
-            result2->m60 = BSTextureDB_QueuedHandlesWithCallback_vftable_BSResource;
-            value5 = result2;
+            BSTextureDB_QueuedHandles_ctor(memory, apArg1->ePriority, apArg1->pParent);
+            memory->md0 = 0;
+            memory->m0 = BSTextureDB_QueuedHandlesWithCallback_vftable_QueuedFile;
+            memory->md8 = 0;
+            memory->m60 = BSTextureDB_QueuedHandlesWithCallback_vftable_BSResource;
+            value5 = memory;
         }
         else
         {
@@ -9872,9 +9872,9 @@ extern void BSFixedString_operator_assign(uint64_t, uint64_t);
 
 uint64_t BSResource_Streamer_AcquireEntry_TRI(int64_t self,int64_t apReq,int64_t arArgs)
 {
-  uint64_t value1;
+  uint64_t oldEntry;
 
-  value1 = *(uint64_t *)(apReq + 0x38);
+  oldEntry = *(uint64_t *)(apReq + 0x38);
   self = self + (((((apReq - self) + -0x2000) >> 6) & 0xffffffffU) + 0x980) * 0x18;
   *(uint8_t *)(arArgs + 0xc) = *(uint8_t *)(self + 0xc);
   *(uint32_t *)(arArgs + 8) = *(uint32_t *)(self + 8);
@@ -9883,7 +9883,7 @@ uint64_t BSResource_Streamer_AcquireEntry_TRI(int64_t self,int64_t apReq,int64_t
   BSFixedString_operator_assign((uint64_t)(arArgs), (uint64_t)(self));
   BSFixedString_operator_assign((uint64_t)(arArgs + 0x10), (uint64_t)(self + 0x10));
   *(uint64_t *)(apReq + 0x38) = 0;
-  return value1;
+  return oldEntry;
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_TRI
 
@@ -12953,12 +12953,12 @@ void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
             TESObjectREFR_SetHasTemp3D(self->pRef, 1);
             return;
         }
-        const uint64_t value3 = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
-        if (!(value3 == 0)) {
+        const uint64_t oldNode = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
+        if (!(oldNode == 0)) {
             self->spNode.m_pObject = nullptr;
-            const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
+            const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldNode + 0x8)->fetch_sub(1) - 1);
             if (!(atomicValue5 != 0)) {
-                reinterpret_cast<DispatchInterface_83*>(value3)->DeleteThis();
+                reinterpret_cast<DispatchInterface_83*>(oldNode)->DeleteThis();
                 return;
             }
             return;

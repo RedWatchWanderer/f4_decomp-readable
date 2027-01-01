@@ -1306,18 +1306,18 @@ uint64_t BGSProcedureFleeExecState_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSProcedureFleeExecState_vftable);
     BGSProcedureFleeExecState_RecycleChildren();
-    const uint64_t value281 = *reinterpret_cast<const uint64_t*>(self + 0x40);
-    if (!(value281 == 0)) {
+    const uint64_t avoidRefsBuffer = *reinterpret_cast<const uint64_t*>(self + 0x40);
+    if (!(avoidRefsBuffer == 0)) {
         BSTArrayHeapAllocator_Deallocate(self + 0x40);
         *reinterpret_cast<uint32_t*>(self + 0x50) = 0;
     }
     BSTArrayBase_dtor(self + 0x50);
     BSTArrayHeapAllocator_dtor(self + 0x40);
-    const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    if (!(value691 == 0)) {
-        const uint32_t atomicValue781 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value691 + 0x8)->fetch_sub(1) - 1);
+    const uint64_t oldRequest = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    if (!(oldRequest == 0)) {
+        const uint32_t atomicValue781 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldRequest + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue781 != 0)) {
-            delete reinterpret_cast<BSPathingRequest*>(value691);
+            delete reinterpret_cast<BSPathingRequest*>(oldRequest);
         }
     }
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
@@ -1440,9 +1440,9 @@ void BGSProcedureFleeExecState_RecycleChildren(BGSProcedureFleeExecState* apArg1
     if (apArg1->pTravelExecState != 0)
     {
         void* pTravelExecState2 = apArg1->pTravelExecState;
-        void* result5 = apArg1->pTravelExecState->QType();
+        void* type = apArg1->pTravelExecState->QType();
         void* result6 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-        Object5* result7 = (Object5*)(BSTFactoryManager_GetFactory_IProcedureTreeExecState(result6, result5));
+        Object5* result7 = (Object5*)(BSTFactoryManager_GetFactory_IProcedureTreeExecState(result6, type));
         if (result7 != 0)
         {
             result7->Destroy(pTravelExecState2);

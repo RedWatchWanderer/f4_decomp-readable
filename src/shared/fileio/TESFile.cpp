@@ -3157,16 +3157,16 @@ extern uint32_t NiFile_ms_iSeekSet;
 
 uint64_t TESFile_CloseForm(layout::TESFile* self)
 {
-  layout::BSFile* value1;
+  layout::BSFile* file;
   uint64_t value2;
 
   self->fileHeaderInfo.iFormCount = self->fileHeaderInfo.iFormCount + 1;
   self->m_saveform.length = self->m_savechunkoffset;
   reinterpret_cast<NiFile*>(self->m_pFile)->Seek((uint64_t)(self->m_saveformoffset), NiFile_ms_iSeekSet);
   if (reinterpret_cast<uint32_t*>(&self->m_saveform) != (uint32_t *)0x0) {
-    value1 = self->m_pFile;
-    value2 = ((NiFile *)value1)->DoWrite((const void *)(&self->m_saveform), (uint64_t)(0x18));
-    value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
+    file = self->m_pFile;
+    value2 = ((NiFile *)file)->DoWrite((const void *)(&self->m_saveform), (uint64_t)(0x18));
+    file->m_uiAbsoluteCurrentPos = file->m_uiAbsoluteCurrentPos + value2;
     if (value2 < 0x18) {
       _errno();
       self->m_lastError = 10;
@@ -6946,9 +6946,9 @@ extern uint64_t FileFinder_pFinder;
 
 uint64_t FileFinder_Locate(uint64_t apName, uint64_t apFilePath, uint64_t aiFlags, uint64_t aiArchiveType)
 {
-    const uint64_t value1 = FileFinder_pFinder;
-    if (!(value1 == 0)) {
-        const uint64_t callResult1 = FileFinder_Exist(value1, apName, apFilePath, static_cast<uint32_t>(aiFlags), static_cast<uint32_t>(aiArchiveType));
+    const uint64_t finder = FileFinder_pFinder;
+    if (!(finder == 0)) {
+        const uint64_t callResult1 = FileFinder_Exist(finder, apName, apFilePath, static_cast<uint32_t>(aiFlags), static_cast<uint32_t>(aiArchiveType));
         return callResult1;
     }
     return static_cast<uint64_t>(0);

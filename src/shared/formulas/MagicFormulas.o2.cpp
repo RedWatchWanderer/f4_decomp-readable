@@ -439,9 +439,9 @@ extern uint64_t pPlayer;
 uint32_t MagicFormulas::CalcMaxPlayerRunes()
 {
     uint32_t outputValue1;
-    const uint64_t value2 = pPlayer;
+    const uint64_t player = pPlayer;
     outputValue1 = iMaxPlayerRunes_uValue_str;
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MODIFY_MAX_PLACEABLE_MINES, value2, reinterpret_cast<uintptr_t>(&outputValue1));
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MODIFY_MAX_PLACEABLE_MINES, player, reinterpret_cast<uintptr_t>(&outputValue1));
     return outputValue1;
 }
 

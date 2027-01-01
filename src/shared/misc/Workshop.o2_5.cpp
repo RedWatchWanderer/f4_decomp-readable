@@ -3204,8 +3204,8 @@ void Workshop_lambda_292d6e88_operator_call(lambda_292d6e88* self, layout::TESOb
             const uint32_t value381 = *reinterpret_cast<const uint32_t*>(value351 + 0x14);
             const uint64_t callResult411 = ExtraDataList_IsPowerLink(self->arConnection->spExtraList.pPtr, value381);
             if (!(static_cast<uint8_t>(callResult411) != 0)) {
-                ExtraDataList* value631 = self->arConnection->spExtraList.pPtr;
-                ExtraDataList_AddPowerLink(value631, *reinterpret_cast<const uint64_t*>(self->pwire), 0);
+                ExtraDataList* extraList = self->arConnection->spExtraList.pPtr;
+                ExtraDataList_AddPowerLink(extraList, *reinterpret_cast<const uint64_t*>(self->pwire), 0);
                 reinterpret_cast<DispatchInterface_56*>(self->arConnection)->AddChange(0x200);
             }
         }

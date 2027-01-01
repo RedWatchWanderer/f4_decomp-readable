@@ -2714,21 +2714,21 @@ public:
 void ExtraDataList::SetTimeLeft(float afTimeLeft)
 {
     uint8_t *self = (uint8_t *)this;
-    uint8_t *v3;
+    uint8_t *extraData;
     uint8_t *this_00;
 
     MemoryContextScope ctx0(0x5e);
-    v3 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('\'')));
-    if (v3 != (uint8_t *)0x0) {
-        *(float *)(v3 + 0x18) = afTimeLeft;
+    extraData = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('\'')));
+    if (extraData != (uint8_t *)0x0) {
+        *(float *)(extraData + 0x18) = afTimeLeft;
     }
     else {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
         this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
-        v3 = (uint8_t *)0x0;
-        ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != (uint8_t *)0x0 ? (uint8_t *)ExtraTimeLeft_ctor(this_00,afTimeLeft) : v3)));
+        extraData = (uint8_t *)0x0;
+        ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != (uint8_t *)0x0 ? (uint8_t *)ExtraTimeLeft_ctor(this_00,afTimeLeft) : extraData)));
     }
     return;
 }
@@ -2770,21 +2770,21 @@ void ExtraDataList::SetSoul(SOUL_LEVEL aeVal)
 {
     uint8_t *self = (uint8_t *)this;
     uint32_t a1 = (uint32_t)aeVal;
-    uint8_t *v2;
+    uint8_t *extraData;
     uint8_t *this_00;
 
     MemoryContextScope ctx0(0x5e);
-    v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_SOUL)));
-    if (v2 != (uint8_t *)0x0) {
-        v2[0x18] = ((uint8_t)(a1));
+    extraData = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_SOUL)));
+    if (extraData != (uint8_t *)0x0) {
+        extraData[0x18] = ((uint8_t)(a1));
     }
     else {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
         this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
-        v2 = (uint8_t *)0x0;
-        ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != (uint8_t *)0x0 ? (uint8_t *)ExtraSoul_ctor(this_00,a1) : v2)));
+        extraData = (uint8_t *)0x0;
+        ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != (uint8_t *)0x0 ? (uint8_t *)ExtraSoul_ctor(this_00,a1) : extraData)));
     }
     return;
 }

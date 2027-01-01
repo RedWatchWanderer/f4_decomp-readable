@@ -316,10 +316,10 @@ extern uint64_t sBloodSplatterFlare01Filename_uValue_str;
 void ScreenSplatterTextureManager_Begin(uint64_t self)
 {
     BSTextureDB_Request_char(sBloodSplatterAlpha01OPTFilename_uValue_str, self + 0x8, 1, 0, 0, 0, 0, 0, 1);
-    const uint64_t value3 = sBloodSplatterColor01OPTFilename_uValue_str;
-    BSTextureDB_Request_char(value3, self, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
-    const uint64_t value5 = sBloodSplatterFlare01Filename_uValue_str;
-    BSTextureDB_Request_char(value5, self + 0x10, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
+    const uint64_t bloodSplatterColor01OPTFilename = sBloodSplatterColor01OPTFilename_uValue_str;
+    BSTextureDB_Request_char(bloodSplatterColor01OPTFilename, self, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
+    const uint64_t bloodSplatterFlare01Filename = sBloodSplatterFlare01Filename_uValue_str;
+    BSTextureDB_Request_char(bloodSplatterFlare01Filename, self + 0x10, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
 }
 
 // @f4 0x1401e65e0  bscore/BSRandom.h:56

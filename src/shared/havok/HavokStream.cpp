@@ -277,8 +277,8 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
 
 void HavokSystem_HavokStackFunc(uint64_t apThread, uint32_t auiThreadNum)
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
-    const uint64_t callResult1 = bhkMultithreadedSystem_QMaxNumHavokJobThreads(value1);
+    const uint64_t multithreadedSystem = BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
+    const uint64_t callResult1 = bhkMultithreadedSystem_QMaxNumHavokJobThreads(multithreadedSystem);
     if (!(auiThreadNum >= static_cast<uint32_t>(callResult1))) {
         BSHavok_SetHavokStackSize(apThread, 0x32000, static_cast<uint32_t>(static_cast<uint64_t>(auiThreadNum) + 0x1));
         return;
@@ -417,17 +417,17 @@ extern unsigned char hkBaseObject_vftable[];
 uint64_t HavokFileStreambufReader_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HavokFileStreambufReader_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (value2 == 0) {
+    const uint64_t oldFile = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (oldFile == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     }
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-    if (value3 == 0) {
+    const uint8_t owned = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    if (owned == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     }
-    delete reinterpret_cast<BSFile*>(value2);
+    delete reinterpret_cast<BSFile*>(oldFile);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
 }
@@ -447,9 +447,9 @@ public:
 
 uint64_t HavokFileStreambufReader_read(HavokFileStreambufReader* self, uint64_t apBuf, uint64_t aiBytes)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pFile);
-    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))));
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
+    const uint64_t file = reinterpret_cast<uint64_t>(self->pFile);
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(file)->DoRead(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))));
+    *reinterpret_cast<uint64_t*>(file + 0x8) = (*reinterpret_cast<const uint64_t*>(file + 0x8) + callResult1);
     return callResult1;
 }
 }   // namespace ns_HavokFileStreambufReader_read
@@ -616,12 +616,12 @@ extern unsigned char hkBaseObject_vftable[];
 
 uint64_t HavokFileStreambufWriter_dtor(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    const uint8_t owned = *reinterpret_cast<const uint8_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HavokFileStreambufWriter_vftable);
-    if (!(value1 == 0)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        if (!(value3 == 0)) {
-            delete reinterpret_cast<BSFile*>(value3);
+    if (!(owned == 0)) {
+        const uint64_t oldFile = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        if (!(oldFile == 0)) {
+            delete reinterpret_cast<BSFile*>(oldFile);
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
             return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         }
@@ -650,9 +650,9 @@ public:
 
 uint64_t HavokFileStreambufWriter_write(HavokFileStreambufWriter* self, uint64_t apBuf, uint64_t aiBytes)
 {
-    layout::BSFile* value1 = self->pFile;
-    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))));
-    value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
+    layout::BSFile* file = self->pFile;
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(file)->DoWrite(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))));
+    file->m_uiAbsoluteCurrentPos = (file->m_uiAbsoluteCurrentPos + callResult1);
     return callResult1;
 }
 }   // namespace ns_HavokFileStreambufWriter_write

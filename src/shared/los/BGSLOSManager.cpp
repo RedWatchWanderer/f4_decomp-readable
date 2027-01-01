@@ -22,17 +22,17 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSLOSManager;
 void BGSLOSManager_dtor(uint64_t self)
 {
     BGSLOSManager_pInstance = static_cast<uint64_t>(0);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value2 == 0) {
+    const uint64_t oldGridArray = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (oldGridArray == 0) {
         BSTSingletonSDMBase_pinstanceS_BGSLOSManager = static_cast<uint64_t>(0);
         return;
     }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldGridArray + 0x8)->fetch_sub(1) - 1);
     if (atomicValue3 != 0) {
         BSTSingletonSDMBase_pinstanceS_BGSLOSManager = static_cast<uint64_t>(0);
         return;
     }
-    reinterpret_cast<DispatchInterface_21*>(value2)->DeleteThis();
+    reinterpret_cast<DispatchInterface_21*>(oldGridArray)->DeleteThis();
     BSTSingletonSDMBase_pinstanceS_BGSLOSManager = static_cast<uint64_t>(0);
     return;
 }

@@ -992,8 +992,8 @@ void TESLeveledList_AddKeywordChancesToInstanceFilter(uint64_t self, uint64_t ar
 {
     uint64_t outputValue1;
     outputValue1 = arFilter;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(reinterpret_cast<uintptr_t>(&outputValue1), value2);
+    const uint64_t keywordChance = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(reinterpret_cast<uintptr_t>(&outputValue1), keywordChance);
 }
 
 // @f4 0x14015c850  shared/formcomponents/TESLeveledList.cpp:282
@@ -2322,13 +2322,13 @@ uint64_t CALCED_OBJECT_ctor(uint64_t self, uint64_t arCopy)
     *reinterpret_cast<uint32_t*>(self + 0x10) = *reinterpret_cast<const uint32_t*>(arCopy + 0x10);
     ContainerItemExtra_Copy(self + 0x18, arCopy + 0x18);
     *reinterpret_cast<uint32_t*>(self + 0x30) = *reinterpret_cast<const uint32_t*>(arCopy + 0x30);
-    const uint8_t value18 = *reinterpret_cast<const uint8_t*>(arCopy + 0x34);
-    *reinterpret_cast<uint8_t*>(self + 0x34) = static_cast<uint8_t>(static_cast<uint32_t>(value18));
-    const uint8_t value20 = *reinterpret_cast<const uint8_t*>(arCopy + 0x35);
-    *reinterpret_cast<uint8_t*>(self + 0x35) = static_cast<uint8_t>(static_cast<uint32_t>(value20));
+    const uint8_t tierStartLevel = *reinterpret_cast<const uint8_t*>(arCopy + 0x34);
+    *reinterpret_cast<uint8_t*>(self + 0x34) = static_cast<uint8_t>(static_cast<uint32_t>(tierStartLevel));
+    const uint8_t altLevelsPerTier = *reinterpret_cast<const uint8_t*>(arCopy + 0x35);
+    *reinterpret_cast<uint8_t*>(self + 0x35) = static_cast<uint8_t>(static_cast<uint32_t>(altLevelsPerTier));
     BSTArray_CopyTo_BGSKeyword_uint(arCopy + 0x38, self + 0x38);
-    const uint8_t value23 = *reinterpret_cast<const uint8_t*>(arCopy + 0x36);
-    *reinterpret_cast<uint8_t*>(self + 0x36) = static_cast<uint8_t>(static_cast<uint32_t>(value23));
+    const uint8_t epic = *reinterpret_cast<const uint8_t*>(arCopy + 0x36);
+    *reinterpret_cast<uint8_t*>(self + 0x36) = static_cast<uint8_t>(static_cast<uint32_t>(epic));
     return self;
 }
 

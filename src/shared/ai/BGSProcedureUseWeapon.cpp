@@ -2896,11 +2896,11 @@ void EquippedWeapon_dtor(layout::EquippedWeapon* self)
             reinterpret_cast<DispatchInterface_1f*>(value131)->DeleteThis();
         }
     }
-    TBO_InstanceData* value341 = self->Item.spInstanceData.pPtr;
-    if (!(value341 == 0)) {
-        const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
+    TBO_InstanceData* oldInstanceData = self->Item.spInstanceData.pPtr;
+    if (!(oldInstanceData == 0)) {
+        const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInstanceData)->value));
         if (!(atomicValue431 != 0)) {
-            delete reinterpret_cast<DispatchInterface_39*>(value341);
+            delete reinterpret_cast<DispatchInterface_39*>(oldInstanceData);
         }
     }
 }

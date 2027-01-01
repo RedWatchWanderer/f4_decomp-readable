@@ -906,14 +906,14 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
     __int64 v1007;
     __int64 v1009;
     unsigned int i;
-    __int64 v1054;
+    __int64 decalNodeBuffer;
     __int64 v1055;
     __int64 v1056;
     __int64 v1057;
     __int64 parentFadeNode;
     __int64 v1072;
     __int64 v1119;
-    unsigned int v1120;
+    unsigned int decalNodeSize;
     __int64 v1121;
     __int64 v1122;
     {
@@ -937,9 +937,9 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
           i = (unsigned int)((unsigned int)(v1007));
           if ((unsigned int)*(int*)((char*)(v1009) + 8616) > (unsigned int)(v1007)) {
               do {
-                  v1054 = (__int64)(*(__int64*)((char*)(v1009) + 8600));
+                  decalNodeBuffer = (__int64)(*(__int64*)((char*)(v1009) + 8600));
                   v1055 = (unsigned int)(i);
-                  v1056 = (__int64)(*(__int64*)((char*)(v1054) + (v1055)*8));
+                  v1056 = (__int64)(*(__int64*)((char*)(decalNodeBuffer) + (v1055)*8));
                   if (v1056 != (__int64)0) {
                       v1057 = (__int64)(*(__int64*)((char*)(v1056) + 40));
                       if (v1057 != (__int64)0) {
@@ -966,9 +966,9 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
           }
           v1119 = (__int64)(*(__int64*)((char*)(v1009) + 8600));
           if (v1119 != (__int64)0) {
-              v1120 = (unsigned int)(*(int*)((char*)(v1009) + 8616));
-              if (v1120 != (unsigned int)0) {
-                  v1121 = (unsigned int)(v1120);
+              decalNodeSize = (unsigned int)(*(int*)((char*)(v1009) + 8616));
+              if (decalNodeSize != (unsigned int)0) {
+                  v1121 = (unsigned int)(decalNodeSize);
                   do {
                       v1122 = (__int64)(*(__int64*)((char*)(v1119)));
                       if (v1122 != (__int64)0) {
@@ -1552,7 +1552,7 @@ void BGSDecalManager_QueueSkinnedDecal(__int64 obj, __int64 obj2, __int64 obj3)
     } locals;
     __int64 ptr2;
     __int64 value;
-    __int64 ptr4;
+    __int64 segmentData;
     unsigned int triangleCount;
     __int64 ptr6;
     __int64 value3;
@@ -1599,9 +1599,9 @@ void BGSDecalManager_QueueSkinnedDecal(__int64 obj, __int64 obj2, __int64 obj3)
                     value = ((VObject2*)obj3)->GetSegmentData();
                     if (value != 0) {
                         *(__int64*)obj3;
-                        ptr4 = ((VObject3*)obj3)->GetSegmentData();
+                        segmentData = ((VObject3*)obj3)->GetSegmentData();
                         triangleCount = *(int *)&((fields::BSTriShape *)obj3)->TriangleCount;
-                        if ((unsigned int)*(int*)(ptr4 + 0x34) <= triangleCount) {
+                        if ((unsigned int)*(int*)(segmentData + 0x34) <= triangleCount) {
                             *(__int64*)locals.first;
                             ((VObject4*)locals.first)->Initialize();
                             ptr6 = obj + 128;
@@ -3841,10 +3841,10 @@ uint64_t DoAddDecal_ctor(uint64_t self, uint64_t arDecalData, uint64_t abForceAd
     *reinterpret_cast<uint64_t*>(self) = arDecalData;
     *reinterpret_cast<uint32_t*>(self + 0x8) = static_cast<uint32_t>(auiSkinnedDecalsThisFrame);
     *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
-    const uint8_t value4 = BGSDecalManager_bForceAllDecals_uValue_str;
-    *reinterpret_cast<uint8_t*>(self + 0x10) = (static_cast<uint8_t>(static_cast<uint32_t>(value4)) | static_cast<uint8_t>(abForceAdd));
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arDecalData + 0xd8);
-    *reinterpret_cast<uint8_t*>(self + 0x11) = static_cast<uint8_t>(value6 > 0);
+    const uint8_t forceAllDecals = BGSDecalManager_bForceAllDecals_uValue_str;
+    *reinterpret_cast<uint8_t*>(self + 0x10) = (static_cast<uint8_t>(static_cast<uint32_t>(forceAllDecals)) | static_cast<uint8_t>(abForceAdd));
+    const uint32_t sceneGraphIndex = *reinterpret_cast<const uint32_t*>(arDecalData + 0xd8);
+    *reinterpret_cast<uint8_t*>(self + 0x11) = static_cast<uint8_t>(sceneGraphIndex > 0);
     return self;
 }
 
@@ -5162,10 +5162,10 @@ void* BGSDecalManager_PendingSkinnedDecal_scalar_deleting_dtor(PendingSkinnedDec
     }
     if (apArg1->spTempEffect != 0)
     {
-        BSTempEffect* value2 = apArg1->spTempEffect;
+        BSTempEffect* oldTempEffect = apArg1->spTempEffect;
         if (_InterlockedDecrement((long*)&apArg1->spTempEffect->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldTempEffect->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

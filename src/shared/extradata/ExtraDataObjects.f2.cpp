@@ -393,7 +393,7 @@ extern unsigned char real_3f800000[];
 unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(layout::ExtraAttachedArrows3D_DataItem* self)
 {
     NiAVObject* v1002;
-    __int64 v1003;
+    __int64 flags;
     __int64 v1001;
     __int64 v1004;
     __int64 v1017;
@@ -405,8 +405,8 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(layout::ExtraAttachedAr
     v1002 = self->spArrow3D.m_pObject;
     if (v1002 != (__int64)0) {
         __int64 v1018;
-          v1003 = (unsigned int)(*(unsigned int*)(&v1002->m_uFlags));
-        v1001 = (__int64)((unsigned __int64)(v1003) >> (unsigned char)14);
+          flags = (unsigned int)(*(unsigned int*)(&v1002->m_uFlags));
+        v1001 = (__int64)((unsigned __int64)(flags) >> (unsigned char)14);
         t2 = (unsigned char)((unsigned char)(v1001) & (unsigned char)1);
         if (t2 != (unsigned char)0) {
             {

@@ -82,9 +82,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 layout::InventoryInterface_Handle* InventoryInterface_Handle_ctor_BGSInventoryInterface(layout::InventoryInterface_Handle* self, layout::InventoryInterface_Handle* arhCopy)
 {
-    const uint32_t value1 = arhCopy->uiID;
-    self->uiID = value1;
-    if (value1 == 0xffffffffu) {
+    const uint32_t arhCopyId = arhCopy->uiID;
+    self->uiID = arhCopyId;
+    if (arhCopyId == 0xffffffffu) {
         return self;
     }
     BGSInventoryInterface_IncRefCount(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, reinterpret_cast<uint64_t>(self));

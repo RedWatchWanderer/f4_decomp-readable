@@ -932,58 +932,58 @@ BGSProcedureEscortExecState::~BGSProcedureEscortExecState()
     BGSProcedureEscortExecState_RecycleChildren(this);
     if (this->spEscortedToGoalMessageQueue_pPtr != 0)
     {
-        void* value2 = this->spEscortedToGoalMessageQueue_pPtr;
+        void* oldEscortedToGoalMessageQueue = this->spEscortedToGoalMessageQueue_pPtr;
         if (_InterlockedDecrement((long*)&this->spEscortedToGoalMessageQueue_pPtr->uiRefCount) == 0)
         {
-            BSActorPathingMessageQueue_scalar_deleting_dtor(value2, 1);
+            BSActorPathingMessageQueue_scalar_deleting_dtor(oldEscortedToGoalMessageQueue, 1);
         }
     }
     if (this->spMeToGoalMessageQueue_pPtr != 0)
     {
-        void* value4 = this->spMeToGoalMessageQueue_pPtr;
+        void* oldMeToGoalMessageQueue = this->spMeToGoalMessageQueue_pPtr;
         if (_InterlockedDecrement((long*)&this->spMeToGoalMessageQueue_pPtr->uiRefCount) == 0)
         {
-            BSActorPathingMessageQueue_scalar_deleting_dtor(value4, 1);
+            BSActorPathingMessageQueue_scalar_deleting_dtor(oldMeToGoalMessageQueue, 1);
         }
     }
     if (this->spEscortedToGoalRequest_pPtr != 0)
     {
-        BSPathingRequest* value6 = this->spEscortedToGoalRequest_pPtr;
+        BSPathingRequest* escortedToGoalRequest = this->spEscortedToGoalRequest_pPtr;
         if (_InterlockedDecrement((long*)&this->spEscortedToGoalRequest_pPtr->uiRefCount) == 0)
         {
-            value6->vf0(1);
+            escortedToGoalRequest->vf0(1);
         }
     }
     if (this->spMeToGoalRequest_pPtr != 0)
     {
-        Object5* value8 = this->spMeToGoalRequest_pPtr;
+        Object5* meToGoalRequest = this->spMeToGoalRequest_pPtr;
         if (_InterlockedDecrement((long*)&this->spMeToGoalRequest_pPtr->uiRefCount) == 0)
         {
-            value8->vf0(1);
+            meToGoalRequest->vf0(1);
         }
     }
     if (this->DeferredPathHelper_spRequest_pPtr != 0)
     {
-        Object6* value10 = this->DeferredPathHelper_spRequest_pPtr;
+        Object6* request = this->DeferredPathHelper_spRequest_pPtr;
         if (_InterlockedDecrement((long*)&this->DeferredPathHelper_spRequest_pPtr->uiRefCount) == 0)
         {
-            value10->vf0(1);
+            request->vf0(1);
         }
     }
     if (this->DeferredPathHelper_spMessageQueue_pPtr != 0)
     {
-        void* value12 = this->DeferredPathHelper_spMessageQueue_pPtr;
+        void* oldMessageQueue = this->DeferredPathHelper_spMessageQueue_pPtr;
         if (_InterlockedDecrement((long*)&this->DeferredPathHelper_spMessageQueue_pPtr->uiRefCount) == 0)
         {
-            BSActorPathingMessageQueue_scalar_deleting_dtor(value12, 1);
+            BSActorPathingMessageQueue_scalar_deleting_dtor(oldMessageQueue, 1);
         }
     }
     if (this->spPathRequest_pPtr != 0)
     {
-        PathingRequest* value14 = this->spPathRequest_pPtr;
+        PathingRequest* pathRequest = this->spPathRequest_pPtr;
         if (_InterlockedDecrement((long*)&this->spPathRequest_pPtr->uiRefCount) == 0)
         {
-            value14->vf0(1);
+            pathRequest->vf0(1);
         }
     }
     if (this->EscortedActorsA_pBuffer != 0)

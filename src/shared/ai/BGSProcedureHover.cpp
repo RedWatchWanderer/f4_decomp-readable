@@ -364,20 +364,20 @@ public:
 
 uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
 {
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(arContext));
-    const uint64_t callResult1 = Actor_DoesFly(value2);
+    const uint64_t processingActor = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(arContext));
+    const uint64_t callResult1 = Actor_DoesFly(processingActor);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value2 + 0x130);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(processingActor + 0x130);
+    const uint64_t execState = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
     if ((value4 & 0x1c000) != 0xc000) {
-        const uint64_t callResult2 = Actor_StartFlight(value2, FLY_STATE_CRUISING);
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5 + 0x10);
+        const uint64_t callResult2 = Actor_StartFlight(processingActor, FLY_STATE_CRUISING);
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(execState + 0x10);
         if (value7 == 0) {
             return callResult2;
         }
-        *reinterpret_cast<uint64_t*>(value5 + 0x10) = 0;
+        *reinterpret_cast<uint64_t*>(execState + 0x10) = 0;
         const uint32_t atomicValue9 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
         if (atomicValue9 != 0) {
             return callResult2;
@@ -385,12 +385,12 @@ uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_66*>(value7)->Invoke(1);
         return callResult3;
     }
-    const uint64_t callResult2 = Actor_StartFlight(value2, FLY_STATE_HOVERING);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5 + 0x10);
+    const uint64_t callResult2 = Actor_StartFlight(processingActor, FLY_STATE_HOVERING);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(execState + 0x10);
     if (value7 == 0) {
         return callResult2;
     }
-    *reinterpret_cast<uint64_t*>(value5 + 0x10) = 0;
+    *reinterpret_cast<uint64_t*>(execState + 0x10) = 0;
     const uint32_t atomicValue9 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue9 != 0) {
         return callResult2;
@@ -1637,10 +1637,10 @@ void* BGSProcedureHoverExecState_scalar_deleting_dtor(BGSProcedureHoverExecState
     BGSProcedureHoverExecState_RecycleChildren(apArg1, apArg2);
     if (apArg1->spPathRequest != 0)
     {
-        PathingRequest* value2 = apArg1->spPathRequest;
+        PathingRequest* pathRequest = apArg1->spPathRequest;
         if (_InterlockedDecrement((long*)&apArg1->spPathRequest->uiRefCount) == 0)
         {
-            value2->vf0(1);
+            pathRequest->vf0(1);
         }
     }
     apArg1->m0 = IProcedureTreeExecState_vftable;

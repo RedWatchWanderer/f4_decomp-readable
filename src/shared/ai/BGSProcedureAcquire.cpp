@@ -148,14 +148,14 @@ uint64_t BGSProcedureAcquire_ProcessHigh(uint64_t, uint64_t, uint64_t);
 
 void BGSProcedureAcquire_Process(uint64_t self, uint64_t arContext)
 {
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    const uint64_t execState = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
     reinterpret_cast<BGSProcedureAcquire*>(self)->InitExecState();
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(execState + 0x18);
     if (!(value4 == 0)) {
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(arContext));
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + 0x300);
+        const uint64_t processingActor = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(arContext));
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(processingActor + 0x300);
         if (!(value7 == 0)) {
-            BGSProcedureAcquire_ProcessHigh(self, arContext, value6);
+            BGSProcedureAcquire_ProcessHigh(self, arContext, processingActor);
             return;
         }
         return;

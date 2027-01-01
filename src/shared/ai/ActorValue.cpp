@@ -1674,9 +1674,9 @@ void ActorValueInfo::ClearData()
 // @f4 0x14069f5f0  shared/ai/ActorValue.cpp:976
 void ActorValueInfo_AddEnumeration(layout::ActorValueInfo* self, uint64_t acName)
 {
-    const uint32_t value1 = self->uiEnumCount;
-    if (!(static_cast<uint32_t>(static_cast<uint64_t>(value1) + 0x1) >= 10)) {
-        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value1) * 8) + 0x110) = acName;
+    const uint32_t oldEnumCount = self->uiEnumCount;
+    if (!(static_cast<uint32_t>(static_cast<uint64_t>(oldEnumCount) + 0x1) >= 10)) {
+        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(oldEnumCount) * 8) + 0x110) = acName;
         self->uiEnumCount = (self->uiEnumCount + 1);
     }
 }

@@ -70,18 +70,18 @@ extern unsigned char TESCamera_vftable[];
 void TESCamera_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESCamera_vftable);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value231 == 0)) {
-        const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At10*>(value231)->value));
+    const uint64_t oldCurrentState = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (!(oldCurrentState == 0)) {
+        const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At10*>(oldCurrentState)->value));
         if (!(atomicValue321 != 0)) {
-            delete reinterpret_cast<TESCameraState*>(value231);
+            delete reinterpret_cast<TESCameraState*>(oldCurrentState);
         }
     }
-    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (!(value481 == 0)) {
-        const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value481)->value));
+    const uint64_t oldCameraRoot = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    if (!(oldCameraRoot == 0)) {
+        const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldCameraRoot)->value));
         if (!(atomicValue571 != 0)) {
-            reinterpret_cast<NiRefObject*>(value481)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldCameraRoot)->DeleteThis();
         }
     }
 }
@@ -311,10 +311,10 @@ void* TESCamera_scalar_deleting_dtor(TESCamera* apArg1, int apArg2)
     }
     if (apArg1->spCameraRoot != 0)
     {
-        NiNode* value3 = apArg1->spCameraRoot;
+        NiNode* oldCameraRoot = apArg1->spCameraRoot;
         if (_InterlockedDecrement((long*)&apArg1->spCameraRoot->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldCameraRoot->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

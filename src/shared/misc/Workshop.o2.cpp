@@ -1000,9 +1000,9 @@ RequestScrapCallback* Workshop_RequestScrapCallback_ctor(RequestScrapCallback* a
 	apThis->pThisMenu = 0;
 	apThis->pVtable = Workshop_RequestScrapCallback_vftable;
 	TESObjectREFR_GetHandle(arScrapRef, &apThis->k10);
-	unsigned int v0 = arContext->LookPos_x;
+	unsigned int lookPosX = arContext->LookPos_x;
 	apThis->pRewardsA = apRewardsA;
-	apThis->Context_LookPos_x = v0;
+	apThis->Context_LookPos_x = lookPosX;
 	apThis->Context_LookPos_y = arContext->LookPos_y;
 	apThis->Context_LookPos_z = arContext->LookPos_z;
 	apThis->Context_LookDir_x = arContext->LookDir_x;
@@ -6894,8 +6894,8 @@ void Workshop_FindWorkshopEditItem_operator_call(void* apThis, BSPointerHandle_T
     if (value3 != 0)
     {
         NiRefObject* sub = (NiRefObject*)&value3->m20;
-        long result6 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result6 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -8687,12 +8687,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpAnyHitCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x90);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x90);
   }
   return argument1;
 }
@@ -11427,13 +11427,13 @@ void PowerUtils_GridAdjacencyMapNode_ForEachGridConnection(layout::PowerUtils_Gr
 {
     uint64_t outputValue1;
     uint64_t outputValue2;
-    layout::BSTSet_GridConnection* value1 = self->pConnectionSet;
-    if (value1 == 0) {
+    layout::BSTSet_GridConnection* connectionSet = self->pConnectionSet;
+    if (connectionSet == 0) {
         return;
     }
     outputValue1 = arVisitor;
     outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
-    BSTScatterTableBase_ForEachImpl_lambda_0befc65d((reinterpret_cast<uint64_t>(value1) + 8), reinterpret_cast<uintptr_t>(&outputValue2));
+    BSTScatterTableBase_ForEachImpl_lambda_0befc65d((reinterpret_cast<uint64_t>(connectionSet) + 8), reinterpret_cast<uintptr_t>(&outputValue2));
     return;
 }
 }   // namespace ns_PowerUtils_GridAdjacencyMapNode_ForEachGridConnection

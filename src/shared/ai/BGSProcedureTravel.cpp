@@ -328,8 +328,8 @@ extern "C" void BGSProcedureTravel_InitExecState(BGSProcedureTravel* self, layou
     void* r = BGSProcedureBase_AllocateLocation(self, arContext, nullptr, &rexecState->unk08);
     rexecState->unk10 = r;
     layout::BGSProcessParams* v = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams);
-    void* v2 = v->PackageData;
-    void* p = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<uint8_t*>(self) + 8, 2, v2);
+    void* packageData = v->PackageData;
+    void* p = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<uint8_t*>(self) + 8, 2, packageData);
     uint8_t b;
     if (p != nullptr) {
         b = static_cast<uint8_t>((static_cast<uint8_t>(reinterpret_cast<Inner*>(p)->unk08) >> 1) & 1);
@@ -2331,10 +2331,10 @@ void* BGSProcedureTravelExecState_scalar_deleting_dtor(BGSProcedureTravelExecSta
     BGSProcedureTravelExecState_RecycleChildren(apArg1, apArg2);
     if (apArg1->spRequest != 0)
     {
-        PathingRequest* value2 = apArg1->spRequest;
+        PathingRequest* request = apArg1->spRequest;
         if (_InterlockedDecrement((long*)&apArg1->spRequest->uiRefCount) == 0)
         {
-            value2->vf0(1);
+            request->vf0(1);
         }
     }
     apArg1->m0 = IProcedureTreeExecState_vftable;

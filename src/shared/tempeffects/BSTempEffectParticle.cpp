@@ -2293,13 +2293,13 @@ void IOTask_ctor(uint64_t, uint64_t, uint8_t);
 uint64_t * BGSParticleObjectCloneTask_ctor(uint64_t *self,uint64_t *arHandle,uint32_t auiFlags)
 
 {
-  uint64_t value1;
+  uint64_t oldEntry;
 
   IOTask_ctor((uint64_t)(self),(uint64_t)(1),(uint8_t)(1));
   *self = (uint64_t)BGSParticleObjectCloneTask_vftable;
-  value1 = *arHandle;
+  oldEntry = *arHandle;
   *arHandle = 0;
-  self[8] = value1;
+  self[8] = oldEntry;
   *(uint32_t *)(self + 9) = auiFlags;
   self[10] = 0;
   *(uint32_t *)(self + 0xb) = 0;

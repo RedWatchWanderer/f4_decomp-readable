@@ -256,22 +256,22 @@ public:
 
 bool ExtraAnimGraphManager_QAnimationGraphManager(uint64_t self, uint64_t arReturnedAnimGraphMgr)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arReturnedAnimGraphMgr);
-    if (!(value61 == value101)) {
-        if (!(value61 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value);
+    const uint64_t animGraphMgr = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t oldReturnedAnimGraphMgr = *reinterpret_cast<const uint64_t*>(arReturnedAnimGraphMgr);
+    if (!(animGraphMgr == oldReturnedAnimGraphMgr)) {
+        if (!(animGraphMgr == 0)) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(animGraphMgr)->value);
         }
-        *reinterpret_cast<uint64_t*>(arReturnedAnimGraphMgr) = value61;
-        if (!(value101 == 0)) {
-            const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value101)->value));
+        *reinterpret_cast<uint64_t*>(arReturnedAnimGraphMgr) = animGraphMgr;
+        if (!(oldReturnedAnimGraphMgr == 0)) {
+            const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldReturnedAnimGraphMgr)->value));
             if (!(atomicValue381 != 0)) {
-                delete reinterpret_cast<BSAnimationGraphManager*>(value101);
+                delete reinterpret_cast<BSAnimationGraphManager*>(oldReturnedAnimGraphMgr);
             }
         }
     }
-    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(arReturnedAnimGraphMgr);
-    return value561 != static_cast<uint64_t>(0);
+    const uint64_t returnedAnimGraphMgr = *reinterpret_cast<const uint64_t*>(arReturnedAnimGraphMgr);
+    return returnedAnimGraphMgr != static_cast<uint64_t>(0);
 }
 }   // namespace ns_ExtraAnimGraphManager_QAnimationGraphManager
 
@@ -788,11 +788,11 @@ uint64_t ExtraBiped_ctor(uint64_t self, uint64_t aspBiped)
     *reinterpret_cast<uint16_t*>(self + 0x10) = static_cast<uint16_t>(0);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ExtraBiped_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x18) = *reinterpret_cast<const uint64_t*>(aspBiped);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(aspBiped);
-    if (value7 == 0) {
+    const uint64_t biped = *reinterpret_cast<const uint64_t*>(aspBiped);
+    if (biped == 0) {
         return self;
     }
-    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value7)->value);
+    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(biped)->value);
     return self;
 }
 
@@ -3212,11 +3212,11 @@ __int64 ExtraRunOncePacks_dtor(__int64 obj)
 {
     __int64 ptr;
     __int64 value;
-    __int64 ptr2;
+    __int64 packageList;
     __int64 ptr3;
-    __int64 value2;
+    __int64 oldNext;
     __int64 value3;
-    __int64 value4;
+    __int64 oldPackageList;
     ptr = *(__int64 *)&((fields::ExtraRunOncePacks *)obj)->pPackageList;
     *(__int64*)obj = (__int64)ExtraRunOncePacks_vftable;
     if (ptr != 0) {
@@ -3230,13 +3230,13 @@ __int64 ExtraRunOncePacks_dtor(__int64 obj)
             ptr = *(__int64*)((char*)ptr + 8);
             if (ptr != 0) goto again;
         }
-        ptr2 = *(__int64 *)&((fields::ExtraRunOncePacks *)obj)->pPackageList;
-        if (*(__int64*)(ptr2 + 8) != 0) {
+        packageList = *(__int64 *)&((fields::ExtraRunOncePacks *)obj)->pPackageList;
+        if (*(__int64*)(packageList + 8) != 0) {
             do {
-                ptr3 = *(__int64*)(ptr2 + 8);
-                value2 = *(__int64*)(ptr3 + 8);
+                ptr3 = *(__int64*)(packageList + 8);
+                oldNext = *(__int64*)(ptr3 + 8);
                 *(__int64*)(ptr3 + 8) = 0;
-                value3 = *(__int64*)(ptr2 + 8);
+                value3 = *(__int64*)(packageList + 8);
                 if (value3 != 0) {
                     BSSimpleList_RunOncePackage_dtor(value3);
                     if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
@@ -3244,17 +3244,17 @@ __int64 ExtraRunOncePacks_dtor(__int64 obj)
                     }
                     MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, value3, 0);
                 }
-                *(__int64*)(ptr2 + 8) = value2;
-            } while (value2 != 0);
+                *(__int64*)(packageList + 8) = oldNext;
+            } while (oldNext != 0);
         }
-        *(__int64*)ptr2 = 0;
-        value4 = *(__int64 *)&((fields::ExtraRunOncePacks *)obj)->pPackageList;
-        if (value4 != 0) {
-            BSSimpleList_RunOncePackage_dtor(value4);
+        *(__int64*)packageList = 0;
+        oldPackageList = *(__int64 *)&((fields::ExtraRunOncePacks *)obj)->pPackageList;
+        if (oldPackageList != 0) {
+            BSSimpleList_RunOncePackage_dtor(oldPackageList);
             if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, value4, 0);
+            MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, oldPackageList, 0);
         }
         *(__int64*)obj = (__int64)BSExtraData_vftable;
         return (__int64)BSExtraData_vftable;
@@ -10174,7 +10174,7 @@ struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetC
     U_lframe lframe;
     __int64 v1006;
     __int64 v1007;
-    unsigned short v1021;
+    unsigned short customNameLength;
     __int64 v1022;
     unsigned int length;
     unsigned short v1036;
@@ -10191,18 +10191,18 @@ struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetC
                 v1006 = (__int64)((__int64)(arDisplayData) + (__int64)24);
                 v1007 = (__int64)((__int64)(self) + (__int64)24);
                 BSFixedStringCS_operator_assign((__int64)(v1007), (__int64)(v1006));
-                v1021 = (unsigned int)(arDisplayData->usCustomNameLength);
-                self->usCustomNameLength = (unsigned short)((unsigned short)(v1021));
+                customNameLength = (unsigned int)(arDisplayData->usCustomNameLength);
+                self->usCustomNameLength = (unsigned short)((unsigned short)(customNameLength));
                 if ((__int64)self->pDisplayNameText == (__int64)0) {
                     if ((__int64)self->pOwnerQuest == (__int64)0) {
                         if ((int)self->uiOwnerInstance == (int)(-2)) {
                             v1022 = (__int64)(reinterpret_cast<__int64>(self) + (__int64)24);
                             length = (int)BSFixedStringCS_QLength((__int64)(v1022));
-                            v1036 = (unsigned int)((unsigned short)(v1021));
+                            v1036 = (unsigned int)((unsigned short)(customNameLength));
                             if (length > v1036) {
                                 v1037 = (unsigned int)((int)259);
-                                if ((unsigned short)(v1021) < (unsigned short)(v1037)) {
-                                    v1037 = (unsigned int)((unsigned short)(v1021));
+                                if ((unsigned short)(customNameLength) < (unsigned short)(v1037)) {
+                                    v1037 = (unsigned int)((unsigned short)(customNameLength));
                                 }
                                 v1038 = (__int64)(reinterpret_cast<__int64>(self) + (__int64)24);
                                 v1039 = (unsigned int)(v1037);
@@ -10472,8 +10472,8 @@ void ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, __i
     __int64 value5;
     __int64 value6;
     __int64 ptr;
-    __int64 ptr2;
-    __int64 value7;
+    __int64 displayNameText;
+    __int64 fullName;
     __int64 ptr3;
     __int64 first2;
     __int64 value9;
@@ -10508,10 +10508,10 @@ void ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, __i
             }
         }
     }
-    ptr2 = *(__int64 *)&((fields::ExtraTextDisplayData *)obj)->pDisplayNameText;
-    if (ptr2 != 0) {
-        value7 = (__int64)((TESFullName *)(ptr2 + 32))->GetFullName();
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutString, value7, 0);
+    displayNameText = *(__int64 *)&((fields::ExtraTextDisplayData *)obj)->pDisplayNameText;
+    if (displayNameText != 0) {
+        fullName = (__int64)((TESFullName *)(displayNameText + 32))->GetFullName();
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutString, fullName, 0);
         if (apBaseObject == 0) goto done2;
         ptr3 = TESFullName_GetFullName_TESForm(apBaseObject);
         parsefunc.first = 0;

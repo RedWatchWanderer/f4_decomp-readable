@@ -168,17 +168,17 @@ void* BSFaceGenManager_dtor(BSFaceGenManager* apThis)
     void* value14 = apThis->spCachedFaceGenData_pPtr;
     if (apThis->spCachedFaceGenData_pPtr != 0)
     {
-        void* value10 = apThis->spCachedFaceGenData_pPtr;
+        void* oldCachedFaceGenData = apThis->spCachedFaceGenData_pPtr;
         if (_InterlockedDecrement((long*)&apThis->spCachedFaceGenData_pPtr->uiRefCount) == 0)
         {
-            BSFaceGenUtils_FaceGenData_dtor(value10);
+            BSFaceGenUtils_FaceGenData_dtor(oldCachedFaceGenData);
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value10, 0);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldCachedFaceGenData, 0);
         }
-        value14 = value10;
+        value14 = oldCachedFaceGenData;
     }
     BSFaceGenUtils_FaceGenData_dtor(&apThis->OwnCustomizationData_uiRefCount);
     BSFaceGenManager_PendingCustomizationData_dtor(&apThis->m31f0);
@@ -792,29 +792,29 @@ uint64_t BSFaceGenManager_PendingCustomizationData_ctor(uint64_t self, uint64_t 
 {
     *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<const uint64_t*>(arRhs);
     *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(arRhs + 0x8);
-    const uint64_t value141 = *reinterpret_cast<const uint64_t*>(arRhs + 0x8);
-    if (!(value141 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value141)->value);
+    const uint64_t geom = *reinterpret_cast<const uint64_t*>(arRhs + 0x8);
+    if (!(geom == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(geom)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value141;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = geom;
     *reinterpret_cast<uint64_t*>(self + 0x10) = *reinterpret_cast<const uint64_t*>(arRhs + 0x10);
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arRhs + 0x10);
-    if (!(value391 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At30*>(value391)->value);
+    const uint64_t pendingHeadData = *reinterpret_cast<const uint64_t*>(arRhs + 0x10);
+    if (!(pendingHeadData == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At30*>(pendingHeadData)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value391;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = pendingHeadData;
     *reinterpret_cast<uint64_t*>(self + 0x18) = *reinterpret_cast<const uint64_t*>(arRhs + 0x18);
     *reinterpret_cast<uint64_t*>(self + 0x20) = *reinterpret_cast<const uint64_t*>(arRhs + 0x20);
-    const uint8_t value721 = *reinterpret_cast<const uint8_t*>(arRhs + 0x28);
-    *reinterpret_cast<uint8_t*>(self + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(value721));
+    const uint8_t updateBodyTint = *reinterpret_cast<const uint8_t*>(arRhs + 0x28);
+    *reinterpret_cast<uint8_t*>(self + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(updateBodyTint));
     const uint8_t value791 = *reinterpret_cast<const uint8_t*>(arRhs + 0x29);
     *reinterpret_cast<uint8_t*>(self + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(value791));
-    const uint8_t value861 = *reinterpret_cast<const uint8_t*>(arRhs + 0x2a);
-    *reinterpret_cast<uint8_t*>(self + 0x2a) = static_cast<uint8_t>(static_cast<uint32_t>(value861));
+    const uint8_t blocking = *reinterpret_cast<const uint8_t*>(arRhs + 0x2a);
+    *reinterpret_cast<uint8_t*>(self + 0x2a) = static_cast<uint8_t>(static_cast<uint32_t>(blocking));
     *reinterpret_cast<uint64_t*>(self + 0x30) = *reinterpret_cast<const uint64_t*>(arRhs + 0x30);
-    const uint64_t value1011 = *reinterpret_cast<const uint64_t*>(arRhs + 0x30);
-    if (!(value1011 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value1011)->value);
+    const uint64_t faceGenData = *reinterpret_cast<const uint64_t*>(arRhs + 0x30);
+    if (!(faceGenData == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(faceGenData)->value);
     }
     return self;
 }

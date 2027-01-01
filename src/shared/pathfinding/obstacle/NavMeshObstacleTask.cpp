@@ -904,10 +904,10 @@ void* ObstacleTaskNavMeshOperation_scalar_deleting_dtor(ObstacleTaskNavMeshOpera
     }
     if (apArg1->spObstacle != 0)
     {
-        BSNavmeshObstacleData* value2 = apArg1->spObstacle;
+        BSNavmeshObstacleData* oldObstacle = apArg1->spObstacle;
         if (_InterlockedDecrement((long*)&apArg1->spObstacle->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldObstacle->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

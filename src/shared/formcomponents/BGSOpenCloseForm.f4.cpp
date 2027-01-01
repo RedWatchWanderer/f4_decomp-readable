@@ -282,8 +282,8 @@ void BGSOpenCloseForm::AutoCloseRef(TESObjectREFR * apRef)
     int64_t v3;
     int64_t v4;
     uint8_t *self;
-    uint8_t *v5;
-    uint8_t *v6;
+    uint8_t *controller;
+    uint8_t *memory;
     uint8_t *handle;
     int64_t *v8;
     uint64_t v9;
@@ -292,18 +292,18 @@ void BGSOpenCloseForm::AutoCloseRef(TESObjectREFR * apRef)
 
     if ((a1 != (uint8_t *)0x0) && (v4 = (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)a1 + 0x460)))(), v4 != 0)) {
         self = (uint8_t *)((TESObjectREFR *)a1)->Get3D();
-        v5 = ((uint8_t *)(((NiObjectNET *)(self))->GetController((NiRTTI const *)((uint8_t *)&BSAutoCloseController_ms_RTTI))));
-        if (v5 == (uint8_t *)0x0) {
+        controller = ((uint8_t *)(((NiObjectNET *)(self))->GetController((NiRTTI const *)((uint8_t *)&BSAutoCloseController_ms_RTTI))));
+        if (controller == (uint8_t *)0x0) {
             v10 = MemoryManager_Instance_uiinitFence != 2;
             v4 = (int64_t)&tls_start;
             MemoryContextScope ctx0(0x74);
             if (v10) {
                 MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
             }
-            v6 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x50, 0, false)));
-            if (v6 != (uint8_t *)0x0) {
+            memory = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x50, 0, false)));
+            if (memory != (uint8_t *)0x0) {
                 handle = TESObjectREFR_GetHandle(a1,(uint8_t *)(&home_8));
-                v8 = (int64_t *)BSAutoCloseController_ctor(v6,handle);
+                v8 = (int64_t *)BSAutoCloseController_ctor(memory,handle);
             }
             else {
                 v8 = (int64_t *)0x0;
@@ -317,7 +317,7 @@ void BGSOpenCloseForm::AutoCloseRef(TESObjectREFR * apRef)
             }
             return;
         }
-        *(float *)(v5 + 0x4c) = fAutoCloseDelay_uValue_str;
+        *(float *)(controller + 0x4c) = fAutoCloseDelay_uValue_str;
     }
     return;
 }

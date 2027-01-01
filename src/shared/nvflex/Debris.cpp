@@ -2190,8 +2190,8 @@ void std_basic_filebuf_char_std_char_traits_char_Lock(FileHolder* holder)
 // @f4 0x1402623a0  VC/xstring:521
 uint64_t std_String_val_std_Simple_types_char_Myptr(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    if (!(value1 < 16)) {
+    const uint64_t myres = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    if (!(myres < 16)) {
         return *reinterpret_cast<const uint64_t*>(self);
     }
     return self;

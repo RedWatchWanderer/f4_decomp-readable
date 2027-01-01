@@ -538,11 +538,11 @@ void ExtraDataList_CopyBendableSplineInfo(ExtraDataList* apThis, const TESObject
                 {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                void* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
+                void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
                 Object3* value8;
-                if (result5 != 0)
+                if (memory != 0)
                 {
-                    value8 = ExtraBendableSplineParams_ctor(result5);
+                    value8 = ExtraBendableSplineParams_ctor(memory);
                 }
                 else
                 {
@@ -3290,13 +3290,13 @@ unsigned int ExtraDataList_lambda_ca04d696_operator_call(Object* apThis, Arg1* a
 {
 	Local8 kLocal8;
 	Result0* r0 = ExtraLinkedRef_GetReferenceFromData(apThis->__this, arData, apThis->abWarn->u0);
-	unsigned __int64 v0 = arData->pKeyword;
+	unsigned __int64 keyword = arData->pKeyword;
 	Type3_0* v1 = apThis->arFunc;
 	if (r0)
 	{
 	unsigned __int64 u1002 = r0->u100;
 	unsigned __int64 handle = TESObjectREFR_GetHandle(v1->u0, &kLocal8);
-	ExtraDataList_AddLinkedRefChild(u1002, handle, v0);
+	ExtraDataList_AddLinkedRefChild(u1002, handle, keyword);
 	}
 	return BSContainer::Continue;
 }
@@ -3360,10 +3360,10 @@ int ExtraDataList_lambda_fd7f5e64_operator_call(lambda_fd7f5e64* self, layout::E
     unsigned int v1007;
     layout::TESObjectREFR* referenceFromData;
     const lambda_b8a9239f* v1022;
-    BGSKeyword* v1024;
+    BGSKeyword* keyword;
     unsigned char transientLinkedRefKeyword;
-    layout::TESObjectREFR* v1038;
-    ExtraDataList* v1039;
+    layout::TESObjectREFR* owner;
+    ExtraDataList* extraList;
     __int64 v1040;
 
 
@@ -3372,17 +3372,17 @@ int ExtraDataList_lambda_fd7f5e64_operator_call(lambda_fd7f5e64* self, layout::E
     v1007 = (unsigned int)(*(unsigned char*)((char*)(self->abWarn)));
     referenceFromData = ExtraLinkedRef_GetReferenceFromData((__int64)(v1006), (__int64)((__int64)(arData)), (int)((int)(v1007)));
 
-     v1024 = arData->pKeyword; v1022 = self->arFunc;
+     keyword = arData->pKeyword; v1022 = self->arFunc;
     if (referenceFromData != (__int64)0) {
 
-        transientLinkedRefKeyword = (unsigned char)ExtraLinkedRef_IsTransientLinkedRefKeyword((__int64)(v1024));
+        transientLinkedRefKeyword = (unsigned char)ExtraLinkedRef_IsTransientLinkedRefKeyword((__int64)(keyword));
         if (transientLinkedRefKeyword == (unsigned char)0) {
-            v1038 = v1022->apOwner;
-            v1039 = referenceFromData->spExtraList.pPtr;
+            owner = v1022->apOwner;
+            extraList = referenceFromData->spExtraList.pPtr;
             v1040 = (__int64)((__int64)&v_lh0);
             ;
             ;
-            ExtraDataList_RemoveLinkedRefChild((__int64)(v1039), (__int64)(TESObjectREFR_GetHandle((__int64)(v1038), (__int64)(v1040))), (int)((int)(0)));
+            ExtraDataList_RemoveLinkedRefChild((__int64)(extraList), (__int64)(TESObjectREFR_GetHandle((__int64)(owner), (__int64)(v1040))), (int)((int)(0)));
         }
         ExtraDataList_RemovePromotedRefOwner((__int64)(referenceFromData->spExtraList.pPtr), (__int64)(v1022->apOwner));
     }

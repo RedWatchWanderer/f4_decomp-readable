@@ -82,19 +82,19 @@ public:
 void BSPSysHavokUpdateModifier_CopyMembers(layout::BSPSysHavokUpdateModifier* self, layout::BSPSysHavokUpdateModifier* apDest, uint64_t arCloning)
 {
     NiPSysMeshUpdateModifier_CopyMembers();
-    NiPSysRotationModifier* value291 = self->spRotationModifier.m_pObject;
-    if (!(value291 == 0)) {
-        const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(value291)->CreateClone(arCloning);
-        NiPSysRotationModifier* value501 = apDest->spRotationModifier.m_pObject;
-        if (!(reinterpret_cast<uint64_t>(value501) == callResult441)) {
+    NiPSysRotationModifier* rotationModifier = self->spRotationModifier.m_pObject;
+    if (!(rotationModifier == 0)) {
+        const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(rotationModifier)->CreateClone(arCloning);
+        NiPSysRotationModifier* oldRotationModifier = apDest->spRotationModifier.m_pObject;
+        if (!(reinterpret_cast<uint64_t>(oldRotationModifier) == callResult441)) {
             if (!(callResult441 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult441)->value);
             }
             apDest->spRotationModifier.m_pObject = reinterpret_cast<NiPSysRotationModifier*>(callResult441);
-            if (!(value501 == 0)) {
-                const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
+            if (!(oldRotationModifier == 0)) {
+                const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldRotationModifier)->value));
                 if (!(atomicValue771 != 0)) {
-                    reinterpret_cast<DispatchInterface_56*>(value501)->DeleteThis();
+                    reinterpret_cast<DispatchInterface_56*>(oldRotationModifier)->DeleteThis();
                     return;
                 } else {
                     return;
@@ -359,8 +359,8 @@ extern unsigned char NiTArray_vftable_NiAVObject_NiTNewInterface[];
 uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSPSysHavokUpdateModifier_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-    if (value2 == 0) {
+    const uint64_t collisionObjectHandler = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    if (collisionObjectHandler == 0) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x50);
         if (value3 == 0) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x38);
@@ -381,7 +381,7 @@ uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t self)
         const uint64_t callResult2 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value7);
         return NiPSysModifier_dtor(self);
     }
-    const uint64_t callResult1 = reinterpret_cast<ICollisionObjectHandler*>(value2)->Invoke(1);
+    const uint64_t callResult1 = reinterpret_cast<ICollisionObjectHandler*>(collisionObjectHandler)->Invoke(1);
     *reinterpret_cast<uint64_t*>(self + 0x48) = 0;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (value6 == 0) {
@@ -886,11 +886,11 @@ public:
 void BSPSysHavokUpdateModifier_ProcessClone(layout::BSPSysHavokUpdateModifier* self, uint64_t arCloning)
 {
     NiPSysMeshUpdateModifier_ProcessClone();
-    NiPSysRotationModifier* value2 = self->spRotationModifier.m_pObject;
-    if (value2 == 0) {
+    NiPSysRotationModifier* rotationModifier = self->spRotationModifier.m_pObject;
+    if (rotationModifier == 0) {
         return;
     }
-    reinterpret_cast<NiPSysModifier*>(value2)->ProcessClone(arCloning);
+    reinterpret_cast<NiPSysModifier*>(rotationModifier)->ProcessClone(arCloning);
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_ProcessClone
 

@@ -623,11 +623,11 @@ public:
 void NiPSysEmitterCtlr_ProcessClone(uint64_t self, uint64_t kCloning)
 {
     NiPSysModifierCtlr_ProcessClone();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    if (value2 == 0) {
+    const uint64_t emitterActiveInterpolator = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    if (emitterActiveInterpolator == 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_24*>(value2)->ProcessClone(kCloning);
+    reinterpret_cast<DispatchInterface_24*>(emitterActiveInterpolator)->ProcessClone(kCloning);
 }
 
 // @f4 0x141c5e270  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:55
@@ -1610,17 +1610,17 @@ void NiBoolInterpolator::ReplaceKeys(NiBoolKey* pkKeys, int eType, unsigned int 
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, eType, uiNumKeys);
             }
-            Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+            Object2* memory = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
             Object2* value5;
-            if (result2 != 0)
+            if (memory != 0)
             {
-                NiObject_ctor(result2);
-                result2->m10 = 0;
-                result2->m0 = NiBoolData_vftable;
-                result2->m18 = 0;
-                result2->m20 = 0;
-                result2->m24 = 0;
-                value5 = result2;
+                NiObject_ctor(memory);
+                memory->m10 = 0;
+                memory->m0 = NiBoolData_vftable;
+                memory->m18 = 0;
+                memory->m20 = 0;
+                memory->m24 = 0;
+                value5 = memory;
             }
             else
             {
@@ -1631,9 +1631,9 @@ void NiBoolInterpolator::ReplaceKeys(NiBoolKey* pkKeys, int eType, unsigned int 
                 NiBoolData* value7 = m_spBoolData;
                 if (value5 != 0)
                 {
-                    void* value6 = m_spBoolData;
+                    void* boolData = m_spBoolData;
                     _InterlockedIncrement((long*)&value5->m_uiRefCount);
-                    value7 = (NiBoolData*)value6;
+                    value7 = (NiBoolData*)boolData;
                 }
                 m_spBoolData = (NiBoolData*)value5;
                 if (value7 != 0)
@@ -1708,17 +1708,17 @@ void NiFloatInterpolator::ReplaceKeys(NiFloatKey* pkKeys, unsigned int apArg3, i
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, eType);
             }
-            Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+            Object2* memory = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
             Object2* value5;
-            if (result2 != 0)
+            if (memory != 0)
             {
-                NiObject_ctor(result2);
-                result2->m10 = 0;
-                result2->m0 = NiFloatData_vftable;
-                result2->m18 = 0;
-                result2->m20 = 0;
-                result2->m24 = 0;
-                value5 = result2;
+                NiObject_ctor(memory);
+                memory->m10 = 0;
+                memory->m0 = NiFloatData_vftable;
+                memory->m18 = 0;
+                memory->m20 = 0;
+                memory->m24 = 0;
+                value5 = memory;
             }
             else
             {
@@ -1729,9 +1729,9 @@ void NiFloatInterpolator::ReplaceKeys(NiFloatKey* pkKeys, unsigned int apArg3, i
                 NiFloatData* value7 = m_spFloatData;
                 if (value5 != 0)
                 {
-                    void* value6 = m_spFloatData;
+                    void* floatData = m_spFloatData;
                     _InterlockedIncrement((long*)&value5->m_uiRefCount);
-                    value7 = (NiFloatData*)value6;
+                    value7 = (NiFloatData*)floatData;
                 }
                 m_spFloatData = (NiFloatData*)value5;
                 if (value7 != 0)

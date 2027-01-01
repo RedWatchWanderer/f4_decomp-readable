@@ -385,8 +385,8 @@ void* TESRegionDataList::Copy(void* apCopyIntoList)
 {
     Object3* value6;
     void* result;
-    Object2* result2;
-    int value3;
+    Object2* memory;
+    int ownsDataMemory;
     Object5* pdataCopy;
     unsigned char result4;
     value6 = (Object3*)apCopyIntoList;
@@ -396,15 +396,15 @@ void* TESRegionDataList::Copy(void* apCopyIntoList)
         {
             result = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0));
+        memory = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0));
         Object2* value5;
-        if (result2 != 0)
+        if (memory != 0)
         {
-            value3 = bOwnsDataMemory;
-            result2->m0 = 0;
-            result2->m8 = 0;
-            result2->m10 = value3;
-            value5 = result2;
+            ownsDataMemory = bOwnsDataMemory;
+            memory->m0 = 0;
+            memory->m8 = 0;
+            memory->m10 = ownsDataMemory;
+            value5 = memory;
         }
         else
         {

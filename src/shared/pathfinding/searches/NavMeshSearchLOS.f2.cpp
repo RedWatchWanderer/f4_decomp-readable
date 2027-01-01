@@ -369,9 +369,9 @@ static __forceinline void Help_2(float& v1068, float v1066, __int64 v1006, float
 
 bool NavMeshSearchLOS_IsGoalNode(__int64 self, __int64 apNode)
 {
-    __int64 v1005;
+    __int64 navMesh;
     __int64 v1008;
-    unsigned int v1013;
+    unsigned int navmeshID;
     unsigned int v1022;
     __int64 v1029;
     unsigned int i;
@@ -399,11 +399,11 @@ bool NavMeshSearchLOS_IsGoalNode(__int64 self, __int64 apNode)
     float v1074;
     float v1075;
     char vGet;
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(apNode)) + 8));
+    navMesh = (__int64)(*(__int64*)((char*)((__int64)(apNode)) + 8));
     v1008 = (__int64)(*(__int64*)((char*)(self) + 400));
-    v1013 = (int)((vc0*)(v1005))->QNavmeshID();
+    navmeshID = (int)((vc0*)(navMesh))->QNavmeshID();
     v1022 = (unsigned int)(*(unsigned short*)((char*)(apNode) + 16));
-    vGet = BSPathingLOSMap_GetAt((__int64)(v1008), (int)((int)(v1013)), (int)((int)(v1022)));
+    vGet = BSPathingLOSMap_GetAt((__int64)(v1008), (int)((int)(navmeshID)), (int)((int)(v1022)));
     if (vGet < 0) {
         v1029 = (__int64)(*(__int64*)((char*)(self) + 360));
         i = (unsigned int)((unsigned int)0);

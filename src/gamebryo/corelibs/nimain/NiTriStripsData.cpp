@@ -803,11 +803,11 @@ void NiTriStripsData_SetData(int64_t *self,uint16_t usStrips,int64_t pusStripLen
 
 {
 
-  int64_t value1;
+  int64_t group;
 
-  value1 = reinterpret_cast<uint64_t>(reinterpret_cast<NiTriStripsData*>(self)->GetGroup());
+  group = reinterpret_cast<uint64_t>(reinterpret_cast<NiTriStripsData*>(self)->GetGroup());
 
-  if (value1 != 0) {
+  if (group != 0) {
 
     reinterpret_cast<NiTriStripsData*>(self)->SetGroup(nullptr);
 

@@ -729,8 +729,8 @@ uint64_t ActorCause_DecRefCount(uint64_t);
 
 void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (value1 == 0) {
+    const uint64_t oldCause = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (oldCause == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         if (value2 == 0) {
             return;
@@ -742,7 +742,7 @@ void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
         reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
         return;
     }
-    ActorCause_DecRefCount(value1);
+    ActorCause_DecRefCount(oldCause);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     if (value3 == 0) {
         return;
@@ -1195,11 +1195,11 @@ uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 
 uint32_t hknpContactSolverEvent_getShapeKeyA(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x19);
-    if (!(value1 != 1)) {
-        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + ((static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2)) * 8) + 0x10);
+    const uint8_t contactSolverType = *reinterpret_cast<const uint8_t*>(self + 0x19);
+    if (!(contactSolverType != 1)) {
+        const uint8_t manifoldIndex = *reinterpret_cast<const uint8_t*>(self + 0x18);
+        const uint64_t contactJacobian = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(contactJacobian + ((static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2)) * 8) + 0x10);
         return value4;
     }
     const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(*reinterpret_cast<const uint64_t*>(self + 0x10));
@@ -1215,11 +1215,11 @@ uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 
 uint32_t hknpContactSolverEvent_getShapeKeyB(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x19);
-    if (!(value1 != 1)) {
-        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + ((static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2)) * 8) + 0x14);
+    const uint8_t contactSolverType = *reinterpret_cast<const uint8_t*>(self + 0x19);
+    if (!(contactSolverType != 1)) {
+        const uint8_t manifoldIndex = *reinterpret_cast<const uint8_t*>(self + 0x18);
+        const uint64_t contactJacobian = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(contactJacobian + ((static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2)) * 8) + 0x14);
         return value4;
     }
     const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(*reinterpret_cast<const uint64_t*>(self + 0x10));

@@ -338,15 +338,15 @@ uint64_t PathingRequestClosePoint_Write(uint64_t self, uint64_t arStream)
     PathingRequest_Write();
     reinterpret_cast<DispatchInterface_23*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x178));
     reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x17c));
-    const uint8_t value9 = *reinterpret_cast<const uint8_t*>(self + 0x180);
-    reinterpret_cast<DispatchInterface_44*>(arStream)->DoWrite(static_cast<uint32_t>(value9));
-    const uint8_t value12 = *reinterpret_cast<const uint8_t*>(self + 0x181);
-    reinterpret_cast<DispatchInterface_54*>(arStream)->DoWrite(static_cast<uint32_t>(value12));
+    const uint8_t preferredTrisOnly = *reinterpret_cast<const uint8_t*>(self + 0x180);
+    reinterpret_cast<DispatchInterface_44*>(arStream)->DoWrite(static_cast<uint32_t>(preferredTrisOnly));
+    const uint8_t nonPreferredTrisOnly = *reinterpret_cast<const uint8_t*>(self + 0x181);
+    reinterpret_cast<DispatchInterface_54*>(arStream)->DoWrite(static_cast<uint32_t>(nonPreferredTrisOnly));
     BSPathingLocation_Write(self + 0x148, arStream);
-    const uint8_t value16 = *reinterpret_cast<const uint8_t*>(self + 0x182);
-    reinterpret_cast<DispatchInterface_73*>(arStream)->DoWrite(static_cast<uint32_t>(value16));
-    const uint8_t value19 = *reinterpret_cast<const uint8_t*>(self + 0x183);
-    return reinterpret_cast<DispatchInterface_8d*>(arStream)->DoWrite(static_cast<uint32_t>(value19));
+    const uint8_t stochastic = *reinterpret_cast<const uint8_t*>(self + 0x182);
+    reinterpret_cast<DispatchInterface_73*>(arStream)->DoWrite(static_cast<uint32_t>(stochastic));
+    const uint8_t succeeded = *reinterpret_cast<const uint8_t*>(self + 0x183);
+    return reinterpret_cast<DispatchInterface_8d*>(arStream)->DoWrite(static_cast<uint32_t>(succeeded));
 }
 
 // @f4 0x14078e920  shared/pathfinding/searches/PathingRequestClosePoint.cpp:119

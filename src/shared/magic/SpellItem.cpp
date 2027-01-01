@@ -247,8 +247,8 @@ void SpellItem::InitItemImpl()
 {
     uint8_t *self = (uint8_t *)this;
     int64_t v1;
-    uint8_t *v2;
-    uint8_t *v3;
+    uint8_t *file;
+    uint8_t *form;
     uint64_t v4;
     uint32_t uiID;
 
@@ -261,10 +261,10 @@ void SpellItem::InitItemImpl()
         v4 = *(uint64_t *)(self + 0x128);
         uiID = (uint32_t)v4;
         if (uiID != 0) {
-            v2 = ((uint8_t *)(((TESForm *)(self))->GetFile(-1)));
-            TESForm::AddCompileIndex(*(unsigned int *)(&uiID), (TESFile *)(v2));
-            v3 = ((uint8_t *)(TESForm::GetFormByNumericID(uiID)));
-            v4 = RTDynamicCast(v3,0,(uint8_t **)(&TESForm_RTTI_Type_Descriptor), (uint8_t **)(&BGSPerk_RTTI_Type_Descriptor),0);
+            file = ((uint8_t *)(((TESForm *)(self))->GetFile(-1)));
+            TESForm::AddCompileIndex(*(unsigned int *)(&uiID), (TESFile *)(file));
+            form = ((uint8_t *)(TESForm::GetFormByNumericID(uiID)));
+            v4 = RTDynamicCast(form,0,(uint8_t **)(&TESForm_RTTI_Type_Descriptor), (uint8_t **)(&BGSPerk_RTTI_Type_Descriptor),0);
         }
         *(uint64_t *)(self + 0x128) = v4;
     }

@@ -1597,21 +1597,21 @@ public:
 
 void BGSProcedurePatrolExecState_CleanUp(uint64_t self, uint64_t arCleanUpContext)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arCleanUpContext);
-    const uint64_t callResult191 = Actor_DoesFly(value101);
+    const uint64_t actor = *reinterpret_cast<const uint64_t*>(arCleanUpContext);
+    const uint64_t callResult191 = Actor_DoesFly(actor);
     if (!(static_cast<uint8_t>(callResult191) == 0)) {
-        const uint8_t value281 = *reinterpret_cast<const uint8_t*>(self + 0x7a);
-        if (!(value281 == 0)) {
-            const uint64_t callResult401 = reinterpret_cast<uint64_t>(reinterpret_cast<Actor*>(value101)->Get3D());
+        const uint8_t oldInitInFlight = *reinterpret_cast<const uint8_t*>(self + 0x7a);
+        if (!(oldInitInFlight == 0)) {
+            const uint64_t callResult401 = reinterpret_cast<uint64_t>(reinterpret_cast<Actor*>(actor)->Get3D());
             if (!(callResult401 == 0)) {
                 *reinterpret_cast<uint8_t*>(self + 0x7a) = 0;
-                Actor_StartFlight(value101, FLY_STATE_CRUISING);
-                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-                if (!(value681 == 0)) {
+                Actor_StartFlight(actor, FLY_STATE_CRUISING);
+                const uint64_t oldPathRequest = *reinterpret_cast<const uint64_t*>(self + 0x48);
+                if (!(oldPathRequest == 0)) {
                     *reinterpret_cast<uint64_t*>(self + 0x48) = 0;
-                    const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value681)->value));
+                    const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPathRequest)->value));
                     if (!(atomicValue851 != 0)) {
-                        delete reinterpret_cast<PathingRequest*>(value681);
+                        delete reinterpret_cast<PathingRequest*>(oldPathRequest);
                     }
                 }
             }
@@ -2475,26 +2475,26 @@ int BuildPathingLocationArrayFromRefs_operator_call(BuildPathingLocationArrayFro
     {
         Object3* value2 = (Object3*)spref;
         Pathing_MakePathingLocation_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, loc, spref);
-        BSScrapArray_BSPathingLocation* value4 = apThis->rLocationsA;
-        int value5 = apThis->rLocationsA->uiAllocSize;
+        BSScrapArray_BSPathingLocation* locations = apThis->rLocationsA;
+        int allocSize = apThis->rLocationsA->uiAllocSize;
         void* value6 = &apThis->rLocationsA->iSize;
         tmp3.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        tmp3.m8 = value4;
-        int result3 = BSTArrayBase_AddUninitialized(value6, &tmp3, value5, 0x30);
+        tmp3.m8 = locations;
+        int result3 = BSTArrayBase_AddUninitialized(value6, &tmp3, allocSize, 0x30);
         tmp3.m0 = &BSTArrayBase_IAllocatorFunctor_vftable;
         if (result3 != -1)
         {
-            if (((uint8_t*)value4->pBuffer + ((uint64_t)(uint32_t)result3 * 48)) != 0)
+            if (((uint8_t*)locations->pBuffer + ((uint64_t)(uint32_t)result3 * 48)) != 0)
             {
-                BSPathingLocation_ctor_2((uint8_t*)value4->pBuffer + ((uint64_t)(uint32_t)result3 * 48), loc);
+                BSPathingLocation_ctor_2((uint8_t*)locations->pBuffer + ((uint64_t)(uint32_t)result3 * 48), loc);
             }
         }
         BSPathingLocation_ctor_2(rloc, (uint8_t*)apThis->rLocationsA->pBuffer + ((((unsigned __int64)(unsigned int)(apThis->rLocationsA->iSize - 1)) * 3) << 4));
         BSPathingLocation_dtor(rloc);
         BSPathingLocation_dtor(loc);
         NiRefObject* sub = (NiRefObject*)&value2->m20;
-        long result8 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result8 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }

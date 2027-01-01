@@ -585,16 +585,16 @@ extern unsigned char BShkNonTransformController_vftable[];
 void BGShkPhonemeController_dtor(uint64_t self)
 {
     BSFixedString_dtor((self + 0x18));
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t oldTarget = *reinterpret_cast<const uint64_t*>(self + 0x10);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BShkNonTransformController_vftable);
-    if (value2 == 0) {
+    if (oldTarget == 0) {
         return;
     }
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldTarget + 0x8)->fetch_sub(1) - 1);
     if (atomicValue4 != 0) {
         return;
     }
-    reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
+    reinterpret_cast<NiRefObject*>(oldTarget)->DeleteThis();
     return;
 }
 }   // namespace ns_BGShkPhonemeController_dtor

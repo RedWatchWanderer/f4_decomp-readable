@@ -251,8 +251,8 @@ void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* a
         TESObjectREFR_SetLocationOnReference(ractor, &elevatedPos);
         void* pintcell = value8->pParentCell;
         void* pworld = TESObjectREFR_GetWorldSpace(value8);
-        void* value12 = TaskQueueInterface_pInstance;
-        TaskQueueInterface_QueueActorSetPosition(value12, ractor, pintcell, &elevatedPos, ractor->GetHeading(), 0, 0);
+        void* taskQueueInterface = TaskQueueInterface_pInstance;
+        TaskQueueInterface_QueueActorSetPosition(taskQueueInterface, ractor, pintcell, &elevatedPos, ractor->GetHeading(), 0, 0);
         Actor_StartFlight(ractor, FLY_STATE_CRUISING);
         TESObjectREFR_MoveRefToNewSpace(ractor, pintcell, pworld);
         union { TESObjectREFR* value19; unsigned char pad_1[4]; }; value19 = value8;
@@ -267,12 +267,12 @@ void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* a
             value19 = (TESObjectREFR*)tmp;
         }
         NiRefObject* sub = (NiRefObject*)&value19->m20;
-        long result10 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-        if (((result10) & 0x3ff) == 0)
+        long refCount = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+        if (((refCount) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
-        value23 = result10;
+        value23 = refCount;
         value24 = value19;
     }
 }

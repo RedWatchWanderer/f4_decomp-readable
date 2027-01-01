@@ -310,10 +310,10 @@ void NiSkinPartition_Partition_dtor(Partition* apArg1)
     }
     if (apArg1->spSegmentData != 0)
     {
-        BSGeometrySegmentData* value10 = apArg1->spSegmentData;
+        BSGeometrySegmentData* oldSegmentData = apArg1->spSegmentData;
         if (_InterlockedDecrement((long*)&apArg1->spSegmentData->m_uiRefCount) == 0)
         {
-            value10->DeleteThis();
+            oldSegmentData->DeleteThis();
         }
     }
 }

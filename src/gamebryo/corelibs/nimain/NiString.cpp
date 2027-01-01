@@ -2377,12 +2377,12 @@ void NiString_Concatenate(uint64_t, uint64_t);
 int64_t * operator_add_char_NiString_2(int64_t *argument1,NiString* argument2,uint64_t argument3)
 
 {
-  int64_t value1;
+  int64_t argument2Handle;
 
-  value1 = reinterpret_cast<int64_t>(argument2->m_kHandle);
-  *argument1 = value1;
-  if (value1 != 0) {
-    _InterlockedIncrement64((__int64 *)(value1 + -0x10));
+  argument2Handle = reinterpret_cast<int64_t>(argument2->m_kHandle);
+  *argument1 = argument2Handle;
+  if (argument2Handle != 0) {
+    _InterlockedIncrement64((__int64 *)(argument2Handle + -0x10));
   }
   NiString_Concatenate((uint64_t)(argument1),(uint64_t)(argument3));
   return argument1;

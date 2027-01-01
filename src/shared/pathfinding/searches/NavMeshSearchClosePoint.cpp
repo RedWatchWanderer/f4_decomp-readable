@@ -59,15 +59,15 @@ extern unsigned char NavMeshSearchClosePoint_vftable[];
 uint64_t NavMeshSearchClosePoint_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NavMeshSearchClosePoint_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x168);
-    if (value2 == 0) {
+    const uint64_t oldCurrentRequest = *reinterpret_cast<const uint64_t*>(self + 0x168);
+    if (oldCurrentRequest == 0) {
         return AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);
     }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldCurrentRequest + 0x8)->fetch_sub(1) - 1);
     if (atomicValue3 != 0) {
         return AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);
     }
-    delete reinterpret_cast<PathingRequestClosePoint*>(value2);
+    delete reinterpret_cast<PathingRequestClosePoint*>(oldCurrentRequest);
     return AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);
 }
 }   // namespace ns_NavMeshSearchClosePoint_dtor
@@ -434,12 +434,12 @@ extern "C" void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocati
 
 int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_CopyConstructNodeHelper(Object* aiKey, void* afCost, float arHelper, void* arpRetNode, Object2* apArg5)
 {
-    int value7;
+    int result;
     if ((BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(&aiKey->m50, &afCost, apArg5)) != 0)
     {
         if (arHelper >= apArg5->m0->m0)
         {
-            value7 = 2;
+            result = 2;
         }
         else
         {
@@ -455,7 +455,7 @@ int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeH
             value3->m50 = 0;
             value3->m58 = 0;
             apArg5->m0->m0 = arHelper;
-            value7 = 1;
+            result = 1;
         }
     }
     else
@@ -465,9 +465,9 @@ int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeH
         value->m40 = afCost;
         apArg5->m0->m0 = arHelper;
         BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2(&aiKey->m50, &afCost, apArg5);
-        value7 = 0;
+        result = 0;
     }
-    return value7;
+    return result;
 }
 }   // namespace ns_AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_CopyConstructNodeHelper
 
@@ -3910,10 +3910,10 @@ public:
 
 uint32_t BSNavmesh_GetKey(uint64_t arhTriangle)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arhTriangle);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(value1)->QNavmeshID();
-    const uint16_t value4 = *reinterpret_cast<const uint16_t*>(arhTriangle + 0x8);
-    return ((static_cast<uint32_t>(callResult1) << 16) | static_cast<uint32_t>(value4));
+    const uint64_t navMesh = *reinterpret_cast<const uint64_t*>(arhTriangle);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(navMesh)->QNavmeshID();
+    const uint16_t triangle = *reinterpret_cast<const uint16_t*>(arhTriangle + 0x8);
+    return ((static_cast<uint32_t>(callResult1) << 16) | static_cast<uint32_t>(triangle));
 }
 
 // @f4 0x140784ee0  bspathfinding/astarsearch.h:719

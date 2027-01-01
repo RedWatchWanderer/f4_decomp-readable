@@ -198,22 +198,22 @@ void NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
 {
     NiObject_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    if (value291 == callResult241) {
+    const uint64_t oldAdditionalGeomData = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    if (oldAdditionalGeomData == callResult241) {
         return;
     } else {
         if (!(callResult241 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x60) = callResult241;
-        if (value291 == 0) {
+        if (oldAdditionalGeomData == 0) {
             return;
         } else {
-            const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
+            const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAdditionalGeomData)->value));
             if (atomicValue561 != 0) {
                 return;
             } else {
-                reinterpret_cast<DispatchInterface_41*>(value291)->DeleteThis();
+                reinterpret_cast<DispatchInterface_41*>(oldAdditionalGeomData)->DeleteThis();
                 return;
             }
         }
@@ -425,9 +425,9 @@ void* NiGeometryData_dtor(NiGeometryData* apArg1)
     void* value5 = apArg1->VertexA;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        void* value3 = apArg1->VertexA;
+        void* vertex = apArg1->VertexA;
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        value5 = value3;
+        value5 = vertex;
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 1);
     apArg1->VertexA = 0;
@@ -443,9 +443,9 @@ void* NiGeometryData_dtor(NiGeometryData* apArg1)
     void* value13 = apArg1->ColorA;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        void* value11 = apArg1->ColorA;
+        void* color = apArg1->ColorA;
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        value13 = value11;
+        value13 = color;
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value13, 1);
     apArg1->ColorA = 0;
@@ -460,10 +460,10 @@ void* NiGeometryData_dtor(NiGeometryData* apArg1)
     (&apArg1->TextureA)[0] = 0;
     if (apArg1->m_spAdditionalGeomData != 0)
     {
-        NiAdditionalGeometryData* value19 = apArg1->m_spAdditionalGeomData;
+        NiAdditionalGeometryData* oldAdditionalGeomData = apArg1->m_spAdditionalGeomData;
         if (_InterlockedDecrement((long*)&apArg1->m_spAdditionalGeomData->m_uiRefCount) == 0)
         {
-            value19->DeleteThis();
+            oldAdditionalGeomData->DeleteThis();
         }
     }
     apArg1->m0 = NiRefObject_vftable;
@@ -2060,12 +2060,12 @@ namespace ns_NiPoint3_SaveBinary_uint {
 
 void NiPoint3_SaveBinary_uint(int64_t stream,uint64_t pkValues,uint32_t uiNumValues)
 {
-  int64_t *value1;
+  int64_t *ostr;
   uint64_t value2;
 
-  value1 = *(int64_t **)(stream + 0x3a0);
-  value2 = ((NiBinaryStream *)value1)->DoWrite((const void *)pkValues, (uint64_t)(uiNumValues * 0xc));
-  value1[1] = value1[1] + value2;
+  ostr = *(int64_t **)(stream + 0x3a0);
+  value2 = ((NiBinaryStream *)ostr)->DoWrite((const void *)pkValues, (uint64_t)(uiNumValues * 0xc));
+  ostr[1] = ostr[1] + value2;
   return;
 }
 }   // namespace ns_NiPoint3_SaveBinary_uint

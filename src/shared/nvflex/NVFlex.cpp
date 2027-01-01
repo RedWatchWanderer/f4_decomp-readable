@@ -1107,9 +1107,9 @@ uint64_t BSTArray_ConstructItems_SpawnDebrisEvent(uint64_t, uint32_t, uint32_t, 
 
 uint32_t BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_Add(uint64_t self, uint64_t aValue)
 {
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(allocSize), static_cast<uint32_t>(0x40));
     if (!(iindex == 0xffffffffu)) {
         BSTArray_ConstructItems_SpawnDebrisEvent(self, iindex, 1, aValue);
     }

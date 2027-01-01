@@ -1170,7 +1170,7 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 layout::EffectSetting* EffectSetting_CreateFilter()
 {
-    layout::EffectSetting* v0;
+    layout::EffectSetting* result;
     uint8_t* allocate;
     layout::EffectSetting* r1;
     if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
@@ -1179,13 +1179,13 @@ layout::EffectSetting* EffectSetting_CreateFilter()
     allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x1b0, 0, false);
     if (((uint64_t)allocate != (uint64_t)0)) {
         r1 = EffectSetting_ctor(allocate);
-        v0 = r1;
+        result = r1;
     } else {
-        v0 = nullptr;
+        result = nullptr;
     }
-    v0->data.iFlags = 0;
-    v0->data.pAssociatedSkill = nullptr;
-    return v0;
+    result->data.iFlags = 0;
+    result->data.pAssociatedSkill = nullptr;
+    return result;
 }
 }   // namespace ns_EffectSetting_CreateFilter
 

@@ -154,9 +154,9 @@ __int64 NVFlex_DebrisInstanceManager_ctor(__int64 obj, __int64 unused, __int64 u
     *(int*)(obj + 0x34) = (unsigned int)(__int64)(unsigned int)0;
     *(__int64*)(obj + 0x48) = 0;
     *(__int64*)(obj + 0x38) = (__int64)BSTScatterTableKernel_deadbeef_DebrisInstanceGroup;
-    __int64 ptr2 = *(__int64*)(obj + 0x18);
-    *(__int64*)(ptr2 + 0x108) |= (__int64)2048;
-    *(int*)(ptr2 + 0xbc) = 1065353216;
+    __int64 debrisNode = *(__int64*)(obj + 0x18);
+    *(__int64*)(debrisNode + 0x108) |= (__int64)2048;
+    *(int*)(debrisNode + 0xbc) = 1065353216;
     ((NiNode*)BSShaderManager_St)->SetAt(10, *(__int64*)(obj + 0x18));
     return obj;
 }

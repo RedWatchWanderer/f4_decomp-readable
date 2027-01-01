@@ -379,9 +379,9 @@ void Stack::MakeDeepCopy(BSTSmartPointer_BGSInventoryItem_Stack* arspOutCopy) co
         BGSInventoryItem_Stack* value7 = arspOutCopy->pPtr;
         if (value5 != 0)
         {
-            void* value6 = arspOutCopy->pPtr;
+            void* outCopy = arspOutCopy->pPtr;
             _InterlockedIncrement((long*)&value5->m8);
-            value7 = (BGSInventoryItem_Stack*)value6;
+            value7 = (BGSInventoryItem_Stack*)outCopy;
         }
         arspOutCopy->pPtr = (BGSInventoryItem_Stack*)value5;
         if (value7 != 0)
@@ -3904,7 +3904,7 @@ void TaskQueueInterface_QueueInventoryItemStackUpdated(uint8_t *, uint8_t *, uin
 bool BGSInventoryItem_FindAndWriteStackData(uint8_t *self,int64_t *arCompareFunc,uint64_t arWriteFunc,bool abManualMerge, uint8_t *ahListOwner)
 {
     char v1;
-    bool v2;
+    bool result;
     int64_t pstack;
 
     pstack = *(int64_t *)&((fields::BGSInventoryItem *)self)->spStackData_pPtr;
@@ -3921,12 +3921,12 @@ LocalLAB:
                 if ((abManualMerge == '\0') && (((BGSInventoryItem *)(self))->MergeStacks(), *(int *)ahListOwner != BSUntypedPointerHandle_21_5_hNull)) {
                     TaskQueueInterface_QueueInventoryItemStackUpdated(TaskQueueInterface_pInstance,ahListOwner,*(uint8_t **)self);
                 }
-                v2 = true;
+                result = true;
             }
             else {
-                v2 = false;
+                result = false;
             }
-            return v2;
+            return result;
         }
         v1 = (*(char (**)(int64_t *, int64_t))*arCompareFunc)(arCompareFunc,pstack);
         if (v1 != '\0') {
@@ -5970,7 +5970,7 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1,
 {
     __int64 v1003;
     __int64 v1005;
-    unsigned int v1006;
+    unsigned int flags;
 
     __int64 v1008;
     unsigned int v1009;
@@ -5991,8 +5991,8 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1,
     v1005 = (__int64)((__int64)(self));
     if (t1 != (unsigned char)0) {
         unsigned int v1007;
-        v1006 = (unsigned int)(*(unsigned short*)((char*)((__int64)(arStack)) + 36));
-        v1007 = (unsigned int)(v1006 & (unsigned int)(-8));
+        flags = (unsigned int)(*(unsigned short*)((char*)((__int64)(arStack)) + 36));
+        v1007 = (unsigned int)(flags & (unsigned int)(-8));
         Help_2(arStack, v1007, v1008, self);
         {
             unsigned int& v1009_in1 = v1009;
@@ -6008,9 +6008,9 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1,
         }
     }
     v1012 = (__int64)(*(__int64*)((signed char*)((__int64)(self)) + 16));
-    __int64 v1013;
-    v1013 = (__int64)(*(__int64*)((char*)(v1012) + 24));
-    favorite = (unsigned char)ExtraDataList_IsFavorite((__int64)(v1013));
+    __int64 extra;
+    extra = (__int64)(*(__int64*)((char*)(v1012) + 24));
+    favorite = (unsigned char)ExtraDataList_IsFavorite((__int64)(extra));
     __int64 v1029;
     if (favorite != (unsigned char)0) {
         Help_1(v1027, v1005, v1028, (__int64)((__int64)(arStack)), v1029, v1034);

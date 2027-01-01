@@ -824,11 +824,11 @@ void ActorCause::LoadActorCausesList(BGSLoadGameBuffer* apLoadGameBuffer)
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            void* result4 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0);
+            void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0);
             Object* value8;
-            if (result4 != 0)
+            if (memory != 0)
             {
-                value8 = ActorCause_ctor(result4);
+                value8 = ActorCause_ctor(memory);
             }
             else
             {

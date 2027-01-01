@@ -5863,9 +5863,9 @@ unsigned int GetAnimTimeFunctor_operator_call(Object* apThis, Arg1* arGraph)
 	visitor.AnimationName = apThis->AnimationName;
 	visitor.pCharacter = 0;
 	visitor.Context = &context;
-	unsigned __int64 v0 = apThis->ClipData;
+	unsigned __int64 clipData = apThis->ClipData;
 	visitor.ChildFlags = 1;
-	visitor.ClipData = v0;
+	visitor.ClipData = clipData;
 	BShkbAnimationGraph_VisitGraph(arGraph, &visitor);
 	BSAnimGraphVisit_BShkbVisitor_dtor(&visitor);
 	hkbContext_dtor(&context);

@@ -1231,20 +1231,20 @@ uint64_t BSTFactoryManager_GetFactory_IAIWorldLocation(uint64_t, uint64_t);
 void BGSPackageDataLocationWrapper_dtor(uint64_t *self)
 
 {
-  int64_t *value1;
+  int64_t *oldLocation;
   uint64_t value2;
   uint64_t iAIWorldLocation;
   int64_t *iAIWorldLocation2;
 
-  value1 = (int64_t *)self[2];
+  oldLocation = (int64_t *)self[2];
   *self = (uint64_t)BGSPackageDataLocationWrapper_vftable_IAIWorldLocationHandle;
   self[1] = (uint64_t)BGSPackageDataLocationWrapper_vftable_IPackageData;
-  if (value1 != (int64_t *)0x0) {
-    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
+  if (oldLocation != (int64_t *)0x0) {
+    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(oldLocation)->QType());
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
     iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
     if (iAIWorldLocation2 != (int64_t *)0x0) {
-      reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
+      reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(oldLocation));
     }
   }
   self[1] = (uint64_t)IPackageData_vftable;
@@ -5311,11 +5311,11 @@ void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            void* result4 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+            void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
             void* value8 = 0;
-            if (result4 != 0)
+            if (memory != 0)
             {
-                value8 = PackageLocation_ctor(result4);
+                value8 = PackageLocation_ctor(memory);
             }
             apArg1->NameAndFlags = (PackageLocation*)value8;
             PackageLocation_Copy(value8, value4, 0);

@@ -1900,11 +1900,11 @@ uint32_t BSDismemberUtils_lambda_7f50d6b8_operator_call(uint64_t self, uint64_t 
     const uint64_t psitri = reinterpret_cast<NiObject*>(apGeometry)->IsSubIndexTriShape();
     if (!(psitri == 0)) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(psitri + 0x28);
-        const uint64_t value341 = FixedStrings_strSkinnedDecalNode;
+        const uint64_t skinnedDecalNode = FixedStrings_strSkinnedDecalNode;
         const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value301 + 0x10);
-        if (!(value411 == value341)) {
+        if (!(value411 == skinnedDecalNode)) {
             const uint64_t value471 = *reinterpret_cast<const uint64_t*>(self);
-            const uint64_t callResult501 = BSTObjectArena_Reserve_BSSubIndexTriShape(value471, value341, value301);
+            const uint64_t callResult501 = BSTObjectArena_Reserve_BSSubIndexTriShape(value471, skinnedDecalNode, value301);
             if (!(callResult501 == 0)) {
                 *reinterpret_cast<uint64_t*>(callResult501) = psitri;
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(psitri)->value);

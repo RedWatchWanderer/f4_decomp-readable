@@ -820,13 +820,13 @@ float PathingDoor_GetAdditionalPathingCost(__int64 obj)
     __int64 ptr2;
     unsigned int value2;
     int value3;
-    unsigned int value4;
+    unsigned int doorHandleBits;
     __int64 value5;
     __int64 value6;
     int value7;
     __int64 spdoor;
     __int64 ptr4;
-    __int64 ptr5;
+    __int64 form;
     __int64 ptr6;
     value = BSUntypedPointerHandle_21_5_hNull;
     result = (float)0;
@@ -846,19 +846,19 @@ float PathingDoor_GetAdditionalPathingCost(__int64 obj)
         done:
         *(int *)&((fields::PathingDoor *)obj)->hDoor_iBits = value2;
     }
-    value4 = *(int *)&((fields::PathingDoor *)obj)->hDoor_iBits;
+    doorHandleBits = *(int *)&((fields::PathingDoor *)obj)->hDoor_iBits;
     value5 = (__int64)&spdoor;
     value6 = (__int64)&value7;
-    value7 = value4;
+    value7 = doorHandleBits;
     spdoor = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(value6, value5);
     ptr4 = spdoor;
     if (ptr4 != 0) {
-        ptr5 = ExpensivePathingDoorDO_SC_pForm;
-        if (ptr5 == 0 || ((TESForm*)ptr5)->cFormType != 4) {
-            ptr5 = 0;
+        form = ExpensivePathingDoorDO_SC_pForm;
+        if (form == 0 || ((TESForm*)form)->cFormType != 4) {
+            form = 0;
         }
-        if ((unsigned char)((Callback)*(__int64*)((char*)*(__int64*)(ptr4 + 0x50) + 8))(ptr4 + 80, ptr5, 0) != 0) {
+        if ((unsigned char)((Callback)*(__int64*)((char*)*(__int64*)(ptr4 + 0x50) + 8))(ptr4 + 80, form, 0) != 0) {
             result = fExpensiveDoorCost_uValue_str;
         }
         ptr6 = ptr4 + 32;

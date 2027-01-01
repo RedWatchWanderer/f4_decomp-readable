@@ -4398,9 +4398,9 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(layout::BGSTyped
     unsigned int v1017;
     __int64 typedKeywordByIndex;
     __int64 v_lh3;
-    BSScrapArray_BGSKeyword_ptr* v1032;
+    BSScrapArray_BGSKeyword_ptr* parent;
     __int64 v1033;
-    unsigned int v1035;
+    unsigned int allocSize;
     __int64 v1036;
     unsigned int addUninitialized;
     __int64 v1050;
@@ -4436,18 +4436,18 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(layout::BGSTyped
             typedKeywordByIndex = (__int64)BGSKeyword_GetTypedKeywordByIndex((int)((int)(2)), (int)((int)(v1017)));
             v_lh3 = (__int64)(typedKeywordByIndex);
             if (typedKeywordByIndex != (__int64)0) {
-                v1032 = aFunc->parentA;
+                parent = aFunc->parentA;
                 v1033 = (__int64)((__int64)&lframe);
-                v1035 = (unsigned int)(static_cast<int>(v1032->uiAllocSize));
-                v1036 = (__int64)(reinterpret_cast<__int64>(v1032) + (__int64)24);
+                allocSize = (unsigned int)(static_cast<int>(parent->uiAllocSize));
+                v1036 = (__int64)(reinterpret_cast<__int64>(parent) + (__int64)24);
                 lframe[0] = (__int64)(v1014);
-                lframe[1] = (__int64)(v1032);
-                addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1036), (__int64)(v1033), (int)((int)(v1035)), (int)((int)(8)));
+                lframe[1] = (__int64)(parent);
+                addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1036), (__int64)(v1033), (int)((int)(allocSize)), (int)((int)(8)));
                 lframe[0] = (__int64)(v1013);
                 if (addUninitialized != (unsigned int)(-1)) {
                     v1050 = (unsigned int)(addUninitialized);
                     t10 = (__int64)(v1050 << (int)3);
-                    v1052 = (__int64)((__int64)(v1032->pBuffer) + t10);
+                    v1052 = (__int64)((__int64)(parent->pBuffer) + t10);
                     if (v1052 != (__int64)0) {
                         *(__int64*)((char*)(v1052)) = (__int64)(typedKeywordByIndex);
                     }

@@ -377,12 +377,12 @@ void TESActorBaseData_InitializeDataComponent(TESActorBaseData* apThis)
 {
 	apThis->uc = 0x10000;
 	apThis->actorData_iActorBaseFlags = 0;
-	unsigned int v0 = TESActorBaseData_iBaseDisposition_uValue_str;
+	unsigned int baseDisposition = TESActorBaseData_iBaseDisposition_uValue_str;
 	apThis->pVoiceType = 0;
 	apThis->pDeathItem = 0;
 	apThis->pBaseTemplateForm = 0;
 	apThis->ppTemplateFormA = 0;
-	apThis->actorData_usBaseDisposition = (unsigned short)v0;
+	apThis->actorData_usBaseDisposition = (unsigned short)baseDisposition;
 	apThis->pLegendTemplate = 0;
 	apThis->pLegendChance = 0;
 	apThis->u16 = 0;

@@ -747,12 +747,12 @@ inline void decref_12(int * v1, uint64_t * home_10)
 
 uint8_t * Pathing_MakePathingLocation_NiPoint3_TESObjectREFR(uint8_t *self,uint8_t *a1,uint8_t *arLocation, TESObjectREFR* apRef)
 {
-    TESObjectCELL* v2;
+    TESObjectCELL* parentCell;
     uint64_t *home_10;
 
-    v2 = apRef->pParentCell;
+    parentCell = apRef->pParentCell;
     home_10 = (uint64_t *)0x0;
-    Pathing_GetPathingCell_NiPoint3_TESObjectCELL(self,arLocation,v2,(((uint8_t *)(((TESObjectREFR *)(apRef))->GetWorldSpace()))), (uint8_t *)&home_10);
+    Pathing_GetPathingCell_NiPoint3_TESObjectCELL(self,arLocation,parentCell,(((uint8_t *)(((TESObjectREFR *)(apRef))->GetWorldSpace()))), (uint8_t *)&home_10);
     BSPathingLocation_ctor_BSTSmartPointer(a1,arLocation, (uint8_t *)&home_10) ;
     if (home_10 != (uint64_t *)0x0) {
         decref_12((int *)(home_10 + 1), home_10);
@@ -1620,7 +1620,7 @@ float Pathing_GetWaterHeight(uint8_t *self,uint8_t *arLocation)
 {
     uint8_t *this_00;
     float v2;
-    int v3;
+    int type;
     int classType;
     uint8_t *cell;
     uint8_t *this_01;
@@ -1633,9 +1633,9 @@ float Pathing_GetWaterHeight(uint8_t *self,uint8_t *arLocation)
     if (this_00 != (uint8_t *)0x0) {
         _InterlockedIncrement((long *)&*(int *)(this_00 + 8));
         if (this_00 > 0) {
-            v3 = ((::PathingCell *)this_00)->GetType();
+            type = ((::PathingCell *)this_00)->GetType();
             classType = PathingCell_GetClassType();
-            if (v3 == classType) {
+            if (type == classType) {
                 this_01 = ((uint8_t *)(((PathingCell *)(this_00))->GetWorldSpace()));
                 if (this_01 != (uint8_t *)0x0) {
                     ((TESWorldSpace *)(this_01))->GetWaterHeight(*(NiPoint3 const *)(arLocation), *(float *)(&fret));
@@ -4568,14 +4568,14 @@ bool ForEachConnectedNavmeshWithinRadius_FetchConnectedNavmeshinfoFunctor(BSPath
     StackObj30 searchAABBMin;
     NiPoint3 searchAABBMax;
     float value = aLocation->Location_x;
-    float value2 = aLocation->Location_y;
+    float locationY = aLocation->Location_y;
     searchAABBMin.x = aLocation->Location_x - afRadius;
     searchAABBMin.z = -FLT_MAX;
     searchAABBMax.z = real_7f7fffff;
-    searchAABBMin.y = value2 - afRadius;
+    searchAABBMin.y = locationY - afRadius;
     searchAABBMax.x = value + afRadius;
-    searchAABBMax.y = value2 + afRadius;
-    if ((BSPathingLocation_ResolveNavMeshInfo(real_7f7fffff, afRadius, value2 - afRadius, value2 + afRadius)) != 0 && (ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor(aLocation->pNavMesh, &searchAABBMin, &searchAABBMax, arFunctor)) != 0)
+    searchAABBMax.y = locationY + afRadius;
+    if ((BSPathingLocation_ResolveNavMeshInfo(real_7f7fffff, afRadius, locationY - afRadius, locationY + afRadius)) != 0 && (ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor(aLocation->pNavMesh, &searchAABBMin, &searchAABBMax, arFunctor)) != 0)
     {
         return true;
     }
@@ -4621,10 +4621,10 @@ bool ForEachLoadedNavmesh_FetchNavmeshInfo_BSScrapArrayAllocator(void* arFunctor
         {
             if ((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)) != 0)
             {
-                void* result4 = TESObjectCELL_GetNavMeshArray((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)));
-                if (result4 != 0)
+                void* navMeshArray = TESObjectCELL_GetNavMeshArray((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)));
+                if (navMeshArray != 0)
                 {
-                    NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSScrapArrayAllocator(result4, arFunctor);
+                    NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSScrapArrayAllocator(navMeshArray, arFunctor);
                 }
             }
             cur = cur + 8;
@@ -4673,10 +4673,10 @@ bool ForEachLoadedNavmesh_FetchNavmeshInfo_BSTArrayHeapAllocator(void* arFunctor
         {
             if ((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)) != 0)
             {
-                void* result4 = TESObjectCELL_GetNavMeshArray((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)));
-                if (result4 != 0)
+                void* navMeshArray = TESObjectCELL_GetNavMeshArray((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)));
+                if (navMeshArray != 0)
                 {
-                    NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSTArrayHeapAllocator(result4, arFunctor);
+                    NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSTArrayHeapAllocator(navMeshArray, arFunctor);
                 }
             }
             cur = cur + 8;
@@ -4725,10 +4725,10 @@ bool ForEachLoadedNavmesh_BSTArray(void* arFunctor)
         {
             if ((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)) != 0)
             {
-                void* result4 = TESObjectCELL_GetNavMeshArray((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)));
-                if (result4 != 0)
+                void* navMeshArray = TESObjectCELL_GetNavMeshArray((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)));
+                if (navMeshArray != 0)
                 {
-                    NavMeshArray_ForEachNonDeleted_BSTArray(result4, arFunctor);
+                    NavMeshArray_ForEachNonDeleted_BSTArray(navMeshArray, arFunctor);
                 }
             }
             cur = cur + 8;
@@ -4858,10 +4858,10 @@ bool ForEachLoadedNavmesh_FetchNavmeshPtrIntoScrapMap(void* arFunctor)
         {
             if ((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)) != 0)
             {
-                void* result4 = TESObjectCELL_GetNavMeshArray((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)));
-                if (result4 != 0)
+                void* navMeshArray = TESObjectCELL_GetNavMeshArray((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)));
+                if (navMeshArray != 0)
                 {
-                    NavMeshArray_ForEachNonDeleted_FetchNavmeshPtrIntoScrapMap(result4, arFunctor);
+                    NavMeshArray_ForEachNonDeleted_FetchNavmeshPtrIntoScrapMap(navMeshArray, arFunctor);
                 }
             }
             cur = cur + 8;
@@ -7836,10 +7836,10 @@ int BSTArray_PathingCoverLocation_BSScrapArrayAllocator_Insert(BSTArray_PathingC
 {
     StackObj30 tmp;
     int value = apArg1->uiAllocSize;
-    void* value2 = apArg1->pBuffer;
+    void* buffer = apArg1->pBuffer;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    unsigned char bres = BSTArrayBase_InsertUninitialized(&apArg1->m18, &tmp, value2, value, aiIndex, 0x68);
+    unsigned char bres = BSTArrayBase_InsertUninitialized(&apArg1->m18, &tmp, buffer, value, aiIndex, 0x68);
     if (bres != 0)
     {
         BSTArray_ConstructItems_PathingCoverLocation(apArg1, aiIndex, 1, aValue);

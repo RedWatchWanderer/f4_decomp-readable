@@ -5146,12 +5146,12 @@ namespace ns_std_list_Incsize {
 
 uint64_t std_list_Incsize(layout::std_list_pair_double* self, uint64_t _Count)
 {
-    const uint64_t value1 = self->_Mysize;
-    if (!((0x7fffffffffffffeULL - value1) >= _Count)) {
+    const uint64_t oldMysize = self->_Mysize;
+    if (!((0x7fffffffffffffeULL - oldMysize) >= _Count)) {
         std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("list<T> too long")));
     }
-    self->_Mysize = value1 + _Count;
-    return value1 + _Count;
+    self->_Mysize = oldMysize + _Count;
+    return oldMysize + _Count;
 }
 }   // namespace ns_std_list_Incsize
 

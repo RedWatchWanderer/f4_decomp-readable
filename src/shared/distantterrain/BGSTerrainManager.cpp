@@ -498,12 +498,12 @@ void BGSTerrainManager_Show()
     BGSTerrainChunk_AttachWater(1);
     const uint64_t callResult2 = BSDistantObjectInstanceRenderer_QInstance();
     *reinterpret_cast<uint8_t*>(callResult2 + 0x70) = 1;
-    const uint64_t value4 = BGSTerrainManager_pActiveManager;
-    if (value4 == 0) {
+    const uint64_t activeManager = BGSTerrainManager_pActiveManager;
+    if (activeManager == 0) {
         BGSTerrainManager_bUpgradeLODTextures = 1;
         return;
     }
-    BGSTerrainManager_SetupActiveCullState(value4);
+    BGSTerrainManager_SetupActiveCullState(activeManager);
     BGSTerrainManager_bUpgradeLODTextures = 1;
 }
 }   // namespace ns_BGSTerrainManager_Show
@@ -693,8 +693,8 @@ extern uint8_t BSSubIndexTriShape_bDisableSegmentedTriShapes;
 
 void BGSTerrainManager_SetMapMode(uint64_t self, uint64_t abValue)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x3d);
-    if (!(value1 == 0)) {
+    const uint8_t hasLOD = *reinterpret_cast<const uint8_t*>(self + 0x3d);
+    if (!(hasLOD == 0)) {
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(abValue);
         if (!(static_cast<uint8_t>(abValue) == 0)) {
             BSSubIndexTriShape_bDisableSegmentedTriShapes = 1;
@@ -915,8 +915,8 @@ void BGSTerrainManager::BGSTerrainManager_RecomputeQuickCullData(const NiCamera*
 // @f4 0x1407c2d50  shared/distantterrain/BGSTerrainManager.cpp:915
 void BGSTerrainManager_SetCullState(uint64_t self, uint64_t arCullState)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x3a);
-    if (value1 != 0) {
+    const uint8_t oldCullActive = *reinterpret_cast<const uint8_t*>(self + 0x3a);
+    if (oldCullActive != 0) {
         *reinterpret_cast<uint32_t*>(self + 0x35) = *reinterpret_cast<const uint32_t*>(arCullState);
         const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arCullState + 0x4);
         *reinterpret_cast<uint8_t*>(self + 0x3a) = 1;
@@ -924,8 +924,8 @@ void BGSTerrainManager_SetCullState(uint64_t self, uint64_t arCullState)
         return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x30) = *reinterpret_cast<const uint32_t*>(self + 0x35);
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(self + 0x39);
-    *reinterpret_cast<uint8_t*>(self + 0x34) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
+    const uint8_t oldCullInstanced = *reinterpret_cast<const uint8_t*>(self + 0x39);
+    *reinterpret_cast<uint8_t*>(self + 0x34) = static_cast<uint8_t>(static_cast<uint32_t>(oldCullInstanced));
     *reinterpret_cast<uint32_t*>(self + 0x35) = *reinterpret_cast<const uint32_t*>(arCullState);
     const uint8_t value8 = *reinterpret_cast<const uint8_t*>(arCullState + 0x4);
     *reinterpret_cast<uint8_t*>(self + 0x3a) = 1;

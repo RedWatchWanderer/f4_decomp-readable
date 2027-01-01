@@ -589,9 +589,9 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
         NiCamera* value10 = apThis->spCamera_m_pObject;
         if (value8 != 0)
         {
-            void* value9 = apThis->spCamera_m_pObject;
+            void* camera = apThis->spCamera_m_pObject;
             _InterlockedIncrement((long*)&value8->m8);
-            value10 = (NiCamera*)value9;
+            value10 = (NiCamera*)camera;
         }
         apThis->spCamera_m_pObject = (NiCamera*)value8;
         if (value10 != 0)
@@ -618,9 +618,9 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
         BSShaderAccumulator* value17 = apThis->spAccumulator_m_pObject;
         if (value15 != 0)
         {
-            void* value16 = apThis->spAccumulator_m_pObject;
+            void* accumulator = apThis->spAccumulator_m_pObject;
             _InterlockedIncrement((long*)&value15->m8);
-            value17 = (BSShaderAccumulator*)value16;
+            value17 = (BSShaderAccumulator*)accumulator;
         }
         apThis->spAccumulator_m_pObject = (BSShaderAccumulator*)value15;
         if (value17 != 0)

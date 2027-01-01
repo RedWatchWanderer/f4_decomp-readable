@@ -1273,7 +1273,7 @@ void BSPathingSolution_dtor(uint8_t *);
 
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *aspRequest, uint8_t *aspRetSolution)
 {
-    int64_t *v2;
+    int64_t *request;
     uint64_t *v3;
     uint8_t *this_00;
     int v4;
@@ -1281,13 +1281,13 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
     int v6;
     uint64_t *spreq;
 
-    v2 = (int64_t *)*aspRequest;
-    if (v2 != (int64_t *)0x0) {
+    request = (int64_t *)*aspRequest;
+    if (request != (int64_t *)0x0) {
         if (crc == 0) {
             BSCRC32::GenerateCRC(*(unsigned int *)((uint32_t *)&crc), (char const *__restrict)("QuestPathingRequest"), (BSCRC32::ForceCaseMode)(0), 0);
         }
         v4 = crc;
-        v6 = (int)((*(vfunc_t *)(*(vfunc_t **)(*v2 + 8)))(v2));
+        v6 = (int)((*(vfunc_t *)(*(vfunc_t **)(*request + 8)))(request));
         if (v6 == v4) {
             v3 = (uint64_t *)*aspRequest;
             spreq = v3;

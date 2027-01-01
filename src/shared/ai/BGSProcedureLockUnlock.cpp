@@ -211,18 +211,18 @@ uint64_t BGSProcedureBase_ParameterArray_GetParam_2(uint64_t, uint32_t, uint64_t
 
 void BGSProcedureLock_InitExecState(uint64_t self, uint64_t arContext)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
-    BGSProcedureBase_AllocateLocation(self, arContext, 0, value1 + 0x8);
-    *reinterpret_cast<uint8_t*>(value1 + 0x10) = 1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arContext);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x10);
-    const uint64_t callResult2 = BGSProcedureBase_ParameterArray_GetParam_2(self + 0x8, 1, value5);
+    const uint64_t execState = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    BGSProcedureBase_AllocateLocation(self, arContext, 0, execState + 0x8);
+    *reinterpret_cast<uint8_t*>(execState + 0x10) = 1;
+    const uint64_t params = *reinterpret_cast<const uint64_t*>(arContext);
+    const uint64_t packageData = *reinterpret_cast<const uint64_t*>(params + 0x10);
+    const uint64_t callResult2 = BGSProcedureBase_ParameterArray_GetParam_2(self + 0x8, 1, packageData);
     if (!(callResult2 == 0)) {
         const uint8_t value7 = *reinterpret_cast<const uint8_t*>(callResult2 + 0x8);
-        *reinterpret_cast<uint8_t*>(value1 + 0x12) = ((static_cast<uint8_t>(static_cast<uint32_t>(value7)) >> 1) & 1);
+        *reinterpret_cast<uint8_t*>(execState + 0x12) = ((static_cast<uint8_t>(static_cast<uint32_t>(value7)) >> 1) & 1);
         return;
     }
-    *reinterpret_cast<uint8_t*>(value1 + 0x12) = 1;
+    *reinterpret_cast<uint8_t*>(execState + 0x12) = 1;
     return;
 }
 }   // namespace ns_BGSProcedureLock_InitExecState

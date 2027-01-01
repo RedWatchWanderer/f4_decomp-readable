@@ -831,14 +831,14 @@ struct Info   // the members used here
 
 uint8_t BSSystemDir_GetInfo(BSSystemDir* self, Info* arInfo)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftCreationTime);
-    *reinterpret_cast<uint64_t*>(&arInfo->CreateTime) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastAccessTime);
-    *reinterpret_cast<uint64_t*>(arInfo) = value3;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastWriteTime);
-    *reinterpret_cast<uint64_t*>(&arInfo->ModifyTime) = value5;
-    const uint32_t value8 = self->FindData_.nFileSizeHigh;
-    arInfo->uiFileSize = ((static_cast<uint64_t>(value8) << 0x20) | static_cast<uint64_t>(self->FindData_.nFileSizeLow));
+    const uint64_t ftCreationTime = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftCreationTime);
+    *reinterpret_cast<uint64_t*>(&arInfo->CreateTime) = ftCreationTime;
+    const uint64_t ftLastAccessTime = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastAccessTime);
+    *reinterpret_cast<uint64_t*>(arInfo) = ftLastAccessTime;
+    const uint64_t ftLastWriteTime = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastWriteTime);
+    *reinterpret_cast<uint64_t*>(&arInfo->ModifyTime) = ftLastWriteTime;
+    const uint32_t fileSizeHigh = self->FindData_.nFileSizeHigh;
+    arInfo->uiFileSize = ((static_cast<uint64_t>(fileSizeHigh) << 0x20) | static_cast<uint64_t>(self->FindData_.nFileSizeLow));
     return 1;
 }
 }   // namespace ns_BSSystemDir_GetInfo
@@ -1132,21 +1132,21 @@ unsigned int BSSystemFile_GetSizeOfFile(unsigned __int64 apcPath, Arg1* auiSize)
 {
 	Localm18 File;
 	BSSystemFile_ctor_char(&File, apcPath, BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE, 0, 0, 0);
-	unsigned int v3;
+	unsigned int result;
 	if (!(File.uiFlags & 0x3fffffff))
 	{
 	unsigned int doGetSize = BSSystemFile_DoGetSize(&File, auiSize);
 	File.uiFlags = (File.uiFlags & 0x80000000) | (unsigned int)doGetSize;
-	v3 = (unsigned int)doGetSize;
+	result = (unsigned int)doGetSize;
 	}
 	else
 	{
 	unsigned int v2 = File.uiFlags & 0x3fffffff;
 	auiSize->u0 = 0;
-	v3 = v2;
+	result = v2;
 	}
 	BSSystemFile_dtor(&File);
-	return v3;
+	return result;
 }
 }   // namespace ns_BSSystemFile_GetSizeOfFile
 

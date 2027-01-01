@@ -48,11 +48,11 @@ void* TESRegionDataLandscape_ctor(TESRegionDataLandscape* apArg1)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x10, 0, 0);
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x10, 0, 0);
     TESTexture* value6;
-    if (result3 != 0)
+    if (memory != 0)
     {
-        value6 = TESTexture_ctor(result3);
+        value6 = TESTexture_ctor(memory);
     }
     else
     {

@@ -100,7 +100,7 @@ void NiPSysData_SaveBinary(int64_t self,int64_t kStream)
 
 {
 
-  int64_t *value1;
+  int64_t *ostr;
 
   int64_t value2;
 
@@ -110,11 +110,11 @@ void NiPSysData_SaveBinary(int64_t self,int64_t kStream)
 
   bHasRotationSpeeds[0] = *(int64_t *)&((fields::NiPSysData *)self)->m_pfRotationSpeeds != 0;
 
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  ostr = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(bHasRotationSpeeds), (uint64_t)(1));
+  value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(bHasRotationSpeeds), (uint64_t)(1));
 
-  value1[1] = value1[1] + value2;
+  ostr[1] = ostr[1] + value2;
 
   return;
 
@@ -204,14 +204,14 @@ extern void NiParticlesData_dtor(uint64_t);
 
 void NiPSysData_dtor(NiPSysData* self)
 {
-  NiParticleInfo* value1;
+  NiParticleInfo* oldParticleInfo;
 
-  value1 = self->m_pkParticleInfo;
+  oldParticleInfo = self->m_pkParticleInfo;
   *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uint64_t>(NiPSysData_vftable);
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
+  MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(oldParticleInfo), (uint64_t)(0));
   NiFree_NiMemoryDefines((uint64_t)(self->m_pfRotationSpeeds));
   NiParticlesData_dtor((uint64_t)(self));
   return;

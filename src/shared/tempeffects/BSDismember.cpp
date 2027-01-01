@@ -2743,8 +2743,8 @@ int BSDismember_lambda_d67a0c70_operator_call(Object* apArg1, Object2* apGeometr
     if (apGeometry->m138 != 0)
     {
         void* pprop = apGeometry->m138;
-        void* result3 = apGeometry->m138->GetRTTI();
-        if (result3 == BSLightingShaderProperty_ms_RTTI)
+        void* rtti = apGeometry->m138->GetRTTI();
+        if (rtti == BSLightingShaderProperty_ms_RTTI)
         {
             tmp2.abMeatCollar = apArg1->abMeatCollar;
             tmp2.arShaderData = apArg1->arShaderData;
@@ -3579,8 +3579,8 @@ extern unsigned char BSGraphics_gRenderer[];
 
 bool BSDismember_lambda_c90618e4_operator_call(lambda_c90618e4* self, layout::BSDismember_DismemberCSData* apDismemberComputeData)
 {
-    layout::BSGraphics_StructuredBuffer* value1 = apDismemberComputeData->pOutputStructuredBuffer;
-    const uint64_t callResult1 = BSGraphics_Renderer_IsBufferWritePending(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value1);
+    layout::BSGraphics_StructuredBuffer* outputStructuredBuffer = apDismemberComputeData->pOutputStructuredBuffer;
+    const uint64_t callResult1 = BSGraphics_Renderer_IsBufferWritePending(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), outputStructuredBuffer);
     *reinterpret_cast<uint32_t*>(self->fencePending) = static_cast<uint32_t>(static_cast<uint8_t>(callResult1));
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self->fencePending);
     return value6 == 0;
@@ -3984,9 +3984,9 @@ int Object2::BSDismember_lambda_b5afb8ab_operator_call(Object* apArg2)
             }
             else
             {
-                void* result4 = BSTObjectArenaScrapAlloc_Allocate(value2, 0x80);
+                void* memory = BSTObjectArenaScrapAlloc_Allocate(value2, 0x80);
                 (&value2->uiAllocatedSize)[0] += 6;
-                value14 = (Object7*)result4;
+                value14 = (Object7*)memory;
             }
             (&value14->m68)[0] = 1;
             (&value14->m30)[0] = value8;
@@ -4135,9 +4135,9 @@ int Object2::BSDismember_lambda_da660c44_operator_call(Object* apArg2)
             }
             else
             {
-                void* result4 = BSTObjectArenaScrapAlloc_Allocate(value2, 0x80);
+                void* memory = BSTObjectArenaScrapAlloc_Allocate(value2, 0x80);
                 (&value2->uiAllocatedSize)[0] += 6;
-                value14 = (Object7*)result4;
+                value14 = (Object7*)memory;
             }
             (&value14->m68)[0] = 1;
             (&value14->m30)[0] = value8;
@@ -4685,11 +4685,11 @@ int BSDismember_lambda_9eb2dc37_operator_call(Object* apArg1, Object4* apArg2)
             NiNode* value7 = apArg1->arInput->CreationData_spDismemberBone;
             if (apArg2 != 0)
             {
-                void* value4 = apArg1->arInput;
-                void* value5 = apArg1->arInput->CreationData_spDismemberBone;
+                void* input = apArg1->arInput;
+                void* dismemberBone = apArg1->arInput->CreationData_spDismemberBone;
                 _InterlockedIncrement((long*)&apArg2->m_uiRefCount);
-                value6 = (BGSDismembermentManager_DismemberState*)value4;
-                value7 = (NiNode*)value5;
+                value6 = (BGSDismembermentManager_DismemberState*)input;
+                value7 = (NiNode*)dismemberBone;
             }
             value6->CreationData_spDismemberBone = (NiNode*)apArg2;
             if (value7 != 0)
@@ -12385,12 +12385,12 @@ uint64_t BSTObjectArena_ClearFront_NiAVObject_BSTObjectArenaHeapAlloc_16(BSTObje
             reinterpret_cast<NiRefObject*>(value201)->DeleteThis();
         }
     }
-    Page* value401 = self->pHead;
+    Page* head = self->pHead;
     self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 8);
-    const uint64_t value521 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
-    if (value521 < (reinterpret_cast<uint64_t>(value401) - 0xffffffffffffff80ULL)) {
+    const uint64_t currHeadPos = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    if (currHeadPos < (reinterpret_cast<uint64_t>(head) - 0xffffffffffffff80ULL)) {
         self->Size = (self->Size - 1);
-        return (reinterpret_cast<uint64_t>(value401) - 0xffffffffffffff80ULL);
+        return (reinterpret_cast<uint64_t>(head) - 0xffffffffffffff80ULL);
     } else {
         const uint64_t callResult651 = BSTObjectArena_RemoveHeadPage_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
         self->Size = (self->Size - 1);

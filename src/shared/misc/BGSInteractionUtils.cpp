@@ -3332,9 +3332,9 @@ void BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(C
 CollectQualifyingSubgraphsHelperData* CollectQualifyingSubgraphsHelperData_ctor(CollectQualifyingSubgraphsHelperData* apThis, const SubgraphIdentifier& arIdentifier, unsigned __int64 arActorKeywordA, unsigned int auiMatchedKeywords)
 {
 	BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(apThis, arActorKeywordA);
-	unsigned __int64 v0 = arIdentifier.ulIdentifier;
+	unsigned __int64 identifier = arIdentifier.ulIdentifier;
 	apThis->uiMatchedKeywords = (unsigned int)auiMatchedKeywords;
-	apThis->Identifier = v0;
+	apThis->Identifier = identifier;
 	return apThis;
 }
 }   // namespace ns_CollectQualifyingSubgraphsHelperData_ctor

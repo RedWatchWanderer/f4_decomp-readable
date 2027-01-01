@@ -197,11 +197,11 @@ void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apCopy)
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            void* result4 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+            void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
             void* value7 = 0;
-            if (result4 != 0)
+            if (memory != 0)
             {
-                value7 = PackageLocation_ctor(result4);
+                value7 = PackageLocation_ctor(memory);
             }
             apArg1->pTargetLocation = (PackageLocation*)value7;
             PackageLocation_Copy(value7, pcopy->pTargetLocation, 0);

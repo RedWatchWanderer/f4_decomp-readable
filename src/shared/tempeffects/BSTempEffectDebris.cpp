@@ -125,13 +125,13 @@ inline uint32_t decref_18(int64_t * v1, int64_t * v3)
 void BSTempEffectDebris_dtor(uint8_t *self)
 {
     int64_t *v1;
-    int64_t v2;
+    int64_t oldSp3D;
     int64_t *v3;
 
-    v2 = *(int64_t *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject;
+    oldSp3D = *(int64_t *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject;
     *(uint8_t ***)self = (uint8_t **)(&BSTempEffectDebris_vftable);
-    if ((v2 != 0) && (v3 = *(int64_t **)(v2 + 0x28), v3 != (int64_t *)0x0)) {
-        ((NiNode *)v3)->DetachChild((NiAVObject *)v2);
+    if ((oldSp3D != 0) && (v3 = *(int64_t **)(oldSp3D + 0x28), v3 != (int64_t *)0x0)) {
+        ((NiNode *)v3)->DetachChild((NiAVObject *)oldSp3D);
     }
     TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance,*(uint8_t * *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject);
     if (self[0x40] != (uint8_t)0x0) {

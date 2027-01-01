@@ -1164,8 +1164,8 @@ void Sky::FillColorBlend(Sky::COLOR_BLEND & aColorBlend, TESWeather::ColorTime &
     uint8_t *v1;
     float v2;
     float v3;
-    float v4;
-    float v5;
+    float endSunsetColors;
+    float beginSunriseColors;
 
     if (((*(uint32_t *)(self + 0x394) & 0x800) != 0) && (*(int64_t *)(self + 0x40) != 0)) {
         Sky_GetSunsetBegin_fcache = (float)*(uint8_t *)(*(int64_t *)(self + 0x40) + 0x82) * 0.16666667f;
@@ -1178,9 +1178,9 @@ void Sky::FillColorBlend(Sky::COLOR_BLEND & aColorBlend, TESWeather::ColorTime &
     }
     v3 = Sky_GetSunriseEnd_fcache;
     v1 = a1 + 0x14;
-    v4 = ((Sky *)(self))->GetEndSunsetColors();
-    v5 = ((Sky *)(self))->GetBeginSunriseColors();
-    GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)((float *)(a1 + 0x10)), *(float *)(v1), v5, v3, v2, v4);
+    endSunsetColors = ((Sky *)(self))->GetEndSunsetColors();
+    beginSunriseColors = ((Sky *)(self))->GetBeginSunriseColors();
+    GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)((float *)(a1 + 0x10)), *(float *)(v1), beginSunriseColors, v3, v2, endSunsetColors);
     v2 = *(float *)(a1 + 0x10);
     v3 = *(float *)(a1 + 0x14);
     *(float *)(a1 + 0x18) = v2;
@@ -1222,8 +1222,8 @@ void Sky::FillColorBlend(Sky::COLOR_BLEND & aColorBlend, TESWeather::ColorTime &
     uint8_t *v1;
     float v2;
     float v3;
-    float v4;
-    float v5;
+    float endSunsetColors;
+    float beginSunriseColors;
 
     if (((*(uint32_t *)(self + 0x394) & 0x800) != 0) && (*(int64_t *)(self + 0x40) != 0)) {
         Sky_GetSunsetBegin_fcache = (float)*(uint8_t *)(*(int64_t *)(self + 0x40) + 0x82) * 0.16666667f;
@@ -1236,9 +1236,9 @@ void Sky::FillColorBlend(Sky::COLOR_BLEND & aColorBlend, TESWeather::ColorTime &
     }
     v3 = Sky_GetSunriseEnd_fcache;
     v1 = a1 + 0x14;
-    v4 = ((Sky *)(self))->GetEndSunsetColors();
-    v5 = ((Sky *)(self))->GetBeginSunriseColors();
-    GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)((float *)(a1 + 0x10)), *(float *)(v1), v5, v3, v2, v4);
+    endSunsetColors = ((Sky *)(self))->GetEndSunsetColors();
+    beginSunriseColors = ((Sky *)(self))->GetBeginSunriseColors();
+    GetTimes(*(float *)(self + 0x358), *(TESWeather::ColorTime *)(a2), *(TESWeather::ColorTime *)(a3), *(float *)((float *)(a1 + 0x10)), *(float *)(v1), beginSunriseColors, v3, v2, endSunsetColors);
     v2 = *(float *)(a1 + 0x10);
     v3 = *(float *)(a1 + 0x14);
     *(float *)(a1 + 0x10) = v2 * aWeatherPct;
@@ -1299,27 +1299,27 @@ public:
 
 void Sky_FillCloudColorBlendColors(uint8_t *self,COLOR_BLEND* aColorBlend,float *afAlpha,uint8_t *apCurrentWeather,uint8_t *apLastWeather, int aiLayer,uint32_t *aeTime1,uint32_t *aeTime2)
 {
-    uint32_t v1;
-    float v2;
+    uint32_t cloudColor;
+    float cloudAlpha;
 
     if (apCurrentWeather != (uint8_t *)0x0) {
-        v1 = ((TESWeather *)(apCurrentWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime1));
-        aColorBlend->uiRGBVal[0] = v1;
-        v1 = ((TESWeather *)(apCurrentWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime2));
-        aColorBlend->uiRGBVal[1] = v1;
-        v2 = ((TESWeather *)(apCurrentWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime1));
-        *afAlpha = v2 * aColorBlend->fBlend[0];
-        v2 = ((TESWeather *)(apCurrentWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime2));
-        *afAlpha = v2 * aColorBlend->fBlend[1] + *afAlpha;
+        cloudColor = ((TESWeather *)(apCurrentWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime1));
+        aColorBlend->uiRGBVal[0] = cloudColor;
+        cloudColor = ((TESWeather *)(apCurrentWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime2));
+        aColorBlend->uiRGBVal[1] = cloudColor;
+        cloudAlpha = ((TESWeather *)(apCurrentWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime1));
+        *afAlpha = cloudAlpha * aColorBlend->fBlend[0];
+        cloudAlpha = ((TESWeather *)(apCurrentWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime2));
+        *afAlpha = cloudAlpha * aColorBlend->fBlend[1] + *afAlpha;
         if (apLastWeather != (uint8_t *)0x0) {
-            v1 = ((TESWeather *)(apLastWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime1));
-            aColorBlend->uiRGBVal[2] = v1;
-            v1 = ((TESWeather *)(apLastWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime2));
-            aColorBlend->uiRGBVal[3] = v1;
-            v2 = ((TESWeather *)(apLastWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime1));
-            *afAlpha = v2 * aColorBlend->fBlend[2] + *afAlpha;
-            v2 = ((TESWeather *)(apLastWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime2));
-            *afAlpha = v2 * aColorBlend->fBlend[3] + *afAlpha;
+            cloudColor = ((TESWeather *)(apLastWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime1));
+            aColorBlend->uiRGBVal[2] = cloudColor;
+            cloudColor = ((TESWeather *)(apLastWeather))->GetCloudColor(aiLayer, (TESWeather::ColorTime)(*aeTime2));
+            aColorBlend->uiRGBVal[3] = cloudColor;
+            cloudAlpha = ((TESWeather *)(apLastWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime1));
+            *afAlpha = cloudAlpha * aColorBlend->fBlend[2] + *afAlpha;
+            cloudAlpha = ((TESWeather *)(apLastWeather))->GetCloudAlpha(aiLayer, (TESWeather::ColorTime)(*aeTime2));
+            *afAlpha = cloudAlpha * aColorBlend->fBlend[3] + *afAlpha;
             if (aColorBlend->uiRGBVal[0] == 0) {
                 aColorBlend->uiRGBVal[0] = aColorBlend->uiRGBVal[2];
             }
@@ -1896,8 +1896,8 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
     __int64 v1083;
     unsigned int v1084;
     __int64 v1085;
-    __int64 v1086;
-    __int64 v1087;
+    __int64 skySoundList;
+    __int64 initFence;
     __int64 v1088;
     __int64 v1103;
     unsigned int v1105;
@@ -1973,30 +1973,30 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
                             } else {
                                 v1082 = (__int64)(v1012);
                             }
-                            v1086 = (__int64)(*(__int64*)((char*)(self) + 880));
+                            skySoundList = (__int64)(*(__int64*)((char*)(self) + 880));
                             if (v1082 != (__int64)0) {
-                                if ((__int64)*(__int64*)((char*)(v1086)) != v1012) {
+                                if ((__int64)*(__int64*)((char*)(skySoundList)) != v1012) {
                                     if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                                        v1087 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
+                                        initFence = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
                                         v1088 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                                        MemoryManager_UpdateInitState((__int64)(v1088), (__int64)(v1087));
+                                        MemoryManager_UpdateInitState((__int64)(v1088), (__int64)(initFence));
                                     }
                                     v1103 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
                                     v1105 = (unsigned int)((unsigned int)((unsigned int)0) + (unsigned int)16);
                                     allocate = (__int64)MemoryManager_Allocate((__int64)(v1103), (int)((int)(v1105)), (int)((int)(0)), (int)((int)(0)));
                                     v1119 = (__int64)(allocate);
                                     if (allocate != (__int64)0) {
-                                        v1120 = (__int64)(*(__int64*)((char*)(v1086)));
+                                        v1120 = (__int64)(*(__int64*)((char*)(skySoundList)));
                                         *(__int64*)((char*)(allocate) + 8) = (__int64)(v1012);
                                         *(__int64*)((char*)(allocate)) = (__int64)(v1120);
                                     } else {
                                         v1119 = (__int64)(v1012);
                                     }
-                                    v1004s = (__int64)(*(__int64*)((char*)(v1086) + 8));
+                                    v1004s = (__int64)(*(__int64*)((char*)(skySoundList) + 8));
                                     *(__int64*)((char*)(v1119) + 8) = (__int64)(v1004s);
-                                    *(__int64*)((char*)(v1086) + 8) = (__int64)(v1119);
+                                    *(__int64*)((char*)(skySoundList) + 8) = (__int64)(v1119);
                                 }
-                                *(__int64*)((char*)(v1086)) = (__int64)(v1082);
+                                *(__int64*)((char*)(skySoundList)) = (__int64)(v1082);
                             }
                             if ((int)*(int*)((char*)(v1013) + 8) == (int)3) {
                                 *(unsigned char*)SkySound_ucThunderCount = (unsigned char)((unsigned char)(*(unsigned char*)SkySound_ucThunderCount) + (unsigned char)1);

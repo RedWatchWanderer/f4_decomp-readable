@@ -483,11 +483,11 @@ void BGSQueuedTerrainInitialLoad_Perform(uint64_t self)
     *reinterpret_cast<uint32_t*>(value431 + 0x40) = (*reinterpret_cast<const uint32_t*>(value431 + 0x40) & 0xffffffe5u);
     *reinterpret_cast<uint32_t*>(value431 + 0x40) = (*reinterpret_cast<const uint32_t*>(value431 + 0x40) | 4);
     const uint64_t value551 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value551 + 0x38);
-    if (value591 == 0) {
+    const uint64_t parent = *reinterpret_cast<const uint64_t*>(value551 + 0x38);
+    if (parent == 0) {
         return;
     } else {
-        uint64_t loopValue1 = value591;
+        uint64_t loopValue1 = parent;
         for (;;) {
             const uint32_t value681 = *reinterpret_cast<const uint32_t*>(loopValue1 + 0x40);
             if ((static_cast<uint8_t>((value681 >> 1)) & 1) == 0) {
@@ -1047,11 +1047,11 @@ void BGSQueuedObjectInitialLoad_Perform(uint64_t self)
     BGSDistantObjectBlock_Attach(*reinterpret_cast<const uint64_t*>(value481 + 0x20));
     BGSTerrainNode_StartFade(*reinterpret_cast<const uint64_t*>(self + 0x8), BGSTerrainNode::FADE_IN);
     const uint64_t value751 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value791 = *reinterpret_cast<const uint64_t*>(value751 + 0x38);
-    if (value791 == 0) {
+    const uint64_t parent = *reinterpret_cast<const uint64_t*>(value751 + 0x38);
+    if (parent == 0) {
         return;
     } else {
-        uint64_t loopValue1 = value791;
+        uint64_t loopValue1 = parent;
         for (;;) {
             const uint32_t value961 = *reinterpret_cast<const uint32_t*>(loopValue1 + 0x40);
             if ((static_cast<uint8_t>((value961 >> 5)) & 1) == 0) {

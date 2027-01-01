@@ -250,10 +250,10 @@ inline uint32_t decref_17(int64_t * v1, int64_t * v3)
 
 bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *aspReturnMesh)
 {
-    int64_t *v3;
+    int64_t *returnMesh;
     uint8_t *v4;
     uint8_t *this_00;
-    bool v5;
+    bool result;
     uint8_t *v6;
     uint8_t *v7;
     uint8_t *v8;
@@ -262,13 +262,13 @@ bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *aspReturnMesh)
 
     v9 = (uint8_t *)0x0;
     MemoryContextScope ctx0(0x4f);
-    v3 = *(int64_t **)aspReturnMesh;
-    if (v3 != (int64_t *)0x0) {
+    returnMesh = *(int64_t **)aspReturnMesh;
+    if (returnMesh != (int64_t *)0x0) {
         *(uint64_t *)aspReturnMesh = 0;
-        decref_17(v3 + 1, v3);
+        decref_17(returnMesh + 1, returnMesh);
     }
     if ((*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr == 0) || (v4 = *(uint8_t **)(*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr + 0x10), v4 == (uint8_t *)0x0)) {
-        v5 = false;
+        result = false;
         goto LocalLAB;
     }
     v6 = ((uint8_t *)(((NiObject *)(v4))->Clone()));
@@ -320,10 +320,10 @@ LAB:
         v9 = (uint8_t *)BSFaceGenModelExtraData_ctor(this_01,self);
     }
     ((NiObjectNET *)(*(uint8_t **)aspReturnMesh))->AddExtraData((NiExtraData *)(v9));
-    v5 = true;
+    result = true;
 LocalLAB:
     ;
-    return v5;
+    return result;
 }
 }   // namespace ns_BSFaceGenModel_CreateNewMesh
 

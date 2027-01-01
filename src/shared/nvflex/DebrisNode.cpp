@@ -40,18 +40,18 @@ unsigned __int64 NVFlex_DebrisNode_CreateClone(unsigned __int64 auiArg0, unsigne
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true);
-	unsigned __int64 v0;
+	unsigned __int64 result;
 	if (r1)
 	{
 	unsigned __int64 r2 = NVFlex_DebrisNode_ctor(r1);
-	v0 = r2;
+	result = r2;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	BSNiNode_CopyMembers(auiArg0, v0, cloneData);
-	return v0;
+	BSNiNode_CopyMembers(auiArg0, result, cloneData);
+	return result;
 }
 }   // namespace ns_NVFlex_DebrisNode_CreateClone
 

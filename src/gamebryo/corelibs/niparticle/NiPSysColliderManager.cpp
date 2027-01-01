@@ -66,19 +66,19 @@ public:
 void NiPSysColliderManager_CopyMembers(layout::NiPSysColliderManager* self, layout::NiPSysColliderManager* pkDest, uint64_t kCloning)
 {
     NiPSysModifier_CopyMembers();
-    NiPSysCollider* value291 = self->m_spColliders.m_pObject;
-    if (!(value291 == 0)) {
-        const uint64_t callResult441 = reinterpret_cast<DispatchInterface141c6d1d0_2c*>(value291)->CreateClone(kCloning);
-        NiPSysCollider* value501 = pkDest->m_spColliders.m_pObject;
-        if (!(reinterpret_cast<uint64_t>(value501) == callResult441)) {
+    NiPSysCollider* colliders = self->m_spColliders.m_pObject;
+    if (!(colliders == 0)) {
+        const uint64_t callResult441 = reinterpret_cast<DispatchInterface141c6d1d0_2c*>(colliders)->CreateClone(kCloning);
+        NiPSysCollider* oldColliders = pkDest->m_spColliders.m_pObject;
+        if (!(reinterpret_cast<uint64_t>(oldColliders) == callResult441)) {
             if (!(callResult441 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult441)->value);
             }
             pkDest->m_spColliders.m_pObject = reinterpret_cast<NiPSysCollider*>(callResult441);
-            if (!(value501 == 0)) {
-                const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
+            if (!(oldColliders == 0)) {
+                const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldColliders)->value));
                 if (!(atomicValue771 != 0)) {
-                    reinterpret_cast<DispatchInterface141c6d1d0_56*>(value501)->DeleteThis();
+                    reinterpret_cast<DispatchInterface141c6d1d0_56*>(oldColliders)->DeleteThis();
                     return;
                 } else {
                     return;

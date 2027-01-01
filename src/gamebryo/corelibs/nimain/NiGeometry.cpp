@@ -212,9 +212,9 @@ void NiGeometry_LinkObject(NiGeometry* apArg1, void* kStream)
         NiGeometryData* value4 = apArg1->m_spModelData;
         if (result2 != 0)
         {
-            void* value3 = apArg1->m_spModelData;
+            void* modelData = apArg1->m_spModelData;
             _InterlockedIncrement((long*)&result2->m_uiRefCount);
-            value4 = (NiGeometryData*)value3;
+            value4 = (NiGeometryData*)modelData;
         }
         apArg1->m_spModelData = (NiGeometryData*)result2;
         if (value4 != 0)
@@ -232,9 +232,9 @@ void NiGeometry_LinkObject(NiGeometry* apArg1, void* kStream)
         NiSkinInstance* value8 = apArg1->m_spSkinInstance;
         if (result4 != 0)
         {
-            void* value7 = apArg1->m_spSkinInstance;
+            void* skinInstance = apArg1->m_spSkinInstance;
             _InterlockedIncrement((long*)&result4->m_uiRefCount);
-            value8 = (NiSkinInstance*)value7;
+            value8 = (NiSkinInstance*)skinInstance;
         }
         apArg1->m_spSkinInstance = (NiSkinInstance*)result4;
         if (value8 != 0)

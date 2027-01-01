@@ -283,15 +283,15 @@ void TESValueForm_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x1b);
     if (!((static_cast<uint8_t>((value61 >> 1)) & 1) == 0)) {
         const uint32_t value231 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-        const uint32_t value311 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-        const uint32_t value371 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
-        if (!((value311 + 4) <= value371)) {
-            BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value311 + 4));
+        const uint32_t bufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
+        const uint32_t bufferSize = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
+        if (!((bufferPosition + 4) <= bufferSize)) {
+            BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 4));
         }
-        const uint32_t value521 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-        const uint64_t value551 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
-        *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value521) + value551) = value231;
-        *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value311 + 4);
+        const uint32_t oldBufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
+        const uint64_t buffer = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
+        *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(oldBufferPosition) + buffer) = value231;
+        *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (bufferPosition + 4);
     }
 }
 

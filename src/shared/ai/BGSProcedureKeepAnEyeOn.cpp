@@ -325,9 +325,9 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
         __int64 fifth;
     } spref;
     layout::BGSProcessParams* ptr;
-    Actor* ptr2;
+    Actor* processingActor;
     __int64 ptr3;
-    TESQuest* value2;
+    TESQuest* quest;
     __int64 value3;
     __int64 ptr4;
     __int64 end;
@@ -346,12 +346,12 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
     __int64 value15;
     __int64 ptr9;
     ptr = reinterpret_cast<layout::BGSProcessParams*>(obj->rParams);
-    ptr2 = ptr->rProcessingActor;
-    if (((unsigned char)((unsigned int)ptr2->iFormFlags >> 11) & 1) == 0 && ptr->eProcessLevel == 0) {
+    processingActor = ptr->rProcessingActor;
+    if (((unsigned char)((unsigned int)processingActor->iFormFlags >> 11) & 1) == 0 && ptr->eProcessLevel == 0) {
         ptr3 = nullcast_down8(BGSProcedureBase_ParameterArray_GetParam_2(value + 8, 0, ptr->PackageData));
-        value2 = (reinterpret_cast<layout::BGSProcessParams*>(obj->rParams))->pQuest;
-        spref.fourth = reinterpret_cast<__int64>(ptr2);
-        spref.fifth = reinterpret_cast<__int64>(value2);
+        quest = (reinterpret_cast<layout::BGSProcessParams*>(obj->rParams))->pQuest;
+        spref.fourth = reinterpret_cast<__int64>(processingActor);
+        spref.fifth = reinterpret_cast<__int64>(quest);
         if (ptr3 != 0) {
             value3 = ((Callback)*(__int64*)((char*)*(__int64*)ptr3 + 0x58))(ptr3);
             if (value3 != 0) {

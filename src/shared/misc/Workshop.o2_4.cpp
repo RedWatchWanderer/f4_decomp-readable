@@ -1689,7 +1689,7 @@ unsigned int Workshop_AdjustScrapComponentCount_TESBoundObject(__int64 apBase, _
     }
     if (v1008 != 0) {
         int v_lh2;
-        __int64 v1040;
+        __int64 table;
         unsigned int v1023;
 
         unsigned int v1041;
@@ -1703,13 +1703,13 @@ unsigned int Workshop_AdjustScrapComponentCount_TESBoundObject(__int64 apBase, _
 
         v1023 = *(unsigned int*)((char*)(v1008) + 20);
         BSCRC32_GenerateCRC_2((void*)&v_lh2, (int)v1023, 0);
-        v1040 = *(__int64*)Workshop_ScrappableItemsMap_pTable;
-        if (v1040 != 0) {
+        table = *(__int64*)Workshop_ScrappableItemsMap_pTable;
+        if (table != 0) {
             v1041 = *(unsigned int*)Workshop_ScrappableItemsMap_uiSize;
             v1042 = (__int64)(unsigned int)v_lh2;
             v1043 = (__int64)(unsigned int)(v1041 - 1);
             Help_1(v1044, v1043, v1042, v1045);
-            v1046 = (__int64)(v1045 + v1040);
+            v1046 = (__int64)(v1045 + table);
             if (v1046 != 0 && *(__int64*)((char*)(v1046) + 8) != 0) {
                 do {
                     if (*(int*)((char*)(v1046)) == (int)(v1023)) goto Lfound;
@@ -5816,8 +5816,8 @@ bool PowerUtils_IsConnectedToOutput(void* arLogicGate, void* arChild)
         Object2* value5 = (Object2*)tmp5;
         ExtraDataList_ForEachPowerLink_lambda_086cbaef(value4, &tmp7);
         NiRefObject* sub = (NiRefObject*)&value5->m20;
-        long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result5 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -6037,8 +6037,8 @@ void PowerUtils_SyncSparks(void* arTransl, float afZRot)
         TESObjectREFR_SetAngleOnReferenceZ(value2, afZRot);
         AddUnique_BSPointerHandle_TESObjectREFR(Workshop_UpdatePositionItemsA, TESObjectREFR_GetHandle(value2, &tmp2));
         NiRefObject* sub = (NiRefObject*)&value2->m20;
-        long result6 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result6 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -10318,9 +10318,9 @@ extern uint16_t Workshop_uiCurrentRow;
 bool Workshop_CanGoUp()
 {
     uint32_t uicolumn;
-    const uint16_t value1 = Workshop_uiCurrentRow;
+    const uint16_t currentRow = Workshop_uiCurrentRow;
     uicolumn = 0;
-    const uint64_t pnode = Workshop_GetSelectedWorkshopMenuNode((static_cast<uint32_t>(value1) + 1), reinterpret_cast<uintptr_t>(&uicolumn));
+    const uint64_t pnode = Workshop_GetSelectedWorkshopMenuNode((static_cast<uint32_t>(currentRow) + 1), reinterpret_cast<uintptr_t>(&uicolumn));
     return pnode != 0;
 }
 }   // namespace ns_Workshop_CanGoUp
@@ -10371,9 +10371,9 @@ Workshop_WorkshopMenuNode* Workshop_GetSelectedWorkshopMenuNode(unsigned int, vo
 unsigned char Workshop_CanGoRight()
 {
 	Local8 uicolumn;
-	unsigned int v0 = Workshop_uiCurrentRow;
+	unsigned int currentRow = Workshop_uiCurrentRow;
 	uicolumn.u0 = 0;
-	Workshop_WorkshopMenuNode* pnode = Workshop_GetSelectedWorkshopMenuNode(v0, &uicolumn);
+	Workshop_WorkshopMenuNode* pnode = Workshop_GetSelectedWorkshopMenuNode(currentRow, &uicolumn);
 	if (pnode)
 	{
 	if (uicolumn.u0 < (pnode->pParent->ChildA_iSize - 1))
@@ -10962,11 +10962,11 @@ void TESObjectREFR::Workshop_CreateSharedWorkshopContainer()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x110, 0x10, 1);
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x110, 0x10, 1);
     Object* pcontainer;
-    if (result2)
+    if (memory)
     {
-        pcontainer = (TESObjectREFR_ctor(result2));
+        pcontainer = (TESObjectREFR_ctor(memory));
     }
     else
     {
@@ -13104,12 +13104,12 @@ void ExtraDataList_ForEachLinkedRefChild_lambda_7de2ebf9(unsigned __int64, void*
 void Workshop_SetBuildableAreaVisible(TESObjectREFR& arWorkshop, bool aVisible)
 {
 	Local18 kLocal18;
-	unsigned __int64 v0 = Workshop_WorkshopLinkedBuildAreaEdgeKeyword_pForm;
-	if (v0)
+	unsigned __int64 form = Workshop_WorkshopLinkedBuildAreaEdgeKeyword_pForm;
+	if (form)
 	{
 	unsigned __int64 u1002 = arWorkshop.spExtraList;
 	kLocal18.aVisible = &aVisible;
-	ExtraDataList_ForEachLinkedRefChild_lambda_7de2ebf9(u1002, &kLocal18, v0);
+	ExtraDataList_ForEachLinkedRefChild_lambda_7de2ebf9(u1002, &kLocal18, form);
 	}
 }
 }   // namespace ns_Workshop_SetBuildableAreaVisible
@@ -14448,11 +14448,11 @@ void WriteReference(layout::BSFile* arFile, layout::TESObjectREFR* arRefr)
     struct { __int64 q[10]; } lframe;
     __int64 worldSpace;
     layout::TESWorldSpace* worldSpace2;
-    unsigned int v1033;
-    TESObjectCELL* v1034;
+    unsigned int worldSpace2FormID;
+    TESObjectCELL* parentCell;
     __int64 v1035;
     int v_lh3;
-    unsigned int v1039;
+    unsigned int objectReferenceFormID;
     int v_lh1;
     __int64 v1041;
     int v_lh2;
@@ -14476,18 +14476,18 @@ void WriteReference(layout::BSFile* arFile, layout::TESObjectREFR* arRefr)
             worldSpace = (__int64)TESObjectREFR_GetWorldSpace((__int64)(arRefr));
             if (worldSpace != (__int64)0) {
                 worldSpace2 = TESObjectREFR_GetWorldSpace((__int64)(arRefr));
-                v1033 = (unsigned int)(static_cast<int>(worldSpace2->iFormID));
+                worldSpace2FormID = (unsigned int)(static_cast<int>(worldSpace2->iFormID));
             } else {
-                v1033 = (unsigned int)((unsigned int)0);
+                worldSpace2FormID = (unsigned int)((unsigned int)0);
             }
-            v1034 = arRefr->pParentCell;
-            *(int*)((char*)((__int64)&lframe)) = (int)(v1033);
+            parentCell = arRefr->pParentCell;
+            *(int*)((char*)((__int64)&lframe)) = (int)(worldSpace2FormID);
             v1035 = (__int64)((__int64)&v_lh1);
-            v_lh3 = (int)(v1034->iFormID);
-            v1039 = (unsigned int)(static_cast<int>(arRefr->data.pObjectReference->iFormID));
+            v_lh3 = (int)(parentCell->iFormID);
+            objectReferenceFormID = (unsigned int)(static_cast<int>(arRefr->data.pObjectReference->iFormID));
             v_lh1 = (int)(arRefr->iFormID);
             v1041 = (__int64)(*(__int64*)((char*)(arFile)));
-            v_lh2 = (int)(v1039);
+            v_lh2 = (int)(objectReferenceFormID);
             v1047 = (__int64)((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1041) + 48)))((__int64)(arFile), (__int64)(v1035), (int)((int)(4)));
             v1056 = (__int64)((__int64)&v_lh2);
             arFile->m_uiAbsoluteCurrentPos += v1047;

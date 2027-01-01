@@ -180,11 +180,11 @@ void SkyObject::InitSkyObj(Object4* apSkyRoot)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x140, 0x10, 1);
-    Object2* value4 = (Object2*)result2;
-    if (result2 != 0)
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x140, 0x10, 1);
+    Object2* value4 = (Object2*)memory;
+    if (memory != 0)
     {
-        value4 = (Object2*)(NiNode_ctor(result2, 0));
+        value4 = (Object2*)(NiNode_ctor(memory, 0));
     }
     if (spRoot != (void*)value4)
     {

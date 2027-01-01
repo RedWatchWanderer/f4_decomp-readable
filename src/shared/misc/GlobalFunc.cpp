@@ -1024,12 +1024,12 @@ bool GetLocationCellOrWorld_TESForm_TESObjectCELL(uint64_t apLocation, uint64_t 
     *reinterpret_cast<uint64_t*>(arpCell) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arpWorld) = static_cast<uint64_t>(0);
     if (!(apLocation == 0)) {
-        const uint8_t value3 = *reinterpret_cast<const uint8_t*>(apLocation + 0x1a);
-        if (!(static_cast<uint8_t>(static_cast<uint32_t>(value3)) != 0x4a)) {
+        const uint8_t formType = *reinterpret_cast<const uint8_t*>(apLocation + 0x1a);
+        if (!(static_cast<uint8_t>(static_cast<uint32_t>(formType)) != 0x4a)) {
             *reinterpret_cast<uint64_t*>(arpWorld) = apLocation;
             return static_cast<bool>(1);
         }
-        if (!(static_cast<uint8_t>(static_cast<uint32_t>(value3)) != 0x3f)) {
+        if (!(static_cast<uint8_t>(static_cast<uint32_t>(formType)) != 0x3f)) {
             *reinterpret_cast<uint64_t*>(arpCell) = apLocation;
             return static_cast<bool>(1);
         }
@@ -2955,25 +2955,25 @@ struct ObservedLayout1 {
 
 void BSEffectShaderData_dtor(const ObservedLayout1* typed1)
 {
-    const uint64_t value131 = typed1->spBlockOutTexture;
-    if (!(value131 == 0)) {
-        const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
+    const uint64_t oldBlockOutTexture = typed1->spBlockOutTexture;
+    if (!(oldBlockOutTexture == 0)) {
+        const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldBlockOutTexture)->value));
         if (!(atomicValue221 != 0)) {
-            reinterpret_cast<DispatchInterface_1f*>(value131)->DeleteThis();
+            reinterpret_cast<DispatchInterface_1f*>(oldBlockOutTexture)->DeleteThis();
         }
     }
-    const uint64_t value341 = typed1->spPaletteTexture;
-    if (!(value341 == 0)) {
-        const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
+    const uint64_t oldPaletteTexture = typed1->spPaletteTexture;
+    if (!(oldPaletteTexture == 0)) {
+        const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPaletteTexture)->value));
         if (!(atomicValue431 != 0)) {
-            reinterpret_cast<DispatchInterface_34*>(value341)->DeleteThis();
+            reinterpret_cast<DispatchInterface_34*>(oldPaletteTexture)->DeleteThis();
         }
     }
-    const uint64_t value551 = typed1->spBaseTexture;
-    if (!(value551 == 0)) {
-        const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value551)->value));
+    const uint64_t oldBaseTexture = typed1->spBaseTexture;
+    if (!(oldBaseTexture == 0)) {
+        const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldBaseTexture)->value));
         if (!(atomicValue641 != 0)) {
-            reinterpret_cast<DispatchInterface_49*>(value551)->DeleteThis();
+            reinterpret_cast<DispatchInterface_49*>(oldBaseTexture)->DeleteThis();
         }
     }
 }
@@ -3464,18 +3464,18 @@ void* BSEffectShaderData_scalar_deleting_dtor(BSEffectShaderData* apArg1, int ap
     }
     if (apArg1->spPaletteTexture != 0)
     {
-        NiRefObject* value2 = apArg1->spPaletteTexture;
+        NiRefObject* oldPaletteTexture = apArg1->spPaletteTexture;
         if (_InterlockedDecrement((long*)&apArg1->spPaletteTexture->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPaletteTexture->DeleteThis();
         }
     }
     if (apArg1->spBaseTexture != 0)
     {
-        Object4* value3 = apArg1->spBaseTexture;
+        Object4* oldBaseTexture = apArg1->spBaseTexture;
         if (_InterlockedDecrement((long*)&apArg1->spBaseTexture->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldBaseTexture->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

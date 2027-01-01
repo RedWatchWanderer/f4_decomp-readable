@@ -1947,17 +1947,17 @@ Instance* NVFlex_Simulation_Instance_operator_assign(Instance* arg1, Instance* a
     const uint32_t value681 = arg2->sleepCounter;
     arg1->sleepCounter = value681;
     *reinterpret_cast<uint32_t*>(&arg1->lifetime) = *reinterpret_cast<uint32_t*>(&arg2->lifetime);
-    NiAVObject* value801 = arg1->node.m_pObject;
+    NiAVObject* oldNode = arg1->node.m_pObject;
     NiAVObject* value841 = arg2->node.m_pObject;
-    if (!(value801 == value841)) {
+    if (!(oldNode == value841)) {
         if (!(value841 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value841)->value);
         }
         arg1->node.m_pObject = value841;
-        if (!(value801 == 0)) {
-            const uint32_t atomicValue1111 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value801)->value));
+        if (!(oldNode == 0)) {
+            const uint32_t atomicValue1111 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldNode)->value));
             if (!(atomicValue1111 != 0)) {
-                reinterpret_cast<DispatchInterface_78*>(value801)->DeleteThis();
+                reinterpret_cast<DispatchInterface_78*>(oldNode)->DeleteThis();
             }
         }
     }
@@ -2134,9 +2134,9 @@ uint64_t BSTArray_ConstructItems_Simulation(uint64_t, uint32_t, uint32_t, uint64
 
 uint32_t BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Add(uint64_t self, uint64_t aValue)
 {
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(allocSize), static_cast<uint32_t>(0x40));
     if (!(iindex == 0xffffffffu)) {
         BSTArray_ConstructItems_Simulation(self, iindex, 1, aValue);
     }
@@ -2186,10 +2186,10 @@ uint64_t BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_AddUninitialized
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x8);
     localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_AddUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value1, 0x2c);
+    const uint64_t callResult1 = BSTArrayBase_AddUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), allocSize, 0x2c);
     return callResult1;
 }
 

@@ -341,42 +341,42 @@ void Moon_dtor(Moon* apThis)
     } while (count >= 0);
     if (apThis->spShadowMesh_m_pObject != 0)
     {
-        BSTriShape* value21 = apThis->spShadowMesh_m_pObject;
+        BSTriShape* oldShadowMesh = apThis->spShadowMesh_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spShadowMesh_m_pObject->m_uiRefCount) == 0)
         {
-            value21->DeleteThis();
+            oldShadowMesh->DeleteThis();
         }
     }
     if (apThis->spMoonMesh_m_pObject != 0)
     {
-        NiRefObject* value23 = apThis->spMoonMesh_m_pObject;
+        NiRefObject* oldMoonMesh = apThis->spMoonMesh_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spMoonMesh_m_pObject->m_uiRefCount) == 0)
         {
-            value23->DeleteThis();
+            oldMoonMesh->DeleteThis();
         }
     }
     if (apThis->spShadowNode_m_pObject != 0)
     {
-        NiNode* value25 = apThis->spShadowNode_m_pObject;
+        NiNode* oldShadowNode = apThis->spShadowNode_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spShadowNode_m_pObject->m_uiRefCount) == 0)
         {
-            value25->DeleteThis();
+            oldShadowNode->DeleteThis();
         }
     }
     if (apThis->spMoonNode_m_pObject != 0)
     {
-        Object5* value27 = apThis->spMoonNode_m_pObject;
+        Object5* oldMoonNode = apThis->spMoonNode_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spMoonNode_m_pObject->m_uiRefCount) == 0)
         {
-            value27->DeleteThis();
+            oldMoonNode->DeleteThis();
         }
     }
     if (apThis->spMoonBaseNode_m_pObject != 0)
     {
-        NiBillboardNode* value29 = apThis->spMoonBaseNode_m_pObject;
+        NiBillboardNode* oldMoonBaseNode = apThis->spMoonBaseNode_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spMoonBaseNode_m_pObject->m_uiRefCount) == 0)
         {
-            value29->DeleteThis();
+            oldMoonBaseNode->DeleteThis();
         }
     }
     SkyObject_dtor(apThis);

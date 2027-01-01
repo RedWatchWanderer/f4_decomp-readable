@@ -756,11 +756,11 @@ void BSFaceGenModelExtraData_dtor(BSFaceGenModelExtraData* apArg1)
     } while ((cur2) >= 0);
     if (0 != (&apArg1->spModel)[0])
     {
-        NiRefObject* value3 = (&apArg1->spModel)[0];
+        NiRefObject* oldModel = (&apArg1->spModel)[0];
         unsigned long count0 = _InterlockedDecrement((long*)&apArg1->spModel->m_uiRefCount);
         if (count0 == 0)
         {
-            value3->DeleteThis();
+            oldModel->DeleteThis();
         }
     }
     NiExtraData_dtor(apArg1);

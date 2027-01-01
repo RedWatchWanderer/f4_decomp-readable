@@ -39,22 +39,22 @@ void NiParticleMeshesData_LinkObject(uint64_t self, uint64_t kStream)
 {
     NiParticlesData_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x90);
-    if (value291 == callResult241) {
+    const uint64_t oldParticleMeshes = *reinterpret_cast<const uint64_t*>(self + 0x90);
+    if (oldParticleMeshes == callResult241) {
         return;
     } else {
         if (!(callResult241 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x90) = callResult241;
-        if (value291 == 0) {
+        if (oldParticleMeshes == 0) {
             return;
         } else {
-            const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
+            const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldParticleMeshes)->value));
             if (atomicValue621 != 0) {
                 return;
             } else {
-                reinterpret_cast<DispatchInterface_47*>(value291)->DeleteThis();
+                reinterpret_cast<DispatchInterface_47*>(oldParticleMeshes)->DeleteThis();
                 return;
             }
         }
@@ -265,20 +265,20 @@ void* NiParticleMeshesData_ctor(NiParticleMeshesData* apArg1)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x140, 0x10, 1);
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x140, 0x10, 1);
     Object2* value5 = 0;
-    if (result3 != 0)
+    if (memory != 0)
     {
-        value5 = (Object2*)(NiNode_ctor(result3, 0));
+        value5 = (Object2*)(NiNode_ctor(memory, 0));
     }
     if (apArg1->m_spParticleMeshes != (void*)value5)
     {
         NiNode* value7 = apArg1->m_spParticleMeshes;
         if (value5 != 0)
         {
-            void* value6 = apArg1->m_spParticleMeshes;
+            void* particleMeshes = apArg1->m_spParticleMeshes;
             _InterlockedIncrement((long*)&value5->m8);
-            value7 = (NiNode*)value6;
+            value7 = (NiNode*)particleMeshes;
         }
         apArg1->m_spParticleMeshes = (NiNode*)value5;
         if (value7 != 0)

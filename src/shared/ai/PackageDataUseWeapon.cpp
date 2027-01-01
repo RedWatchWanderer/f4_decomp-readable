@@ -188,24 +188,24 @@ uint64_t TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2(uint64_t self, u
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
-    const uint8_t value241 = *reinterpret_cast<const uint8_t*>(eDialData);
-    *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(value241));
-    const uint8_t value301 = *reinterpret_cast<const uint8_t*>(eDialData + 0x1);
-    *reinterpret_cast<uint8_t*>(self + 0x19) = static_cast<uint8_t>(static_cast<uint32_t>(value301));
-    const uint8_t value371 = *reinterpret_cast<const uint8_t*>(eDialData + 0x2);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = static_cast<uint8_t>(static_cast<uint32_t>(value371));
-    const uint8_t value441 = *reinterpret_cast<const uint8_t*>(eDialData + 0x3);
-    *reinterpret_cast<uint8_t*>(self + 0x1b) = static_cast<uint8_t>(static_cast<uint32_t>(value441));
-    const uint8_t value511 = *reinterpret_cast<const uint8_t*>(eDialData + 0x4);
-    *reinterpret_cast<uint8_t*>(self + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value511));
+    const uint8_t alwaysHit = *reinterpret_cast<const uint8_t*>(eDialData);
+    *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(alwaysHit));
+    const uint8_t doNoDamage = *reinterpret_cast<const uint8_t*>(eDialData + 0x1);
+    *reinterpret_cast<uint8_t*>(self + 0x19) = static_cast<uint8_t>(static_cast<uint32_t>(doNoDamage));
+    const uint8_t crouch = *reinterpret_cast<const uint8_t*>(eDialData + 0x2);
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = static_cast<uint8_t>(static_cast<uint32_t>(crouch));
+    const uint8_t holdFire = *reinterpret_cast<const uint8_t*>(eDialData + 0x3);
+    *reinterpret_cast<uint8_t*>(self + 0x1b) = static_cast<uint8_t>(static_cast<uint32_t>(holdFire));
+    const uint8_t volleyFire = *reinterpret_cast<const uint8_t*>(eDialData + 0x4);
+    *reinterpret_cast<uint8_t*>(self + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(volleyFire));
     const uint16_t value581 = *reinterpret_cast<const uint16_t*>(eDialData + 0x6);
-    *reinterpret_cast<uint8_t*>(self + 0x1d) = static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value511)) & 0xffffffffffffff00ULL) | static_cast<uint8_t>(value581 <= 0)));
+    *reinterpret_cast<uint8_t*>(self + 0x1d) = static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(volleyFire)) & 0xffffffffffffff00ULL) | static_cast<uint8_t>(value581 <= 0)));
     const uint16_t value691 = *reinterpret_cast<const uint16_t*>(eDialData + 0x6);
     *reinterpret_cast<uint16_t*>(self + 0x1e) = static_cast<uint16_t>(static_cast<uint32_t>(value691));
-    const uint16_t value771 = *reinterpret_cast<const uint16_t*>(eDialData + 0x8);
-    *reinterpret_cast<uint16_t*>(self + 0x20) = static_cast<uint16_t>(static_cast<uint32_t>(value771));
-    const uint16_t value851 = *reinterpret_cast<const uint16_t*>(eDialData + 0xa);
-    *reinterpret_cast<uint16_t*>(self + 0x22) = static_cast<uint16_t>(static_cast<uint32_t>(value851));
+    const uint16_t volleyShotsMin = *reinterpret_cast<const uint16_t*>(eDialData + 0x8);
+    *reinterpret_cast<uint16_t*>(self + 0x20) = static_cast<uint16_t>(static_cast<uint32_t>(volleyShotsMin));
+    const uint16_t volleyShotsMax = *reinterpret_cast<const uint16_t*>(eDialData + 0xa);
+    *reinterpret_cast<uint16_t*>(self + 0x22) = static_cast<uint16_t>(static_cast<uint32_t>(volleyShotsMax));
     *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(eDialData + 0xc);
     *reinterpret_cast<uint32_t*>(self + 0x28) = *reinterpret_cast<const uint32_t*>(eDialData + 0x10);
     return self;
@@ -228,14 +228,14 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void TESUseWeaponPackageData_InitItem(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value1 == 0) {
+    const uint64_t attackTarget = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (attackTarget == 0) {
         const uint64_t callResult1 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(self + 0x30));
         const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectWEAP_RTTI_Type_Descriptor), 0);
         *reinterpret_cast<uint64_t*>(self + 0x30) = callResult2;
         return;
     }
-    const uint64_t callResult1 = PackageTarget_InitItem(value1);
+    const uint64_t callResult1 = PackageTarget_InitItem(attackTarget);
     const uint64_t callResult2 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(self + 0x30));
     const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectWEAP_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x30) = callResult3;

@@ -585,20 +585,20 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(TESObjectREFR
     uint32_t *v1;
     uint8_t *self;
     float fcurrentHealth;
-    float v3;
+    float result;
 
-    v3 = 3.402823466e+38f;
+    result = 3.402823466e+38f;
     if ((((a1 != (uint8_t *)0x0) && (bit_24(*(uint32_t *)(a1 + 0x10)))) && (!bit_23(*(uint32_t *)(a1 + 0x10)))) && (((self = ((uint8_t *)(BGSDestructibleObjectForm::GetDestructionForm((TESForm *)(*(uint8_t **)(a1 + 0xe0))))), self != (uint8_t *)0x0 && (v1 = *(uint32_t **)(self + 8), v1 != (uint32_t *)0x0)) && ((*(uint8_t *)((int64_t)v1 + 5) & 0x80) > 0)))) {
         fcurrentHealth = ((ExtraDataList *)(*(uint8_t **)(a1 + 0x100)))->GetObjectHealth();
         if (fcurrentHealth == -1.0f) {
             fcurrentHealth = (float)*v1;
         }
         if (fcurrentHealth > 0.0f) {
-            v3 = FloatCeil((fcurrentHealth * 100.0f) / (float)*v1);
-            v3 = ((BGSDestructibleObjectForm *)(self))->CalculateDangerousExplosionDamage((uint8_t)(int64_t)v3, afRequiredRadius, afRequiredDamage, (BGSExplosion **)(a4)) ;
+            result = FloatCeil((fcurrentHealth * 100.0f) / (float)*v1);
+            result = ((BGSDestructibleObjectForm *)(self))->CalculateDangerousExplosionDamage((uint8_t)(int64_t)result, afRequiredRadius, afRequiredDamage, (BGSExplosion **)(a4)) ;
         }
     }
-    return v3;
+    return result;
 }
 
 // @f4 0x14013cd60  shared/formcomponents/BGSDestructibleObjectForm.cpp:1395

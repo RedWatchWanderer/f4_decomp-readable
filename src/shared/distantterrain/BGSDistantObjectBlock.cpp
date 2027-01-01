@@ -3866,19 +3866,19 @@ uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBtoDB_BGSDistantObjectBlock(CArgs* self, CArgs* arRhs)
 {
     self->UserArgs.pNode = arRhs->UserArgs.pNode;
-    const uint32_t value3 = arRhs->UserArgs.iCellX;
-    self->UserArgs.iCellX = value3;
-    const uint32_t value5 = arRhs->UserArgs.iCellY;
-    self->UserArgs.iCellY = value5;
-    layout::BSResource_Entry_NiTexture* value7 = arRhs->UserArgs.Diffuse.pEntry;
+    const uint32_t cellX = arRhs->UserArgs.iCellX;
+    self->UserArgs.iCellX = cellX;
+    const uint32_t cellY = arRhs->UserArgs.iCellY;
+    self->UserArgs.iCellY = cellY;
+    layout::BSResource_Entry_NiTexture* oldDiffuseEntry = arRhs->UserArgs.Diffuse.pEntry;
     arRhs->UserArgs.Diffuse.pEntry = nullptr;
-    self->UserArgs.Diffuse.pEntry = value7;
-    layout::BSResource_Entry_NiTexture* value10 = arRhs->UserArgs.Normal.pEntry;
+    self->UserArgs.Diffuse.pEntry = oldDiffuseEntry;
+    layout::BSResource_Entry_NiTexture* oldNormalEntry = arRhs->UserArgs.Normal.pEntry;
     arRhs->UserArgs.Normal.pEntry = nullptr;
-    self->UserArgs.Normal.pEntry = value10;
-    layout::BSResource_Entry_NiTexture* value13 = arRhs->UserArgs.Specular.pEntry;
+    self->UserArgs.Normal.pEntry = oldNormalEntry;
+    layout::BSResource_Entry_NiTexture* oldSpecularEntry = arRhs->UserArgs.Specular.pEntry;
     arRhs->UserArgs.Specular.pEntry = nullptr;
-    self->UserArgs.Specular.pEntry = value13;
+    self->UserArgs.Specular.pEntry = oldSpecularEntry;
     BSFixedString_ctor_2(reinterpret_cast<uint64_t>(&self->NameText), (reinterpret_cast<uint64_t>(&arRhs->NameText)));
     return reinterpret_cast<uint64_t>(self);
 }
@@ -4704,22 +4704,22 @@ unsigned int BGSBtoDB_EnableBlockVisibilityFunctor_operator_call(void* apArg1, v
         BGSDistantObjectBlock* cur2 = aHandle->pEntry->Data;
         do
         {
-            Object9* value9;
+            Object9* subIndexTriShape;
             if (i < cur2->spNode->m_kChildren_m_usESize)
             {
                 NiObject* sub = (NiObject*)(((void**)cur2->spNode->m_kChildren_m_pBase)[i]);
                 Object6* result = sub->IsNode(cur2, cur2->spNode);
-                value9 = result->m128->m0->IsSubIndexTriShape();
+                subIndexTriShape = result->m128->m0->IsSubIndexTriShape();
             }
             else
             {
-                value9 = 0;
+                subIndexTriShape = 0;
             }
-            BSSubIndexTriShape* pmesh = value9->IsSubIndexTriShape();
+            BSSubIndexTriShape* pmesh = subIndexTriShape->IsSubIndexTriShape();
             if (pmesh != 0)
             {
-                Object11* result4 = pmesh->GetSegmentData();
-                result4->m3d = 1;
+                Object11* segmentData = pmesh->GetSegmentData();
+                segmentData->m3d = 1;
             }
             ++i;
             cur2 = aHandle->pEntry->Data;

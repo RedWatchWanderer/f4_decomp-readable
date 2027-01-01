@@ -357,8 +357,8 @@ unsigned int BSTerrainEffect_GetManagerHandlesSaveLoad(UnkObject* self) {
 // @f4 0x14073b810  shared/tempeffects/BSTerrainEffect.cpp:522
 uint32_t BSTerrainEffect_ProcessEvent(uint64_t self, uint64_t arEvent)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arEvent);
-    if (value1 != 0) {
+    const uint32_t owningThread = *reinterpret_cast<const uint32_t*>(arEvent);
+    if (owningThread != 0) {
         return Continue;
     }
     *reinterpret_cast<uint8_t*>(self - 0xc) = static_cast<uint8_t>(0);

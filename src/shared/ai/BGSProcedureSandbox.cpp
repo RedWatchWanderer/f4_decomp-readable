@@ -402,11 +402,11 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
 void BGSProcedureSandboxExecState_CleanUp(BGSProcedureSandboxExecState* self, BGSProcedureCleanUpContext* arContext)
 {
     BGSSceneFillerSingleton_UnRegisterSceneFiller(BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton, arContext->rActor);
-    const uint64_t value4 = reinterpret_cast<uint64_t>(self->pProcedureExecState);
-    if (value4 == 0) {
+    const uint64_t procedureExecState = reinterpret_cast<uint64_t>(self->pProcedureExecState);
+    if (procedureExecState == 0) {
         return;
     }
-    reinterpret_cast<IProcedureTreeExecState*>(value4)->CleanUp(reinterpret_cast<uint64_t>(arContext));
+    reinterpret_cast<IProcedureTreeExecState*>(procedureExecState)->CleanUp(reinterpret_cast<uint64_t>(arContext));
     AIProcess* pproc = arContext->rActor->pCurrentProcess;
     if (pproc == 0) {
         return;

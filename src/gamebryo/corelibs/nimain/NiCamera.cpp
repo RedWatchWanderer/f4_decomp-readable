@@ -463,22 +463,22 @@ void NiCamera_SetViewFrustum(uint64_t self, uint64_t kFrustum)
     const float value1 = *reinterpret_cast<const float*>(kFrustum + 0x10);
     *reinterpret_cast<float*>(self + 0x170) = value1;
     const float value131 = *reinterpret_cast<const float*>(kFrustum + 0x14);
-    const float value181 = *reinterpret_cast<const float*>(self + 0x180);
-    if (!(value1 >= (value131 / value181))) {
-        *reinterpret_cast<float*>(self + 0x170) = (value131 / value181);
+    const float maxFarNearRatio = *reinterpret_cast<const float*>(self + 0x180);
+    if (!(value1 >= (value131 / maxFarNearRatio))) {
+        *reinterpret_cast<float*>(self + 0x170) = (value131 / maxFarNearRatio);
     }
-    const float value391 = *reinterpret_cast<const float*>(self + 0x17c);
+    const float minNearPlaneDist = *reinterpret_cast<const float*>(self + 0x17c);
     const float value471 = *reinterpret_cast<const float*>(self + 0x170);
-    if (!(!(value391 > value471))) {
-        *reinterpret_cast<float*>(self + 0x170) = value391;
+    if (!(!(minNearPlaneDist > value471))) {
+        *reinterpret_cast<float*>(self + 0x170) = minNearPlaneDist;
     }
     *reinterpret_cast<uint32_t*>(self + 0x160) = *reinterpret_cast<const uint32_t*>(kFrustum);
     *reinterpret_cast<uint32_t*>(self + 0x164) = *reinterpret_cast<const uint32_t*>(kFrustum + 0x4);
     *reinterpret_cast<uint32_t*>(self + 0x168) = *reinterpret_cast<const uint32_t*>(kFrustum + 0x8);
     *reinterpret_cast<uint32_t*>(self + 0x16c) = *reinterpret_cast<const uint32_t*>(kFrustum + 0xc);
     *reinterpret_cast<uint32_t*>(self + 0x174) = *reinterpret_cast<const uint32_t*>(kFrustum + 0x14);
-    const uint8_t value1081 = *reinterpret_cast<const uint8_t*>(kFrustum + 0x18);
-    *reinterpret_cast<uint8_t*>(self + 0x178) = static_cast<uint8_t>(static_cast<uint32_t>(value1081));
+    const uint8_t ortho = *reinterpret_cast<const uint8_t*>(kFrustum + 0x18);
+    *reinterpret_cast<uint8_t*>(self + 0x178) = static_cast<uint8_t>(static_cast<uint32_t>(ortho));
 }
 
 // @f4 0x141bac5a0  gamebryo/corelibs/nimain/NiCamera.cpp:75
@@ -678,14 +678,14 @@ bool NiCamera::WindowPointToRay(long lWx, long lWy, NiPoint3 & kOrigin, NiPoint3
     uint8_t *self = (uint8_t *)this;
     uint8_t * a3 = (uint8_t *)&kOrigin;
     uint8_t * a4 = (uint8_t *)&kDir;
-    float v1;
+    float left;
     float fBy;
     float v3;
 
     v3 = (float)lWx / afWindowWidth;
     fBy = 1.0f - (float)lWy / afWindowHeight;
-    if (((!(v3 > *(float *)(self + 0x188)) && (v1 = *(float *)(self + 0x184), v1 <= v3)) && !(fBy > *(float *)(self + 0x18c))) && (*(float *)(self + 400) <= fBy)) {
-        ((NiCamera *)(self))->ViewPointToRay(((v3 - v1) / (*(float *)(self + 0x188) - v1)) * (*(float *)(self + 0x164) - *(float *)(self + 0x160)) + *(float *)(self + 0x160), ((fBy - *(float *)(self + 400)) / (*(float *)(self + 0x18c) - *(float *)(self + 400))) * (*(float *)(self + 0x168) - *(float *)(self + 0x16c)) + *(float *)(self + 0x16c), *(NiPoint3 *)(a3), *(NiPoint3 *)(a4));
+    if (((!(v3 > *(float *)(self + 0x188)) && (left = *(float *)(self + 0x184), left <= v3)) && !(fBy > *(float *)(self + 0x18c))) && (*(float *)(self + 400) <= fBy)) {
+        ((NiCamera *)(self))->ViewPointToRay(((v3 - left) / (*(float *)(self + 0x188) - left)) * (*(float *)(self + 0x164) - *(float *)(self + 0x160)) + *(float *)(self + 0x160), ((fBy - *(float *)(self + 400)) / (*(float *)(self + 0x18c) - *(float *)(self + 400))) * (*(float *)(self + 0x168) - *(float *)(self + 0x16c)) + *(float *)(self + 0x16c), *(NiPoint3 *)(a3), *(NiPoint3 *)(a4));
         return true;
     }
     return false;

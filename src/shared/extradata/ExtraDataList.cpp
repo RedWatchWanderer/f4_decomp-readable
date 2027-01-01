@@ -1235,11 +1235,11 @@ void ExtraDataList::RemoveCulledBonesForParent(BSFixedString const & arParentBon
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)&arParentBoneC;
     struct { uint8_t *v; } w_this_00;
-    bool v1;
+    bool hasExtra;
     uint8_t *v2;
 
-    v1 = ((ExtraDataList *)(self))->HasExtra(EXTRA_CULLED_BONE);
-    if (((v1) && (v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_CULLED_BONE))), v2 != (uint8_t *)0x0)) && (((ExtraCulledBone *)(v2))->RemoveCulledBonesForParent(*(BSFixedString const *)(a1)), *(int *)(v2 + 0x28) == 0)) {
+    hasExtra = ((ExtraDataList *)(self))->HasExtra(EXTRA_CULLED_BONE);
+    if (((hasExtra) && (v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_CULLED_BONE))), v2 != (uint8_t *)0x0)) && (((ExtraCulledBone *)(v2))->RemoveCulledBonesForParent(*(BSFixedString const *)(a1)), *(int *)(v2 + 0x28) == 0)) {
         w_this_00.v = (uint8_t *)(self + 0x20);
         ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
         v2 = ((uint8_t *)(((BaseExtraList *)((uint8_t *)(self + 8)))->UnlinkExtra((uint8_t)v2[0x12])));
@@ -5575,12 +5575,12 @@ void ExtraDataList_GetAttachRef(void* apThis, NiPointer_TESObjectREFR* arspOutRe
             {
                 Object4* pmissing = (Object4*)(ExtraDataList_GetExtraData(apThis, 0xb3));
                 TESForm* result7 = TESForm_GetFormByNumericID(pmissing->m34);
-                void* value10 = 0;
+                void* reference = 0;
                 if (result7 != 0)
                 {
-                    value10 = result7->IsReference();
+                    reference = result7->IsReference();
                 }
-                NiPointer_TESObjectREFR_operator_assign_BGSAIWorldLocationPrimitive(arspOutRef, value10);
+                NiPointer_TESObjectREFR_operator_assign_BGSAIWorldLocationPrimitive(arspOutRef, reference);
                 Object7* value14 = (Object7*)&result3->m18;
                 if (arspOutRef->m_pObject != 0)
                 {
@@ -5589,7 +5589,7 @@ void ExtraDataList_GetAttachRef(void* apThis, NiPointer_TESObjectREFR* arspOutRe
                     sub->m0 = result10->iBits;
                     value14 = sub;
                 }
-                value15 = value10;
+                value15 = reference;
                 value16 = value14;
             }
             value17 = value15;
@@ -8467,12 +8467,12 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 uint8_t * ExtraDataList_GetAcousticParent(uint8_t *self, uint8_t *a1)
 {
     struct { uint32_t v; } w_v1;
-    uint8_t *v2;
+    uint8_t *extraData;
 
     w_v1.v = BSUntypedPointerHandle_21_5_hNull;
-    v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_ACOUSTIC_PARENT)));
-    if (v2 != (uint8_t *)0x0) {
-        *(uint32_t *)a1 = *(uint32_t *)(v2 + 0x18);
+    extraData = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_ACOUSTIC_PARENT)));
+    if (extraData != (uint8_t *)0x0) {
+        *(uint32_t *)a1 = *(uint32_t *)(extraData + 0x18);
         return a1;
     }
     *(uint32_t *)a1 = w_v1.v;
@@ -8897,14 +8897,14 @@ public:
 
 uint8_t ExtraDataList_GetRoomIsLinked(uint8_t *self,layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
-    uint8_t *v1;
+    uint8_t *extraData;
     int *v2;
 
-    v1 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('w')));
-    if ((v1 == (uint8_t *)0x0) || (*(int64_t *)(v1 + 0x18) == 0)) {
+    extraData = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('w')));
+    if ((extraData == (uint8_t *)0x0) || (*(int64_t *)(extraData + 0x18) == 0)) {
         return false;
     }
-    for (v2 = (int *)(*(int64_t *)(v1 + 0x18) + 0x10); v2 != (int *)0x0; v2 = *(int **)(v2 + 2)) {
+    for (v2 = (int *)(*(int64_t *)(extraData + 0x18) + 0x10); v2 != (int *)0x0; v2 = *(int **)(v2 + 2)) {
         if (*v2 == static_cast<int>(ahRef->iBits)) break;
     }
     return v2 != (int *)0x0;

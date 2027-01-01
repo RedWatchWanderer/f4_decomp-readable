@@ -1631,8 +1631,8 @@ void ScopedCull_dtor(ScopedCull* self)
 {
     NiAVObject* value131 = self->spObject.m_pObject;
     const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value131);
-    const uint8_t value201 = self->bOriginalState;
-    (*reinterpret_cast<const MemberCallback_17*>(value171 + 0x168))(reinterpret_cast<uint64_t>(value131), static_cast<uint32_t>(value201));
+    const uint8_t originalState = self->bOriginalState;
+    (*reinterpret_cast<const MemberCallback_17*>(value171 + 0x168))(reinterpret_cast<uint64_t>(value131), static_cast<uint32_t>(originalState));
     NiAVObject* value291 = self->spObject.m_pObject;
     if (!(value291 == 0)) {
         self->spObject.m_pObject = nullptr;
@@ -2049,10 +2049,10 @@ void* LocalMapCamera_scalar_deleting_dtor(LocalMapCamera* apArg1, int apArg2)
     }
     if (apArg1->spDefaultState != 0)
     {
-        DefaultState* value3 = apArg1->spDefaultState;
+        DefaultState* defaultState = apArg1->spDefaultState;
         if (_InterlockedDecrement((long*)&apArg1->spDefaultState->uiRefCount) == 0)
         {
-            value3->vf0(1);
+            defaultState->vf0(1);
         }
     }
     TESCamera_dtor(apArg1);

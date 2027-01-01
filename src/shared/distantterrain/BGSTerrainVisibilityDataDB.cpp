@@ -210,18 +210,18 @@ __int64 BGSTerrainVisibilityDataDB_Demand(__int64 apNameText, __int64 arResult, 
     } locals;
     __int64 result;
     __int64 prepareName = BSResource_PrepareName((__int64)&locals.third, 260, apNameText, (__int64)"vis\\");
-    __int64 value4 = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
+    __int64 terrainVisibilityDataDB = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
     __int64 value5 = (__int64)&locals;
     __int64 value6 = prepareName;
     __int64 value7 = prepareName;
     locals.item36 = prepareName;
-    __int64 bGSTerrainVisibilityDataDB = BSResource_REntryCache_Acquire_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB(value4 + 384, BSResource_ID_ctor_char_BSResourceID(value5, value6), (__int64)BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData_address);
+    __int64 bGSTerrainVisibilityDataDB = BSResource_REntryCache_Acquire_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB(terrainVisibilityDataDB + 384, BSResource_ID_ctor_char_BSResourceID(value5, value6), (__int64)BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData_address);
     __int64 value9 = bGSTerrainVisibilityDataDB;
     if (bGSTerrainVisibilityDataDB != 0) {
         if (*(__int64*)arResult == bGSTerrainVisibilityDataDB) {
             BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(arResult, 0);
         }
-        result = BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB(value4 + 256, value7, value9, arResult, arArgs, 1);
+        result = BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB(terrainVisibilityDataDB + 256, value7, value9, arResult, arArgs, 1);
     } else {
         result = 1;
     }

@@ -2771,12 +2771,12 @@ typedef float (*MemberCallback_27)(uint64_t, uint64_t);
 
 uint64_t CombatFormulas_lambda_ccbd8470_operator_call(lambda_ccbd8470* self, BGSBodyPart* arBodyPart)
 {
-    ActorValueInfo* value61 = arBodyPart->Data.pActorValue;
-    if (!(value61 == 0)) {
-        if (!(value61 != self->arActorValue)) {
-            const Actor* value271 = self->arActor;
-            const uint64_t value311 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value271) + 0x58);
-            const float callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value311 + 0x8))((reinterpret_cast<uint64_t>(value271) + 0x58), reinterpret_cast<uint64_t>(value61));
+    ActorValueInfo* actorValue = arBodyPart->Data.pActorValue;
+    if (!(actorValue == 0)) {
+        if (!(actorValue != self->arActorValue)) {
+            const Actor* actor = self->arActor;
+            const uint64_t value311 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(actor) + 0x58);
+            const float callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value311 + 0x8))((reinterpret_cast<uint64_t>(actor) + 0x58), reinterpret_cast<uint64_t>(actorValue));
             if (!(callResult391 > _mm_cvtss_f32(_mm_setzero_ps()))) {
                 *reinterpret_cast<uint8_t*>(self->bcrippled) = 1;
             }
@@ -3159,7 +3159,7 @@ void BGSBodyPartData_ForEachPart_lambda_ccbd8470(__int64 obj, __int64 arFunctor)
     __int64 cursor;
     __int64 ptr;
     __int64 value;
-    __int64 ptr2;
+    __int64 actor;
     result = 1;
     index = 0;
     cursor = obj + 88;
@@ -3170,8 +3170,8 @@ void BGSBodyPartData_ForEachPart_lambda_ccbd8470(__int64 obj, __int64 arFunctor)
             value = *(__int64*)(ptr + 0x100);
             if (value != 0) {
                 if (value == *(__int64*)(arFunctor + 0x10)) {
-                    ptr2 = *(__int64*)(arFunctor + 8);
-                    if (!(((ActorValueOwner *)(ptr2 + 88))->GetActorValue(*(const ActorValueInfo *)value) > (float)0)) {
+                    actor = *(__int64*)(arFunctor + 8);
+                    if (!(((ActorValueOwner *)(actor + 88))->GetActorValue(*(const ActorValueInfo *)value) > (float)0)) {
                         *(unsigned char*)*(__int64*)arFunctor = 1;
                     }
                 }
@@ -3273,9 +3273,9 @@ int GetCount_lambda_5e3d6897(int64_t *arFunc,uint64_t arActor)
   uint64_t value2;
   int64_t *value3;
   int64_t value4;
-  int value5;
+  int result;
 
-  value5 = 0;
+  result = 0;
   value1 = Actor_GetBodyPartData((uint64_t)(arActor));
   if (value1 != 0) {
     value4 = 0x1a;
@@ -3283,13 +3283,13 @@ int GetCount_lambda_5e3d6897(int64_t *arFunc,uint64_t arActor)
     do {
       if ((((*value3 != 0) && (value1 = *(int64_t *)(*value3 + 0x100), value1 != 0)) &&
           (value1 == *arFunc)) && (value2 = Actor_IsCrippled((uint64_t)(arActor), (uint64_t)(value1)), (char)value2 != 0)) {
-        value5 = value5 + 1;
+        result = result + 1;
       }
       value3 = value3 + 1;
       value4 = value4 + -1;
     } while (value4 != 0);
   }
-  return value5;
+  return result;
 }
 }   // namespace ns_GetCount_lambda_5e3d6897
 

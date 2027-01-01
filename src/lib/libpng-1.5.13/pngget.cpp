@@ -223,19 +223,19 @@ int png_get_pixels_per_meter(int64_t argument1,int64_t argument2)
 
 {
 
-  int value1;
+  int result;
 
   if ((((argument1 == 0) || (argument2 == 0)) || ((*(uint8_t *)(argument2 + 8) & 0x80) == 0)) ||
 
      ((*(char *)(argument2 + 0x90) != '\x01' ||
 
-      (value1 = *(int *)(argument2 + 0x88), value1 != *(int *)(argument2 + 0x8c))))) {
+      (result = *(int *)(argument2 + 0x88), result != *(int *)(argument2 + 0x8c))))) {
 
-    value1 = 0;
+    result = 0;
 
   }
 
-  return value1;
+  return result;
 
 }
 

@@ -64,8 +64,8 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 void BGSPreviewTransform_InitComponent(uint64_t self, uint64_t apForm)
 {
     uint32_t outputValue1;
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value61 == 0)) {
+    const uint64_t oldTransform = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(oldTransform == 0)) {
         if (!(apForm == 0)) {
             const uint32_t value241 = *reinterpret_cast<const uint32_t*>(self + 0x8);
             outputValue1 = value241;

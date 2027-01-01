@@ -646,13 +646,13 @@ uint8_t * BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(uin
 void BGSBodyPart_QueueModels(uint8_t *self, uint8_t *arQueued,uint32_t aePriority,uint8_t *apParent)
 {
     int64_t v1;
-    uint32_t v2;
+    uint32_t length;
     uint8_t *animationSystemUtils;
     int64_t *v4;
     struct { uint32_t f0; uint32_t f4; uint8_t f1; } m_s18;
 
-    v2 = ((BSFixedString *)((uint8_t *)(self + 0x58)))->QLength();
-    if (v2 != 0) {
+    length = ((BSFixedString *)((uint8_t *)(self + 0x58)))->QLength();
+    if (length != 0) {
         m_s18.f0 = 1;
         m_s18.f4 = 0;
         m_s18.f1 = m_s18.f1 & 0xed | 0x2d;
@@ -1572,17 +1572,17 @@ void ScrapHeap_Deallocate(uint64_t, uint64_t);
 void BSScrapList_ModelReferenceEffect_dtor(BSScrapList_ModelReferenceEffect_ptr* self)
 
 {
-  BSTListNode_ModelReferenceEffect* list;
+  BSTListNode_ModelReferenceEffect* oldList;
   uint64_t threadScrapHeap;
 
   BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear();
-  list = self->pList;
-  if (list != 0) {
+  oldList = self->pList;
+  if (oldList != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-    ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(list));
+    ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(oldList));
     self->pList = nullptr;
   }
   return;

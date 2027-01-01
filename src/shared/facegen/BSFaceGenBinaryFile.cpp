@@ -254,9 +254,9 @@ public:
 
 uint8_t BSResourceFaceGenBinaryFile_seek(uint64_t self, uint64_t offsetFromBeginning)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    if (!(value1 == 0)) {
-        reinterpret_cast<DispatchInterface_13*>(value1)->Seek(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(offsetFromBeginning))));
+    const uint64_t stream = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    if (!(stream == 0)) {
+        reinterpret_cast<DispatchInterface_13*>(stream)->Seek(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(offsetFromBeginning))));
         return 1;
     }
     return 0;
@@ -271,12 +271,12 @@ public:
 
 void BSResourceFaceGenBinaryFile_close(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    if (value1 == 0) {
+    const uint64_t oldStream = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    if (oldStream == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x50) = 0;
         return;
     }
-    delete reinterpret_cast<DispatchInterface_1a*>(value1);
+    delete reinterpret_cast<DispatchInterface_1a*>(oldStream);
     *reinterpret_cast<uint64_t*>(self + 0x50) = 0;
     return;
 }
@@ -403,15 +403,15 @@ extern uint32_t std_basic_string_char_std_char_traits_char_std_allocator_char_co
 bool std_operator_eq_char(std_basic_string_char* _Left,char *_Right)
 {
   int uint;
-  int64_t value2;
+  int64_t length;
 
   if (*_Right == '\0') {
-    value2 = 0;
+    length = 0;
   }
   else {
-    value2 = strlen(_Right);
+    length = strlen(_Right);
   }
-  uint = std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64((uint64_t)(_Left), (uint64_t)(0), (uint64_t)(_Left->_Mysize), (uint64_t)(_Right), (uint64_t)(value2));
+  uint = std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64((uint64_t)(_Left), (uint64_t)(0), (uint64_t)(_Left->_Mysize), (uint64_t)(_Right), (uint64_t)(length));
   return uint == 0;
 }
 }   // namespace ns_std_operator_eq_char

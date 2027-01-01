@@ -4664,11 +4664,11 @@ int BSTArray_float_BSTArrayHeapAllocator_AddN(Object* aValue, void* aiHowMany, i
     StackObj30 tmp;
     int value = aValue->iSize;
     int value2 = aValue->iSize + apArg1;
-    int value3 = aValue->iAllocSize;
+    int allocSize = aValue->iAllocSize;
     tmp.m8 = aValue;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     unsigned int ipreviousSize;
-    if ((BSTArrayBase_SetAllocSize(&aValue->iSize, &tmp, value3, value2, 4)) == 0)
+    if ((BSTArrayBase_SetAllocSize(&aValue->iSize, &tmp, allocSize, value2, 4)) == 0)
     {
         ipreviousSize = 0xFFFFFFFF;
     }
@@ -5577,12 +5577,12 @@ public:
 
 void ExtraAttachedArrows3D_DataItem_Clear(layout::ExtraAttachedArrows3D_DataItem* self)
 {
-    NiAVObject* value131 = self->spArrow3D.m_pObject;
-    if (!(value131 == 0)) {
+    NiAVObject* oldArrow3D = self->spArrow3D.m_pObject;
+    if (!(oldArrow3D == 0)) {
         self->spArrow3D.m_pObject = nullptr;
-        const uint32_t atomicValue261 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
+        const uint32_t atomicValue261 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldArrow3D)->value));
         if (!(atomicValue261 != 0)) {
-            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldArrow3D)->DeleteThis();
         }
     }
     self->uiTimeStamp = 0;

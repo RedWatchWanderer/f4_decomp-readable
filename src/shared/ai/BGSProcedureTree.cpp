@@ -3744,22 +3744,22 @@ void BGSProcedureTreeRandomExecState_SaveGame(BGSProcedureTreeRandomExecState* a
     }
     (*(int*)((uint8_t*)apSaveGameBuffer->Buffer_pBuffer + ((unsigned int)apSaveGameBuffer->iBufferPosition))) = value6;
     apSaveGameBuffer->iBufferPosition = value5;
-    int value9;
+    int permutationSize;
     if (&apThis->m18 != 0)
     {
-        value9 = apThis->iPermutationA_iSize;
+        permutationSize = apThis->iPermutationA_iSize;
     }
     else
     {
-        value9 = 0;
+        permutationSize = 0;
     }
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, value9);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, permutationSize);
     unsigned __int64 value19 = (unsigned __int64)apThis;
-    int value20 = value9;
+    int value20 = permutationSize;
     __int64 value21 = 0;
-    if (value9 != 0)
+    if (permutationSize != 0)
     {
-        unsigned __int64 cur = (unsigned int)value9;
+        unsigned __int64 cur = (unsigned int)permutationSize;
         __int64 cur2 = 0;
         int value17;
         int value18;

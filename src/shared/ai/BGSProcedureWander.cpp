@@ -584,19 +584,19 @@ uint64_t BGSProcedureWanderExecState_ProcessLow(uint64_t, uint64_t, uint64_t, ui
 
 void BGSProcedureWanderExecState_Process(uint64_t self, uint64_t arContext, uint64_t abRideHorse)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arContext);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x300);
-    if (!(value3 == 0)) {
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x2c);
+    const uint64_t params = *reinterpret_cast<const uint64_t*>(arContext);
+    const uint64_t processingActor = *reinterpret_cast<const uint64_t*>(params);
+    const uint64_t currentProcess = *reinterpret_cast<const uint64_t*>(processingActor + 0x300);
+    if (!(currentProcess == 0)) {
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(params + 0x2c);
         if (!(value4 == 0)) {
             if (!((value4 - 1) > 2)) {
-                BGSProcedureWanderExecState_ProcessLow(self, arContext, abRideHorse, value1);
+                BGSProcedureWanderExecState_ProcessLow(self, arContext, abRideHorse, params);
                 return;
             }
             return;
         }
-        BGSProcedureWanderExecState_ProcessHigh(self, arContext, abRideHorse, value1);
+        BGSProcedureWanderExecState_ProcessHigh(self, arContext, abRideHorse, params);
         return;
     }
 }
@@ -2058,10 +2058,10 @@ void* BGSProcedureWanderExecState_scalar_deleting_dtor(BGSProcedureWanderExecSta
     BGSProcedureWanderExecState_RecycleChildren(apArg1, apArg2);
     if (apArg1->spPathRequest != 0)
     {
-        PathingRequest* value2 = apArg1->spPathRequest;
+        PathingRequest* pathRequest = apArg1->spPathRequest;
         if (_InterlockedDecrement((long*)&apArg1->spPathRequest->uiRefCount) == 0)
         {
-            value2->vf0(1);
+            pathRequest->vf0(1);
         }
     }
     apArg1->m0 = IProcedureTreeExecState_vftable;

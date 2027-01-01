@@ -200,9 +200,9 @@ void BGSDecalNode::DetachChildEffect(BSTempEffect* apDecal)
         _InterlockedIncrement((long*)&result->m_uiRefCount);
         result->m_uFlags &= -0x40000001;
     }
-    int value2 = bSkinnedNode;
+    int skinnedNode = bSkinnedNode;
     tmp2 = apDecal;
-    RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&m140, &m158, &tmp2, value2);
+    RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&m140, &m158, &tmp2, skinnedNode);
     NiNode_DetachChild_NiPointer(this, apDecal->Get3D(), &spobject);
     if (result != 0)
     {

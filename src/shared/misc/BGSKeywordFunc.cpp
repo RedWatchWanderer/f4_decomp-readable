@@ -1146,20 +1146,20 @@ extern unsigned char BSConnectPoint_ChildOrigin_vftable[];
 
 uint64_t BSConnectPoint_ChildOrigin_dtor(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    const uint8_t weakOrigin = *reinterpret_cast<const uint8_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSConnectPoint_ChildOrigin_vftable);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (value1 != 0) {
+    const uint64_t oldOrigin = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    if (weakOrigin != 0) {
         return NiExtraData_dtor(self);
     }
-    if (value3 == 0) {
+    if (oldOrigin == 0) {
         return NiExtraData_dtor(self);
     }
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldOrigin + 0x8)->fetch_sub(1) - 1);
     if (atomicValue4 != 0) {
         return NiExtraData_dtor(self);
     }
-    reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
+    reinterpret_cast<NiRefObject*>(oldOrigin)->DeleteThis();
     return NiExtraData_dtor(self);
 }
 }   // namespace ns_BSConnectPoint_ChildOrigin_dtor
@@ -1788,13 +1788,13 @@ void BSConnectPoint_ChildOrigin_SetOrigin(uint64_t self, uint64_t apOrigin, uint
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apOrigin)->value);
         }
     }
-    const uint8_t value391 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (!(value391 != 0)) {
-        if (!(value431 == 0)) {
-            const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value431)->value));
+    const uint8_t oldWeakOrigin = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    const uint64_t oldOrigin = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    if (!(oldWeakOrigin != 0)) {
+        if (!(oldOrigin == 0)) {
+            const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldOrigin)->value));
             if (!(atomicValue541 != 0)) {
-                reinterpret_cast<DispatchInterface_3f*>(value431)->DeleteThis();
+                reinterpret_cast<DispatchInterface_3f*>(oldOrigin)->DeleteThis();
             }
         }
     }

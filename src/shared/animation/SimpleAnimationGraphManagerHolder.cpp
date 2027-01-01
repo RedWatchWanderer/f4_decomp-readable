@@ -81,18 +81,18 @@ void SimpleAnimationGraphManagerHolder_dtor(SimpleAnimationGraphManagerHolder* a
     }
     if (apArg1->spLoadingTask != 0)
     {
-        SimpleAnimationGraphManagerLoadingTask* value4 = apArg1->spLoadingTask;
+        SimpleAnimationGraphManagerLoadingTask* loadingTask = apArg1->spLoadingTask;
         if (_InterlockedDecrement((long*)&apArg1->spLoadingTask->iRefCount) == 0)
         {
-            value4->vf0(1);
+            loadingTask->vf0(1);
         }
     }
     if (apArg1->spAnimationGraphManager_pPtr != 0)
     {
-        BSAnimationGraphManager* value6 = apArg1->spAnimationGraphManager_pPtr;
+        BSAnimationGraphManager* animationGraphManager = apArg1->spAnimationGraphManager_pPtr;
         if (_InterlockedDecrement((long*)&apArg1->spAnimationGraphManager_pPtr->uiRefCount) == 0)
         {
-            value6->vf0(1);
+            animationGraphManager->vf0(1);
         }
     }
     IAnimationGraphManagerHolder_dtor(apArg1);

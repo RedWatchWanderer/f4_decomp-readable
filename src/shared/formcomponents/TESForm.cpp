@@ -3740,17 +3740,17 @@ void TESForm::FreeFormBuffer()
 {
     uint8_t *self = (uint8_t *)this;
     struct { uint32_t v; } w_v1;
-    uint8_t *v2;
+    uint8_t *oldFormBuffer;
     bool v4;
 
-    v2 = TESForm_pFormBuffer;
+    oldFormBuffer = TESForm_pFormBuffer;
     v4 = MemoryManager_Instance_uiinitFence != 2;
     w_v1.v = etMemContextS;
     etMemContextS = 0x62;
     if (v4) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
-    ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v2), false);
+    ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(oldFormBuffer), false);
     etMemContextS = w_v1.v;
     TESForm_pFormBuffer = (uint8_t *)0x0;
     return;
@@ -4150,20 +4150,20 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BGSTypedFormValuePair_Clear(int64_t *arpPairs)
 
 {
-  int64_t *value1;
+  int64_t *pairs;
 
-  value1 = (int64_t *)*arpPairs;
-  if (value1 != (int64_t *)0x0) {
-    if (*value1 != 0) {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
-      *(uint32_t *)(value1 + 2) = 0;
+  pairs = (int64_t *)*arpPairs;
+  if (pairs != (int64_t *)0x0) {
+    if (*pairs != 0) {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(pairs));
+      *(uint32_t *)(pairs + 2) = 0;
     }
-    BSTArrayBase_dtor((uint64_t)(value1 + 2));
-    BSTArrayHeapAllocator_dtor((uint64_t)(value1));
+    BSTArrayBase_dtor((uint64_t)(pairs + 2));
+    BSTArrayHeapAllocator_dtor((uint64_t)(pairs));
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(pairs),(uint64_t)(0));
     *arpPairs = 0;
     return;
   }
@@ -7583,9 +7583,9 @@ void TESFileContainer_RemoveLast(uint64_t self)
     if (value1 == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((value2 - 1)) * 8));
+    const uint32_t numElements = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
+    const uint64_t elements = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(elements + (static_cast<uint64_t>((numElements - 1)) * 8));
     const uint64_t callResult1 = TESFileArray_Remove(value1, value4);
     *reinterpret_cast<uint64_t*>(self) = callResult1;
     return;

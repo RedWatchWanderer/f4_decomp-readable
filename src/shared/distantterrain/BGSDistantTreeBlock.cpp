@@ -591,15 +591,15 @@ void BGSDistantTreeBlock_ExpandInstance(uint64_t aSourceInstance, uint64_t aDest
     const uint16_t value7 = *reinterpret_cast<const uint16_t*>(aSourceInstance + 0x8);
     const float callResult3 = BSUtilities_ConvertHalfToFloat(static_cast<uint32_t>(value7));
     *reinterpret_cast<float*>(aDestInstance + 0x8) = callResult3;
-    const uint16_t value10 = *reinterpret_cast<const uint16_t*>(aSourceInstance + 0xc);
-    const float callResult4 = BSUtilities_ConvertHalfToFloat(static_cast<uint32_t>(value10));
+    const uint16_t scale = *reinterpret_cast<const uint16_t*>(aSourceInstance + 0xc);
+    const float callResult4 = BSUtilities_ConvertHalfToFloat(static_cast<uint32_t>(scale));
     *reinterpret_cast<float*>(aDestInstance + 0x10) = callResult4;
-    const uint16_t value13 = *reinterpret_cast<const uint16_t*>(aSourceInstance + 0xa);
-    const float callResult5 = BSUtilities_ConvertHalfToFloat(static_cast<uint32_t>(value13));
+    const uint16_t rotZ = *reinterpret_cast<const uint16_t*>(aSourceInstance + 0xa);
+    const float callResult5 = BSUtilities_ConvertHalfToFloat(static_cast<uint32_t>(rotZ));
     *reinterpret_cast<float*>(aDestInstance + 0xc) = callResult5;
     *reinterpret_cast<uint32_t*>(aDestInstance + 0x14) = *reinterpret_cast<const uint32_t*>(aSourceInstance);
-    const uint8_t value18 = *reinterpret_cast<const uint8_t*>(aSourceInstance + 0xe);
-    *reinterpret_cast<uint8_t*>(aDestInstance + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value18));
+    const uint8_t hidden = *reinterpret_cast<const uint8_t*>(aSourceInstance + 0xe);
+    *reinterpret_cast<uint8_t*>(aDestInstance + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(hidden));
 }
 }   // namespace ns_BGSDistantTreeBlock_ExpandInstance
 
@@ -4083,11 +4083,11 @@ TreeGroup* BGSDistantTreeBlock_TreeGroup_scalar_deleting_dtor(TreeGroup* apArg1,
     BSTArrayHeapAllocator_dtor(&apArg1->Instances_pBuffer);
     if (apArg1->spGeometry != 0)
     {
-        BSMultiStreamInstanceTriShape* value4 = apArg1->spGeometry;
+        BSMultiStreamInstanceTriShape* oldGeometry = apArg1->spGeometry;
         long count0 = _InterlockedDecrement((long*)&apArg1->spGeometry->m_uiRefCount);
         if (count0 == 0)
         {
-            value4->DeleteThis();
+            oldGeometry->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

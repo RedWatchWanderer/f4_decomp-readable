@@ -230,9 +230,9 @@ uint64_t PathingCoverLocation_ctor_TESObjectREFR(uint64_t self, uint64_t apRef)
     uint64_t outputValue1;
     BSPathingLocation_ctor((self + 8));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PathingCoverLocation_vftable);
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_Pathing;
+    const uint64_t pathing = BSTSingletonSDMBase_pinstanceS_Pathing;
     outputValue1 = 0;
-    Pathing_GetPathingCell_TESObjectREFR(value3, apRef, reinterpret_cast<uintptr_t>(&outputValue1));
+    Pathing_GetPathingCell_TESObjectREFR(pathing, apRef, reinterpret_cast<uintptr_t>(&outputValue1));
     BSPathingLocation_SetLocationAndCell(self + 0x8, apRef + 0xd0, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value7 = outputValue1;
     if (value7 == 0) {
@@ -266,9 +266,9 @@ uint64_t PathingCoverLocation_ctor_TESObjectCELL(uint64_t self, uint64_t aLocati
     uint64_t outputValue1;
     BSPathingLocation_ctor((self + 8));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PathingCoverLocation_vftable);
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_Pathing;
+    const uint64_t pathing = BSTSingletonSDMBase_pinstanceS_Pathing;
     outputValue1 = 0;
-    Pathing_GetPathingCell_TESObjectCELL(value3, apCell, reinterpret_cast<uintptr_t>(&outputValue1));
+    Pathing_GetPathingCell_TESObjectCELL(pathing, apCell, reinterpret_cast<uintptr_t>(&outputValue1));
     BSPathingLocation_SetLocationAndCell(self + 0x8, aLocation, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value7 = outputValue1;
     if (value7 == 0) {
@@ -302,9 +302,9 @@ uint64_t PathingCoverLocation_ctor_TESWorldSpace(uint64_t self, uint64_t aLocati
     uint64_t outputValue1;
     BSPathingLocation_ctor((self + 8));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PathingCoverLocation_vftable);
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_Pathing;
+    const uint64_t pathing = BSTSingletonSDMBase_pinstanceS_Pathing;
     outputValue1 = 0;
-    Pathing_GetPathingCell_NiPoint3_TESWorldSpace(value3, aLocation, apWorldSpace, reinterpret_cast<uintptr_t>(&outputValue1));
+    Pathing_GetPathingCell_NiPoint3_TESWorldSpace(pathing, aLocation, apWorldSpace, reinterpret_cast<uintptr_t>(&outputValue1));
     BSPathingLocation_SetLocationAndCell(self + 0x8, aLocation, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value7 = outputValue1;
     if (value7 == 0) {

@@ -1883,8 +1883,8 @@ uint32_t BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_operator_call(Atta
 {
     const uint64_t pname = reinterpret_cast<uint64_t>(reinterpret_cast<BGSKeyword*>(apKeyword)->GetFormEditorID());
     if (!(pname == 0)) {
-        const uint32_t value331 = arg1->uiLen;
-        const uint32_t callResult461 = static_cast<uint32_t>(strncmp(reinterpret_cast<const char*>(pname), reinterpret_cast<const char*>(arg1), static_cast<size_t>(value331)));
+        const uint32_t len = arg1->uiLen;
+        const uint32_t callResult461 = static_cast<uint32_t>(strncmp(reinterpret_cast<const char*>(pname), reinterpret_cast<const char*>(arg1), static_cast<size_t>(len)));
         if (!(callResult461 != 0)) {
             arg1->pResult = reinterpret_cast<char*>(pname);
             return callResult461;
@@ -3349,10 +3349,10 @@ uint64_t bhkWorld_AddObjects(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, ui
 
 uint8_t BGSHavokGeometryAttach_AttachPolicy_Process(uint64_t self, uint64_t arData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arData + 0x30);
-    if (!(value1 == 0)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arData + 0x10);
-        bhkWorld_AddObjects(value1, value3, 1, 0, *reinterpret_cast<const uint32_t*>(arData + 0x38), 0, 0);
+    const uint64_t havokWorld = *reinterpret_cast<const uint64_t*>(arData + 0x30);
+    if (!(havokWorld == 0)) {
+        const uint64_t attaching = *reinterpret_cast<const uint64_t*>(arData + 0x10);
+        bhkWorld_AddObjects(havokWorld, attaching, 1, 0, *reinterpret_cast<const uint32_t*>(arData + 0x38), 0, 0);
         return 1;
     }
     return 0;

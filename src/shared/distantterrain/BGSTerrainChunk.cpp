@@ -2281,11 +2281,11 @@ uint64_t BSResource_RHandleType_operator_assign_BGSTerrainChunk(RHandleType*, ui
 uint32_t BGSTerrainChunk_lambda_e8842704_operator_call(lambda_e8842704* self, uint64_t aKey, uint64_t apEntry)
 {
     BSResource_RHandleType_operator_assign_BGSTerrainChunk(self->h, apEntry);
-    CountTerrainChunkFunc* value4 = self->aFunctor;
+    CountTerrainChunkFunc* functor = self->aFunctor;
     if (!(self->h->pEntry->Data == 0)) {
         if (!(self->h->pEntry->Data->pNode == 0)) {
-            if (!(self->h->pEntry->Data->pNode->pManager != value4->pManager)) {
-                value4->uiCount = (value4->uiCount + 1);
+            if (!(self->h->pEntry->Data->pNode->pManager != functor->pManager)) {
+                functor->uiCount = (functor->uiCount + 1);
                 return BSContainer::Continue;
             }
             return BSContainer::Continue;

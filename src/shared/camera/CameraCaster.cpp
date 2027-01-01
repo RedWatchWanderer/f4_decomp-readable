@@ -2316,8 +2316,8 @@ public:
 unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2, Arg3* apArg3, Arg4* apArg4, unsigned char auiArg5)
 {
 	Localm78 kLocalm78;
-	Type5_0* v0 = apThis->m_filter;
-	if (v0)
+	Type5_0* filter = apThis->m_filter;
+	if (filter)
 	{
 	kLocalm78.u38 = (unsigned short)apThis->m_filterData_m_materialId;
 	kLocalm78.u3c = apThis->m_filterData_m_collisionFilterInfo;
@@ -2335,7 +2335,7 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* a
 	kLocalm78.u20 = apArg4->m_parentShape;
 	kLocalm78.u28 = apArg4->m_shapeKeyPath_m_key;
 	kLocalm78.u30 = auiArg2;
-	unsigned char r0 = v0->isCollisionEnabled(4, !(unsigned char)auiArg5, &kLocalm78.u38, &kLocalm78);
+	unsigned char r0 = filter->isCollisionEnabled(4, !(unsigned char)auiArg5, &kLocalm78.u38, &kLocalm78);
 	if (!(unsigned char)r0)
 	{
 	return (unsigned char)r0;

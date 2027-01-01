@@ -560,17 +560,17 @@ uint64_t BGSProcedureDialogueActivateExecState_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSProcedureDialogueActivateExecState_vftable);
     BGSProcedureDialogueActivateExecState_RecycleChildren();
     BGSTopicSubtypeUnion_dtor(self + 0x28);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    if (value4 == 0) {
+    const uint64_t oldPathRequest = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    if (oldPathRequest == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
         return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     }
-    const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldPathRequest + 0x8)->fetch_sub(1) - 1);
     if (atomicValue5 != 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
         return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     }
-    delete reinterpret_cast<BSPathingRequest*>(value4);
+    delete reinterpret_cast<BSPathingRequest*>(oldPathRequest);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
 }
@@ -1606,10 +1606,10 @@ void* BGSProcedureDialogueActivateExecState_scalar_deleting_dtor(BGSProcedureDia
     BGSTopicSubtypeUnion_dtor(apArg1->TopicSelection);
     if (apArg1->spPathRequest != 0)
     {
-        BSPathingRequest* value3 = apArg1->spPathRequest;
+        BSPathingRequest* pathRequest = apArg1->spPathRequest;
         if (_InterlockedDecrement((long*)&apArg1->spPathRequest->uiRefCount) == 0)
         {
-            value3->vf0(1);
+            pathRequest->vf0(1);
         }
     }
     apArg1->m0 = IProcedureTreeExecState_vftable;

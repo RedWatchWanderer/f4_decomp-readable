@@ -509,9 +509,9 @@ void TESRegionList_GetDerivedData_NiPoint2(unsigned __int64 auiArg0, unsigned in
 {
 	TESRegionPoint testpt;
 	TESRegionPoint_ctor(&testpt);
-	float v1 = arPoint.y;
+	float pointY = arPoint.y;
 	testpt.Point_x = arPoint.x;
-	testpt.Point_y = v1;
+	testpt.Point_y = pointY;
 	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, (unsigned int)aeFind, &testpt, apWorldSpace);
 }
 }   // namespace ns_TESRegionList_GetDerivedData_NiPoint2
@@ -534,9 +534,9 @@ void TESRegionList_GetDerivedData_NiPoint3(unsigned __int64 auiArg0, unsigned in
 {
 	TESRegionPoint testpt;
 	TESRegionPoint_ctor(&testpt);
-	float v1 = arPoint.y;
+	float pointY = arPoint.y;
 	testpt.Point_x = arPoint.x;
-	testpt.Point_y = v1;
+	testpt.Point_y = pointY;
 	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, (unsigned int)aeFind, &testpt, apWorldSpace);
 }
 }   // namespace ns_TESRegionList_GetDerivedData_NiPoint3

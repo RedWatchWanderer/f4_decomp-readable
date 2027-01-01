@@ -136,7 +136,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(__i
 __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
 {
     __int64 v1006;
-    __int64 v1007;
+    __int64 debrisNodesTable;
     __int64 v1008;
     unsigned int v1009;
     __int64 v1010;
@@ -145,7 +145,7 @@ __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
     __int64 v1026;
     __int64 v1027;
     __int64 v1041;
-    __int64 v1056;
+    __int64 oldDebrisNodesTable;
     __int64 v1058;
     __int64 v1105;
     __int64 t11;
@@ -154,12 +154,12 @@ __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
     v1006 = (__int64)((__int64)(self));
     *(__int64*)((char*)((__int64)(self))) = (__int64)(NVFlex_DebrisRenderer_vftable_global);
     if ((unsigned char)(*(unsigned char*)bNVFlexInstanceDebris_uValue_str) == (unsigned char)0) {
-        v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 56));
+        debrisNodesTable = (__int64)(*(__int64*)((char*)((__int64)(self)) + 56));
         v1008 = (unsigned int)((unsigned int)0);
-        if (v1007 != (__int64)0) {
+        if (debrisNodesTable != (__int64)0) {
             v1009 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 28));
             if (v1009 != (unsigned int)0) {
-                v1010 = (__int64)(v1007 + (__int64)8);
+                v1010 = (__int64)(debrisNodesTable + (__int64)8);
                 do {
                     v1009 = (unsigned int)(v1009 - (unsigned int)1);
                     if ((__int64)*(__int64*)((char*)(v1010) + 8) != v1008) {
@@ -185,12 +185,12 @@ __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
                     v1010 = (__int64)(v1010 + (__int64)24);
                 } while (v1009 != (unsigned int)0);
             }
-            v1056 = (__int64)(*(__int64*)((char*)(v1006) + 56));
+            oldDebrisNodesTable = (__int64)(*(__int64*)((char*)(v1006) + 56));
             if ((int)(*(int*)MemoryManager_Instance_uiinitFence_global) != (int)2) {
                 v1058 = (__int64)((__int64)MemoryManager_Instance_uiinitFence_global);
                 MemoryManager_UpdateInitState((__int64)(MemoryManager_Instance_cbuffer_global), (__int64)(v1058));
             }
-            MemoryManager_Deallocate((__int64)(MemoryManager_Instance_cbuffer_global), (__int64)(v1056), (int)((int)(0)));
+            MemoryManager_Deallocate((__int64)(MemoryManager_Instance_cbuffer_global), (__int64)(oldDebrisNodesTable), (int)((int)(0)));
             *(int*)((char*)(v1006) + 28) = (int)((unsigned int)(v1008));
             *(__int64*)((char*)(v1006) + 56) = (__int64)(v1008);
         } else {
@@ -279,10 +279,10 @@ void TaskQueueInterface_QueueNodeDetach(unsigned __int64, unsigned __int64);
 
 void DebrisRenderer_lambda_3633d308_operator_call(void*, void*, Arg2* debrisNode)
 {
-	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
-	if (v0)
+	unsigned __int64 multiCellVisibilityData = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
+	if (multiCellVisibilityData)
 	{
-	BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(v0, debrisNode->m_pObject);
+	BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(multiCellVisibilityData, debrisNode->m_pObject);
 	}
 	TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, debrisNode->m_pObject);
 }
@@ -304,10 +304,10 @@ void TaskQueueInterface_QueueNodeDetach(unsigned __int64, unsigned __int64);
 
 void DebrisRenderer_lambda_3633d308_helper_func_cdecl(void*, Arg1* debrisNode)
 {
-	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
-	if (v0)
+	unsigned __int64 multiCellVisibilityData = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
+	if (multiCellVisibilityData)
 	{
-	BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(v0, debrisNode->m_pObject);
+	BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(multiCellVisibilityData, debrisNode->m_pObject);
 	}
 	TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, debrisNode->m_pObject);
 }
@@ -610,7 +610,7 @@ inline uint32_t decref_21(int64_t * v1, int64_t * v2)
 void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFunctor,char abFreeMemory)
 {
     int64_t *v2;
-    uint8_t *v3;
+    uint8_t *oldTable;
     int64_t *v4;
     unsigned int uisize;
 
@@ -635,11 +635,11 @@ void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFuncto
             } while (uisize != 0);
         }
         if (abFreeMemory != '\0') {
-            v3 = *(uint8_t **)(self + 0x20);
+            oldTable = *(uint8_t **)(self + 0x20);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
+            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(oldTable), false);
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }

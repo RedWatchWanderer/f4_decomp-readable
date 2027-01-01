@@ -3801,17 +3801,17 @@ struct Iterator { BSFixedString* pCurrPos; Page* pCurrPage; };   // the members 
 
 Iterator* BSTObjectArena_Iterator_operator_inc_BSFixedString_32(Iterator* self)
 {
-    Page* value1 = self->pCurrPage;
+    Page* oldCurrPage = self->pCurrPage;
     self->pCurrPos = reinterpret_cast<BSFixedString*>(reinterpret_cast<uint64_t>(self->pCurrPos) + 8);
-    if (reinterpret_cast<uint64_t>(self->pCurrPos) < (reinterpret_cast<uint64_t>(value1) + 0x100)) {
+    if (reinterpret_cast<uint64_t>(self->pCurrPos) < (reinterpret_cast<uint64_t>(oldCurrPage) + 0x100)) {
         return self;
     }
-    Page* value4 = value1->pNext;
-    self->pCurrPage = value4;
-    if (value4 == 0) {
+    Page* next = oldCurrPage->pNext;
+    self->pCurrPage = next;
+    if (next == 0) {
         return self;
     }
-    self->pCurrPos = reinterpret_cast<BSFixedString*>(value4);
+    self->pCurrPos = reinterpret_cast<BSFixedString*>(next);
     return self;
 }
 }   // namespace ns_BSTObjectArena_Iterator_operator_inc_BSFixedString_32
@@ -4630,8 +4630,8 @@ uint64_t BSScrapArrayAllocator::QBuffer() const
 // @f4 0x140036320  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:85
 bool RaceSubGraphData_QInUse(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1f8);
-    return value1 > static_cast<uint8_t>(0);
+    const uint8_t useCount = *reinterpret_cast<const uint8_t*>(self + 0x1f8);
+    return useCount > static_cast<uint8_t>(0);
 }
 
 // @f4 0x140036330  bscore/bstsingleton.h:81

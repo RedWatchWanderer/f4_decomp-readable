@@ -160,9 +160,9 @@ void BGSInventoryList_SetCachedWeightDirty(uint64_t self)
 {
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x74);
     if (!(value61 != hPlayer)) {
-        const float value111 = *reinterpret_cast<const float*>(self + 0x70);
-        if (!(value111 == -1.0f)) {
-            BGSInventoryList_fPreviousPlayerInventoryWeight = value111;
+        const float cachedWeight = *reinterpret_cast<const float*>(self + 0x70);
+        if (!(cachedWeight == -1.0f)) {
+            BGSInventoryList_fPreviousPlayerInventoryWeight = cachedWeight;
         }
     }
     *reinterpret_cast<uint32_t*>(self + 0x70) = 0xbf800000u;

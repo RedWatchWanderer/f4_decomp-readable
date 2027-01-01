@@ -409,9 +409,9 @@ public:
 
 bool ObjectListItem_IsValidTarget(uint64_t self, uint64_t arTargContext, layout::TESObjectREFR* apRef)
 {
-    TESBoundObject* value2 = apRef->data.pObjectReference;
+    TESBoundObject* objectReference = apRef->data.pObjectReference;
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(self)->GetObjectA();
-    return reinterpret_cast<uint64_t>(value2) == callResult1;
+    return reinterpret_cast<uint64_t>(objectReference) == callResult1;
 }
 
 // @f4 0x1406ae8a0  shared/ai/BGSPackageDataObjectList.cpp:267

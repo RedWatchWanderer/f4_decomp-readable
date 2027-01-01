@@ -2043,18 +2043,18 @@ extern void BSGeometrySegmentFlagData_ApplyTo(uint64_t, uint64_t);
 
 uint64_t VatsEffectControl_lambda_b31e7909_operator_call(lambda_b31e7909* self,GeometrySegmentState* arSegmentState)
 {
-  BSGeometrySegmentData* value1;
+  BSGeometrySegmentData* geometrySegment;
   int value2;
 
   if (static_cast<char>(self->arTarget->bPartiallyLit) != '\0') {
     BSGeometrySegmentFlagData_ApplyTo((uint64_t)(&arSegmentState->SavedSegmentState), (uint64_t)(arSegmentState->spGeometrySegment.m_pObject));
   }
-  value1 = arSegmentState->spGeometrySegment.m_pObject;
-  if ((static_cast<char>(value1->bIgnoreSegments) != '\0') && (value1->uiTotalNumPrimitives > 0)) {
+  geometrySegment = arSegmentState->spGeometrySegment.m_pObject;
+  if ((static_cast<char>(geometrySegment->bIgnoreSegments) != '\0') && (geometrySegment->uiTotalNumPrimitives > 0)) {
     value2 = 1;
   }
   else {
-    value2 = value1->uiNumDraws;
+    value2 = geometrySegment->uiNumDraws;
   }
   *(int *)self->uidrawCount = *(int *)self->uidrawCount + value2;
   return BSContainer::Continue;
@@ -2541,13 +2541,13 @@ unsigned int Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int(layout::BSTArr
 
 {
 
-  uint32_t value1;
+  uint32_t result;
 
   uint32_t index;
 
   int64_t index2;
 
-  value1 = 0xffffffff;
+  result = 0xffffffff;
 
   index = 0;
 
@@ -2557,15 +2557,15 @@ unsigned int Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int(layout::BSTArr
 
     do {
 
-      if (value1 != 0xffffffff) {
+      if (result != 0xffffffff) {
 
-        return value1;
+        return result;
 
       }
 
       if (*(int *)(index2 + reinterpret_cast<int64_t>(arArray->pBuffer)) == *arValue) {
 
-        value1 = index;
+        result = index;
 
       }
 
@@ -2577,7 +2577,7 @@ unsigned int Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int(layout::BSTArr
 
   }
 
-  return value1;
+  return result;
 
 }
 
@@ -3703,12 +3703,12 @@ void BSTArray_dtor_GeometrySegmentState(BSTArray_VatsEffectTarget_GeometrySegmen
                 BSTScatterTableBase_dtor_uint_BSFixedString(cur3);
                 if (cur2->spGeometrySegment != 0)
                 {
-                    NiRefObject* __restrict value9 = cur2->spGeometrySegment;
+                    NiRefObject* __restrict oldGeometrySegment = cur2->spGeometrySegment;
                     long count0;
                     count0 = _InterlockedDecrement((long*)&cur2->spGeometrySegment->m_uiRefCount);
                     if (!count0)
                     {
-                        value9->DeleteThis();
+                        oldGeometrySegment->DeleteThis();
                     }
                 }
                 cur2 = (VatsEffectTarget_GeometrySegmentState*)((uint8_t*)cur2 + 0x40);
@@ -3977,15 +3977,15 @@ uint64_t VatsEffectTarget_GeometrySegmentState_dtor(uint64_t self)
 {
     BSFixedString_dtor((self + 0x38));
     const uint64_t callResult2 = BSTScatterTableBase_dtor_uint_BSFixedString(self + 0x10);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-    if (value3 == 0) {
+    const uint64_t oldGeometrySegment = *reinterpret_cast<const uint64_t*>(self);
+    if (oldGeometrySegment == 0) {
         return callResult2;
     }
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldGeometrySegment + 0x8)->fetch_sub(1) - 1);
     if (atomicValue4 != 0) {
         return callResult2;
     }
-    return reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
+    return reinterpret_cast<NiRefObject*>(oldGeometrySegment)->DeleteThis();
 }
 }   // namespace ns_VatsEffectTarget_GeometrySegmentState_dtor
 
@@ -4175,10 +4175,10 @@ void* VatsEffectTarget_GeometrySegmentState_scalar_deleting_dtor(GeometrySegment
     BSTScatterTableBase_dtor_uint_BSFixedString(&apArg1->m10);
     if (apArg1->spGeometrySegment != 0)
     {
-        BSGeometrySegmentData* value3 = apArg1->spGeometrySegment;
+        BSGeometrySegmentData* oldGeometrySegment = apArg1->spGeometrySegment;
         if (_InterlockedDecrement((long*)&apArg1->spGeometrySegment->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldGeometrySegment->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

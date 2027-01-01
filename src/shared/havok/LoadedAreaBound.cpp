@@ -1002,9 +1002,9 @@ unsigned char LoadedAreaBound_lambda_87f288ee_operator_call(Object* apThis, unsi
 {
 	if (boundObject)
 	{
-	unsigned int v0 = apThis->arBoundId;
+	unsigned int boundId = apThis->arBoundId;
 	hknpBody* accessBody = bhkNPCollisionObject_AccessBody(boundObject);
-	if (accessBody->m_id == v0)
+	if (accessBody->m_id == boundId)
 	{
 	return 1;
 	}
@@ -1935,8 +1935,8 @@ struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the
 
 uint64_t BSTScatterTableKernel_HashToEntry_hknpBodyId(BSTScatterTableKernel* self, uint64_t apTable, uint64_t auiHashValue)
 {
-    const uint32_t value1 = self->uiSize;
-    return (((static_cast<uint64_t>((value1 - 1)) & static_cast<uint64_t>(static_cast<uint32_t>(auiHashValue))) << 4) + apTable);
+    const uint32_t size = self->uiSize;
+    return (((static_cast<uint64_t>((size - 1)) & static_cast<uint64_t>(static_cast<uint32_t>(auiHashValue))) << 4) + apTable);
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_hknpBodyId
 

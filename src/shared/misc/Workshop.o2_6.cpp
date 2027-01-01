@@ -33,9 +33,9 @@ bool Workshop_GetSelectedItemHasVariants()
 {
     uint32_t uicolumn;
     bool bretVal;
-    const uint16_t value41 = Workshop_uiCurrentRow;
+    const uint16_t currentRow = Workshop_uiCurrentRow;
     uicolumn = 0;
-    layout::Workshop_WorkshopMenuNode* pnode = Workshop_GetSelectedWorkshopMenuNode(static_cast<uint32_t>(value41), reinterpret_cast<uintptr_t>(&uicolumn));
+    layout::Workshop_WorkshopMenuNode* pnode = Workshop_GetSelectedWorkshopMenuNode(static_cast<uint32_t>(currentRow), reinterpret_cast<uintptr_t>(&uicolumn));
     if (!(pnode == 0)) {
         if (!(pnode->pRecipe == 0)) {
             if (!(pnode->pRecipe->pCreatedItem->cFormType != 0x5e)) {

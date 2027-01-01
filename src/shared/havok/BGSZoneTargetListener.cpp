@@ -603,24 +603,24 @@ ZoneEntry* BGSZoneTargetListener::RemoveTargetFromZone(int aZoneBodyId, layout::
 // @f4 0x14062fff0  shared/havok/BGSZoneTargetListener.cpp:212
 uint8_t * BGSZoneTargetListener_AddZone(uint8_t *self,uint32_t *ahZone,int aBodyId)
 {
-    uint8_t *v1;
+    uint8_t *result;
     uint32_t home_8;
 
-    v1 = *(uint8_t * *)&((fields::BGSZoneTargetListener *)self)->pZones;
-    if (v1 != (uint8_t *)0x0) {
+    result = *(uint8_t * *)&((fields::BGSZoneTargetListener *)self)->pZones;
+    if (result != (uint8_t *)0x0) {
         do {
-            if (*(int *)(v1 + 0x18) == aBodyId) break;
-            v1 = *(uint8_t **)(v1 + 0x10);
-        } while (v1 > 0);
-        if (v1 != (uint8_t *)0x0) {
-            return v1;
+            if (*(int *)(result + 0x18) == aBodyId) break;
+            result = *(uint8_t **)(result + 0x10);
+        } while (result > 0);
+        if (result != (uint8_t *)0x0) {
+            return result;
         }
     }
     home_8 = *ahZone;
-    v1 = (uint8_t *)(*(uint64_t (**)(uint8_t *, uint32_t *))(*(int64_t *)self + 8))(self,&home_8);
-    *(uint64_t *)(v1 + 0x10) = *(uint64_t *)&((fields::BGSZoneTargetListener *)self)->pZones;
-    *(uint8_t * *)&((fields::BGSZoneTargetListener *)self)->pZones = v1;
-    return v1;
+    result = (uint8_t *)(*(uint64_t (**)(uint8_t *, uint32_t *))(*(int64_t *)self + 8))(self,&home_8);
+    *(uint64_t *)(result + 0x10) = *(uint64_t *)&((fields::BGSZoneTargetListener *)self)->pZones;
+    *(uint8_t * *)&((fields::BGSZoneTargetListener *)self)->pZones = result;
+    return result;
 }
 
 // @f4 0x140630040  shared/havok/BGSZoneTargetListener.cpp:302
@@ -1139,12 +1139,12 @@ void* ZoneEntry_scalar_deleting_dtor(ZoneEntry* apArg1, int apArg2)
     {
         void* value = apArg1->pTargets;
         TargetEntry* cur = (TargetEntry*)value;
-        void* value3;
+        void* curNext;
         do
         {
-            value3 = cur->pNext;
+            curNext = cur->pNext;
             cur->vf0(1);
-            cur = (TargetEntry*)value3;
+            cur = (TargetEntry*)curNext;
         } while (cur != 0);
     }
     apArg1->m0 = bhkTTNode_vftable;

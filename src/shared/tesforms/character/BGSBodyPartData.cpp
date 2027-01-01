@@ -459,8 +459,8 @@ uint64_t BGSBodyPart_InitItem(uint64_t, uint64_t);
 
 void BGSBodyPartData_InitItemImpl(uint64_t self)
 {
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if ((static_cast<uint8_t>((value61 >> 3)) & 1) != 0) {
+    const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    if ((static_cast<uint8_t>((formFlags >> 3)) & 1) != 0) {
         return;
     } else {
         uint64_t loopValue1 = self + 0x58;

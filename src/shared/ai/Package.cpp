@@ -425,8 +425,8 @@ void TESForm_dtor(TESPackage*);
 void TESPackage_dtor(TESPackage* apThis)
 {
 	apThis->pVtable = TESPackage_vftable;
-	TESDataHandler* v0;
-	v0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+	TESDataHandler* dataHandler;
+	dataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 	if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData)
 	{
 	++apThis->uiRefCount;
@@ -435,9 +435,9 @@ void TESPackage_dtor(TESPackage* apThis)
 	ProcessLists_NullOutActorsPackage(BSTSingletonSDMBase_pinstanceS_ProcessLists, apThis);
 	}
 	--apThis->uiRefCount;
-	v0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+	dataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 	}
-	unsigned char u142 = TESDataHandler_IsFormIDCreated(v0, apThis->iFormID);
+	unsigned char u142 = TESDataHandler_IsFormIDCreated(dataHandler, apThis->iFormID);
 	if ((unsigned char)u142)
 	{
 	apThis->PackData_iPackFlags = apThis->PackData_iPackFlags & 0xfffff7ff;

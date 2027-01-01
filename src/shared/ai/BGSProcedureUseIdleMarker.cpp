@@ -555,19 +555,19 @@ uint64_t BGSProcedureUseIdleMarkerExecState_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSProcedureUseIdleMarkerExecState_vftable_BGSTypedItem);
     *reinterpret_cast<uint64_t*>((self + 8)) = reinterpret_cast<uintptr_t>(BGSProcedureUseIdleMarkerExecState_vftable_BSTEventSink);
     TESObjectREFR_Events_UnregisterForPickNewIdleEvent((self + 8));
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (value4 == 0) {
+    const uint64_t oldPathRequest = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    if (oldPathRequest == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESPickNewIdleEvent_vftable);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
         return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     }
-    const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldPathRequest + 0x8)->fetch_sub(1) - 1);
     if (atomicValue5 != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESPickNewIdleEvent_vftable);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
         return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     }
-    delete reinterpret_cast<PathingRequest*>(value4);
+    delete reinterpret_cast<PathingRequest*>(oldPathRequest);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESPickNewIdleEvent_vftable);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
@@ -2212,10 +2212,10 @@ void* BGSProcedureUseIdleMarkerExecState_scalar_deleting_dtor(BGSProcedureUseIdl
     TESObjectREFR_Events_UnregisterForPickNewIdleEvent(sub, apArg2);
     if (apArg1->spPathRequest != 0)
     {
-        PathingRequest* value3 = apArg1->spPathRequest;
+        PathingRequest* pathRequest = apArg1->spPathRequest;
         if (_InterlockedDecrement((long*)&apArg1->spPathRequest->uiRefCount) == 0)
         {
-            value3->vf0(1);
+            pathRequest->vf0(1);
         }
     }
     apArg1->m8 = BSTEventSink_TESPickNewIdleEvent_vftable;

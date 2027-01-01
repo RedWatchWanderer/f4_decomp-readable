@@ -696,7 +696,7 @@ void NiStream_ReadLinkID(__int64);
 int NiStream_ReadMultipleLinkIDs(layout::NiStream* self)
 {
     struct { __int64 q[2]; } lframe;
-    layout::NiBinaryStream* v1003;
+    layout::NiBinaryStream* istr;
     __int64 v1005;
     __int64 v1006;
     __int64 v1013;
@@ -713,11 +713,11 @@ int NiStream_ReadMultipleLinkIDs(layout::NiStream* self)
     unsigned int v1049;
     unsigned int ui;
     __int64 t9;
-    v1003 = reinterpret_cast<layout::NiBinaryStream*>(self->m_pkIstr);
+    istr = reinterpret_cast<layout::NiBinaryStream*>(self->m_pkIstr);
     v1005 = (__int64)((__int64)&uiNum);
-    v1006 = (__int64)(*(__int64*)((char*)(v1003)));
-    v1013 = (__int64)((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1006) + 40)))((__int64)(v1003), (__int64)(v1005), (int)((int)(4)));
-    v1003->m_uiAbsoluteCurrentPos += v1013;
+    v1006 = (__int64)(*(__int64*)((char*)(istr)));
+    v1013 = (__int64)((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1006) + 40)))((__int64)(istr), (__int64)(v1005), (int)((int)(4)));
+    istr->m_uiAbsoluteCurrentPos += v1013;
     v1027 = (__int64)((__int64)&lframe);
     v1028 = (__int64)((__int64)(*(__int64*)pLinkIDBlocksAS));
     v1029 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);

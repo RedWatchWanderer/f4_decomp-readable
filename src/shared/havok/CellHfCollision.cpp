@@ -445,19 +445,19 @@ uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(uint64_t pcolObj)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(pcolObj + 0x10);
     if (!(value61 == 0)) {
-        const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
-        if (!(value151 == 0)) {
+        const uint64_t oldCollisionObject = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
+        if (!(oldCollisionObject == 0)) {
             *reinterpret_cast<uint64_t*>(value61 + 0x100) = 0;
-            const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value151 + 0x8)->fetch_sub(1) - 1);
+            const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldCollisionObject + 0x8)->fetch_sub(1) - 1);
             if (!(atomicValue381 != 0)) {
-                reinterpret_cast<NiRefObject*>(value151)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldCollisionObject)->DeleteThis();
             }
         }
-        const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
-        if (!(value501 == 0)) {
-            const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value501 + 0x10);
+        const uint64_t collisionObject = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
+        if (!(collisionObject == 0)) {
+            const uint64_t value621 = *reinterpret_cast<const uint64_t*>(collisionObject + 0x10);
             if (!(value621 == value61)) {
-                reinterpret_cast<NiCollisionObject*>(value501)->SetSceneGraphObject(value61);
+                reinterpret_cast<NiCollisionObject*>(collisionObject)->SetSceneGraphObject(value61);
             }
         }
     }

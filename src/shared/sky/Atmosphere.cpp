@@ -282,34 +282,34 @@ void Atmosphere_dtor(Atmosphere* apThis)
     }
     if (apThis->spSkyQuad_m_pObject != 0)
     {
-        NiRefObject* value9 = apThis->spSkyQuad_m_pObject;
+        NiRefObject* oldSkyQuad = apThis->spSkyQuad_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSkyQuad_m_pObject->m_uiRefCount) == 0)
         {
-            value9->DeleteThis();
+            oldSkyQuad->DeleteThis();
         }
     }
     if (apThis->spSkyQuadNode_m_pObject != 0)
     {
-        NiNode* value11 = apThis->spSkyQuadNode_m_pObject;
+        NiNode* oldSkyQuadNode = apThis->spSkyQuadNode_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSkyQuadNode_m_pObject->m_uiRefCount) == 0)
         {
-            value11->DeleteThis();
+            oldSkyQuadNode->DeleteThis();
         }
     }
     if (apThis->spFog_m_pObject != 0)
     {
-        BSFogProperty* value13 = apThis->spFog_m_pObject;
+        BSFogProperty* oldFog = apThis->spFog_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spFog_m_pObject->m_uiRefCount) == 0)
         {
-            value13->DeleteThis();
+            oldFog->DeleteThis();
         }
     }
     if (apThis->spAtmosphere_m_pObject != 0)
     {
-        BSTriShape* value15 = apThis->spAtmosphere_m_pObject;
+        BSTriShape* oldAtmosphere = apThis->spAtmosphere_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spAtmosphere_m_pObject->m_uiRefCount) == 0)
         {
-            value15->DeleteThis();
+            oldAtmosphere->DeleteThis();
         }
     }
     SkyObject_dtor(apThis);

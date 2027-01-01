@@ -2384,8 +2384,8 @@ uint32_t GetKeyForNavMeshInfo(BSNavmeshInfo* apNavMeshInfo)
     if (pcell != 0) {
         return pcell->iFormID;
     }
-    const uint64_t value3 = reinterpret_cast<uint64_t>(apNavMeshInfo->spCell.pPtr);
-    return *reinterpret_cast<const uint32_t*>(value3 + 0x14);
+    const uint64_t cell = reinterpret_cast<uint64_t>(apNavMeshInfo->spCell.pPtr);
+    return *reinterpret_cast<const uint32_t*>(cell + 0x14);
 }
 }   // namespace ns_GetKeyForNavMeshInfo
 

@@ -1449,12 +1449,12 @@ uint64_t TESForm_InitItem(uint64_t);
 
 uint32_t CallInitItem(const ConstructFormData* arFormData)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arFormData->pForm);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
-    if ((static_cast<uint8_t>((value2 >> 3)) & 1) != 0) {
+    const uint64_t form = reinterpret_cast<uint64_t>(arFormData->pForm);
+    const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(form + 0x10);
+    if ((static_cast<uint8_t>((formFlags >> 3)) & 1) != 0) {
         return BSContainer::Continue;
     }
-    TESForm_InitItem(value1);
+    TESForm_InitItem(form);
     return BSContainer::Continue;
 }
 }   // namespace ns_CallInitItem

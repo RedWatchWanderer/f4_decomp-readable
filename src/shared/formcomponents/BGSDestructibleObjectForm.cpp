@@ -55,11 +55,11 @@ public:
 
 uint64_t DestructibleObjectStage_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (value1 == 0) {
+    const uint64_t oldReplacementModel = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    if (oldReplacementModel == 0) {
         return BSFixedString_dtor(self + 0x28);
     }
-    delete reinterpret_cast<BGSModelMaterialSwap*>(value1);
+    delete reinterpret_cast<BGSModelMaterialSwap*>(oldReplacementModel);
     return BSFixedString_dtor(self + 0x28);
 }
 }   // namespace ns_DestructibleObjectStage_dtor
@@ -1487,11 +1487,11 @@ void BGSDestructibleObjectForm::PreloadReplacementModels(TESBoundObject* apObjec
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x60, 0, 0);
-            Object3* value5 = (Object3*)result3;
-            if (result3 != 0)
+            void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x60, 0, 0);
+            Object3* value5 = (Object3*)memory;
+            if (memory != 0)
             {
-                value5 = (Object3*)(QueuedFile_ctor(result3, 0 + 5, 0, 1));
+                value5 = (Object3*)(QueuedFile_ctor(memory, 0 + 5, 0, 1));
             }
             if ((void*)pData->spPreloadedReplacementModels != value5)
             {
@@ -1500,10 +1500,10 @@ void BGSDestructibleObjectForm::PreloadReplacementModels(TESBoundObject* apObjec
                 if (value5 != 0)
                 {
                     void* pData2 = pData;
-                    void* value7 = pData->spPreloadedReplacementModels;
+                    void* preloadedReplacementModels = pData->spPreloadedReplacementModels;
                     _InterlockedIncrement((long*)&value5->m30);
                     value8 = (DestructibleObjectData*)pData2;
-                    value9 = (QueuedFile*)value7;
+                    value9 = (QueuedFile*)preloadedReplacementModels;
                 }
                 value8->spPreloadedReplacementModels = (QueuedFile*)value5;
                 if (value9 != 0)

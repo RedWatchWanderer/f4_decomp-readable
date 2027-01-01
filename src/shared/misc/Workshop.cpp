@@ -232,15 +232,15 @@ int Workshop_lambda_e4fa9703_operator_call(Object* apArg1, void* arhItem)
             tmp2 = apArg1->aLevel->m0 + 1;
             if (WorkshopStackedItemParentObject_pForm != 0)
             {
-                void* value6 = value2->spExtraList;
+                void* extraList = value2->spExtraList;
                 tmp3.arFunc = apArg1->arFunc;
                 tmp3.aLevel = &tmp2;
-                ExtraDataList_ForEachLinkedRefChild_lambda_e4fa9703(value6, &tmp3, WorkshopStackedItemParentObject_pForm);
+                ExtraDataList_ForEachLinkedRefChild_lambda_e4fa9703(extraList, &tmp3, WorkshopStackedItemParentObject_pForm);
             }
         }
         NiRefObject* sub = (NiRefObject*)&value2->m20;
-        long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result5 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -781,15 +781,15 @@ int Workshop_lambda_2babbac5_operator_call(Object* apArg1, void* arhItem)
             tmp2 = apArg1->aLevel->m0 + 1;
             if (WorkshopStackedItemParentObject_pForm != 0)
             {
-                void* value6 = value2->spExtraList;
+                void* extraList = value2->spExtraList;
                 tmp3.arFunc = apArg1->arFunc;
                 tmp3.aLevel = &tmp2;
-                ExtraDataList_ForEachLinkedRefChild_lambda_2babbac5(value6, &tmp3, WorkshopStackedItemParentObject_pForm);
+                ExtraDataList_ForEachLinkedRefChild_lambda_2babbac5(extraList, &tmp3, WorkshopStackedItemParentObject_pForm);
             }
         }
         NiRefObject* sub = (NiRefObject*)&value2->m20;
-        long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result5 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -878,10 +878,10 @@ uint64_t Workshop_AggregateItemAndCount_TESForm(BSScrapArray*, uint64_t, uint32_
 
 uint32_t Workshop_lambda_df16a1f2_operator_call(lambda_df16a1f2* self, uint64_t apComponent, uint64_t aCount)
 {
-    BSScrapArray* value2 = self->fullCountsA;
+    BSScrapArray* fullCounts = self->fullCountsA;
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self->aUseCount);
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self->aUseCount);
-    Workshop_AggregateItemAndCount_TESForm(value2, apComponent, (value3 > static_cast<uint32_t>(aCount)) ? value4 : static_cast<uint32_t>(aCount));
+    Workshop_AggregateItemAndCount_TESForm(fullCounts, apComponent, (value3 > static_cast<uint32_t>(aCount)) ? value4 : static_cast<uint32_t>(aCount));
     return BSContainer::Continue;
 }
 }   // namespace ns_Workshop_lambda_df16a1f2_operator_call
@@ -16052,8 +16052,8 @@ public:
 unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_Workshop(hknpClosestPointsQuery* query, hknpShapeQueryInfo* queryShapeInfo, unsigned __int64 targetShape, hknpQueryFilterData* targetShapeFilterData, Arg4* targetShapeInfo, unsigned char queryAndTargetSwapped)
 {
 	Localm78 shapeFilterInputB;
-	hknpCollisionFilter* v0 = query->m_filter;
-	if (v0)
+	hknpCollisionFilter* filter = query->m_filter;
+	if (filter)
 	{
 	shapeFilterInputB.u38 = (unsigned short)query->m_filterData_m_materialId;
 	shapeFilterInputB.u3c = query->m_filterData_m_collisionFilterInfo;
@@ -16071,7 +16071,7 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_Workshop(hknpClosestPo
 	shapeFilterInputB.u20 = targetShapeInfo->m_parentShape;
 	shapeFilterInputB.u28 = targetShapeInfo->m_shapeKeyPath_m_key;
 	shapeFilterInputB.u30 = targetShape;
-	unsigned char r0 = v0->isCollisionEnabled(4, !(unsigned char)queryAndTargetSwapped, &shapeFilterInputB.u38, &shapeFilterInputB);
+	unsigned char r0 = filter->isCollisionEnabled(4, !(unsigned char)queryAndTargetSwapped, &shapeFilterInputB.u38, &shapeFilterInputB);
 	if (!(unsigned char)r0)
 	{
 	return (unsigned char)r0;

@@ -168,7 +168,7 @@ void NiPSysAirFieldModifier_SaveBinary(int64_t self,int64_t kStream)
 
 {
 
-  int64_t *value1;
+  int64_t *ostr;
 
   int64_t value2;
 
@@ -178,47 +178,47 @@ void NiPSysAirFieldModifier_SaveBinary(int64_t self,int64_t kStream)
 
   NiPoint3_SaveBinary((uint64_t)(self + 0x60),(uint64_t)(kStream));
 
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  ostr = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x78), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(self + 0x78), (uint64_t)(4));
 
-  value1[1] = value1[1] + value2;
+  ostr[1] = ostr[1] + value2;
 
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  ostr = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x7c), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(self + 0x7c), (uint64_t)(4));
 
-  value1[1] = value1[1] + value2;
+  ostr[1] = ostr[1] + value2;
 
   kBool[0] = *(uint8_t *)&((fields::NiPSysAirFieldModifier *)self)->m_bInheritRotation;
 
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  ostr = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
+  value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
 
-  value1[1] = value1[1] + value2;
+  ostr[1] = ostr[1] + value2;
 
   kBool[0] = *(uint8_t *)&((fields::NiPSysAirFieldModifier *)self)->m_bComponentOnly;
 
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  ostr = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
+  value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
 
-  value1[1] = value1[1] + value2;
+  ostr[1] = ostr[1] + value2;
 
   kBool[0] = *(uint8_t *)&((fields::NiPSysAirFieldModifier *)self)->m_bEnableSpread;
 
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  ostr = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
+  value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
 
-  value1[1] = value1[1] + value2;
+  ostr[1] = ostr[1] + value2;
 
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  ostr = *(int64_t **)(kStream + 0x3a0);
 
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x84), (uint64_t)(4));
+  value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(self + 0x84), (uint64_t)(4));
 
-  value1[1] = value1[1] + value2;
+  ostr[1] = ostr[1] + value2;
 
   return;
 

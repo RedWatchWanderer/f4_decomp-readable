@@ -154,13 +154,13 @@ void* BSPathingLocation_Write(void*, void*);
 void PathingRequestClosestGoal_Write(PathingRequestClosestGoal* apArg1, BSPathingStreamWrite* arStream)
 {
     PathingRequest_Write(apArg1, arStream);
-    int value2 = apArg1->Goals_iSize;
+    int goalsSize = apArg1->Goals_iSize;
     arStream->DoWrite(apArg1->Goals_iSize);
-    unsigned __int64 value7 = value2;
-    if (value2 != 0)
+    unsigned __int64 value7 = goalsSize;
+    if (goalsSize != 0)
     {
         __int64 cur = 0;
-        unsigned __int64 cur2 = (unsigned int)value2;
+        unsigned __int64 cur2 = (unsigned int)goalsSize;
         do
         {
             BSPathingLocation_Write((uint8_t*)apArg1->Goals_pBuffer + cur, arStream);
@@ -1089,7 +1089,7 @@ void BSPathingSolution_dtor(uint8_t *);
 
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *aspRequest, uint8_t *aspRetSolution)
 {
-    int64_t *v2;
+    int64_t *request;
     uint64_t *v3;
     uint8_t *this_00;
     int v4;
@@ -1097,13 +1097,13 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
     int v6;
     uint64_t *spreq;
 
-    v2 = (int64_t *)*aspRequest;
-    if (v2 != (int64_t *)0x0) {
+    request = (int64_t *)*aspRequest;
+    if (request != (int64_t *)0x0) {
         if (icrc_PathingRequestClosestGoal == 0) {
             BSCRC32::GenerateCRC(*(unsigned int *)((uint32_t *)&icrc_PathingRequestClosestGoal), (char const *__restrict)("PathingRequestClosestGoal"), (BSCRC32::ForceCaseMode)(0), 0);
         }
         v4 = icrc_PathingRequestClosestGoal;
-        v6 = (int)((*(vfunc_t *)(*(vfunc_t **)(*v2 + 8)))(v2));
+        v6 = (int)((*(vfunc_t *)(*(vfunc_t **)(*request + 8)))(request));
         if (v6 == v4) {
             v3 = (uint64_t *)*aspRequest;
             spreq = v3;

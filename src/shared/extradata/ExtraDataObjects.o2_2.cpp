@@ -889,13 +889,13 @@ unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreloa
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             value4 = value2;
         }
-        void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x3d0, 0x10, 1);
+        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x3d0, 0x10, 1);
         Object3* value8 = 0;
-        if (result3 != 0)
+        if (memory != 0)
         {
             unsigned char result4;
             result4 = Actor_DoesFly(value4);
-            Object3* result5 = (Object3*)(BShkbAnimationGraph_ctor(result3, value4, (0 == result4)));
+            Object3* result5 = (Object3*)(BShkbAnimationGraph_ctor(memory, value4, (0 == result4)));
             value8 = result5;
         }
         Object5* value15 = (Object5*)value4;
@@ -905,17 +905,17 @@ unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreloa
             BShkbAnimationGraph* value11 = aspAnimGraph->pPtr;
             if (value8 != 0)
             {
-                void* value9 = aspAnimGraph->pPtr;
+                void* animGraph = aspAnimGraph->pPtr;
                 _InterlockedIncrement((long*)&value8->m8);
                 value10 = tmp;
-                value11 = (BShkbAnimationGraph*)value9;
+                value11 = (BShkbAnimationGraph*)animGraph;
             }
             void* value14 = value10;
             aspAnimGraph->pPtr = (BShkbAnimationGraph*)value8;
             if (value11)
             {
-                long result6 = _InterlockedExchangeAdd((long*)&value11->uiRefCount, -1);
-                if ((result6 - 1) == 0)
+                long oldRefCount = _InterlockedExchangeAdd((long*)&value11->uiRefCount, -1);
+                if ((oldRefCount - 1) == 0)
                 {
                     delete value11;
                 }
@@ -925,8 +925,8 @@ unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreloa
         }
         bool value17 = (aspAnimGraph->pPtr != 0);
         NiRefObject* sub = (NiRefObject*)&value15->m20;
-        long result8 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-        if ((0x3ff & (result8)) == 0)
+        long refCount = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+        if ((0x3ff & (refCount)) == 0)
         {
             sub->DeleteThis();
         }
@@ -2314,12 +2314,12 @@ void InteractionUtils_CollectQualifyingSubgraphsForRace(uint64_t, uint32_t, uint
 uint64_t ExtraDataObjects_lambda_a9e2bb6b_operator_call(uint64_t *self,int64_t *apRace)
 
 {
-  char value1;
+  char playable;
 
   if ((apRace != (int64_t *)0x0) && (*(char *)&((fields::TESForm *)apRace)->cFormType == '\x11')) {
     InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(0),(uint64_t)(0),(uint64_t)(*self),(uint64_t)(self[1]));
-    value1 = (char)(reinterpret_cast<TESForm*>(apRace)->GetPlayable(nullptr));
-    if (value1 != '\0') {
+    playable = (char)(reinterpret_cast<TESForm*>(apRace)->GetPlayable(nullptr));
+    if (playable != '\0') {
       InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(1),(uint64_t)(0),(uint64_t)(*self),(uint64_t)(self[1]));
     }
   }
@@ -12537,10 +12537,10 @@ void* ExtraLight_scalar_deleting_dtor(ExtraLight* apArg1, int apArg2)
     }
     if (apArg1->LightData_spLight != 0)
     {
-        NiLight* value3 = apArg1->LightData_spLight;
+        NiLight* oldLight = apArg1->LightData_spLight;
         if (_InterlockedDecrement((long*)&apArg1->LightData_spLight->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldLight->DeleteThis();
         }
     }
     apArg1->m0 = BSExtraData_vftable;

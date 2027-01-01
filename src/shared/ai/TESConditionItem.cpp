@@ -882,8 +882,8 @@ float TESConditionItem::GetComparisonValue() const {
 // @f4 0x14072c470  shared/ai/TESConditionItem.cpp:395
 uint64_t TESConditionItem_GetComparisonValueGlobal(uint64_t self)
 {
-    const int8_t value1 = *reinterpret_cast<const int8_t*>(self + 0x30);
-    if (!((static_cast<uint8_t>((static_cast<uint32_t>(static_cast<int32_t>(value1)) >> 2)) & 1) == 0)) {
+    const int8_t flags = *reinterpret_cast<const int8_t*>(self + 0x30);
+    if (!((static_cast<uint8_t>((static_cast<uint32_t>(static_cast<int32_t>(flags)) >> 2)) & 1) == 0)) {
         return *reinterpret_cast<const uint64_t*>(self + 0x8);
     }
     return static_cast<uint64_t>(0);

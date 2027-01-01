@@ -1539,8 +1539,8 @@ float DirectX_PackedVector_XMConvertHalfToFloat(uint32_t);
 
 void ConvertHALFToNiPoint3(NiPoint3* aPoint, uint64_t apHalfs)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(apHalfs);
-    const float callResult1 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value1));
+    const uint16_t halfs = *reinterpret_cast<const uint16_t*>(apHalfs);
+    const float callResult1 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(halfs));
     aPoint->x = callResult1;
     const uint16_t value4 = *reinterpret_cast<const uint16_t*>(apHalfs + 0x2);
     const float callResult2 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value4));

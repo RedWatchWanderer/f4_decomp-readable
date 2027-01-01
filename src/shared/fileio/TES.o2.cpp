@@ -324,8 +324,8 @@ uint64_t IOManager_Pause(uint64_t);
 uint8_t IOManager_PauseIfNotInIOManagerThread(uint64_t self)
 {
     const uint32_t callResult1 = static_cast<uint32_t>(GetCurrentThreadId());
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x1420);
-    if (!(callResult1 == value2)) {
+    const uint32_t ioManagerThreadID = *reinterpret_cast<const uint32_t*>(self + 0x1420);
+    if (!(callResult1 == ioManagerThreadID)) {
         IOManager_Pause(self);
         return 1;
     }

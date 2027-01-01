@@ -692,12 +692,12 @@ void BSTempEffectSPG_CreateGeometry(BSTempEffectSPG* self)
         return;
     }
     Sky* callResult1 = Sky_GetInstance();
-    const float value4 = callResult1->fWindAngle;
+    const float windAngle = callResult1->fWindAngle;
     Sky* callResult2 = Sky_GetInstance();
-    const float value6 = fPrecipWindMult_uValue_str;
-    BGSShaderParticleGeometryData* value7 = self->pSPGData;
-    const float value8 = callResult2->fWindSpeed;
-    BGSShaderParticleGeometryData_CreateShaderGeometry(value7, (value6 * value8), value4, reinterpret_cast<uint64_t>(&self->spGeometry));
+    const float precipWindMult = fPrecipWindMult_uValue_str;
+    BGSShaderParticleGeometryData* spgData = self->pSPGData;
+    const float windSpeed = callResult2->fWindSpeed;
+    BGSShaderParticleGeometryData_CreateShaderGeometry(spgData, (precipWindMult * windSpeed), windAngle, reinterpret_cast<uint64_t>(&self->spGeometry));
     return;
 }
 }   // namespace ns_BSTempEffectSPG_CreateGeometry

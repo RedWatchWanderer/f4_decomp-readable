@@ -5863,7 +5863,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
     bool isExternallyControlled;
     __int64 value2;
     unsigned char flag4;
-    __int64 value3;
+    __int64 ouTspObstaclesASize;
     unsigned int index;
     __int64 index2;
     __int64 ptr;
@@ -5898,10 +5898,10 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
         done2:
         NavMeshObstacleManager_GatherObstaclesFor3DRecursive_BSScrapArrayAllocator(value2, flag4, arOUTspObstaclesA);
     }
-    value3 = (unsigned int)arOUTspObstaclesA->iSize;
+    ouTspObstaclesASize = (unsigned int)arOUTspObstaclesA->iSize;
     index = 0;
     index2 = index;
-    if (value3 > 0) {
+    if (ouTspObstaclesASize > 0) {
         do {
             ptr = reinterpret_cast<__int64>(arOUTspObstaclesA->pBuffer);
             ptr2 = ptr + (index2 << 3);
@@ -5925,7 +5925,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
             NavMeshObstacleManager_UpdateObstacleData(*(__int64*)ptr2);
             index2 = index2 + 1;
             index = index + 1;
-        } while (index2 < value3);
+        } while (index2 < ouTspObstaclesASize);
     }
     BSFixedString_dtor((__int64)&value);
 }
@@ -5961,7 +5961,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
     bool isExternallyControlled;
     __int64 value2;
     unsigned char flag4;
-    __int64 value3;
+    __int64 ouTspObstaclesASize;
     unsigned int index;
     __int64 index2;
     __int64 ptr;
@@ -5996,10 +5996,10 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
         done2:
         NavMeshObstacleManager_GatherObstaclesFor3DRecursive(value2, flag4, arOUTspObstaclesA);
     }
-    value3 = (unsigned int)arOUTspObstaclesA->iSize;
+    ouTspObstaclesASize = (unsigned int)arOUTspObstaclesA->iSize;
     index = 0;
     index2 = index;
-    if (value3 > 0) {
+    if (ouTspObstaclesASize > 0) {
         do {
             ptr = reinterpret_cast<__int64>(arOUTspObstaclesA->pBuffer);
             ptr2 = ptr + (index2 << 3);
@@ -6023,7 +6023,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
             NavMeshObstacleManager_UpdateObstacleData(*(__int64*)ptr2);
             index2 = index2 + 1;
             index = index + 1;
-        } while (index2 < value3);
+        } while (index2 < ouTspObstaclesASize);
     }
     BSFixedString_dtor((__int64)&value);
 }
@@ -6701,7 +6701,7 @@ inline uint32_t decref_17(int64_t * v1, int64_t * v2)
 void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t self,uint64_t aFunctor,char abFreeMemory)
 {
     int64_t *v2;
-    uint8_t *v3;
+    uint8_t *oldTable;
     unsigned int uisize;
     uint32_t *v5;
 
@@ -6721,11 +6721,11 @@ void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t self,uint64_t aFun
             v5 = v5 + 6;
         }
         if (abFreeMemory != '\0') {
-            v3 = *(uint8_t **)(self + 0x20);
+            oldTable = *(uint8_t **)(self + 0x20);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
+            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(oldTable), false);
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }

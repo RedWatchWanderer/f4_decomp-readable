@@ -169,23 +169,23 @@ inline uint32_t decref_19(int64_t * v1, int64_t * v4)
 void BGSGrassManager_dtor(uint8_t *self)
 {
     struct { uint32_t v; } w_v2;
-    uint8_t *v3;
-    int64_t *v4;
+    uint8_t *oldInstanceData;
+    int64_t *grassNode;
 
     w_v2.v = etMemContextS;
     etMemContextS = 0x20;
     ((BGSGrassManager *)(self))->Clear();
-    v3 = *(uint8_t * *)&((fields::BGSGrassManager *)self)->pInstanceData;
-    if (v3 != (uint8_t *)0x0) {
+    oldInstanceData = *(uint8_t * *)&((fields::BGSGrassManager *)self)->pInstanceData;
+    if (oldInstanceData != (uint8_t *)0x0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
-        ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
+        ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(oldInstanceData), false);
     }
     etMemContextS = w_v2.v;
-    v4 = *(int64_t * *)&((fields::BGSGrassManager *)self)->spGrassNode_m_pObject;
-    if (v4 != (int64_t *)0x0) {
-        decref_19(v4 + 1, v4);
+    grassNode = *(int64_t * *)&((fields::BGSGrassManager *)self)->spGrassNode_m_pObject;
+    if (grassNode != (int64_t *)0x0) {
+        decref_19(grassNode + 1, grassNode);
     }
     BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_dtor ((uint8_t *)(self + 0x40));
     BSTScatterTableBase_dtor_GrassType ((uint8_t *)(self + 0x10));
@@ -2550,9 +2550,9 @@ uint64_t BSResource_LooseFileLocation_dtor(LooseFileLocation* self)
 {
     *reinterpret_cast<uint64_t*>((reinterpret_cast<uint64_t>(&self->Prefix)) - 0x10) = reinterpret_cast<uintptr_t>(BSResource_LooseFileLocation_vftable);
     BSFixedString_dtor((reinterpret_cast<uint64_t>(&self->Prefix)));
-    const uint8_t value3 = self->bMounted;
+    const uint8_t mounted = self->bMounted;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
-    if (value3 == 0) {
+    if (mounted == 0) {
         return reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
     }
     return lambda_b53adc36_operator_call_data(reinterpret_cast<uint64_t>(self));
@@ -5753,8 +5753,8 @@ void BSGrassShaderProperty_SetWavePeriod(BSGrassShaderProperty* self, float afWa
 // @f4 0x140198aa0  bsmain/BSMultiStreamInstanceTriShape.h:145
 void BSMultiStreamInstanceTriShape_ShowGroup(uint64_t self, uint64_t auiIndex, uint64_t abShow)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x170);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
+    const uint64_t groupsBuffer = *reinterpret_cast<const uint64_t*>(self + 0x170);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(groupsBuffer + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
     if (!(value2 == 0)) {
         *reinterpret_cast<uint8_t*>(value2 + 0x51) = static_cast<uint8_t>(static_cast<uint8_t>(abShow) == 0);
     }

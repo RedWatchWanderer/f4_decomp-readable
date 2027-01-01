@@ -2336,15 +2336,15 @@ int BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet(Object2* arpNode, Objec
         Object4* value5;
         if (arpNode->pAvailNodes != 0)
         {
-            void* value3 = arpNode->pAvailNodes;
+            void* oldAvailNodes = arpNode->pAvailNodes;
             arpNode->pAvailNodes = (Object3*)arpNode->pAvailNodes->m30;
-            value5 = (Object4*)value3;
+            value5 = (Object4*)oldAvailNodes;
         }
         else
         {
-            void* result2 = BSTObjectArenaScrapAlloc_Allocate(arpNode, 0x80);
+            void* memory = BSTObjectArenaScrapAlloc_Allocate(arpNode, 0x80);
             arpNode->uiAllocatedSize += 6;
-            value5 = (Object4*)result2;
+            value5 = (Object4*)memory;
         }
         value5->uiUsedEntries = 1;
         value5->m30 = pnode;

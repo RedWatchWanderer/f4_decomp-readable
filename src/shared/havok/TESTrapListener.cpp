@@ -1278,14 +1278,14 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj
     unsigned char result;
     CFilter* result2;
     uint64_t layerFlags;
-    unsigned char result3;
+    unsigned char isDead;
     hknpBSWorld* pworld;
     hknpBodyId* result5;
     void* rsignal;
     unsigned char result7;
     hknpBody* pbody;
-    void* value10;
-    void* value12;
+    void* shape;
+    void* collisionFilter;
     void* value14;
     unsigned char result12;
     result = bhkNPCollisionObject_HasInstance(apColObj);
@@ -1294,8 +1294,8 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj
         result2 = bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, &tmp);
         uint32_t layer = result2->uiFilter & 0x7f;
         layerFlags = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->m1a0[layer];
-        result3 = apArg1->pactor->IsDead(1, layer);
-        if ((result3 != 0 && (0x100000000 & layerFlags) != 0) || (layerFlags & 0x100) != 0)
+        isDead = apArg1->pactor->IsDead(1, layer);
+        if ((isDead != 0 && (0x100000000 & layerFlags) != 0) || (layerFlags & 0x100) != 0)
         {
             pworld = bhkNPCollisionObject_AccessWorld(apColObj);
             result5 = bhkNPCollisionObject_GetBodyId(apColObj, &tmp);
@@ -1312,16 +1312,16 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj
                 query.m_filterData_m_materialId = pbody->m_materialId;
                 query.m_filterData_m_collisionFilterInfo = pbody->m_collisionFilterInfo;
                 query.m_filterData_m_userData = pbody->m_userData;
-                value10 = pbody->m_shape;
+                shape = pbody->m_shape;
                 query.m_body = pbody;
                 query.m_maxDistance = 0.0f;
-                query.m_shape = value10;
+                query.m_shape = shape;
                 {
                     ReadAccessGuard guard(pworld->m_threadSafetyCheck);
-                    value12 = pworld->m_modifierManager->m_collisionFilter;
+                    collisionFilter = pworld->m_modifierManager->m_collisionFilter;
                 }
                 value14 = apArg1->collector;
-                query.m_filter = value12;
+                query.m_filter = collisionFilter;
                 hknpWorld_getClosestPoints(pworld, &query, pbody, value14);
             }
         }
@@ -2732,12 +2732,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * ActiveTriggers_hknpBSSpecificBodiesCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0xa0);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0xa0);
   }
   return argument1;
 }
