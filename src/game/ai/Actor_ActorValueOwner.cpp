@@ -1514,7 +1514,7 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
     }
     else {
         if (!(afDelta >= 0.0f)) {
-            MagicItem *v4 = (MagicItem *)(*(uint64_t (**)(uint8_t *))(*(int64_t *)(apActor + 0x110) + 0x38))(apActor + 0x110);
+            MagicItem *v4 = (MagicItem *)reinterpret_cast<MagicTarget*>(apActor + 0x110)->GetActiveEffectList();
             if (v4 != (MagicItem *)0x0) {
                 v4->busy = v4->busy + 1;
                 uint8_t **it = v4->begin();

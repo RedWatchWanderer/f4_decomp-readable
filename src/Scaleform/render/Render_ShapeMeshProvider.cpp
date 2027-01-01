@@ -10,6 +10,7 @@
 #include "shared/ObjectSlot.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "layout/Render_Matrix2x4_float.h"
+#include "types/Scaleform_Render_MeshProvider.h"
 
 // @f4 0x1421d0580  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider {
@@ -3475,7 +3476,7 @@ extern uint8_t Scaleform_Render_Matrix2x4_float_Identity[];
 
 uint64_t Scaleform_Render_MeshProvider_GetIdentityBounds(int64_t *argument1,uint64_t argument2)
 {
-  ((Callback3V)(*(uint64_t *)(*argument1 + 0x30)))((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(Scaleform_Render_Matrix2x4_float_Identity));
+  reinterpret_cast<Scaleform::Render::MeshProvider*>(argument1)->GetBounds(reinterpret_cast<void *>(argument2), reinterpret_cast<void *>(Scaleform_Render_Matrix2x4_float_Identity));
   return argument2;
 }
 

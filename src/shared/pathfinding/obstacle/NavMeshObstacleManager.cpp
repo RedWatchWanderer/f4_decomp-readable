@@ -77,6 +77,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiPointer_BSNavmeshObstacleData.h"
+#include "IKeywordFormBase.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class ObstacleTaskData;
@@ -5953,8 +5954,8 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
     flag2 = TESObjectREFR_GetWorldSpace() != 0;
     BSFixedString_ctor_char((__int64)&value, TESObjectREFR_GetModel(obj));
     if ((unsigned char)(unsigned int)flag == 0) {
-        if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, PowerArmor_GetFurnitureKeyword(), 0) == 0) {
-            if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) == 0) {
+        if (reinterpret_cast<IKeywordFormBase*>(obj + 80)->HasKeyword(reinterpret_cast<const BGSKeyword *>(PowerArmor_GetFurnitureKeyword()), 0) == 0) {
+            if (reinterpret_cast<IKeywordFormBase*>(obj + 80)->HasKeyword(reinterpret_cast<const BGSKeyword *>(InteractionUtils_GetCutNavmeshWhenLandedKeyword()), 0) == 0) {
                 if (TESForm_IsCreated(obj) == 0) {
                     isExternallyControlled = 0;
                     goto done;
@@ -6051,8 +6052,8 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
     flag2 = TESObjectREFR_GetWorldSpace() != 0;
     BSFixedString_ctor_char((__int64)&value, TESObjectREFR_GetModel(obj));
     if ((unsigned char)(unsigned int)flag == 0) {
-        if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, PowerArmor_GetFurnitureKeyword(), 0) == 0) {
-            if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) == 0) {
+        if (reinterpret_cast<IKeywordFormBase*>(obj + 80)->HasKeyword(reinterpret_cast<const BGSKeyword *>(PowerArmor_GetFurnitureKeyword()), 0) == 0) {
+            if (reinterpret_cast<IKeywordFormBase*>(obj + 80)->HasKeyword(reinterpret_cast<const BGSKeyword *>(InteractionUtils_GetCutNavmeshWhenLandedKeyword()), 0) == 0) {
                 if (TESForm_IsCreated(obj) == 0) {
                     isExternallyControlled = 0;
                     goto done;

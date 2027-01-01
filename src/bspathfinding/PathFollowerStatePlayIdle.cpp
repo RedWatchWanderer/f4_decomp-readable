@@ -253,7 +253,7 @@ void PathFollowerStatePlayIdle_SaveGame(int64_t self,int64_t *arStream)
 
   bhasIdleData = *(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr != 0;
 
-  (*reinterpret_cast<const StoredCallback1*>((*arStream + 0x50)))((uint64_t)(arStream), (uint64_t)(bhasIdleData));
+  reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(bhasIdleData);
 
   if (bhasIdleData) {
 
@@ -261,7 +261,7 @@ void PathFollowerStatePlayIdle_SaveGame(int64_t self,int64_t *arStream)
 
   }
 
-  (*reinterpret_cast<const StoredCallback3*>((*arStream + 0x20)))((uint64_t)(arStream), (uint64_t)(*(uint32_t *)&((fields::PathFollowerStatePlayIdle *)self)->eState));
+  reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(*(uint32_t *)&((fields::PathFollowerStatePlayIdle *)self)->eState);
 
   return;
 

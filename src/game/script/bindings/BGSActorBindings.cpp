@@ -4243,7 +4243,7 @@ void GameScript_mem_Actor_StartCannibal(uint8_t *apVM,uint32_t auiStackID,uint8_
         if (v2 != (uint8_t *)0x0) {
             v1 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)arg1 + 0x600)))(arg1,0));
             if ((v1 != '\0') && (*(int64_t *)&((fields::Actor *)arg1)->pCurrentProcess != 0)) {
-                (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)apSelf + 0x720)))(apSelf,arg1);
+                reinterpret_cast<Actor*>(apSelf)->InitiateCannibalPackage(reinterpret_cast<Actor *>(arg1));
                 return;
             }
             v1 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)arg1 + 0x600)))(arg1,0));

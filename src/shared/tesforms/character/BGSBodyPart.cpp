@@ -27,6 +27,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "shared/BGSPreloadable.h"
 
 // @f4 0x14055b7d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -672,27 +673,27 @@ void BGSBodyPart_QueueModels(uint8_t *self, uint8_t *arQueued,uint32_t aePriorit
     }
     v1 = *(int64_t *)&((fields::BGSBodyPart *)self)->Data_pExplosionGenericDebris;
     if (v1 != 0) {
-        (*(vcall_t **)(*(int64_t *)(v1 + 0x20) + 0x38))((uint8_t *)(v1 + 0x20),arQueued,aePriority,apParent,0);
+        reinterpret_cast<BGSPreloadable*>((uint8_t *)(v1 + 0x20))->QueueModelsImpl(reinterpret_cast<void *>(arQueued), aePriority, reinterpret_cast<QueuedFile *>(apParent), 0);
     }
     if (*(int64_t *)&((fields::BGSBodyPart *)self)->Data_pExplosion != 0) {
         v4 = (int64_t *)(*(int64_t *)&((fields::BGSBodyPart *)self)->Data_pExplosion + 0xc0);
-        (*(vcall_t **)(*v4 + 0x38))((uint8_t *)(v4),arQueued,aePriority,apParent,0);
+        reinterpret_cast<BGSPreloadable*>((uint8_t *)(v4))->QueueModelsImpl(reinterpret_cast<void *>(arQueued), aePriority, reinterpret_cast<QueuedFile *>(apParent), 0);
     }
     v1 = *(int64_t *)&((fields::BGSBodyPart *)self)->Data_pDismemberGenericDebris;
     if (v1 != 0) {
-        (*(vcall_t **)(*(int64_t *)(v1 + 0x20) + 0x38))((uint8_t *)(v1 + 0x20),arQueued,aePriority,apParent,0);
+        reinterpret_cast<BGSPreloadable*>((uint8_t *)(v1 + 0x20))->QueueModelsImpl(reinterpret_cast<void *>(arQueued), aePriority, reinterpret_cast<QueuedFile *>(apParent), 0);
     }
     if (*(int64_t *)&((fields::BGSBodyPart *)self)->Data_pDismemberExplosion != 0) {
         v4 = (int64_t *)(*(int64_t *)&((fields::BGSBodyPart *)self)->Data_pDismemberExplosion + 0xc0);
-        (*(vcall_t **)(*v4 + 0x38))((uint8_t *)(v4),arQueued,aePriority,apParent,0);
+        reinterpret_cast<BGSPreloadable*>((uint8_t *)(v4))->QueueModelsImpl(reinterpret_cast<void *>(arQueued), aePriority, reinterpret_cast<QueuedFile *>(apParent), 0);
     }
     v1 = *(int64_t *)&((fields::BGSBodyPart *)self)->Data_pDismemberImpactDataSet;
     if (v1 != 0) {
-        (*(vcall_t **)(*(int64_t *)(v1 + 0x20) + 0x38))((uint8_t *)(v1 + 0x20),arQueued,aePriority,apParent,0);
+        reinterpret_cast<BGSPreloadable*>((uint8_t *)(v1 + 0x20))->QueueModelsImpl(reinterpret_cast<void *>(arQueued), aePriority, reinterpret_cast<QueuedFile *>(apParent), 0);
     }
     v1 = *(int64_t *)&((fields::BGSBodyPart *)self)->Data_pExplosionImpactDataSet;
     if (v1 != 0) {
-        (*(vcall_t **)(*(int64_t *)(v1 + 0x20) + 0x38))((uint8_t *)(v1 + 0x20),arQueued,aePriority,apParent,0);
+        reinterpret_cast<BGSPreloadable*>((uint8_t *)(v1 + 0x20))->QueueModelsImpl(reinterpret_cast<void *>(arQueued), aePriority, reinterpret_cast<QueuedFile *>(apParent), 0);
     }
     return;
 }

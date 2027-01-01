@@ -1188,7 +1188,7 @@ void hkgpConvexHullImpl::removeTriangle(hkgpConvexHullImpl::Triangle * t)
                 if (*(int64_t *)(v2 + 0xa10) != 0) {
                     *(uint64_t *)(*(int64_t *)(v2 + 0xa10) + 0xa08) = *(uint64_t *)(v2 + 0xa08);
                 }
-                (*(void (**)(uint8_t * *, int64_t, uint64_t))(hkContainerHeapAllocator_s_alloc + 0x10))(&hkContainerHeapAllocator_s_alloc,v2,0xa20);
+                reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->blockFree(reinterpret_cast<void *>(v2), 0xa20);
             }
         }
         w_v5.v = w_v5.v + 8;
@@ -1219,7 +1219,7 @@ void hkgpConvexHullImpl::removeTriangle(hkgpConvexHullImpl::Triangle * t)
         if (*(int64_t *)(v6 + 0x1010) != 0) {
             *(uint64_t *)(*(int64_t *)(v6 + 0x1010) + 0x1008) = *(uint64_t *)(v6 + 0x1008);
         }
-        (*(void (**)(uint8_t * *, int64_t, uint64_t))(hkContainerHeapAllocator_s_alloc + 0x10))(&hkContainerHeapAllocator_s_alloc,v6,0x1020);
+        reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->blockFree(reinterpret_cast<void *>(v6), 0x1020);
     }
     return;
 }
