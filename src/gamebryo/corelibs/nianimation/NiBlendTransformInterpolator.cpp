@@ -61,7 +61,6 @@ void NiBlendInterpolator_LoadBinary();
 void NiBlendTransformInterpolator_LoadBinary(void)
 {
     NiBlendInterpolator_LoadBinary();
-    return;
 }
 
 // @f4 0x141c24710  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:315
@@ -70,7 +69,6 @@ void NiBlendInterpolator_LinkObject();
 void NiBlendTransformInterpolator_LinkObject(void)
 {
     NiBlendInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c24720  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:320
@@ -79,7 +77,6 @@ void NiBlendInterpolator_RegisterStreamables();
 void NiBlendTransformInterpolator_RegisterStreamables(void)
 {
     NiBlendInterpolator_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c24730  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:325
@@ -88,7 +85,6 @@ void NiBlendInterpolator_SaveBinary();
 void NiBlendTransformInterpolator_SaveBinary(void)
 {
     NiBlendInterpolator_SaveBinary();
-    return;
 }
 
 // @f4 0x141c24740  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:330
@@ -215,7 +211,6 @@ void NiBlendInterpolator_CopyMembers();
 void NiBlendTransformInterpolator_CreateCloneInPlace(void)
 {
     NiBlendInterpolator_CopyMembers();
-    return;
 }
 
 // @f4 0x141c248e0  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:35
@@ -317,7 +312,6 @@ void NiBlendTransformInterpolator_CreateObject();
 void CreateNS_NiBlendTransformInterpolator_Create(void)
 {
     NiBlendTransformInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c24f70
@@ -406,7 +400,6 @@ void NiInterpolator_Update_NiColorA();
 void NiBlendTransformInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c250a0  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.h:59
@@ -415,7 +408,6 @@ void NiInterpolator_Update_NiPoint3();
 void NiBlendTransformInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c250b0  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.h:61
@@ -424,7 +416,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiBlendTransformInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c250c0  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.h:57
@@ -433,7 +424,6 @@ void NiInterpolator_Update_bool();
 void NiBlendTransformInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af0ba0  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:20

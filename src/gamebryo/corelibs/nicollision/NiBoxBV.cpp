@@ -620,7 +620,6 @@ void NiIntersector_dtor();
 void NiBoxCapsuleIntersector_dtor(void)
 {
     NiIntersector_dtor();
-    return;
 }
 
 // @f4 0x141bec620
@@ -630,7 +629,6 @@ void NiIntersector_dtor();
 void NiBoxSphereIntersector_dtor(void)
 {
     NiIntersector_dtor();
-    return;
 }
 }   // namespace ns_NiBoxSphereIntersector_dtor
 

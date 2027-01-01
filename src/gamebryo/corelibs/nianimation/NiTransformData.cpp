@@ -127,7 +127,6 @@ void NiObject_LinkObject();
 void NiTransformData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c2eff0  gamebryo/corelibs/nianimation/NiTransformData.cpp:380
@@ -136,7 +135,6 @@ void NiObject_RegisterStreamables();
 void NiTransformData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c2f000  gamebryo/corelibs/nianimation/NiTransformData.cpp:385
@@ -204,8 +202,7 @@ static_assert(sizeof(NiTransformData) == 64, "packet layout");
 void NiTransformData::SaveBinary(NiStream& stream)
 {
     NiObject::SaveBinary(stream);
-    unsigned int uiNumKeys;
-    uiNumKeys = m_usNumRotKeys;
+    unsigned int uiNumKeys = m_usNumRotKeys;
     stream.m_pkOstr->Write(uiNumKeys);
     if (m_usNumRotKeys > 0)
     {
@@ -698,66 +695,60 @@ void NiTransformData_ReplaceScaleAnim(uint8_t*, uint8_t*, uint32_t, int32_t);
 
 void NiTransformData_GetSequenceData(uint8_t* self, float fStartTime, float fEndTime, uint8_t* aspTransformData)
 {
-    uint64_t l38;
     uint64_t l30[1];
-    uint32_t h8;
     uint64_t v0;
     uint64_t v1;
     uint64_t v2;
     uint64_t v3;
     uint64_t v4;
-    uint64_t t0;
-    uint16_t t1;
-    uint64_t t2;
-    uint64_t t5;
     *(uint64_t*)(l30) = (uint64_t)0;
     NiObject_CreateDeepCopy(self, ((uint8_t*)l30));
-    t0 = *(uint64_t*)(l30);
-    if ((t0 != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t*)(l30);
+    if (t0 != (uint64_t)0) {
         _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
         v0 = t0;
     } else {
         v0 = (uint64_t)0;
     }
-    t1 = ((fields::NiTransformData *)self)->m_usNumRotKeys;
-    l38 = (uint64_t)0;
-    h8 = 0;
-    if (((uint16_t)t1 != (uint16_t)0x0)) {
+    uint16_t t1 = ((fields::NiTransformData *)self)->m_usNumRotKeys;
+    uint64_t l38 = (uint64_t)0;
+    uint32_t h8 = 0;
+    if ((uint16_t)t1 != (uint16_t)0x0) {
         NiAnimationKey_CopySequence(NiAnimationKey::ROTKEY, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_eRotType, (uint8_t*)*(uint64_t *)&((fields::NiTransformData *)self)->m_pkRotKeys, (uint32_t)(uint16_t)t1, fStartTime, fEndTime, (uint8_t*)(uint8_t*)&l38, (uint8_t*)(uint8_t*)&h8);
         NiTransformData_ReplaceRotAnim((uint8_t*)v0, (uint8_t*)l38, h8, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_eRotType);
     }
-    if (((uint16_t)((fields::NiTransformData *)self)->m_usNumPosKeys != (uint16_t)0x0)) {
+    if ((uint16_t)((fields::NiTransformData *)self)->m_usNumPosKeys != (uint16_t)0x0) {
         NiAnimationKey_CopySequence(NiAnimationKey::POSKEY, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_ePosType, (uint8_t*)*(uint64_t *)&((fields::NiTransformData *)self)->m_pkPosKeys, (uint32_t)(uint16_t)((fields::NiTransformData *)self)->m_usNumPosKeys, fStartTime, fEndTime, (uint8_t*)(uint8_t*)&l38, (uint8_t*)(uint8_t*)&h8);
         NiTransformData_ReplacePosAnim((uint8_t*)v0, (uint8_t*)l38, h8, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_ePosType);
     }
-    if (((uint16_t)((fields::NiTransformData *)self)->m_usNumScaleKeys != (uint16_t)0x0)) {
+    if ((uint16_t)((fields::NiTransformData *)self)->m_usNumScaleKeys != (uint16_t)0x0) {
         NiAnimationKey_CopySequence(NiAnimationKey::FLOATKEY, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_eScaleType, (uint8_t*)*(uint64_t *)&((fields::NiTransformData *)self)->m_pkScaleKeys, (uint32_t)(uint16_t)((fields::NiTransformData *)self)->m_usNumScaleKeys, fStartTime, fEndTime, (uint8_t*)(uint8_t*)&l38, (uint8_t*)(uint8_t*)&h8);
         NiTransformData_ReplaceScaleAnim((uint8_t*)v0, (uint8_t*)l38, h8, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_eScaleType);
     }
-    t2 = *(uint64_t*)(aspTransformData);
-    if ((t2 != v0)) {
-        if ((v0 != (uint64_t)0)) {
+    uint64_t t2 = *(uint64_t*)(aspTransformData);
+    if (t2 != v0) {
+        if (v0 != (uint64_t)0) {
             _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)v0 + 0x8));
             v1 = v0;
         } else {
             v1 = (uint64_t)0;
         }
         *(uint64_t*)(aspTransformData) = v1;
-        if ((t2 != (uint64_t)0)) {
+        if (t2 != (uint64_t)0) {
             ((NiRefObject *)t2)->DecRefCount();
         }
         v2 = v1;
     } else {
         v2 = v0;
     }
-    if ((v2 != (uint64_t)0)) {
+    if (v2 != (uint64_t)0) {
         ((NiRefObject *)v2)->DecRefCount();
         v3 = v2;
     } else {
         v3 = (uint64_t)0;
     }
-    t5 = *(uint64_t*)(l30);
-    if ((t5 != (uint64_t)0)) {
+    uint64_t t5 = *(uint64_t*)(l30);
+    if (t5 != (uint64_t)0) {
         ((NiRefObject *)t5)->DecRefCount();
         v4 = t5;
     } else {
@@ -774,21 +765,13 @@ void NiEulerRotKey_CleanUp(uint64_t);
 void NiTransformData_CleanRotAnim(int64_t self,int64_t pkRotKeys,uint64_t uiRotKeys,int eType)
 
 {
-
   if (pkRotKeys != 0) {
-
     if (eType == NiAnimationKey::EULERKEY) {
-
       NiEulerRotKey_CleanUp((uint64_t)(pkRotKeys));
-
     }
 
     (*reinterpret_cast<const StoredCallback1*>(((int64_t)((fields::NiTransformData *)self)->m_eRotType * 8 + reinterpret_cast<uintptr_t>(NiAnimationKey_ms_deletes_12))))((uint64_t)(pkRotKeys));
-
   }
-
-  return;
-
 }
 }   // namespace ns_NiTransformData_CleanRotAnim
 
@@ -799,7 +782,6 @@ void NiTransformData_CreateObject();
 void CreateNS_NiTransformData_Create(void)
 {
     NiTransformData_CreateObject();
-    return;
 }
 
 // @f4 0x141c2fa80

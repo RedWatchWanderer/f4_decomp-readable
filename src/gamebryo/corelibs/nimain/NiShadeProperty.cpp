@@ -63,7 +63,6 @@ void NiProperty_CopyMembers();
 void NiShadeProperty_CopyMembers(void)
 {
     NiProperty_CopyMembers();
-    return;
 }
 
 // @f4 0x141bcf420  gamebryo/corelibs/nimain/NiShadeProperty.cpp:42
@@ -72,7 +71,6 @@ void NiProperty_LoadBinary();
 void NiShadeProperty_LoadBinary(void)
 {
     NiProperty_LoadBinary();
-    return;
 }
 
 // @f4 0x141bcf430  gamebryo/corelibs/nimain/NiShadeProperty.cpp:54
@@ -81,7 +79,6 @@ void NiProperty_LinkObject();
 void NiShadeProperty_LinkObject(void)
 {
     NiProperty_LinkObject();
-    return;
 }
 
 // @f4 0x141bcf440  gamebryo/corelibs/nimain/NiShadeProperty.cpp:59
@@ -90,7 +87,6 @@ void NiProperty_RegisterStreamables();
 void NiShadeProperty_RegisterStreamables(void)
 {
     NiProperty_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bcf450  gamebryo/corelibs/nimain/NiShadeProperty.cpp:64
@@ -99,7 +95,6 @@ void NiProperty_SaveBinary();
 void NiShadeProperty_SaveBinary(void)
 {
     NiProperty_SaveBinary();
-    return;
 }
 
 // @f4 0x141bcf460  gamebryo/corelibs/nimain/NiShadeProperty.cpp:69
@@ -108,7 +103,6 @@ void NiProperty_IsEqual();
 void NiShadeProperty_IsEqual(void)
 {
     NiProperty_IsEqual();
-    return;
 }
 
 // @f4 0x141bcf470  gamebryo/corelibs/nimain/NiShadeProperty.cpp:39
@@ -246,7 +240,6 @@ void NiShadeProperty_CreateObject();
 void CreateNS_NiShadeProperty_Create(void)
 {
     NiShadeProperty_CreateObject();
-    return;
 }
 
 // @f4 0x141bcf610  gamebryo/corelibs/nimain/nismartpointer.h:36

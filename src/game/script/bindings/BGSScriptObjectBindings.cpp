@@ -621,13 +621,12 @@ void GameScript_mem_ScriptObject_RegisterForMagicEffectApplyEvent(IVirtualMachin
     unsigned __int64 casterHandle;
     IObjectHandlePolicy *vmPolicy;
     ErrorLocals errorLocals;
-    unsigned __int64 emptyHandle;
     BSTSmartPointer_BSScript_Object apObject;
     int stackID = auiStackID;
     CombatEventHandler *instance;
     unsigned __int64 target;
 
-    emptyHandle = ((IObjectHandlePolicy *)BSScript_Object_pHandlePolicy)->EmptyHandle();
+    unsigned __int64 emptyHandle = ((IObjectHandlePolicy *)BSScript_Object_pHandlePolicy)->EmptyHandle();
     if (BSScript_Object_GetHandle(apSelf) != emptyHandle)
     {
         vmPolicy = apVM->GetObjectHandlePolicy();
@@ -1301,9 +1300,8 @@ extern "C" void GameScript_mem_ScriptObject_StartTimerGameTime(
     unsigned int arg2)
 {
     Locals locals;
-    unsigned __int64 emptyHandle;
 
-    emptyHandle = ((BSScript::IObjectHandlePolicy *)((void*)(unsigned __int64)BSScript_Object_pHandlePolicy))->EmptyHandle();
+    unsigned __int64 emptyHandle = ((BSScript::IObjectHandlePolicy *)((void*)(unsigned __int64)BSScript_Object_pHandlePolicy))->EmptyHandle();
 
     if (BSScript_Object_GetHandle(apSelf) != emptyHandle) {
         locals.apObject.pPtr = apSelf;

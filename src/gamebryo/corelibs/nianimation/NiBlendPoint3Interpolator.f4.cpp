@@ -35,16 +35,13 @@ public:
 // src: PC_PDB_2019 0x141c32570
 NiObject * NiBlendPoint3Interpolator::CreateObject()
 {
-    uint8_t *self;
-    bool v3;
-
-    v3 = MemoryManager_Instance_uiinitFence != 2;
+    bool v3 = MemoryManager_Instance_uiinitFence != 2;
     MemoryContextScope ctx0(0x74);
     if (v3) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
-    self = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x58, 0, false)));
-    if (self != (uint8_t *)0x0) {
+    uint8_t *self = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x58, 0, false)));
+    if (self != nullptr) {
         NiBlendInterpolator_ctor(self);
         *(uint8_t ***)self = (uint8_t **)(&NiBlendPoint3Interpolator_vftable);
         *(float *)(self + 0x48) = NiInterpolator_INVALID_POINT3;

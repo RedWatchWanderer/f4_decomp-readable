@@ -80,7 +80,6 @@ void NiParticlesData_LinkObject();
 void NiPSysData_LinkObject(void)
 {
     NiParticlesData_LinkObject();
-    return;
 }
 
 // @f4 0x141c63f50  gamebryo/corelibs/niparticle/NiPSysData.cpp:324
@@ -89,7 +88,6 @@ void NiParticlesData_RegisterStreamables();
 void NiPSysData_RegisterStreamables(void)
 {
     NiParticlesData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c63f60  gamebryo/corelibs/niparticle/NiPSysData.cpp:329
@@ -97,27 +95,13 @@ namespace ns_NiPSysData_SaveBinary {
 void NiParticlesData_SaveBinary();
 
 void NiPSysData_SaveBinary(int64_t self,int64_t kStream)
-
 {
-
-  int64_t *value1;
-
-  int64_t value2;
-
   uint8_t bHasRotationSpeeds [8];
-
   NiParticlesData_SaveBinary();
-
   bHasRotationSpeeds[0] = *(int64_t *)&((fields::NiPSysData *)self)->m_pfRotationSpeeds != 0;
-
-  value1 = *(int64_t **)(kStream + 0x3a0);
-
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(bHasRotationSpeeds), (uint64_t)(1));
-
-  value1[1] = value1[1] + value2;
-
-  return;
-
+  int64_t *value1 = *(int64_t **)(kStream + 0x3a0);
+  int64_t value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(bHasRotationSpeeds), (uint64_t)(1));
+  value1[1] += value2;
 }
 }   // namespace ns_NiPSysData_SaveBinary
 
@@ -204,9 +188,7 @@ extern void NiParticlesData_dtor(uint64_t);
 
 void NiPSysData_dtor(NiPSysData* self)
 {
-  NiParticleInfo* value1;
-
-  value1 = self->m_pkParticleInfo;
+  NiParticleInfo* value1 = self->m_pkParticleInfo;
   *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uint64_t>(NiPSysData_vftable);
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
@@ -214,7 +196,6 @@ void NiPSysData_dtor(NiPSysData* self)
   MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
   NiFree_NiMemoryDefines((uint64_t)(self->m_pfRotationSpeeds));
   NiParticlesData_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_NiPSysData_dtor
 
@@ -473,7 +454,6 @@ void NiPSysData_CreateObject();
 void CreateNS_NiPSysData_Create(void)
 {
     NiPSysData_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_NiPSysData_Create
 

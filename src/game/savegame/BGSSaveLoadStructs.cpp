@@ -2673,25 +2673,14 @@ void NiTMapBase_ClearValue_ENUM_FORM_ID(NiTMapBase<DFALL<NiTMapItem<ENUM_FORM_ID
 
 // @f4 0x140d04a80  bscore/BSTScatterTable.h:209
 void BSTScatterTableKernel_ConstructEntry_BGSFormChanges(uint32_t *apEntry,uint64_t apNext,uint32_t *aKey,uint32_t *aValue)
-
 {
-
-  if (apEntry != (uint32_t *)0x0) {
-
+  if (apEntry != nullptr) {
     *apEntry = *aKey;
-
     apEntry[2] = *aValue;
-
     *(uint64_t *)(apEntry + 4) = 0;
-
     *(uint64_t *)(apEntry + 4) = *(uint64_t *)(aValue + 2);
-
     *(uint64_t *)(apEntry + 6) = apNext;
-
   }
-
-  return;
-
 }
 
 // @f4 0x140d04ab0  bscore/BSTScatterTable.h:209
@@ -2888,9 +2877,8 @@ struct NiTMapBase
 
 bool __thiscall NiTMapBase::GetAt(unsigned int key, CombatThreatRecord*& val)
 {
-    NiTMapItem* pkItem;
     unsigned int uiIndex = GetHash(key);
-    pkItem = m_ppkHashTable[uiIndex];
+    NiTMapItem* pkItem = m_ppkHashTable[uiIndex];
     while (pkItem)
     {
         if (Matches(key, pkItem->m_key))

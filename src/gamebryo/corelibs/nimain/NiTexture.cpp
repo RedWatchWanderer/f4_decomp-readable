@@ -630,7 +630,7 @@ void NiTexture_AddTextureToList(layout::NiTexture* self)
     const uint64_t value221 = NiTexture_ms_pkHead;
     NiTexture_ms_pkHead = (value221 == 0) ? reinterpret_cast<uint64_t>(self) : value221;
     const uint64_t value451 = NiTexture_ms_pkTail;
-    if (!(value451 == 0)) {
+    if (value451 != 0) {
         *reinterpret_cast<uint64_t*>(value451 + 0x28) = reinterpret_cast<uint64_t>(self);
         const uint64_t value611 = NiTexture_ms_pkTail;
         self->m_pkPrev = reinterpret_cast<NiTexture*>(reinterpret_cast<layout::NiTexture*>(value611));
@@ -676,22 +676,22 @@ void NiTexture::RemoveTextureFromList()
 {
     EnterCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(reinterpret_cast<uintptr_t>(NiTexture_ms_kTextureListCriticalSection)));
     const uint64_t value221 = NiTexture_ms_pkHead;
-    if (!(value221 != reinterpret_cast<uintptr_t>(this))) {
+    if (value221 == reinterpret_cast<uintptr_t>(this)) {
         const uint64_t value311 = m_pkNext;
         NiTexture_ms_pkHead = value311;
     }
     const uint64_t value421 = NiTexture_ms_pkTail;
-    if (!(value421 != reinterpret_cast<uintptr_t>(this))) {
+    if (value421 == reinterpret_cast<uintptr_t>(this)) {
         const uint64_t value511 = m_pkPrev;
         NiTexture_ms_pkTail = value511;
     }
     const uint64_t value621 = m_pkPrev;
-    if (!(value621 == 0)) {
+    if (value621 != 0) {
         const uint64_t value711 = m_pkNext;
         *reinterpret_cast<uint64_t*>(value621 + 0x28) = value711;
     }
     const uint64_t value791 = m_pkNext;
-    if (!(value791 == 0)) {
+    if (value791 != 0) {
         const uint64_t value881 = m_pkPrev;
         *reinterpret_cast<uint64_t*>(value791 + 0x20) = value881;
     }

@@ -5608,8 +5608,7 @@ int BSScript_TypeInfo_GetRawType(void*, int);
 
 void* BSScript_TypeTraits_unsigned_int_CreateVarFromValue(Object* apArg1, int akValue, BSScript::IVirtualMachine& arVM)
 {
-    void* tmp;
-    tmp = 0;
+    void* tmp = 0;
     (*(int*)&tmp) = 3;
     apArg1->m0 = tmp;
     (&apArg1->uiValue)[0] = 0;

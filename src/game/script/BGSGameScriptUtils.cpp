@@ -6288,8 +6288,7 @@ void* GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_BGSGame
     auto t1 = asArg2Name->m0;
     int32_t value2 = arVM->uiIndex;
     int value = t1 + (asArg2Name->m1 << 8);
-    void* result;
-    result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
+    void* result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
     int result2 = BGSStoryEventManager_GetEventMemberIndex(result, value2, value);
     aEvent->m0 = result2;
     (&aEvent->m10)[0] = arVM;
@@ -7128,8 +7127,7 @@ void* GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_BGSGameScrip
     auto t1 = asArg2Name->m0;
     int32_t value2 = arVM->uiIndex;
     int value = t1 + (asArg2Name->m1 << 8);
-    void* result;
-    result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
+    void* result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
     int result2 = BGSStoryEventManager_GetEventMemberIndex(result, value2, value);
     aEvent->m0 = result2;
     (&aEvent->m10)[0] = arVM;
@@ -7445,8 +7443,7 @@ void* GameScript_StoryEventArguments_ctor_UIntStoryEventArgConverter(Object3* __
     auto t1 = asArg2Name->m0;
     int32_t value2 = arVM->uiIndex;
     int value = t1 + (asArg2Name->m1 << 8);
-    void* result;
-    result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
+    void* result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
     int result2 = BGSStoryEventManager_GetEventMemberIndex(result, value2, value);
     aEvent->m0 = result2;
     (&aEvent->m10)[0] = arVM;

@@ -33,7 +33,6 @@ void NiLight_LoadBinary();
 void NiDirectionalLight_LoadBinary(void)
 {
     NiLight_LoadBinary();
-    return;
 }
 
 // @f4 0x141bc2c60  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:61
@@ -42,7 +41,6 @@ void NiLight_LinkObject();
 void NiDirectionalLight_LinkObject(void)
 {
     NiLight_LinkObject();
-    return;
 }
 
 // @f4 0x141bc2c70  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:69
@@ -51,7 +49,6 @@ void NiLight_RegisterStreamables();
 void NiDirectionalLight_RegisterStreamables(void)
 {
     NiLight_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bc2c80  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:77
@@ -60,7 +57,6 @@ void NiLight_SaveBinary();
 void NiDirectionalLight_SaveBinary(void)
 {
     NiLight_SaveBinary();
-    return;
 }
 
 // @f4 0x141bc2c90  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:82
@@ -69,7 +65,6 @@ void NiLight_IsEqual();
 void NiDirectionalLight_IsEqual(void)
 {
     NiLight_IsEqual();
-    return;
 }
 
 // @f4 0x141bc2d70  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:23

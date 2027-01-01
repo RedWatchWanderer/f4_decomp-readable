@@ -42,7 +42,7 @@ extern uint64_t NiAnimationKey_ms_inserts_15;
 uint32_t NiTCBRotKey_RegisterLoader()
 {
     const uint8_t value1 = bRegistered_NiTCBRotKey;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         return 0;
     }
     bRegistered_NiTCBRotKey = 1;

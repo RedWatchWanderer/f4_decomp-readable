@@ -1385,14 +1385,12 @@ uint8_t * BSFixedString_operator_shl(uint8_t *, char *);
 
 void BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call(lambda_5eb4f15b* self,uint8_t *arMessage)
 {
-    TESForm* v1;
     char *v2;
-    uint32_t v3;
     struct { uint8_t f0[1024]; char *f1; uint32_t f2; } buffer;
 
-    v1 = self->pfilterForm;
-    buffer.f1 = (char *)0x0;
-    v3 = 0;
+    TESForm* v1 = self->pfilterForm;
+    buffer.f1 = nullptr;
+    uint32_t v3 = 0;
     buffer.f2 = 0;
     if (v1 != 0) {
         v3 = v1->iFormID;
@@ -1403,11 +1401,10 @@ void BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call(lambda_5eb
     }
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(buffer.f0,"%s%s (%08X)",reinterpret_cast<uint64_t>(self->apLinePrefix),v2,v3);
     v2 = "";
-    if (buffer.f1 != (char *)0x0) {
+    if (buffer.f1 != nullptr) {
         v2 = buffer.f1;
     }
     BSFixedString_operator_shl(arMessage,v2);
-    return;
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call
 

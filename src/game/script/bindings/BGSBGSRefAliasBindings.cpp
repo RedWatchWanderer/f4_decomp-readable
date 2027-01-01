@@ -115,8 +115,8 @@ void GameScript_mem_ReferenceAlias_ApplyToRef(uint64_t apVM, uint32_t auiStackID
     uint64_t l18[2];
     uint64_t h20[1];
     uint64_t handle;
-    if ((arg1 != (uint64_t)0)) {
-        if (((uint8_t)((uint8_t)(((fields::BGSRefAlias *)apSelf)->uiFlags >> (uint8_t)0x16) & (uint8_t)0x1) != (uint8_t)0x0)) {
+    if (arg1 != (uint64_t)0) {
+        if ((uint8_t)((uint8_t)(((fields::BGSRefAlias *)apSelf)->uiFlags >> (uint8_t)0x16) & (uint8_t)0x1) != (uint8_t)0x0) {
             handle = TESObjectREFR_GetHandle(arg1, ((uint8_t*)h20));
             BGSRefAlias_ApplyToRef(apSelf, handle, 0);
             return;
@@ -241,11 +241,11 @@ uint64_t TESQuest_ForceRefIntoAlias(uint64_t, uint32_t, uint64_t);
 
 uint64_t GameScript_mem_ReferenceAlias_ForceRefTo(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
 {
-    if (!(arg1 == 0)) {
+    if (arg1 != 0) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apSelf + 0x10);
-        if (!(value1 == 0)) {
+        if (value1 != 0) {
             const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0xf4);
-            if (!((value2 & 1) == 0)) {
+            if ((value2 & 1) != 0) {
                 const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apSelf + 0x18);
                 return TESQuest_ForceRefIntoAlias(value1, value3, arg1);
             }

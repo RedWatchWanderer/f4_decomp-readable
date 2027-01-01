@@ -65,7 +65,6 @@ void NiExtraData_LinkObject();
 void NiColorExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141bd0f10  gamebryo/corelibs/nimain/NiColorExtraData.cpp:78
@@ -74,7 +73,6 @@ void NiExtraData_RegisterStreamables();
 void NiColorExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd0f20  gamebryo/corelibs/nimain/NiColorExtraData.cpp:83
@@ -241,7 +239,6 @@ void NiColorExtraData_CreateObject();
 void CreateNS_NiColorExtraData_Create(void)
 {
     NiColorExtraData_CreateObject();
-    return;
 }
 
 // @f4 0x141bd11a0  gamebryo/corelibs/nimain/NiColorExtraData.inl:18

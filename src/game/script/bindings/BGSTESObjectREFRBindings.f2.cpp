@@ -307,8 +307,7 @@ bool GameVM_QueuePostRenderCall(void* gameVM, const BSTSmartPointer_GameScript_D
 
 bool IVirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsigned int auiStackID, TESObjectREFR* self, float arg1, float arg2, float arg3, float arg4)
 {
-    bool failed;
-    failed = true;
+    bool failed = true;
     bool result = true;
     if (self->Get3D()) {
         if (arg1 == NiPoint3_ZERO.x && arg2 == NiPoint3_ZERO.y && arg3 == NiPoint3_ZERO.z) {
@@ -481,8 +480,8 @@ extern "C" float mem_ObjectReference_GetHeadingAngle(
 
         float angle = NiPoint3_GetZAngleFromVector(&kheadingToTarget.direction);
         float halfTurn = 180.0f;
-        angle = angle - self->data_Angle_z;
-        angle = angle * RAD_TO_DEG_BGSTESObjectREFRBindings;
+        angle -= self->data_Angle_z;
+        angle *= RAD_TO_DEG_BGSTESObjectREFRBindings;
         if (angle > halfTurn)
             return fmodf_2(angle - -180.0f, 360.0f) - halfTurn;
         if (angle < -180.0f)

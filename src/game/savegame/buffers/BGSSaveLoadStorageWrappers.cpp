@@ -402,15 +402,14 @@ uint64_t SaveStorageWrapper_scalar_deleting_dtor(SaveStorageWrapper* a0, uint32_
 {
     uint64_t v0;
     uint8_t* v1;
-    StreamBuffer* t0;
     uint64_t t1;
     StreamBuffer* t2;
     uint64_t t3;
-    t0 = a0->upStreamBuffer._Myptr;
+    StreamBuffer* t0 = a0->upStreamBuffer._Myptr;
     *(uint64_t*)(a0) = (uint64_t)SaveStorageWrapper_vftable;
-    if ((t0 != (uint64_t)0)) {
+    if (t0 != (uint64_t)0) {
         t1 = ((Vol_10_uint64_t*)((uint8_t*)(uint8_t*)t0))->f;
-        if ((t1 != reinterpret_cast<uint64_t>(t0->Buffer.pPtr))) {
+        if (t1 != reinterpret_cast<uint64_t>(t0->Buffer.pPtr)) {
             a0->UseStreamBuffer = false;
             ((void (*)(uint8_t*, uint64_t, uint64_t))SaveStorageWrapper_dtor_data)(reinterpret_cast<uint8_t*>(a0), (((Vol_10_uint64_t*)((uint8_t*)(uint8_t*)t0))->f - reinterpret_cast<uint64_t>(t0->Buffer.pPtr)), reinterpret_cast<uint64_t>(t0->Buffer.pPtr));
             t2 = a0->upStreamBuffer._Myptr;
@@ -426,8 +425,8 @@ uint64_t SaveStorageWrapper_scalar_deleting_dtor(SaveStorageWrapper* a0, uint32_
         v1 = SaveStorageWrapper_vftable;
     }
     BSStorage_dtor(reinterpret_cast<uint8_t*>(a0));
-    if (((uint8_t)((uint8_t)a1 & (uint8_t)0x1) != (uint8_t)0x0)) {
-        if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    if ((uint8_t)((uint8_t)a1 & (uint8_t)0x1) != (uint8_t)0x0) {
+        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, a0, false);

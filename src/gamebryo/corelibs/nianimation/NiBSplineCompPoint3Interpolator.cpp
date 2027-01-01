@@ -71,7 +71,6 @@ void NiBSplinePoint3Interpolator_LinkObject();
 void NiBSplineCompPoint3Interpolator_LinkObject(void)
 {
     NiBSplinePoint3Interpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c37830  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:160
@@ -273,7 +272,6 @@ void NiBSplineCompPoint3Interpolator_CreateObject();
 void CreateNS_NiBSplineCompPoint3Interpolator_Create(void)
 {
     NiBSplineCompPoint3Interpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c37bd0
@@ -282,7 +280,6 @@ void NiBSplineInterpolator_dtor();
 void NiBSplineCompPoint3Interpolator_dtor(void)
 {
     NiBSplineInterpolator_dtor();
-    return;
 }
 
 // @f4 0x141c37be0
@@ -291,7 +288,6 @@ void NiBSplineInterpolator_dtor();
 void NiBSplinePoint3Interpolator_dtor(void)
 {
     NiBSplineInterpolator_dtor();
-    return;
 }
 
 // @f4 0x141c37bf0
@@ -338,7 +334,6 @@ void NiInterpolator_Update();
 void NiBSplineCompPoint3Interpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c37c70  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.h:54
@@ -347,7 +342,6 @@ void NiInterpolator_Update_NiColorA();
 void NiBSplineCompPoint3Interpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c37c80  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.h:52
@@ -356,7 +350,6 @@ void NiInterpolator_Update_NiQuatTransform();
 void NiBSplineCompPoint3Interpolator_Update_NiQuatTransform(void)
 {
     NiInterpolator_Update_NiQuatTransform();
-    return;
 }
 
 // @f4 0x141c37c90  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.h:55
@@ -365,7 +358,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiBSplineCompPoint3Interpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c37ca0  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.h:51
@@ -374,7 +366,6 @@ void NiInterpolator_Update_bool();
 void NiBSplineCompPoint3Interpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af1670  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:21

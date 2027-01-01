@@ -790,13 +790,12 @@ void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(DistanceEventData*
         __int64 sixth;
         __int64 seventh;
     } locals;
-    layout::BSScript_Object* value4;
     __int64 value5;
     __int64 value6;
     __int64 value7;
     __int64 fourth2;
     __int64 third2;
-    value4 = obj->pObject.pPtr;
+    layout::BSScript_Object* value4 = obj->pObject.pPtr;
     if (value4 != 0) {
         if (BSScript_Object_GetHandle(value4) == aObject) {
             if ((unsigned int)BSFixedString_QLength(aScriptName) != 0) {
@@ -820,7 +819,6 @@ void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(DistanceEventData*
             BSScript_ICachedErrorMessage_dtor((__int64)&locals);
         }
     }
-    return;
 }
 }   // namespace ns_GameScript_Internal_DistanceEventData_DumpToLogIfMatches
 

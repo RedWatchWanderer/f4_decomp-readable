@@ -2096,17 +2096,15 @@ void BSCRC32_GenerateCRC_2(__int64, int, int);
 
 void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 apActor)
 {
-    unsigned int value;
     __int64 value2;
-    __int64 value3;
     __int64 ptr;
     __int64 ptr2;
     __int64 ptr3;
     __int64 value4;
     __int64 value5;
-    value = *(int *)&((fields::Actor *)apActor)->iFormID;
+    unsigned int value = *(int *)&((fields::Actor *)apActor)->iFormID;
     BSCRC32_GenerateCRC_2((__int64)&value2, value, 0);
-    value3 = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTable;
+    __int64 value3 = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTable;
     if (value3 != 0) {
         ptr = ((((unsigned int)*(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiSize - 1) & (__int64)(unsigned int)(int)value2) << 4) + value3;
         if (*(__int64*)(ptr + 8) != 0) {
@@ -4907,13 +4905,11 @@ void MemoryManager_UpdateInitState(uint8_t*, uint32_t*);
 // src: PDB 1.10.155 (function name, class names)
 Object* BGSLoadFormData::CreateDataCopy()
 {
-    Object* object;
-
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    object = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, false);
+    Object* object = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, false);
     if (object != NULL)
     {
         object->unknown000 = this->unknown000;
@@ -5824,8 +5820,6 @@ bool BSTBTreePolicy_SetAtImpl_int64_int_ExpiredCellMapEntry_BSTObjectArenaScrapA
     NoOpFunctor functor;
     PreviousValueDetect previousValue;
     EntryAccum accum;
-    unsigned int uiHeightModified;
-    bool bResult;
 
     if (p->pRoot == nullptr)
     {
@@ -5849,10 +5843,10 @@ bool BSTBTreePolicy_SetAtImpl_int64_int_ExpiredCellMapEntry_BSTObjectArenaScrapA
     accum.Entry.iKey = 0;
     accum.Entry.iValue = 0;
     accum.pNode = nullptr;
-    uiHeightModified = 0;
+    unsigned int uiHeightModified = 0;
     previousValue.uiUniqueKey = 1;
 
-    bResult = BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_PreviousValueInvokedDetect(p, pRoot, &uiHeightModified, &accum, arKey, arValue,
+    bool bResult = BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_PreviousValueInvokedDetect(p, pRoot, &uiHeightModified, &accum, arKey, arValue,
                             &previousValue, false);
 
     if (uiHeightModified != 0)

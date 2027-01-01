@@ -63,7 +63,6 @@ void BGSConstructFormsInAllFilesMap_dtor();
 void BGSReconstructFormsInAllFilesMap_dtor(void)
 {
     BGSConstructFormsInAllFilesMap_dtor();
-    return;
 }
 
 // @f4 0x140cd7bb0  game/savegame/BGSReconstructFormsInAllFilesMap.cpp:30

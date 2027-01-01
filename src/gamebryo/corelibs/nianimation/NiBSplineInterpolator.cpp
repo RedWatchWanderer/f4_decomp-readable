@@ -131,42 +131,36 @@ void NiBSplineInterpolator_LoadBinary(uint8_t* self, uint8_t* kStream)
 {
     uint8_t* v0;
     uint8_t* v1;
-    uint64_t t0;
-    uint64_t t3;
-    uint8_t* resolveLinkID;
-    uint64_t t7;
-    uint8_t* resolveLinkID2;
-    uint64_t t10;
     NiInterpolator_LoadBinary(self, kStream);
-    t0 = *(uint64_t*)(kStream + 0x398);
+    uint64_t t0 = *(uint64_t*)(kStream + 0x398);
     reinterpret_cast<NiBinaryStream*>(t0)->Read(reinterpret_cast<void*>(self + 0x18), 4);
-    t3 = *(uint64_t*)(kStream + 0x398);
+    uint64_t t3 = *(uint64_t*)(kStream + 0x398);
     reinterpret_cast<NiBinaryStream*>(t3)->Read(reinterpret_cast<void*>(self + 0x1c), 4);
-    resolveLinkID = NiStream_ResolveLinkID(kStream);
-    t7 = *(uint64_t *)&((fields::NiBSplineInterpolator *)self)->m_spData_m_pObject;
-    if ((t7 != (uint64_t)resolveLinkID)) {
-        if (((uint64_t)resolveLinkID != (uint64_t)0)) {
+    uint8_t* resolveLinkID = NiStream_ResolveLinkID(kStream);
+    uint64_t t7 = *(uint64_t *)&((fields::NiBSplineInterpolator *)self)->m_spData_m_pObject;
+    if (t7 != (uint64_t)resolveLinkID) {
+        if ((uint64_t)resolveLinkID != (uint64_t)0) {
             _InterlockedIncrement((long*)(resolveLinkID + 0x8));
             v0 = resolveLinkID;
         } else {
             v0 = 0;
         }
         *(uint64_t *)&((fields::NiBSplineInterpolator *)self)->m_spData_m_pObject = (uint64_t)v0;
-        if ((t7 != (uint64_t)0)) {
+        if (t7 != (uint64_t)0) {
             ((NiRefObject *)t7)->DecRefCount();
         }
     }
-    resolveLinkID2 = NiStream_ResolveLinkID(kStream);
-    t10 = *(uint64_t *)&((fields::NiBSplineInterpolator *)self)->m_spBasisData_m_pObject;
-    if ((t10 != (uint64_t)resolveLinkID2)) {
-        if (((uint64_t)resolveLinkID2 != (uint64_t)0)) {
+    uint8_t* resolveLinkID2 = NiStream_ResolveLinkID(kStream);
+    uint64_t t10 = *(uint64_t *)&((fields::NiBSplineInterpolator *)self)->m_spBasisData_m_pObject;
+    if (t10 != (uint64_t)resolveLinkID2) {
+        if ((uint64_t)resolveLinkID2 != (uint64_t)0) {
             _InterlockedIncrement((long*)(resolveLinkID2 + 0x8));
             v1 = resolveLinkID2;
         } else {
             v1 = 0;
         }
         *(uint64_t *)&((fields::NiBSplineInterpolator *)self)->m_spBasisData_m_pObject = (uint64_t)v1;
-        if ((t10 != (uint64_t)0)) {
+        if (t10 != (uint64_t)0) {
             ((NiRefObject *)t10)->DecRefCount();
         }
     }
@@ -178,7 +172,6 @@ void NiInterpolator_LinkObject();
 void NiBSplineInterpolator_LinkObject(void)
 {
     NiInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c55a80  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:154
@@ -407,11 +400,10 @@ uint64_t NiBSplineBasisData_GetDegree3Basis(uint64_t);
 uint32_t NiBSplineInterpolator_GetControlPointCount(int64_t *self,uint16_t usChannel)
 
 {
-  uint16_t value1;
   int value2;
   uint32_t *degree3Basis;
 
-  value1 = (uint16_t)(reinterpret_cast<NiBSplineInterpolator*>(self)->GetChannelCount());
+  uint16_t value1 = (uint16_t)(reinterpret_cast<NiBSplineInterpolator*>(self)->GetChannelCount());
   if ((usChannel < value1) && (self[4] != 0)) {
     value2 = (int)(reinterpret_cast<NiBSplineInterpolator*>(self)->GetControlHandle(usChannel));
     if (value2 != 0xffff) {

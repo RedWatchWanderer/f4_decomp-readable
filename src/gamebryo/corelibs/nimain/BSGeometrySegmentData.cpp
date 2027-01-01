@@ -467,7 +467,6 @@ void NiObject_LinkObject();
 void BSGeometrySegmentData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141b9c250  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:597
@@ -476,7 +475,6 @@ void NiObject_RegisterStreamables();
 void BSGeometrySegmentData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141b9c260  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:604
@@ -577,7 +575,6 @@ void NiObject_IsEqual();
 void BSGeometrySegmentData_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 
 // @f4 0x141b9c4b0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:55

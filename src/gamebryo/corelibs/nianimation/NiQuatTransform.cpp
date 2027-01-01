@@ -240,7 +240,7 @@ void NiQuatTransform::HierInvert(NiQuatTransform& kDest) const
     }
     else
     {
-        fInvScale = fInvScale / m_fScale;
+        fInvScale /= m_fScale;
         kDest.m_fScale = fInvScale;
     }
 

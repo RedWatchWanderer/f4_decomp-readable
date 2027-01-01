@@ -473,11 +473,9 @@ void ExtraDataList_GetUniqueID(char*, uint16_t*, uint32_t*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSTESObjectREFRBindings_lambda_47568879_operator_call(char* self, char* aStack)
 {
-    uint16_t out1;
-    uint32_t uicontainerID;
     char* value1 = *reinterpret_cast<char**>((aStack + 0x18));
-    out1 = 0;
-    uicontainerID = 0;
+    uint16_t out1 = 0;
+    uint32_t uicontainerID = 0;
     ExtraDataList_GetUniqueID(value1, &out1, &uicontainerID);
     uint16_t value3 = *reinterpret_cast<uint16_t*>(self);
     uint16_t value4 = out1;
@@ -775,12 +773,12 @@ uint32_t BGSTESObjectREFRBindings_lambda_740c9704_operator_call(lambda_740c9704*
     uint8_t* t14;
     uint64_t t15;
     apForm = (uint64_t)a1_in;
-    if (((uint64_t)a1_in != (uint64_t)0)) {
+    if ((uint64_t)a1_in != (uint64_t)0) {
         t0 = *(uint8_t*)(a1_in + 0x1a);
-        if (((uint8_t)t0 == (uint8_t)0x4)) {
+        if ((uint8_t)t0 == (uint8_t)0x4) {
             t1 = reinterpret_cast<uint64_t>(self->apContainer);
             t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t1);
-            if ((t2 != (uint64_t)0)) {
+            if (t2 != (uint64_t)0) {
                 t3 = self->scrapRemoveA;
                 keywordItemCount = TESObjectREFR_GetKeywordItemCount((uint8_t*)t2, a1_in, NO_FORM, false, (uint8_t*)t3);
                 v0 = (uint64_t)keywordItemCount;
@@ -791,10 +789,10 @@ uint32_t BGSTESObjectREFRBindings_lambda_740c9704_operator_call(lambda_740c9704*
             *(uint8_t*)((uint8_t*)(uint8_t*)t5) = (uint8_t)0x1;
             v4 = t5;
         } else {
-            if (((uint8_t)t0 == (uint8_t)0x8)) {
+            if ((uint8_t)t0 == (uint8_t)0x8) {
                 t6 = reinterpret_cast<uint64_t>(self->apContainer);
                 t7 = *(uint64_t*)((uint8_t*)(uint8_t*)t6);
-                if ((t7 != (uint64_t)0)) {
+                if (t7 != (uint64_t)0) {
                     t8 = self->scrapRemoveA;
                     TESObjectREFR_GetComponentItems((uint8_t*)t7, a1_in, (uint8_t*)t8);
                     t9 = self->scrapComponents;
@@ -810,7 +808,7 @@ uint32_t BGSTESObjectREFRBindings_lambda_740c9704_operator_call(lambda_740c9704*
                 t12 = *(uint64_t*)(a1_in);
                 r13 = ((TESForm *)a1_in)->IsBoundObject();
                 t14 = *(uint8_t**)((uint8_t*)(uint8_t*)t12 + 0x170);
-                if (((uint8_t)r13 != (uint8_t)0x0)) {
+                if ((uint8_t)r13 != (uint8_t)0x0) {
                     AddUnique_TESForm_BSScrapArrayAllocator((uint8_t*)self->scrapRemoveA, (uint8_t*)&apForm);
                     t15 = reinterpret_cast<uint64_t>(self->bhasgood);
                     *(uint8_t*)((uint8_t*)(uint8_t*)t15) = (uint8_t)0x1;
@@ -2033,7 +2031,6 @@ void GameScript_MoveToBaseFunctor_SaveBaseData();
 void GameScript_MoveToOwnEditorLocFunctor_SaveImpl(void)
 {
     GameScript_MoveToBaseFunctor_SaveBaseData();
-    return;
 }
 }   // namespace ns_GameScript_MoveToOwnEditorLocFunctor_SaveImpl
 
@@ -6104,7 +6101,6 @@ uint64_t AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSAttachParentArray(uint64_
 
 uint32_t BGSTESObjectREFRBindings_lambda_c7f7a956_operator_call(uint64_t self, uint64_t apForm)
 {
-    uint64_t outputValue1;
     if (apForm == 0) {
         return 1;
     }
@@ -6113,7 +6109,7 @@ uint32_t BGSTESObjectREFRBindings_lambda_c7f7a956_operator_call(uint64_t self, u
         return 1;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = apForm;
+    uint64_t outputValue1 = apForm;
     AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSAttachParentArray(value2, reinterpret_cast<uintptr_t>(&outputValue1));
     return 1;
 }
@@ -6195,9 +6191,8 @@ uint64_t GameScript_ReadExtraData_lambda_77ed0261(uint64_t, uint64_t);
 
 uint64_t GameScript_mem_ObjectReference_GetActorRefOwner(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf)
 {
-    uint64_t outputValue1;
     uint64_t pretVal;
-    outputValue1 = reinterpret_cast<uintptr_t>(&pretVal);
+    uint64_t outputValue1 = reinterpret_cast<uintptr_t>(&pretVal);
     pretVal = 0;
     GameScript_ReadExtraData_lambda_77ed0261(apSelf, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value4 = pretVal;
@@ -6373,24 +6368,23 @@ uint32_t BSTArrayBase_AddUninitialized(uint8_t*, uint8_t*, uint32_t, uint32_t);
 uint32_t BGSTESObjectREFRBindings_lambda_10580ac7_operator_call(lambda_412e22a1* self, TESObjectREFR* apRef)
 {
     uint64_t l18[2];
-    uint8_t t0;
     uint64_t t1;
     uint64_t r2;
     BSScrapArray_Actor_ptr* t3;
     uint32_t t4;
     uint32_t addUninitialized;
-    t0 = apRef->cFormType;
-    if ((((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0) != (uint64_t)0)) {
+    uint8_t t0 = apRef->cFormType;
+    if (((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0) != (uint64_t)0) {
         t1 = *(uint64_t*)((uint8_t*)(uint8_t*)((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0));
         r2 = ((uint64_t (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x600))(((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0), 0);
-        if (((uint8_t)r2 == (uint8_t)0x0)) {
+        if ((uint8_t)r2 == (uint8_t)0x0) {
             t3 = self->outrefA;
             t4 = t3->uiAllocSize;
             *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             *(uint64_t*)((uint8_t*)l18 + 0x8) = reinterpret_cast<uint64_t>(t3);
             addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(reinterpret_cast<uint64_t>(t3) + (uint64_t)0x18), ((uint8_t*)l18), t4, 8);
-            if ((addUninitialized != 0xffffffffu)) {
-                if (((reinterpret_cast<uint64_t>(t3->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
+            if (addUninitialized != 0xffffffffu) {
+                if ((reinterpret_cast<uint64_t>(t3->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0) {
                     *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t3->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = ((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0);
                     return BSContainer::Continue;
                 } else {
@@ -7854,10 +7848,9 @@ void GameScript_LogFormError_TESForm(void*, char*, void*, uint32_t, int);
 
 float GameScript_mem_ObjectReference_GetWorkshopResourceDamage(void* apVM, uint32_t auiStackID, void* apSelf, void* arg1)
 {
-    bool flag;
     float fresult;
 
-    flag = Workshop_IsWorkshopActi(apSelf);
+    bool flag = Workshop_IsWorkshopActi(apSelf);
     if (flag)
     {
         if (arg1 != NULL)
@@ -8047,9 +8040,8 @@ uint64_t GameScript_ReadExtraData_lambda_ea0ff11a(uint64_t, uint64_t);
 
 uint32_t GameScript_mem_ObjectReference_HasActorRefOwner(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf)
 {
-    uint64_t outputValue1;
     bool bretVal;
-    outputValue1 = reinterpret_cast<uintptr_t>(&bretVal);
+    uint64_t outputValue1 = reinterpret_cast<uintptr_t>(&bretVal);
     bretVal = false;
     GameScript_ReadExtraData_lambda_ea0ff11a(apSelf, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint8_t value4 = bretVal;
@@ -8735,9 +8727,8 @@ uint64_t GameScript_ReadExtraData_lambda_fc5a5468(uint64_t, uint64_t);
 
 uint32_t GameScript_mem_ObjectReference_IsQuestItem(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf)
 {
-    uint64_t outputValue1;
     uint8_t outputValue2;
-    outputValue1 = reinterpret_cast<uintptr_t>(&outputValue2);
+    uint64_t outputValue1 = reinterpret_cast<uintptr_t>(&outputValue2);
     outputValue2 = 0;
     GameScript_ReadExtraData_lambda_fc5a5468(apSelf, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint8_t value4 = outputValue2;
@@ -9322,12 +9313,10 @@ void MemoryManager_UpdateInitState(char *, uint32_t *);
 
 uint32_t GameScript_mem_ObjectReference_RaidTargetsAvailable(uint8_t *apVM,uint32_t auiStackID,Owner *apSelf,uint8_t *arg1, int64_t arg2,uint8_t *arg3,uint8_t *arg4,uint8_t *arg5, bool arg6,bool arg7,bool arg8,bool arg9,bool arg10)
 {
-    uint8_t *v1;
-    uint32_t returnVal;
     char *v3;
     struct { uint8_t *f0; uint32_t f1; } text;
 
-    text.f0 = (uint8_t *)0x0;
+    text.f0 = nullptr;
     text.f1 = 0;
     BSStringT_char_1_DynamicMemoryManagementPol_Set((uint8_t *)&text.f0,"",0);
     if (arg2 != 0) {
@@ -9337,9 +9326,9 @@ uint32_t GameScript_mem_ObjectReference_RaidTargetsAvailable(uint8_t *apVM,uint3
             TESDescription_GetDescription((uint8_t *)(arg2 + 0x30),(uint8_t *)&text.f0,(uint8_t *)0x0);
         }
     }
-    returnVal = nsWS_Caravan_CanShowMenu(apSelf->TESObjectREFR_GetHandle(),arg1,(uint8_t *)&text.f0, arg3,arg4,arg5,arg6,arg7,arg8,arg9,arg10,apVM, auiStackID);
-    v1 = text.f0;
-    if (text.f0 != (uint8_t *)0x0) {
+    uint32_t returnVal = nsWS_Caravan_CanShowMenu(apSelf->TESObjectREFR_GetHandle(),arg1,(uint8_t *)&text.f0, arg3,arg4,arg5,arg6,arg7,arg8,arg9,arg10,apVM, auiStackID);
+    uint8_t *v1 = text.f0;
+    if (text.f0 != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState((char *)(&MemoryManager_Instance_cbuffer),(uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
@@ -11052,14 +11041,13 @@ unsigned char SetScaleFunctor::LoadImpl(BSStorage* aStorage, void* apArg3, void*
 {
     float tmp;
     int value3;
-    unsigned char result;
     int result2;
     void* value8;
     IVirtualMachine* value9;
     void* value6;
     void* value7;
     void* result3;
-    result = GameScript_LoadObjectReferenceHandle(aStorage, &m10, arDataValid);
+    unsigned char result = GameScript_LoadObjectReferenceHandle(aStorage, &m10, arDataValid);
     unsigned char value5;
     if (result != 0)
     {
@@ -11736,16 +11724,15 @@ void GameScript_mem_ObjectReference_StoreInWorkshop(uint64_t apVM, uint32_t auiS
 {
     TESForm* v0;
     TESForm* v1;
-    bool workshopActi;
     uint32_t t1;
     uint8_t* uint;
-    workshopActi = Workshop_IsWorkshopActi((uint8_t*)apSelf);
-    if (((uint8_t)workshopActi != (uint8_t)0x0)) {
-        if ((arg1 != (uint64_t)0)) {
-            if ((arg2 > 0)) {
+    bool workshopActi = Workshop_IsWorkshopActi((uint8_t*)apSelf);
+    if ((uint8_t)workshopActi != (uint8_t)0x0) {
+        if (arg1 != (uint64_t)0) {
+            if (arg2 > 0) {
                 t1 = arg1->iFormID;
                 uint = Workshop_GetRecipe_uint(t1);
-                if (((uint64_t)uint == (uint64_t)0)) {
+                if ((uint64_t)uint == (uint64_t)0) {
                     GameScript_LogFormError_TESForm((uint8_t*)apSelf, str_StoreInWorkshop_called_with_a_form_that, (uint8_t*)apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
                 } else {
                     Workshop_AddStoredItem((uint8_t*)apSelf, (uint8_t*)arg1, arg2);
@@ -15322,15 +15309,10 @@ __int64 ExtraDataList_GetOwnerAsRef(__int64);
 
 int BGSTESObjectREFRBindings_lambda_5dee284a_operator_call(__int64 self, __int64 aStack)
 {
-    unsigned int result;
-    unsigned int zero;
-    unsigned short usitemID;
-    unsigned int uicontainerID;
-
-    result = 1;
-    zero = 0;
-    usitemID = (unsigned short)zero;
-    uicontainerID = zero;
+    unsigned int result = 1;
+    unsigned int zero = 0;
+    unsigned short usitemID = (unsigned short)zero;
+    unsigned int uicontainerID = zero;
     ExtraDataList_GetUniqueID(*(__int64*)(aStack + 0x18), (__int64)&usitemID, (__int64)&uicontainerID);
     result = 1;
     if (usitemID == *(unsigned short*)(self))
@@ -18238,7 +18220,7 @@ void BGSListForm::ForEachIDAndItemInList(Object3* arFunc)
                     result->m0 = pform;
                 }
             }
-            cur = cur + 1;
+            ++cur;
         } while (((unsigned int)cur) < ArrayOfForms_iSize);
     }
     if (pScriptAddedTempFormA != 0 && pScriptAddedTempFormA->iSize > (unsigned int)value4)
@@ -18258,7 +18240,7 @@ void BGSListForm::ForEachIDAndItemInList(Object3* arFunc)
                 }
             }
             cur2 = pScriptAddedTempFormA;
-            cur3 = cur3 + 1;
+            ++cur3;
         } while (((unsigned int)cur3) < cur2->iSize);
     }
 }
@@ -19965,14 +19947,13 @@ uint64_t ExtraDataList_GetOwner(ExtraDataList*);
 
 void GameScript_ReadExtraData_lambda_527243cd(layout::GameScript_RefrOrInventoryObj* aObj, lambda_527243cd* aFunctor)
 {
-    uint64_t outputValue1;
     layout::TESObjectREFR* value1 = reinterpret_cast<layout::TESObjectREFR*>(aObj->pRef);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         ExtraDataList* value2 = value1->spExtraList.pPtr;
         const uint64_t callResult1 = ExtraDataList_GetOwner(value2);
-        if (!(callResult1 == 0)) {
+        if (callResult1 != 0) {
             const uint8_t value4 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x1a);
-            if (!(value4 != 0x2d)) {
+            if (value4 == 0x2d) {
                 const uint64_t value5 = reinterpret_cast<uint64_t>(aFunctor->pretVal);
                 *reinterpret_cast<uint64_t*>(value5) = callResult1;
                 return;
@@ -19981,11 +19962,10 @@ void GameScript_ReadExtraData_lambda_527243cd(layout::GameScript_RefrOrInventory
         }
         return;
     }
-    outputValue1 = reinterpret_cast<uint64_t>(aFunctor);
+    uint64_t outputValue1 = reinterpret_cast<uint64_t>(aFunctor);
     const uint16_t value3 = aObj->usUniqueID;
     const uint64_t value4 = reinterpret_cast<uint64_t>(reinterpret_cast<layout::TESObjectREFR*>(aObj->pContainer));
     const uint64_t callResult1 = GameScript_ReadInventoryObj_lambda_3586aa96(value4, static_cast<uint32_t>(value3), reinterpret_cast<uintptr_t>(&outputValue1));
-    return;
 }
 }   // namespace ns_GameScript_ReadExtraData_lambda_527243cd
 
@@ -20013,24 +19993,23 @@ void GameScript_ReadInventoryObj_lambda_3bda610e(TESObjectREFR* arContainer, uin
     const uint64_t value1 = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
     localState1.value1 = static_cast<uint16_t>(usUniqueID);
     localState1.value2 = aFunctor;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
         const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4843f1a1(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState1));
-        if (!(value1 + 0x78 == 0)) {
+        if (value1 + 0x78 != 0) {
             const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
             return;
         }
         return;
     }
     const uint64_t callResult1 = TESObjectREFR_HasContainer();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint64_t callResult2 = BGSInventoryItem_GetScratchItem();
         localState2.value1 = callResult2;
         localState2.value2 = reinterpret_cast<uintptr_t>(&localState1);
         const uint64_t callResult3 = TESContainer_ForEachContainerObject_lambda_c23c2480(callResult1, reinterpret_cast<uintptr_t>(&localState2));
         return;
     }
-    return;
 }
 }   // namespace ns_GameScript_ReadInventoryObj_lambda_3bda610e
 
@@ -20058,24 +20037,23 @@ void GameScript_ReadInventoryObj_lambda_3df06eb0(TESObjectREFR* arContainer, uin
     const uint64_t value1 = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
     localState1.value1 = static_cast<uint16_t>(usUniqueID);
     localState1.value2 = aFunctor;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
         const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4856fa62(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState1));
-        if (!(value1 + 0x78 == 0)) {
+        if (value1 + 0x78 != 0) {
             const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
             return;
         }
         return;
     }
     const uint64_t callResult1 = TESObjectREFR_HasContainer();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint64_t callResult2 = BGSInventoryItem_GetScratchItem();
         localState2.value1 = callResult2;
         localState2.value2 = reinterpret_cast<uintptr_t>(&localState1);
         const uint64_t callResult3 = TESContainer_ForEachContainerObject_lambda_db3841b3(callResult1, reinterpret_cast<uintptr_t>(&localState2));
         return;
     }
-    return;
 }
 }   // namespace ns_GameScript_ReadInventoryObj_lambda_3df06eb0
 
@@ -20103,24 +20081,23 @@ void GameScript_ReadInventoryObj_lambda_15176b79(TESObjectREFR* arContainer, uin
     const uint64_t value1 = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
     localState1.value1 = static_cast<uint16_t>(usUniqueID);
     localState1.value2 = aFunctor;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
         const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_356215e0(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState1));
-        if (!(value1 + 0x78 == 0)) {
+        if (value1 + 0x78 != 0) {
             const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
             return;
         }
         return;
     }
     const uint64_t callResult1 = TESObjectREFR_HasContainer();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint64_t callResult2 = BGSInventoryItem_GetScratchItem();
         localState2.value1 = callResult2;
         localState2.value2 = reinterpret_cast<uintptr_t>(&localState1);
         const uint64_t callResult3 = TESContainer_ForEachContainerObject_lambda_cc843142(callResult1, reinterpret_cast<uintptr_t>(&localState2));
         return;
     }
-    return;
 }
 }   // namespace ns_GameScript_ReadInventoryObj_lambda_15176b79
 
@@ -20148,24 +20125,23 @@ void GameScript_ReadInventoryObj_lambda_383d2147(TESObjectREFR* arContainer, uin
     const uint64_t value1 = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
     localState1.value1 = static_cast<uint16_t>(usUniqueID);
     localState1.value2 = aFunctor;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
         const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ca0d0b9c(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState1));
-        if (!(value1 + 0x78 == 0)) {
+        if (value1 + 0x78 != 0) {
             const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
             return;
         }
         return;
     }
     const uint64_t callResult1 = TESObjectREFR_HasContainer();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint64_t callResult2 = BGSInventoryItem_GetScratchItem();
         localState2.value1 = callResult2;
         localState2.value2 = reinterpret_cast<uintptr_t>(&localState1);
         const uint64_t callResult3 = TESContainer_ForEachContainerObject_lambda_c6f33770(callResult1, reinterpret_cast<uintptr_t>(&localState2));
         return;
     }
-    return;
 }
 }   // namespace ns_GameScript_ReadInventoryObj_lambda_383d2147
 

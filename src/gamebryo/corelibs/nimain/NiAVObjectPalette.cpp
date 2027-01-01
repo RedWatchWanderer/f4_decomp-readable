@@ -11,7 +11,6 @@ void NiObject_CopyMembers();
 void NiAVObjectPalette_CopyMembers(void)
 {
     NiObject_CopyMembers();
-    return;
 }
 
 // @f4 0x141bc9a80  gamebryo/corelibs/nimain/NiAVObjectPalette.cpp:40
@@ -20,7 +19,6 @@ void NiObject_LoadBinary();
 void NiAVObjectPalette_LoadBinary(void)
 {
     NiObject_LoadBinary();
-    return;
 }
 
 // @f4 0x141bc9a90  gamebryo/corelibs/nimain/NiAVObjectPalette.cpp:45
@@ -29,7 +27,6 @@ void NiObject_LinkObject();
 void NiAVObjectPalette_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141bc9aa0  gamebryo/corelibs/nimain/NiAVObjectPalette.cpp:50
@@ -46,7 +43,6 @@ void NiObject_SaveBinary();
 void NiAVObjectPalette_SaveBinary(void)
 {
     NiObject_SaveBinary();
-    return;
 }
 
 // @f4 0x141bc9ad0  gamebryo/corelibs/nimain/NiAVObjectPalette.cpp:64

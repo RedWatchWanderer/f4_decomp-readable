@@ -83,18 +83,18 @@ void BSPSysHavokUpdateModifier_CopyMembers(layout::BSPSysHavokUpdateModifier* se
 {
     NiPSysMeshUpdateModifier_CopyMembers();
     NiPSysRotationModifier* value291 = self->spRotationModifier.m_pObject;
-    if (!(value291 == 0)) {
+    if (value291 != 0) {
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value291);
         const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(value291)->CreateClone(arCloning);
         NiPSysRotationModifier* value501 = apDest->spRotationModifier.m_pObject;
-        if (!(reinterpret_cast<uint64_t>(value501) == callResult441)) {
-            if (!(callResult441 == 0)) {
+        if (reinterpret_cast<uint64_t>(value501) != callResult441) {
+            if (callResult441 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult441)->value);
             }
             apDest->spRotationModifier.m_pObject = reinterpret_cast<NiPSysRotationModifier*>(callResult441);
-            if (!(value501 == 0)) {
+            if (value501 != 0) {
                 const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
-                if (!(atomicValue771 != 0)) {
+                if (atomicValue771 == 0) {
                     const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value501);
                     reinterpret_cast<DispatchInterface_56*>(value501)->DeleteThis();
                     return;
@@ -420,8 +420,8 @@ public:
 void BSPSysHavokUpdateModifier_SetCollisionObjectHandler(layout::BSPSysHavokUpdateModifier* self, uint64_t apHandler)
 {
     layout::BSPSysHavokUpdateModifier_ICollisionObjectHandler* value131 = self->pCollisionObjectHandler;
-    if (!(reinterpret_cast<uint64_t>(value131) == apHandler)) {
-        if (!(value131 == 0)) {
+    if (reinterpret_cast<uint64_t>(value131) != apHandler) {
+        if (value131 != 0) {
             const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value131);
             delete reinterpret_cast<DispatchInterface_26*>(value131);
         }
@@ -1047,7 +1047,6 @@ void BSPSysHavokUpdateModifier_CreateObject();
 void CreateNS_BSPSysHavokUpdateModifier_Create(void)
 {
     BSPSysHavokUpdateModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c60ea0

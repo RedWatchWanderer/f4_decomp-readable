@@ -107,7 +107,6 @@ void NiCollisionObject_LinkObject();
 void NiCollisionData_LinkObject(void)
 {
     NiCollisionObject_LinkObject();
-    return;
 }
 
 // @f4 0x141be00c0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:777
@@ -317,7 +316,6 @@ void NiCollisionObject_SetSceneGraphObject();
 void NiCollisionData_SetSceneGraphObject(void)
 {
     NiCollisionObject_SetSceneGraphObject();
-    return;
 }
 
 // @f4 0x141be04b0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:452
@@ -1020,7 +1018,6 @@ void NiCollisionData_CreateObject();
 void CreateNS_NiCollisionData_Create(void)
 {
     NiCollisionData_CreateObject();
-    return;
 }
 
 // @f4 0x141be0f50  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77

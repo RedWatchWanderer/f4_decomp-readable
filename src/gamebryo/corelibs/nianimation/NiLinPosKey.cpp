@@ -290,7 +290,6 @@ void NiPosKey_Equal();
 void NiLinPosKey_Equal(void)
 {
     NiPosKey_Equal();
-    return;
 }
 }   // namespace ns_NiLinPosKey_Equal
 

@@ -291,10 +291,10 @@ uint8_t GameScript_SendPlayerToJailFunctor_LoadImpl(uint64_t self, uint64_t aSto
 {
     uint8_t outputValue1;
     const uint64_t callResult1 = GameScript_ReadFormIDFromSave(aStorage, self + 0x10, arg3, arg4);
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(aStorage);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_30*>(aStorage)->Read(1, reinterpret_cast<uintptr_t>(&outputValue1));
-        if (!(static_cast<uint32_t>(callResult2) != 0)) {
+        if (static_cast<uint32_t>(callResult2) == 0) {
             const uint8_t value4 = outputValue1;
             *reinterpret_cast<uint8_t*>(self + 0x14) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
             return 1;

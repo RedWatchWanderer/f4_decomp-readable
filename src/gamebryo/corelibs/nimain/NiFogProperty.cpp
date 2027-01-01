@@ -172,7 +172,6 @@ void NiProperty_LinkObject();
 void NiFogProperty_LinkObject(void)
 {
     NiProperty_LinkObject();
-    return;
 }
 
 // @f4 0x141bd1e70  gamebryo/corelibs/nimain/NiFogProperty.cpp:83
@@ -181,7 +180,6 @@ void NiProperty_RegisterStreamables();
 void NiFogProperty_RegisterStreamables(void)
 {
     NiProperty_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd1e80  gamebryo/corelibs/nimain/NiFogProperty.cpp:88
@@ -249,7 +247,6 @@ void NiFogProperty_CreateObject();
 void CreateNS_NiFogProperty_Create(void)
 {
     NiFogProperty_CreateObject();
-    return;
 }
 
 // @f4 0x141bd20f0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36

@@ -1396,7 +1396,6 @@ void NiPathController_CreateObject();
 void CreateNS_NiPathController_Create(void)
 {
     NiPathController_CreateObject();
-    return;
 }
 
 // @f4 0x141c42420  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36

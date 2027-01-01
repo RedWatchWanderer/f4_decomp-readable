@@ -1403,7 +1403,6 @@ void NiPathInterpolator_CreateObject();
 void CreateNS_NiPathInterpolator_Create(void)
 {
     NiPathInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c234c0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
@@ -2082,7 +2081,6 @@ void NiInterpolator_Update();
 void NiPathInterpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c23cc0  gamebryo/corelibs/nianimation/NiPathInterpolator.h:139
@@ -2091,7 +2089,6 @@ void NiInterpolator_Update_NiColorA();
 void NiPathInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c23cd0  gamebryo/corelibs/nianimation/NiPathInterpolator.h:138
@@ -2100,7 +2097,6 @@ void NiInterpolator_Update_NiPoint3();
 void NiPathInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c23ce0  gamebryo/corelibs/nianimation/NiPathInterpolator.h:140
@@ -2109,7 +2105,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiPathInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c23cf0  gamebryo/corelibs/nianimation/NiPathInterpolator.h:136
@@ -2118,7 +2113,6 @@ void NiInterpolator_Update_bool();
 void NiPathInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af0b30  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:21

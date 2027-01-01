@@ -57,7 +57,6 @@ void BSScript_ICachedErrorMessage_dtor(uint8_t *);
 
 float GameScript_st_Math_asin(int64_t *apVM,uint32_t auiStackID,uint64_t a3,float arg1)
 {
-    float v1;
     struct { uint8_t **f0; char *f1; } m_s28;
     uint8_t s18[16];
 
@@ -71,7 +70,7 @@ float GameScript_st_Math_asin(int64_t *apVM,uint32_t auiStackID,uint64_t a3,floa
         BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s28.f0);
         return 0.0f;
     }
-    v1 = (float)asinf(arg1);
+    float v1 = (float)asinf(arg1);
     return v1 * RAD_TO_DEG_BGSMathBindings;
 }
 }   // namespace ns_GameScript_st_Math_asin

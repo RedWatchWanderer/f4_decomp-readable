@@ -69,7 +69,6 @@ void NiIntersector_Test(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->Find();
-    return;
 }
 
 // @f4 0x141bfbf10  gamebryo/corelibs/nicollision/NiIntersector.cpp:160

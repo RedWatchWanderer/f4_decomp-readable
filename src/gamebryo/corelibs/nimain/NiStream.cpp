@@ -770,7 +770,7 @@ uint64_t NiStream_ResolveLinkID(layout::NiStream* self)
     uint32_t uiLinkID;
     self->m_pkIstr->Read(&uiLinkID, 4);
     const uint32_t value5 = uiLinkID;
-    if (!(value5 != 0xffffffffu)) {
+    if (value5 == 0xffffffffu) {
         return static_cast<uint64_t>(0);
     }
     layout::NiPointer_NiObject* value6 = self->m_kObjects.m_pBase;
@@ -1100,7 +1100,6 @@ void NiStream_SDMShutdown()
         return;
     }
     delete reinterpret_cast<DispatchInterface_32*>(value4);
-    return;
 }
 }   // namespace ns_NiStream_SDMShutdown
 
@@ -1173,7 +1172,7 @@ extern uint8_t NiStream_bUseDefaultPath;
 uint8_t NiStream_GetNextSearchPath(uint64_t self, uint64_t pcPath, unsigned int)
 {
     const uint8_t value1 = NiStream_bUseDefaultPath;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>(pcPath), static_cast<size_t>(0x104), reinterpret_cast<const char*>(self + 0x5f0), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x104) - 0x1))));
         NiStream_bUseDefaultPath = 0;
         return 1;
@@ -2250,12 +2249,11 @@ extern uint64_t BSFixedString_QString(uint64_t);
 uint32_t NiStream_GetStringID(int64_t self,int64_t *kString)
 {
   uint32_t index;
-  int64_t string;
   int64_t *value3;
   uint32_t stringCount;
   int64_t stringHandle;
 
-  string = BSFixedString_QString((uint64_t)(kString));
+  int64_t string = BSFixedString_QString((uint64_t)(kString));
   if (string != 0) {
     stringCount = ((fields::NiStream *)self)->m_kFixedStrings_m_uiSize;
     index = 0;
@@ -2266,8 +2264,8 @@ uint32_t NiStream_GetStringID(int64_t self,int64_t *kString)
         if (stringHandle == *value3) {
           return index;
         }
-        index = index + 1;
-        value3 = value3 + 1;
+        ++index;
+        ++value3;
       } while (index < stringCount);
     }
   }
@@ -2703,7 +2701,7 @@ uint64_t NiTArray_ctor_NiStream(uint64_t self, uint64_t uiMaxSize, uint64_t uiGr
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiStream);
     *reinterpret_cast<uint16_t*>(self + 0x16) = static_cast<uint16_t>(uiGrowBy);
     *reinterpret_cast<uint32_t*>(self + 0x12) = 0;
-    if (!(static_cast<uint16_t>(uiMaxSize) == 0)) {
+    if (static_cast<uint16_t>(uiMaxSize) != 0) {
         const uint64_t callResult1 = NiMalloc_uint64((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(uiMaxSize))) << 3));
         *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
         return self;
@@ -2725,7 +2723,7 @@ uint64_t NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_ctor(uint64_
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable);
     *reinterpret_cast<uint32_t*>(self + 0x1c) = static_cast<uint32_t>(uiGrowBy);
     *reinterpret_cast<uint64_t*>(self + 0x14) = static_cast<uint64_t>(0);
-    if (!(static_cast<uint32_t>(uiMaxSize) == 0)) {
+    if (static_cast<uint32_t>(uiMaxSize) != 0) {
         const uint64_t callResult1 = NiMalloc_uint64((static_cast<uint64_t>(static_cast<uint32_t>(uiMaxSize)) << 2));
         *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
         return self;
@@ -2747,7 +2745,7 @@ uint64_t NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_cto
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTLargeArray_vftable);
     *reinterpret_cast<uint32_t*>(self + 0x1c) = static_cast<uint32_t>(uiGrowBy);
     *reinterpret_cast<uint64_t*>(self + 0x14) = static_cast<uint64_t>(0);
-    if (!(static_cast<uint32_t>(uiMaxSize) == 0)) {
+    if (static_cast<uint32_t>(uiMaxSize) != 0) {
         const uint64_t callResult1 = NiTNewInterface_NiPointer_NiObject_Allocate(static_cast<uint32_t>(uiMaxSize));
         *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
         return self;
@@ -2870,7 +2868,7 @@ uint64_t NiTLargePrimitiveArray_unsigned_int_ctor(uint64_t self, uint64_t uiMaxS
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable);
     *reinterpret_cast<uint32_t*>(self + 0x1c) = static_cast<uint32_t>(uiGrowBy);
     *reinterpret_cast<uint64_t*>(self + 0x14) = static_cast<uint64_t>(0);
-    if (!(static_cast<uint32_t>(uiMaxSize) == 0)) {
+    if (static_cast<uint32_t>(uiMaxSize) != 0) {
         const uint64_t callResult421 = NiMalloc_uint64((static_cast<uint64_t>(static_cast<uint32_t>(uiMaxSize)) << 2));
         *reinterpret_cast<uint64_t*>(self + 0x8) = callResult421;
     } else {
@@ -4735,7 +4733,6 @@ void NiFree_NiMemoryDefines();
 void NiTMallocInterface_void_cdecl_NiStream_NiObject_Deallocate(void)
 {
     NiFree_NiMemoryDefines();
-    return;
 }
 }   // namespace ns_NiTMallocInterface_void_cdecl_NiStream_NiObject_Deallocate
 
@@ -5401,37 +5398,34 @@ inline uint32_t decref_18(int64_t * v1, int64_t * v3, int64_t * v4)
 uint8_t * NiTLargeArray_RemoveAt(uint8_t *self, uint8_t *a1,uint32_t a2)
 {
     int64_t *v1;
-    int64_t *v2;
-    int64_t *v3;
-    int64_t *v4;
 
     if (a2 >= *(uint32_t *)(self + 0x14)) {
         *(uint64_t *)a1 = 0;
         return a1;
     }
-    v2 = *(int64_t **)((uint64_t)a2 * 8 + *(int64_t *)(self + 8));
-    if (v2 != (int64_t *)0x0) {
+    int64_t *v2 = *(int64_t **)((uint64_t)a2 * 8 + *(int64_t *)(self + 8));
+    if (v2 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v2 + 1));
     }
-    v4 = (int64_t *)(*(int64_t *)(self + 8) + (uint64_t)a2 * 8);
-    v3 = (int64_t *)*v4;
-    if (v3 != (int64_t *)0x0) {
+    int64_t *v4 = (int64_t *)(*(int64_t *)(self + 8) + (uint64_t)a2 * 8);
+    int64_t *v3 = (int64_t *)*v4;
+    if (v3 != nullptr) {
         *v4 = 0;
         v1 = v3 + 1;
         decref_18(v1, v3, v4);
     }
-    if (v2 != (int64_t *)0x0) {
-        *(int *)(self + 0x18) = *(int *)(self + 0x18) + -1;
+    if (v2 != nullptr) {
+        --*(int *)(self + 0x18);
     }
     if (a2 == *(int *)(self + 0x14) - 1U) {
         *(uint32_t *)(self + 0x14) = *(int *)(self + 0x14) - 1U;
     }
     *(int64_t **)a1 = v2;
-    if (v2 != (int64_t *)0x0) {
+    if (v2 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v2 + 1));
     }
     *(int64_t **)a1 = v2;
-    if (v2 != (int64_t *)0x0) {
+    if (v2 != nullptr) {
         v3 = v2 + 1;
         if (_InterlockedDecrement((long *)&*v3) == 0) {
             (*(void (**)(int64_t *))(*v2 + 8))(v2);

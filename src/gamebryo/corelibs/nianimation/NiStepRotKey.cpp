@@ -102,7 +102,6 @@ void NiStepRotKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
   pkNewKey[2] = pkOrigKey[2];
   pkNewKey[3] = pkOrigKey[3];
   pkNewKey[4] = pkOrigKey[4];
-  return;
 }
 
 // @f4 0x141c51e00  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:57
@@ -134,7 +133,6 @@ void NiRotKey_FillDerivedVals();
 void NiStepRotKey_FillDerivedVals(void)
 {
     NiRotKey_FillDerivedVals();
-    return;
 }
 
 // @f4 0x141c52100  gamebryo/corelibs/nianimation/NiStepRotKey.inl:17
@@ -217,7 +215,6 @@ void NiRotKey_Equal();
 void NiStepRotKey_Equal(void)
 {
     NiRotKey_Equal();
-    return;
 }
 }   // namespace ns_NiStepRotKey_Equal
 

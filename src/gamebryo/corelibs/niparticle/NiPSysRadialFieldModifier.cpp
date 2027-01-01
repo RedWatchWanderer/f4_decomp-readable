@@ -62,7 +62,6 @@ void NiPSysFieldModifier_LinkObject();
 void NiPSysRadialFieldModifier_LinkObject(void)
 {
     NiPSysFieldModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c77200  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:262
@@ -71,7 +70,6 @@ void NiPSysFieldModifier_RegisterStreamables();
 void NiPSysRadialFieldModifier_RegisterStreamables(void)
 {
     NiPSysFieldModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c77210  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:267
@@ -245,7 +243,6 @@ void NiPSysRadialFieldModifier_CreateObject();
 void CreateNS_NiPSysRadialFieldModifier_Create(void)
 {
     NiPSysRadialFieldModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c77b90

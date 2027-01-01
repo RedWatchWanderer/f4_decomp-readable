@@ -4871,7 +4871,7 @@ uint64_t* BSScript_TypeTraits_GameScript_RefrOrInventoryObj_ExtractFromVariable(
     GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj();
 
     bool isObject = BSScript_TypeInfo_GetRawType(aVar) == BSScript::TypeInfo_RawType::OBJECT;
-    if ((isObject & isObject))
+    if (isObject & isObject)
     {
         Object** reference = BSScript_Variable_AsObjectReference(aVar);
         Object* object = (&*reference)[0];
@@ -4937,7 +4937,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_9b68ddba_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -8239,7 +8239,6 @@ void GameScript_MoveToBaseFunctor_LoadBaseData();
 void GameScript_MoveToNearestNavmeshLocFunctor_LoadImpl(void)
 {
     GameScript_MoveToBaseFunctor_LoadBaseData();
-    return;
 }
 }   // namespace ns_GameScript_MoveToNearestNavmeshLocFunctor_LoadImpl
 

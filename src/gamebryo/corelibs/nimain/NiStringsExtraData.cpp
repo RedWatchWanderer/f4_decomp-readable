@@ -191,7 +191,6 @@ void NiExtraData_LinkObject();
 void NiStringsExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141bd4dc0  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:183
@@ -200,7 +199,6 @@ void NiExtraData_RegisterStreamables();
 void NiStringsExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd4dd0  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:188
@@ -246,50 +244,29 @@ void ObjectList::SaveBinary(SaveContext* context)
 
 // @f4 0x141bd4e60  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:200
 struct Data { unsigned long long unk00,unk08,m_kName;unsigned m_uiSize;unsigned unk1c;char** m_ppcValue;bool NiStringsExtraData_IsEqual(Data*);};
+
 bool Data::NiStringsExtraData_IsEqual(Data* pObject)
-
 {
-
     if (!pObject)
-
         return false;
-
     Data* pkExtra = pObject;
-
     if (m_uiSize != pkExtra->m_uiSize)
-
         return false;
-
     if ((m_ppcValue && !pkExtra->m_ppcValue) || (!m_ppcValue && pkExtra->m_ppcValue))
-
         return false;
-
     if (m_ppcValue)
-
     {
-
         for (unsigned int i = 0; i < m_uiSize; i++)
-
         {
-
             if ((m_ppcValue[i] && !pkExtra->m_ppcValue[i]) || (!m_ppcValue[i] && pkExtra->m_ppcValue[i]))
-
             {
-
                 return false;
-
             }
-
             if (m_ppcValue[i] && strcmp(m_ppcValue[i], pkExtra->m_ppcValue[i]) != 0)
-
                 return false;
-
         }
-
     }
-
     return true;
-
 }
 
 // @f4 0x141bd4f40  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:153

@@ -1681,7 +1681,7 @@ void BGSSaveLoadGlobalData_LoadEffects(BGSLoadGameBuffer* apLoadGameBuffer)
                         }
                     }
                 }
-                cur = cur - 1;
+                --cur;
             } while ((cur) != 0);
         }
     }

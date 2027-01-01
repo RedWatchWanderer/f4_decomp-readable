@@ -60,7 +60,6 @@ void NiExtraDataController_LoadBinary();
 void NiFloatExtraDataController_LoadBinary(void)
 {
     NiExtraDataController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c258a0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:130
@@ -69,7 +68,6 @@ void NiExtraDataController_LinkObject();
 void NiFloatExtraDataController_LinkObject(void)
 {
     NiExtraDataController_LinkObject();
-    return;
 }
 
 // @f4 0x141c258b0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:135
@@ -78,7 +76,6 @@ void NiExtraDataController_RegisterStreamables();
 void NiFloatExtraDataController_RegisterStreamables(void)
 {
     NiExtraDataController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c258c0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:140
@@ -87,7 +84,6 @@ void NiExtraDataController_SaveBinary();
 void NiFloatExtraDataController_SaveBinary(void)
 {
     NiExtraDataController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c258d0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:145
@@ -96,7 +92,6 @@ void NiExtraDataController_IsEqual();
 void NiFloatExtraDataController_IsEqual(void)
 {
     NiExtraDataController_IsEqual();
-    return;
 }
 
 // @f4 0x141c258e0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:122
@@ -486,7 +481,6 @@ void NiFloatExtraDataController_CreateObject();
 void CreateNS_NiFloatExtraDataController_Create(void)
 {
     NiFloatExtraDataController_CreateObject();
-    return;
 }
 
 // @f4 0x141c25c00
@@ -495,7 +489,6 @@ void NiExtraDataController_dtor();
 void NiFloatExtraDataController_dtor(void)
 {
     NiExtraDataController_dtor();
-    return;
 }
 
 // @f4 0x141c25c10

@@ -492,7 +492,6 @@ void st_Sound_StopInstance(BSScript::IVirtualMachine* apVM, unsigned int auiStac
 {
     BSSoundHandle hsoundHandle;
     CachedErrorMessage error;
-    void* message;
 
     if (arg1 != 0) {
         hsoundHandle.iSoundID = arg1;
@@ -504,7 +503,7 @@ void st_Sound_StopInstance(BSScript::IVirtualMachine* apVM, unsigned int auiStac
     BSScript_ICachedErrorMessage_ctor(&error);
     error.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     error.text = "Attempting to stop an invalid sound instance";
-    message = reinterpret_cast<uint8_t*>(&error) + 0x10;
+    void* message = reinterpret_cast<uint8_t*>(&error) + 0x10;
     BSFixedString_ctor(message);
     reinterpret_cast<void(__fastcall**)(void*, CachedErrorMessage*, unsigned int, unsigned int)>(
         *reinterpret_cast<void***>(apVM))[0x1e0 / 8](apVM, &error, auiStackID, 2);

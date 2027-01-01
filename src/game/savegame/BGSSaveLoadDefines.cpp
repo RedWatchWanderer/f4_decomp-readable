@@ -36,7 +36,6 @@ void BGSSaveLoadFile_Write();
 void SaveGameDataToFileFunction(void)
 {
     BGSSaveLoadFile_Write();
-    return;
 }
 }   // namespace ns_SaveGameDataToFileFunction
 
@@ -47,7 +46,6 @@ void BGSSaveLoadFile_Read();
 void LoadGameDataFromFileFunction(void)
 {
     BGSSaveLoadFile_Read();
-    return;
 }
 }   // namespace ns_LoadGameDataFromFileFunction
 

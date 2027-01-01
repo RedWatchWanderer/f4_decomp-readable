@@ -132,10 +132,8 @@ uint32_t BGSSaveLoadThread_ThreadProc(char* self, char* arg1)
 {
     uint8_t value1 = *((self + 0x50));
     if (value1 != 0) {
-        char* m2;
-        m2 = self;
-        uint32_t m3;
-        m3 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1));
+        char* m2 = self;
+        uint32_t m3 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1));
         for (;;) {
             char* value4 = *reinterpret_cast<char**>((self + 0x58));
             uint32_t value5 = m3 | 0xffffffff;
@@ -819,7 +817,6 @@ void BGSSaveLoadManager_Autosave(uint8_t *self)
         }
         BSTEventSource_SaveLoadMessageTypeEvent_Notify((uint8_t *)(BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent + 0x10), (uint8_t *)&event);
     }
-    return;
 }
 }   // namespace ns_BGSSaveLoadManager_Autosave
 
@@ -1115,14 +1112,13 @@ void BGSSaveLoadManager::GetVersionInfo(char* apVersionInfo, unsigned int aiSize
 	char puserName[0x104];
 	char pdateString[0x104];
 	SYSTEMTIME localTime;
-	unsigned long ilength;
 
 	puserName[0] = 0;
 	memset(puserName + 1, 0, 0x103);
 	pdateString[0] = 0;
 	memset(pdateString + 1, 0, 0x103);
 
-	ilength = 0x104;
+	unsigned long ilength = 0x104;
 	GetUserNameA(puserName, &ilength);
 	GetLocalTime(&localTime);
 
@@ -2780,7 +2776,7 @@ void BGSSaveLoadManager_StartSaveGame(uint64_t self)
 {
   GridCellArray_PerformQueuedCellAttachDetach(tes->pGridCellA,1);
   if ((BSPathManager_QInstance_local_static_guard & 1) == 0) {
-    BSPathManager_QInstance_local_static_guard = BSPathManager_QInstance_local_static_guard | 1;
+    BSPathManager_QInstance_local_static_guard |= 1;
     BSPathManager_ctor((uint64_t)(&BSPathManager_QInstance_instance));
     atexit((void (__cdecl *)(void))((_func_5014 *)&atexit_BSPathManager_QInstance_instance_address));
   }
@@ -2789,7 +2785,7 @@ void BGSSaveLoadManager_StartSaveGame(uint64_t self)
   GameVM_FreezeAndWait(BSTSingletonSDMBase_pinstanceS_GameVM);
   UIBlurManager_StartSaveGame(BSTSingletonSDMBase_pinstanceS_UIBlurManager);
   BGSDynamicPersistenceManager_DemoteQueuedActors((void *)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager));
-  if (BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager == (uint8_t *)0x0) {
+  if (BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager == nullptr) {
     cBuffer_20 = 0;
     cBuffer_32_BGSSaveLoadManager = (uint64_t)(&BSTScatterTableKernel_deadbeef_uint64_CombatObjectBase);
     cBuffer_28_BGSSaveLoadManager = 0;
@@ -2802,11 +2798,10 @@ void BGSSaveLoadManager_StartSaveGame(uint64_t self)
   BSInputEnableManager_StartSaveLoad(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager);
   unsigned char eventArg;
   memset(&eventArg, 0, 1);
-  if (BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent == (void *)0x0) {
+  if (BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent == nullptr) {
     BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent = BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ClearQuickContainerEvent,(void *)(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10));
   }
   BSTEventSource_ClearQuickContainerEvent_Notify((void *)((int64_t)BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent + 0x10), &eventArg);
-  return;
 }
 }   // namespace ns_BGSSaveLoadManager_StartSaveGame
 
@@ -2844,7 +2839,7 @@ void BGSSaveLoadManager_EndSaveGame()
     IOManager_Resume(pIOManager);
     if ((BSPathManager_QInstance_local_static_guard & 1) == 0)
     {
-        BSPathManager_QInstance_local_static_guard = BSPathManager_QInstance_local_static_guard | 1;
+        BSPathManager_QInstance_local_static_guard |= 1;
         BSPathManager_ctor(BSPathManager_QInstance_instance);
         atexit_atonexit(atexit_BSPathManager_QInstance_instance);
     }
@@ -2967,18 +2962,6 @@ void atexit_BSPathManager_QInstance_instance();
 
 void BGSSaveLoadManager::StartLoadGame()
 {
-    void* result;
-    void* result2;
-    void* result3;
-    void* result4;
-    void* result5;
-    void* result6;
-    void* result7;
-    void* result8;
-    void* result9;
-    void* result10;
-    void* result11;
-    void* result12;
     void* result13;
     void* result14;
     void* result15;
@@ -2994,33 +2977,26 @@ void BGSSaveLoadManager::StartLoadGame()
     void* result25;
     void* result26;
     void* result27;
-    void* result28;
-    void* result29;
-    void* result30;
-    void* result31;
-    void* result32;
-    void* result33;
-    void* result34;
     void* result35;
     BSFadeNode_bFadeEnabled = 0;
     BSFadeNode_bDrawFadingEnabled = 0;
     BSFadeNode_iFadeEnableCounter = 0;
-    result = SendHUDMessage_CloseHUD(this);
-    result2 = PipboyDataManager_Clear(BSTSingletonSDMBase_pinstanceS_PipboyDataManager);
-    result3 = TaskQueueInterface_ForceFlushQueues(TaskQueueInterface_pInstance);
+    void* result = SendHUDMessage_CloseHUD(this);
+    void* result2 = PipboyDataManager_Clear(BSTSingletonSDMBase_pinstanceS_PipboyDataManager);
+    void* result3 = TaskQueueInterface_ForceFlushQueues(TaskQueueInterface_pInstance);
     TaskQueueInterface_bActive = 0;
     Main_bGameSystemsShouldUpdate = 1;
-    result4 = GameVM_FreezeAndWait(BSTSingletonSDMBase_pinstanceS_GameVM);
-    result5 = TES_CancelMasterFileLoads(tes);
-    result6 = ModelLoader_CancelAllFiles(BSTSingletonSDMBase_pinstanceS_ModelLoader);
+    void* result4 = GameVM_FreezeAndWait(BSTSingletonSDMBase_pinstanceS_GameVM);
+    void* result5 = TES_CancelMasterFileLoads(tes);
+    void* result6 = ModelLoader_CancelAllFiles(BSTSingletonSDMBase_pinstanceS_ModelLoader);
     Script_m_cButtonValue = 0xff;
     Script_m_iButtonOwner = 0;
-    result7 = Script_ClearOptimizations();
-    result8 = ScriptLocals_ClearOptimizations();
-    result9 = BSAudioManager_QInstance();
-    result10 = BSAudioManager_KillAll(result9, 0, 0x3e8);
-    result11 = TESWaterSystem_ResetWaterDisplacementSimulation(BSTSingletonSDMBase_pinstanceS_TESWaterSystem);
-    result12 = TESTrapListener_Revert();
+    void* result7 = Script_ClearOptimizations();
+    void* result8 = ScriptLocals_ClearOptimizations();
+    void* result9 = BSAudioManager_QInstance();
+    void* result10 = BSAudioManager_KillAll(result9, 0, 0x3e8);
+    void* result11 = TESWaterSystem_ResetWaterDisplacementSimulation(BSTSingletonSDMBase_pinstanceS_TESWaterSystem);
+    void* result12 = TESTrapListener_Revert();
     int flags = uiQueuedTasks;
     if ((((((signed char)flags) >= 0 && (flags & 0x40) == 0) && (flags & 4) == 0) && (flags & 0x100) == 0) && (flags & 0x8000) == 0)
     {
@@ -3040,7 +3016,7 @@ void BGSSaveLoadManager::StartLoadGame()
     {
         if ((BSPathManager_QInstance_local_static_guard & 1) == 0)
         {
-            BSPathManager_QInstance_local_static_guard = BSPathManager_QInstance_local_static_guard | 1;
+            BSPathManager_QInstance_local_static_guard |= 1;
             result18 = BSPathManager_ctor(BSPathManager_QInstance_instance);
             result19 = atexit_atonexit(atexit_BSPathManager_QInstance_instance);
         }
@@ -3051,7 +3027,7 @@ void BGSSaveLoadManager::StartLoadGame()
         }
         if ((BSPathManager_QInstance_local_static_guard & 1) == 0)
         {
-            BSPathManager_QInstance_local_static_guard = BSPathManager_QInstance_local_static_guard | 1;
+            BSPathManager_QInstance_local_static_guard |= 1;
             result21 = BSPathManager_ctor(BSPathManager_QInstance_instance);
             result22 = atexit_atonexit(atexit_BSPathManager_QInstance_instance);
         }
@@ -3061,15 +3037,15 @@ void BGSSaveLoadManager::StartLoadGame()
     } while (1);
     if ((BSPathManager_QInstance_local_static_guard & 1) == 0)
     {
-        BSPathManager_QInstance_local_static_guard = BSPathManager_QInstance_local_static_guard | 1;
+        BSPathManager_QInstance_local_static_guard |= 1;
         result26 = BSPathManager_ctor(BSPathManager_QInstance_instance);
         result27 = atexit_atonexit(atexit_BSPathManager_QInstance_instance);
     }
-    result28 = BSPathManager_CancelCurrentPathsAndPause(BSPathManager_QInstance_instance);
-    result29 = DynamicNavmesh_RemoveNavmeshesForCreatedObjects(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
-    result30 = DynamicNavmesh_ForceUpdate(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
-    result31 = MovementAvoidBoxManager_RemoveAllPendingOperations(BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager, MovementAvoidBoxResultSignal::RESULT_FAIL);
-    result32 = BGSDynamicPersistenceManager_DemoteQueuedActors(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager);
+    void* result28 = BSPathManager_CancelCurrentPathsAndPause(BSPathManager_QInstance_instance);
+    void* result29 = DynamicNavmesh_RemoveNavmeshesForCreatedObjects(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
+    void* result30 = DynamicNavmesh_ForceUpdate(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
+    void* result31 = MovementAvoidBoxManager_RemoveAllPendingOperations(BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager, MovementAvoidBoxResultSignal::RESULT_FAIL);
+    void* result32 = BGSDynamicPersistenceManager_DemoteQueuedActors(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager);
     if (BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager == 0)
     {
         cBuffer_32_BGSSaveLoadManager = BSTScatterTableKernel_deadbeef_uint64_CombatObjectBase;
@@ -3079,8 +3055,8 @@ void BGSSaveLoadManager::StartLoadGame()
         cBuffer_48_BGSSaveLoadManager = 0;
         BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager = BSTSingletonSDMOpStaticBuffer_cBuffer_CombatObjectSharedSaveLoadManager;
     }
-    result33 = GameVM_StartSaveLoad(BSTSingletonSDMBase_pinstanceS_GameVM);
-    result34 = BSInputEnableManager_StartSaveLoad(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager);
+    void* result33 = GameVM_StartSaveLoad(BSTSingletonSDMBase_pinstanceS_GameVM);
+    void* result34 = BSInputEnableManager_StartSaveLoad(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager);
     if (ImageSpaceManager_pInstance->m18->m30 != 0)
     {
         result35 = ImageSpaceEffectDepthOfField_DoStandard(ImageSpaceManager_pInstance->m18->m30);
@@ -4050,15 +4026,15 @@ uint32_t BGSSaveLoadManager_lambda_50a8b7ee_operator_call(uint64_t self, uint8_t
     uint8_t* v0;
     uint64_t t0;
     uint8_t* primitive;
-    if (((uint64_t)apRef != (uint64_t)0)) {
-        if ((*(uint64_t *)&((fields::TESObjectREFR *)apRef)->pLoadedData != (uint64_t)0)) {
+    if ((uint64_t)apRef != (uint64_t)0) {
+        if (*(uint64_t *)&((fields::TESObjectREFR *)apRef)->pLoadedData != (uint64_t)0) {
             bool set = (((Flags*)((uint8_t*)*(uint64_t *)&((fields::TESObjectREFR *)apRef)->pLoadedData))->flags & 1) != 0;
             if (set) {
                 t0 = *(uint64_t *)&((fields::TESObjectREFR *)apRef)->spExtraList_pPtr;
                 primitive = ExtraDataList_GetPrimitive((uint8_t*)t0);
-                if (((uint64_t)primitive != (uint64_t)0)) {
-                    if ((*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != (uint64_t)0)) {
-                        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference + 0x1a) == (uint8_t)0x1b)) {
+                if ((uint64_t)primitive != (uint64_t)0) {
+                    if (*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != (uint64_t)0) {
+                        if (*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference + 0x1a) == (uint8_t)0x1b) {
                             ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apRef) + 0x420))(apRef, 0);
                             ((TESObjectREFR *)apRef)->InitHavok();
                         }
@@ -4091,15 +4067,15 @@ uint32_t BGSSaveLoadManager_lambda_50a8b7ee_helper_func_cdecl(uint8_t* apRef)
     uint8_t* v0;
     uint64_t t0;
     uint8_t* primitive;
-    if (((uint64_t)apRef != (uint64_t)0)) {
-        if ((*(uint64_t *)&((fields::TESObjectREFR *)apRef)->pLoadedData != (uint64_t)0)) {
+    if ((uint64_t)apRef != (uint64_t)0) {
+        if (*(uint64_t *)&((fields::TESObjectREFR *)apRef)->pLoadedData != (uint64_t)0) {
             bool set = (((Flags*)((uint8_t*)*(uint64_t *)&((fields::TESObjectREFR *)apRef)->pLoadedData))->flags & 1) != 0;
             if (set) {
                 t0 = *(uint64_t *)&((fields::TESObjectREFR *)apRef)->spExtraList_pPtr;
                 primitive = ExtraDataList_GetPrimitive((uint8_t*)t0);
-                if (((uint64_t)primitive != (uint64_t)0)) {
-                    if ((*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != (uint64_t)0)) {
-                        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference + 0x1a) == (uint8_t)0x1b)) {
+                if ((uint64_t)primitive != (uint64_t)0) {
+                    if (*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != (uint64_t)0) {
+                        if (*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference + 0x1a) == (uint8_t)0x1b) {
                             ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apRef) + 0x420))(apRef, 0);
                             ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apRef) + 0x428))(apRef);
                         }
@@ -6935,7 +6911,6 @@ void CombatObjectSharedSaveLoadManager_dtor(int64_t self)
   CombatObjectSaveLoadManager_pInstance = 0;
   BSTScatterTableBase_dtor_uint64_CombatObjectBase((uint64_t)(self + 0x10));
   BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager = 0;
-  return;
 }
 }   // namespace ns_CombatObjectSharedSaveLoadManager_dtor
 
@@ -8099,7 +8074,6 @@ void BSTSingletonSDMOpStaticBuffer_CombatObjectSharedSaveLoadManager_Destroy(int
   CombatObjectSaveLoadManager_pInstance = 0;
   BSTScatterTableBase_dtor_uint64_CombatObjectBase((uint64_t)(apPtr + 0x10));
   BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager = 0;
-  return;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_CombatObjectSharedSaveLoadManager_Destroy
 
@@ -8640,15 +8614,13 @@ void BSTScatterTableBase_dtor_uint64_CombatObjectBase(uint64_t);
 void BSTSingletonSDM_KillSDM_CombatObjectSharedSaveLoadManager(void)
 
 {
-  int64_t value1;
-  value1 = BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager;
+  int64_t value1 = BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager;
   if (BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager != 0) {
     CombatObjectSaveLoadManager_pInstance = 0
     ;
     BSTScatterTableBase_dtor_uint64_CombatObjectBase((uint64_t)(value1 + 0x10));
     BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager = 0;
   }
-  return;
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_CombatObjectSharedSaveLoadManager
 
@@ -8661,15 +8633,13 @@ void BSTScatterTableBase_dtor_uint64_CombatObjectBase(uint64_t);
 void BSTSingletonSDMBase_KillSDM_CombatObjectSharedSaveLoadManager(void)
 
 {
-  int64_t value1;
-  value1 = BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager;
+  int64_t value1 = BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager;
   if (BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager != 0) {
     CombatObjectSaveLoadManager_pInstance = 0
     ;
     BSTScatterTableBase_dtor_uint64_CombatObjectBase((uint64_t)(value1 + 0x10));
     BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager = 0;
   }
-  return;
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_CombatObjectSharedSaveLoadManager
 
@@ -9062,7 +9032,6 @@ void BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_TryPop();
 void BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_Pop(void)
 {
     BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_TryPop();
-    return;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_Pop
 
@@ -9090,7 +9059,6 @@ void BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_TryPush();
 void BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_Push(void)
 {
     BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_TryPush();
-    return;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_Push
 

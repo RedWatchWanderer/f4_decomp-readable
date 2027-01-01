@@ -68,7 +68,6 @@ void NiExtraDataController_LinkObject();
 void NiFloatsExtraDataPoint3Controller_LinkObject(void)
 {
     NiExtraDataController_LinkObject();
-    return;
 }
 
 // @f4 0x141c3ab50  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:177
@@ -77,7 +76,6 @@ void NiExtraDataController_RegisterStreamables();
 void NiFloatsExtraDataPoint3Controller_RegisterStreamables(void)
 {
     NiExtraDataController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c3ab60  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:182
@@ -568,7 +566,6 @@ void NiFloatsExtraDataPoint3Controller_CreateObject();
 void CreateNS_NiFloatsExtraDataPoint3Controller_Create(void)
 {
     NiFloatsExtraDataPoint3Controller_CreateObject();
-    return;
 }
 
 // @f4 0x141c3b170

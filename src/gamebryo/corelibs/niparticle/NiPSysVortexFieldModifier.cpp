@@ -110,7 +110,6 @@ void NiPSysFieldModifier_LinkObject();
 void NiPSysVortexFieldModifier_LinkObject(void)
 {
     NiPSysFieldModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c7bc90  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:254
@@ -119,7 +118,6 @@ void NiPSysFieldModifier_RegisterStreamables();
 void NiPSysVortexFieldModifier_RegisterStreamables(void)
 {
     NiPSysFieldModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c7bca0  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:259
@@ -265,7 +263,6 @@ void NiPSysVortexFieldModifier_CreateObject();
 void CreateNS_NiPSysVortexFieldModifier_Create(void)
 {
     NiPSysVortexFieldModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c7cf10

@@ -50,11 +50,9 @@ extern float DEG_90_NiPoint3;
 float NiPoint3::GetUnclampedZAngleFromVector() const
 {
     uint8_t *self = (uint8_t *)this;
-    float v1;
-    float v2;
 
-    v2 = *(float *)self;
-    v1 = *(float *)(self + 4);
+    float v2 = *(float *)self;
+    float v1 = *(float *)(self + 4);
     if (v1 != 0.0f) {
         v2 = (float)atanf(v2 / v1);
         if (!(0.0f <= v1)) {

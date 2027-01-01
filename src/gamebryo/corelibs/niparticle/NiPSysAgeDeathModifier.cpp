@@ -174,7 +174,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysAgeDeathModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c6a0b0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:167
@@ -327,10 +326,9 @@ uint64_t *
 NiPSysAgeDeathModifier_ctor_char(uint64_t *self,uint64_t pcName,uint8_t bSpawnOnDeath,uint64_t pkSpawnModifier)
 
 {
-  uint64_t value1;
   uint8_t auStackX_8 [8];
 
-  value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
+  uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
   NiPSysModifier_ctor_BSFixedString((uint64_t)(self),(uint64_t)(value1),(uint64_t)(0));
   BSFixedString_dtor((uint64_t)(auStackX_8));
   *(uint8_t *)(self + 6) = bSpawnOnDeath;
@@ -441,7 +439,6 @@ void NiPSysAgeDeathModifier_CreateObject();
 void CreateNS_NiPSysAgeDeathModifier_Create(void)
 {
     NiPSysAgeDeathModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c6a5d0

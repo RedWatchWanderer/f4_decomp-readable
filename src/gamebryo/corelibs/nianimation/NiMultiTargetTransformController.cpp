@@ -202,7 +202,6 @@ void NiInterpController_RegisterStreamables();
 void NiMultiTargetTransformController_RegisterStreamables(void)
 {
     NiInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c1c350  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:355
@@ -1101,7 +1100,6 @@ void NiMultiTargetTransformController_CreateObject();
 void CreateNS_NiMultiTargetTransformController_Create(void)
 {
     NiMultiTargetTransformController_CreateObject();
-    return;
 }
 
 // @f4 0x141c1d0f0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.inl:18

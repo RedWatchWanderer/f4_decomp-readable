@@ -528,8 +528,6 @@ void BGSSaveLoadReferencesMap::LoadChangedReference(uint32_t id, BGSReconstructF
     } else {
         SaveGameWarning_char("CELLS: Could not find cell or worldspace %08X for moved reference %08X", result.iOriginalLocationID, id);
     }
-
-    return;
 }
 
 

@@ -111,7 +111,6 @@ void NiPSysModifier_LinkObject();
 void NiPSysSpawnModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c78f80  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:292
@@ -120,7 +119,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysSpawnModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c78f90  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:297
@@ -301,7 +299,6 @@ void NiPSysSpawnModifier_CreateObject();
 void CreateNS_NiPSysSpawnModifier_Create(void)
 {
     NiPSysSpawnModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c793a0

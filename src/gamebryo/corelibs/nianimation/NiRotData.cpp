@@ -67,7 +67,6 @@ void NiObject_LinkObject();
 void NiRotData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c446e0  gamebryo/corelibs/nianimation/NiRotData.cpp:142
@@ -76,7 +75,6 @@ void NiObject_RegisterStreamables();
 void NiRotData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c446f0  gamebryo/corelibs/nianimation/NiRotData.cpp:147
@@ -435,7 +433,6 @@ void NiRotData_CreateObject();
 void CreateNS_NiRotData_Create(void)
 {
     NiRotData_CreateObject();
-    return;
 }
 
 // @f4 0x141c44bf0

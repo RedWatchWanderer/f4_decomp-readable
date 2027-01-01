@@ -74,10 +74,9 @@ void BSTScatterTableBase_Rehash_NiObject_BSTScatterTableHeapAllocator_256(BSTSca
 
 void NiObject_CopyMembers(NiObject* apArg1, NiObject* pDest, NiCloningProcess& apArg3)
 {
-    void* tmp;
     uint32_t tmp2;
     char tmp3;
-    tmp = apArg1;
+    void* tmp = apArg1;
     BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg3.m8;
     BSCRC32_GenerateCRC_uint64(&tmp2, apArg1, 0);
     int value2 = tmp2;
@@ -531,7 +530,6 @@ void NiObject_GetStreamableRTTI(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->GetRTTI();
-    return;
 }
 
 // @f4 0x141b94ea0  gamebryo/corelibs/nimain/NiObject.cpp:107
@@ -1568,10 +1566,9 @@ void BSTScatterTableBase::Grow()
 
 void DeepCopyStream_SaveHeader(uint64_t self)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x32c);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x3a0);
-    outputValue1 = value1;
+    uint32_t outputValue1 = value1;
     reinterpret_cast<NiBinaryStream*>(value2)->Write(&outputValue1, 4);
 }
 

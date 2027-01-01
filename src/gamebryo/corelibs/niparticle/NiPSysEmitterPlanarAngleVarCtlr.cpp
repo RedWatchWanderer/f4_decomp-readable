@@ -62,7 +62,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysEmitterPlanarAngleVarCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c715d0  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleVarCtlr.cpp:81
@@ -71,7 +70,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysEmitterPlanarAngleVarCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c715e0  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleVarCtlr.cpp:86
@@ -80,7 +78,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysEmitterPlanarAngleVarCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c715f0  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleVarCtlr.cpp:91
@@ -89,7 +86,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysEmitterPlanarAngleVarCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c71600  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleVarCtlr.cpp:96
@@ -98,7 +94,6 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysEmitterPlanarAngleVarCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c716c0  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleVarCtlr.cpp:25
@@ -270,7 +265,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysEmitterPlanarAngleVarCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c71800

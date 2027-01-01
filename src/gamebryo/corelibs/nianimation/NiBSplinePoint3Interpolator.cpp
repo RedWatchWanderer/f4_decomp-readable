@@ -105,7 +105,6 @@ void NiBSplineInterpolator_LinkObject();
 void NiBSplinePoint3Interpolator_LinkObject(void)
 {
     NiBSplineInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c38d60  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:176
@@ -587,7 +586,6 @@ void NiBSplinePoint3Interpolator_CreateObject();
 void CreateNS_NiBSplinePoint3Interpolator_Create(void)
 {
     NiBSplinePoint3Interpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c391c0
@@ -634,7 +632,6 @@ void NiInterpolator_Update();
 void NiBSplinePoint3Interpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c39240  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.h:67
@@ -643,7 +640,6 @@ void NiInterpolator_Update_NiColorA();
 void NiBSplinePoint3Interpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c39250  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.h:65
@@ -652,7 +648,6 @@ void NiInterpolator_Update_NiQuatTransform();
 void NiBSplinePoint3Interpolator_Update_NiQuatTransform(void)
 {
     NiInterpolator_Update_NiQuatTransform();
-    return;
 }
 
 // @f4 0x141c39260  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.h:68
@@ -661,7 +656,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiBSplinePoint3Interpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c39270  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.h:64
@@ -670,7 +664,6 @@ void NiInterpolator_Update_bool();
 void NiBSplinePoint3Interpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af1720  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:20

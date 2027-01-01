@@ -66,7 +66,6 @@ void NiObject_LinkObject();
 void NiFloatData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c1d330  gamebryo/corelibs/nianimation/NiFloatData.cpp:141
@@ -75,7 +74,6 @@ void NiObject_RegisterStreamables();
 void NiFloatData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c1d340  gamebryo/corelibs/nianimation/NiFloatData.cpp:146
@@ -215,7 +213,7 @@ void NiFloatData::ReplaceAnim(NiFloatKey * pkKeys, unsigned int uiNumKeys, NiAni
     if (*(int64_t *)(self + 0x18) != 0) {
         (*(void (**)(int64_t))(&NiAnimationKey_ms_deletes + (int64_t)*(int *)(self + 0x20) * 8))(*(int64_t *)(self + 0x18));
     }
-    if (!(((a1 == (uint8_t *)0x0) || (uiNumKeys == 0)) || (a3 == 0))) {
+    if (!(((a1 == nullptr) || (uiNumKeys == 0)) || (a3 == 0))) {
         w_NVar1.v = *(uint8_t *)(&NiAnimationKey_ms_keysizes + (int)a3);
         *(uint32_t *)(self + 0x10) = uiNumKeys;
         *(uint8_t **)(self + 0x18) = a1;
@@ -228,7 +226,6 @@ void NiFloatData::ReplaceAnim(NiFloatKey * pkKeys, unsigned int uiNumKeys, NiAni
         *(uint32_t *)(self + 0x20) = 0;
     }
     self[0x24] = w_NVar1.v;
-    return;
 }
 
 // @f4 0x141c1d640  gamebryo/corelibs/nianimation/NiFloatData.cpp:51
@@ -346,10 +343,9 @@ void* NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, voi
 
 void NiFloatData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiFloatData* apArg4)
 {
-    NiRefObject* spDeepCopy;
     unsigned int uiNewNumKeys;
     void* pkNewKeys;
-    spDeepCopy = 0;
+    NiRefObject* spDeepCopy = 0;
     NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);
     Object4* value8 = (Object4*)spDeepCopy;
     if (spDeepCopy != 0)
@@ -410,7 +406,6 @@ void NiFloatData_CreateObject();
 void CreateNS_NiFloatData_Create(void)
 {
     NiFloatData_CreateObject();
-    return;
 }
 
 // @f4 0x141c1d820  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77

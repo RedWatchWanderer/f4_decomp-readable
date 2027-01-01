@@ -1709,7 +1709,6 @@ __int64 StartAddress_helper_17(__int64, __int64, __int64);
 
 void StartAddress_helper_18(__int64 obj, unsigned char unused)
 {
-    __int64 ptr;
     __int64 value;
     __int64 value2;
     __int64 value3;
@@ -1717,7 +1716,7 @@ void StartAddress_helper_18(__int64 obj, unsigned char unused)
     __int64 ptr3;
     __int64 value4;
     __int64 cursor;
-    ptr = StartAddress_helper_11(obj + 41, 6);
+    __int64 ptr = StartAddress_helper_11(obj + 41, 6);
     if (ptr != 0) {
         value = *(__int64*)(ptr + 8);
         value2 = ((Callback)imp_CreateFileW)(value, (int)(unsigned int)-1073741824, (int)((unsigned int)0 + 3), 0, 3, 0, 0);
@@ -1749,7 +1748,6 @@ void StartAddress_helper_18(__int64 obj, unsigned char unused)
         libpadDeleteDevice((unsigned int)*(int*)(obj + 8));
     }
     StartAddress_helper_8(obj);
-    return;
 }
 }   // namespace ns_StartAddress_helper_18
 
@@ -2352,8 +2350,7 @@ void* NiMalloc(size_t size)
     if (!size) {
         size = 1;
     }
-    size_t bytes;
-    bytes = size;
+    size_t bytes = size;
     return NiMemManager_ms_pkMemManager->m_pkAllocator->Allocate(bytes, alignment, NI_MALLOC, false, 0, -1, 0);
 }
 }   // namespace ns_NiMalloc
@@ -2370,11 +2367,9 @@ extern uint64_t NiMemManager_ms_pkMemManager;
 
 uint64_t NiAlignedMalloc(uint64_t arg1, uint64_t arg2)
 {
-    uint64_t outputValue1;
-    uint64_t outputValue2;
-    outputValue1 = arg2;
+    uint64_t outputValue1 = arg2;
     const uint64_t value2 = NiMemManager_ms_pkMemManager;
-    outputValue2 = (arg1 == 0) ? static_cast<uint64_t>(1) : arg1;
+    uint64_t outputValue2 = (arg1 == 0) ? static_cast<uint64_t>(1) : arg1;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
     const uint64_t callResult1 = reinterpret_cast<NiAllocator*>(value4)->Allocate(reinterpret_cast<uintptr_t>(&outputValue2), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x7), static_cast<uint8_t>(0), static_cast<uint64_t>(0), 0xffffffffu, static_cast<uint64_t>(0));
     return callResult1;
@@ -2538,17 +2533,13 @@ extern NiMemManager* __restrict NiMemManager_ms_pkMemManager;
 
 void* NiExternalMalloc(uint64_t stSizeInBytes)
 {
-    uint64_t sizeValue;
     uint64_t alignmentValue;
-    uint64_t allocatorManager;
-    uint64_t allocator;
-    uint64_t vtable;
 
-    sizeValue = stSizeInBytes == 0 ? 1 : stSizeInBytes;
+    uint64_t sizeValue = stSizeInBytes == 0 ? 1 : stSizeInBytes;
     (&alignmentValue)[0] = 8;
-    allocatorManager = (uint64_t)NiMemManager_ms_pkMemManager;
-    allocator = *(uint64_t*)allocatorManager;
-    vtable = *(uint64_t*)allocator;
+    uint64_t allocatorManager = (uint64_t)NiMemManager_ms_pkMemManager;
+    uint64_t allocator = *(uint64_t*)allocatorManager;
+    uint64_t vtable = *(uint64_t*)allocator;
     return ((NiAllocator*)allocator)->AllocateExternal(sizeValue, alignmentValue, 11, false, 0, -1, 0);
 }
 }   // namespace ns_NiExternalMalloc

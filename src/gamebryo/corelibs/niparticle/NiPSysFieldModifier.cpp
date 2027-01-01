@@ -131,7 +131,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysFieldModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c80460  gamebryo/corelibs/niparticle/NiPSysFieldModifier.cpp:115

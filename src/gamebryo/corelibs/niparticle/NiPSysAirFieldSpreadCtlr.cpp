@@ -66,7 +66,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysAirFieldSpreadCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c69bf0  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:82
@@ -75,7 +74,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysAirFieldSpreadCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c69c00  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:87
@@ -84,7 +82,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysAirFieldSpreadCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c69c10  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:92
@@ -93,7 +90,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysAirFieldSpreadCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c69c20  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:97
@@ -102,7 +98,6 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysAirFieldSpreadCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c69ce0  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:26
@@ -340,7 +335,6 @@ void NiPSysAirFieldSpreadCtlr_CreateObject();
 void CreateNS_NiPSysAirFieldSpreadCtlr_Create(void)
 {
     NiPSysAirFieldSpreadCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c69e50
@@ -349,7 +343,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysAirFieldSpreadCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c69e60

@@ -48,7 +48,6 @@ void BGSLoadGameBuffer_dtor(uint64_t *self)
   self[1] = 0;
   self[2] = 0;
   *(uint32_t *)(self + 3) = 0;
-  return;
 }
 
 // @f4 0x140d06a10  game/savegame/buffers/BGSLoadGameBuffer.cpp:37

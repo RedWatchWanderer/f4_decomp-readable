@@ -272,7 +272,6 @@ void NiObject_RegisterStreamables();
 void NiSequence_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c44f30  gamebryo/corelibs/nianimation/NiSequence.cpp:142
@@ -281,7 +280,6 @@ void NiObject_SaveBinary();
 void NiSequence_SaveBinary(void)
 {
     NiObject_SaveBinary();
-    return;
 }
 
 // @f4 0x141c44f40  gamebryo/corelibs/nianimation/NiSequence.cpp:194
@@ -290,7 +288,6 @@ void NiObject_IsEqual();
 void NiSequence_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 
 // @f4 0x141c44f50  gamebryo/corelibs/nianimation/NiSequence.cpp:148

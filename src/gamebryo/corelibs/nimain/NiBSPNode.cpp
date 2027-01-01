@@ -152,7 +152,6 @@ void NiNode_LinkObject();
 void NiBSPNode_LinkObject(void)
 {
     NiNode_LinkObject();
-    return;
 }
 
 // @f4 0x141bd07a0  gamebryo/corelibs/nimain/NiBSPNode.cpp:111
@@ -161,7 +160,6 @@ void NiNode_RegisterStreamables();
 void NiBSPNode_RegisterStreamables(void)
 {
     NiNode_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd07b0  gamebryo/corelibs/nimain/NiBSPNode.cpp:116

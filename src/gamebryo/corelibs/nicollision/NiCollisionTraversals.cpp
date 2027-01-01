@@ -773,12 +773,10 @@ namespace NiCollisionTraversals {
 int NiCollisionTraversals::TestCollisions(float fDeltaTime, NiCollisionGroup_Record* kRecord0, Node* kRecord1, uint8_t* bCollision)
 {
     int eCollisionMode2;
-    Record* pkCD1;
-    Element* pkCD2;
     int count;
 
-    pkCD1 = kRecord0->m_pkObject->m_spCollisionObject;
-    pkCD2 = kRecord1->m_pkObject->m_spCollisionObject;
+    Record* pkCD1 = kRecord0->m_pkObject->m_spCollisionObject;
+    Element* pkCD2 = kRecord1->m_pkObject->m_spCollisionObject;
     if (pkCD1 == 0 || pkCD2 == 0)
     {
         count = NiCollisionTraversals_TestCollisionDataAndCollisions(fDeltaTime, kRecord0, kRecord1, bCollision);
@@ -2434,12 +2432,8 @@ namespace NiCollisionTraversals {
 // src: PDB 1.10.155 (function name, parameter names, class names)
 int NiCollisionTraversals::Find_TRIvsTRI(float fDeltaTime, NiAVObject* pkObj1, Entry* pkObj2, bool bNormals, void* kIntr, void* bCollision)
 {
-    Node* pkCD1;
-    Item* pkCD2;
-    int value;
-
-    pkCD1 = pkObj1->m_spCollisionObject_m_pObject;
-    pkCD2 = pkObj2->m_spCollisionObject;
+    Node* pkCD1 = pkObj1->m_spCollisionObject_m_pObject;
+    Item* pkCD2 = pkObj2->m_spCollisionObject;
     if (pkCD1->unknown060 == 0)
     {
         NiCollisionData_CreateWorldVertices(pkCD1);
@@ -2450,7 +2444,7 @@ int NiCollisionTraversals::Find_TRIvsTRI(float fDeltaTime, NiAVObject* pkObj1, E
     }
     NiCollisionData_UpdateWorldVertices(pkCD1);
     NiCollisionData_UpdateWorldVertices(pkCD2);
-    value = NiCollisionUtils_TriTriFindIntersect(fDeltaTime, pkObj1, pkObj2, true, kIntr, bCollision);
+    int value = NiCollisionUtils_TriTriFindIntersect(fDeltaTime, pkObj1, pkObj2, true, kIntr, bCollision);
     return value;
 }
 }   // namespace ns_NiCollisionTraversals_Find_TRIvsTRI
@@ -2641,10 +2635,10 @@ bool NiCollisionTraversals_Test_OBBvsTRI(float fDeltaTime, uint8_t* pkObj1, uint
 {
     uint64_t pkCD1 = *(uint64_t *)&((fields::NiAVObject *)pkObj1)->m_spCollisionObject_m_pObject;
     uint64_t pkCD2 = *(uint64_t *)&((fields::NiAVObject *)pkObj2)->m_spCollisionObject_m_pObject;
-    if ((*(uint64_t*)((uint8_t*)(uint8_t*)pkCD1 + 0x60) == (uint64_t)0)) {
+    if (*(uint64_t*)((uint8_t*)(uint8_t*)pkCD1 + 0x60) == (uint64_t)0) {
         NiCollisionData_CreateWorldVertices(pkCD1);
     }
-    if ((*(uint64_t*)((uint8_t*)(uint8_t*)pkCD2 + 0x60) == (uint64_t)0)) {
+    if (*(uint64_t*)((uint8_t*)(uint8_t*)pkCD2 + 0x60) == (uint64_t)0) {
         NiCollisionData_CreateWorldVertices(pkCD2);
     }
     NiCollisionData_UpdateWorldVertices(pkCD1);
@@ -2810,10 +2804,9 @@ namespace NiCollisionTraversals {
 // src: PDB 1.10.155 (function name, parameter names, class names)
 int NiCollisionTraversals::Test_ABVvsABV(float fDeltaTime, NiAVObject* pkObj1, Node* pkObj2, uint8_t* bCollision)
 {
-    bool bResult;
     int value;
 
-    bResult = NiCollisionUtils_BoundingVolumeTestIntersect(fDeltaTime, pkObj1, pkObj2);
+    bool bResult = NiCollisionUtils_BoundingVolumeTestIntersect(fDeltaTime, pkObj1, pkObj2);
     if (bResult)
     {
         *bCollision = 1;
@@ -3946,69 +3939,37 @@ namespace ns_NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize 
 void* NiBSScrapAdapter_AllocateFromBSScrap(unsigned int bytes);void NiBSScrapAdapter_DeallocateFromScrap(void* pointer);
 struct NiTArray_NiPick_Record_ptr_NiTScrapHeapInterface_NiPick_Record{virtual void slot0();char** m_pBase;unsigned short m_usMaxSize,m_usSize,m_usESize,m_usGrowBy;static char** Alloc(unsigned int count){return static_cast<char**>(NiBSScrapAdapter_AllocateFromBSScrap(count*sizeof(char*)));} static void Free(char** pointer){NiBSScrapAdapter_DeallocateFromScrap(pointer);} void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize(unsigned short uiMaxSize);};
     void NiTArray_NiPick_Record_ptr_NiTScrapHeapInterface_NiPick_Record::NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize(unsigned short uiMaxSize)
-
     {
-
         if (uiMaxSize == m_usMaxSize)
-
             return;
-
         unsigned short i;
-
         if (uiMaxSize < m_usSize)
-
         {
-
             for (i = uiMaxSize; i < m_usSize; i++)
-
             {
-
                 if (m_pBase[i] != 0)
-
                 {
-
                     m_pBase[i] = 0;
-
                     m_usESize--;
-
                 }
-
             }
-
             m_usSize = (unsigned short)uiMaxSize;
-
         }
-
         char** pSaveBase = m_pBase;
-
         m_usMaxSize = (unsigned short)uiMaxSize;
-
         if (uiMaxSize > 0)
-
         {
-
             m_pBase = Alloc(m_usMaxSize);
-
             for (i = 0; i < m_usSize; i++)
-
                 m_pBase[i] = pSaveBase[i];
-
             for (i = m_usSize; i < m_usMaxSize; i++)
-
                 m_pBase[i] = 0;
-
         }
-
         else
-
         {
-
             m_pBase = 0;
-
         }
-
         Free(pSaveBase);
-
     }
 }   // namespace ns_NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize
 

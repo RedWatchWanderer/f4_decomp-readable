@@ -77,7 +77,6 @@ void NiFloatInterpController_LinkObject();
 void BSFrustumFOVController_LinkObject(void)
 {
     NiFloatInterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c4a820  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:96
@@ -86,7 +85,6 @@ void NiFloatInterpController_RegisterStreamables();
 void BSFrustumFOVController_RegisterStreamables(void)
 {
     NiFloatInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c4a830  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:101
@@ -95,7 +93,6 @@ void NiFloatInterpController_SaveBinary();
 void BSFrustumFOVController_SaveBinary(void)
 {
     NiFloatInterpController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c4a840  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:106
@@ -104,7 +101,6 @@ void NiFloatInterpController_IsEqual();
 void BSFrustumFOVController_IsEqual(void)
 {
     NiFloatInterpController_IsEqual();
-    return;
 }
 
 // @f4 0x141c4a850  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:82
@@ -297,7 +293,6 @@ void BSFrustumFOVController_CreateObject();
 void CreateNS_BSFrustumFOVController_Create(void)
 {
     BSFrustumFOVController_CreateObject();
-    return;
 }
 
 // @f4 0x141c4ab10

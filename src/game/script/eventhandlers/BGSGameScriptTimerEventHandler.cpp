@@ -1072,15 +1072,13 @@ extern uint8_t * BSTSingletonSDMBase_pinstanceS_GameVM;
 
 uint32_t GameScript_ScriptTimerRelayFunctor_operator_call(int64_t *a1,int64_t *a2)
 {
-    int64_t v1;
     int64_t *v2;
     uint32_t v3;
-    uint32_t retVal;
     float home_10;
     uint32_t home_18;
 
-    v1 = *a2;
-    retVal = 1;
+    int64_t v1 = *a2;
+    uint32_t retVal = 1;
     if ((v1 != 0) && (*(int64_t *)(v1 + 0x10) == *a1)) {
         if ((char)a1[2] != '\0') {
             v3 = ((GameVM *)(BSTSingletonSDMBase_pinstanceS_GameVM))->GetCurrentVMGameTime();
@@ -1092,8 +1090,7 @@ uint32_t GameScript_ScriptTimerRelayFunctor_operator_call(int64_t *a1,int64_t *a
         }
         home_18 = *(uint32_t *)(*a2 + 8);
         v2 = *(int64_t **)(a1[1] + 0x18);
-        if (v2 == (int64_t *)0x0) {
-
+        if (v2 == nullptr) {
             std::_Xbad_function_call();
         }
         retVal = (*(uint32_t (**)(int64_t *, uint32_t *, float *))(*v2 + 0x10))(v2,&home_18,&home_10);
@@ -7300,7 +7297,7 @@ uint32_t BSTBinaryHeap<BSTSmartPointer<GameScript::Internal::ScriptTimer>, GameS
                 BSTSmartPointer<GameScript::Internal::ScriptTimer>* const pRight = &HeapArray[ichildIndex + 1];
                 GameScript::Internal::ScriptTimer* const pLeft = HeapArray[ichildIndex].m_pObject;
                 if (pLeft == nullptr || pRight->m_pObject == nullptr || pLeft->m_uiFireTime > pRight->m_pObject->m_uiFireTime)
-                    ichildIndex = ichildIndex + 1;
+                    ++ichildIndex;
             }
 
             GameScript::Internal::ScriptTimer* const pChild = HeapArray[ichildIndex].m_pObject;
@@ -7585,7 +7582,7 @@ public:
 uint8_t BSTBinaryHeap_PeekImpl_WaitingTimer(uint64_t self, uint64_t arElement)
 {
     const uint32_t value41 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if (!(value41 != 0)) {
+    if (value41 == 0) {
         return 0;
     } else {
         const uint64_t value171 = *reinterpret_cast<const uint64_t*>(self);
@@ -7595,14 +7592,14 @@ uint8_t BSTBinaryHeap_PeekImpl_WaitingTimer(uint64_t self, uint64_t arElement)
         *reinterpret_cast<uint32_t*>(arElement + 0x4) = value241;
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value171 + 0x8);
         const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arElement + 0x8);
-        if (!(value301 == value341)) {
-            if (!(value301 == 0)) {
+        if (value301 != value341) {
+            if (value301 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value301)->value);
             }
             *reinterpret_cast<uint64_t*>(arElement + 0x8) = value301;
-            if (!(value341 == 0)) {
+            if (value341 != 0) {
                 const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedExchangeAdd(&reinterpret_cast<InterlockedWord4At8*>(value341)->value, static_cast<long>((static_cast<uint32_t>(value301) | 0xffffffffu))));
-                if (!((atomicValue641 - 1) != 0)) {
+                if ((atomicValue641 - 1) == 0) {
                     const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value341);
                     delete reinterpret_cast<DispatchInterface_51*>(value341);
                 }

@@ -14,7 +14,6 @@ void NiSingleInterpController_CopyMembers();
 void NiFloatInterpController_CopyMembers(void)
 {
     NiSingleInterpController_CopyMembers();
-    return;
 }
 
 // @f4 0x141c56420  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:89
@@ -23,7 +22,6 @@ void NiSingleInterpController_LoadBinary();
 void NiFloatInterpController_LoadBinary(void)
 {
     NiSingleInterpController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c56430  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:94
@@ -32,7 +30,6 @@ void NiSingleInterpController_LinkObject();
 void NiFloatInterpController_LinkObject(void)
 {
     NiSingleInterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c56440  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:99
@@ -41,7 +38,6 @@ void NiSingleInterpController_RegisterStreamables();
 void NiFloatInterpController_RegisterStreamables(void)
 {
     NiSingleInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c56450  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:104
@@ -50,7 +46,6 @@ void NiSingleInterpController_SaveBinary();
 void NiFloatInterpController_SaveBinary(void)
 {
     NiSingleInterpController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c56460  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:109
@@ -59,7 +54,6 @@ void NiSingleInterpController_IsEqual();
 void NiFloatInterpController_IsEqual(void)
 {
     NiSingleInterpController_IsEqual();
-    return;
 }
 
 // @f4 0x141c56470  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:32

@@ -31,7 +31,6 @@ void NiObject_RegisterStreamables();
 void NiParticlesData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd2b50  gamebryo/corelibs/nimain/NiParticlesData.cpp:485

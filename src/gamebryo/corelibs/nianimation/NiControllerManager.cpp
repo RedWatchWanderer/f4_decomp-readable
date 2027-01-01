@@ -219,13 +219,13 @@ void NiControllerManager::CopyMembers(Object2* pkDest, void* kCloning)
                 void* result2 = pkSequence->CreateClone(kCloning);
                 if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
                 {
-                    BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+                    BSFixedString_QEmptyString_local_static_guard |= 1;
                     BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
                     atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
                 }
                 NiControllerManager_AddSequence(pkDest, result2, BSFixedString_QEmptyString_empty, 0);
             }
-            ui = ui + 1;
+            ++ui;
         } while (((unsigned int)(ui)) < (unsigned int)m_kSequenceArray_m_usSize);
         value9 = ui;
     }
@@ -281,14 +281,14 @@ void NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
     NiStream_ReadMultipleLinkIDs(kStream);
     const uint64_t callResult821 = NiStream_ResolveLinkID(kStream);
     const uint64_t value871 = *reinterpret_cast<const uint64_t*>(self + 0xc0);
-    if (!(value871 == callResult821)) {
-        if (!(callResult821 == 0)) {
+    if (value871 != callResult821) {
+        if (callResult821 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult821)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0xc0) = callResult821;
-        if (!(value871 == 0)) {
+        if (value871 != 0) {
             const uint32_t atomicValue1201 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value871)->value));
-            if (!(atomicValue1201 != 0)) {
+            if (atomicValue1201 == 0) {
                 const uint64_t value1261 = *reinterpret_cast<const uint64_t*>(value871);
                 reinterpret_cast<DispatchInterface_81*>(value871)->DeleteThis();
                 return;
@@ -339,12 +339,12 @@ void NiControllerManager_LinkObject(NiControllerManager* apArg1, void* kStream)
             pkSequence = NiStream_GetObjectFromLinkID(kStream);
             if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
             {
-                BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+                BSFixedString_QEmptyString_local_static_guard |= 1;
                 BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
                 atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
             }
             NiControllerManager_AddSequence(apArg1, pkSequence, BSFixedString_QEmptyString_empty, 0);
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
         value9 = cur;
     }
@@ -2776,13 +2776,9 @@ bool NiControllerSequence_StartBlend_char(void*, void*, float, void*, int, float
 
 bool NiControllerManager_BlendFromPose_BSFixedString(NiControllerManager* object, NiControllerSequence* pkSequence, void* kDestTextKey, float fDuration, int iPriority, NiControllerSequence* pkSequenceToSynchronize)
 {
-    bool flag;
-    void* pkTempSequence;
-    void* element;
-
-    pkTempSequence = NiControllerManager_CreateTempBlendSequence(object, pkSequence, pkSequenceToSynchronize);
-    element = BSFixedString_QString(kDestTextKey);
-    flag = NiControllerSequence_StartBlend_char(pkTempSequence, pkSequence, fDuration, element, iPriority, 1.0, 1.0, NULL);
+    void* pkTempSequence = NiControllerManager_CreateTempBlendSequence(object, pkSequence, pkSequenceToSynchronize);
+    void* element = BSFixedString_QString(kDestTextKey);
+    bool flag = NiControllerSequence_StartBlend_char(pkTempSequence, pkSequence, fDuration, element, iPriority, 1.0, 1.0, NULL);
     return flag;
 }
 }   // namespace ns_NiControllerManager_BlendFromPose_NiControllerSequence_BSFixedString
@@ -2795,15 +2791,12 @@ bool NiControllerSequence_StartBlend(void*, NiControllerSequence*, float, float,
 
 bool NiControllerManager::BlendFromPose(NiControllerSequence* pkSequence, float fDestFrame, float fDuration, int iPriority, NiControllerSequence* pkSequenceToSynchronize)
 {
-    bool flag;
-    void* pkTempSequence;
-
     if (pkSequence->m_eState != NiControllerSequence::INACTIVE)
     {
         return false;
     }
-    pkTempSequence = NiControllerManager_CreateTempBlendSequence(this, pkSequence, pkSequenceToSynchronize);
-    flag = NiControllerSequence_StartBlend(pkTempSequence, pkSequence, fDuration, fDestFrame, iPriority, 1.0, 1.0, NULL);
+    void* pkTempSequence = NiControllerManager_CreateTempBlendSequence(this, pkSequence, pkSequenceToSynchronize);
+    bool flag = NiControllerSequence_StartBlend(pkTempSequence, pkSequence, fDuration, fDestFrame, iPriority, 1.0, 1.0, NULL);
     return flag;
 }
 
@@ -2814,12 +2807,9 @@ uint64_t BSCRC32_GenerateCRC_uint64(uint64_t, uint64_t, uint64_t);
 uint8_t NiControllerManager_StopBlendFromPose(int64_t self,int64_t *kSequenceName)
 
 {
-
-  int64_t *destination1;
-
   uint32_t auStackX_8 [2];
 
-  destination1 = (int64_t *)BSCRC32_GenerateCRC_uint64((uint64_t)(auStackX_8),(uint64_t)(*kSequenceName),(uint64_t)(0));
+  int64_t *destination1 = (int64_t *)BSCRC32_GenerateCRC_uint64((uint64_t)(auStackX_8),(uint64_t)(*kSequenceName),(uint64_t)(0));
 
   if (((*(int64_t *)&((fields::NiControllerManager *)self)->m_kStringMap_pTable != 0) &&
 
@@ -2829,20 +2819,15 @@ uint8_t NiControllerManager_StopBlendFromPose(int64_t self,int64_t *kSequenceNam
 
                 (uint64_t)(*(int *)&((fields::NiControllerManager *)self)->m_kStringMap_uiSize - 1U & auStackX_8[0]) * 0x18),
 
-      destination1 != (int64_t *)0x0)) && (destination1[2] != 0)) {
-
+      destination1 != nullptr)) && (destination1[2] != 0)) {
     do {
-
-      if ((*destination1 == *kSequenceName) || (destination1 = (int64_t *)destination1[2], destination1 == (int64_t *)0x0))
+      if ((*destination1 == *kSequenceName) || (destination1 = (int64_t *)destination1[2], destination1 == nullptr))
 
       break;
-
     } while (destination1 != *(int64_t * *)&((fields::NiControllerManager *)self)->m_kStringMap_pTerminator);
-
   }
 
   return static_cast<uint8_t>((uint64_t)destination1 & 0xffffffffffffff00);
-
 }
 
 // @f4 0x141c0ee20  gamebryo/corelibs/nianimation/NiControllerManager.cpp:704
@@ -3908,7 +3893,6 @@ void NiControllerManager_CreateObject();
 void CreateNS_NiControllerManager_Create(void)
 {
     NiControllerManager_CreateObject();
-    return;
 }
 
 // @f4 0x141c0fc00  bscore/BSTScatterTable.h:962
@@ -4697,10 +4681,9 @@ void NiTSet_Add(NiTSet* apArg1, NiPointer_NiControllerSequence* element)
     apArg1->m_uiUsed = t1 + 1;
     if ((void*)value4->m0 != element->m_pObject)
     {
-        NiRefObject* value8;
         void* value7 = (&element->m_pObject)[0];
 
-        value8 = value4->m0;
+        NiRefObject* value8 = value4->m0;
         if (element->m_pObject != 0)
         {
             void* value5 = value4->m0;

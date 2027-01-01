@@ -159,14 +159,13 @@ void LoadGameSizeFromBuffer_char_uint(char*, uint32_t*, uint32_t);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSUnloadedFormBuffer_GetDataSize(char* self)
 {
-    uint32_t out1;
     char* value1 = *reinterpret_cast<char**>(self);
     if (value1 == 0) {
         return 0;
     }
     uint8_t value2 = *value1;
     uint32_t esizeType = value2 >> 6;
-    out1 = 0x0;
+    uint32_t out1 = 0x0;
     LoadGameSizeFromBuffer_char_uint((value1 + 0x2), &out1, esizeType);
     uint32_t value5 = out1;
     return value5;

@@ -124,7 +124,6 @@ void NiObject_LinkObject();
 void BSSkin_BoneData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 }   // namespace ns_BSSkin_BoneData_LinkObject
 
@@ -135,7 +134,6 @@ void NiObject_RegisterStreamables();
 void BSSkin_BoneData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 }   // namespace ns_BSSkin_BoneData_RegisterStreamables
 
@@ -358,7 +356,6 @@ void NiObject_IsEqual();
 void BSSkin_BoneData_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 }   // namespace ns_BSSkin_BoneData_IsEqual
 
@@ -1087,7 +1084,6 @@ void NiObject_IsEqual();
 void BSSkin_Instance_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 }   // namespace ns_BSSkin_Instance_IsEqual
 

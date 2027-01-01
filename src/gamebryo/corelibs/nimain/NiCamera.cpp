@@ -84,107 +84,53 @@ void NiStream_ReadLinkID(uint64_t);
 void NiStream_ReadMultipleLinkIDs(uint64_t);
 
 void NiCamera_LoadBinary(int64_t self,int64_t kStream)
-
 {
-
-  int64_t *value1;
-
-  int64_t value2;
-
   char kValue [8];
-
   uint8_t usObsolete [8];
-
   NiAVObject_LoadBinary();
-
+  int64_t *value1 = *(int64_t **)(kStream + 0x398);
+  int64_t value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(usObsolete), (uint64_t)(2));
+  value1[1] += value2;
   value1 = *(int64_t **)(kStream + 0x398);
-
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(usObsolete), (uint64_t)(2));
-
-  value1[1] = value1[1] + value2;
-
-  value1 = *(int64_t **)(kStream + 0x398);
-
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x160), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
+  value1[1] += value2;
   value1 = *(int64_t **)(kStream + 0x398);
-
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x164), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
+  value1[1] += value2;
   value1 = *(int64_t **)(kStream + 0x398);
-
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x168), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
+  value1[1] += value2;
   value1 = *(int64_t **)(kStream + 0x398);
-
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x16c), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
+  value1[1] += value2;
   value1 = *(int64_t **)(kStream + 0x398);
-
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x170), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
+  value1[1] += value2;
   value1 = *(int64_t **)(kStream + 0x398);
-
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x174), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
+  value1[1] += value2;
   value1 = *(int64_t **)(kStream + 0x398);
-
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(kValue), (uint64_t)(1));
-
-  value1[1] = value1[1] + value2;
-
+  value1[1] += value2;
   ((fields::NiCamera *)self)->m_kViewFrustum_m_bOrtho = kValue[0] != '\0';
-
   value1 = *(int64_t **)(kStream + 0x398);
-
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x184), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
+  value1[1] += value2;
   value1 = *(int64_t **)(kStream + 0x398);
-
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x188), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
+  value1[1] += value2;
   value1 = *(int64_t **)(kStream + 0x398);
-
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x18c), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
+  value1[1] += value2;
   value1 = *(int64_t **)(kStream + 0x398);
-
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 400), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
+  value1[1] += value2;
   value1 = *(int64_t **)(kStream + 0x398);
-
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x194), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
+  value1[1] += value2;
   NiStream_ReadLinkID((uint64_t)(kStream));
-
   NiStream_ReadMultipleLinkIDs((uint64_t)(kStream));
-
   NiStream_ReadMultipleLinkIDs((uint64_t)(kStream));
-
-  return;
-
 }
 }   // namespace ns_NiCamera_LoadBinary
 
@@ -229,7 +175,7 @@ void NiCamera_LinkObject(NiCamera* apArg1, void* kStream)
                     result4->DeleteThis();
                 }
             }
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
     }
     int result6 = NiStream_GetNumberOfLinkIDs(kStream);
@@ -247,7 +193,7 @@ void NiCamera_LinkObject(NiCamera* apArg1, void* kStream)
                     result7->DeleteThis();
                 }
             }
-            cur2 = cur2 - 1;
+            --cur2;
         } while ((cur2) != 0);
     }
     if (result2 != 0)
@@ -266,7 +212,6 @@ void NiAVObject_RegisterStreamables();
 void NiCamera_RegisterStreamables(void)
 {
     NiAVObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bac030  gamebryo/corelibs/nimain/NiCamera.cpp:961
@@ -684,11 +629,9 @@ bool NiCamera::WindowPointToRay(long lWx, long lWy, NiPoint3 & kOrigin, NiPoint3
     uint8_t * a3 = (uint8_t *)&kOrigin;
     uint8_t * a4 = (uint8_t *)&kDir;
     float v1;
-    float fBy;
-    float v3;
 
-    v3 = (float)lWx / afWindowWidth;
-    fBy = 1.0f - (float)lWy / afWindowHeight;
+    float v3 = (float)lWx / afWindowWidth;
+    float fBy = 1.0f - (float)lWy / afWindowHeight;
     if (((!(v3 > *(float *)(self + 0x188)) && (v1 = *(float *)(self + 0x184), v1 <= v3)) && !(fBy > *(float *)(self + 0x18c))) && (*(float *)(self + 400) <= fBy)) {
         ((NiCamera *)(self))->ViewPointToRay(((v3 - v1) / (*(float *)(self + 0x188) - v1)) * (*(float *)(self + 0x164) - *(float *)(self + 0x160)) + *(float *)(self + 0x160), ((fBy - *(float *)(self + 400)) / (*(float *)(self + 0x18c) - *(float *)(self + 400))) * (*(float *)(self + 0x168) - *(float *)(self + 0x16c)) + *(float *)(self + 0x16c), *(NiPoint3 *)(a3), *(NiPoint3 *)(a4));
         return true;
@@ -1017,15 +960,14 @@ bool NiCamera::WorldPtToScreenPt(NiPoint3 const & kPt, float & fBx, float & fBy,
     float * a2 = (float *)&fBx;
     float * a3 = (float *)&fBy;
     float v1;
-    float v2;
 
-    v2 = *(float *)a1 * *(float *)(self + 0x150) + *(float *)(a1 + 4) * *(float *)(self + 0x154) + *(float *)(a1 + 8) * *(float *)(self + 0x158) + *(float *)(self + 0x15c);
+    float v2 = *(float *)a1 * *(float *)(self + 0x150) + *(float *)(a1 + 4) * *(float *)(self + 0x154) + *(float *)(a1 + 8) * *(float *)(self + 0x158) + *(float *)(self + 0x15c);
     if (fZeroTolerance < v2) {
         v2 = 1.0f / v2;
         *a2 = *(float *)a1 * *(float *)(self + 0x120) + *(float *)(a1 + 4) * *(float *)(self + 0x124) + *(float *)(a1 + 8) * *(float *)(self + 0x128) + *(float *)(self + 300);
         *a3 = *(float *)(self + 0x134) * *(float *)(a1 + 4) + *(float *)(self + 0x130) * *(float *)a1 + *(float *)(self + 0x138) * *(float *)(a1 + 8) + *(float *)(self + 0x13c);
         *a2 = v2 * *a2;
-        v2 = v2 * *a3;
+        v2 *= *a3;
         *a3 = v2;
         v1 = *a2;
         if (-1.0f <= v1 && !(v1 > 1.0f) && -1.0f <= v2 && !(v2 > 1.0f)) {
@@ -1042,9 +984,7 @@ bool NiCamera::WorldPtToScreenPt(NiPoint3 const & kPt, float & fBx, float & fBy,
 // @f4 0x141bad940  gamebryo/corelibs/nimain/NiCamera.cpp:663
 void NiCamera_WorldPtToScreenPtNoClip(uint8_t *self,uint8_t *kPt,float *fBx,float *fBy,float fZeroTolerance)
 {
-    float v1;
-
-    v1 = *(float *)kPt * *(float *)(self + 0x150) + *(float *)(kPt + 4) * *(float *)(self + 0x154) + *(float *)(kPt + 8) * *(float *)(self + 0x158) + *(float *)(self + 0x15c);
+    float v1 = *(float *)kPt * *(float *)(self + 0x150) + *(float *)(kPt + 4) * *(float *)(self + 0x154) + *(float *)(kPt + 8) * *(float *)(self + 0x158) + *(float *)(self + 0x15c);
     if (fZeroTolerance < v1) {
         v1 = 1.0f / v1;
         *fBx = *(float *)kPt * *(float *)(self + 0x120) + *(float *)(kPt + 4) * *(float *)(self + 0x124) + *(float *)(kPt + 8) * *(float *)(self + 0x128) + *(float *)(self + 300);
@@ -1056,7 +996,6 @@ void NiCamera_WorldPtToScreenPtNoClip(uint8_t *self,uint8_t *kPt,float *fBx,floa
         *fBx = (((fields::NiCamera *)self)->m_kPort_m_left + ((fields::NiCamera *)self)->m_kPort_m_right) * 0.5f + *fBx;
         *fBy = (((fields::NiCamera *)self)->m_kPort_m_bottom + ((fields::NiCamera *)self)->m_kPort_m_top) * 0.5f + *fBy;
     }
-    return;
 }
 
 // @f4 0x141badab0  gamebryo/corelibs/nimain/NiCamera.cpp:745
@@ -1354,7 +1293,6 @@ void NiCamera_CreateObject();
 void CreateNS_NiCamera_Create(void)
 {
     NiCamera_CreateObject();
-    return;
 }
 
 // @f4 0x141bae190

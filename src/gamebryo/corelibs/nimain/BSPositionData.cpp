@@ -39,10 +39,9 @@ uint64_t BSPositionData_LoadData(uint64_t, uint64_t, uint32_t);
 
 void BSPositionData_LoadBinary(uint64_t self, uint64_t arStream)
 {
-    uint32_t uisize;
     NiExtraData_LoadBinary();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arStream + 0x398);
-    uisize = 0;
+    uint32_t uisize = 0;
     const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(reinterpret_cast<uintptr_t>(&uisize), 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     const uint32_t value7 = uisize;
@@ -56,7 +55,6 @@ void NiExtraData_LinkObject();
 void BSPositionData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141baa2c0  gamebryo/corelibs/nimain/BSPositionData.cpp:107
@@ -65,7 +63,6 @@ void NiExtraData_RegisterStreamables();
 void BSPositionData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141baa2d0  gamebryo/corelibs/nimain/BSPositionData.cpp:116
@@ -111,7 +108,6 @@ void NiExtraData_IsEqual();
 void BSPositionData_IsEqual(void)
 {
     NiExtraData_IsEqual();
-    return;
 }
 
 // @f4 0x141baa360  gamebryo/corelibs/nimain/BSPositionData.cpp:143

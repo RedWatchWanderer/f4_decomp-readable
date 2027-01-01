@@ -146,7 +146,6 @@ void NiPSysModifier_LinkObject();
 void NiPSysBoundUpdateModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c6b710  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:405
@@ -394,7 +393,6 @@ void NiPSysBoundUpdateModifier_CreateObject();
 void CreateNS_NiPSysBoundUpdateModifier_Create(void)
 {
     NiPSysBoundUpdateModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c6c5d0

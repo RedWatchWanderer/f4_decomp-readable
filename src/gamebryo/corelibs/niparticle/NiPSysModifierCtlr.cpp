@@ -106,7 +106,6 @@ void NiSingleInterpController_LinkObject();
 void NiPSysModifierCtlr_LinkObject(void)
 {
     NiSingleInterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c64880  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:149
@@ -115,7 +114,6 @@ void NiSingleInterpController_RegisterStreamables();
 void NiPSysModifierCtlr_RegisterStreamables(void)
 {
     NiSingleInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c64890  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:154

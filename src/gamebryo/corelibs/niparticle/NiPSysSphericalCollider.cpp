@@ -103,7 +103,6 @@ void NiPSysCollider_RegisterStreamables();
 void NiPSysSphericalCollider_RegisterStreamables(void)
 {
     NiPSysCollider_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c79ca0  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:241
@@ -651,7 +650,6 @@ void NiPSysSphericalCollider_CreateObject();
 void CreateNS_NiPSysSphericalCollider_Create(void)
 {
     NiPSysSphericalCollider_CreateObject();
-    return;
 }
 
 // @f4 0x141c7ac30

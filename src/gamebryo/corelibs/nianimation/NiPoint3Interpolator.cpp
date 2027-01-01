@@ -78,7 +78,7 @@ void NiPoint3Interpolator_LoadBinary(uint64_t self, uint64_t kStream)
     if (value411 == callResult361) {
         return;
     } else {
-        if (!(callResult361 == 0)) {
+        if (callResult361 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult361)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x28) = callResult361;
@@ -104,7 +104,6 @@ void NiKeyBasedInterpolator_LinkObject();
 void NiPoint3Interpolator_LinkObject(void)
 {
     NiKeyBasedInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c42af0  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:262
@@ -425,10 +424,10 @@ public:
 void NiPoint3Interpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
         const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
-        if (!(atomicValue331 != 0)) {
+        if (atomicValue331 == 0) {
             const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
@@ -560,7 +559,6 @@ void NiPoint3Interpolator_CreateObject();
 void CreateNS_NiPoint3Interpolator_Create(void)
 {
     NiPoint3Interpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c43240
@@ -688,7 +686,6 @@ void NiInterpolator_Update();
 void NiPoint3Interpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c43360  gamebryo/corelibs/nianimation/NiPoint3Interpolator.h:77
@@ -697,7 +694,6 @@ void NiInterpolator_Update_NiColorA();
 void NiPoint3Interpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c43370  gamebryo/corelibs/nianimation/NiPoint3Interpolator.h:75
@@ -706,7 +702,6 @@ void NiInterpolator_Update_NiQuatTransform();
 void NiPoint3Interpolator_Update_NiQuatTransform(void)
 {
     NiInterpolator_Update_NiQuatTransform();
-    return;
 }
 
 // @f4 0x141c43380  gamebryo/corelibs/nianimation/NiPoint3Interpolator.h:78
@@ -715,7 +710,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiPoint3Interpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c43390  gamebryo/corelibs/nianimation/NiPoint3Interpolator.h:74
@@ -724,7 +718,6 @@ void NiInterpolator_Update_bool();
 void NiPoint3Interpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af1b40  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:20

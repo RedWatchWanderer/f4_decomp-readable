@@ -41,7 +41,6 @@ void NiBackToFrontAccumulator_LoadBinary();
 void NiAlphaAccumulator_LoadBinary(void)
 {
     NiBackToFrontAccumulator_LoadBinary();
-    return;
 }
 
 // @f4 0x141bcf8b0  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:70
@@ -50,7 +49,6 @@ void NiBackToFrontAccumulator_LinkObject();
 void NiAlphaAccumulator_LinkObject(void)
 {
     NiBackToFrontAccumulator_LinkObject();
-    return;
 }
 
 // @f4 0x141bcf8c0  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:75
@@ -59,7 +57,6 @@ void NiBackToFrontAccumulator_RegisterStreamables();
 void NiAlphaAccumulator_RegisterStreamables(void)
 {
     NiBackToFrontAccumulator_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bcf8d0  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:80
@@ -68,7 +65,6 @@ void NiBackToFrontAccumulator_SaveBinary();
 void NiAlphaAccumulator_SaveBinary(void)
 {
     NiBackToFrontAccumulator_SaveBinary();
-    return;
 }
 
 // @f4 0x141bcf8e0  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:85
@@ -202,7 +198,6 @@ void NiAlphaAccumulator_CreateObject();
 void CreateNS_NiAlphaAccumulator_Create(void)
 {
     NiAlphaAccumulator_CreateObject();
-    return;
 }
 
 // @f4 0x141bcfa50

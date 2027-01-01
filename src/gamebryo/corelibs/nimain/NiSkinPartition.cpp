@@ -19,7 +19,6 @@ void NiObject_LinkObject();
 void NiSkinPartition_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141bca810  gamebryo/corelibs/nimain/NiSkinPartition.cpp:2531
@@ -28,7 +27,6 @@ void NiObject_RegisterStreamables();
 void NiSkinPartition_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bca820  gamebryo/corelibs/nimain/NiSkinPartition.cpp:2536

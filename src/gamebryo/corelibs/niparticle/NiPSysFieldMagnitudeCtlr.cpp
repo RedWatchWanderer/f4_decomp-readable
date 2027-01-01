@@ -63,7 +63,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysFieldMagnitudeCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c720e0  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:81
@@ -72,7 +71,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysFieldMagnitudeCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c720f0  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:86
@@ -81,7 +79,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysFieldMagnitudeCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c72100  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:91
@@ -90,7 +87,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysFieldMagnitudeCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c72110  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:96
@@ -99,7 +95,6 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysFieldMagnitudeCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c721d0  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:25
@@ -256,7 +251,6 @@ void NiPSysFieldMagnitudeCtlr_CreateObject();
 void CreateNS_NiPSysFieldMagnitudeCtlr_Create(void)
 {
     NiPSysFieldMagnitudeCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c72300
@@ -265,7 +259,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysFieldMagnitudeCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c72310

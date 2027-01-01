@@ -98,20 +98,17 @@ unsigned char GameScript_SaveObjectReferenceHandle(unsigned __int64, void*);
 unsigned char GameScript_ScrollCastFunctor_SaveImpl(Object* apThis, unsigned __int64 arStorage)
 {
 	Type1_10* p102 = apThis->pScroll;
-	unsigned int formID;
-	formID = 0;
+	unsigned int formID = 0;
 	if (p102)
 	{
 	formID = p102->iFormID;
 	}
 	bool retVal = GameScript_WriteFormIDToSave(arStorage, formID);
-	unsigned __int64 v3;
-	v3 = retVal;
+	unsigned __int64 v3 = retVal;
 	if ((unsigned char)retVal)
 	{
 	unsigned char k182 = GameScript_SaveObjectReferenceHandle(arStorage, &apThis->k18);
-	unsigned __int64 v2;
-	v2 = k182;
+	unsigned __int64 v2 = k182;
 	if ((unsigned char)k182)
 	{
 	unsigned char k1c2 = GameScript_SaveObjectReferenceHandle(arStorage, &apThis->k1c);

@@ -67,7 +67,7 @@ public:
     {
         return m_fW == c.m_fW && m_fX == c.m_fX && m_fY == c.m_fY && m_fZ == c.m_fZ;
     }
-    bool operator!=(const NiQuaternion& c) const { return !(*this == c); }
+    bool operator!=(const NiQuaternion& c) const { return *this != c; }
 };
 
 class NiAnimationKey

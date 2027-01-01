@@ -766,9 +766,8 @@ void GameScript_st_Debug_StartStackRootProfiling(IVirtualMachine* apVM, unsigned
     const BSFixedString** typeMessage;
     CachedErrorMessage disabledError;
     const char* disabledText;
-    Profiler* profiler;
 
-    profiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+    Profiler* profiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
     if (profiler != nullptr)
     {
         pobjType.pPtr = nullptr;

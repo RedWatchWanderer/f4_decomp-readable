@@ -84,7 +84,7 @@ void NiQuaternionInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
     if (value411 == callResult361) {
         return;
     } else {
-        if (!(callResult361 == 0)) {
+        if (callResult361 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult361)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x28) = callResult361;
@@ -110,7 +110,6 @@ void NiKeyBasedInterpolator_LinkObject();
 void NiQuaternionInterpolator_LinkObject(void)
 {
     NiKeyBasedInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c435d0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:266
@@ -428,10 +427,10 @@ public:
 void NiQuaternionInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
         const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
-        if (!(atomicValue331 != 0)) {
+        if (atomicValue331 == 0) {
             const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
@@ -459,7 +458,7 @@ unsigned int NiQuaternionInterpolator_GetKeyChannelCount(const NiQuaternionInter
 uint64_t NiQuaternionInterpolator_GetKeyCount(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         return value1;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
@@ -470,7 +469,7 @@ uint64_t NiQuaternionInterpolator_GetKeyCount(uint64_t self)
 uint64_t NiQuaternionInterpolator_GetKeyType(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         return value1;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
@@ -489,7 +488,7 @@ unsigned int NiQuaternionInterpolator_GetKeyContent(const NiQuaternionInterpolat
 uint64_t NiQuaternionInterpolator_GetKeyArray(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         return value1;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
@@ -500,7 +499,7 @@ uint64_t NiQuaternionInterpolator_GetKeyArray(uint64_t self)
 uint64_t NiQuaternionInterpolator_GetKeyStride(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         return value1;
     }
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x24);
@@ -530,7 +529,6 @@ void NiQuaternionInterpolator_CreateObject();
 void CreateNS_NiQuaternionInterpolator_Create(void)
 {
     NiQuaternionInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c43e00
@@ -740,7 +738,6 @@ void NiInterpolator_Update();
 void NiQuaternionInterpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c44020  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.h:78
@@ -749,7 +746,6 @@ void NiInterpolator_Update_NiColorA();
 void NiQuaternionInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c44030  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.h:77
@@ -780,7 +776,6 @@ void NiInterpolator_Update_NiQuatTransform();
 void NiQuaternionInterpolator_Update_NiQuatTransform(void)
 {
     NiInterpolator_Update_NiQuatTransform();
-    return;
 }
 
 // @f4 0x141c44050  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.h:75
@@ -789,7 +784,6 @@ void NiInterpolator_Update_bool();
 void NiQuaternionInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af1b60  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:21

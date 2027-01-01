@@ -576,11 +576,11 @@ struct InterlockedWord4At8 {
 uint32_t BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Add(BSTObjectArena* self, NiPointer_NiRefObject* arElem)
 {
     const uint64_t callResult161 = BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Reserve();
-    if (!(callResult161 == 0)) {
+    if (callResult161 != 0) {
         NiRefObject* value261 = arElem->m_pObject;
         *reinterpret_cast<uint64_t*>(callResult161) = reinterpret_cast<uint64_t>(value261);
         NiRefObject* value321 = arElem->m_pObject;
-        if (!(value321 == 0)) {
+        if (value321 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value321)->value);
         }
         *reinterpret_cast<uint64_t*>(callResult161) = reinterpret_cast<uint64_t>(value321);

@@ -113,7 +113,6 @@ void NiPSysCollider_RegisterStreamables();
 void NiPSysPlanarCollider_RegisterStreamables(void)
 {
     NiPSysCollider_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c75470  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:304
@@ -349,7 +348,6 @@ void NiPSysPlanarCollider_CreateObject();
 void CreateNS_NiPSysPlanarCollider_Create(void)
 {
     NiPSysPlanarCollider_CreateObject();
-    return;
 }
 
 // @f4 0x141c76b50

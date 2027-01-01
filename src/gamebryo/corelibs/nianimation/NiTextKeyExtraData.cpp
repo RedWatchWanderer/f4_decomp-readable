@@ -13,7 +13,6 @@ void NiExtraData_LinkObject();
 void NiTextKeyExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141c46b00  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:79
@@ -122,7 +121,6 @@ void NiTextKeyExtraData_CreateObject();
 void CreateNS_NiTextKeyExtraData_Create(void)
 {
     NiTextKeyExtraData_CreateObject();
-    return;
 }
 
 // @f4 0x141c46d60  gamebryo/corelibs/nianimation/NiTextKey.inl:17

@@ -31,7 +31,7 @@ extern uint64_t NiAnimationKey_ms_fillderived;
 uint32_t NiFloatKey_RegisterLoader()
 {
     const uint8_t value1 = bRegistered_NiFloatKey;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         return 0;
     }
     bRegistered_NiFloatKey = 1;

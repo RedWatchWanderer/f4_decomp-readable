@@ -106,7 +106,6 @@ void NiNode_LinkObject();
 void NiSwitchNode_LinkObject(void)
 {
     NiNode_LinkObject();
-    return;
 }
 
 // @f4 0x141ba73f0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:413
@@ -115,7 +114,6 @@ void NiNode_RegisterStreamables();
 void NiSwitchNode_RegisterStreamables(void)
 {
     NiNode_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141ba7400  gamebryo/corelibs/nimain/NiSwitchNode.cpp:418
@@ -453,9 +451,8 @@ public:
 
 uint64_t NiSwitchNode_DetachChild(uint64_t self, uint64_t pkChild)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7680_15*>(value41 + 0x1e0))(self, pkChild, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -488,9 +485,8 @@ public:
 
 uint64_t NiSwitchNode_DetachChildAt(uint64_t self, uint64_t i)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7800_15*>(value41 + 0x1f0))(self, i, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -602,9 +598,8 @@ public:
 
 uint64_t NiSwitchNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7960_15*>(value41 + 0x200))(self, i, pkChild, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {

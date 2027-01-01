@@ -1383,25 +1383,15 @@ TESForm* TESForm_GetFormByNumericID(uint64_t);
 void GameScript_ObjectBindPolicy_ResolveNPCTemplate(uint64_t, uint64_t);
 
 uint64_t GameVM_ProcessEvent_TESResolveNPCTemplatesEvent(int64_t self,uint32_t *arEvt)
-
 {
-
-  TESForm* pform;
-
   uint64_t hnpcHandle;
-
-  pform = TESForm_GetFormByNumericID((uint64_t)(*arEvt));
+  TESForm* pform = TESForm_GetFormByNumericID((uint64_t)(*arEvt));
 
   if ((pform != 0) && (static_cast<char>(pform->cFormType) == '-')) {
-
     hnpcHandle = reinterpret_cast<GameScript::HandlePolicy*>(self + 0x1a0)->GetHandleForObject(0x2d, reinterpret_cast<const void*>(pform));
-
     GameScript_ObjectBindPolicy_ResolveNPCTemplate((uint64_t)(self + 0x248),(uint64_t)(hnpcHandle));
-
   }
-
   return Continue;
-
 }
 }   // namespace ns_GameVM_ProcessEvent_TESResolveNPCTemplatesEvent
 
@@ -2005,7 +1995,6 @@ struct BSTSmartPointer_BSScript_IStackCallbackFunctor
 
 class IStackCallbackFunctor
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -2016,7 +2005,6 @@ public:
 
 class IVirtualMachine
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -2076,8 +2064,7 @@ unsigned __int64 GameVM::SendEventToObjectAndRelated(unsigned __int64 ahObject, 
 	pImpl->SendEvent(ahObject, asEventName, aArgs, aFilter, apCallback);
 	unsigned __int64 sendEventToRelated = GameVM_SendEventToRelated(this, ahObject, asEventName, aArgs, aFilter, apCallback);
 	IStackCallbackFunctor* v1 = apCallback->pPtr;
-	unsigned __int64 v2;
-	v2 = sendEventToRelated;
+	unsigned __int64 v2 = sendEventToRelated;
 	if (v1)
 	{
 	unsigned __int64 r3 = v1->EndMultiDispatch();
@@ -13554,7 +13541,6 @@ void BaseCallbackAdapter_DecrementWaitingAndCall();
 void BaseCallbackAdapter_CallCanceled(void)
 {
     BaseCallbackAdapter_DecrementWaitingAndCall();
-    return;
 }
 }   // namespace ns_BaseCallbackAdapter_CallCanceled
 
@@ -13911,13 +13897,12 @@ void BSTObjectArenaScrapAlloc_Deallocate(uint8_t*, uint8_t*);
 
 void BSTObjectArena_ClearFront_ReadableStringTable(BSTObjectArena* self, bool abFreeMemory)
 {
-    Page* t0;
     uint64_t t1;
     self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + (uint64_t)0x1010);
-    t0 = self->pHead;
-    if ((reinterpret_cast<uint64_t>(self->pCurrHeadPos) >= (reinterpret_cast<uint64_t>(t0) + (uint64_t)0x1010))) {
+    Page* t0 = self->pHead;
+    if (reinterpret_cast<uint64_t>(self->pCurrHeadPos) >= (reinterpret_cast<uint64_t>(t0) + (uint64_t)0x1010)) {
         t1 = *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x1010));
-        if ((t0 == self->pCurr)) {
+        if (t0 == self->pCurr) {
             self->ppTail = reinterpret_cast<Page**>(reinterpret_cast<uint8_t*>(self) + 0x8);
             self->pCurrAddPos = nullptr;
             self->pCurrHeadPos = nullptr;
@@ -13925,7 +13910,7 @@ void BSTObjectArena_ClearFront_ReadableStringTable(BSTObjectArena* self, bool ab
         } else {
             self->pCurrHeadPos = reinterpret_cast<char*>(t1);
         }
-        if (((uint8_t)(uint8_t)abFreeMemory != (uint8_t)0x0)) {
+        if ((uint8_t)(uint8_t)abFreeMemory != (uint8_t)0x0) {
             BSTObjectArenaScrapAlloc_Deallocate(reinterpret_cast<uint8_t*>(self), (uint8_t*)t0);
         } else {
             *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x1010)) = reinterpret_cast<uint64_t>(self->pAvail);
@@ -14341,7 +14326,6 @@ void BaseCallbackAdapter_DecrementWaitingAndCall();
 void BaseCallbackAdapter_EndMultiDispatch(void)
 {
     BaseCallbackAdapter_DecrementWaitingAndCall();
-    return;
 }
 
 // @f4 0x141381b50  bscore/bsthashmap.h:211

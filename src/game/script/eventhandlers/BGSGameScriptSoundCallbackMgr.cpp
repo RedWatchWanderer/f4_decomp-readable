@@ -454,7 +454,7 @@ void WaitingOnSoundScripts::ResumeAllScripts(void* akRetVal)
                     }
                 }
                 cur2 = (Object6*)((uint8_t*)cur2 + 0x10);
-                cur3 = cur3 - 1;
+                --cur3;
             } while ((cur3) != 0);
             value10 = cur2;
             value11 = cur3;

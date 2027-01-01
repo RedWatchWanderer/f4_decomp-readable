@@ -5222,7 +5222,7 @@ GameScript_EnableFunctor_ctor(uint64_t *self,int64_t arRef,char abWaitToFade,cha
     *(uint8_t *)((int64_t)self + 0x24) = 5;
   }
   if (abLatent != '\0') {
-    *(uint8_t *)((int64_t)self + 0x24) = *(uint8_t *)((int64_t)self + 0x24) | 2;
+    *(uint8_t *)((int64_t)self + 0x24) |= 2;
   }
   self[3] = appTimer_uiLastTime;
   GameScript_SetFadeStatus((uint64_t)(*(uint32_t *)(arRef + 0x14)),(uint64_t)(1));
@@ -13357,7 +13357,7 @@ bool BSScript_NativeFunction9_StubHandler_CallStub_TESObjectREFR(
         BSScript_Variable_QNoneValue_noneVar = 0;
         *(unsigned*)&BSScript_Variable_QNoneValue_noneVar = 0;
         noneVar_uiValue = 0;
-        BSScript_Variable_QNoneValue_local_static_guard = BSScript_Variable_QNoneValue_local_static_guard | 1;
+        BSScript_Variable_QNoneValue_local_static_guard |= 1;
         atexit_atonexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
 

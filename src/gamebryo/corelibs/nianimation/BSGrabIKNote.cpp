@@ -75,7 +75,6 @@ void BSAnimNote_LinkObject();
 void BSGrabIKNote_LinkObject(void)
 {
     BSAnimNote_LinkObject();
-    return;
 }
 
 // @f4 0x141c48490  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:113
@@ -343,7 +342,6 @@ void BSGrabIKNote_CreateObject();
 void CreateNS_BSGrabIKNote_Create(void)
 {
     BSGrabIKNote_CreateObject();
-    return;
 }
 
 // @f4 0x141c489c0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36

@@ -17,7 +17,6 @@ void NiPSysModifierCtlr_CopyMembers();
 void NiPSysModifierBoolCtlr_CopyMembers(void)
 {
     NiPSysModifierCtlr_CopyMembers();
-    return;
 }
 
 // @f4 0x141c80820  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:118
@@ -45,7 +44,6 @@ void NiPSysModifierCtlr_RegisterStreamables();
 void NiPSysModifierBoolCtlr_RegisterStreamables(void)
 {
     NiPSysModifierCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c80920  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:144
@@ -54,7 +52,6 @@ void NiPSysModifierCtlr_SaveBinary();
 void NiPSysModifierBoolCtlr_SaveBinary(void)
 {
     NiPSysModifierCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c80930  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:149
@@ -63,7 +60,6 @@ void NiPSysModifierCtlr_IsEqual();
 void NiPSysModifierBoolCtlr_IsEqual(void)
 {
     NiPSysModifierCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c80940  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:73
@@ -148,8 +144,8 @@ void NiPSysModifierBoolCtlr_SynchronizePoseInterpolator(int64_t *self,int64_t *p
   int64_t *value3;
   uint8_t auStackX_8 [8];
 
-  if (pkInterp == (int64_t *)0x0) {
-    value3 = (int64_t *)0x0;
+  if (pkInterp == nullptr) {
+    value3 = nullptr;
   }
   else {
     for (value2 = reinterpret_cast<uint64_t>(reinterpret_cast<NiInterpolator*>(pkInterp)->GetRTTI()); value2 != 0;
@@ -161,14 +157,13 @@ void NiPSysModifierBoolCtlr_SynchronizePoseInterpolator(int64_t *self,int64_t *p
     }
     value1 = false;
 finish:
-    value3 = (int64_t *)0x0;
+    value3 = nullptr;
     if (value1) {
       value3 = pkInterp;
     }
   }
   reinterpret_cast<NiPSysModifierBoolCtlr*>(self)->GetTargetBoolValue(*reinterpret_cast<bool*>(auStackX_8));
   NiBoolInterpolator_SetPoseValue((uint64_t)(value3),(uint64_t)(auStackX_8[0]));
-  return;
 }
 }   // namespace ns_NiPSysModifierBoolCtlr_SynchronizePoseInterpolator
 

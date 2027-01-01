@@ -811,9 +811,8 @@ void BSScript_ICachedErrorMessage_dtor(void*);
 void GameScript_st_Game_Error(Object* apArg1, int auiStackID, void* apArg3, void* arg1)
 {
     StackObj20 tmp;
-    void* tmp2;
     unsigned char tmp3[16];
-    tmp2 = arg1;
+    void* tmp2 = arg1;
     BSScript_ICachedErrorMessage_ctor(&tmp, auiStackID, apArg3, arg1);
     tmp.m0 = BSScript_Internal_CachedErrorMessageImpl_lambda_5d7495b6_vftable;
     tmp.m8 = &tmp2;
@@ -985,15 +984,15 @@ uint32_t BGSGameBindings_lambda_0f6520bf_operator_call(lambda_0f6520bf* self, ui
     BSScrapArray_TESBoundObject_ptr* t2;
     uint32_t t3;
     uint32_t addUninitialized;
-    if (((uint64_t)apForm != (uint64_t)0)) {
+    if ((uint64_t)apForm != (uint64_t)0) {
         r1 = ((TESForm *)apForm)->IsBoundObject();
-        if (((uint8_t)r1 != (uint8_t)0x0)) {
+        if ((uint8_t)r1 != (uint8_t)0x0) {
             t2 = self->boundObjects;
             t3 = t2->uiAllocSize;
             *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             *(uint64_t*)((uint8_t*)l18 + 0x8) = reinterpret_cast<uint64_t>(t2);
             addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(reinterpret_cast<uint64_t>(t2) + (uint64_t)0x18), ((uint8_t*)l18), t3, 8);
-            if (((reinterpret_cast<uint64_t>(t2->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
+            if ((reinterpret_cast<uint64_t>(t2->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0) {
                 *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t2->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)apForm;
                 return BSContainer::Continue;
             } else {
@@ -1940,20 +1939,18 @@ extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 
 float GameScript_st_Game_GetRealHoursPassed(void)
 {
-    int64_t v1;
     uint64_t UVar2;
-    float v3;
 
-    v1 = pPlayer;
+    int64_t v1 = pPlayer;
     if ((*(uint8_t *)(pPlayer + 0xe02) & 0x20) == 0) {
         UVar2 = GetTickCount64();
-        *(int64_t *)(v1 + 0xc10) = *(int64_t *)(v1 + 0xc10) + (UVar2 - *(int64_t *)(v1 + 0xc08));
+        *(int64_t *)(v1 + 0xc10) += (UVar2 - *(int64_t *)(v1 + 0xc08));
         if ((*(uint8_t *)(v1 + 0xe02) & 0x20) == 0) {
             UVar2 = GetTickCount64();
             *(uint64_t *)(v1 + 0xc08) = UVar2;
         }
     }
-    v3 = (float)*(int64_t *)(v1 + 0xc10);
+    float v3 = (float)*(int64_t *)(v1 + 0xc10);
     if (*(int64_t *)(v1 + 0xc10) < 0) {
         v3 = v3 + 1.8446744e+19f;
     }
@@ -3654,7 +3651,6 @@ void RadioManager_QCurrentPlayerFreq();
 void GameScript_BindGameToScript_st_Game_GetPlayerRadioFrequency_Game_GetPlayerRadioFrequency(void)
 {
     RadioManager_QCurrentPlayerFreq();
-    return;
 }
 
 // @f4 0x1413c5870  game/script/bindings/BGSGameBindings.cpp:1243
@@ -3664,7 +3660,6 @@ void HUDMenuUtils_InitializeMarkerDistances();
 void GameScript_BindGameToScript_st_Game_InitializeMarkerDistances_Game_InitializeMarkerDistances(void)
 {
     HUDMenuUtils_InitializeMarkerDistances();
-    return;
 }
 
 // @f4 0x1413c5880  game/script/bindings/BGSGameBindings.cpp:1255
@@ -3692,7 +3687,6 @@ void RadioManager_QPlayerRadioEnabled();
 void GameScript_BindGameToScript_st_Game_IsPlayerRadioOn_Game_IsPlayerRadioOn(void)
 {
     RadioManager_QPlayerRadioEnabled();
-    return;
 }
 
 // @f4 0x1413c58b0  game/script/bindings/BGSGameBindings.cpp:1261
@@ -3711,7 +3705,6 @@ void LooksMenuUtils_PreCacheCharGenData();
 void GameScript_BindGameToScript_st_Game_PrecacheCharGen_Game_PrecacheCharGen(void)
 {
     LooksMenuUtils_PreCacheCharGenData();
-    return;
 }
 
 // @f4 0x1413c58e0  game/script/bindings/BGSGameBindings.cpp:1265
@@ -3721,7 +3714,6 @@ void LooksMenuUtils_ClearCachedCharGenData();
 void GameScript_BindGameToScript_st_Game_PrecacheCharGenClear_Game_PrecacheCharGenClear(void)
 {
     LooksMenuUtils_ClearCachedCharGenData();
-    return;
 }
 
 // @f4 0x1413c58f0  game/script/bindings/BGSGameBindings.cpp:1272
@@ -3885,7 +3877,6 @@ void SendHUDMessage_ShowFatigueWarningOnHUD();
 void GameScript_BindGameToScript_st_Game_ShowFatigueWarningOnHUD_Game_ShowFatigueWarningOnHUD(void)
 {
     SendHUDMessage_ShowFatigueWarningOnHUD();
-    return;
 }
 
 // @f4 0x1413c5a30  game/script/bindings/BGSGameBindings.cpp:1286
@@ -3895,7 +3886,6 @@ void TitleSequenceMenu_ShowTitleSequenceMenu();
 void GameScript_BindGameToScript_st_Game_ShowTitleSequenceMenu_Game_ShowTitleSequenceMenu(void)
 {
     TitleSequenceMenu_ShowTitleSequenceMenu();
-    return;
 }
 
 // @f4 0x1413c5a40  game/script/bindings/BGSGameBindings.cpp:1287
@@ -3905,7 +3895,6 @@ void TitleSequenceMenu_HideTitleSequenceMenu();
 void GameScript_BindGameToScript_st_Game_HideTitleSequenceMenu_Game_HideTitleSequenceMenu(void)
 {
     TitleSequenceMenu_HideTitleSequenceMenu();
-    return;
 }
 
 // @f4 0x1413c5a50  game/script/bindings/BGSGameBindings.cpp:1288
@@ -3931,7 +3920,6 @@ void GenericMenu_ShowPipboyPlugin();
 void GameScript_BindGameToScript_st_Game_ShowPipboyPlugin_Game_ShowPipboyPlugin(void)
 {
     GenericMenu_ShowPipboyPlugin();
-    return;
 }
 
 // @f4 0x1413c5a80  game/script/bindings/BGSGameBindings.cpp:1291
@@ -3952,7 +3940,6 @@ void nsSPECIALMenu_ShowMenu();
 void GameScript_BindGameToScript_st_Game_ShowSPECIALMenu_Game_ShowSPECIALMenu(void)
 {
     nsSPECIALMenu_ShowMenu();
-    return;
 }
 
 // @f4 0x1413c5ac0  game/script/bindings/BGSGameBindings.cpp:1293

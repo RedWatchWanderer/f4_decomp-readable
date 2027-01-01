@@ -19,7 +19,6 @@ void NiObject_LinkObject();
 void NiAdditionalGeometryData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141bd8fa0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:970
@@ -28,7 +27,6 @@ void NiObject_RegisterStreamables();
 void NiAdditionalGeometryData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd8fb0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:975
@@ -390,15 +388,10 @@ struct NiStream {
 
 extern "C" void NiAdditionalGeometryData_NiAGDDataStream_SaveBinary(NiAGDDataStream* self, NiStream& kStream)
 {
-    uint32_t tmp;
-    NiBinaryStream* w;
-    void** vtbl;
-    uint64_t n;
-
-    tmp = self->m_uiType;
-    w = kStream.m_pkOstr;
-    vtbl = *reinterpret_cast<void***>(w);
-    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &tmp, 4);
+    uint32_t tmp = self->m_uiType;
+    NiBinaryStream* w = kStream.m_pkOstr;
+    void** vtbl = *reinterpret_cast<void***>(w);
+    uint64_t n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &tmp, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
     tmp = self->m_uiUnitSize;

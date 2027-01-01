@@ -162,7 +162,6 @@ void NiPSysModifier_LinkObject();
 void NiPSysRotationModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c78260  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:221
@@ -171,7 +170,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysRotationModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c78270  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:226
@@ -474,7 +472,6 @@ void NiPSysRotationModifier_CreateObject();
 void CreateNS_NiPSysRotationModifier_Create(void)
 {
     NiPSysRotationModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c78c50

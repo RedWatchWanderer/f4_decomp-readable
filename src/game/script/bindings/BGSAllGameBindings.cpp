@@ -317,7 +317,6 @@ void GameScript_ClearTESObjectREFRBindingData();
 void GameScript_ClearAllBindingData(void)
 {
     GameScript_ClearTESObjectREFRBindingData();
-    return;
 }
 
 // @f4 0x1413e7090  game/script/bindings/BGSAllGameBindings.cpp:187
@@ -326,7 +325,6 @@ void GameScript_SaveTESObjectREFRBindingData();
 void GameScript_SaveAllBindingData(void)
 {
     GameScript_SaveTESObjectREFRBindingData();
-    return;
 }
 
 // @f4 0x1413e70a0  game/script/bindings/BGSAllGameBindings.cpp:195
@@ -335,7 +333,6 @@ void GameScript_LoadTESObjectREFRBindingData();
 void GameScript_LoadAllBindingData(void)
 {
     GameScript_LoadTESObjectREFRBindingData();
-    return;
 }
 
 // @f4 0x142ad9bc0  bsscript/bsscriptconstants.h:46

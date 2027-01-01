@@ -162,21 +162,19 @@ void BSScript_ICachedErrorMessage_dtor(uint8_t *);
 void GameScript_st_Utility_SetINIFloat(int64_t *apVM,uint32_t auiStackID,uint64_t a3,uint8_t *arg1, float arg2)
 {
     uint32_t SVar1;
-    char *v2;
-    uint8_t *ptr;
     char *v4;
     struct { uint8_t **f0; char *f1; } m_s428;
     uint8_t s418[16];
     char sbuffer [1024];
 
-    v2 = ((char *)(((BSFixedString *)(arg1))->QString()));
+    char *v2 = ((char *)(((BSFixedString *)(arg1))->QString()));
     SettingT_INISettingCollection_InitCollection();
-    ptr = SettingCollectionList_Setting_GetPtr(SettingT_INISettingCollection_pCollection,v2);
-    if (ptr == (uint8_t *)0x0) {
+    uint8_t *ptr = SettingCollectionList_Setting_GetPtr(SettingT_INISettingCollection_pCollection,v2);
+    if (ptr == nullptr) {
         v2 = ((char *)(((BSFixedString *)(arg1))->QString()));
         SettingT_INIPrefSettingCollection_InitCollection();
         ptr = SettingCollectionList_Setting_GetPtr(SettingT_INIPrefSettingCollection_pCollection,v2);
-        if (ptr == (uint8_t *)0x0) {
+        if (ptr == nullptr) {
             v2 = ((char *)(((BSFixedString *)(arg1))->QString()));
             v4 = "INI setting \"%s\" does not exist";
             goto LAB;
@@ -199,7 +197,6 @@ LAB:
     (*(vfunc_t *)(*(vfunc_t **)(*apVM + 0x1e0)))(apVM,&m_s428.f0,auiStackID,2);
     BSFixedString_dtor(s418);
     BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s428.f0);
-    return;
 }
 }   // namespace ns_GameScript_st_Utility_SetINIFloat
 

@@ -235,7 +235,6 @@ void NiLight_LinkObject();
 void NiPointLight_LinkObject(void)
 {
     NiLight_LinkObject();
-    return;
 }
 
 // @f4 0x141ba85d0  gamebryo/corelibs/nimain/NiPointLight.cpp:74
@@ -244,7 +243,6 @@ void NiLight_RegisterStreamables();
 void NiPointLight_RegisterStreamables(void)
 {
     NiLight_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141ba85e0  gamebryo/corelibs/nimain/NiPointLight.cpp:82

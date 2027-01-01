@@ -699,7 +699,6 @@ void NiPSysMeshEmitter_CreateObject();
 void CreateNS_NiPSysMeshEmitter_Create(void)
 {
     NiPSysMeshEmitter_CreateObject();
-    return;
 }
 
 // @f4 0x141c5aec0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
@@ -1690,7 +1689,6 @@ void BSRandom_Float0To1();
 void NiUnitRandom(void)
 {
     BSRandom_Float0To1();
-    return;
 }
 }   // namespace ns_NiUnitRandom
 

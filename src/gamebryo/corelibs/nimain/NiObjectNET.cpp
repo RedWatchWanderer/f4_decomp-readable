@@ -772,7 +772,6 @@ void NiObjectNET_RemoveAllControllers(NiObjectNET* self)
         return;
     }
     reinterpret_cast<DispatchInterface141b97d20_1d*>(value1)->DeleteThis();
-    return;
 }
 }   // namespace ns_NiObjectNET_RemoveAllControllers
 
@@ -806,8 +805,7 @@ unsigned char NiObjectNET::InsertExtraData(unsigned __int64 pkExtra)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
-	unsigned __int64 v0;
-	v0 = r1;
+	unsigned __int64 v0 = r1;
 	if (r1)
 	{
 	unsigned __int64 r2 = NiExtraDataContainer_ctor(r1, 1);
@@ -876,7 +874,6 @@ void NiObject_PostLinkObject();
 void NiObjectNET_PostLinkObject(void)
 {
     NiObject_PostLinkObject();
-    return;
 }
 
 // @f4 0x141b97e70  gamebryo/corelibs/nimain/NiObjectNET.cpp:85

@@ -58,18 +58,18 @@ void NiFloatController_CopyMembers(NiFloatController* self, NiFloatController* p
 {
     NiTimeController_CopyMembers();
     NiFloatData* value291 = self->m_spFloatData.m_pObject;
-    if (!(value291 == 0)) {
+    if (value291 != 0) {
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value291);
         const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(value291)->CreateClone(kCloning);
         NiFloatData* value501 = pDest->m_spFloatData.m_pObject;
-        if (!(reinterpret_cast<uint64_t>(value501) == callResult441)) {
-            if (!(callResult441 == 0)) {
+        if (reinterpret_cast<uint64_t>(value501) != callResult441) {
+            if (callResult441 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult441)->value);
             }
             pDest->m_spFloatData.m_pObject = reinterpret_cast<NiFloatData*>(callResult441);
-            if (!(value501 == 0)) {
+            if (value501 != 0) {
                 const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
-                if (!(atomicValue771 != 0)) {
+                if (atomicValue771 == 0) {
                     const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value501);
                     reinterpret_cast<DispatchInterface_56*>(value501)->DeleteThis();
                     return;
@@ -372,7 +372,7 @@ void* NiFloatController::NiFloatController_dtor()
 uint64_t NiFloatController_GetAnim(uint64_t self, uint64_t uiNumKeys, uint64_t eType, uint64_t ucSize)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
         *reinterpret_cast<uint32_t*>(uiNumKeys) = value2;
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);

@@ -131,7 +131,6 @@ void NiPSysFieldModifier_LinkObject();
 void NiPSysTurbulenceFieldModifier_LinkObject(void)
 {
     NiPSysFieldModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c7af20  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:263
@@ -140,7 +139,6 @@ void NiPSysFieldModifier_RegisterStreamables();
 void NiPSysTurbulenceFieldModifier_RegisterStreamables(void)
 {
     NiPSysFieldModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c7af30  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:268
@@ -642,7 +640,6 @@ void NiPSysTurbulenceFieldModifier_CreateObject();
 void CreateNS_NiPSysTurbulenceFieldModifier_Create(void)
 {
     NiPSysTurbulenceFieldModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c7ba50

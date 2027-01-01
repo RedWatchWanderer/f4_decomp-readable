@@ -121,7 +121,6 @@ void NiStepColorKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
   pkNewKey[2] = pkOrigKey[2];
   pkNewKey[3] = pkOrigKey[3];
   pkNewKey[4] = pkOrigKey[4];
-  return;
 }
 }   // namespace ns_NiStepColorKey_Copy
 
@@ -195,7 +194,6 @@ void NiColorKey_Equal();
 void NiStepColorKey_Equal(void)
 {
     NiColorKey_Equal();
-    return;
 }
 
 // @f4 0x142af2150  gamebryo/corelibs/nianimation/NiStepColorKey.cpp:20

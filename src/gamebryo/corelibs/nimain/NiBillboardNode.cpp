@@ -175,7 +175,6 @@ void NiNode_LinkObject();
 void NiBillboardNode_LinkObject(void)
 {
     NiNode_LinkObject();
-    return;
 }
 
 // @f4 0x141bb7a30  gamebryo/corelibs/nimain/NiBillboardNode.cpp:302
@@ -184,7 +183,6 @@ void NiNode_RegisterStreamables();
 void NiBillboardNode_RegisterStreamables(void)
 {
     NiNode_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bb7a40  gamebryo/corelibs/nimain/NiBillboardNode.cpp:307

@@ -655,19 +655,19 @@ public:
 void NiNode_InsertChildAt(uint64_t self, uint32_t i, uint64_t pkChild)
 {
     uint64_t outputValue1;
-    if (!(pkChild == 0)) {
+    if (pkChild != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value);
         NiAVObject_AttachParent(pkChild, self);
         outputValue1 = pkChild;
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value);
         NiTArray_InsertAt(self + 0x120, i, reinterpret_cast<uintptr_t>(&outputValue1));
         const uint32_t atomicValue721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value));
-        if (!(atomicValue721 != 0)) {
+        if (atomicValue721 == 0) {
             const uint64_t value781 = *reinterpret_cast<const uint64_t*>(pkChild);
             reinterpret_cast<NiRefObject*>(pkChild)->DeleteThis();
         }
         const uint32_t atomicValue871 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value));
-        if (!(atomicValue871 != 0)) {
+        if (atomicValue871 == 0) {
             const uint64_t value931 = *reinterpret_cast<const uint64_t*>(pkChild);
             reinterpret_cast<DispatchInterface141b98ae0_63*>(pkChild)->DeleteThis();
         }
@@ -690,9 +690,8 @@ public:
 
 uint64_t NiNode_DetachChild(uint64_t self, uint64_t pkChild)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98b60_15*>(value41 + 0x1e0))(self, pkChild, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -837,9 +836,8 @@ public:
 
 uint64_t NiNode_DetachChildAt(uint64_t self, uint64_t i)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98cb0_15*>(value41 + 0x1f0))(self, i, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -973,9 +971,8 @@ public:
 
 uint64_t NiNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98ea0_15*>(value41 + 0x200))(self, i, pkChild, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -1072,7 +1069,7 @@ void NiNode::NiNode_SetAt_NiPointer(unsigned int i, NiAVObject* pkChild, NiPoint
             ((NiTArray*)&m_kChildren)->SetAtGrow(i, &value2);
             DecRef(pkChild);
         }
-        aspAVObject = (NiAVObject*)0;
+        aspAVObject = nullptr;
     } else {
         NiAVObject* ptr2 = m_kChildren.m_pBase[i];
         if (ptr2 != 0) {

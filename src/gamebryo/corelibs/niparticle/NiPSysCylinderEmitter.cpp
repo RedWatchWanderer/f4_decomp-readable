@@ -80,7 +80,6 @@ void NiPSysVolumeEmitter_LinkObject();
 void NiPSysCylinderEmitter_LinkObject(void)
 {
     NiPSysVolumeEmitter_LinkObject();
-    return;
 }
 
 // @f4 0x141c62330  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:105
@@ -89,7 +88,6 @@ void NiPSysVolumeEmitter_RegisterStreamables();
 void NiPSysCylinderEmitter_RegisterStreamables(void)
 {
     NiPSysVolumeEmitter_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c62340  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:110
@@ -208,7 +206,6 @@ void NiPSysVolumeEmitter_ProcessClone();
 void NiPSysCylinderEmitter_ProcessClone(void)
 {
     NiPSysVolumeEmitter_ProcessClone();
-    return;
 }
 
 // @f4 0x141c625c0  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:39
@@ -252,7 +249,6 @@ void NiPSysCylinderEmitter_CreateObject();
 void CreateNS_NiPSysCylinderEmitter_Create(void)
 {
     NiPSysCylinderEmitter_CreateObject();
-    return;
 }
 
 // @f4 0x141c62820

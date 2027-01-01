@@ -258,7 +258,6 @@ void NiPosKey_Equal();
 void NiStepPosKey_Equal(void)
 {
     NiPosKey_Equal();
-    return;
 }
 
 // @f4 0x141c51a40  gamebryo/corelibs/nianimation/NiStepPosKey.inl:34

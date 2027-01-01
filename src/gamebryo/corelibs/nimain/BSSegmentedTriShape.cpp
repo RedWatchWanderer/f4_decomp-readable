@@ -57,7 +57,6 @@ void NiTriShape_LinkObject();
 void BSSegmentedTriShape_LinkObject(void)
 {
     NiTriShape_LinkObject();
-    return;
 }
 
 // @f4 0x141bc5110  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:82
@@ -66,7 +65,6 @@ void NiTriShape_RegisterStreamables();
 void BSSegmentedTriShape_RegisterStreamables(void)
 {
     NiTriShape_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bc5120  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:87
@@ -91,7 +89,6 @@ void NiTriShape_IsEqual();
 void BSSegmentedTriShape_IsEqual(void)
 {
     NiTriShape_IsEqual();
-    return;
 }
 
 // @f4 0x141bc5170  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:68

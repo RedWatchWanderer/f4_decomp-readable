@@ -101,7 +101,6 @@ void NiLinRotKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
   pkNewKey[2] = pkOrigKey[2];
   pkNewKey[3] = pkOrigKey[3];
   pkNewKey[4] = pkOrigKey[4];
-  return;
 }
 }   // namespace ns_NiLinRotKey_Copy
 
@@ -142,7 +141,6 @@ void NiRotKey_FillDerivedVals();
 void NiLinRotKey_FillDerivedVals(void)
 {
     NiRotKey_FillDerivedVals();
-    return;
 }
 }   // namespace ns_NiLinRotKey_FillDerivedVals
 
@@ -213,7 +211,6 @@ void NiRotKey_Equal();
 void NiLinRotKey_Equal(void)
 {
     NiRotKey_Equal();
-    return;
 }
 }   // namespace ns_NiLinRotKey_Equal
 

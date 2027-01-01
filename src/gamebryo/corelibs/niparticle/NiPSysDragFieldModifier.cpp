@@ -178,7 +178,6 @@ void NiPSysFieldModifier_RegisterStreamables();
 void NiPSysDragFieldModifier_RegisterStreamables(void)
 {
     NiPSysFieldModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c6e280  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:284
@@ -187,29 +186,14 @@ void NiPSysFieldModifier_SaveBinary();
 void NiPoint3_SaveBinary(uint64_t, uint64_t);
 
 void NiPSysDragFieldModifier_SaveBinary(int64_t self,int64_t kStream)
-
 {
-
-  int64_t *value1;
-
-  int64_t value2;
-
   uint8_t bBool [8];
-
   NiPSysFieldModifier_SaveBinary();
-
   bBool[0] = *(uint8_t *)&((fields::NiPSysDragFieldModifier *)self)->m_bUseDirection;
-
-  value1 = *(int64_t **)(kStream + 0x3a0);
-
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(bBool), (uint64_t)(1));
-
-  value1[1] = value1[1] + value2;
-
+  int64_t *value1 = *(int64_t **)(kStream + 0x3a0);
+  int64_t value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(bBool), (uint64_t)(1));
+  value1[1] += value2;
   NiPoint3_SaveBinary((uint64_t)(self + 0x54),(uint64_t)(kStream));
-
-  return;
-
 }
 }   // namespace ns_NiPSysDragFieldModifier_SaveBinary
 
@@ -462,7 +446,7 @@ void Effect_FadeParticles(NiPSysDragFieldModifier* self, float fTime, NiPSysData
         float weight = fTime - pkCurrentParticle->m_fLastUpdate;
         if (!(weight >= 0.0f))
             weight = 0.0f;
-        weight = weight * self->m_fMagnitude;
+        weight *= self->m_fMagnitude;
 
         if (!(weight >= limit)) {
             float scale = limit - weight;
@@ -485,7 +469,6 @@ void NiPSysDragFieldModifier_CreateObject();
 void CreateNS_NiPSysDragFieldModifier_Create(void)
 {
     NiPSysDragFieldModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c6eee0

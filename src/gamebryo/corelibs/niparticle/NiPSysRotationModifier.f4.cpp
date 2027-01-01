@@ -54,8 +54,7 @@ NiPSysRotationModifier* NiPSysRotationModifier_CreateObject() {
     if (MemoryManager_Instance_uiinitFence != 2u) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    NiPSysRotationModifier* pkObject;
-    pkObject = static_cast<NiPSysRotationModifier*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false));
+    NiPSysRotationModifier* pkObject = static_cast<NiPSysRotationModifier*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false));
     if (pkObject) {
         NiPSysModifier_ctor(pkObject);
         pkObject->vtable = &NiPSysRotationModifier_vftable;
@@ -69,7 +68,6 @@ NiPSysRotationModifier* NiPSysRotationModifier_CreateObject() {
     }
     return pkObject;
 }
-
 }   // namespace ns_NiPSysRotationModifier_CreateObject
 
 // @f4 0x141c78500  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:35

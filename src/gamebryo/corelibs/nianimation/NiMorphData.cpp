@@ -19,7 +19,6 @@ void NiObject_LinkObject();
 void NiMorphData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c3f810  gamebryo/corelibs/nianimation/NiMorphData.cpp:194
@@ -552,7 +551,6 @@ void NiMorphData_CreateObject();
 void CreateNS_NiMorphData_Create(void)
 {
     NiMorphData_CreateObject();
-    return;
 }
 
 // @f4 0x141c40070

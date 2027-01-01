@@ -184,7 +184,6 @@ void NiAVObjectPalette_RegisterStreamables();
 void NiDefaultAVObjectPalette_RegisterStreamables(void)
 {
     NiAVObjectPalette_RegisterStreamables();
-    return;
 }
 }   // namespace ns_NiDefaultAVObjectPalette_RegisterStreamables
 
@@ -293,7 +292,6 @@ public:
 private:
     __declspec(nothrow) __forceinline NiDefaultAVObjectPalette()
     {
-        void* table;
         unsigned int size = 1;
         int countdown = 0x1f;
         do
@@ -308,7 +306,7 @@ private:
         m_table.m_kernel.pTerminator = BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject;
         m_table.m_kernel.uiLastFree = size;
 
-        table = MemoryManager::Instance().Allocate((size_t)size * 24, 0, false);
+        void* table = MemoryManager::Instance().Allocate((size_t)size * 24, 0, false);
         m_table.pTable = table;
         if (table != nullptr && m_table.m_kernel.uiSize != 0)
         {
@@ -420,7 +418,6 @@ void NiDefaultAVObjectPalette_CreateObject();
 void CreateNS_NiDefaultAVObjectPalette_Create(void)
 {
     NiDefaultAVObjectPalette_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_NiDefaultAVObjectPalette_Create
 

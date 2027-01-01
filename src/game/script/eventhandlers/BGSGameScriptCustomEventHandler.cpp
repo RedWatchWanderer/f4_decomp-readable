@@ -1883,7 +1883,6 @@ uint32_t BGSGameScriptCustomEventHandler_lambda_d3568c71_operator_call(uint64_t 
         uint64_t value3;
     };
     LocalHelperState1 localState1;
-    uint64_t localState2;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspTargets);
     if (value1 == 0) {
         return BSContainer::Continue;
@@ -1893,7 +1892,7 @@ uint32_t BGSGameScriptCustomEventHandler_lambda_d3568c71_operator_call(uint64_t 
     localState1.value1 = value2;
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     localState1.value2 = value5;
-    localState2 = reinterpret_cast<uintptr_t>(&localState1);
+    uint64_t localState2 = reinterpret_cast<uintptr_t>(&localState1);
     BSTScatterTableBase_ForEachImpl_lambda_6a5e608e((value1 + 16), reinterpret_cast<uintptr_t>(&localState2), aspTargets, self);
     return BSContainer::Continue;
 }

@@ -43,7 +43,7 @@ void NiParticleMeshesData_LinkObject(uint64_t self, uint64_t kStream)
     if (value291 == callResult241) {
         return;
     } else {
-        if (!(callResult241 == 0)) {
+        if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x90) = callResult241;

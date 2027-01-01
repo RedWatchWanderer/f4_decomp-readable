@@ -17,7 +17,6 @@ void NiPSysEmitter_CopyMembers();
 void NiPSysVolumeEmitter_CopyMembers(void)
 {
     NiPSysEmitter_CopyMembers();
-    return;
 }
 
 // @f4 0x141c7f610  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.cpp:105
@@ -65,7 +64,6 @@ void NiPSysEmitter_RegisterStreamables();
 void NiPSysVolumeEmitter_RegisterStreamables(void)
 {
     NiPSysEmitter_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c7f690  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.cpp:124

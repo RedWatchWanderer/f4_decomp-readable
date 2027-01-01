@@ -243,7 +243,6 @@ void NiPSysData_LinkObject();
 void BSStripPSysData_LinkObject(void)
 {
     NiPSysData_LinkObject();
-    return;
 }
 
 // @f4 0x141c7d3e0  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:233
@@ -252,7 +251,6 @@ void NiPSysData_RegisterStreamables();
 void BSStripPSysData_RegisterStreamables(void)
 {
     NiPSysData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c7d3f0  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:238
@@ -756,7 +754,6 @@ void BSStripPSysData_CreateObject();
 void CreateNS_BSStripPSysData_Create(void)
 {
     BSStripPSysData_CreateObject();
-    return;
 }
 
 // @f4 0x141c7e8e0

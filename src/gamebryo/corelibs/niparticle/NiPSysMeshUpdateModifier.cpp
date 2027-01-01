@@ -361,7 +361,7 @@ void NiPSysMeshUpdateModifier_ProcessClone(NiPSysMeshUpdateModifier* self, uint6
             layout::NiPointer_NiAVObject* value341 = self->m_kMeshes.m_pBase;
             loopValue1 = reinterpret_cast<uint64_t>(value341);
             const uint64_t value381 = *reinterpret_cast<const uint64_t*>(loopValue1 + (static_cast<uint64_t>(ui) * 8));
-            if (!(value381 == 0)) {
+            if (value381 != 0) {
                 const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
                 loopValue1 = value471;
                 const uint64_t callResult531 = reinterpret_cast<DispatchInterface_35*>(value381)->ProcessClone(kCloning);
@@ -565,7 +565,6 @@ void NiPSysMeshUpdateModifier_CreateObject();
 void CreateNS_NiPSysMeshUpdateModifier_Create(void)
 {
     NiPSysMeshUpdateModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c65e40
@@ -688,7 +687,7 @@ void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* pkOriginal)
                             result->DeleteThis();
                         }
                     }
-                    uiLoop = uiLoop + 1;
+                    ++uiLoop;
                 } while (((unsigned int)(uiLoop)) < (unsigned int)pkPool->m_usMaxSize);
                 value7 = uiLoop;
             }
@@ -794,7 +793,7 @@ Ptr* NiTArray_RemoveEnd_NiTNewInterface(Stack* self, Ptr* out, void* unused1, vo
             old->Destroy();
     }
     if (top)
-        self->count = self->count - 1;
+        --self->count;
     out->p = top;
     if (top)
         _InterlockedIncrement(&top->refCount);

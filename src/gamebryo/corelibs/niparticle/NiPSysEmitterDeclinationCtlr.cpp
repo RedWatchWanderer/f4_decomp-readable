@@ -60,7 +60,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysEmitterDeclinationCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c70380  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationCtlr.cpp:81
@@ -69,7 +68,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysEmitterDeclinationCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c70390  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationCtlr.cpp:86
@@ -103,7 +101,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysEmitterDeclinationCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c703b0  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationCtlr.cpp:96
@@ -112,7 +109,6 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysEmitterDeclinationCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c70470  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationCtlr.cpp:25
@@ -371,7 +367,6 @@ void NiPSysEmitterDeclinationCtlr_CreateObject();
 void CreateNS_NiPSysEmitterDeclinationCtlr_Create(void)
 {
     NiPSysEmitterDeclinationCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c705a0
@@ -380,7 +375,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysEmitterDeclinationCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c705b0

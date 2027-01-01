@@ -119,7 +119,6 @@ void NiTriBasedGeom_LinkObject();
 void NiTriStrips_LinkObject(void)
 {
     NiTriBasedGeom_LinkObject();
-    return;
 }
 
 // @f4 0x141bd7520  gamebryo/corelibs/nimain/NiTriStrips.cpp:143
@@ -128,7 +127,6 @@ void NiTriBasedGeom_RegisterStreamables();
 void NiTriStrips_RegisterStreamables(void)
 {
     NiTriBasedGeom_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd7530  gamebryo/corelibs/nimain/NiTriStrips.cpp:148
@@ -137,7 +135,6 @@ void NiTriBasedGeom_SaveBinary();
 void NiTriStrips_SaveBinary(void)
 {
     NiTriBasedGeom_SaveBinary();
-    return;
 }
 
 // @f4 0x141bd7540  gamebryo/corelibs/nimain/NiTriStrips.cpp:153
@@ -146,7 +143,6 @@ void NiTriBasedGeom_IsEqual();
 void NiTriStrips_IsEqual(void)
 {
     NiTriBasedGeom_IsEqual();
-    return;
 }
 
 // @f4 0x141bd7550  gamebryo/corelibs/nimain/NiTriStrips.cpp:129

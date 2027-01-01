@@ -71,14 +71,12 @@ void NiFree_NiMemoryDefines(__int64);
 
 void BSAnimNoteListener_dtor(__int64 obj)
 {
-    unsigned int uiRecASize;
     __int64 count;
     unsigned int value2;
     __int64 value3;
     __int64 value4;
     __int64 ptr;
-    __int64 value5;
-    uiRecASize = *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
+    unsigned int uiRecASize = *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
     if (uiRecASize != 0) {
         count = uiRecASize;
         do {
@@ -102,7 +100,7 @@ void BSAnimNoteListener_dtor(__int64 obj)
             --count;
         } while (count != 0);
     }
-    value5 = *(__int64 *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_pBase;
+    __int64 value5 = *(__int64 *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_pBase;
     *(__int64*)obj = (__int64)NiTArray_vftable_BSAnimNoteListener;
     NiFree_NiMemoryDefines(value5);
 }
@@ -383,7 +381,7 @@ void BSAnimNoteListener_Update(uint64_t self, uint64_t apNote)
             const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value321 + (static_cast<uint64_t>(loopValue1) * 8));
             const uint32_t value401 = *reinterpret_cast<const uint32_t*>(apNote + 0x10);
             const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value361);
-            if (!(value431 != value401)) {
+            if (value431 == value401) {
                 const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value361 + 0x8);
                 const uint64_t value541 = *reinterpret_cast<const uint64_t*>(value471);
                 reinterpret_cast<DispatchInterface_39*>(value471)->Update(apNote);

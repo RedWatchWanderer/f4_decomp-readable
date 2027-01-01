@@ -86,7 +86,6 @@ void NiTriBasedGeomData_LinkObject();
 void NiTriShapeData_LinkObject(void)
 {
     NiTriBasedGeomData_LinkObject();
-    return;
 }
 
 // @f4 0x141bd5d20  gamebryo/corelibs/nimain/NiTriShapeData.cpp:239
@@ -95,7 +94,6 @@ void NiTriBasedGeomData_RegisterStreamables();
 void NiTriShapeData_RegisterStreamables(void)
 {
     NiTriBasedGeomData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd5d30  gamebryo/corelibs/nimain/NiTriShapeData.cpp:244
@@ -822,7 +820,6 @@ void NiTriShapeData_CreateObject();
 void CreateNS_NiTriShapeData_Create(void)
 {
     NiTriShapeData_CreateObject();
-    return;
 }
 
 // @f4 0x141bd64e0

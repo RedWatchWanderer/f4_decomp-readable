@@ -68,7 +68,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysInitialRotAngleCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c74030  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:81
@@ -77,7 +76,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysInitialRotAngleCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c74040  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:86
@@ -86,7 +84,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysInitialRotAngleCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c74050  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:91
@@ -95,7 +92,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysInitialRotAngleCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c74060  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:96
@@ -104,7 +100,6 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysInitialRotAngleCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c74120  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:25
@@ -250,7 +245,6 @@ void NiPSysInitialRotAngleCtlr_CreateObject();
 void CreateNS_NiPSysInitialRotAngleCtlr_Create(void)
 {
     NiPSysInitialRotAngleCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c74250
@@ -259,7 +253,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysInitialRotAngleCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c74260

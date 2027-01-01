@@ -585,9 +585,9 @@ TESObjectREFR* GameScript_GetInventoryObjectRefr(uint64_t, uint32_t);
 uint64_t GameScript_HandlePolicy_GetHandleScriptsMovedFrom(uint64_t self, uint64_t ahNewHandle)
 {
     const uint64_t callResult1 = reinterpret_cast<HandlePolicy*>(self)->EmptyHandle();
-    if (!(static_cast<uint32_t>((ahNewHandle >> 0x30)) != 1)) {
+    if (static_cast<uint32_t>((ahNewHandle >> 0x30)) == 1) {
         TESObjectREFR* poriginalRef = GameScript_GetInventoryObjectRefr((ahNewHandle >> 0x20), static_cast<uint32_t>(ahNewHandle));
-        if (!(poriginalRef == 0)) {
+        if (poriginalRef != 0) {
             const uint32_t value4 = poriginalRef->iFormID;
             return (static_cast<uint64_t>(value4) | 0xffff00000000ULL);
         }
@@ -3708,10 +3708,9 @@ void* ExtraDataList_GetUniqueID(void*, void*, void*);
 int GameScript_FindUniqueIDVisitor_operator_call(Object* apArg1, void* arExtra)
 {
     int tmp;
-    Object3* poriginalRef;
     int tmp3;
     void* result = ExtraDataList_GetOriginalReferenceHandle(arExtra, &tmp);
-    poriginalRef = 0;
+    Object3* poriginalRef = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(result, &poriginalRef);
     Object4* value6 = (Object4*)poriginalRef;
     if (poriginalRef != 0 && poriginalRef->m14 == apArg1->pRefr->iFormID)
@@ -5548,7 +5547,7 @@ void atexit_GameScript_kPersistedInputLayers()
                     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }

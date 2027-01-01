@@ -71,7 +71,6 @@ void NiSingleInterpController_LoadBinary();
 void NiTransformController_LoadBinary(void)
 {
     NiSingleInterpController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c26260  gamebryo/corelibs/nianimation/NiTransformController.cpp:159
@@ -80,7 +79,6 @@ void NiSingleInterpController_LinkObject();
 void NiTransformController_LinkObject(void)
 {
     NiSingleInterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c26270  gamebryo/corelibs/nianimation/NiTransformController.cpp:164
@@ -89,7 +87,6 @@ void NiSingleInterpController_RegisterStreamables();
 void NiTransformController_RegisterStreamables(void)
 {
     NiSingleInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c26280  gamebryo/corelibs/nianimation/NiTransformController.cpp:169
@@ -98,7 +95,6 @@ void NiSingleInterpController_SaveBinary();
 void NiTransformController_SaveBinary(void)
 {
     NiSingleInterpController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c26290  gamebryo/corelibs/nianimation/NiTransformController.cpp:174
@@ -447,7 +443,6 @@ void NiTransformController_CreateObject();
 void CreateNS_NiTransformController_Create(void)
 {
     NiTransformController_CreateObject();
-    return;
 }
 
 // @f4 0x141c26890  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.inl:17
@@ -796,7 +791,6 @@ void NiTransformInterpolator_SetPoseScale(uint64_t self, float fScale)
         return;
     }
     NiTransformData_ReplaceScaleAnim(value2, 0, 0, NiAnimationKey::NOINTERP);
-    return;
 }
 
 // @f4 0x141c26cc0  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:73
@@ -824,7 +818,6 @@ void NiInterpolator_Update();
 void NiBlendAccumTransformInterpolator_Update_NiTransformController(void)
 {
     NiInterpolator_Update();
-    return;
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_Update_NiTransformController
 
@@ -834,7 +827,6 @@ void NiInterpolator_Update_NiColorA();
 void NiBlendAccumTransformInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c26dd0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.h:54
@@ -843,7 +835,6 @@ void NiInterpolator_Update_NiPoint3();
 void NiBlendAccumTransformInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c26de0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.h:56
@@ -852,7 +843,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiBlendAccumTransformInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c26df0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.h:52
@@ -861,7 +851,6 @@ void NiInterpolator_Update_bool();
 void NiBlendAccumTransformInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af0cc0  gamebryo/corelibs/nianimation/NiTransformController.cpp:25

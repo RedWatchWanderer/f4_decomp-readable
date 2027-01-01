@@ -644,7 +644,6 @@ void NiPSysColorModifier_CreateObject();
 void CreateNS_NiPSysColorModifier_Create(void)
 {
     NiPSysColorModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c6df80
