@@ -1,4 +1,5 @@
 // Functions of game/script/BGSGameScriptObjectBindPolicy in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
@@ -277,14 +278,6 @@ extern void MemoryManager_Deallocate(void* a_manager, void* a_memory, bool a_fla
 extern void BSTArrayBase_ctor(void* a_base);
 extern void BSTArrayBase_dtor(void* a_base);
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-private:
-    void* pData;
-};
-
 class NamedEntryList {
 public:
     void Clear();
@@ -476,12 +469,6 @@ extern void BSScript_BoundScript_ClearProperties(void* self) throw();
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-    const char* data;
-};
 
 class BSScrapArrayAllocator {
 public:
@@ -1502,13 +1489,6 @@ void FormatScriptArrayCreationBindingError(ScriptDiagnosticContext* context, voi
 // @f4 0x141320710  game/script/BGSGameScriptObjectBindPolicy.cpp:333
 namespace ns_BGSGameScriptObjectBindPolicy_lambda_172af002_operator_call {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string) throw();
-    const char* pData;
-};
 
 struct Name
 {
@@ -7386,12 +7366,6 @@ BSFixedString* NamedEntry::GetName(BSFixedString* arMessage)
 
 // @f4 0x1413254e0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_172af002_GetErrorMsg {
-// A script string: one handle to a reference-counted character buffer. // src: CommonLibF4
-class BSFixedString
-{
-public:
-	const char* pData;
-};
 
 extern BSFixedString BSFixedString_QEmptyString_empty;        // the shared empty script string
 extern const unsigned char str_empty[];// the "" literal the shared empty string is built from

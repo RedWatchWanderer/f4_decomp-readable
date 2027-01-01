@@ -1,4 +1,5 @@
 // Functions of bsdevices/BSInputEnableManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -432,15 +433,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    BSStringPool::Entry* pData;
-};
-
 struct BSTSmartPointerIntrusiveRefCount {
 };
 
@@ -569,16 +561,6 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t GetSize() const { return size; }
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
-
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    const char* pData;
 };
 
 // Holds a lock for the lifetime of the object.
@@ -831,17 +813,6 @@ void BSInputEnableManager::LayerFreed(unsigned int auiLayer) {
 namespace ns_BSInputEnableManager_lambda_3abba1c1_operator_call {
 // src: PC_PDB_2019 0x141b22690
 // Lambda in BSDevices/BSInputEnableManager.cpp mapping a user-event flag to its name.
-
-class BSFixedString
-{
-public:
-	BSFixedString(const char* apString);
-	~BSFixedString();
-	BSFixedString& operator=(const BSFixedString& arString);
-	BSFixedString& operator=(const char* apString);
-
-	const char* pData;
-};
 
 struct FlagReferenceC
 {

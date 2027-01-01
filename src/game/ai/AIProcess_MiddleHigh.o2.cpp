@@ -1,4 +1,5 @@
 // Functions of game/ai/AIProcess_MiddleHigh in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
@@ -2745,11 +2746,6 @@ template void BSTEventSource<ActorInventoryEvent>::RegisterSink(BSTEventSink<Act
 
 // @f4 0x140e8e280  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_Remove {
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 struct SubGraphIdleRootData {
     SubgraphIdentifier subGraphID;
@@ -2881,14 +2877,7 @@ BSTArrayIterator_SubGraphIdleRootData EntryArray::BSTArray_SubGraphIdleRootData_
 
 // @f4 0x140e8e530  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_SubGraphIdleRootData_BSTArrayHeapAllocator_RemoveFast_uint {
-class BSFixedString;
 extern void BSFixedString_dtor(BSFixedString*);
-
-class BSFixedString {
-    const char* pData;
-public:
-    ~BSFixedString() { BSFixedString_dtor(this); }
-};
 
 struct SubGraphIdleRootData {
     SubgraphIdentifier subGraphID;

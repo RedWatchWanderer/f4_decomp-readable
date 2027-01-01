@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
@@ -640,12 +641,6 @@ void ExtraCulledBone::AddCulledBone(const BSFixedString& arCulledBoneC, const BS
 // @f4 0x1400b7980  shared/extradata/ExtraDataObjects.cpp:388
 namespace ns_ExtraCulledBone_RemoveCulledBone {
 // src: PC_PDB_2019 0x1400b7980
-
-class BSFixedString
-{
-public:
-	const char* pData;
-};
 
 template <class T1, class T2>
 class BSTTuple
@@ -12507,11 +12502,6 @@ namespace ns_ExtraGroupConstraint_ctor_int {
 extern uint8_t ExtraGroupConstraint_vftable;
 
 void BSFixedString_ctor_2(void* destination, const void* source);
-
-struct BSFixedString
-{
-    void* pData;
-};
 
 struct NiPoint3
 {

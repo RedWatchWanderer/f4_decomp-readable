@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/PauseMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <memory>
@@ -876,13 +877,6 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
 
 // @f4 0x140b7f980  game/interface/menus/PauseMenu.cpp:786
 namespace ns_PauseMenu_TogglePauseMenu {
-class BSFixedString {
-public:
-    BSFixedString& operator=(const BSFixedString& other);
-
-private:
-    const char* pData;
-};
 
 enum UI_MESSAGE_TYPE { kShow = 1, kHide = 3, kUserEvent = 6 };
 enum MEM_CONTEXT { kUIContext = 0x42 };
@@ -1322,12 +1316,6 @@ public:
     virtual ~UIMessageBase_UIMessage_ctor();
     uint64_t unk08;
     uint64_t unk10;
-};
-
-class BSFixedString {
-public:
-    BSFixedString();
-    const char* pData;
 };
 
 class BSUIMessageData : public UIMessageBase_UIMessage_ctor {

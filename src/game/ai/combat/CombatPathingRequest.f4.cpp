@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatPathingRequest in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSTArray.h"
@@ -613,12 +614,6 @@ extern "C" void BSTArrayHeapAllocator_ctor(void* apAllocator);
 extern "C" void BSTArrayBase_ctor(void* apBase);
 
 extern long NiRefObject_ms_uiObjects;
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arRHS);
-    void* pData;
-};
 
 class NiRefObject {
 public:
@@ -1283,12 +1278,6 @@ void RecordStorage::BSTArray_ConstructDefaultItems_CombatPathingLocationWeighted
 
 // @f4 0x1411f47f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatPathingDebugData_CombatObjectBase_Create {
-class BSFixedString {
-public:
-    BSFixedString(const char*);
-    BSFixedString(const BSFixedString&);
-    const char* pData;
-};
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;
 extern long NiRefObject_ms_uiObjects;

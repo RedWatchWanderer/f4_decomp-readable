@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -3006,17 +3007,6 @@ struct Unknown_Functor {
 
 void** AssignStringHandle(void** apHandle, const char* apString);
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    BSFixedString& operator=(const char* apString);
-    uint32_t QLength() const;
-
-    void* pData;
-};
 
 // The case-sensitive pooled string handle.  src: f4decomp_symbols.json
 class BSFixedStringCS {
@@ -5258,14 +5248,6 @@ template uint32_t Unknown_Array<BSStaticStringT260>::BSTArray_BSStaticStringT_26
 
 // @f4 0x1400cb300  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSTTuple_BSFixedString {
-// The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -6414,14 +6396,6 @@ const char* TextPairParserFunc::TextPairParserFunc_operator_call(const char* apT
 
 // @f4 0x1400d7f40  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTTuple_BSFixedString_TESForm_BSTArrayHeapAllocator_Add {
-// The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];

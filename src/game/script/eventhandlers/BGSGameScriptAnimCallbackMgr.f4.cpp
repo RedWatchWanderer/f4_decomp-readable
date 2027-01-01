@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptAnimCallbackMgr in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -272,15 +273,6 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_GameVM;
 extern unsigned char sOnAnimationEventC[];
 extern __declspec(thread) int etMemContextS;
 
-class BSFixedString
-{
-public:
-    const char* pData;
-    BSFixedString() : pData(nullptr) {}
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-};
-
 class IVirtualMachine
 {
 public:
@@ -415,15 +407,6 @@ void AnimationEventCallback::Send() const  // src: PC_PDB_2019 0x1412c8e20
 
 // @f4 0x1412c8f90  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:299
 namespace ns_GameScript_Internal_AnimationEventCallback_SendGraphDead {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-
-private:
-    void* pData;
-};
 
 // A reference count kept inside the object.
 class BSIntrusiveRefCounted
@@ -660,15 +643,6 @@ void GameScript::Internal::AnimationEventCallback::SendGraphDead() const
 
 // @f4 0x1412c9190  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:328
 namespace ns_GameScript_Internal_AnimationEventCallback_Load {
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    const char* data;
-};
 
 namespace BSStorageDefs {
     enum ErrorCode { kSuccess };
@@ -1131,14 +1105,6 @@ void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 namespace BSStringPool {
 class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& asOther);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
@@ -2445,11 +2411,6 @@ void GameScript::Internal::AnimationCallbacks::RemoveEvent(BSFixedString const& 
 
 // @f4 0x1412ca700  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:576
 namespace ns_GameScript_Internal_AnimationCallbacks_ReceivedEvent {
-class BSFixedString {
-public:
-  const char *pData;
-  ~BSFixedString();
-};
 void BSFixedString_operator_assign(BSFixedString *, const BSFixedString &);
 void BSCRC32_GenerateCRC_uint64(unsigned *, size_t, unsigned);
 extern BSFixedString FixedStrings_strGraphDeleting;
@@ -2644,15 +2605,6 @@ void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 namespace BSStringPool {
 class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& asOther);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 extern char BSTScatterTableKernel_deadbeef_AnimationEventCallback[];
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
@@ -5313,13 +5265,6 @@ namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CallbackList {
 extern void GameScript_Internal_CallbackList_scalar_deleting_dtor(void* p, unsigned int flags);
 extern void BSFixedString_dtor(void* str);
 
-struct BSFixedString {
-    uint64_t pData;
-    __forceinline ~BSFixedString() {
-        BSFixedString_dtor(this);
-    }
-};
-
 struct SmartPtr {
     RefObj* ptr;
     __forceinline ~SmartPtr() {
@@ -5457,14 +5402,6 @@ void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 namespace BSStringPool {
 class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& asOther);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 template <class T0, class T1>
 struct BSTDefaultScatterTable;

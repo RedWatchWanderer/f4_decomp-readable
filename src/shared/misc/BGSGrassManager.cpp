@@ -1,4 +1,5 @@
 // Functions of shared/misc/BGSGrassManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -242,13 +243,6 @@ template <class T> struct GrassArray : BSTArrayHeapAllocator, BSTArrayBase {
       new (static_cast<T *>(data) + index) T(value);
     }
   }
-};
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString() throw();
-  ~BSFixedString() throw();
-  BSFixedString &operator=(const BSFixedString &) throw();
 };
 class BSInstanceTriShape {
 public:
@@ -1851,15 +1845,6 @@ public:
     struct Entry;
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arOther);  // src: PC_PDB_2019 0x141b41d70
-
-private:
-    BSStringPool::Entry* pData;
-};
-
 // src: PC_PDB_2019 type information
 enum ENUM_LOD_MULT : int;
 
@@ -1920,12 +1905,6 @@ namespace BSResource
 
 // @f4 0x140194c80  bsresource/BSResourceEntryDB.h:440
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSGrassManager {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-    void* pData;
-};
 
 namespace BSModelDB
 {

@@ -1,4 +1,5 @@
 // Functions of bsmain/BSBoneLODExtraData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -79,11 +80,6 @@ struct NiStream
     }
 };
 
-struct BSFixedString
-{
-    const char* pData;
-};
-
 struct BSBoneLODTuple
 {
     uint32_t uiDistance;
@@ -113,16 +109,8 @@ BSBoneLODExtraData* BSBoneLODExtraData_CreateClone(BSBoneLODExtraData* self)
 
 // @f4 0x141cf8cd0  bsmain/BSBoneLODExtraData.cpp:68
 namespace ns_BSBoneLODExtraData_CopyMembers {
-struct BSFixedString;
 extern void BSFixedString_ctor_2(BSFixedString* name, const BSFixedString* other);
 extern void BSFixedString_dtor(BSFixedString* name);
-
-struct BSFixedString {
-    const char* pData;
-
-    BSFixedString(const BSFixedString& other) { BSFixedString_ctor_2(this, &other); }
-    ~BSFixedString() { BSFixedString_dtor(this); }
-};
 
 struct BSBoneLODTuple {
     uint32_t uiDistance;

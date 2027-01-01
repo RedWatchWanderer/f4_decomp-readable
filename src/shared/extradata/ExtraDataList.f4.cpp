@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -58,6 +59,7 @@
 #include "enums/OBJECT_ACTION.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "BSFixedString.h"
 
 // @f4 0x140080160  shared/extradata/ExtraDataList.cpp:413
 namespace ns_BaseExtraList_RemoveAll {
@@ -10790,11 +10792,6 @@ class BSTSmallArrayHeapAllocatorCore;
 extern void BSTArrayBase_dtor(BSTArrayBase* self);
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore* self);
 
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 class BSTSmallArrayHeapAllocatorCore {
     unsigned uiAllocSize : 31;
     unsigned uiUsingInternalBuffer : 1;

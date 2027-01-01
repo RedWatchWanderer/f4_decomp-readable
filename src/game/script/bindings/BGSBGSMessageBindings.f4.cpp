@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSBGSMessageBindings in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -30,17 +31,6 @@ namespace ns_GameScript_latentMem_Message_Show {
 
 namespace BSStringPool { class Entry; }
 
-// Private stand-in (the shared header's class is incomplete): layout and
-// members from the recorded class layout.
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* text);
-    const char* QString() const;
-    unsigned int QLength() const;
-    BSStringPool::Entry* pData;
-};
 
 template <class T, int N, class P>
 class BSStringT {

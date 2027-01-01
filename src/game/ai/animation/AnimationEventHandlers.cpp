@@ -8104,9 +8104,6 @@ bool ExecuteHandler(AwakeSoundResumeHandler* handler, Actor& arActor, const BSFi
 // @f4 0x140f6f5f0  game/ai/animation/AnimationEventHandlers.cpp:3780
 namespace ns_PairedAttackDialogueHandler_executeHandler {
 class PairedAttackDialogueHandler;
-struct BSFixedString {
-    const char* pData;
-};
 
 struct BSPointerHandle {
     uint32_t iBits;
@@ -21393,10 +21390,6 @@ namespace ns_AutoRegisterFactory_ctor_AddRagdollHandler {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_AddRagdollHandler[];
 
-struct BSFixedString {
-    const void* pData;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map key -> creator)
@@ -23372,10 +23365,6 @@ namespace ns_AutoRegisterFactory_ctor_CullWeaponsHandler {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_CullWeaponsHandler[];
 
-struct BSFixedString {
-    const void* pData;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map key -> creator)
@@ -24257,10 +24246,6 @@ namespace ns_AutoRegisterFactory_ctor_FlightCrashLandStartHandler {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_FlightCrashLandStartHandler[];
 
-struct BSFixedString {
-    const void* pData;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map key -> creator)
@@ -24511,10 +24496,6 @@ AutoRegisterFactory<BSTDerivedCreator<FlightLandHandler, IHandlerFunctor<Actor, 
 namespace ns_AutoRegisterFactory_ctor_FlightLandingHandler {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_FlightLandingHandler[];
-
-struct BSFixedString {
-    const void* pData;
-};
 
 struct FactoryManager {
     void* vftable;       // 00

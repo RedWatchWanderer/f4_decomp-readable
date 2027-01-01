@@ -1,8 +1,10 @@
 // Functions of game/ai/movement/MovementControllerNPCSetDescriptions in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "BSFixedString.h"
 
 // @f4 0x140f31840  game/ai/movement/MovementControllerNPCSetDescriptions.cpp:213
 namespace ns_ActiveSetForMotionDrivenFlightActorDescription_ctor {
@@ -2922,14 +2924,6 @@ ActiveSetForStaticPathDescription::ActiveSetForStaticPathDescription()
 
 // @f4 0x140f35dd0  bspathfinding/movementcontrollerdescription.h:123
 namespace ns_MovementControllerActiveSetDescription_AddAgent_4 {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1024> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_vftable[];
@@ -3014,14 +3008,6 @@ void MovementControllerActiveSetDescription::AddAgent(const BSFixedString& arIde
 
 // @f4 0x140f35ec0  bspathfinding/movementcontrollerdescription.h:123
 namespace ns_MovementControllerActiveSetDescription_AddAgent_8 {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1024> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_vftable[];
@@ -3106,14 +3092,6 @@ void MovementControllerActiveSetDescription::AddAgent(const BSFixedString& arIde
 
 // @f4 0x140f35fb0  bspathfinding/movementcontrollerdescription.h:113
 namespace ns_MovementControllerActiveSetDescription_AddArbiter_4 {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<256> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_vftable[];
@@ -3198,13 +3176,6 @@ void MovementControllerActiveSetDescription::AddArbiter(const BSFixedString& arI
 
 // @f4 0x140f36f80  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_MovementControllerActiveSetDescription_Description_256 {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<256> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_vftable[];
@@ -3269,13 +3240,6 @@ uint32_t Unknown_Array::BSTArray_Add_MovementControllerActiveSetDescription_Desc
 
 // @f4 0x140f37030  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_MovementControllerActiveSetDescription_Description_1024 {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1024> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_vftable[];
@@ -3371,14 +3335,6 @@ public:
     uint32_t Add(const T& value);
 };
 
-// src: PC_PDB_2019
-class BSFixedString {
-public:
-    // src: PC_PDB_2019
-    BSFixedString(const BSFixedString& other);
-
-    uint64_t pData;
-};
 
 // src: PC_PDB_2019 0x140f370e0
 template <>
@@ -3429,14 +3385,6 @@ public:
     uint32_t Add(const T& value);
 };
 
-// src: PC_PDB_2019
-class BSFixedString {
-public:
-    // src: PC_PDB_2019
-    BSFixedString(const BSFixedString& other);
-
-    uint64_t pData;
-};
 
 // src: PC_PDB_2019 0x140f37320
 template <>

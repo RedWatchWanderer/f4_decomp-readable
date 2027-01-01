@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/NiStream in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
@@ -1499,19 +1500,6 @@ public:
     };
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* pcString);
-    ~BSFixedString();
-
-    const char* QString() const;
-    unsigned int QLength() const;
-
-    const char* pString;
-};
-
-
 template <class T>
 inline void NiStreamLoadBinary(NiBinaryStream& kStream, T& kValue)
 {
@@ -1842,15 +1830,6 @@ BSFixedString* NiTNewInterface_BSFixedString_Allocate(uint32_t uiNumElements)
 
 // @f4 0x141bbea90  gamebryo/corelibs/nimain/NiTLargeArray.inl:290
 namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_RemoveAll {
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString&& arSource);
-
-    void* pData;
-};
 
 
 template <class T, class Interface>

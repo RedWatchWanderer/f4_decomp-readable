@@ -2058,13 +2058,6 @@ int BSContainer_ArrayElementDeleter_operator_call_BSParticleSystemManager(void* 
 
 // @f4 0x141cd71a0  bsmain/BSParticleSystemManager.cpp:146
 namespace ns_CullChildMarkersFunctor_operator_call_BSParticleSystemManager {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct BSFixedString
-{
-    const char* pData;
-
-    const char* BSFixedString_QString() const;  // c_str
-};
 
 const char* BSstristr_BGSModelMaterialSwap(const char* text, const char* pattern);
 
@@ -2135,7 +2128,7 @@ struct MarkerVisitor
 uint32_t MarkerVisitor::CullChildMarkersFunctor_operator_call_BSParticleSystemManager(NiAVObject* apObject)
 {
     if (apObject) {
-        const char* name = apObject->m_kName.BSFixedString_QString();
+        const char* name = apObject->m_kName.QString();
         if (name && *name &&
             (BSstristr_BGSModelMaterialSwap(name, "EditorMarker") || BSstristr_BGSModelMaterialSwap(name, "LRTMarker") ||
              BSstristr_BGSModelMaterialSwap(name, "AnimInteractionMarker") || BSstristr_BGSModelMaterialSwap(name, "FurnitureMarker")))

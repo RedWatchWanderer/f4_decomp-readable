@@ -3869,10 +3869,6 @@ struct ObjectTypeInfo {
     ObjectTypeInfo* pParentTypeInfo;
 };
 
-struct BSFixedString {
-    void* pData;
-};
-
 struct BSScript_Object {
     void* reserved;
     ObjectTypeInfo* pType;

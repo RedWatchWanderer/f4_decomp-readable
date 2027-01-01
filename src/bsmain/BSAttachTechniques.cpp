@@ -1,4 +1,5 @@
 // Functions of bsmain/BSAttachTechniques in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
@@ -193,13 +194,6 @@ bool BSAttachTechniques::Register(BSFixedString& arTag, BSAttachTechnique* apTec
 
 // @f4 0x141cc0c10  bsmain/BSAttachTechniques.cpp:65
 namespace ns_BSAttachTechniques_KillAll {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    void* pData;
-};
 
 namespace BSAttachTechniques {
     class BSAttachTechnique;

@@ -1,4 +1,5 @@
 // Functions of shared/havok/HavokStream in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -39,6 +40,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/hkMap_unsigned_int64.h"
+#include "BSFixedString.h"
 
 // @f4 0x140633160  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1358,14 +1360,6 @@ namespace ns_HavokSystem_ApplyEditorDataFunctor_operator_call {
 // BSContainer::ForEachResult HavokSystem::`anonymous namespace'::ApplyEditorDataFunctor::operator()(TESForm* apForm)
 // src: PC_PDB_2019 0x140634ae0
 namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& rhs);
-    const char* pData;
-};
-
 
 class BGSCollisionLayer : public TESForm
 {

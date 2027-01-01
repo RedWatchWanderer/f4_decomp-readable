@@ -1,4 +1,5 @@
 // Functions of shared/animation/BGSSynchronizedAnimationManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "BSTArray.h"
@@ -55,15 +56,6 @@ struct NiTransform
         m_fScale = 1.0f;
         _mm_store_ps(reinterpret_cast<float*>(&m_TranslateScale), _mm_load_ps(reinterpret_cast<const float*>(&NiTransform_IDENTITY_m_Translate_x)));
     }
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arString);
-
-    const char* pData;
 };
 
 struct BSUntypedPointerHandle
@@ -584,13 +576,7 @@ bool GetMatchingSyncEvent(const TESObjectREFR* apRef, const BSFixedString& arEve
 
 // @f4 0x140814b60  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_CharacterData {
-class BSFixedString;
 extern void BSFixedString_ctor_2(BSFixedString*, const BSFixedString&);
-class BSFixedString {
-    const char* pData;
-public:
-    BSFixedString(const BSFixedString& rhs) { BSFixedString_ctor_2(this, rhs); }
-};
 
 struct TransformSources;
 extern void BSTArray_BSTEventSource_BSTransformDeltaEvent_BSTArrayHeapAllocator_ctor_BGSSynchronizedAnimationManager(TransformSources*, const TransformSources&);

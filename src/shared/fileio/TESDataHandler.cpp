@@ -1,4 +1,5 @@
 // Functions of shared/fileio/TESDataHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -10584,12 +10585,6 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_TESForm_ctor(BSTScatterTable
 
 // @f4 0x140123920  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSResource {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    void* pData;
-};
 
 struct TESForm {
     __forceinline void IncRefCount() {

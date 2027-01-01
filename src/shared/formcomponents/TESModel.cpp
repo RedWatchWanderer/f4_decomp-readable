@@ -1,4 +1,5 @@
 // Functions of shared/formcomponents/TESModel in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
@@ -59,12 +60,6 @@ namespace ns_TESModel_dtor {
 
 // A pooled string handle: one machine word, released through the shared five-byte destructor
 // thunk. The type is not in include/ yet (Q5).
-struct BSFixedString
-{
-    ~BSFixedString();
-
-    const char* pData; // +0x00
-};
 
 // A vtable, insofar as this function knows about one: it only ever stores the address of one.
 struct Vftable

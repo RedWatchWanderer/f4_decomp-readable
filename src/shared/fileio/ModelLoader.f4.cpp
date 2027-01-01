@@ -1,4 +1,5 @@
 // Functions of shared/fileio/ModelLoader in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -5626,13 +5627,6 @@ struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
     void Deallocate(void* block) const;
 };
 
-// The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // BSFixedString::~BSFixedString  // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-    void* data;
-};
 
 // An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
 // src: PC_PDB_2019 (class name)
@@ -5841,11 +5835,6 @@ BSFaceGenPendingHeadData::~BSFaceGenPendingHeadData() {
 // @f4 0x1400eaba0  bsmain/BSQueuedResourceCollection.h:117
 namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSTextureDB_2 {
 class NiTexture;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureDB { struct DBTraits {}; }
 
@@ -6097,11 +6086,6 @@ BSContainer::ForEachResult PriorityUpdater::operator()(const BSPointerHandle<TES
 // @f4 0x1400ed720  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTextureDB_48 {
 class NiTexture;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureDB { struct DBTraits {}; }
 
@@ -6625,11 +6609,6 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 // @f4 0x1400ee320  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSTextureDB_2 {
 namespace BSTextureDB { struct DBTraits; }
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 namespace BSResource {
     struct EntryBase;
@@ -6792,13 +6771,6 @@ TextureLoadResult BSResource_EntryDB_BSTextureDB_DBTraits_Force(TextureDB* db, c
 
 // @f4 0x1400ef830  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -7006,13 +6978,6 @@ bool BSResource::EntryDBBase<
 
 // @f4 0x1400ef9a0  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_ModelDB {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -7221,13 +7186,6 @@ bool BSResource::EntryDBBase<
 
 // @f4 0x1400efb10  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_TRI {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {

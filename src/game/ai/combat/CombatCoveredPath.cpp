@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatCoveredPath in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -131,6 +132,7 @@
 #include "layout/NiPointer_CombatSuppressiveFireBehavior.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "BSFixedString.h"
 
 // @f4 0x1408ab200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoveredPath_lambda_3917b636_operator_call {
@@ -7264,14 +7266,6 @@ void CombatPathT_dtor_CombatPath_CombatPathRequestCovered_CombatPathDestinationN
 namespace ns_CombatCoveredPathDebugData_dtor {
 struct CombatCoveredPathDebugData;
 struct BSPathingSolution;
-
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	void* pData;
-};
 
 struct Member18_Object
 {

@@ -1,4 +1,5 @@
 // Functions of shared/distantterrain/BGSDistantObjectBlock in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
@@ -708,16 +709,6 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 struct NiUpdateData;
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-
-private:
-    const char* pData;
-};
-
 class NiObject : public NiRefObject
 {
 public:
@@ -1312,13 +1303,6 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSBtoDB {
 // src: PDB 1.10.155
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-};
-
 namespace BGSBtoDB {
 struct DBTraits {
     struct ArgsType {
@@ -1409,12 +1393,6 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSRes
 
 // @f4 0x1407ac940  bsresource/BSResourceEntryDB.h:768
 namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BGSBtoDB {
-class BSFixedString {
-public:
-    void* pData;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 namespace BGSBtoDB {
     struct DBTraits {
@@ -1528,13 +1506,6 @@ void BSResource::EntryDBBase<BtoTraits>::ForceLoadEntry(BtoEntry* apEntry, IEntr
 
 // @f4 0x1407ace30  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSBtoDB {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1883,17 +1854,6 @@ namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSBtoDB {
 // Pops streamer requests of at least the given priority and loads them until one load fails to complete
 // or the streamer has nothing left; returns whether any request was popped.
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    // src: PC_PDB_2019 0x141b41ca0
-    BSFixedString();
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-
-    const char* data;
-};
 
 class NiTexture;
 

@@ -1,20 +1,15 @@
 // Functions of game/ai/combat/CombatAnimation in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
 #include "shared/Vector3.h"
 #include "TESObjectREFR.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ff9960  game/ai/combat/CombatAnimation.cpp:159
 namespace ns_CombatAnimation_ExecuteTween_float {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 

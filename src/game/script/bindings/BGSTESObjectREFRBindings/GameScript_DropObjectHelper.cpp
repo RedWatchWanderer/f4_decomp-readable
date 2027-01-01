@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
@@ -22,6 +23,7 @@ public:
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -39,7 +41,6 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (class, struct, member, method, parameter, enumeration and layout names of the stand-in
 // types; untouched ranges are gaps named by their offset)
 
-class BSFixedString;
 class ExtraDataList;
 
 namespace BSStringPool
@@ -47,14 +48,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 class BGSInventoryList;
 class TESObjectCELL;
 struct LOADED_REF_DATA;

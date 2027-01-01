@@ -1,4 +1,5 @@
 // Functions of bsshader/BSResourceReloadManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "BSTArray.h"
@@ -860,10 +861,6 @@ extern "C" void BSTList_BSFixedString_BSTListHeapAllocator_Clear(BSTList_BSFixed
 namespace ns_BSTListNode_BSResourceReloadManager_MaterialReloadData_ConstructT {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* pData;
-};
-
 struct MaterialReloadData {
     BSFixedString MaterialPath;
     uint32_t MaterialResID_uiFile;
@@ -1024,11 +1021,6 @@ BSTListNode_NiAVObject_ptr* NodeList::BSTList_NiAVObject_BSTListHeapAllocator_Cr
 
 // @f4 0x14289bf10  bscore/bstlist.inl:1095
 namespace ns_BSTList_CreateNode_BSResourceReloadManager {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other) throw();
-    void* pData;
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

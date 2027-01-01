@@ -1,4 +1,5 @@
 // Functions of shared/misc/BGSAnimationSequencer in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <string.h>
@@ -11,6 +12,7 @@
 #include "types/ActionOutput.h"
 #include "types/BSFixedStringCS.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14016af20  shared/misc/BGSAnimationSequencer.cpp:98
 namespace ns_BGSAnimationSequencer_TriggerNextAnim {
@@ -33,33 +35,6 @@ namespace BSStringPool
 }
 
 
-// src: PDB 1.10.155 (class, members, the constructors, the destructor, the assignments, the conversion and the accessors)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arString);
-    BSFixedString(BSFixedString&& arString);
-    BSFixedString(const BSFixedStringCS& arString);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& arString);
-    BSFixedString& operator=(BSFixedString&& arString);
-    BSFixedString& operator=(const BSFixedStringCS& arString);
-    BSFixedString& operator<<(const char* apString);
-
-    operator const char*() const;
-    bool operator!() const;
-
-    const char* QString() const;
-    unsigned int QLength() const;
-    bool QEmpty() const;
-    static const BSFixedString& QEmptyString();
-    int Compare(const BSFixedString& arString) const;
-
-    BSStringPool::Entry* pData;
-};
 
 
 // src: PDB 1.10.155 (struct, members at their offsets, the size, 0x18)
@@ -402,14 +377,6 @@ BGSActionData* BGSAnimationSequencer::TriggerNextAnim(const BSAnimationGraphEven
 
 // @f4 0x14016b0a0  shared/misc/BGSAnimationSequencer.cpp:148
 namespace ns_BGSAnimationSequencer_AnimNameFromEndEvent {
-// The engine's pooled string.  src: RTTI
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 const char* BSFixedString_QString(void* object);
 void BSFixedString_operator_assign_2(BSFixedString* out, const BSFixedString& name);

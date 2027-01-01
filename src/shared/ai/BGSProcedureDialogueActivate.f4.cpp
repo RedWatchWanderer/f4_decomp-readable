@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedureDialogueActivate in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -610,15 +611,6 @@ void BGSProcedureDialogueActivateExecState::RecycleChildren()
 namespace ns_BGSProcedureDialogueActivateExecState_LoadGame {
 class BGSProcedureDialogueExecState;
 
-// src: PC_PDB_2019 (BSFixedString, 8 bytes: pData); constructor and destructor are out of line
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 // src: PC_PDB_2019 (BSCRC32::GenerateCRC)
 namespace BSCRC32

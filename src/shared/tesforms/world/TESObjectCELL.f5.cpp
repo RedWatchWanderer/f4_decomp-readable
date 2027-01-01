@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectCELL in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -56,6 +57,7 @@
 #include "types/NiTriShape.h"
 #include "types/NiControllerSequence.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1403ac5d0  shared/tesforms/world/TESObjectCELL.cpp:766
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -67,14 +69,6 @@ namespace ns_CELLJobs_PostRenderUpdateJob {
 namespace BSStringPool {
     class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 template <class T>
 class NiPointer {
@@ -910,15 +904,6 @@ enum ENUM_LOD_MULT
 };
 
 
-// src: PDB 1.10.155 (member, the constructor with its parameter, the destructor)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apData);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 
 

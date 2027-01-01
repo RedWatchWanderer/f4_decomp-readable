@@ -347,12 +347,6 @@ uint64_t TESTexture_GetTextureNameLength_TESForm(uint64_t apObj)
 // @f4 0x140169670  shared/formcomponents/TESTexture.cpp:601
 namespace ns_TESTexture_GetTextureName_TESForm {
 class TESObjectREFR;
-// Pooled engine string.
-struct BSFixedString {
-    const char* BSFixedString_QString() const;
-
-    void* pData;
-};
 
 // Form component holding a texture path.  src: RTTI (class name)
 class TESTexture {
@@ -372,7 +366,7 @@ const char* TESTexture_GetTextureName_TESForm(TESForm* apObj, TESObjectREFR* apR
         const char* piconFilename = TESBipedModelForm_GetIcon_TESForm(apObj, apRef);
         return piconFilename ? piconFilename : "";
     }
-    return ptexture->TextureName.BSFixedString_QString();
+    return ptexture->TextureName.QString();
 }
 }   // namespace ns_TESTexture_GetTextureName_TESForm
 

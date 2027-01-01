@@ -1115,7 +1115,6 @@ void BSTArray_BSScript_Variable_BSTArrayHeapAllocator_DestructItems(BSTArray_BSS
 // @f4 0x1427197b0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_GetErrorMsg {
 struct Object;
-struct BSFixedString;
 struct Object3;
 struct IVMSaveLoadInterface;
 struct Object5;
@@ -1126,11 +1125,6 @@ struct Object
     uint8_t pad0[0x8];
     Object3* Functor; // +0x8
     void* sCachedValue; // +0x10
-};
-
-struct BSFixedString
-{
-    void* pData; // +0x0
 };
 
 struct Object3
@@ -1207,7 +1201,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_GetErrorMsg(Object
 // @f4 0x142719870  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_GetErrorMsg {
 struct Object;
-struct BSFixedString;
 struct Object3;
 struct IVMSaveLoadInterface;
 struct Object5;
@@ -1217,11 +1210,6 @@ struct Object
     uint8_t pad0[0x8];
     Object3* Functor; // +0x8
     void* sCachedValue; // +0x10
-};
-
-struct BSFixedString
-{
-    void* pData; // +0x0
 };
 
 struct Object3

@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/PromptMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
@@ -809,14 +810,6 @@ void PromptMenu_Call(PromptMenu* self, Scaleform::GFx::Params& params) {
 
 // @f4 0x140ba93f0  game/interface/menus/PromptMenu.cpp:150
 namespace ns_PromptMenu_UpdateVisibility {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 class RefHandle
 {

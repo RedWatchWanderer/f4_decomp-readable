@@ -410,12 +410,6 @@ extern "C" void* TESBipedModelForm_GetWorldModel(void* apObj, void* apRef)
 
 // @f4 0x14014dad0  shared/formcomponents/TESBipedModelForm.cpp:294
 namespace ns_TESBipedModelForm_GetWorldTESModel_TESForm {
-struct BSFixedString
-{
-    const void* pData;
-
-    uint32_t BSFixedString_QLength() const;
-};
 
 // One 0x40-byte model entry: the model path at +0x08.
 class BGSMaterialSwap;
@@ -461,7 +455,7 @@ BGSModelMaterialSwap* TESBipedModelForm_GetWorldTESModel_TESForm(TESForm* apObj,
         return &pbipedModel->worldModel[0];
     TESNPC* pownerNPC = apRef->TESObjectREFR_GetOwnerAsNPC();
     int esex = pownerNPC ? pownerNPC->TESActorBase_GetSex() : SEX_MALE;
-    if (pbipedModel->worldModel[esex].cModel.BSFixedString_QLength() == 0 && esex == SEX_FEMALE)
+    if (pbipedModel->worldModel[esex].cModel.QLength() == 0 && esex == SEX_FEMALE)
         esex = SEX_MALE;
     return &pbipedModel->worldModel[esex];
 }

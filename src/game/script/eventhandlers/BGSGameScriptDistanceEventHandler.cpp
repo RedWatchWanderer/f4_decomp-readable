@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptDistanceEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
@@ -1065,12 +1066,6 @@ bool EventArgumentPacker::BGSGameScriptDistanceEventHandler_lambda_a3690e09_oper
 // @f4 0x14147c3e0  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:591
 namespace ns_BGSGameScriptDistanceEventHandler_lambda_6706071d_operator_call {
 struct lambda_6706071d { const char* apLinePrefix; };   // the members used here
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_string);
-};
 
 // Fixed 1 KB text buffer filled by a printf-style formatter.
 struct BSStaticStringT_1024

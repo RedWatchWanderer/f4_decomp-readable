@@ -1,4 +1,5 @@
 // Functions of shared/misc/VatsEffectControl in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
@@ -50,6 +51,7 @@
 #include "layout/NiTPrimitiveArray_ImageSpaceEffect.h"
 #include "layout/VatsEffectTarget.h"
 #include "BSTArray.inl"
+#include "BSFixedString.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -3597,13 +3599,6 @@ struct BSTHashMap {
     void* entries;
 };
 
-// A string kept once in the engine's string table.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* pData;
-};
 
 // The empty string.  src: reasoned (.data)
 extern BSFixedString BSGeometrySegmentFlagData_SegmentBoneDisabledC;
@@ -3625,15 +3620,6 @@ BSGeometrySegmentFlagData::BSGeometrySegmentFlagData() : BaseBoneName(BSGeometry
 
 // @f4 0x1401ec0c0
 namespace ns_VatsEffectTarget_GeometrySegmentState_ctor {
-// The engine's interned string; its copy constructor lives in the shared
-// symbol map.  src: reasoned name (shared symbol map)
-class BSFixedString
-{
-public:
-    void* pData;  // 0x00
-
-    __declspec(nothrow) BSFixedString(const BSFixedString& aOther);
-};
 
 #pragma pack(push, 4)
 // The object being constructed.  src: reasoned name
@@ -5340,13 +5326,6 @@ void BSTArray_RemoveFast_BSTSmartPointer_VatsEffectTarget(BSTArray* arr, uint32_
 
 // @f4 0x1401ed8b0  gamebryo/corelibs/nimain/BSGeometrySegmentData.h:56
 namespace ns_BSGeometrySegmentFlagData_SetAllSegmentBoneNames {
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-    BSFixedString& operator=(const BSFixedString& other) throw();
-    const char* pData;
-};
 
 template <class K> struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits;

@@ -1,17 +1,12 @@
 // Functions of game/script/BGSGameScriptLogger in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x14131baf0  game/script/BGSGameScriptLogger.cpp:18
 namespace ns_GameScript_Logger_dtor {
 // The engine's fixed string; only its destructor is needed here.  src: reasoned name
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    void* m_pData;  // 0x00
-};
 
 // The manager instance and its initialisation guard.  src: reasoned name
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];

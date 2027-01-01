@@ -1,4 +1,5 @@
 // Functions of game/dialogue/MenuTopic in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -379,11 +380,6 @@ struct MenuTopicManager
     uint32_t hSpeaker_iBits;  // 0x14
 };
 
-// Menu singletons: their first word is the class vtable the comparisons test.
-struct BSFixedString
-{
-    void* pData;  // 0x00
-};
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint32_t* handle, MenuTopicTarget** result);
 BSFixedString* InterfaceStrings_QBarterMenu();
@@ -1430,12 +1426,6 @@ int MenuTopic_lambda_2ed9bd8a_operator_call(Target** slot)
 
 // @f4 0x140ca48e0  game/dialogue/MenuTopic.cpp:204
 namespace ns_MenuTopic_lambda_0183a108_operator_call {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-    const char* pData;
-};
 
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 

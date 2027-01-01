@@ -1,4 +1,5 @@
 // Functions of shared/misc/MiscStats in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -395,11 +396,6 @@ extern "C" Entry* MiscStatsA;
 // The number of live entries.  src: reasoned name
 extern "C" unsigned int MiscStatsA_iSize;
 
-// The object being looked up.  src: reasoned name
-struct BSFixedString
-{
-    void* pData;   // 0x00
-};
 
 // Finds the entry whose pointer matches and copies its value out.
 // src: reasoned name
@@ -773,13 +769,6 @@ void MiscStatManager_IMiscStatVisitorWrapper_operator_call(Object* apThis, Arg1*
 
 // @f4 0x1401e1d50
 namespace ns_MiscStat_scalar_deleting_dtor {
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	void* pData;
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

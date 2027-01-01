@@ -1,4 +1,5 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -2314,13 +2315,6 @@ BSScrapArray_EquippedWeapon* BSScrapArray_EquippedWeapon_ctor(BSScrapArray_Equip
 
 // @f4 0x140ddffe0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_int_ActorWantBlockChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorWantBlockChannel;
@@ -2364,13 +2358,6 @@ template BSTAnimationGraphDataChannel<Actor, int, ActorWantBlockChannel>::BSTAni
 
 // @f4 0x140de0040  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorCCNormDotUpChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorCCNormDotUpChannel;
@@ -2414,13 +2401,6 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorCCNormDotUpChannel>::BS
 
 // @f4 0x140de00a0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorDirectionChannel_ctor {
-// src: Bethesda's BSFixedString (copy constructor is an import)
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other) throw();
-    void* pData;
-};
 
 // src: Bethesda's intrusive reference count base
 struct BSIntrusiveRefCounted
@@ -2481,13 +2461,6 @@ ActorDirectionDataChannel* ActorDirectionDataChannel::BSTAnimationGraphDataChann
 
 // @f4 0x140de0180  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_ctor_ActorLeftWeaponSpeedChannel {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorLeftWeaponSpeedChannel;
@@ -2531,13 +2504,6 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorLeftWeaponSpeedChannel>
 
 // @f4 0x140de01e0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorPitchChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorPitchChannel;
@@ -2581,13 +2547,6 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorPitchChannel>::BSTAnima
 
 // @f4 0x140de0240  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorPitchDeltaChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorPitchDeltaChannel;
@@ -2631,13 +2590,6 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorPitchDeltaChannel>::BST
 
 // @f4 0x140de02a0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorRollChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorRollChannel;
@@ -2726,13 +2678,6 @@ void* BSTAnimationGraphDataChannel_Actor_float_ActorSpeedSmoothedChannel_ctor(Ob
 
 // @f4 0x140de03f0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorTimeDeltaChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorTimeDeltaChannel;
@@ -2879,13 +2824,6 @@ void* BSTAnimationGraphDataChannel_ctor_ActorTurnDeltaSmoothedChannel(Object* ar
 
 // @f4 0x140de0540  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorWeaponSpeedChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorWeaponSpeedChannel;
@@ -2929,14 +2867,6 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorWeaponSpeedChannel>::BS
 
 // @f4 0x140de05a0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_bool_ActorCCOnStairsChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    // members
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorCCOnStairsChannel;
@@ -2980,14 +2910,6 @@ template BSTAnimationGraphDataChannel<Actor, bool, ActorCCOnStairsChannel>::BSTA
 
 // @f4 0x140de0600  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_bool_ActorCCSuportChannel_ctor {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    // members
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorCCSuportChannel;

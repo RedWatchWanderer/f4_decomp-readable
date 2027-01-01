@@ -1,19 +1,13 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkbContext.h"
 #include "BSScrapArray.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/SubgraphIdentifier.h"
+#include "BSFixedString.h"
 
 namespace BSStringPool { struct Entry; }
-class BSFixedString {
-public:
-    BSFixedString(const char* apString) throw();
-    ~BSFixedString() throw();
-    const char* QString() const throw();
-private:
-    BSStringPool::Entry* pData;
-};
 
 
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* identifier) throw();

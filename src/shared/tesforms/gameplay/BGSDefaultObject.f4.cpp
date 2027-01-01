@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSDefaultObject in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -88,16 +89,6 @@ public:
     ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
-// A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedString();
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString&& other);
-    const char* data;
-};
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
@@ -162,11 +153,6 @@ BGSDefaultObject::BGSDefaultObject(const char* apEditorID, uint8_t aeType, const
 
 // @f4 0x1402d1cf0  shared/tesforms/gameplay/BGSDefaultObject.cpp:74
 namespace ns_BGSDefaultObject_dtor {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 class BGSDefaultObject;
 struct DefaultObjectList : BSTArrayHeapAllocator, BSTArrayBase {
     __forceinline void Remove(BGSDefaultObject* object) {

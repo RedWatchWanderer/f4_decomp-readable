@@ -1,18 +1,12 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 inline void* operator new(size_t, void* where) throw() { return where; }
 inline void operator delete(void*, void*) throw() {}
 
 // src: PC_PDB_2019 0x140cf33f0
-
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    BSFixedString& operator=(const BSFixedString& other);
-    BSFixedString& operator=(const char* text);
-    void* pData;
-};
 
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
 extern "C" unsigned int BSFixedString_QEmptyString_local_static_guard;

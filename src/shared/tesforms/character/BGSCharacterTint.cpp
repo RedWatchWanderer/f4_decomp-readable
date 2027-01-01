@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSCharacterTint in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -1928,12 +1929,6 @@ extern "C" void BGSCharacterTint_Template_Mask_CopyData(Cls* self, Cls* arCopy)
 
 // @f4 0x1402a61f0  shared/tesforms/character/BGSCharacterTint.cpp:868
 namespace ns_BGSCharacterTint_Template_Mask_LoadImpl {
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* text);
-
-    const char* pData;
-};
 
 struct TESFile;
 uint32_t TESFile_GetTESChunk(TESFile* file);
@@ -2255,13 +2250,6 @@ extern "C" void BGSCharacterTint_Template_Palette_CopyData(Cls* self, Cls* arCop
 
 // @f4 0x1402a6800  shared/tesforms/character/BGSCharacterTint.cpp:1047
 namespace ns_BGSCharacterTint_Template_Palette_LoadImpl {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString::operator=)
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* text);
-
-    const char* pData;
-};
 
 // A plugin file being read chunk by chunk.
 class TESFile;

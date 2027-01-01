@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/VATSMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
@@ -14,6 +15,7 @@
 #include "types/BGSConstructibleObject.h"
 #include "types/BGSBodyPart.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140bd69b0  game/interface/menus/VATSMenu.cpp:1313
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -23,13 +25,6 @@ namespace ns_VATSMenuPrivate_VatsMenuObj_dtor {
 namespace BSStringPool {
     class Entry;
 }
-
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 class BSFixedStringCS : public BSFixedString {
 };

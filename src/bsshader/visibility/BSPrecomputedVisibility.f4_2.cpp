@@ -1,4 +1,5 @@
 // Functions of bsshader/visibility/BSPrecomputedVisibility in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -6,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include "types/ScrapHeap.h"
+#include "BSFixedString.h"
 
 // @f4 0x1427ad260  bsshader/visibility/BSPrecomputedVisibility.cpp:2105
 namespace ns_BSPrecomputedVisibility_TomeCollection_ctor {
@@ -307,15 +309,6 @@ inline void* HeapAllocate(uint64_t size)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 class BSPrecomputedVisibility_BackgroundQuery
 {

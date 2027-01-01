@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorFlowControl in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSScrapArray.h"
@@ -11,18 +12,6 @@
 
 // @f4 0x1410c3700  game/ai/combat/CombatBehaviorFlowControl.cpp:42
 namespace ns_CombatBehaviorSequence_SaveGame {
-// Interned string handle.
-class BSFixedString
-{
-public:
-    // src: PC_PDB_2019 0x141b41d40
-    BSFixedString(const char* a_cstr);
-
-    // src: PC_PDB_2019 0x141b41fe0
-    const char* QString() const;
-
-    const void* pData;              // 0x00
-};
 
 
 

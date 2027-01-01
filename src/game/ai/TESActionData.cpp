@@ -1,4 +1,5 @@
 // Functions of game/ai/TESActionData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSTArray.h"
@@ -21,6 +22,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x140f1e6c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESActionData_lambda_3917b636_operator_call {
@@ -362,13 +364,6 @@ class TESIdleForm;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer { T* object; };
 namespace BSStringPool { struct Entry; }
-
-class BSFixedString {
-public:
-    BSFixedString& operator=(const BSFixedString& source);
-private:
-    BSStringPool::Entry* entry;
-};
 
 class ActionInput {
 protected:

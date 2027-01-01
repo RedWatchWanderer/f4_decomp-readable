@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiControllerManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
@@ -2032,13 +2033,6 @@ bool NiControllerManager::AddSequence(NiControllerSequence* pkSequence, const BS
 
 // @f4 0x141c0d690  gamebryo/corelibs/nianimation/NiControllerManager.cpp:247
 namespace ns_NiControllerManager_RemoveSequence_NiPointer {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    void* pData;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& aruiCRC, unsigned __int64 auiData, uint32_t auiSeed);

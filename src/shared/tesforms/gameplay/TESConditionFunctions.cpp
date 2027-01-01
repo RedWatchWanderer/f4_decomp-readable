@@ -10355,11 +10355,6 @@ public:
     static bool GetPCMiscStatConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue);
 };
 
-struct BSFixedString
-{
-    const char* pData;
-};
-
 struct FindStatByCRC
 {
     void* vtable;

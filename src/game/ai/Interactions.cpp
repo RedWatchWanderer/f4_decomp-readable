@@ -1,4 +1,5 @@
 // Functions of game/ai/Interactions in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -32,6 +33,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x140e93870  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Interactions_lambda_3917b636_operator_call {
@@ -1140,13 +1142,6 @@ void *AutoRegisterFactory_ctor_MountInteraction(RegisterObject *self, void *aIde
 
 // @f4 0x140e95140  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_ctor_int {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorCopyGraphVariableChannel;
@@ -1190,13 +1185,6 @@ template BSTAnimationGraphDataChannel<Actor, int, ActorCopyGraphVariableChannel>
 
 // @f4 0x140e951a0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_ctor_float_ActorCopyGraphVariableChannel {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class ActorCopyGraphVariableChannel;

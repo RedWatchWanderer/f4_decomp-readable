@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESIdleManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
@@ -531,15 +532,6 @@ unsigned int TESIdleManager_AddIdleAnimRoot_TESIdleForm(unsigned __int64 auiArg0
 
 // @f4 0x1405aab00  shared/tesforms/character/TESIdleManager.cpp:438
 namespace ns_TESIdleManager_GetIdleAnimRoot_TESForm {
-class BSFixedString
-{
-public:
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-    BSFixedString& operator=(const BSFixedString& other) throw();
-    const char* QString() const throw();
-    const char* pData;
-};
 
 
 class TESModel
@@ -590,15 +582,6 @@ IDLE_ANIM_ROOT* TESIdleManager::GetIdleAnimRoot(TESForm* apForm) const throw()
 
 // @f4 0x1405aabb0  shared/tesforms/character/TESIdleManager.cpp:455
 namespace ns_TESIdleManager_GetIdleAnimRoot_TESObjectREFR {
-class BSFixedString
-{
-public:
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-    BSFixedString& operator=(const BSFixedString& other) throw();
-    const char* QString() const throw();
-    const char* pData;
-};
 
 
 class TESForm

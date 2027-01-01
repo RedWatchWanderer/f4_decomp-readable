@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSEntryPointFunction in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
@@ -10,6 +11,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSPerk.h"
 #include "types/BGSEntryPointFunction.h"
+#include "BSFixedString.h"
 
 // @f4 0x140561be0  shared/tesforms/character/BGSEntryPointFunction.cpp:404
 namespace ns_BGSEntryPointFunction_AddLeveledListToTargetFunction {
@@ -429,15 +431,6 @@ namespace ns_BGSEntryPointFunction_SetBooleanGraphVariableFunction {
 // Perk entry point "set boolean graph variable": sets the variable named by the entry's text to true on the
 // target reference.
 
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 bool BShkbAnimationGraph_SetVariableImpl_bool(TESObjectREFR* apRef, const BSFixedString& arName, bool abValue);   // sets a graph variable
 

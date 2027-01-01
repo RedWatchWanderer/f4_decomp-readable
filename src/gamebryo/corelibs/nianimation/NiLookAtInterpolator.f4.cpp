@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiLookAtInterpolator in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
@@ -14,6 +15,7 @@
 #include "types/NiInterpolator.h"
 #include "types/NiQuatTransform.h"
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c3dfe0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:311
 namespace ns_NiLookAtInterpolator_CreateClone {
@@ -138,12 +140,6 @@ NiObject* NiLookAtInterpolator::CreateObject()
 
 // @f4 0x141c3e560  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:28
 namespace ns_NiLookAtInterpolator_ctor {
-class BSFixedString {
-    const char* text;
-public:
-    BSFixedString();
-    ~BSFixedString();
-};
 class NiInterpolator {
 public:
 protected:
@@ -216,13 +212,6 @@ NiLookAtInterpolator::NiLookAtInterpolator(NiAVObject* pkLookAt, Axis eAxis, boo
 
 // @f4 0x141c3e6a0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:39
 namespace ns_NiLookAtInterpolator_dtor {
-class BSFixedString {
-public:
-    const char* pData;
-    BSFixedString(const char*);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-};
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern void atexit_BSFixedString_QEmptyString_empty();
@@ -251,14 +240,6 @@ NiLookAtInterpolator::~NiLookAtInterpolator()
 
 // @f4 0x141c3f1d0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:287
 namespace ns_NiLookAtInterpolator_SetUpDependencies {
-// src: modding community, interned string wrapper.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text) throw();
-    ~BSFixedString() throw();
-    const char* pData;
-};
 
 
 // src: modding community, named scene object.

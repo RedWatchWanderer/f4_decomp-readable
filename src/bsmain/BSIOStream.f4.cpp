@@ -1,4 +1,5 @@
 // Functions of bsmain/BSIOStream in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -10,6 +11,7 @@
 #include <stdlib.h>
 #include "types/BSIOStreamTraits.h"
 #include "enums/BSResource.h"
+#include "BSFixedString.h"
 
 // @f4 0x141cc5b30  bsmain/BSIOStream.cpp:64
 namespace ns_BSIStream_ctor_char {
@@ -109,14 +111,6 @@ BSIStream* BSIStream::Ctor(const char* apNameText, void* apOptionalStart, bool a
 
 // @f4 0x141cc5c70  bsmain/BSIOStream.cpp:69
 namespace ns_BSIStream_ctor_BSTSmartPointer {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSResource
 {
@@ -269,13 +263,6 @@ BSIStream::BSIStream(const BSTSmartPointer<BSResource::Stream>& arspSream, bool 
 
 // @f4 0x141cc5dc0  bsmain/BSIOStream.cpp:73
 namespace ns_BSIStream_dtor {
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	const char* pData;
-};
 
 namespace BSResource
 {
@@ -363,14 +350,6 @@ BSIStream::~BSIStream()
 
 // @f4 0x141cc5e60  bsmain/BSIOStream.cpp:80
 namespace ns_BSOStream_ctor_char {
-class BSFixedString {
-public:
-    explicit BSFixedString(const char*);
-    BSFixedString(const BSFixedString&);
-    ~BSFixedString();
-private:
-    const char* data;
-};
 namespace BSResource {
 class Location;
 enum ErrorCode { kSuccess };
@@ -501,13 +480,6 @@ namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_dtor {
 // BSTIOStream::TIStream<BSIOStreamTraits>::~TIStream() (BSMain/BSIOStream.cpp): releases the traits' name string and
 // then the stream reference (the stream keeps its reference count in the top 20 bits of its flags).
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* pData;
-};
 
 namespace BSResource
 {

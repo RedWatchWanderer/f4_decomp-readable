@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptBroadcastEventMgr in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -158,17 +159,6 @@ bool WriteAndRelease(GameScript_Internal_BroadcastEventManager* self, void* aSav
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    uint32_t QLength() const;
-
-    void* pData;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -568,14 +558,6 @@ int32_t BGSGameScriptBroadcastEventMgr_lambda_e39e3f7f_operator_call(ErrorObject
 
 // @f4 0x1412e9560  game/script/eventhandlers/BGSGameScriptBroadcastEventMgr.cpp:164
 namespace ns_BGSGameScriptBroadcastEventMgr_lambda_c45d90f3_operator_call {
-// src: modding community (shared symbol map)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-
-    const char* pData;
-};
 
 struct Source
 {

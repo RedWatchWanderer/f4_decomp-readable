@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -388,15 +389,6 @@ NiObject* NiPSysMeshUpdateModifier::CreateObject()
 // @f4 0x141c658d0  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:27
 namespace ns_NiPSysMeshUpdateModifier_ctor_char {
 struct NiPSysMeshUpdateModifier;
-
-class BSFixedString
-{
-public:
-	BSFixedString(const char*);
-	~BSFixedString();
-
-	void* data;
-};
 
 struct NiPSysMeshUpdateModifier
 {

@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/NiTexture in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -14,6 +15,7 @@
 #include "Setting.h"
 #include "types/IRendererResourceManager.h"
 #include "layout/NiTexture.h"
+#include "BSFixedString.h"
 
 // @f4 0x141ba4af0  gamebryo/corelibs/nimain/NiTexture.cpp:182
 namespace ns_NiTexture_dtor {
@@ -104,17 +106,6 @@ public:
     uint32_t uiSaved;
 };
 
-// src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    BSFixedString() throw();
-    BSFixedString(const char* apString) throw();
-    ~BSFixedString() throw();
-    BSFixedString& operator=(const BSFixedString& arString) throw();
-
-    const char* pData;
-};
 
 // src: PC_PDB_2019 (NiObject, 0x10 bytes)
 class NiObject

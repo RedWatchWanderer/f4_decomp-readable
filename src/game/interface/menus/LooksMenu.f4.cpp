@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/LooksMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSTArray.h"
@@ -1263,12 +1264,6 @@ namespace ns_LooksMenu_AdvanceMovie {
 namespace BSStringPool {
 class Entry;
 }
-class BSFixedString {
-public:
-    BSFixedString(const char *apString);
-    ~BSFixedString();
-    BSStringPool::Entry *pData;
-};
 
 
 namespace BSGraphics {
@@ -2074,15 +2069,6 @@ namespace BGSCharacterMorph {
 enum Axis : int;
 struct Group;
 }
-
-class BSFixedString {
-public:
-    explicit BSFixedString(const char* apStr);
-    BSFixedString(const BSFixedString& arRhs);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 void* AllocateDefaultAlignedBytes(size_t aSize);
 

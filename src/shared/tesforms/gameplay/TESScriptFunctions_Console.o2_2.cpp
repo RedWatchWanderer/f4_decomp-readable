@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions_Console in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -5141,12 +5142,6 @@ extern "C" void BSResource_REntryCache_Destroy_NiTexture(void* self, BSResource_
 
 // @f4 0x14054e8a0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BShkbHkxDB_2 {
-class BSFixedString {
-public:
-    void* pData;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 
 namespace BShkbHkxDB {

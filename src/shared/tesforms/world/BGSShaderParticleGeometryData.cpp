@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/BGSShaderParticleGeometryData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -24,6 +25,7 @@
 #include "types/BGSShaderParticleGeometryData.h"
 #include "layout/BSParticleShaderCubeEmitter.h"
 #include "BSTArray.inl"
+#include "BSFixedString.h"
 
 // @f4 0x14038e7e0  shared/tesforms/world/BGSShaderParticleGeometryData.cpp:31
 namespace ns_BGSShaderParticleGeometryData_ctor {
@@ -84,10 +86,6 @@ Obj::Obj() {
 namespace ns_BGSShaderParticleGeometryData_dtor {
 struct ParticleProperties;
 struct TESTexture;
-struct BSFixedString
-{
-    const char* pData;
-};
 struct BGSShaderParticleGeometryData;
 
 struct BSTArrayHeapAllocator
@@ -1192,11 +1190,6 @@ public:
 };
 
 void BSFixedString_ctor(BSFixedString_dtor_* self) throw();
-
-struct BSFixedString : BSFixedString_dtor_
-{
-    BSFixedString() throw() { BSFixedString_ctor(this); }
-};
 
 class TESTexture
 {

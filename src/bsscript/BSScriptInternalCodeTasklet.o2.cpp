@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptInternalCodeTasklet in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
@@ -275,12 +276,6 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3961a85e_GetErrorMs
 extern const unsigned char str_empty[];   // string data the shared empty name is built from
 extern unsigned BSFixedString_QEmptyString_local_static_guard;                // one-time-initialization guard of the shared empty name
 
-// A script string: one handle to a reference-counted character buffer. // src: CommonLibF4
-class BSFixedString
-{
-public:
-	const char* pData;
-};
 
 extern BSFixedString BSFixedString_QEmptyString_empty;           // the shared empty script string
 
@@ -900,12 +895,6 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7aeb830e_GetErrorMs
 extern const unsigned char str_empty[];   // string data the shared empty name is built from
 extern unsigned BSFixedString_QEmptyString_local_static_guard;                // one-time-initialization guard of the shared empty name
 
-// A script string: one handle to a reference-counted character buffer. // src: CommonLibF4
-class BSFixedString
-{
-public:
-	const char* pData;
-};
 
 extern BSFixedString BSFixedString_QEmptyString_empty;           // the shared empty script string
 

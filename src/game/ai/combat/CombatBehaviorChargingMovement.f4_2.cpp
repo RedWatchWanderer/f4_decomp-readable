@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -23,6 +24,7 @@
 #include "types/BGSKeyword.h"
 #include "types/CombatDelegateBase.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140846430  game/ai/combat/CombatBehaviorChargingMovement.cpp:383
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -850,14 +852,6 @@ namespace ns_CombatBehaviorContextChargingMovement_CalcInitialStompRoarChance {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class HandleManager;
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pData;  // name guessed
-};
 
 class NiRefObject
 {

@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <utility>
@@ -9,19 +10,13 @@
 #include "shared/IOTask.h"
 #include "shared/QueuedFile.h"
 #include "types/QueuedChildren.h"
+#include "BSFixedString.h"
 
 // Layouts: PC_PDB_2019 class facts (credit mathisto), names and offsets as the PDB gives them.
 
 namespace BSStringPool { class Entry; }
 
 // BSFixedString.h is layout only (members not declared yet, Q5 flag-only): private copy with ctor/dtor.
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(BSFixedString&& aRhs);
-    ~BSFixedString();
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // src: PC_PDB_2019 class layout BSTArray<T,Allocator> (allocator at 0x0, BSTArrayBase after it)
 template <class T, class Allocator>

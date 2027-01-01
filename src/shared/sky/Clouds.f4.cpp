@@ -1,4 +1,5 @@
 // Functions of shared/sky/Clouds in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiBound.h"
@@ -24,6 +25,7 @@
 #include "types/SkyObject.h"
 #include "types/BSEffectShaderData.h"
 #include "types/BSFadeNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406459c0  shared/sky/Clouds.cpp:41
 namespace ns_Clouds_ctor {
@@ -178,12 +180,6 @@ Clouds::~Clouds()
 
 // @f4 0x140646520  shared/sky/Clouds.cpp:253
 namespace ns_Clouds_RemoveTextures {
-class BSFixedString {
-    const char* data;
-public:
-    BSFixedString(const char*);
-    BSFixedString& operator=(const BSFixedString&);
-};
 class NiTexture : public NiRefObject {};
 class BSSkyShaderProperty {
 public:

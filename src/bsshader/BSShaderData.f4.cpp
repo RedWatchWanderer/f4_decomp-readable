@@ -1,4 +1,5 @@
 // Functions of bsshader/BSShaderData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include <new>
@@ -6,6 +7,7 @@
 #include "types/BSShaderMaterial.h"
 #include "types/BSShaderProperty.h"
 #include "types/BSEffectShaderProperty.h"
+#include "BSFixedString.h"
 
 // @f4 0x1427bdcc0  bsshader/BSShaderData.cpp:732
 namespace ns_BSShaderData_AddAlphaProperty {
@@ -582,11 +584,6 @@ BSShaderProperty* BSShaderData::GetShaderProperty()
 
 // @f4 0x1427be4d0  bsshader/BSShaderData.cpp:596
 namespace ns_BSShaderData_SetupDataEffectMaterial {
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* apString);
-    const char* pData;
-};
 
 
 class NiColorA {

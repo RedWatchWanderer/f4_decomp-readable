@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSExtraData.h"
@@ -5,6 +6,7 @@
 #include <new>
 #include "shared/BSIntToType.h"
 #include "types/BSFixedStringCS.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -123,19 +125,6 @@ namespace BSStringPool { class Entry; }
 
 // src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, members at their offsets, the size, 0x8); a
 // private stand-in, because the shared header declares no members
-class BSFixedString
-{
-public:
-    BSFixedString(BSFixedString&& aRhs);
-    BSFixedString(const BSFixedStringCS& aRhs);
-    BSFixedString(const BSFixedString& aRhs);
-    BSFixedString(const char* apString);
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& aRhs);
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (class ExtraAnimSounds::SoundData: base BSIntrusiveRefCounted, its members; the size, 0x18)
 

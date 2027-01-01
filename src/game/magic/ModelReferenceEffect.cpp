@@ -1,4 +1,5 @@
 // Functions of game/magic/ModelReferenceEffect in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -51,6 +52,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c747f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ModelReferenceEffect_lambda_3917b636_operator_call {
@@ -295,15 +297,6 @@ NiAVObject* ModelReferenceEffect_Get3D(const ModelReferenceEffect* self) { retur
 // @f4 0x140c74c00  game/magic/ModelReferenceEffect.cpp:259
 #pragma push_macro("RESERVED_VIRTUAL")
 namespace ns_ModelReferenceEffect_Update {
-// src: PC_PDB_2019 for symbol names, with reasoned names for the partial layouts.
-class BSFixedString {
-public:
-    explicit BSFixedString(const char* text) throw();
-    ~BSFixedString() throw();
-
-private:
-    const char* pData;
-};
 
 class TESFile;
 class BGSArtObject;

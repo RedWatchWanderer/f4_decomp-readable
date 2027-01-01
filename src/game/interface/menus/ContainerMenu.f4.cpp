@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/ContainerMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -221,14 +222,6 @@ ContainerMenu::ContainerMenu(const UIMessage&)
 // @f4 0x1412638c0  game/interface/menus/ContainerMenu.cpp:365
 namespace ns_ContainerMenu_ProcessMessage {
 // ContainerMenu_ProcessMessage: the container menu's message handler (open, close, item changes, updates).
-
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    void* pData;
-};
 
 struct TutorialEvent {
     TutorialEvent(const BSFixedString& text) : EventName(text), pAssocMsg(0) {}

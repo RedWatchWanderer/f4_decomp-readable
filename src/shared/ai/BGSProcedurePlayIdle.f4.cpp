@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedurePlayIdle in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -17,6 +18,7 @@
 #include "types/ActionInput.h"
 #include "types/TESPickNewIdleEvent.h"
 #include "types/TESActionData.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400132d0  shared/ai/BGSProcedurePlayIdle.cpp:254
 namespace ns_BGSProcedurePlayIdleExecState_SaveGame {
@@ -169,14 +171,6 @@ void BGSProcedurePlayIdleExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 
 // @f4 0x140013bf0  shared/misc/BGSActionData.h:188
 namespace ns_BGSActionData_ctor_BGSProcedurePlayIdle {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-private:
-    const char* data;
-};
 
 class ActionInput
 {
@@ -224,14 +218,6 @@ BGSActionData::BGSActionData() : ActionInput(AP_IMPERATIVE, 0, 0, 0, Data()), ui
 // @f4 0x140013c70  shared/misc/BGSActionData.h:168
 namespace ns_BGSActionData_ctor_ActionInput {
 class TESIdleForm;
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-
-    void* pData;
-};
 
 class ActionInput
 {
@@ -343,15 +329,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
-};
-
-
 class TESIdleForm;
 
 
@@ -410,15 +387,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
         UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Instance_cbuffer;
 }
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
-};
-
 
 class TESIdleForm;
 
@@ -538,13 +506,6 @@ public:
 
 protected:
 	static void UpdateInitState(char* apManager, unsigned int* apState);
-};
-
-class BSFixedString
-{
-public:
-	BSFixedString& operator=(const BSFixedString& rhs);
-	void* pData;
 };
 
 struct ActionInput

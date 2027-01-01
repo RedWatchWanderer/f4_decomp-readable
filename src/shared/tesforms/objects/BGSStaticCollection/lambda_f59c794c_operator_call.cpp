@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
@@ -9,6 +10,7 @@
 #include "types/BSMeshCombiner.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/ENUM_LOD_MULT.h"
+#include "BSFixedString.h"
 
 // Scene graph
 
@@ -54,11 +56,6 @@ extern void NiObjectNET_SetName(NiAVObject *self, struct BSFixedString &&amName)
 // Strings
 
 
-struct BSFixedString {
-  BSFixedString(const char *s);
-  ~BSFixedString();
-  const char *pData;
-};
 extern void BSFixedString_ctor_char(BSFixedString *self, const char *s);
 extern void BSFixedString_dtor(BSFixedString *self);
 inline BSFixedString::BSFixedString(const char *s) { BSFixedString_ctor_char(this, s); }

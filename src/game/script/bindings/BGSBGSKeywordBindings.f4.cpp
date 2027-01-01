@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSBGSKeywordBindings in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
@@ -25,15 +26,6 @@
 
 // @f4 0x1413a83f0  game/script/bindings/BGSBGSKeywordBindings.cpp:58
 namespace ns_GameScript_latentMem_Keyword_SendStoryEventAndWait {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 
 // src: PC_PDB_2019 (BGSScriptEvent)

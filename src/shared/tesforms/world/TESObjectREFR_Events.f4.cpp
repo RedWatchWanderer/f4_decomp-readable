@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectREFR_Events in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
@@ -10,6 +11,7 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "types/BGSAttackData.h"
+#include "BSFixedString.h"
 
 // @f4 0x1404341e0  shared/tesforms/world/TESObjectREFR_Events.cpp:44
 namespace ns_REFREventCallbacks_IEventCallback_LoadAndCreate {
@@ -985,13 +987,6 @@ void TESObjectREFR_Events_SendEscortWaitStop(const ObjectRef* reference)
 
 // @f4 0x1404361a0  shared/tesforms/world/TESObjectREFR_Events.cpp:862
 namespace ns_TESObjectREFR_Events_SendHit_HitData {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* pData;
-};
 
 class BSHandleRefObject
 {

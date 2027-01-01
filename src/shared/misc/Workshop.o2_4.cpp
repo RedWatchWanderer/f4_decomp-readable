@@ -1,4 +1,5 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -796,12 +797,6 @@ bool Workshop_IsMannequin(Form* apItem)
 
 // @f4 0x1401eed60  shared/misc/Workshop.cpp:8473
 namespace ns_Workshop_Repair {
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString(const char *apString) throw();
-  ~BSFixedString() throw();
-};
 
 class Actor;
 class ActorValueInfo;

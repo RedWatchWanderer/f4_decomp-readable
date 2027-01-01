@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptErrorLogger in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSPINLOCK_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
@@ -94,13 +95,6 @@ public:
     bool notifying;
 };
 
-// A string kept once in the engine's string table.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-
-    const char* pData;
-};
 
 // The end mark of a hash map's chains.  src: reasoned (.data)
 extern uint32_t BSTScatterTableKernel_deadbeef_PerThreadErrorCounts;
@@ -835,19 +829,6 @@ void BSScript::ErrorLogger::PostCachedError(
 // @f4 0x14270b5d0  bsscript/BSScriptErrorLogger.cpp:301
 namespace ns_BSScriptErrorLogger_lambda_c7936a9e_operator_call {
 // src: PC_PDB_2019 0x14270b5d0
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(BSFixedString const&);
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString const&);
-    BSFixedString& operator=(char const*);
-    const char* QString() const;
-
-    void* pData;
-};
 
 struct MessageSink
 {
@@ -1797,10 +1778,6 @@ Object* BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_ctor(Object* ap
 
 // @f4 0x14270c080  bsscript/bsscriptevents.h:29
 namespace ns_BSScript_LogEvent_ctor {
-struct BSFixedString
-{
-    const char* pData;
-};
 
 void BSFixedString_ctor_2(BSFixedString* self, const char* s) throw();
 

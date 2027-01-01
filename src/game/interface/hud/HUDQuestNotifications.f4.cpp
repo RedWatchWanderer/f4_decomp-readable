@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDQuestNotifications in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -31,7 +32,6 @@
 
 // @f4 0x140a83bc0  game/interface/hud/HUDQuestNotifications.cpp:39
 namespace ns_HUDQuestVaultBoy_dtor {
-class BSFixedString {void* pData;public: ~BSFixedString();};
 class HUDQuestVaultBoySwfName;
 template<class T> class BSTEventSink {public: virtual ~BSTEventSink() {}};
 template<class T> class BSTEventSource {public: void UnregisterSink(BSTEventSink<T>*);};
@@ -89,14 +89,6 @@ public:
 };
 } // namespace GFx
 } // namespace Scaleform
-
-class BSFixedString {
-public:
-  BSFixedString(const BSFixedString &arOther) throw();
-  ~BSFixedString() throw();
-  const char *QString() const throw();
-  const char *pString;
-};
 
 template <class T> struct BSTOptional {
   BSTOptional(const BSTOptional &o) throw() : hasValue(false) {

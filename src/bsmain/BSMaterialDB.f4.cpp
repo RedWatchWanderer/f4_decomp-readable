@@ -1,4 +1,5 @@
 // Functions of bsmain/BSMaterialDB in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
@@ -165,12 +166,6 @@ void BSMaterialDB_InitSDM()
 
 // @f4 0x141c9fa60  bsmain/BSQueuedResourceCollection.h:150
 namespace ns_BSQueuedResourceCollection_Add_BSMaterialDB_BSShaderData {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(BSFixedString&& arOther);
-    ~BSFixedString();
-};
 
 namespace BSMaterialDB { struct DBTraits {}; }
 
@@ -312,11 +307,6 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>:
 
 // @f4 0x141c9fe60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSMaterialDB_48 {
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSMaterialDB { struct DBTraits {}; }
 
@@ -423,11 +413,6 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemor
 // @f4 0x141ca0550  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSMaterialDB_2 {
 namespace BSMaterialDB { struct DBTraits; }
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 namespace BSResource {
     struct EntryBase;
@@ -510,13 +495,6 @@ void BSTArray<MaterialHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructIte
 // @f4 0x141ca0720  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSMaterialDB {
 // src: PDB 1.10.155
-
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 namespace BSMaterialDB { struct DBTraits {}; }
 
@@ -755,15 +733,6 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSMaterialDB {
 namespace BSMaterialDB { struct DBTraits; }
 namespace BSStringPool { struct Entry; }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 namespace BSResource {
 template <class Storage, class Args> class Entry;

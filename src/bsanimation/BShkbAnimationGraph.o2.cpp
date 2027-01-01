@@ -1,4 +1,5 @@
 // Functions of bsanimation/BShkbAnimationGraph in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
@@ -307,11 +308,6 @@ namespace ns_BSTScatterTableBase_dtor_SavedStateMachineData {
 // BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BShkbUtils::SavedStateMachineData,
 // BSTScatterTableDefaultKVStorage> >, 8> > via its destructor. // src: PC_PDB_2019 0x1416370d0
 
-struct BSFixedString {
-	const char* pData;
-	~BSFixedString();
-};
-
 struct SavedStateMachineData {
 	BSFixedString first;
 	unsigned char pad[0x18];
@@ -379,12 +375,6 @@ namespace ns_BSTScatterTableBase_dtor_SavedSyncClipGenData {
 namespace BSStringPool {
 struct Entry;
 }
-
-class BSFixedString {
-public:
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 namespace BShkbUtils {
 struct SavedSyncClipGenData {

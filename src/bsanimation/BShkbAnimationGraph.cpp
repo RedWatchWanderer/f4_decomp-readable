@@ -8937,7 +8937,6 @@ template bool TweenerMapKernel_t::SetAt<TweenerMapKernel_t::NoOpPreviousValueFun
 
 // @f4 0x14162dcb0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbAnimationGraph {
-struct BSFixedString { void* pData; };
 extern "C" void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
 
 struct BSTScatterTableEntry_BSFixedString_bool;
@@ -15658,9 +15657,6 @@ extern "C" SavedStateMachineData* BShkbUtils_SavedStateMachineData_ctor_BShkbAni
 
 // @f4 0x141634040  bsanimation/BShkbSaveLoadUtils.h:67
 namespace ns_BShkbUtils_SavedStateMachineData_ctor_BShkbAnimationGraph_2 {
-struct BSFixedString {
-    const char* pData;
-};
 
 struct SubgraphIdentifier {
     uint64_t ulIdentifier;

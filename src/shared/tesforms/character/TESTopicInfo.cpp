@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESTopicInfo in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
@@ -9375,14 +9376,6 @@ namespace ns_BSTScatterTableBase_dtor_TESTopicInfo_BSFixedString {
 // to BSTScatterTableKernel_NoOpFunctor_TESTopicInfo_BSFixedString, marks it free and destroys its value, then gives the entry block back to the heap; the table is
 // left with no entries and no capacity. The table is a private stand-in of BSTScatterTable (field names after
 // CommonLibF4 BSTHashMap.h); BSFixedString's destructor and MemoryManager::Deallocate are bound by name.
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    uint8_t unknown000[0x8];
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;   // the main heap
 extern int32_t MemoryManager_Instance_uiinitFence;         // its initialization state

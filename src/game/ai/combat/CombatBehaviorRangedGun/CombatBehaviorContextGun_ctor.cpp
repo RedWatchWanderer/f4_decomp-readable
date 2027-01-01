@@ -10,6 +10,7 @@
 // index, primed with the fire time the attacker's fire animation reports, clones it as the
 // suppression controller, and finally arms the two update timers from the attacker's gun state and
 // intelligence.
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -23,6 +24,7 @@
 #include "shared/ActorStance.h"
 #include "shared/BGSSaveGameBuffer.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -195,14 +197,6 @@ public:
         H::operator=(arHandle);
         return *this;
     }
-};
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pData;
 };
 
 // The animation event whose payload carries the weapon's fire time.

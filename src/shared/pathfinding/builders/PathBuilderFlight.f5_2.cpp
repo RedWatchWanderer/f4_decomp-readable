@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/builders/PathBuilderFlight in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -14,6 +15,7 @@
 #include "types/EVENT_COLLECT_FILTER.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
+#include "BSFixedString.h"
 
 // @f4 0x14079fe60  shared/pathfinding/builders/PathBuilderFlight.cpp:1268
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -23,12 +25,6 @@ namespace ns_PathBuilderFlight_CollectActionInfo {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 // check with /O2 /GS- /MD /GR /fp:fast (no /EHsc: not an EH function)
-
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void* pData;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

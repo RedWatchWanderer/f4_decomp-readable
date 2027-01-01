@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/WorkshopMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -697,14 +698,6 @@ namespace ns_WorkshopMenu_dtor {
 
 extern "C" long _InterlockedDecrement(long volatile *value);
 extern "C" int atexit(void (*)(void));
-
-class BSFixedString {
-public:
-    BSFixedString(const char *apString);
-    ~BSFixedString();
-    BSFixedString &operator=(const BSFixedString &aRhs);
-    void *pData;
-};
 
 class SWFToCodeFunctionHandler {
     unsigned refs;
@@ -2228,15 +2221,6 @@ public:
 
 }
 }
-
-class BSFixedString {
-public:
-    BSFixedString(const char* str);
-    ~BSFixedString();
-
-    const char* data;
-};
-
 
 class IAnimationGraphManagerHolder {
 public:

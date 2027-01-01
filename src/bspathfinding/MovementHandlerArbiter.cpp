@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementHandlerArbiter in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
@@ -264,11 +265,6 @@ void MovementHandlerArbiter_Activate(MovementHandlerArbiter* object)
 
 // @f4 0x1424e7f70  bspathfinding/MovementHandlerArbiter.cpp:200
 namespace ns_MovementHandlerArbiter_Init {
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-    const char* pData;
-};
 
 struct BSScrapArrayAllocator {
     void Deallocate() throw();

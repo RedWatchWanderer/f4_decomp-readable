@@ -1,4 +1,5 @@
 // Functions of game/interface/BuildABot in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -2617,12 +2618,6 @@ void UpdateRobot3D(Actor& arRobot)
 
 // @f4 0x1409eaaf0  game/interface/BuildABot.cpp:578
 namespace ns_BuildABot_InitializeToIdleAnimation {
-class BSFixedString {
-public:
-  const char *data;
-  BSFixedString() throw();
-  ~BSFixedString() throw();
-};
 class TESIdleForm;
 
 class ActionInput {

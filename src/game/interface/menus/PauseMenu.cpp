@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/PauseMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
@@ -1711,14 +1712,6 @@ char* BSUIMessageData_ctor(char* self)
 namespace ns_BSUIMessageData_dtor {
 struct BSUIMessageData;
 struct Type1_18;
-
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	void* pData;
-};
 
 struct BSUIMessageData
 {

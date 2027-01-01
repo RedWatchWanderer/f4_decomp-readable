@@ -1,4 +1,5 @@
 // Functions of game/ai/AIProcess_High in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1134,12 +1135,6 @@ void AIProcess::SetLastSeenLocationFromTarget()
 
 // @f4 0x140e37930  game/ai/AIProcess_High.cpp:2821
 namespace ns_AIProcess_RandomlyPlaySpecialIdles {
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString() throw();
-  ~BSFixedString() throw();
-};
 class TESIdleForm;
 class TESObjectREFR;
 class AIProcess;
@@ -5803,12 +5798,6 @@ bool AIProcess::AimAtTarget(Actor* apActor, TESObjectREFR* apTarget, bool abHigh
 
 // @f4 0x140e48700  game/ai/AIProcess_High.cpp:10632
 namespace ns_AIProcess_PlayTorchUnequip {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-};
 
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -10646,14 +10635,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// A pooled string.  src: f4decomp_symbols.json (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 namespace AnimationSpeedInformationTypes {
 

@@ -1,4 +1,5 @@
 // Functions of shared/animation/BGSAnimationSubGraphDataSingleton in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -360,11 +361,6 @@ namespace ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData_BSTObjectAre
 struct Registration;
 struct LookupContext;
 struct ReferenceQueue;
-
-struct BSFixedString
-{
-    Registration* pData;
-};
 
 struct BSReadWriteLock
 {

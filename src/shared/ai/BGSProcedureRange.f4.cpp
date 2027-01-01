@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedureRange in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
@@ -42,6 +43,7 @@
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "enums/bhkPickData_COLLECTOR_TYPE.h"
 #include "types/hknpCollisionQueryType.h"
+#include "BSFixedString.h"
 
 // @f4 0x140015080  shared/ai/BGSProcedureRange.cpp:689
 namespace ns_BGSProcedureRange_UpdateLeader {
@@ -1938,21 +1940,6 @@ bool TestLOS(const NiPoint3 &arStart, const NiPoint3 &arEnd, const CFilter &arCo
 
 // @f4 0x14001d380  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_BGSProcedureRange {
-struct BSFixedString {
-  const char *pData;
-  BSFixedString() { BSFixedString_ctor(); }
-  BSFixedString(const BSFixedString &other) { BSFixedString_ctor_2(other); }
-  ~BSFixedString() { BSFixedString_dtor(); }
-  BSFixedString &operator=(const BSFixedString &other) {
-    BSFixedString_operator_assign(other);
-    return *this;
-  }
-  const char *QString() const;
-  void BSFixedString_ctor();
-  void BSFixedString_ctor_2(const BSFixedString &);
-  void BSFixedString_operator_assign(const BSFixedString &);
-  void BSFixedString_dtor();
-};
 typedef Setting *Value;
 struct SettingCollectionMap_Setting_Entry {
   BSFixedString K;
@@ -2374,15 +2361,6 @@ bool SettingCollectionList_Setting::SettingCollectionList_Setting_ReadSettings()
 
 // @f4 0x1400263f0  bscore/bstbtree.h:188
 namespace ns_BSTBTreePolicy_Node_SetFromAccum_Setting {
-// Stand-in for the engine string type: the function uses its copy constructor.
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-
-private:
-    const char* pData;
-};
 
 // One 16-byte array slot: string + pointer.
 struct SettingCollectionMap_Setting_Entry

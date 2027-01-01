@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementPathManagerAgentAvoidBox in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include "NiPoint3.h"
@@ -23,6 +24,7 @@
 #include "types/BSPathingDoor.h"
 #include "types/MovementAvoidBoxManager.h"
 #include "shared/IMovementControllerRegisterInterface.h"
+#include "BSFixedString.h"
 
 // @f4 0x14254b210  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:79
 namespace ns_MovementPathManagerAgentAvoidBox_ctor {
@@ -561,11 +563,6 @@ BSContainer::ForEachResult SkipJumpNode::operator()(const BSPathingNode& arNode,
 
 // @f4 0x142b3eb80  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:62
 namespace ns_init_autoRegisterMovementPathManagerAgentAvoidBox {
-class BSFixedString {
-public:
-    const char* pData;
-    BSFixedString(const char* str);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);

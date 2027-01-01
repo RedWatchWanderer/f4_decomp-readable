@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSGameBindings in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -43,14 +44,6 @@ namespace ns_GameScript_st_Game_AdvanceSkill {
 // src: PC_PDB_2019 0x1413c00e0
 
 int FormatTextBuffer(char* dst, size_t size, const char* fmt, ...);
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    const char* pData;
-};
 
 class TESForm {
 public:
@@ -143,14 +136,6 @@ namespace ns_GameScript_st_Game_FindClosestReferenceOfType {
 
 
 
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 // src: PC_PDB_2019 (TESForm)
 class TESFileArray;
@@ -369,14 +354,6 @@ TESObjectREFR* st_Game_FindRandomReferenceOfType(BSScript::IVirtualMachine* apVM
 namespace ns_GameScript_st_Game_FindRandomReferenceOfType {
 
 
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 // src: PC_PDB_2019 (TESForm)
 class TESFileArray;
@@ -4472,15 +4449,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& a_rhs);
-    BSStringPool::Entry* pData;
-};
-
 namespace BSScript
 {
     // A script virtual machine. Objects that keep one hold its reference count.
@@ -5350,13 +5318,6 @@ template bool NativeFunction1<BSScript::StaticFunctionTag, float, BSFixedString 
 // @f4 0x1413cb100  bsscript/bsscriptnativefunctionimpl.inl:100
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_BSFixedString_BGSGameBindings {
 // src: PC_PDB_2019 0x1413cb100
-
-class BSFixedString {
-public:
-    const char* pData;
-    ~BSFixedString();
-};
-
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

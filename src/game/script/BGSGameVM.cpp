@@ -14812,10 +14812,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ad1e7e20_GetErrorMsg(Messa
 
 // @f4 0x141382070  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_GetErrorMsg {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* pData;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;

@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/BGSTerminal in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "ActorValueOwner.h"
 #include "BaseFormComponent.h"
@@ -29,6 +30,7 @@
 #include "types/BGSSkinForm.h"
 #include "types/BGSPerkRankArray.h"
 #include "types/BGSNativeTerminalForm.h"
+#include "BSFixedString.h"
 
 // @f4 0x140306f60  shared/tesforms/objects/BGSTerminal.cpp:641
 namespace ns_BGSTerminal_MenuItem_ctor_2 {
@@ -165,14 +167,6 @@ BGSTerminal::MenuItem::MenuItem(const MenuItem& arSourceItem) :
 
 // @f4 0x1403071f0  shared/tesforms/objects/BGSTerminal.cpp:743
 namespace ns_BGSTerminal_MenuItem_SetDisplayResult_TESTexture {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* QString() const;
-
-    const char* pData;
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

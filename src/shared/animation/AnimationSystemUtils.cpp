@@ -3485,11 +3485,6 @@ namespace BShkbUtils
     bool IsGraphInTransition(const hkbCharacter& arCharacter);
 }
 
-struct BSFixedString
-{
-    void* pData;
-};
-
 class BShkbAnimationGraph
 {
 public:

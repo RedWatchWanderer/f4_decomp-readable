@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
@@ -5,6 +6,7 @@
 #include <new>
 #include <intrin.h>
 #include "types/ScrapHeap.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x142796430
 
@@ -12,14 +14,6 @@
 namespace BSStringPool {
     class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* str);
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 class FixedLengthMemoryManagementPol {
 public:

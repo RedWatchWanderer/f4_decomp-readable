@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
@@ -40,6 +41,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/ExtraDataList.h"
 #include "types/TBO_InstanceData.h"
+#include "BSFixedString.h"
 
 // @f4 0x1404f1270  shared/tesforms/gameplay/TESScriptFunctions.cpp:1948
 namespace ns_Script_DamageActorValueFunction {
@@ -54,14 +56,6 @@ class HitData;
 namespace BSStringPool {
     class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 enum STAGGER_MAGNITUDE {
     STAGGER_NONE = 0,

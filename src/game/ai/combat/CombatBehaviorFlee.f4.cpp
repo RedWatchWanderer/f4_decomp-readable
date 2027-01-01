@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorFlee in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "AITimer.h"
@@ -3447,11 +3448,6 @@ int CombatBehaviorFlee_lambda_6f261b38_operator_call(Closure_14070dfe0* apThis, 
 
 // @f4 0x14113f590  game/ai/combat/CombatBehaviorTree.inl:41
 namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorMemberFunc_Actor {
-struct BSFixedString {
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct Node {
     char header[8];

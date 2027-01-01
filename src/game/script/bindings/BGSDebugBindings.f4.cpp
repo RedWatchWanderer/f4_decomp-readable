@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSDebugBindings in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -40,20 +41,6 @@ namespace BSStringPool
 {
 class Entry;
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* QString() const;
-    unsigned int QLength() const;
-
-    BSStringPool::Entry* pData;
-};
-
-
 
 class PlayerCharacter
 {
@@ -225,15 +212,6 @@ public:
 
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
-// src: modding community (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 namespace BSContainer
 {
@@ -788,14 +766,6 @@ void st_Debug_EnableDetection(BSScript::IVirtualMachine* apVM, unsigned int auiS
 
 // @f4 0x1413b99b0  game/script/bindings/BGSDebugBindings.cpp:550
 namespace ns_GameScript_st_Debug_StartScriptProfiling {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 // src: PC_PDB_2019 (BSTSmartPointer)
 template <class T> class BSTSmartPointer
@@ -1121,16 +1091,6 @@ void GameScript_st_Debug_StopScriptProfiling(IVirtualMachine* apVM, uint32_t aui
 // @f4 0x1413ba460  game/script/bindings/BGSDebugBindings.cpp:801
 namespace ns_GameScript_st_Debug_TraceUser {
 namespace BSStringPool { class Entry; }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer;
@@ -3309,16 +3269,6 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BSFixe
 
 // @f4 0x1413be6b0  game/script/bindings/BGSDebugBindings.cpp:121
 namespace ns_GameScript_LatentPlayerMover_MovePlayer {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-
-    void* pData;
-};
 
 namespace BSScript
 {
@@ -3924,15 +3874,6 @@ BSEventNotifyControl LatentPlayerMover::ProcessEvent(const BGSActorCellEvent& ar
 
 // @f4 0x1413bebb0  game/script/bindings/BGSDebugBindings.cpp:84
 namespace ns_GameScript_LatentPlayerMover_TryMovePlayer {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    unsigned int QLength() const;
-    void* pData;
-};
 
 namespace BSScript
 {

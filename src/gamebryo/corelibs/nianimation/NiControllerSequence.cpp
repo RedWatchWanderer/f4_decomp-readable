@@ -3425,10 +3425,6 @@ IDTag* NiControllerSequence_IDTag_ctor(IDTag* dst, const IDTag* kOther)
 namespace ns_NiControllerSequence_IDTag_ctor_BSFixedString {
 struct Slot;
 
-struct BSFixedString {
-    uint64_t pData;
-};
-
 struct IDTag {
     BSFixedString slots[5];
 };

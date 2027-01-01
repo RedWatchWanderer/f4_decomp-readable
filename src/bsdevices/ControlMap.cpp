@@ -670,9 +670,6 @@ bool ControlMap::GetButtonNameFromUserEvent(const BSFixedString &arUserEvent,
 
 // @f4 0x141b28b90  bsdevices/ControlMap.cpp:241
 namespace ns_ControlMap_RefreshLinkedMappings {
-struct BSFixedString {
-  const char *pData;
-};
 extern void BSFixedString_ctor(BSFixedString *);
 extern void BSFixedString_operator_assign(BSFixedString *, const BSFixedString *);
 extern void BSFixedString_dtor(BSFixedString *);

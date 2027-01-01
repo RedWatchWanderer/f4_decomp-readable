@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorSearch in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -2382,11 +2383,6 @@ void CombatPathingGoalPolicySearchWander::SaveGame(BGSSaveGameBuffer* apSaveGame
 
 // @f4 0x14119c980  game/ai/combat/CombatBehaviorTree.inl:41
 namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextSearch {
-struct BSFixedString {
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct Node {
     char header[8];
@@ -2414,11 +2410,6 @@ void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextSearch(
 
 // @f4 0x14119ca30  game/ai/combat/CombatBehaviorTree.inl:41
 namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_Actor_ActorState {
-struct BSFixedString {
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct Node {
     char header[8];
@@ -2446,11 +2437,6 @@ void* CombatBehaviorTree_AddConditionalSelectorNode_Actor_ActorState(void* resul
 
 // @f4 0x14119cae0  game/ai/combat/CombatBehaviorTree.inl:41
 namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorMemberFunc1 {
-struct BSFixedString {
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct Node {
     char header[8];

@@ -1,4 +1,5 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -34,6 +35,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "shared/BSTTuple.h"
+#include "BSFixedString.h"
 
 // @f4 0x140eee710  bscore/bstevent.h:131
 namespace DaysJailed { struct Event; }
@@ -1907,11 +1909,6 @@ BSTArrayIterator_BGSBehaviorRootData Array::BSTArray_BGSBehaviorRootData_BSScrap
 
 // @f4 0x140ef3f80  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_RemoveFast_uint {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    uint64_t pData;
-};
 
 struct BGSBehaviorRootData {
     BSFixedString IdleManagerRootToUse;

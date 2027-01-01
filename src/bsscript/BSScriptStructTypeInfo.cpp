@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptStructTypeInfo in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -2242,7 +2243,6 @@ int BSTHashMapBase_CopyKV_operator_call_BSFixedString_BSTDefaultScrapScatterTabl
 namespace ns_BSScript_StructTypeInfo_scalar_deleting_dtor {
 // Reference: saved FNV nimaterialcolorcontroller.cpp scalar-deleting retained-member teardown; target member sequence independently resolved.
 struct ObjectTypeInfo {virtual ~ObjectTypeInfo();long uiRefCount;};inline void Release(ObjectTypeInfo* p){if(p && !_InterlockedDecrement(&p->uiRefCount))delete p;}
-struct BSFixedString {void* pData;~BSFixedString();};
 struct Member20 {void* VariablesA_pBuffer;void* field8;void* field10;void* field18;void BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_dtor();};
 struct Member40 {void* field0;void BSTScatterTableBase_dtor_BSFixedString_uint();};
 struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char BSScript_StructTypeInfo_vftable[];

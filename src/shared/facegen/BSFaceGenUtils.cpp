@@ -4409,10 +4409,6 @@ public:
     return !size ? 0 : static_cast<T *>(data) + size;
   }
 };
-class BSFixedString {
-public:
-  const char *pData;
-};
 namespace BGSCharacterMorph {
 struct Slider {
   BSFixedString pMorphNamesA[2];
@@ -4663,14 +4659,6 @@ namespace BSContainer
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-class BSFixedString
-{
-public:
-    const char* BSFixedString_QString() const;   // QString
-    void* pData;
-};
-
-
 class NiAVObject
 {
 public:
@@ -4786,7 +4774,7 @@ BSContainer::ForEachResult ClothLambda::BSFaceGenUtils_lambda_70f6e012_operator_
         NiAVObject* obj = apFaceNode->GetObjectByName(apHeadPart->cFormEditorID);
         if (obj)
         {
-            const char* name = apHeadPart->cModel.BSFixedString_QString();
+            const char* name = apHeadPart->cModel.QString();
             BSClothExtraData* pclothExtra = BSClothUtils_CreateClothFor3d(*obj, name, refrTransf, pobjTemp);
             if (pclothExtra && apRef)
             {

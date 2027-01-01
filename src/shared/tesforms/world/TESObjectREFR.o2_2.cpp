@@ -83,6 +83,7 @@
 #include "shared/BSTTuple.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSFixedString.h"
 
 // @f4 0x140426410  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ActorValueEvents {
@@ -924,11 +925,6 @@ uint64_t NiTMapBase_dtor_BSPointerHandle_TESObjectREFR(uint64_t self)
 
 // @f4 0x140426ed0
 namespace ns_BSAnimationGraphEvent_dtor {
-// Reference slot released by the shared ref-counted release routine.
-struct BSFixedString
-{
-    void* pData;   // +0x00
-};
 
 // Object holding two released slots at +0x08 and +0x10.
 struct BSAnimationGraphEvent

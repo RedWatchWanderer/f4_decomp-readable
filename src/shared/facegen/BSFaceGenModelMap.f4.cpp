@@ -408,11 +408,6 @@ public:
   }
 };
 
-class BSFixedString {
-public:
-  const char *data;
-  ~BSFixedString();
-};
 extern BSFixedString &BSFixedString_operator_assign(BSFixedString *self,
                                     const BSFixedString &aRhs);
 extern void BSCRC32_GenerateCRC_uint64(unsigned &aiCRC, unsigned __int64 auiData,
@@ -548,7 +543,7 @@ void BSFaceGenModelMap::RemoveAllUnusedModels() {
           if (vacated == Map.sentinel) {
             unsigned hash;
             BSCRC32_GenerateCRC_uint64(
-                hash, reinterpret_cast<unsigned __int64>(slot->Key.data), 0);
+                hash, reinterpret_cast<unsigned __int64>(slot->Key.pData), 0);
             Bucket *previous = Map.entries + (hash & (Map.capacity - 1));
             if (previous != slot) {
               while (previous->pNext != slot)
@@ -594,11 +589,6 @@ public:
   }
 };
 
-class BSFixedString {
-public:
-  const char *data;
-  ~BSFixedString();
-};
 extern BSFixedString &BSFixedString_operator_assign(BSFixedString *self,
                                     const BSFixedString &aRhs);
 extern void BSCRC32_GenerateCRC_uint64(unsigned &aiCRC, unsigned __int64 auiData,
@@ -744,7 +734,7 @@ void BSFaceGenModelMap::UnloadAllMeshData() {
           if (vacated == Map.sentinel) {
             unsigned hash;
             BSCRC32_GenerateCRC_uint64(
-                hash, reinterpret_cast<unsigned __int64>(slot->Key.data), 0);
+                hash, reinterpret_cast<unsigned __int64>(slot->Key.pData), 0);
             Bucket *previous = Map.entries + (hash & (Map.capacity - 1));
             if (previous != slot) {
               while (previous->pNext != slot)
@@ -865,12 +855,6 @@ bool BSFaceGenModelMap::SetAt(void* arKey, void* arValue)
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFaceGenModelMap {
 extern void BSFixedString_dtor(void* str);
 
-struct BSFixedString {
-    uint64_t pData;
-    __forceinline ~BSFixedString() {
-        BSFixedString_dtor(this);
-    }
-};
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();

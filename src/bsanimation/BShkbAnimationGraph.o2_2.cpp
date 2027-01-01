@@ -1,4 +1,5 @@
 // Functions of bsanimation/BShkbAnimationGraph in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
@@ -862,12 +863,6 @@ void PairArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
 
 // @f4 0x141644530  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_PushedSpeedContourInfo {
-// A fixed string is one pointer, with an out-of-line destructor.  src: PC_PDB_2019
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 namespace BShkbAnimationGraph {
 
@@ -1036,11 +1031,6 @@ extern "C" Element** BSTArray_RemoveFast_BShkbAnimationGraph_PushedSpeedContourI
 
 // @f4 0x141644780  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BShkbAnimationGraph_PushedSpeedContourInfo_BSTSmallArrayHeapAllocator_24_uint {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 class BShkbAnimationGraph {
 public:

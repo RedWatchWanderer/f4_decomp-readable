@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptCustomEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
@@ -947,13 +948,6 @@ void GameScript::CustomEventHandler::DumpInformationToLogImpl(bool aIncludePersi
 
 // @f4 0x141313b80  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:91
 namespace ns_GameScript_Internal_CustomEventRelay_CustomEventToFunctionName {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string) throw();
-
-    const char* pData;
-};
 
 
 struct BSStaticStringT_1024
@@ -1955,12 +1949,6 @@ int BGSGameScriptCustomEventHandler_lambda_6a5e608e_operator_call(const void* sr
 // @f4 0x1413156a0  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:410
 namespace ns_BGSGameScriptCustomEventHandler_lambda_d238acb2_operator_call {
 
-class BSFixedString {
-public:
-    const char* QString() const;
-    BSFixedString& operator=(const char* str);
-};
-
 namespace BSScript {
 class Object {
 public:
@@ -2181,14 +2169,6 @@ int BGSGameScriptCustomEventHandler_lambda_2e810bba_operator_call(Context* conte
 namespace ns_BGSGameScriptCustomEventHandler_lambda_e2db3016_operator_call {
 // Builds the description "%s%s listening for event %s from %s" of an event registration in stack buffers and stores
 // the resulting string in a_result.  src: string in the executable
-
-class BSFixedString  // src: RTTI
-{
-public:
-	BSFixedString& operator=(const char* a_string);
-
-	const char* pData;  // 00
-};
 
 struct BSStaticStringT_1024
 {
@@ -2451,12 +2431,6 @@ int BGSGameScriptCustomEventHandler_lambda_0fad5b1f_operator_call(Lambda* self, 
 namespace ns_BGSGameScriptCustomEventHandler_lambda_56f6ce5b_operator_call {
 struct lambda_56f6ce5b { const char* apLinePrefix; };   // the members used here
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_string);
-};
-
 // Fixed 1 KB text buffer filled by a printf-style formatter.
 struct BSStaticStringT_1024
 {
@@ -2651,12 +2625,6 @@ int CustomEventLogFunctor::operator()(
 
 // @f4 0x141315f20  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:776
 namespace ns_BGSGameScriptCustomEventHandler_lambda_68ae5d28_operator_call {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* text);
-    const char* pData;
-};
 
 struct BSStaticStringT_64
 {
@@ -6438,10 +6406,6 @@ BSFixedString& CachedErrorMessageImpl_a57a479d::GetErrorMessage(BSFixedString& a
 
 // @f4 0x14131a410  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ba104fb8_GetErrorMsg {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* pData;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;

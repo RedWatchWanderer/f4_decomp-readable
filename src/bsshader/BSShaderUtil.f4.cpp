@@ -1,4 +1,5 @@
 // Functions of bsshader/BSShaderUtil in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -23,6 +24,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSShaderMaterial.h"
 #include "types/BSShaderManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x14281ade0  bsshader/BSShaderUtil.cpp:1449
 namespace ns_BSShaderUtil_AccumulateScene {
@@ -645,13 +647,6 @@ public:
     NiColor result = {r, g, b};
     return result;
   }
-};
-class BSFixedString {
-public:
-  const char *data;
-  BSFixedString(const char *);
-  BSFixedString &operator=(BSFixedString &&);
-  ~BSFixedString();
 };
 class RefObject;
 class BSShaderProperty;

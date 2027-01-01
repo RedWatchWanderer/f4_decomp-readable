@@ -1,4 +1,5 @@
 // Functions of shared/misc/BGSAnimAudioStateManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <intrin.h>
@@ -813,14 +814,6 @@ namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_AnimSoundEntry {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 inline void HeapFree(void* a_ptr)
 {
@@ -2066,12 +2059,6 @@ extern "C" Result* BSTScatterTableEntry_ctor_AnimSoundEntry(Result* self, void* 
 
 // @f4 0x14016f210  shared/misc/BGSAnimAudioStateManager.cpp:51
 namespace ns_AnimSoundEntry_ctor {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString) throw();
-    void* pData;
-};
 
 
 class BSSoundHandle
@@ -3191,10 +3178,6 @@ void BSTScatterTableBase_Rehash_AnimSoundEntry(unsigned char* table)
 
 // @f4 0x140170780  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_AnimSoundEntry_Release {
-struct BSFixedString
-{
-    void* pData;
-};
 
 struct AnimSoundEntry
 {
@@ -3487,9 +3470,6 @@ void BSTScatterTableBase_RemoveAtImpl_BGSAnimAudioStateManager_2(IdMap* map, con
 
 // @f4 0x140170aa0  bscore/BSTScatterTable.h:1442
 namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_BSTSmartPointer_AnimSoundEntry_BGSAnimAudioStateManager {
-struct BSFixedString {
-    const char* pData;
-};
 
 struct EntryValue;
 struct EntryReference {

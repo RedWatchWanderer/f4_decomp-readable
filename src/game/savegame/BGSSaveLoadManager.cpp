@@ -5797,9 +5797,6 @@ bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashVa
 
 // @f4 0x140cf62a0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_uint64_BSFixedString_NoOpPreviousValueFunctor {
-struct BSFixedString {
-    uint64_t pData;
-};
 
 extern "C" {
 void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);

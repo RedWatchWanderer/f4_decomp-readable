@@ -2429,11 +2429,6 @@ struct MovementCreator
     const void* const* vtable;
 };
 
-struct BSFixedString
-{
-    const char* pData;
-};
-
 struct CreatorTable
 {
     uint32_t allocatorFlags;

@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -3708,15 +3709,8 @@ void BSTArray_ConstructItems_BSStaticStringT(BSTArray_BSStaticStringT_260_BSScra
 
 // @f4 0x1400ccf70  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_ExtraDataObjects {
-struct BSFixedString;
 void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* source) throw();
 
-// A pooled, shared string.  src: modding community
-struct BSFixedString {
-    BSFixedString(const BSFixedString& other) throw() { BSFixedString_ctor_2(this, &other); }
-
-    void* pData;
-};
 
 // Two strings that belong together.
 struct BSTTuple_BSFixedString_BSFixedString {

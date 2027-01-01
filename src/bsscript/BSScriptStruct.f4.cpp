@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptStruct in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <BSSpinLock.h>
 #include <string.h>
@@ -6,6 +7,7 @@
 #include <functional>
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "enums/BSStorageDefs.h"
+#include "BSFixedString.h"
 
 // @f4 0x14271b860  bsscript/BSScriptStruct.cpp:45
 namespace ns_BSScript_Struct_CastToString {
@@ -24,15 +26,6 @@ public:
         AutoScrapBuffer(size_t aSize, size_t aAlign = 8);
         ~AutoScrapBuffer();
     };
-};
-
-class BSFixedString {
-public:
-    const char* pData;
-    BSFixedString();
-    ~BSFixedString();
-    unsigned int QLength() const;
-    const char* QString() const;
 };
 
 namespace BSScript {
@@ -132,17 +125,6 @@ void Struct::CastToString(char* asBuffer, unsigned int auiBufferSize, bool abObj
 // @f4 0x14271bb70  bsscript/BSScriptStruct.cpp:144
 namespace ns_BSScript_Struct_SaveStruct {
 int FormatTextBuffer(char* buffer, uint64_t bufferSize, const char* format, ...);
-
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const char* string);
-    ~BSFixedString();
-
-    const char* QString() const;
-
-    const char* pData;
-};
 
 namespace BSStorageDefs {
 enum ErrorCode {
@@ -427,19 +409,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* text);
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* pData;
-};
-
 
 template <class Char, unsigned int Capacity, class Policy>
 class BSStringT

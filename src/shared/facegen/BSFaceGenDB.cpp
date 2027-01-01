@@ -8513,10 +8513,6 @@ uint32_t BSResource_EntryDBBase_DemandEntry_CoordData(void* context, const char*
 
 // @f4 0x140673570  bsresource/BSResourceEntryDB.h:723
 namespace ns_BSResource_EntryDBBase_DemandEntry_TRI {
-// Handle string used as a local; its constructor and destructor are engine functions.
-struct BSFixedString {
-    uint64_t handle;
-};
 
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct RefCountedObject {

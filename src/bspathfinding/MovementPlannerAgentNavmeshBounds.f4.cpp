@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementPlannerAgentNavmeshBounds in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
@@ -256,11 +257,6 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(
 
 // @f4 0x142b3e880  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:45
 namespace ns_init_autoRegisterMovementPlannerAgentNavmeshBounds {
-class BSFixedString {
-public:
-    const char* pData;
-    BSFixedString(const char* str);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);

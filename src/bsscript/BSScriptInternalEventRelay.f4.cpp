@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptInternalEventRelay in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
@@ -1188,16 +1189,6 @@ bool FindTypeForFunctionDefinition(const BSTSmartPointer<ObjectTypeInfo>& apSour
 
 // @f4 0x142796b60  bsscript/BSScriptInternalEventRelay.cpp:469
 namespace ns_BSScriptInternalEventRelay_lambda_3a5d9d4f_operator_call {
-// src: modding community (the engine's pooled string handle)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* text);
-    const char* QString() const;
-
-    void* pData;
-};
 
 // A string in a fixed buffer of N characters.  src: PC_PDB_2019 (BSStringT<char,1024,FixedLengthMemoryManagementPol>)
 template <class T, int N, class MemoryPolicy>
@@ -1357,14 +1348,6 @@ namespace BSStringPool
 class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString: the pooled string entry; assignment bound in the symbol map)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& arRHS);
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSCRC32
 {

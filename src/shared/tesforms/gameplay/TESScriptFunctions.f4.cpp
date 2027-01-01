@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -3544,12 +3545,6 @@ bool Script::SendAnimEvent(const SCRIPT_PARAMETER* apParameters, const char* apC
 
 // @f4 0x14050a2c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:17843
 namespace ns_Script_SetAnimGraphVariable {
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    const char* pString;
-};
 
 class ConsoleLog {
 public:
@@ -3885,7 +3880,6 @@ bool Script::PlayReferenceEffect(const SCRIPT_PARAMETER *apParameters, const cha
 namespace ns_Script_GetGraphVariableIntFunction {
 class TESFile;
 class TESFileArray;
-class BSFixedString;
 struct BSTDefaultScatterTable;
 template<class K, class V, class Table> class BSTHashMap;
 
@@ -3907,13 +3901,6 @@ struct ConditionCheckParams {
 };
 
 class BSStringPool { public: class Entry; };
-class BSFixedString {
-public:
-    explicit BSFixedString(const char*);
-    ~BSFixedString();
-private:
-    BSStringPool::Entry* pData;
-};
 
 class ConsoleLog {
 public:
@@ -3965,16 +3952,6 @@ namespace ns_Script_GetGraphVariableFloatFunction {
 
 class TESFileArray;
 
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-
-private:
-    const char* pData;
-};
 
 class ConsoleLog
 {

@@ -1,4 +1,5 @@
 // Functions of game/ai/VATSEmotions in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "MagicTarget.h"
@@ -31,6 +32,7 @@
 #include "types/ProjectileBeginUpdateEvent.h"
 #include "types/Projectile.h"
 #include "types/TESDeathEvent.h"
+#include "BSFixedString.h"
 
 // @f4 0x1409dd880  game/ai/VATSEmotions.cpp:42
 namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSCommand {
@@ -51,15 +53,6 @@ enum Action {
 }
 
 class BSStringPool { public: class Entry; };
-
-class BSFixedString {
-public:
-    explicit BSFixedString(const char* apString);
-    ~BSFixedString();
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 int BSsprintf(char* apBuffer, size_t aBufferSize, const char* apFormat, ...);
 

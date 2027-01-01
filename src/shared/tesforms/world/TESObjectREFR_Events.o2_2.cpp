@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectREFR_Events in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSPINLOCK_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
@@ -332,12 +333,6 @@ struct NiPointer
     T* m_pObject;
 };
 
-struct BSFixedString
-{
-    BSFixedString() { BSFixedString_ctor(this); }
-    const char* pData;
-};
-
 struct TESHitEvent : HitData
 {
     NiPointer<void> spTarget;
@@ -450,12 +445,6 @@ TESSleepStopEvent& TESSleepStopEvent_ctor(TESSleepStopEvent* result, bool abInte
 
 // @f4 0x140448e90  shared/tesforms/world/TESObjectREFR_Events.h:1077
 namespace ns_TESTrackedStatsEvent_ctor {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-    void* pData;
-};
 
 // Reasoned: constructor (name, value).
 struct TESTrackedStatsEvent

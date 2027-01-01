@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/TerminalMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSExtraData.h"
@@ -65,16 +66,6 @@ public:
         BSTArrayHeapAllocator_ctor(&static_cast<BSTArrayHeapAllocator&>(*this));
         BSTArrayBase_ctor(&size);
     }
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* string);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& rhs);
-
-    const char* pData;
 };
 
 namespace InterfaceStrings

@@ -1,4 +1,5 @@
 // Functions of bsplatform/BSModsManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
@@ -31,6 +32,7 @@
 #include "enums/BSPlatform.h"
 #include "enums/bnet_Language.h"
 #include "types/BSSystemFileStorage.h"
+#include "BSFixedString.h"
 
 // @f4 0x14257cbc0  bsplatform/BSModsManager.cpp:54
 namespace ns_BSPlatform_BSModsManager_ctor {
@@ -374,11 +376,6 @@ struct CallbackBind : public MidCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -671,11 +668,6 @@ struct CallbackBind : public MidCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -966,11 +958,6 @@ struct CallbackBind : public MidCallback {
         pObj = obj;
         pHandler = handler;
     }
-};
-
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -10322,14 +10309,6 @@ namespace ns_BSPlatform_BSAsyncRequest_ctor_bnet_AsyncOperationProxy {
 
 extern "C" __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
-
-
 struct Member08;
 void bnet_AsyncOperationProxy_ctor(Member08* self);
 struct Member08 {
@@ -10403,13 +10382,6 @@ namespace ns_BSPlatform_BSAsyncRequest_ctor_BSStringT {
 
 extern "C" __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
-
 template <class T, class Alloc = BSTArrayHeapAllocator> class BSTArray {};
 
 struct Member08;
@@ -10480,13 +10452,6 @@ namespace ns_BSPlatform_BSAsyncRequest_ctor_BSTArray_BSUserContent {
 
 extern "C" __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
-
 template <class T, class Alloc = BSTArrayHeapAllocator> class BSTArray {};
 
 struct Member08;
@@ -10556,14 +10521,6 @@ namespace ns_BSPlatform_BSAsyncRequest_ctor_BSUserContent_bnet {
 // src: PC_PDB_2019 0x14258c230
 
 extern "C" __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
-
 
 struct Member08;
 void bnet_AsyncOperationProxy_ctor(Member08* self);
@@ -10637,14 +10594,6 @@ namespace ns_BSPlatform_BSAsyncRequest_ctor_char_bnet {
 // src: PC_PDB_2019 0x14258c2d0
 
 extern "C" __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
-
 
 struct Member08;
 void bnet_AsyncOperationProxy_ctor(Member08* self);
@@ -13517,12 +13466,6 @@ UgcFilterInfo::UgcFilterInfo()
 
 // @f4 0x142590050
 namespace ns_BSPlatform_BSAsyncRequest_dtor_BSModsManager {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 namespace bnet { namespace _impl {
 
@@ -13584,12 +13527,6 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_BSStringT {
 // Destructor: reset the stored callback, destroy it as a member, then the base destructor: store the base
 // vtable, destroy the name string and release the observer.
 void bnet_impl_Observer_Release(void *observer);
-
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void *data;
-};
 
 namespace bnet {
 enum BNetError { BNetErrorNone };
@@ -13655,12 +13592,6 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_BSTArray_BSUserContent {
 // vtable, destroy the name string and release the observer.
 void bnet_impl_Observer_Release(void *observer);
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void *data;
-};
-
 namespace bnet {
 enum BNetError { BNetErrorNone };
 namespace _impl {
@@ -13725,12 +13656,6 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_BSUserContent {
 // vtable, destroy the name string and release the observer.
 void bnet_impl_Observer_Release(void *observer);
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void *data;
-};
-
 namespace bnet {
 enum BNetError { BNetErrorNone };
 namespace _impl {
@@ -13794,12 +13719,6 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_char {
 // Destructor: reset the stored callback, destroy it as a member, then the base destructor: store the base
 // vtable, destroy the name string and release the observer.
 void bnet_impl_Observer_Release(void *observer);
-
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void *data;
-};
 
 namespace bnet {
 enum BNetError { BNetErrorNone };

@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/CreationClubMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <functional>
 #include <new>
@@ -1107,14 +1108,6 @@ public:
 namespace BSStringPool {
 class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    BSStringPool::Entry* pData;
-};
 
 class BSString {
 public:

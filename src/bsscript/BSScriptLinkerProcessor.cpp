@@ -5896,9 +5896,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSScriptLinkerProcessor(BSTScatte
 
 // @f4 0x1427a3520  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptLinkerProcessor_2 {
-struct BSFixedString {
-    const void* pData;
-};
 
 extern "C" void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
 
@@ -6008,9 +6005,6 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
 
 // @f4 0x1427a36d0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptLinkerProcessor_3 {
-struct BSFixedString {
-    const void* pData;
-};
 
 extern "C" void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
 

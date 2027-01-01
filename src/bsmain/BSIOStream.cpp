@@ -1,4 +1,5 @@
 // Functions of bsmain/BSIOStream in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -26,13 +27,6 @@ class BSTSmartPointer {
 public:
     T* pPtr;
     BSTSmartPointer() throw() : pPtr(0) {}
-};
-
-class BSFixedString {
-public:
-    char const* pData;
-    BSFixedString(char const* text) throw();
-    BSFixedString() throw() {}
 };
 
 namespace BSResource {
@@ -439,12 +433,6 @@ BSOStream::~BSOStream() throw()
 
 // @f4 0x141cc6190  bsmain/bstiostream.h:45
 namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_ctor {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arRhs);
-    const char* pData;
-};
 
 
 namespace BSTIOStream {
@@ -528,12 +516,6 @@ public:
             RefCount<T>::Acquire(r.pObj);
     }
     T* pObj;
-};
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& rhs);
-    void* data;
 };
 
 struct BSIOStreamTraits {

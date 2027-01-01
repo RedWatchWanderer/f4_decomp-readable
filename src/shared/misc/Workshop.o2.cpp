@@ -1,4 +1,5 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -5248,13 +5249,6 @@ extern "C" void Workshop_MatchingConnectPoint_dtor(MatchingConnectPoint* self)
 
 // @f4 0x14023a820  shared/misc/Workshop.cpp:4683
 namespace ns_Workshop_PlacementItemData_dtor {
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	void* pData;
-};
 
 struct PlacementItemData;
 struct Parent;

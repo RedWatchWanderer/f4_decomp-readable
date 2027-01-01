@@ -1,4 +1,5 @@
 // Functions of game/interface/PipboyManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -318,14 +319,6 @@ struct BSTSingletonSDMBase : public Traits { // src: RTTI
 template <class T, template <class> class Policy>
 struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Policy<T> > > {}; // src: RTTI
 
-class BSFixedString { // src: PC_PDB_2019 0x141b41e60
-public:
-    ~BSFixedString();
-
-private:
-    const char* pData; // src: modding community
-};
-
 namespace InterfaceStrings {
 const BSFixedString& QPipboyMenu(); // src: PC_PDB_2019 0x14204bd30
 }
@@ -544,7 +537,6 @@ void* PipboyManager::PlayPipboyOpenTerminalAnim(BGSTerminal* apTerminalRef) {
 // @f4 0x140c1f0f0  game/interface/PipboyManager.cpp:256
 namespace ns_PipboyManager_PlayPipboyLoadHolotapeAnim {
 struct PipboyManager;
-struct BSFixedString;
 
 class BGSNote;
 struct PipboyManager
@@ -558,11 +550,6 @@ struct PipboyManager
     uint8_t pad199[0x2d];
     unsigned char bPipboyOpening; // +0x1c6
     void PlayPipboyLoadHolotapeAnim(BGSNote* apArg2, bool apArg3);
-};
-
-struct BSFixedString
-{
-    void* pData; // +0x0
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -770,7 +757,6 @@ void PipboyManager::PlayPipboyGenericOpenAnim(void* astrMenuToOpen, void* astrAn
 namespace ns_PipboyManager_OnPipboyOpenAnim {
 struct PipboyManager;
 struct Object2;
-struct BSFixedString;
 
 struct PipboyManager
 {
@@ -782,11 +768,6 @@ struct PipboyManager
 };
 
 struct Object2
-{
-    void* pData; // +0x0
-};
-
-struct BSFixedString
 {
     void* pData; // +0x0
 };

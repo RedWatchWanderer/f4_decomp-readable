@@ -1,17 +1,13 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "TESForm.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "enums/BGSBodyPartDefs.h"
+#include "BSFixedString.h"
 namespace BSStringPool {
 class Entry;
 }
-class BSFixedString {
-public:
-  BSStringPool::Entry *pData;
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-};
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"

@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/BGSCombinedCellGeometryDB in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
@@ -31,6 +32,7 @@
 #include "types/NiTriStrips.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
+#include "BSFixedString.h"
 
 // @f4 0x14035c4d0  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:790
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_dtor {
@@ -1295,13 +1297,6 @@ void CDX::PreloadGrid(unsigned int aFormID, int aStartCellX, int aStartCellY, TE
 namespace ns_BSResource_Streamer_ctor_ModelDB {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
-
 template<class T> class NiPointer {
 public:
     NiPointer() : m_pObject(0) {}
@@ -1743,12 +1738,6 @@ LoadTask::~LoadTask()
 
 // @f4 0x1403675f0  bsmain/BSQueuedResourceCollection.h:150
 namespace ns_BSQueuedResourceCollection_Add_BGSCombinedCellGeometryDB {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(BSFixedString&& arOther);
-    ~BSFixedString();
-};
 
 namespace BGSCombinedCellGeometryDB { namespace ModelDB { struct DBTraits { struct StorageType { uint64_t unk00; }; }; } }
 
@@ -2293,13 +2282,6 @@ BGSCombinedCellGeometryDB::Data* BGSCombinedCellGeometryDB::LoadTask::CreateData
 
 // @f4 0x14036a400  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSCombinedCellGeometryDB {
-class BSFixedString
-{
-public:
-  BSFixedString();
-  ~BSFixedString();
-  void* data;
-};
 
 namespace BGSCombinedCellGeometryDB {
   class Data;
@@ -2419,12 +2401,6 @@ namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_ModelDB {
 namespace BSStringPool { class Entry; }
 
 // BSFixedString.h is layout only (members not declared yet, Q5 flag-only): private copy with ctor/dtor.
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 
 
@@ -2827,13 +2803,6 @@ bool CDX::GetHasDataForCell(const CDXInfoKey& aCellKey, Tree::Cursor& aCursor)
 
 // @f4 0x14036b780  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_Data {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -3348,17 +3317,6 @@ namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSCombinedCellGeometryDB 
 // Pops streamer requests of at least the given priority and loads them until one load fails to complete
 // or the streamer has nothing left; returns whether any request was popped.
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    // src: PC_PDB_2019 0x141b41ca0
-    BSFixedString();
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-
-    const char* data;
-};
 
 namespace BGSCombinedCellGeometryDB
 {
@@ -3511,12 +3469,6 @@ namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_ModelDB {
 
 // BSFixedString.h is layout only (members not declared yet, Q5 flag-only): private copy with ctor/dtor.
 namespace BSStringPool { class Entry; }
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 // bsmain/iomanager.h
 class IOTask {

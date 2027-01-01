@@ -1,4 +1,5 @@
 // Functions of bsmain/BSSceneGraph in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include <new>
@@ -11,18 +12,10 @@
 #include "NiPointer.h"
 #include "NiObjectNET.h"
 #include "types/NiCollisionObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x141cde2d0  bsmain/BSSceneGraph.cpp:47
 namespace ns_BSSceneGraph_ctor {
-// The game's pooled string; the shared header lacks its constructor and destructor.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    void* pData;   // 0x0
-};
 
 extern float BSSceneGraph_fNoLODFarDistanceMin_uValue_str;   // BSSceneGraph::fNoLODFarDistanceMin value
 extern float BSSceneGraph_fNoLODFarDistanceMax_uValue_str;   // BSSceneGraph::fNoLODFarDistanceMax value

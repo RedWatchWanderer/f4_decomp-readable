@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiMultiTargetTransformController in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiTransform.h"
@@ -37,6 +38,7 @@
 #include "types/NiInterpolator.h"
 #include "NiObjectNET.h"
 #include "types/NiTimeController.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c1c1c0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:280
 namespace ns_NiMultiTargetTransformController_CopyMembers {
@@ -450,14 +452,6 @@ namespace ns_NiMultiTargetTransformController_GetInterpolatorID {
 
 
 
-// src: CommonLibF4 BSFixedString.h (RTTI names it as a template argument)
-class BSFixedString
-{
-public:
-    const char* BSFixedString_QString() const;   // the string's text
-
-    void* pData;
-};
 
 // src: RTTI (NiAVObject; base NiObjectNET); the name field after CommonLibF4 NiObjectNET.h
 class NiAVObject : public NiObject
@@ -479,7 +473,7 @@ public:
 
 const char* NiMultiTargetTransformController::NiMultiTargetTransformController_GetInterpolatorID(uint16_t usIndex)
 {
-    return m_ppkTargets[usIndex]->m_kName.BSFixedString_QString();
+    return m_ppkTargets[usIndex]->m_kName.QString();
 }
 }   // namespace ns_NiMultiTargetTransformController_GetInterpolatorID
 

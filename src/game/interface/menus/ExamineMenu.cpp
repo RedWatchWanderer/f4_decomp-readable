@@ -14402,7 +14402,6 @@ template bool BSTArray<BSTTuple<TESBoundObject*,unsigned int>, BSScrapArrayAlloc
 namespace ns_InspectModeRepeatHandler_ShouldHandleEvent {
 struct InputEvent;
 struct Object2;
-struct BSFixedString;
 
 struct InputEvent
 {
@@ -14418,11 +14417,6 @@ struct InputEvent
 struct Object2
 {
     void* m0; // +0x0
-};
-
-struct BSFixedString
-{
-    void* pData; // +0x0
 };
 
 extern int UserEvents_QLTrigger_local_static_guard;

@@ -1,4 +1,5 @@
 // Functions of game/audio/TESAudio in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1338,14 +1339,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x141b41d70, 0x141b41e60 (the copy constructor and the destructor); src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
@@ -2530,15 +2523,6 @@ namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ForEach_lambda_ea1aad2
 namespace BSContainer {
 enum ForEachResult { Stop, Continue };
 }
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-private:
-    const char* pData;
-};
 
 class UI {
 public:

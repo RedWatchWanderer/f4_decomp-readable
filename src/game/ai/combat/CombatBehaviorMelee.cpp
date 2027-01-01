@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorMelee in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -745,15 +746,6 @@ public:
     virtual void SaveGame(SaveBuffer* apSaveGameBuffer) const;
 };
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    // src: symbol map (BSFixedString::QString)
-    const char* BSFixedString_QString() const;
-
-    const char* m_data;
-};
 
 // src: symbol map (BSTArray<T, BSTArrayHeapAllocator>)
 template <class T>
@@ -818,7 +810,7 @@ void CombatMeleeDebugData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
     apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
     for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
         const AttackData& data = (*results)[i];
-        apSaveGameBuffer->SaveString(data.sAttack.BSFixedString_QString(), 0);
+        apSaveGameBuffer->SaveString(data.sAttack.QString(), 0);
         apSaveGameBuffer->SaveDataEndian(&data.Limits, sizeof(data.Limits), sizeof(float), 0);
         apSaveGameBuffer->Write(data.Location);
         apSaveGameBuffer->Write(data.fScore);

@@ -1,4 +1,5 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
@@ -767,12 +768,6 @@ int ResolveSelectorValue(unsigned int selector, void* object, void* data)
 
 // @f4 0x140dcac70  game/ai/Actor.cpp:24576
 namespace ns_GetVATSPickFilter {
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    void* pData;
-};
 
 extern uint32_t eFXColliderLayer;
 extern void* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;

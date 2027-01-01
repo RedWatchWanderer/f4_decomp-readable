@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/TESObjectWEAP in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -2185,13 +2186,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
-// The member at 0x08 of the extra data; the class is not identified yet.
-class BSFixedString {
-public:
-    int BSFixedString_QLength();
-
-    void* pData;
-};
 
 // Extra data the object owns at 0x2d0 (0x40 bytes); the class is not identified yet.
 class BGSModelMaterialSwap {
@@ -2331,7 +2325,7 @@ public:
 void TESObjectWEAP::TESObjectWEAP_CopyHelper(TESObjectWEAP* apCopy)
 {
     pEmbeddedWeaponMod = apCopy->pEmbeddedWeaponMod;
-    if (IsFlag14Set() || (apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.BSFixedString_QLength() != 0)) {
+    if (IsFlag14Set() || (apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.QLength() != 0)) {
         if (!p1stPersonModel) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2339,11 +2333,11 @@ void TESObjectWEAP::TESObjectWEAP_CopyHelper(TESObjectWEAP* apCopy)
             void* memory = MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false);
             p1stPersonModel = memory ? BGSModelMaterialSwap_ctor(memory) : nullptr;
         }
-    } else if (!IsFlag14Set() && p1stPersonModel && !(apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.BSFixedString_QLength() != 0)) {
+    } else if (!IsFlag14Set() && p1stPersonModel && !(apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.QLength() != 0)) {
         delete p1stPersonModel;
         p1stPersonModel = nullptr;
     }
-    if (p1stPersonModel && (apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.BSFixedString_QLength() != 0)) {
+    if (p1stPersonModel && (apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.QLength() != 0)) {
         p1stPersonModel->CopyComponent(apCopy->p1stPersonModel);
     }
     if (!IsFlag3Set()) {

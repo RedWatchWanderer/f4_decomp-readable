@@ -1,4 +1,5 @@
 // Functions of bssystem/BSBTar in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
@@ -489,13 +490,6 @@ void* BTar_ArchiveInfo_FileInfo_ctor(void* apArg1, void* apArg2)
 
 // @f4 0x141b626c0  bssystem/BSBTar.h:69
 namespace ns_BTar_ArchiveInfo_FileInfo_ctor_BSFixedString {
-// The engine's interned string; its copy constructor is in the shared symbol map.
-// src: reasoned name (shared symbol map)
-class BSFixedString {
-public:
-    void* pData;  // +0x00
-    __declspec(nothrow) BSFixedString(const BSFixedString& other);
-};
 
 // A named value: a string followed by a pointer payload.
 // src: reasoned name

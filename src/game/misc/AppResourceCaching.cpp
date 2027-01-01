@@ -1,4 +1,5 @@
 // Functions of game/misc/AppResourceCaching in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -30,6 +31,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTScatterTableBase_ID_unsigned_int.h"
 #include "BSTEventSource.inl"
+#include "BSFixedString.h"
 
 // @f4 0x140d0cbb0  game/misc/AppResourceCaching.cpp:478
 // Does nothing (an empty override or callback).
@@ -1153,12 +1155,6 @@ extern "C" void AppResourceCaching_Manager_dtor(Manager* self)
 
 // @f4 0x140d0e5c0  bsresource/BSResourceCacheDrive.h:132
 namespace ns_BSResource_CacheDrive_Op_dtor {
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-    const char* data;
-};
 
 struct RefObject
 {

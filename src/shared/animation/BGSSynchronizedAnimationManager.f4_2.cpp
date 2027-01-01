@@ -1,4 +1,5 @@
 // Functions of shared/animation/BGSSynchronizedAnimationManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -483,14 +484,6 @@ BGSSynchronizedAnimationManager::~BGSSynchronizedAnimationManager() {
 
 // @f4 0x140811540  shared/animation/BGSSynchronizedAnimationManager.cpp:2222
 namespace ns_BGSSynchronizedAnimationManager_IsSynchronizedEvent {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-private:
-    const char* value;
-};
 
 
 struct BGSBehaviorRootData

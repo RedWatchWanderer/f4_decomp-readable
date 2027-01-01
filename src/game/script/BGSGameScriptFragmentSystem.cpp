@@ -1,4 +1,5 @@
 // Functions of game/script/BGSGameScriptFragmentSystem in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
@@ -4401,14 +4402,6 @@ struct Fragment;
 struct GameScript_FragmentSystem_Fragment;
 struct Type3_8;
 
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	void* pData;
-};
-
 struct PackageFragments
 {
 	char pad00[0x8];
@@ -4497,14 +4490,6 @@ namespace ns_GameScript_FragmentSystem_SceneFragments_dtor {
 struct SceneFragments;
 struct Fragment;
 struct GameScript_FragmentSystem_Fragment;
-
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	void* pData;
-};
 
 struct Member20_Object
 {

@@ -1,4 +1,5 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSSPINLOCK_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
@@ -2312,13 +2313,6 @@ InitializedOwner* BSScrapArray_BGSBehaviorRootData_ctor_PlayerCharacter(Initiali
 
 // @f4 0x140ed5530  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerControllerXRawChannel {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class PlayerControllerXRawChannel;
@@ -2407,13 +2401,6 @@ void* BSTAnimationGraphDataChannel_ctor_PlayerControllerXSmoothedChannel(Object*
 
 // @f4 0x140ed5680  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerControllerYRawChannel {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class PlayerControllerYRawChannel;
@@ -2508,15 +2495,6 @@ namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerFirstSpeedSmoothedChannel {
 // src: PC_PDB_2019 0x140ed5840
 // src: public symbol name, PC_PDB_2019 0x140ed5840
 
-
-class BSFixedString // size 0x8
-{
-public:
-    BSFixedString(const BSFixedString& arOther) throw();
-    ~BSFixedString() throw();
-
-    void* pData;
-};
 
 // BSIntrusiveRefCounted
 struct LocalBSIntrusiveRefCounted

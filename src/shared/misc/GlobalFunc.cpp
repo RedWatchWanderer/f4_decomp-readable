@@ -1881,9 +1881,6 @@ bool RecurseAndGetGeometryIndexInSceneGraph(NiAVObject *apRoot, BSShaderProperty
 
 // @f4 0x1401d0530  shared/misc/GlobalFunc.cpp:1042
 namespace ns_RecurseAndGetGeometryByIndexInSceneGraph {
-struct BSFixedString {
-    const char* pData;
-};
 
 const char* BSFixedString_QString(BSFixedString* name);
 

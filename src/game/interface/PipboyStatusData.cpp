@@ -1,4 +1,5 @@
 // Functions of game/interface/PipboyStatusData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
@@ -82,11 +83,6 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-
-struct BSFixedString
-{
-    void* pData;
-};
 
 // member names
 extern BSFixedString PipboyStatusData_IsDataUnavailableKeySC;

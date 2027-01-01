@@ -1,4 +1,5 @@
 // Functions of shared/camera/CameraShake in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -7,18 +8,10 @@
 #include "NiPointer.h"
 #include "types/NiNode.h"
 #include "enums/BSResource.h"
+#include "BSFixedString.h"
 
 // @f4 0x14082e300  shared/camera/CameraShake.cpp:37
 namespace ns_ShakeData_ctor {
-// BSFixedString.h declares no members yet; this copy adds the constructor and destructor the function calls.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* pString);   // src: PC_PDB_2019 0x141b41d40
-    ~BSFixedString();                     // src: PC_PDB_2019 0x141b41e60
-
-    void* pData;   // 0x0
-};
 
 int BSsprintf(char* pBuffer, size_t uiSize, const char* pFormat, ...);   // src: PC_PDB_2019 0x1400431d0
 

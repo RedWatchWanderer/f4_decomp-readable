@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedurePlayIdle in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -34,6 +35,7 @@
 #include "layout/EquippedItem.h"
 #include "layout/NiTFlags_unsigned_int.h"
 #include "BSTArray.inl"
+#include "BSFixedString.h"
 
 // @f4 0x140012980  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1451,14 +1453,6 @@ class TESIdleForm;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer { T* object; };
 namespace BSStringPool { struct Entry; }
-
-class BSFixedString {
-public:
-    BSFixedString& operator=(const BSFixedString& source);
-
-private:
-    BSStringPool::Entry* entry;
-};
 
 class ActionInput {
 public:

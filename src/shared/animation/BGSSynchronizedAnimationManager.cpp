@@ -3114,11 +3114,6 @@ enum ForEachResult {
 };
 }
 
-class BSFixedString {
-public:
-    const char* pData;
-};
-
 namespace BGSSynchronizedAnimationManager {
 struct SceneEventData {
     char _data[0x50];
@@ -5053,12 +5048,6 @@ CharacterData::CharacterData(const CharacterData& that)
 
 // @f4 0x1408170b0
 namespace ns_BGSSynchronizedAnimationManager_SceneEventData_ctor_2 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other) throw();
-    const char* pData;
-};
 
 struct SceneEventData
 {
@@ -5721,10 +5710,6 @@ extern "C" int BSContainer_HashMapDeleter_unsigned_int_SyncData_operator_call(vo
 
 // @f4 0x140817fd0  shared/animation/animationsystemutils_visitor.h:28
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ChangeRegistrationForTransformDelta {
-struct BSFixedString
-{
-    void* pData;                 // 0x00
-};
 
 extern void* BShkbAnimationGraph_GraphTypeName;
 

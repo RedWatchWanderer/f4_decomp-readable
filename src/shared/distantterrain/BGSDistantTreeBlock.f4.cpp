@@ -1,4 +1,5 @@
 // Functions of shared/distantterrain/BGSDistantTreeBlock in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
@@ -1560,13 +1561,6 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSBttDB {
 // src: PDB 1.10.155
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-};
-
 namespace BGSBttDB { struct DBTraits {}; }
 
 namespace BSResource {
@@ -1652,13 +1646,6 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSRes
 
 // @f4 0x1407b5d90  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSBttDB {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -2283,14 +2270,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 1024>::ReleaseRequestList(
 // @f4 0x1407b75f0  bsresource/bsresourcestreamer.h:460
 namespace ns_BSResource_Streamer_Request_BGSDistantTreeBlock {
 namespace BSStringPool { class Entry; }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    BSStringPool::Entry* pData;
-};
-
 
 namespace BGSBttDB {
     struct DBTraits {

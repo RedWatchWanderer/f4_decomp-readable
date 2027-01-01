@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectREFR_ExtraData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -1349,15 +1350,6 @@ bool TESObjectREFR::GetCurrentReceiverData(TESObjectACTIDefs::RadioReceiverData&
 namespace ns_TESObjectREFR_AddAnimSound {
 // The copy constructor and destructor are needed for the stored sound node name.
 namespace BSStringPool { class Entry; }
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSCRC32
 {

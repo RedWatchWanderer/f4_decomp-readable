@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiControllerSequence in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
@@ -26,13 +27,6 @@
 
 // @f4 0x141c121f0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2492
 namespace ns_NiControllerSequence_LoadBinary {
-class BSFixedString {
-public:
-    BSFixedString(const char* pcString);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 template <class T>
 class NiPointer {

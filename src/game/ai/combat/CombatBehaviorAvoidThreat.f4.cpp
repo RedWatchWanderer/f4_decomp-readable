@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorAvoidThreat in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -63,6 +64,7 @@
 #include "types/CombatBehaviorContextAvoidThreat.h"
 #include "types/TESCombatStyle.h"
 #include "types/CombatPath.h"
+#include "BSFixedString.h"
 
 // @f4 0x1410e0190  game/ai/combat/CombatBehaviorAvoidThreat.cpp:175
 namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldEvade {
@@ -1553,11 +1555,6 @@ BSContainer::ForEachResult lambda_627558ed2f36f2814ba651d21ffb7052::operator()(c
 
 // @f4 0x1410e5550  game/ai/combat/CombatBehaviorTree.inl:41
 namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextAvoidThreat {
-struct BSFixedString {
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct CombatBehaviorTreeNode {
     char header[8];

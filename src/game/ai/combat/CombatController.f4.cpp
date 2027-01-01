@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatController in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -2238,14 +2239,6 @@ bool CombatController::CanChangeTarget() const
 
 // @f4 0x14089ea60  game/ai/combat/CombatController.cpp:359
 namespace ns_CombatController_UpdateCurrentCombatStyle {
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 struct Block64
 {
@@ -3228,13 +3221,6 @@ class BGSLoadFormBuffer;
 class CombatController;
 enum COMBAT_STANCE { COMBAT_STANCE_NONE };
 
-class BSFixedString {
-public:
-  BSFixedString();
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-  const char *pData;
-};
 class BSFixedStringCS : public BSFixedString {};
 
 namespace BSCRC32 {

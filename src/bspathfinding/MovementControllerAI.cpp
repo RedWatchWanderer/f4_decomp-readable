@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementControllerAI in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -1103,10 +1104,6 @@ void BSTSmallArrayHeapAllocator_16_Adopt_16(void* target, void* arOther, uint32_
 
 // @f4 0x1424ef9b0  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_IMovementInterface {
-struct BSFixedString {
-    BSFixedString(const BSFixedString& o) throw();
-    void* pData;
-};
 
 struct Entry {
     BSFixedString name;

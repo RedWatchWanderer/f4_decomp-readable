@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSBGSRefAliasBindings in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "Setting.h"
@@ -18,21 +19,6 @@
 namespace ns_GameScript_mem_ReferenceAlias_RemoveFromRef {
 class TESQuest;
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();                                        // src: PC_PDB_2019 0x141b41ca0
-    BSFixedString(const char* apString);                    // src: PC_PDB_2019 0x141b41d40
-    ~BSFixedString();                                       // src: PC_PDB_2019 0x141b41e60
-    BSFixedString& operator=(const char* apString);         // src: PC_PDB_2019 0x141b41e70
-    BSFixedString& operator=(const BSFixedString& arOther); // src: PC_PDB_2019 0x141b41ed0
-
-    // src: reasoned name (pooled strings are equal when they are the same entry)
-    bool operator==(const BSFixedString& arOther) const { return pString == arOther.pString; }
-
-    const char* pString;
-};
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>

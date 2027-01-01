@@ -3161,11 +3161,6 @@ namespace ns_BSTScatterTableBase_KillTable_ClipGeneratorData_BSContainer {
 //     ::KillTable<BSContainer::HashMapDeleter<BSFixedString, ClipGeneratorData const *> >
 // src: PDB 1.10.155
 
-// BSFixedString holds a reference-counted string pointer. // src: PDB 1.10.155
-struct BSFixedString
-{
-    const char *pData;
-};
 
 // ClipGeneratorData begins with its BoundAnimationName. // src: PDB 1.10.155
 struct ClipGeneratorData

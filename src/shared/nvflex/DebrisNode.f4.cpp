@@ -1,4 +1,5 @@
 // Functions of shared/nvflex/DebrisNode in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiBound.h"
@@ -19,15 +20,6 @@
 namespace ns_NVFlex_DebrisNode_ctor {
 struct DebrisNode;
 struct DebrisInstanceManager;
-
-class BSFixedString
-{
-public:
-	BSFixedString(const char*);
-	~BSFixedString();
-
-	void* pData;
-};
 
 struct DebrisNode
 {

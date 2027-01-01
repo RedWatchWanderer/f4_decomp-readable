@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/BookMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -72,13 +73,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* pData;
-};
 
 // The names of the game's menus.  src: PC_PDB_2019 (namespace name)
 namespace InterfaceStrings {
@@ -1111,18 +1105,6 @@ void BookMenu::AnimatePageFlip(bool abNextPage)
 // @f4 0x141258e90  game/interface/menus/BookMenu.cpp:608
 namespace ns_BookMenu_PrepareBookText {
 namespace BSStringPool { class Entry; }
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
-    unsigned int QLength() const;
-
-    BSStringPool::Entry* pData;
-};
-
 
 template <class T>
 class NiPointer

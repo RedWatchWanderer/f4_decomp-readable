@@ -1,6 +1,8 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysRotationModifier in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141c78420  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:170
 namespace ns_NiPSysRotationModifier_CreateObject {
@@ -74,15 +76,6 @@ NiPSysRotationModifier* NiPSysRotationModifier_CreateObject() {
 namespace ns_NiPSysRotationModifier_ctor_char {
 struct NiPSysRotationModifier;
 struct Arg8;
-
-class BSFixedString
-{
-public:
-	BSFixedString(const char*);
-	~BSFixedString();
-
-	void* data;
-};
 
 struct NiPSysRotationModifier
 {

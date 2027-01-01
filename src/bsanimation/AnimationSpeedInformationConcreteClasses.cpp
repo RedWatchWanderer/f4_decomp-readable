@@ -1,4 +1,5 @@
 // Functions of bsanimation/AnimationSpeedInformationConcreteClasses in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
@@ -580,12 +581,6 @@ void CollectionAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream& arStream, u
 // @f4 0x1416f0c90  bscore/BSTObjectArena.h:207
 namespace ns_BSTObjectArena_Add_AnimationSpeedInformationTypes_AnimationStateAdjustment_float {
 // src: PC_PDB_2019 0x1416f0c90
-class BSFixedString {
-public:
-    void* pData;
-
-    BSFixedString(const BSFixedString& other);
-};
 
 class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
@@ -1720,13 +1715,6 @@ void* BSTScatterTableDefaultKVStorage_ctor_IBSTCreator_AnimationSpeedContour(voi
 
 // @f4 0x1416f1b60  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_IBSTCreator_AnimationSpeedContour {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct BSTScatterTableEntry
 {
@@ -1772,15 +1760,6 @@ BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed* BSTTuple_float_Ani
 
 // @f4 0x1416f1be0  bsanimation/AnimationSpeedInformation.h:108
 namespace ns_AnimationSpeedInformationTypes_AnimationStateAdjustment_ctor_float {
-// The engine's interned string; its copy constructor lives in the shared
-// symbol map.  src: reasoned name (shared symbol map)
-class BSFixedString
-{
-public:
-    void* pData;  // 0x00
-
-    __declspec(nothrow) BSFixedString(const BSFixedString& aOther);
-};
 
 // The initialised record.  src: reasoned name
 struct Self : BSFixedString

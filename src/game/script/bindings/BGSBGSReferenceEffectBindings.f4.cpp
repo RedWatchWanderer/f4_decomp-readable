@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSBGSReferenceEffectBindings in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <utility>
 #include <intrin.h>
@@ -11,16 +12,6 @@
 
 // @f4 0x1413b4b70  game/script/bindings/BGSBGSReferenceEffectBindings.cpp:75
 namespace ns_GameScript_mem_VisualEffect_Stop {
-class BSFixedString {
-public:
-    __forceinline BSFixedString() {
-        BSFixedString_ctor();
-    }
-    ~BSFixedString();
-    void BSFixedString_ctor();
-
-    void* data;
-};
 
 namespace BSScript {
 

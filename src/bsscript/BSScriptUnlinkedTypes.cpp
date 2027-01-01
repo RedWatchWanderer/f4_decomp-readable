@@ -6659,11 +6659,6 @@ extern "C" void atexit_atonexit(void* function);
 
 extern "C" uint8_t atexit_BSFixedString_QEmptyString_empty_address[];
 
-// An interned fixed string.  src: reasoned name
-struct BSFixedString
-{
-    const void* pData;  // 0x00
-};
 
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;

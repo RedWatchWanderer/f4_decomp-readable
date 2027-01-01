@@ -1,4 +1,5 @@
 // Functions of game/ai/camera/PlayerCamera in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -39,6 +40,7 @@
 #include "types/hkLocalFrame.h"
 #include "enums/CameraStates.h"
 #include "types/hknpActivationMode.h"
+#include "BSFixedString.h"
 
 // @f4 0x141248a50  game/ai/camera/PlayerCamera.cpp:206
 namespace ns_PlayerCamera_ctor {
@@ -1982,15 +1984,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (BSUtilities)
 class BSUtilities

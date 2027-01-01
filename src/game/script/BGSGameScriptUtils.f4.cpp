@@ -1,4 +1,5 @@
 // Functions of game/script/BGSGameScriptUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -1110,14 +1111,6 @@ bool GameScript::DirectLOSToTarget(const TESObjectREFR* apViewerRefr, const BSFi
 
 // @f4 0x14135b850  game/script/BGSGameScriptUtils.cpp:936
 namespace ns_GameScript_CheckDetectionLOSValid {
-class BSFixedString
-{
-public:
-    BSFixedString();    // src: PC_PDB_2019 0x141b41ca0
-    ~BSFixedString();   // src: PC_PDB_2019 0x141b41e60
-
-    const char* data;
-};
 
 class PlayerCharacter : public Actor
 {
@@ -1734,14 +1727,6 @@ private:
     uint32_t uiPreviousContext;
 };
 
-// The engine's interned string handle (BSFixedString.h does not declare its members yet).
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    void* pData;
-};
 
 // sNoneObjNameC (src: PC_PDB_2019): the name a script gives an object that is not there.
 extern BSFixedString sNoneObjNameC;
@@ -1884,14 +1869,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-// src: PC_PDB_2019 (class BSFixedString, 8 bytes)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& arRHS);  // 0x141b41ed0
-
-    void* pData;
-};
 
 // sNoneObjNameC (pack data_names)
 extern const BSFixedString sNoneObjNameC;
@@ -2304,19 +2281,6 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 namespace ns_BGSGameScriptUtils_lambda_4ae70dc3_operator_call {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-    BSFixedString& operator=(const char* text);
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* pData;
-};
-
 template <class T, unsigned int N, class Policy>
 class BSStringT
 {
@@ -2479,18 +2443,6 @@ void lambda_6a687ddff64d23766f697065ce3dd808::operator()(BSFixedString& arMessag
 // @f4 0x14135d310  game/script/BGSGameScriptUtils.cpp:324
 namespace ns_BGSGameScriptUtils_lambda_d889a3e5_operator_call {
 // src: PC_PDB_2019 0x14135d310
-
-class BSFixedString {
-public:
-    const char* pData;
-
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& rhs);
-    BSFixedString& operator=(const char* rhs);
-    const char* QString() const;
-};
-
 
 template <typename CharT, uint32_t Size, typename MemPol>
 class BSStringT {

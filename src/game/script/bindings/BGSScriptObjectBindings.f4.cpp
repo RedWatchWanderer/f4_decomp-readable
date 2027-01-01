@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSScriptObjectBindings in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -440,18 +441,7 @@ ScriptObjectPtr GameScript_mem_ScriptObject_CastAs(IVirtualMachine* apVM, uint32
 namespace ns_GameScript_mem_ScriptObject_RegisterForAnimationEvent {
 // Checks an object's type, then looks up an entry keyed by a form and a name with an object reference; reports a script error on failure.
 
-class BSFixedString;
 void BSFixedString_ctor(BSFixedString* text);
-
-class BSFixedString
-{
-public:
-    BSFixedString() { BSFixedString_ctor(this); }
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 struct CachedErrorMessageBase;
 
@@ -2009,15 +1999,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
-
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount)
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -3206,15 +3187,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
-
 // src: PC_PDB_2019 (BSTSmartPointer)
 template <class T> class BSTSmartPointer
 {
@@ -4313,18 +4285,7 @@ void GameScript_mem_ScriptObject_UnregisterForAllTrackedStatsEvents(void* apVM, 
 namespace ns_GameScript_mem_ScriptObject_UnregisterForAnimationEvent {
 // Looks up an entry keyed by a form and a name, passing it an object reference; reports a script error when the form is missing.
 
-class BSFixedString;
 void BSFixedString_ctor(BSFixedString* text);
-
-class BSFixedString
-{
-public:
-    BSFixedString() { BSFixedString_ctor(this); }
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 struct CachedErrorMessageBase;
 
@@ -11103,13 +11064,6 @@ template bool NativeFunction2<BSScript::Object, bool, BSFixedString const &, BSS
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_BGSScriptObjectBindings_2 {
 // src: PC_PDB_2019 0x1413e2f00
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
     static void Acquire(T* p);
@@ -11545,13 +11499,6 @@ template bool NativeFunction2<BSScript::Object, bool, BSScript::Object *, BSFixe
 // @f4 0x1413e2fe0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_TESObjectREFR_BSFixedString {
 // src: PC_PDB_2019 0x1413e2fe0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

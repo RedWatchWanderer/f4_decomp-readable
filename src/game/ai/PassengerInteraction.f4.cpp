@@ -1,4 +1,5 @@
 // Functions of game/ai/PassengerInteraction in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "MagicTarget.h"
@@ -1349,14 +1350,6 @@ void PassengerInteraction::EndMountState()
 namespace ns_PassengerInteraction_lambda_1f95e83f_operator_call {
 
 
-
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 namespace BSConnectPoint {
 NiNode* FindOrCreateNode(NiNode* apParent, const BSFixedString& arName, const char* apPrefix, NiNode* apSource,

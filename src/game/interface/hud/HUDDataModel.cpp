@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDDataModel in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -9705,15 +9706,6 @@ struct BSAutoLock
     }
 
     BSSpinLock* lock;
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other) throw();
-    ~BSFixedString() throw();
-
-    const char* data;
 };
 
 template <class T>

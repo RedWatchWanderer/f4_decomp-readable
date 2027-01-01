@@ -161,10 +161,6 @@ struct HeapArray {
     BSTArrayBase base;
 };
 
-struct BSFixedString {
-    void* pData;
-};
-
 struct AnimationSpeedContour {
     void* vtable;
     uint64_t unk08;

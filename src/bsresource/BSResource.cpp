@@ -1,4 +1,5 @@
 // Functions of bsresource/BSResource in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSPINLOCK_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
@@ -333,13 +334,6 @@ void BSResource_UnmountGlobalLocations()
 
 // @f4 0x141b7d230  bsresource/BSResource.cpp:1193
 namespace ns_BSResource_RegisterGlobalPath {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -5165,14 +5159,6 @@ namespace ns_BSResource_GlobalPaths_MakeName {
 // BSResource::`anonymous namespace'::GlobalPaths::MakeName (BSResource/BSResource.cpp): copies a path with its separators
 // normalised and makes sure it ends in a separator.
 
-// src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-
-    void* pData;   // 00 BSStringPool::Entry*
-};
 
 namespace BSResource
 {

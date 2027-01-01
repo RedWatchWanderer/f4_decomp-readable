@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptNativeFunction in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "shared/Scratch.h"
@@ -8,15 +9,6 @@
 // @f4 0x14270d440  bsscript/BSScriptNativeFunction.cpp:124
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetVarNameForStackIndex {
 extern "C" int __cdecl atexit(void (__cdecl* func)(void));
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* pString);
-    BSFixedString& operator=(const BSFixedString& rhs);
-    void* pData;
-};
 
 namespace BSScript {
 

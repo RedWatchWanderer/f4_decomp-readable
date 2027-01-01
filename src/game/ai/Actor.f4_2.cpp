@@ -1,4 +1,5 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -2378,15 +2379,6 @@ private:
     unsigned int stateFlags[2];
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* entry;
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefCount>
@@ -2636,16 +2628,6 @@ bool Actor::SetSneaking(bool abSneaking)
 // @f4 0x140db8940  game/ai/Actor.cpp:31391
 namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_SubgraphIdentifier {
 class ScrapHeap;
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    const char* pData;
-};
 
 class BSScrapArrayAllocator
 {

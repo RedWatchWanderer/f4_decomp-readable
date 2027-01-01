@@ -146,10 +146,6 @@ bool BGSProcedureTree_lambda_4b841932_operator_call(void* unused, Record** aHand
 namespace ns_LoadProcedureTreeItem {
 class L5810Loader;
 
-// A string as the loader reads it (a pointer to pooled text).
-struct BSFixedString {
-    void* pData;
-};
 
 // An object made by a factory: slot 3 (vtable offset 0x18) loads it.
 class IProcedureTreeItem {

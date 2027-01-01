@@ -1,4 +1,5 @@
 // Functions of bsplatform/BSCreationClubManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define _VARIADIC_MAX 10
 #include "f4_common.h"
 #include <functional>
@@ -11,6 +12,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "enums/BSPlatform.h"
+#include "BSFixedString.h"
 
 // @f4 0x1425c4010  bsplatform/BSCreationClubManager.cpp:111
 namespace ns_BSPlatform_BSCreationClubManager_IsLoggedIn {
@@ -115,11 +117,6 @@ struct CallbackBind : public MidCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -214,13 +211,6 @@ int BSPlatform_BSCreationClubManager_PurchaseCreation(__int64 self, __int64 arCr
 namespace ns_BSPlatform_BSCreationClubManager_PurchaseCreationAsync {
 // src: PC_PDB_2019 0x1425c4480
 #define _VARIADIC_MAX 10
-
-class BSFixedString {
-public:
-  BSFixedString();
-  ~BSFixedString();
-  void* pData;
-};
 
 namespace bnet_std {
 struct void_t {};
@@ -459,13 +449,6 @@ uint64_t BSCreationClubManager::PurchaseCreationAsync(const BSCreation& arCreati
 namespace ns_BSPlatform_BSCreationClubManager_GetWalletBalanceAsync {
 // src: PC_PDB_2019 0x1425c4820
 #define _VARIADIC_MAX 10
-
-class BSFixedString {
-public:
-  BSFixedString();
-  ~BSFixedString();
-  void* pData;
-};
 
 namespace bnet_std {
 struct void_t {};
@@ -721,13 +704,6 @@ BNetResult BSCreationClubManager::RefreshBNetEntitlements()
 namespace ns_BSPlatform_BSCreationClubManager_RefreshBNetEntitlementsAsync {
 // src: PC_PDB_2019 0x1425c4b20
 #define _VARIADIC_MAX 10
-
-class BSFixedString {
-public:
-  BSFixedString();
-  ~BSFixedString();
-  void* pData;
-};
 
 namespace bnet_std {
 struct void_t {};
@@ -1381,11 +1357,6 @@ struct CallbackBind : public MidCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -1749,11 +1720,6 @@ struct CallbackBind : public MidCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -1943,13 +1909,6 @@ BNetResult BSCreationClubManager::GetCategoriesListCached(BSTArray<BSStringT<cha
 namespace ns_BSPlatform_BSCreationClubManager_GetVccsCatalogItemEntitlementListAsync {
 // src: PC_PDB_2019 0x1425c7040
 #define _VARIADIC_MAX 10
-
-class BSFixedString {
-public:
-  BSFixedString();
-  ~BSFixedString();
-  void* pData;
-};
 
 namespace bnet_std {
 struct void_t {};
@@ -2373,14 +2332,6 @@ public:
 protected:
     friend struct BSPlatform::DeleteCreationRequest;
     static void UpdateInitState(char* storage, unsigned int* state);
-};
-
-class BSFixedString {
-public:
-    BSFixedString();
-
-private:
-    const char* data;
 };
 
 namespace bnet_std {
@@ -3170,14 +3121,6 @@ void BSCreationClubManager::OnRefreshFirstPartyEntitlements(unsigned long long a
 namespace ns_BSPlatform_BSAsyncRequest_ctor_BSTArray_BSCreation {
 #define _VARIADIC_MAX 10
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(BSFixedString&&);
-    ~BSFixedString();
-private:
-    const char* data;
-};
 namespace bnet {
 class AsyncOperationProxy {
 public:
@@ -3233,14 +3176,6 @@ template<> BSAsyncRequest<RequestCallback>::BSAsyncRequest(bnet::AsyncOperationP
 namespace ns_BSPlatform_BSAsyncRequest_ctor_BSCreation_bnet {
 #define _VARIADIC_MAX 10
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(BSFixedString&&);
-    ~BSFixedString();
-private:
-    const char* data;
-};
 namespace bnet {
 class AsyncOperationProxy {
 public:
@@ -3296,14 +3231,6 @@ template<> BSAsyncRequest<RequestCallback>::BSAsyncRequest(bnet::AsyncOperationP
 namespace ns_BSPlatform_BSAsyncRequest_ctor_int {
 #define _VARIADIC_MAX 10
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(BSFixedString&&);
-    ~BSFixedString();
-private:
-    const char* data;
-};
 namespace bnet {
 class AsyncOperationProxy {
 public:

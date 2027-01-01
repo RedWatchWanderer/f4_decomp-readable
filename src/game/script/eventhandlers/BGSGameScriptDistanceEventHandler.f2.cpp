@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptDistanceEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "TESObjectREFR.h"
@@ -6,6 +7,7 @@
 #include <math.h>
 #include <emmintrin.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14147b410  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:130
 namespace ns_GameScript_Internal_DistanceEventData_Update {
@@ -81,15 +83,6 @@ bool GameScript::Internal::DistanceEventData::Update(BSScript::IObjectHandlePoli
 
 // @f4 0x14147b960  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:263
 namespace ns_GameScript_Internal_DistanceEventData_ConvertToLogMessage {
-
-class BSFixedString {  // src: PDB 1.10.155
-public:
-    void* pData;  // BSStringPool::Entry*
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-    BSFixedString& operator=(const char* aString) throw();
-    const char* QString() const throw();
-};
 
 namespace BSScript {
 

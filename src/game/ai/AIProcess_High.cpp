@@ -15489,10 +15489,6 @@ public:
     T* m_pObject;
 };
 
-struct BSFixedString {
-    const char* pData;
-};
-
 class LocalBGSAttackData : public NiRefObject {
 };
 

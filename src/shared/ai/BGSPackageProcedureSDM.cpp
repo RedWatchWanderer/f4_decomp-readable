@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSPackageProcedureSDM in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
@@ -3363,10 +3364,6 @@ AutoRegisterFactory<BSTDerivedCreator<BGSProcedureKeepAnEyeOnExecState, IProcedu
 
 // @f4 0x1406b7460  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureLockUnlockExecState {
-struct BSFixedString
-{
-    const void* pData;
-};
 
 struct ProcedureCreatorDispatch;
 struct ProcedureCreator

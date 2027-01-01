@@ -10429,11 +10429,6 @@ struct Object
     Base base;
 };
 
-struct BSFixedString
-{
-    void* pData;
-};
-
 struct LoadedSubGraphData
 {
     Object ActorKeywordA;

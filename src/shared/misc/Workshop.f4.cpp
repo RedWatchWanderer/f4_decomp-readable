@@ -1,4 +1,5 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -11577,13 +11578,6 @@ inline MemoryManager& GetMemoryManager() {
     return MemoryManager_Instance_cbuffer;
 }
 
-// An interned string handle.  src: modding community (BSFixedString)
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // A shared pair of names.
 struct Parent {

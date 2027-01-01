@@ -1,4 +1,5 @@
 // Functions of game/interface/Interface3DRenderer in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -3349,19 +3350,9 @@ void Interface3DRenderer_lambda_b1e03932_helper_func_cdecl(void* pR)
 
 // @f4 0x140aea6c0  game/interface/Interface3DRenderer.cpp:268
 namespace ns_Interface3DRenderer_lambda_2487eac1_ctor {
-class BSFixedString;
 
 // BSFixedString::BSFixedString(const BSFixedString&): shares the pooled string and adds a reference.
 void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* source);
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& source) { BSFixedString_ctor_2(this, &source); }
-
-    const void* pData;  // 00 (string pool entry)
-};
-
 
 // src: reasoned name (an 8-byte key paired with a pooled string; owner type unknown)
 struct KeyedFixedString

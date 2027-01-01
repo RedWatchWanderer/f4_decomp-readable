@@ -1,6 +1,8 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSFixedString.h"
 
 extern const void* const std_Func_impl_vftable_lambda_d82ec403[];
 
@@ -8,15 +10,6 @@ class ScrapHeap
 {
 public:
     void* Allocate(size_t aSize, size_t aAlignment);
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-
-    const char* pData;
 };
 
 struct ExtraDataList;

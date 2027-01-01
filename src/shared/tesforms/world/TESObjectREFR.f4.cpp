@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectREFR in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -1491,14 +1492,6 @@ const BGSLocalizedString& TESObjectREFR::GetMapNameForLocation() const
 
 // @f4 0x1403f6c70  shared/tesforms/world/TESObjectREFR.cpp:16602
 namespace ns_TESObjectREFR_GetActorBone {
-// src: Bethesda's BSFixedString (constructor and destructor are imports)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    void* data;
-};
 
 void* BSUtilities_GetObjectByName(void* node, const BSFixedString& name, bool a, bool b);
 
@@ -8090,15 +8083,6 @@ class BGSKeyword;
 class TESIdleForm;
 class TBO_InstanceData;
 
-class BSFixedString {
-public:
-  BSFixedString() throw();
-  ~BSFixedString() throw();
-  unsigned int QLength() const throw();
-
-  const char *pData;
-};
-
 class NiAVObject {
 public:
   void SetAppCulled(bool abCulled) throw() {
@@ -14431,13 +14415,6 @@ void BGSInventoryList::UnequipAll(CompletelyRemoveWornFunctor& arFunc)
 // @f4 0x140425690  bsanimation/BSAnimationGraphEvent.h:35
 namespace ns_BSAnimationGraphEvent_ctor_TESObjectREFR {
 extern void BSFixedString_ctor(void *string);
-class BSFixedString {
-public:
-  BSFixedString() { BSFixedString_ctor(this); }
-  BSFixedString(const BSFixedString &source);
-  ~BSFixedString();
-  const char *pData;
-};
 // src: reasoned — constructs a named context with an empty auxiliary string.
 struct BSAnimationGraphEvent {
   void *uiHolderIDC;

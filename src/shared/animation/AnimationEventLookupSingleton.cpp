@@ -1,4 +1,5 @@
 // Functions of shared/animation/AnimationEventLookupSingleton in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -1239,14 +1240,6 @@ namespace ns_BSTArray_ConstructItems_ImportantEventData {
 const char* BSFixedString_QString(const void* str) throw();
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 
-// src: symbol map (??0BSFixedString@@QEAA@PEBD@Z)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* string) throw();
-
-    const char* pData;
-};
 
 enum { SMALL_ARRAY_INLINE = 0x80000000 };
 

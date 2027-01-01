@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptInternalScriptFunction in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
@@ -7,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "types/BSScript_IFunction.h"
+#include "BSFixedString.h"
 
 // @f4 0x1427ac7e0  bsscript/BSScriptInternalScriptFunction.cpp:31
 namespace ns_BSScript_Internal_ScriptFunction_CreationParameters_ctor {
@@ -80,14 +82,6 @@ Record_BSScript_Internal_ScriptFunction_CreationParameters_ctor::Record_BSScript
 // @f4 0x1427ac9f0  bsscript/BSScriptInternalScriptFunction.cpp:80
 namespace ns_BSScript_Internal_ScriptFunction_dtor {
 struct ScriptFunction;
-
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	void* pData;
-};
 
 struct VDescTable
 {

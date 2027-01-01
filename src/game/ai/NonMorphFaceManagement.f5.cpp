@@ -1,22 +1,14 @@
 // Functions of game/ai/NonMorphFaceManagement in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include <new>
 #include "enums/BSFaceGenAnimationUtils_UpdateFromLipResult.h"
+#include "BSFixedString.h"
 
 // @f4 0x1409c4630  game/ai/NonMorphFaceManagement.cpp:248
 namespace ns_NonMorphFaceManagement_Update {
 namespace BSStringPool { class Entry; }
-
-class BSFixedString
-{
-public:
-    BSFixedString() {}
-    BSFixedString(const BSFixedString&);
-    ~BSFixedString() throw();
-    BSStringPool::Entry* pData;
-};
-
 
 class LipSynchAnim
 {

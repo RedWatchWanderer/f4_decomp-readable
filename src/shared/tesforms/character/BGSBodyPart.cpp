@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSBodyPart in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -305,11 +306,6 @@ void PART_DATA::PART_DATA_LoadFrom(ScrapStreamer* reader) {
 
 // @f4 0x14055c1b0  shared/tesforms/character/BGSBodyPart.cpp:185
 namespace ns_BGSBodyPart_dtor {
-// src: RTTI
-struct BSFixedString {
-    ~BSFixedString();
-    uint64_t pData;
-};
 
 void TESModel_dtor(void* obj);
 void BSFixedStringCS_dtor(void* obj);

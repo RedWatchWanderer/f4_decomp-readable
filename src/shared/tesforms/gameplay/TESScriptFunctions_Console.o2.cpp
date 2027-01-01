@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions_Console in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
@@ -622,14 +623,6 @@ bool Script_ExportInventoryItemInfoFunction(const SCRIPT_PARAMETER* apParameters
 namespace ns_Script_StopPapyrusScriptProfile {
 void* memset_2(void* dest, int value, unsigned __int64 count) throw();
 
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString) throw();
-    ~BSFixedString() throw();
-    const char* data;
-};
 
 namespace GameScript
 {
@@ -2614,18 +2607,6 @@ void SplitString(const char* asStringToSplit, char asSplitChar, FixedString* ars
 // @f4 0x140532d60  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:645
 namespace ns_MakeSubstringMatch {
 // src: PC_PDB_2019 0x140532d60
-
-
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-    const char* QString() const;
-    BSFixedString& operator=(const char* apString);
-
-private:
-    void* pData;                            // 0x00
-};
 
 
 template <class T, unsigned int Size, class Policy>
@@ -5259,16 +5240,6 @@ int TESScriptFunctions_Console_lambda_b95d244f_operator_call(void* unused, uint3
 
 // @f4 0x140536060  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:18848
 namespace ns_TESScriptFunctions_Console_lambda_20265e55_operator_call {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    uint32_t QLength() const;
-    const char* QString() const;
-
-    const char* pData;
-};
 
 
 template <class T, class Allocator, uint32_t PAGE_SIZE>
@@ -10172,17 +10143,6 @@ int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_1b052bf3(FixedSt
 
 // @f4 0x14053dd80  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_BSInputEnableManager {
-// src: PC_PDB_2019 callee symbols
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* QString() const;
-    unsigned int QLength() const;
-
-private:
-    const char* data;  // src: reasoned name for the interned string pointer
-};
 
 // src: PC_PDB_2019 callee symbols
 
@@ -10569,13 +10529,6 @@ namespace BSContainer
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-class BSFixedString
-{
-public:
-    const char* BSFixedString_QString() const;   // QString
-    void* pData;
-};
-
 const char* BSstristr_BGSModelMaterialSwap(const char* apString, const char* apSubString);   // BSstristr
 
 struct NiNode
@@ -10591,7 +10544,7 @@ struct FindNodeLambda
 
     BSContainer::ForEachResult operator()(NiNode* const& arpNode) const
     {
-        if (BSstristr_BGSModelMaterialSwap(arpNode->name.BSFixedString_QString(), pName))
+        if (BSstristr_BGSModelMaterialSwap(arpNode->name.QString(), pName))
             rpFound = arpNode;
         return rpFound == 0 ? BSContainer::Continue : BSContainer::Stop;
     }
@@ -16473,11 +16426,6 @@ struct ObjectRef {
     }
 };
 
-struct BSFixedString {
-    void* pData;
-    BSFixedString(const BSFixedString& other) throw() { BSFixedString_ctor_2(this, &other); }
-};
-
 namespace {
 struct SetPapyrusVarFunctor {
     ObjectRef object;
@@ -17229,11 +17177,6 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x140548690  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_BSFixedString_BSTSetKeyValuePolicy {
-class BSFixedString {
-public:
-  BSFixedString(const BSFixedString &source);
-  const char *pData;
-};
 // src: reasoned — constructs a copied fixed-string name and associated pointer.
 struct NamedPointerRecord {
   BSFixedString name;

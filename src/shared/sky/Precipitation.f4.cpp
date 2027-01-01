@@ -1,4 +1,5 @@
 // Functions of shared/sky/Precipitation in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -15,6 +16,7 @@
 #include "types/BSCuller.h"
 #include "types/BSCompoundFrustum.h"
 #include "enums/BSGraphics.h"
+#include "BSFixedString.h"
 
 // @f4 0x140649190  shared/sky/Precipitation.cpp:112
 namespace ns_Precipitation_dtor {
@@ -65,14 +67,6 @@ struct TextureHandle
         if (m_pEntry)
             BSTSingletonSDMBase_pinstanceS_BSTextureDB->Release(m_pEntry);
     }
-};
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* m_pData;
 };
 
 class Precipitation

@@ -1,4 +1,5 @@
 // Functions of game/magic/ReanimateEffect in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "MagicTarget.h"
@@ -28,6 +29,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c7b5e0  game/magic/ReanimateEffect.cpp:143
 namespace ns_ReanimateEffect_Start {
@@ -126,8 +128,6 @@ public:
     template <class Functor>
     void ForEachAnimationGraph(Functor& arFunctor);
 };
-
-class BSFixedString;
 
 class IAnimationGraphManagerHolder
 {
@@ -441,15 +441,6 @@ public:
 };
 
 class BSStringPool { public: struct Entry; };
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 extern BSFixedString FixedStrings_strGetUpType;   // the graph variable name (real symbol name unknown)
 

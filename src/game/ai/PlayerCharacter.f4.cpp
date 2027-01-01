@@ -1,4 +1,5 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
@@ -3345,13 +3346,6 @@ public:
         }
         BSTArrayBase_dtor(this);
     }
-};
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* data;
 };
 
 namespace AnimationSystemUtils
@@ -9956,14 +9950,6 @@ extern unsigned int BSTArray_Add_PlayerControllerYRawChannel(void *self, void *a
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class BSFixedString {
-public:
-    BSFixedString(const char *s);
-    BSFixedString(const BSFixedString &o);
-    ~BSFixedString();
-    const char *pData;
-};
-
 struct BSTSmartPointerIntrusiveRefCount {
     BSTSmartPointerIntrusiveRefCount() : refCount(0) {}
     uint32_t refCount;
@@ -15038,14 +15024,6 @@ void BSAnimationGraphManager::TargetFunc(void** arFunctorC) {
 
 // @f4 0x140ed5610  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerControllerXSumChannel {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    // members
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class PlayerControllerXSumChannel;
@@ -15099,14 +15077,6 @@ template BSTAnimationGraphDataChannel<Actor, float, PlayerControllerXSumChannel>
 
 // @f4 0x140ed5760  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerControllerYSumChannel {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    // members
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class PlayerControllerYSumChannel;
@@ -15160,14 +15130,6 @@ template BSTAnimationGraphDataChannel<Actor, float, PlayerControllerYSumChannel>
 
 // @f4 0x140ed57d0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerDirectionSmoothedChannel {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    // members
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class Actor;
 class PlayerDirectionSmoothedChannel;

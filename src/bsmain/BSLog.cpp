@@ -1,4 +1,5 @@
 // Functions of bsmain/BSLog in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -44,7 +45,6 @@ void time_BSLog(void)
 
 // @f4 0x141cf38f0  bsmain/BSLog.cpp:317
 namespace ns_BSLog_dtor {
-struct BSFixedString { void* pData; ~BSFixedString(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, PoolState*);

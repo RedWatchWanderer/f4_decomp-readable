@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include "BSIntrusiveRefCounted.h"
@@ -5509,15 +5510,6 @@ public:
     BSScrapArrayAllocator allocator;
     BSTArrayBaseOwner base;
 };
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    void* pData;
-};
-
 
 class BGSActionData : public ActionInput
 {

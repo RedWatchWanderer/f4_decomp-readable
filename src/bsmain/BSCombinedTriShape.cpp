@@ -1,4 +1,5 @@
 // Functions of bsmain/BSCombinedTriShape in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -1243,14 +1244,6 @@ protected:
 };
 
 // src: PC_PDB_2019 0x141b41e60
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-private:
-    // src: reasoned name (pointer to the interned string)
-    const char* pData;
-};
 
 
 // src: PC_PDB_2019 0x141d018d0

@@ -374,11 +374,6 @@ struct VATSMenu
     Panel* panel;
 };
 
-struct BSFixedString
-{
-    void* pData;
-};
-
 struct GlobalState
 {
     uint64_t unk00;

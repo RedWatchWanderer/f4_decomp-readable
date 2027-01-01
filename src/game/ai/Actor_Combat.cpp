@@ -1,4 +1,5 @@
 // Functions of game/ai/Actor_Combat in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSPINLOCK_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
@@ -688,14 +689,6 @@ void Actor_SetCombatStyle(char* self)
 
 // @f4 0x140dfcd80  game/ai/Actor_Combat.cpp:2896
 namespace ns_Actor_AttachArrow {
-class BSFixedString {
-  const char *pData;
-public:
-  BSFixedString(const char *) throw();
-  ~BSFixedString() throw();
-  unsigned int QLength() const throw();
-  const char *QString() const throw();
-};
 
 class NiObject {
 public:
@@ -830,14 +823,6 @@ void Actor::AttachArrow(const BSTSmartPointer<BipedAnim> &aspBiped, BGSEquipInde
 
 // @f4 0x140dfcf70  game/ai/Actor_Combat.cpp:2944
 namespace ns_Actor_DetachArrow {
-class BSFixedString {
-  const char *pData;
-public:
-  BSFixedString(const char *) throw();
-  ~BSFixedString() throw();
-  unsigned int QLength() const throw();
-  const char *QString() const throw();
-};
 
 class NiObject {
 public:
@@ -7110,13 +7095,6 @@ int Actor_Combat_lambda_5eaa2077_operator_call(Self* self, void* arItem)
 // @f4 0x140e08900  game/ai/Actor_Combat.cpp:4123
 namespace ns_StopActorAttack {
 enum ATTACK_STATE_ENUM { ATTACK_STATE_NONE = 0 };
-class BSFixedString
-{
-public:
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-    const char* pString;
-};
 
 class BGSDefaultObjectManager
 {

@@ -1,4 +1,5 @@
 // Functions of bsplatform/BSBNetAccountManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define _VARIADIC_MAX 10
 #include "f4_common.h"
 #include <stdint.h>
@@ -14,6 +15,7 @@
 #include "BSTArray_inst.h"
 #include "enums/BSPlatform.h"
 #include "enums/bnet_AuthScheme.h"
+#include "BSFixedString.h"
 
 // @f4 0x1425b2790  bsplatform/BSBNetAccountManager.cpp:47
 // src: REASONED initializes selected object fields from the argument and defaults.
@@ -404,16 +406,6 @@ uint64_t BSBNetAccountManager::LoginAsync(const char* apUsername, const char* ap
 namespace ns_BSPlatform_BSBNetAccountManager_LoginSteamAsync {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    const char* data;
-};
 
 namespace bnet
 {
@@ -952,11 +944,6 @@ struct CallbackBind : public BaseCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -1134,11 +1121,6 @@ struct SteamCreds : public SteamCredsBase {
     __forceinline SteamCreds(const uint8_t* data, size_t sz) : SteamCredsBase(bnet_SteamExternalAuthInfo_SetPayload(data, sz)) { vtbl = bnet_SteamExternalAuthInfo_vftable; }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -1272,13 +1254,6 @@ int64_t BSPlatform_BSBNetAccountManager_LinkXboxOneAsync(void* context, std_func
 namespace ns_BSPlatform_BSBNetAccountManager_UnlinkSteamAsync {
 // src: PC_PDB_2019 0x1425b4570
 #define _VARIADIC_MAX 10
-
-class BSFixedString {
-public:
-  BSFixedString();
-  ~BSFixedString();
-  void* pData;
-};
 
 namespace bnet_std {
 struct void_t {};
@@ -1486,13 +1461,6 @@ namespace ns_BSPlatform_BSBNetAccountManager_UnlinkPS4Async {
 // src: PC_PDB_2019 0x1425b4880
 #define _VARIADIC_MAX 10
 
-class BSFixedString {
-public:
-  BSFixedString();
-  ~BSFixedString();
-  void* pData;
-};
-
 namespace bnet_std {
 struct void_t {};
 }
@@ -1698,13 +1666,6 @@ uint64_t BSBNetAccountManager::UnlinkPS4Async(const char* apPassword, UnlinkCall
 namespace ns_BSPlatform_BSBNetAccountManager_UnlinkXboxOneAsync {
 // src: PC_PDB_2019 0x1425b4b90
 #define _VARIADIC_MAX 10
-
-class BSFixedString {
-public:
-  BSFixedString();
-  ~BSFixedString();
-  void* pData;
-};
 
 namespace bnet_std {
 struct void_t {};
@@ -1987,11 +1948,6 @@ struct CallbackBind : public BaseCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -2140,11 +2096,6 @@ struct CallbackBind : public BaseCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -2278,11 +2229,6 @@ struct CallbackBind : public BaseCallback {
     CallbackBind(void* obj, void (*handler)()) : BaseCallback() {
         vtbl = bnet_CallbackBind_vftable_bool; pObj = obj; pHandler = handler;
     }
-};
-
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -2794,11 +2740,6 @@ struct CallbackBind : public BaseCallback {
     }
 };
 
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
-
 struct BSAsyncRequestBase {
     void* vtbl;
     AsyncOp kOp;
@@ -2944,11 +2885,6 @@ struct CallbackBind : public MidCallback {
         pObj = obj;
         pHandler = handler;
     }
-};
-
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {

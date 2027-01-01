@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSHeadPart in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1308,14 +1309,6 @@ namespace ns_BGSHeadPart_SetFormEditorID {
 // Sets a head part's editor ID: the string takes the text from the string pool.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-// Private stand-ins until include/ has the types; fields after CommonLibF4 BGSHeadPart.h and BSFixedString.h.
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);   // src: the shared symbol map
-
-    const char* pData;
-};
 
 // src: RTTI (BGSHeadPart)
 class BGSHeadPart

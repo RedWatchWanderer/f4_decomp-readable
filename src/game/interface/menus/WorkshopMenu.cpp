@@ -274,10 +274,6 @@ struct WorkshopAutoLock {
     }
 };
 
-// src: reasoned layout from this function: the event (its source first)
-struct BSFixedString {
-    void* pData;   // 00
-};
 
 // src: RTTI (.?AVWorkshopMenu@@); fields from this function
 struct WorkshopMenu {

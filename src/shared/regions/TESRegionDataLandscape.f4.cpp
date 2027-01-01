@@ -1,4 +1,5 @@
 // Functions of shared/regions/TESRegionDataLandscape in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSFixedString.h"
@@ -88,14 +89,6 @@ public:
     uint32_t saved;
 };
 
-// A string kept once in the global string table.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    BSFixedString& operator=(const char* apString);
-    void* pData;
-};
 // A texture file name.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class TESTexture : public BaseFormComponent {
 public:

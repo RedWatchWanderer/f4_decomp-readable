@@ -1,4 +1,5 @@
 // Functions of bshavok/BSConnectPoint in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
@@ -1218,17 +1219,7 @@ namespace ns_BSConnectPoint_ChangeSuffix {
 // Takes a name unless it is null, empty or "0": hands the name and an empty BSFixedString to BSVisit_TraverseScenegraphAVObjects_lambda_aef4d95e, which
 // fills and applies it. Real name unknown.
 
-class BSFixedString;
 void BSFixedString_ctor(BSFixedString* string) throw();   // BSFixedString()
-
-class BSFixedString
-{
-public:
-    BSFixedString() { BSFixedString_ctor(this); }
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 struct NameRequest
 {
@@ -2059,13 +2050,6 @@ extern "C" int BSConnectPoint_lambda_9c565d60_helper_func_cdecl(NiAVObject* pobj
 // @f4 0x141d69050  bshavok/BSConnectPoint.cpp:1232
 namespace ns_BSConnectPoint_lambda_45517b40_operator_call {
 // 0x141d69050
-
-class BSFixedString {
-public:
-    const char* pData;
-    ~BSFixedString();
-    const char* QString() const;
-};
 
 class MemoryManager {
 protected:

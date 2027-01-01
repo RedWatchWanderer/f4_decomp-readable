@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSEffectSettingBindings in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
@@ -8,15 +9,6 @@
 
 // @f4 0x1413bece0  game/script/bindings/BGSEffectSettingBindings.cpp:27
 namespace ns_GameScript_latentMem_MagicEffect_GetAssociatedSkill {
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* str);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 namespace BSScript
 {

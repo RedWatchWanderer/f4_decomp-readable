@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/HUDMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -7645,11 +7646,6 @@ void BSTGlobalEvent_RegisterSink_ExplosiveIndicatorResultEvent(void* apSink)
 
 // @f4 0x141281a00  bscore/bstarrayalg.h:428
 namespace ns_RemoveAllEqual_HUDModeType {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* pData;
-};
 
 struct HUDModeType {
     BSFixedString ModeString;

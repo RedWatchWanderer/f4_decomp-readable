@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptInternalCodeTasklet in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -22,16 +23,8 @@
 
 // @f4 0x14276e380  bsscript/BSScriptInternalCodeTasklet.cpp:403
 namespace ns_BSScript_Internal_CodeTasklet_GetFunctionCallInfo {
-class BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
-
-class BSFixedString {
-public:
-  const char *entry;
-  BSFixedString() { BSFixedString_ctor(this); }
-  ~BSFixedString() { BSFixedString_dtor(this); }
-};
 
 typedef unsigned __int64 BitWord;
 class BSBitReader {
@@ -2044,15 +2037,8 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 
 // @f4 0x142770810  bsscript/BSScriptInternalCodeTasklet.cpp:891
 namespace ns_BSScript_Internal_CodeTasklet_HandleIDivide {
-struct BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
-
-struct BSFixedString {
-  const char *entry;
-  BSFixedString() { BSFixedString_ctor(this); }
-  ~BSFixedString() { BSFixedString_dtor(this); }
-};
 
 namespace BSScript {
 class ICachedErrorMessage;
@@ -2477,15 +2463,8 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 
 // @f4 0x142770f00  bsscript/BSScriptInternalCodeTasklet.cpp:977
 namespace ns_BSScript_Internal_CodeTasklet_HandleIMod {
-struct BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
-
-struct BSFixedString {
-  const char *entry;
-  BSFixedString() { BSFixedString_ctor(this); }
-  ~BSFixedString() { BSFixedString_dtor(this); }
-};
 
 namespace BSScript {
 class ICachedErrorMessage;
@@ -7039,14 +7018,6 @@ bool BSScript::Internal::CodeTasklet::SetVariable(
 
 // @f4 0x142777b10  bsscript/BSScriptInternalCodeTasklet.cpp:2989
 namespace ns_BSScript_Internal_CodeTasklet_CastAndSetVariable {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    const char* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -7644,14 +7615,6 @@ namespace ns_BSScript_Internal_CodeTasklet_GetStructVariable {
 namespace BSStringPool {
 class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 class BSIntrusiveRefCounted {
 public:
@@ -8357,15 +8320,6 @@ void BSScript::Internal::CodeTasklet::SetupFromStack(BSBitReader& arOutInstructi
 
 // @f4 0x142786160  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a13136b0_GetErrorMsg {
-// BSFixedString: a pooled engine string, one pointer wide (the game's own constructor and assignment are called).
-class BSFixedString
-{
-public:
-	BSFixedString(const char* a_string);
-	BSFixedString& operator=(const char* a_string);
-
-	const char* pData;
-};
 
 // A function-local static empty string, guarded by hand: the string, then its guard word.
 extern BSFixedString BSFixedString_QEmptyString_empty;

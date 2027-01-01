@@ -1,4 +1,5 @@
 // Functions of bsshader/ImageSpaceManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -39,6 +40,7 @@
 #include "layout/ImageSpaceManager.h"
 #include "layout/NiPointer_BSTriShape.h"
 #include "BSTArray.inl"
+#include "BSFixedString.h"
 
 // @f4 0x1427d9950  bsshader/ImageSpaceManager.cpp:152
 namespace ns_ImageSpaceManager_ctor {
@@ -841,11 +843,6 @@ namespace ns_ImageSpaceManager_SetOverrideLUTData {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
-struct BSFixedString
-{
-    void* pData;
-};
 
 struct NiTexture
 {
@@ -2229,9 +2226,6 @@ void ImageSpaceManager::UpdateLUTData(ImageSpaceLUTData& arDest, const ImageSpac
 
 // @f4 0x1427e16d0  bsshader/ImageSpaceManager.cpp:714
 namespace ns_ImageSpaceManager_lambda_f7114b51_operator_call {
-struct BSFixedString {
-    const char* pData;
-};
 
 struct NiTexture {
     virtual void LocalUnk00() = 0;

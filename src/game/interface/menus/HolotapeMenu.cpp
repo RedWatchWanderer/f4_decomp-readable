@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/HolotapeMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
@@ -207,13 +208,6 @@ bool HolotapeDataManager::QueryHolotapeData(BSFixedString* astrKey, void* val, T
 namespace ns_HolotapeDataManager_SaveGame {
 // addr: 0x140b81fb0
 
-class BSFixedString
-{
-public:
-    const char* BSFixedString_QString() const;   // QString
-    void* pData;
-};
-
 struct HolotapeSaveData
 {
     BSFixedString strKey;
@@ -266,8 +260,8 @@ void HolotapeDataManager::HolotapeDataManager_SaveGame(BGSSaveGameBuffer* apSave
     apSaveGameBuffer->SaveData(&uiNum, 4, 1, 0);
     for (uint32_t i = 0; i < uiNum; ++i)
     {
-        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(HolotapesDataA_pBuffer[i].strKey.BSFixedString_QString(), 0);
-        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(HolotapesDataA_pBuffer[i].strValue.BSFixedString_QString(), 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(HolotapesDataA_pBuffer[i].strKey.QString(), 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(HolotapesDataA_pBuffer[i].strValue.QString(), 0);
     }
 }
 }   // namespace ns_HolotapeDataManager_SaveGame
@@ -431,14 +425,6 @@ void HolotapeMenu::HolotapeMenu_dtor()
 
 // @f4 0x140b825c0  game/interface/menus/HolotapeMenu.cpp:473
 namespace ns_HolotapeMenu_OnButtonEventRelease {
-class BSFixedString {
-public:
-    explicit BSFixedString(const char* apStr) throw();
-    BSFixedString(const BSFixedString& arRhs);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 
 namespace Scaleform {

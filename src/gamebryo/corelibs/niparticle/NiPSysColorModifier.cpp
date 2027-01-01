@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysColorModifier in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include <intrin.h>
@@ -406,12 +407,6 @@ bool NiPSysColorModifier_IsEqual(NiPSysColorModifier* self, NiPSysColorModifier*
 
 // @f4 0x141c6dcd0  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:26
 namespace ns_NiPSysColorModifier_ctor_char {
-class BSFixedString {
-public:
-    BSFixedString(const char* text) throw();
-    ~BSFixedString() throw();
-    const char* data;
-};
 
 class NiColorData {
 public:

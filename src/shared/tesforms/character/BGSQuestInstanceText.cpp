@@ -1233,9 +1233,6 @@ void InstanceDataParserFunc_dtor(InstanceDataParserFunc* object)
 
 // @f4 0x140576270  shared/tesforms/character/BGSQuestInstanceText.cpp:571
 namespace ns_InstanceDataParserFunc_operator_call {
-struct BSFixedString {
-    void* pData;
-};
 
 extern "C" void* AliasTag;
 extern "C" void* GlobalTag;

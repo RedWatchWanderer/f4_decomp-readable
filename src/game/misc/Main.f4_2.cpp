@@ -1,9 +1,11 @@
 // Functions of game/misc/Main in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
+#include "BSFixedString.h"
 
 // @f4 0x140d41170  game/misc/Main.cpp:5061
 namespace ns_PreloadCellsOnPath {
@@ -183,13 +185,6 @@ void PreloadCellsOnPath(Walker* apQueryPathFollowing, RegionSet** aspSolution, S
 // @f4 0x140d41f30  game/misc/Main.cpp:7054
 namespace ns_RegisterBSAsFromPluginFile {
 // src: PC_PDB_2019 0x141b41fe0 (QString)
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* QString() const;
-
-    const char* pData;
-};
 
 // The out-of-line constructors and destructors of the array bases (see BSTArray.h).
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -313,14 +308,6 @@ namespace ns_BSTArray_dtor_MovementControllerActiveSetDescription_Description {
 // BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<256> >::~BSTArray()
 // (Game/Misc/Main.cpp): destroys the elements, frees the storage and the BSTArrayBase part.
 
-// src: symbol map (~BSFixedString is bound)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // BSTArrayBase destructor (not declared by the shared header yet).
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -389,14 +376,6 @@ namespace ns_BSTArray_dtor_MovementControllerActiveSetDescription_1024 {
 // BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<1024> >::~BSTArray()
 // (Game/Misc/Main.cpp): destroys the elements, frees the storage and the BSTArrayBase part.
 
-// src: symbol map (~BSFixedString is bound)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // BSTArrayBase destructor (not declared by the shared header yet).
 void BSTArrayBase_dtor(BSTArrayBase* base);

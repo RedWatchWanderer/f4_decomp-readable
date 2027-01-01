@@ -1,4 +1,5 @@
 // Functions of game/ai/AIProcess_MiddleHigh in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -3152,11 +3153,6 @@ void AIProcess::ClearDefaultAndWeaponAnimationSubGraphs(void* arActor)
 namespace ns_AIProcess_AddSubGraphIdleManagerRoot {
 // addr: 0x140e71390
 // src: public symbols, PC_PDB_2019 0x140e71390 (AIProcess::AddSubGraphIdleManagerRoot)
-
-struct BSFixedString
-{
-    void* pData;
-};
 
 struct SubgraphIdentifier
 {
