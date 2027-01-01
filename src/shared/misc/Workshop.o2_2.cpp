@@ -10904,30 +10904,8 @@ struct hkAabb
     __m128 m_min;
     __m128 m_max;  // 0x10
 };
-
-struct Heap;
-
-// Growable array whose capacity word keeps two flag bits at the top.
-struct hkArrayBase_hkAabb
-{
-    hkAabb* m_data;
-    int m_size;            // 0x08
-    uint32_t m_capacityAndFlags;   // 0x0c
-
-    void hkArrayBase_hkAabb_pushBack(Heap* heap, const hkAabb& value);
-};
-
-void hkArrayUtil_reserveMore(Heap* heap, hkArrayBase_hkAabb* array, uint32_t itemSize);
-
-// Appends a copy of the value, growing the array first when it is full.
-void hkArrayBase_hkAabb::hkArrayBase_hkAabb_pushBack(Heap* alloc, const hkAabb& t)
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, this, sizeof(hkAabb));
-    new (&m_data[m_size]) hkAabb(t);
-    ++m_size;
-}
 }   // namespace ns_hkArrayBase_hkAabb_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkAabb_pushBack::hkAabb>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkAabb_pushBack::hkAabb&);
 
 // @f4 0x140251290  shared/misc/Workshop.cpp:10318
 namespace ns_Workshop_ForwardCastCollector_addHit {
@@ -13003,41 +12981,7 @@ template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hknpShapeInstance_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x140252f10  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hkAabb_hkContainerHeapAllocator_clearAndDeallocate {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    void clearAndDeallocate();
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-};
-
-// src: PC_PDB_2019 0x140252f10
-template <>
-void hkArray<hkAabb, hkContainerHeapAllocator>::clearAndDeallocate() {
-    this->m_size = 0;
-    releaseMemory();
-}
-}   // namespace ns_hkArray_hkAabb_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<hkAabb, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x140252f70  Havok/physics/physics/collide/shape/convex/capsule/hknpCapsuleShape.inl:23
 namespace ns_hknpCapsuleShape_createInPlace {
@@ -13879,32 +13823,8 @@ struct hkAabb
     __m128 unk00;
     __m128 unk10;
 };
-
-struct hkArray_hkAabb
-{
-    hkAabb* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern uint8_t hkContainerHeapAllocator_s_alloc[];
-void hkArrayUtil_reserveMore(void*, void*, int);
-
-void hkArray_hkAabb_hkContainerHeapAllocator_pushBack(hkArray_hkAabb* array, const hkAabb* e)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
-
-    hkAabb* slot = array->m_data + array->m_size;
-    if (slot != 0)
-    {
-        slot->unk00 = e->unk00;
-        slot->unk10 = e->unk10;
-    }
-
-    ++array->m_size;
-}
 }   // namespace ns_hkArray_hkAabb_hkContainerHeapAllocator_pushBack
+template void hkArray<ns_hkArray_hkAabb_hkContainerHeapAllocator_pushBack::hkAabb, hkContainerHeapAllocator>::pushBack(const ns_hkArray_hkAabb_hkContainerHeapAllocator_pushBack::hkAabb&);
 
 // @f4 0x140254610  Havok/common/base/container/array/hkarray.inl:202
 namespace ns_hkArrayBase_hknpShapeInstance_removeAt {

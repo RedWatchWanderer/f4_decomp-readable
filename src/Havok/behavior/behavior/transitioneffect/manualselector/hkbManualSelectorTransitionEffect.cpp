@@ -779,41 +779,8 @@ void hkbManualSelectorTransitionEffect_operator_delete(GameObject* object, uint6
 }
 
 // @f4 0x141eef060  Havok/common/base/container/array/hkarray.inl:583
-namespace ns_hkArray_hkbTransitionEffect_hkContainerHeapAllocator_operator_assign {
-
-extern "C" {
-    extern char hkContainerHeapAllocator_s_alloc[];
-}
-
-struct hkArray {
-    void** m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    hkArray& operator=(const hkArray& a);
-};
-
-// src: PC_PDB_2019 0x141eef060
-hkArray& hkArray::operator=(const hkArray& a) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < a.m_size) {
-        if (m_capacityAndFlags >= 0) {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, cap * (int)sizeof(void*));
-        }
-        int req = a.m_size * (int)sizeof(void*);
-        m_data = (void**)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(req);
-        m_capacityAndFlags = req / (int)sizeof(void*);
-    }
-    int n = a.m_size;
-    m_size = n;
-    void** dst = m_data;
-    void** src = a.m_data;
-    for (int i = 0; i < n; ++i) {
-        dst[i] = src[i];
-    }
-    return *this;
-}
-}   // namespace ns_hkArray_hkbTransitionEffect_hkContainerHeapAllocator_operator_assign
+class hkbTransitionEffect;
+template hkArray<hkbTransitionEffect*,hkContainerHeapAllocator>& hkArray<hkbTransitionEffect*, hkContainerHeapAllocator>::operator=(const hkArray<hkbTransitionEffect*,hkContainerHeapAllocator>&);
 
 // @f4 0x141eef130
 namespace ns_hkbManualSelectorTransitionEffect_scalar_deleting_dtor {
@@ -936,41 +903,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbTransitionEffect_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x141eef2a0  Havok/common/base/container/array/hkarray.inl:119
-namespace ns_hkArrayBase_hkbTransitionEffect_copyFromArray {
 // src: PC_PDB_2019 0x141eef2a0
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut);
-    virtual void bufFree(void* p, int32_t numBytes);
-};
-
-struct hkArrayBase {
-    void** m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& a) {
-    uint32_t capFlags = self->m_capacityAndFlags;
-    int32_t cap = static_cast<int32_t>(capFlags & 0x3FFFFFFFu);
-    if (cap < a.m_size) {
-        if (static_cast<int32_t>(capFlags) >= 0) {
-            alloc.bufFree(self->m_data, cap * 8);
-        }
-        int32_t req = a.m_size * 8;
-        self->m_data = static_cast<void**>(alloc.bufAlloc(req));
-        self->m_capacityAndFlags = static_cast<uint32_t>(req / 8);
-    }
-    int32_t n = a.m_size;
-    self->m_size = n;
-    void** dst = self->m_data;
-    void* const* src = a.m_data;
-    for (int32_t i = 0; i < n; ++i) {
-        dst[i] = src[i];
-    }
-    return self;
-}
-}   // namespace ns_hkArrayBase_hkbTransitionEffect_copyFromArray
+class hkbTransitionEffect;
+template hkArrayBase<hkbTransitionEffect*>& hkArrayBase<hkbTransitionEffect*>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<hkbTransitionEffect*>&, hkTrait::TraitBool<1>);

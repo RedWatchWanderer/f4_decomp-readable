@@ -328,106 +328,24 @@ LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_NewPairSubTask_reserve(LocalHashT
 
 // @f4 0x1418fd290  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpCollisionCacheRange_reserve {
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
+struct hknpCollisionCacheRange {
     uint8_t unk00[16];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    hkResult _reserve(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x1418fd290
-template <>
-hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArrayBase_hknpCollisionCacheRange_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpCollisionCacheRange_reserve::hknpCollisionCacheRange>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418fd380  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_NewPairSubTask {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
+struct NewPairSubTask {
     uint8_t unk00[128];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n);
-};
-
-// src: PC_PDB_2019 0x1418fd380
-template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArray_reserve_NewPairSubTask
+template hkResult hkArray<ns_hkArray_reserve_NewPairSubTask::NewPairSubTask, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x1418fd3e0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_reserve {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
+struct hknpCollisionCacheRange {
     uint8_t unk00[16];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n);
-};
-
-// src: PC_PDB_2019 0x1418fd3e0
-template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_reserve
+template hkResult hkArray<ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_reserve::hknpCollisionCacheRange, hkContainerHeapAllocator>::reserve(int);

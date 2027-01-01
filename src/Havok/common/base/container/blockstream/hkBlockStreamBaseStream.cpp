@@ -462,16 +462,7 @@ template void hkArrayUtil::constructWithCopy<hkBlockStreamBase::Block*>(hkBlockS
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkBlockStreamBase_Block
 
 // @f4 0x14175e130  Havok/common/base/container/array/hkarray.inl:13
-namespace ns_hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream {
-struct hkArrayBase_hkBlockStreamBase_Block_ptr {
-    void** m_data;
-};
-
-void** hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream(const hkArrayBase_hkBlockStreamBase_Block_ptr* array, int i)
-{
-    return array->m_data + i;
-}
-}   // namespace ns_hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream
+template hkBlockStreamBase::Block*& hkArrayBase<hkBlockStreamBase::Block*>::operator[](int);
 
 // @f4 0x14175e140  Havok/common/base/container/array/hkarray.inl:20
 namespace ns_hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream_2 {
@@ -501,192 +492,16 @@ void* hkPadSpu::hkPadSpu_hkBlockStreamAllocator_operator_cast_hkBlockStreamAlloc
 }   // namespace ns_hkPadSpu_hkBlockStreamAllocator_operator_cast_hkBlockStreamAllocator
 
 // @f4 0x14175e160  Havok/common/base/container/array/hkarray.inl:400
-namespace ns_hkArrayBase_hkBlockStreamBase_Block_insertAt {
-// src: PC_PDB_2019 0x14175e160
-// hkArrayBase<hkBlockStreamBase::Block*>::_insertAt
-// Inserts count elements at the given index through the splice path.
-
-
-
-template <class T>
-class hkArrayBase
-{
-public:
-	void _insertAt(hkMemoryAllocator& alloc, int i, T const* t, int count);
-	void _spliceInto(hkMemoryAllocator& alloc, int i, int front, T const* t, int count);
-};
-
-template <class T>
-void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int index, T const* p, int numtoinsert)
-{
-	_spliceInto(alloc, index, 0, p, numtoinsert);
-}
-
-template void hkArrayBase<hkBlockStreamBase::Block*>::_insertAt(hkMemoryAllocator& alloc, int i, hkBlockStreamBase::Block* const* t, int count);
-}   // namespace ns_hkArrayBase_hkBlockStreamBase_Block_insertAt
+template void hkArrayBase<hkBlockStreamBase::Block*>::_insertAt(hkMemoryAllocator&, int, hkBlockStreamBase::Block* const*, int);
 
 // @f4 0x14175e180  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_hkBlockStreamBase_Block_pushBack {
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-namespace hkBlockStreamBase { struct Block; }
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // src: PC_PDB_2019 0x14175e180
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template void hkArrayBase<hkBlockStreamBase::Block*>::_pushBack(hkMemoryAllocator& alloc, hkBlockStreamBase::Block* const& t);
-}   // namespace ns_hkArrayBase_hkBlockStreamBase_Block_pushBack
+template void hkArrayBase<hkBlockStreamBase::Block*>::_pushBack(hkMemoryAllocator&, hkBlockStreamBase::Block* const&);
 
 // @f4 0x14175e1d0  Havok/common/base/container/array/hkarray.inl:76
-namespace ns_hkArrayBase_hkBlockStreamBase_Block_reserve {
-struct hkResult
-{
-    uint32_t m_enum;
-};
-
-struct hkArrayBase_hkBlockStreamBase_Block_ptr
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserve(hkResult* slot, void* key, hkArrayBase_hkBlockStreamBase_Block_ptr* table, int capacity, int mode);
-
-hkResult* hkArrayBase_hkBlockStreamBase_Block_reserve(hkArrayBase_hkBlockStreamBase_Block_ptr* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(slot, alloc, table, n, 8);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
-}   // namespace ns_hkArrayBase_hkBlockStreamBase_Block_reserve
+template hkResult hkArrayBase<hkBlockStreamBase::Block*>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x14175e220  Havok/common/base/container/array/hkarray.inl:382
-namespace ns_hkArrayBase_hkBlockStreamBase_Block_spliceInto {
-
-
-namespace hkMemUtil
-{
-    void memMove(void* dst, const void* src, int nbytes);
-}
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copies tcopy into n elements (the POD path assigns).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-
-    template<typename T>
-    static void copy(T* dst, const T* src, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            dst[i] = src[i];
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Replaces numdel elements at index with numtoinsert elements copied from p (POD).
-    // src: PC_PDB_2019 0x14175e220
-    void _spliceInto(hkMemoryAllocator& alloc, int index, int numdel, const T* p, int numtoinsert)
-    {
-        int newsize = m_size - numdel + numtoinsert;
-        int numToMove = m_size - index - numdel;
-        if (newsize > getCapacity())
-        {
-            _reserve(alloc, newsize);
-        }
-        hkMemUtil::memMove(m_data + index + numtoinsert, m_data + index + numdel, numToMove * static_cast<int>(sizeof(T)));
-        hkArrayUtil::copy<T>(m_data + index, p, numtoinsert);
-        m_size = newsize;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-namespace hkBlockStreamBase {
-struct Block;
-}
-
-template void hkArrayBase<hkBlockStreamBase::Block*>::_spliceInto(hkMemoryAllocator& alloc, int index, int numdel, hkBlockStreamBase::Block* const* p, int numtoinsert);
-}   // namespace ns_hkArrayBase_hkBlockStreamBase_Block_spliceInto
+template void hkArrayBase<hkBlockStreamBase::Block*>::_spliceInto(hkMemoryAllocator&, int, int, hkBlockStreamBase::Block* const*, int);
 
 // @f4 0x14175e350  Havok/common/base/container/array/hkarray.h:355
 namespace ns_hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_insertAt {
@@ -729,98 +544,7 @@ template void hkArray<hkBlockStreamBase::Block*, hkContainerHeapAllocator>::inse
 }   // namespace ns_hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_insertAt
 
 // @f4 0x14175e3c0  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_pushBack {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_pushBack
+template void hkArray<hkBlockStreamBase::Block*, hkContainerHeapAllocator>::pushBack(hkBlockStreamBase::Block* const&);
 
 // @f4 0x14175e490  Havok/common/base/container/array/hkarray.h:346
-namespace ns_hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_reserve {
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkArray_hkBlockStreamBase_Block_ptr
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
-
-HashSlot* hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_reserve(hkArray_hkBlockStreamBase_Block_ptr* table, HashSlot* slot, int size)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < size)
-    {
-        const int doubled = count * 2;
-        if (size < doubled)
-            size = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, size, 8);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
-}   // namespace ns_hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_reserve
+template hkResult hkArray<hkBlockStreamBase::Block*, hkContainerHeapAllocator>::reserve(int);

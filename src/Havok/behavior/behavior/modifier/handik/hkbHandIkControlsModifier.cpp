@@ -248,56 +248,6 @@ HandArray& hkArray_operator_assign_hkbHandIkControlsModifier(HandArray* self, co
 
 // @f4 0x141ee0a00  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbHandIkControlsModifier_Hand_clearAndDeallocate {
-// Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
-// to every operation that allocates or frees.
-
-
-namespace hkArrayUtil
-{
-// Destroys n elements, last first.
-template <class T>
-__forceinline void destruct(T* ptr, int numElements)
-{
-    for (int i = numElements - 1; i >= 0; --i)
-        ptr[i].~T();
-}
-}
-
-template <class T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class T>
-__forceinline void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc._bufFree<T>(m_data, getCapacity());
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-
 class hkbHandIkControlsModifier
 {
 public:
@@ -320,18 +270,8 @@ public:
         void* unk68;
     };
 };
-
-// src: PC_PDB_2019 0x141ee0a00
-template <>
-void hkArrayBase<hkbHandIkControlsModifier::Hand>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc._bufFree<hkbHandIkControlsModifier::Hand>(m_data, getCapacity());
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArrayBase_hkbHandIkControlsModifier_Hand_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkbHandIkControlsModifier_Hand_clearAndDeallocate::hkbHandIkControlsModifier::Hand>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141ee0a60  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable

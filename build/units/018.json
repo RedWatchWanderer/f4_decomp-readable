@@ -144623,17 +144623,17 @@
 },
 {
 "address":"0x1403aaa10",
-"symbol":"?hkArrayBase_hknpBSMaterial_clearAndDeallocate@ns_hkArrayBase_hknpBSMaterial_clearAndDeallocate@@YAXPEAUhkArrayBase_hknpBSMaterial@1@PEAVhkMemoryAllocator@@@Z",
+"symbol":"?_clearAndDeallocate@?$hkArrayBase@VhknpBSMaterial@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
 "size":164
 },
 {
 "address":"0x1403aaac0",
-"symbol":"?clear@?$hkArrayBase@VhknpBSMaterial@@@ns_hkArrayBase_hknpBSMaterial_clear@@QEAAXXZ",
+"symbol":"?clear@?$hkArrayBase@VhknpBSMaterial@@@@QEAAXXZ",
 "size":101
 },
 {
 "address":"0x1403aab30",
-"symbol":"?clearAndDeallocate@?$hkArray@VhknpBSMaterial@ns_hkArray_hknpBSMaterial_hkContainerHeapAllocator_clearAndDeallocate@@UhkContainerHeapAllocator@2@@ns_hkArray_hknpBSMaterial_hkContainerHeapAllocator_clearAndDeallocate@@QEAAXXZ",
+"symbol":"?clearAndDeallocate@?$hkArray@VhknpBSMaterial@@UhkContainerHeapAllocator@@@@QEAAXXZ",
 "size":151
 },
 {
@@ -145195,7 +145195,6 @@
 "?fTexturePctThreshold@ns_TESObjectLAND_GetGrassParameters@@3V?$SettingT@VINISettingCollection@@@@A":"0x1436e97f0",
 "?formEnumString_2_iFormString@ns_TESObjectLAND_BelongsInGroup@@3IA":"0x1436d6810",
 "?formEnumString_2_iFormString@ns_TESObjectLAND_CreateGroupData@@3IB":"0x1436d6810",
-"?hkContainerHeapAllocator_s_alloc@ns_hkArray_hknpBSMaterial_hkContainerHeapAllocator_clearAndDeallocate@@3VhkMemoryAllocator@1@A":"0x14382a4d0",
 "?hkContainerHeapAllocator_s_alloc@ns_hkArray_hknpBSMaterial_hkContainerHeapAllocator_dtor@@3UMemManager@1@A":"0x14382a4d0",
 "?hkMemoryRouter_s_memoryRouter@ns_hknpBSMaterialProperties_operator_delete@@3KA":"0x145b02960",
 "?hkMemoryRouter_s_memoryRouter@ns_hknpBSMaterialProperties_operator_new_TESLand@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@ns_hknpBSMaterialProperties_operator_new_TESLand@@@1@A":"0x145b02960",
@@ -145231,6 +145230,7 @@
 "?sReferenceGroupFactory@ns_init_sReferenceGroupFactory@@3PEAXEA":"0x1436e9018",
 "?sShaderPGFactory@ns_atexit_sShaderPGFactory@@3UShaderParticleGeometryFactory@1@A":"0x1436e9100",
 "?sShaderPGFactory@ns_init_sShaderPGFactory@@3PEAXEA":"0x1436e9100",
+"?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A":"0x14382a4d0",
 "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A":"0x145b02960",
 "?uiCurrentCacheSize@ns_TESObjectLAND_LoadedLandData_KillSDM@@3IA":"0x1459d6af0",
 "?uiCurrentCacheSize@ns_TESObjectLAND_LoadedLandData_Release@@3IA":"0x1459d6af0",

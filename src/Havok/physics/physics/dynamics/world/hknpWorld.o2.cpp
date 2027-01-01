@@ -10,31 +10,8 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x1414d4640  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_pushBack_2147483647_hknpConstraintIdDiscriminant {
-class hkMemoryAllocator;
-struct hkArrayUtil
-{
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct Element { uint32_t m_value; };
-struct ArrayStorage
-{
-    Element* data;
-    int size;
-    int capacityAndFlags;
-};
-
-void hkArray_pushBack_hkHandle_2(ArrayStorage& array, const Element& e)
-{
-    if (array.size == (array.capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, &array, sizeof(Element));
-    }
-    std::copy_n(&e, 1, array.data + array.size);
-    ++array.size;
-}
-}   // namespace ns_hkArray_pushBack_2147483647_hknpConstraintIdDiscriminant
+struct hknpConstraintIdDiscriminant;
+template void hkArray<hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>&);
 
 // @f4 0x1414d4690  Havok/common/base/container/array/hkarray.h:345
 struct HavokAllocator;

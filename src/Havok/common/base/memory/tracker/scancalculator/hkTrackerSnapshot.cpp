@@ -413,8 +413,6 @@ void hkAlgorithm::quickSortRecursive<hkDefaultMemoryTracker::ClassAlloc, CmpFn_t
 
 // @f4 0x141abc210  Havok/common/base/container/array/hkarray.inl:406
 namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_append {
-// hkArrayBase<hkDefaultMemoryTracker::ClassAlloc>::_append  // src: PC_PDB_2019 0x141abc210
-// The element type and the array header as the game lays them out.  // src: PDB 1.10.155
 struct ClassAlloc
 {
 	const char* m_typeName;
@@ -422,78 +420,17 @@ struct ClassAlloc
 	void* m_ptr;
 	int m_flags;
 };
-
-struct hkArrayBase_hkDefaultMemoryTracker_ClassAlloc
-{
-	ClassAlloc* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_append(void* alloc, const ClassAlloc* a, int numtoinsert);
-};
-
-typedef int hkResult;
-
-// hkArrayUtil::_reserve  // src: PDB 1.10.155
-extern "C" void hkArrayUtil_reserve(hkResult* result, void* alloc, void** data, int capacity, int itemSize);
-
-void hkArrayBase_hkDefaultMemoryTracker_ClassAlloc::hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_append(void* alloc, const ClassAlloc* a, int numtoinsert)
-{
-	const int newSize = m_size + numtoinsert;
-	const int capacity = m_capacityAndFlags & 0x3FFFFFFF;
-	if (newSize > capacity)
-	{
-		std::atomic_signal_fence(std::memory_order_seq_cst);
-		if (capacity < newSize)
-		{
-			int newCapacity = newSize;
-			const int doubled = capacity * 2;
-			if (newSize < doubled)
-				newCapacity = doubled;
-			hkResult result;
-			hkArrayUtil_reserve(&result, alloc, (void**)&m_data, newCapacity, 32);
-		}
-	}
-	ClassAlloc* dest = m_data + m_size;
-	const __int64 count = numtoinsert;
-	std::atomic_signal_fence(std::memory_order_seq_cst);
-	for (__int64 i = 0; i < count; ++i)
-	{
-		ClassAlloc* current = dest + i;
-		if (current)
-			*current = a[i];
-	}
-	m_size = newSize;
-}
 }   // namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_append
+template void hkArrayBase<ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_append::ClassAlloc>::_append(hkMemoryAllocator&, const ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_append::ClassAlloc*, int);
 
 // @f4 0x141abc2d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141abc2d0)
-
-
-struct Elem {
+struct ClassAlloc {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_clearAndDeallocate
+// src: PC_PDB_2019 0x14005f6c0 (twin 0x141abc2d0)
+template void hkArrayBase<ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_clearAndDeallocate::ClassAlloc>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141abc330  Havok/common/base/container/array/hkarray.inl:361
 struct Entry
@@ -560,30 +497,11 @@ hkResult* hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_reserve(hkArrayBase_hkDe
 
 // @f4 0x141abc3e0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_setSize {
-struct Elem {
+struct ClassAlloc {
     uint8_t unk00[32];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141abc3e0
-template <>
-void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = n;
-}
 }   // namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_setSize
+template void hkArrayBase<ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_setSize::ClassAlloc>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x142aeaed0  Havok/common/base/memory/tracker/scancalculator/hkTrackerSnapshot.cpp:23
 void atexit_s_malloc();

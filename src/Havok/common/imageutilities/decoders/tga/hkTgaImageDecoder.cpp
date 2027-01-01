@@ -156,36 +156,12 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 
 // @f4 0x142038520  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkImage_ChannelInfo_expandOne {
-
-
-struct Quad
+struct ChannelInfo
 {
 	char m_pad[12];
 };
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	T& _expandOne(hkMemoryAllocator& alloc);
-};
-
-template <typename T>
-T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
-{
-	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
-		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	T& ref = m_data[m_size];
-	++m_size;
-	return ref;
-}
-
-template class hkArrayBase<Quad>;
 }   // namespace ns_hkArrayBase_hkImage_ChannelInfo_expandOne
+template ns_hkArrayBase_hkImage_ChannelInfo_expandOne::ChannelInfo& hkArrayBase<ns_hkArrayBase_hkImage_ChannelInfo_expandOne::ChannelInfo>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x142038580  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_clearAndDeallocate {
@@ -203,29 +179,11 @@ template struct hkArray<Elem>;
 
 // @f4 0x1420385e0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne {
-// addr: 0x1414b88f0
-// src: reasoned
-
 struct ChannelInfo
 {
     float v[3];
 };
-
-struct hkArray_hkImage_ChannelInfo
-{
-    ChannelInfo* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-extern uint8_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(uint8_t& alloc, void* array, int sizeElem);
-
-ChannelInfo* hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne(hkArray_hkImage_ChannelInfo* array)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(ChannelInfo));
-    return &array->m_data[array->m_size++];
-}
 }   // namespace ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne
+// addr: 0x1414b88f0
+// src: reasoned
+template ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne::ChannelInfo& hkArray<ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne::ChannelInfo, hkContainerHeapAllocator>::expandOne();

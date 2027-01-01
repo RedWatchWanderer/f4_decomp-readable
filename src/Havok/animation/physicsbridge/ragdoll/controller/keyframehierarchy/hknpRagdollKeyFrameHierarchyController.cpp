@@ -526,53 +526,14 @@ HashSlot* hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_reserve(HashTab
 
 // @f4 0x141a77120  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_setSize {
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
+struct Output {
     uint8_t unk00[4];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141a77120
-template <>
-void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = n;
-}
 }   // namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_setSize
+template void hkArrayBase<ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_setSize::Output>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141a771f0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hknpRagdollKeyFrameHierarchyUtility {
-class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); };
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-
-struct hkArrayUtil
-{
-    static void _reserveMore(hkMemoryAllocator& alloc, void* arr, int elemSize);
-};
-
 struct hknpRagdollKeyFrameHierarchyUtility
 {
     struct ControlData
@@ -591,69 +552,14 @@ struct hknpRagdollKeyFrameHierarchyUtility
         float m_snapMaxAngularDistance;
     };
 };
-
-
-template <typename T, typename A>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    void pushBack(const T& e);
-};
-
-// src: PC_PDB_2019 0x141a771f0
-template <>
-void hkArray<hknpRagdollKeyFrameHierarchyUtility::ControlData, hkContainerHeapAllocator>::pushBack(const hknpRagdollKeyFrameHierarchyUtility::ControlData& e)
-{
-    typedef hknpRagdollKeyFrameHierarchyUtility::ControlData T;
-    if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator::get(), this, sizeof(T));
-    new (m_data + m_size) T(e);
-    m_size++;
-}
 }   // namespace ns_hkArray_pushBack_hknpRagdollKeyFrameHierarchyUtility
+template void hkArray<ns_hkArray_pushBack_hknpRagdollKeyFrameHierarchyUtility::hknpRagdollKeyFrameHierarchyUtility::ControlData, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_hknpRagdollKeyFrameHierarchyUtility::hknpRagdollKeyFrameHierarchyUtility::ControlData&);
 
 // @f4 0x141a77290  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_Output {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
-struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem); };   // hkContainerTempAllocator::s_alloc
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int size);
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-};
 class hknpRagdollKeyFrameHierarchyUtility {
 public:
     struct Output { float m_value; };
 };
-
-// src: PC_PDB_2019 0x141a77290
-template <>
-void hkArray<hknpRagdollKeyFrameHierarchyUtility::Output, hkContainerHeapAllocator>::setSize(int size) {
-    const int cap = this->getCapacity();
-    if (cap < size) {
-        int cc = (size < 2 * cap) ? 2 * cap : size;
-        hkArrayUtil::_reserve(hkContainerHeapAllocator::get(), this, cc, sizeof(hknpRagdollKeyFrameHierarchyUtility::Output));
-    }
-    this->m_size = size;
-}
 }   // namespace ns_hkArray_setSize_Output
+template void hkArray<ns_hkArray_setSize_Output::hknpRagdollKeyFrameHierarchyUtility::Output, hkContainerHeapAllocator>::setSize(int);

@@ -1267,18 +1267,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141ee4b90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbHandIkModifier_Hand_clearAndDeallocate {
-// src: PC_PDB_2019 0x141ee4b90
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-
 struct Hand
 {
 	char m_pad[0x58];
@@ -1286,33 +1274,9 @@ struct Hand
 
 	~Hand() {}
 };
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x141ee4b90
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-template class hkArrayBase<Hand>;
 }   // namespace ns_hkArrayBase_hkbHandIkModifier_Hand_clearAndDeallocate
+// src: PC_PDB_2019 0x141ee4b90
+template void hkArrayBase<ns_hkArrayBase_hkbHandIkModifier_Hand_clearAndDeallocate::Hand>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141ee4d00  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbHandIkModifier_Hand_reserve {
@@ -1421,58 +1385,16 @@ void hkArrayBase_hkbHandIkModifier_Hand_clear(hkArrayBase<hkbHandIkDriverInfo::H
 
 // @f4 0x141ee5020  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbHandIkModifier_Hand {
-// src: PC_PDB_2019 0x141ee5020
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-struct Elem
+struct Hand
 {
 	char m_head[88];
 	hkStringPtr m_member;
 
-	~Elem() {}
+	~Hand() {}
 };
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-};
-
-// src: PC_PDB_2019 0x141ee5020
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_clearAndDeallocate_hkbHandIkModifier_Hand
+// src: PC_PDB_2019 0x141ee5020
+template void hkArray<ns_hkArray_clearAndDeallocate_hkbHandIkModifier_Hand::Hand, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ee51a0  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkbHandIkModifier_Hand_copy {

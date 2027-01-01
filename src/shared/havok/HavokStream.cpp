@@ -2749,28 +2749,8 @@ struct hkFileLine
 {
     uint8_t data[0x10];
 };
-
-struct hkArray_HavokError_hkFileLine
-{
-    hkFileLine* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-
-void hkArrayUtil_reserveMore(void* source, hkArray_HavokError_hkFileLine* array, int entrySize);
-
-void hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack(hkArray_HavokError_hkFileLine* array, const hkFileLine* e)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(hkFileLine));
-    hkFileLine* entry = array->m_data + array->m_size;
-    if (entry)
-        *entry = *e;
-    ++array->m_size;
-}
 }   // namespace ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack
+template void hkArray<ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack::hkFileLine, hkContainerHeapAllocator>::pushBack(const ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack::hkFileLine&);
 
 // @f4 0x140635bd0  Havok/common/base/container/pointermap/hkpointermap.h:209
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_remove {

@@ -1280,38 +1280,12 @@ void hkArrayBase_hkTask_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocato
 
 // @f4 0x14191c6f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_TreePairState_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x14191c6f0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-struct Elem {
+struct TreePairState {
     uint64_t f[2];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_TreePairState_clearAndDeallocate
+// src: PC_PDB_2019 0x14005f6c0 (twin 0x14191c6f0)
+template void hkArrayBase<ns_hkArrayBase_TreePairState_clearAndDeallocate::TreePairState>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14191c750  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_TreeState_clearAndDeallocate {
@@ -1343,38 +1317,11 @@ void hkArrayBase_TreeState_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAlloc
 
 // @f4 0x14191c7b0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_TreePairState_reserve {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
+struct TreePairState {
     uint8_t unk00[16];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    hkResult _reserve(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x14191c7b0
-template <>
-hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int capacity = m_capacityAndFlags & 0x3fffffff;
-    if (capacity < n) {
-        int cap2 = 2 * capacity;
-        int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArrayBase_TreePairState_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_TreePairState_reserve::TreePairState>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x14191c800  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_TreeState_reserve {
@@ -1468,63 +1415,14 @@ template struct hkArray<Elem>;
 
 // @f4 0x14191c900  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkTaskGraph_Dependency_hkContainerTempAllocator {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-
-struct hkContainerTempAllocator {
-    static hkMemoryAllocator& get(const void*) {
-        return hkContainerTempAllocator_s_alloc;
-    }
-};
-
 class hkTaskGraph {
 public:
     struct Dependency {
         uint32_t data;
     };
 };
-
-template <typename T>
-class hkArrayBase {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = static_cast<int>(DONT_DEALLOCATE_FLAG);
-    }
-};
-
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    void clearAndDeallocate();
-};
-
-// src: PC_PDB_2019 0x14191c900
-template <>
-void hkArray<hkTaskGraph::Dependency, hkContainerTempAllocator>::clearAndDeallocate() {
-    this->_clearAndDeallocate(hkContainerTempAllocator::get(this));
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hkTaskGraph_Dependency_hkContainerTempAllocator
+template void hkArray<ns_hkArray_clearAndDeallocate_hkTaskGraph_Dependency_hkContainerTempAllocator::hkTaskGraph::Dependency, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x14191c960  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_TreePairState_hkContainerTempAllocator_clearAndDeallocate {

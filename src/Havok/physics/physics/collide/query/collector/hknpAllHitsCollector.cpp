@@ -120,33 +120,11 @@ struct hknpCollisionResult
     __m128 unk40;
     __m128 unk50;
 };
-
-struct hkArrayBase_hknpCollisionResult
-{
-    hknpCollisionResult* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
-
-void hkArrayBase_hknpCollisionResult_pushBack(hkArrayBase_hknpCollisionResult* array, void* alloc, const hknpCollisionResult* t)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, array, 0x60);
-
-    hknpCollisionResult* slot = array->m_data + array->m_size;
-    if (slot != 0)
-        *slot = *t;
-
-    array->m_size++;
-}
 }   // namespace ns_hkArrayBase_hknpCollisionResult_pushBack
+template void hkArrayBase<ns_hkArrayBase_hknpCollisionResult_pushBack::hknpCollisionResult>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hknpCollisionResult_pushBack::hknpCollisionResult&);
 
 // @f4 0x14151f250  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_pushBack {
-class Object;
-
 struct hknpCollisionResult
 {
     __m128 m_position;
@@ -156,27 +134,5 @@ struct hknpCollisionResult
     __m128 unk40;
     __m128 unk50;
 };
-
-struct hkArray_hknpCollisionResult
-{
-    hknpCollisionResult* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern Object hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
-
-void hkArray_hknpCollisionResult_hkContainerHeapAllocator_pushBack(hkArray_hknpCollisionResult* array, const hknpCollisionResult* e)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x60);
-
-    hknpCollisionResult* slot = array->m_data + array->m_size;
-    if (slot != 0)
-        *slot = *e;
-
-    array->m_size++;
-}
 }   // namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_pushBack
+template void hkArray<ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_pushBack::hknpCollisionResult, hkContainerHeapAllocator>::pushBack(const ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_pushBack::hknpCollisionResult&);

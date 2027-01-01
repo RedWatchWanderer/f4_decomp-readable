@@ -2009,87 +2009,24 @@ void hkArrayBase_clearAndDeallocate_hknpConstraintAtomSolverSetup(ValueBuffer* b
 
 // @f4 0x14177d940  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x14177d940)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-struct Elem {
+struct ExistingPairsSubTask {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_clearAndDeallocate
+// src: PC_PDB_2019 0x14005f6c0 (twin 0x14177d940)
+template void hkArrayBase<ns_hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_clearAndDeallocate::ExistingPairsSubTask>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14177d9a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpNarrowPhaseTask_NewPairSubTask_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x14177d9a0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-struct Elem {
+struct NewPairSubTask {
     uint64_t f[16];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hknpNarrowPhaseTask_NewPairSubTask_clearAndDeallocate
+// src: PC_PDB_2019 0x14005f6c0 (twin 0x14177d9a0)
+template void hkArrayBase<ns_hkArrayBase_hknpNarrowPhaseTask_NewPairSubTask_clearAndDeallocate::NewPairSubTask>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14177da00  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_clearAndDeallocate {
-// src: PC_PDB_2019 0x14177da00
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
 namespace hknpNarrowPhaseTask
 {
 	class ThreadOutput
@@ -2100,33 +2037,9 @@ namespace hknpNarrowPhaseTask
 		char m_pad[1808];
 	};
 }
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x14177da00
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-template class hkArrayBase<hknpNarrowPhaseTask::ThreadOutput>;
 }   // namespace ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_clearAndDeallocate
+// src: PC_PDB_2019 0x14177da00
+template void hkArrayBase<ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_clearAndDeallocate::hknpNarrowPhaseTask::ThreadOutput>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14177da90  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkTaskGraph_Dependency_expandOne {
@@ -2279,35 +2192,6 @@ void hkTaskGraph::addDependency(TaskId parentId, TaskId childId)
 
 // @f4 0x14177dca0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_clear {
-
-namespace hkArrayUtil
-{
-    template<typename T>
-    inline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    // src: PC_PDB_2019 0x14177dca0
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 namespace hknpNarrowPhaseTask { struct ThreadOutput
 {
     ~ThreadOutput();
@@ -2540,9 +2424,8 @@ namespace hknpNarrowPhaseTask { struct ThreadOutput
     uint64_t unk708;
 };
 }
-
-template void hkArrayBase<hknpNarrowPhaseTask::ThreadOutput>::clear();
 }   // namespace ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_clear
+template void hkArrayBase<ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_clear::hknpNarrowPhaseTask::ThreadOutput>::clear();
 
 // @f4 0x14177dd00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkBlockStreamBase_hknpMultithreadedSimulation {
@@ -2583,194 +2466,45 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkBlockStreamBase_hknpMultithreadedSimulation
 
 // @f4 0x14177dd60  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_clearAndDeallocate_hknpCsContactJacRange_hknpMultithreadedSimulation {
 // src: PC_PDB_2019 0x140060630 (twin 0x14177dd60)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f;
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hknpCsContactJacRange_hknpMultithreadedSimulation
+class hknpCsContactJacRange;
+template void hkArray<hknpCsContactJacRange const*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14177ddc0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ConstraintGroup {
-// src: PC_PDB_2019 0x1400653a0 (twin 0x14177ddc0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct ConstraintGroup {
     uint32_t f[3];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_ConstraintGroup
+// src: PC_PDB_2019 0x1400653a0 (twin 0x14177ddc0)
+template void hkArray<ns_hkArray_clearAndDeallocate_ConstraintGroup::ConstraintGroup, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14177de20  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerHeapAllocator {
-// src: PC_PDB_2019 0x140060630 (twin 0x14177de20)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct ConstraintState {
     uint64_t f;
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerHeapAllocator
+// src: PC_PDB_2019 0x140060630 (twin 0x14177de20)
+template void hkArray<ns_hkArray_clearAndDeallocate_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerHeapAllocator::ConstraintState, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14177de80  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ExistingPairsSubTask {
-// src: PC_PDB_2019 0x140060630 (twin 0x14177de80)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct ExistingPairsSubTask {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_ExistingPairsSubTask
+// src: PC_PDB_2019 0x140060630 (twin 0x14177de80)
+template void hkArray<ns_hkArray_clearAndDeallocate_ExistingPairsSubTask::ExistingPairsSubTask, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14177dee0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_NewPairSubTask {
-// src: PC_PDB_2019 0x140060630 (twin 0x14177dee0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct NewPairSubTask {
     uint64_t f[16];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_NewPairSubTask
+// src: PC_PDB_2019 0x140060630 (twin 0x14177dee0)
+template void hkArray<ns_hkArray_clearAndDeallocate_NewPairSubTask::NewPairSubTask, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14177df40  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ThreadOutput {

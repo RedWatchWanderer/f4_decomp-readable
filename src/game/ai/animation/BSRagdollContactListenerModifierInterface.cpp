@@ -4701,48 +4701,7 @@ void BSTBTreePolicy_ShiftRight_bhkPhysicsSystem(uint64_t* apNode, uint32_t auiSt
 }   // namespace ns_BSTBTreePolicy_ShiftRight_bhkPhysicsSystem
 
 // @f4 0x140fa0890  Havok/common/base/container/array/hkarray.inl:76
-namespace ns_hkArrayBase_unsigned_int_reserve {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-
-
-
-// Havok's untyped array growth.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // hkArrayUtil::_reserve  // src: modding community (Buffout 4 PDB)
-    static hkResult hkArrayUtil_reserve(hkMemoryAllocator& allocator, void* array, int requestedCapacity, int elementSize);
-    // hkArrayUtil::_reserveMore  // src: modding community (Buffout 4 PDB)
-    static void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    hkResult _reserve(hkMemoryAllocator& allocator, int n);
-    T& _expandOne(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Grows the block to room for at least n items (doubling).  src: modding community (Buffout 4 PDB)
-template <>
-hkResult hkArrayBase<uint32_t>::_reserve(hkMemoryAllocator& alloc, int n)
-{
-    int capacity = getCapacity();
-    if (capacity < n) {
-        int cap2 = capacity * 2;
-        int newCapacity = n < cap2 ? cap2 : n;
-        return hkArrayUtil::hkArrayUtil_reserve(alloc, this, newCapacity, sizeof(uint32_t));
-    }
-    return HK_SUCCESS;
-}
-}   // namespace ns_hkArrayBase_unsigned_int_reserve
+template hkResult hkArrayBase<unsigned int>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x140fa08f0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_unsigned_int_setSize_BSRagdollContactListenerModifierInterfac {
@@ -4871,30 +4830,7 @@ void hkString_memSet4(uint32_t* dst, uint32_t value, int32_t numWords)
 }
 
 // @f4 0x140fa0c10  Havok/common/base/container/array/hkarray.h:346
-namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_reserve {
-struct hkArray_unsigned_int {
-    char pad00[0xc];
-    uint32_t m_capacityAndFlags;   // 0x0c
-};
-
-extern char hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserve(uint32_t* result, void* info, hkArray_unsigned_int* self, int newCapacity, int mode);
-
-uint32_t* hkArray_unsigned_int_hkContainerHeapAllocator_reserve(hkArray_unsigned_int* self, uint32_t* result, int size)
-{
-    int capacity = self->m_capacityAndFlags & 0x3fffffff;
-    if (capacity < size)
-    {
-        int grown = capacity * 2;
-        if (size < grown)
-            size = grown;
-        hkArrayUtil_reserve(result, &hkContainerHeapAllocator_s_alloc, self, size, 4);
-        return result;
-    }
-    *result = 0;
-    return result;
-}
-}   // namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_reserve
+template hkResult hkArray<unsigned int, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x140fa0c70  Havok/common/base/container/bitfield/hkBitField.inl:596
 namespace ns_hkBitFieldBase_resize {
@@ -4991,51 +4927,7 @@ void hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator::resize(int
 }   // namespace ns_hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator_resize
 
 // @f4 0x140fa0d50  Havok/common/base/container/array/hkarray.h:348
-namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_setSize_BSRagdollContactListenerModifierInterfac {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator;
-
-
-
-// Havok's untyped array growth.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // hkArrayUtil::_reserve  // src: modding community (Buffout 4 PDB)
-    static hkResult hkArrayUtil_reserve(hkMemoryAllocator& allocator, void* array, int requestedCapacity, int elementSize);
-    // hkArrayUtil::_reserveMore  // src: modding community (Buffout 4 PDB)
-    static void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
-
-// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator Havok containers use)
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n);
-    hkResult reserveExactly(int n);
-    void setSize(int n);
-};
-
-// Sets the item count, growing the block when needed.  src: modding community (Buffout 4 PDB)
-template <>
-void hkArray<uint32_t, hkContainerHeapAllocator>::setSize(int size)
-{
-    int capacity = getCapacity();
-    if (capacity < size) {
-        int doubled = capacity * 2;
-        int newCapacity = size < doubled ? doubled : size;
-        hkArrayUtil::hkArrayUtil_reserve(hkContainerHeapAllocator::get(), this, newCapacity, sizeof(uint32_t));
-    }
-    m_size = size;
-}
-}   // namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_setSize_BSRagdollContactListenerModifierInterfac
+template void hkArray<unsigned int, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x140fa0f10  Havok/common/base/container/bitfield/hkBitField.inl:655
 namespace ns_hkBitFieldBase_trySetSize {

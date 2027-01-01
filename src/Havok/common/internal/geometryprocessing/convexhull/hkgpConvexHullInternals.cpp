@@ -1227,25 +1227,8 @@ void hkgpConvexHullImpl::removeTriangle(hkgpConvexHullImpl::Triangle * t)
 // @f4 0x141984230  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap {
 struct Vertex;
-struct hkArray_hkgpConvexHullImpl_Vertex { Vertex* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
-
-void hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap(hkArray_hkgpConvexHullImpl_Vertex* self,hkArray_hkgpConvexHullImpl_Vertex* a)
-{
-  uint32_t value1;
-  Vertex* value2;
-
-  value2 = self->m_data;
-  self->m_data = a->m_data;
-  a->m_data = value2;
-  value1 = self->m_size;
-  self->m_size = a->m_size;
-  a->m_size = value1;
-  value1 = self->m_capacityAndFlags;
-  self->m_capacityAndFlags = a->m_capacityAndFlags;
-  a->m_capacityAndFlags = value1;
-  return;
-}
 }   // namespace ns_hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap
+template void hkArray<ns_hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap::Vertex, hkContainerHeapAllocator>::swap(hkArray<ns_hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap::Vertex,hkContainerHeapAllocator>&);
 
 // @f4 0x141984260  Havok/common/internal/geometryprocessing/topology/hkgpTopology.inl:76
 namespace ns_hkgpTopology_Edge_unbind {

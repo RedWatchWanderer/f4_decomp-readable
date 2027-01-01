@@ -220,46 +220,11 @@ void hkArrayBase_hclStandardLinkConstraintSetMx_Batch_clearAndDeallocate(hkArray
 // @f4 0x141e02930  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclStandardLinkConstraintSetMx_Single_clearAndDeallocate {
 struct Single { void* agent; void* collidable; };
-struct hkMemoryAllocator {
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hclStandardLinkConstraintSetMx_Single {
-    Single* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hclStandardLinkConstraintSetMx_Single_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void hkArrayBase_hclStandardLinkConstraintSetMx_Single::hkArrayBase_hclStandardLinkConstraintSetMx_Single_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Single));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hclStandardLinkConstraintSetMx_Single_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hclStandardLinkConstraintSetMx_Single_clearAndDeallocate::Single>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141e029b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Batch {
-// Havok array clearAndDeallocate for 256-byte elements: empties the array, returns its buffer to the container heap
-// allocator unless the array does not own it, and leaves it empty and non-owning.
-
-class hkMemoryAllocator
-{
-public:
-	virtual ~hkMemoryAllocator();
-	virtual void* blockAlloc(int a_numBytes);
-	virtual void blockFree(void* a_ptr, int a_numBytes);
-	virtual void* bufAlloc(int& a_reqNumBytesInOut);
-	virtual void bufFree(void* a_ptr, int a_numBytes);
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
 struct Batch
 {
 	uint64_t unk00;  // 00
@@ -295,33 +260,8 @@ struct Batch
 	uint64_t unkF0;  // F0
 	uint64_t unkF8;  // F8
 };
-
-struct hkArray_hclStandardLinkConstraintSetMx_Batch
-{
-	enum
-	{
-		CAPACITY_MASK = 0x3FFFFFFF,
-		DONT_DEALLOCATE_FLAG = 0x80000000
-	};
-
-	void hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Batch();
-
-	Batch* m_data;  // 00
-	int32_t m_size;              // 08
-	int32_t m_capacityAndFlags;  // 0C
-};
-
-void hkArray_hclStandardLinkConstraintSetMx_Batch::hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Batch()
-{
-	m_size = 0;
-	if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
-		hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-		allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * (int)sizeof(Batch));
-	}
-	m_data = 0;
-	m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Batch
+template void hkArray<ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Batch::Batch, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141e02a10  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Single {

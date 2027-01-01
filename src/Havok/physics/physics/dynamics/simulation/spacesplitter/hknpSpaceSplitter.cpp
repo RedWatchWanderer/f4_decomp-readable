@@ -1306,50 +1306,7 @@ template class hkArrayBase<StandIn>;
 }   // namespace ns_hkArrayBase_hknpSpaceSplitter_Link_clearAndDeallocate
 
 // @f4 0x141778b20  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_unsigned_char_pushBack_hknpSpaceSplitter {
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // src: PC_PDB_2019 0x141778b20
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template void hkArrayBase<unsigned char>::_pushBack(hkMemoryAllocator& alloc, unsigned char const& t);
-}   // namespace ns_hkArrayBase_unsigned_char_pushBack_hknpSpaceSplitter
+template void hkArrayBase<unsigned char>::_pushBack(hkMemoryAllocator&, const unsigned char&);
 
 // @f4 0x141778b70  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpSpaceSplitter_Link_pushBack {
@@ -1550,82 +1507,7 @@ void hknpSingleCellSpaceSplitter::onShiftWorld(const hkVector4f& offset)
 }   // namespace ns_hknpSingleCellSpaceSplitter_onShiftWorld
 
 // @f4 0x141778db0  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_pushBack_hknpSpaceSplitter {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*);
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    // src: PC_PDB_2019 0x141778db0
-    void pushBack(const T& e)
-    {
-        this->_pushBack(Allocator::get(this), e);
-    }
-};
-
-template void hkArray<unsigned char, hkContainerHeapAllocator>::pushBack(unsigned char const& e);
-}   // namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_pushBack_hknpSpaceSplitter
+template void hkArray<unsigned char, hkContainerHeapAllocator>::pushBack(const unsigned char&);
 
 // @f4 0x141778e00  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hknpSpaceSplitter_Link_hkContainerHeapAllocator_pushBack {

@@ -126,7 +126,6 @@ void hclUpdateSomeVertexFramesOperator_operator_delete(void* p, hk_size_t nbytes
 
 // @f4 0x141e049e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hclUpdateSomeVertexFramesOperator {
-
 // src: RTTI (class key)
 class hclUpdateSomeVertexFramesOperator {
 public:
@@ -135,32 +134,8 @@ public:
         uint8_t data[0x6];  // src: reasoned (the size the code uses)
     };
 };
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void _clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Empties the array and frees its heap block (unless it does not own it).  src: modding community (Buffout 4 PDB)
-template <>
-void hkArrayBase<hclUpdateSomeVertexFramesOperator::Triangle>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if (m_capacityAndFlags >= 0) {
-        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclUpdateSomeVertexFramesOperator::Triangle)));
-    }
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hclUpdateSomeVertexFramesOperator
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hclUpdateSomeVertexFramesOperator::hclUpdateSomeVertexFramesOperator::Triangle>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141e04a40  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperator {

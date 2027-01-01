@@ -474,32 +474,8 @@ uint64_t * hkcdGsk_Vector4ShapeInterface_scalar_deleting_dtor(uint64_t *argument
 }   // namespace ns_hkcdGsk_Vector4ShapeInterface_scalar_deleting_dtor
 
 // @f4 0x141516550  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hkcdVertex_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141516550)
-
-
-struct Elem {
-    uint64_t f[2];
-};
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
-}   // namespace ns_hkArrayBase_hkcdVertex_clearAndDeallocate
+template void hkArrayBase<hkcdVertex>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1415170e0  Havok/geometry/internal/algorithms/gsk/hkcdGsk.cpp:58
 namespace ns_hkcdGsk_Vector4ShapeInterface_unpackCache {

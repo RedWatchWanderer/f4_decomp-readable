@@ -13109,25 +13109,13 @@ void** hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver(
 
 // @f4 0x1416d17d0  Havok/common/base/container/array/hkarray.inl:13
 namespace ns_hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver_2 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
 struct hknpCsContactJacRange
 {
     uint8_t unknown000[0x50];
 };
-
-struct hkArrayBasehknpCsContactJacRange
-{
-    hknpCsContactJacRange* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-hknpCsContactJacRange& hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver_2(hkArrayBasehknpCsContactJacRange* const object, int i)
-{
-    return object->m_data[i];
-}
 }   // namespace ns_hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver_2
+// src: PDB 1.10.155 (names and layouts of this function and its classes)
+template ns_hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver_2::hknpCsContactJacRange& hkArrayBase<ns_hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver_2::hknpCsContactJacRange>::operator[](int);
 
 // @f4 0x1416d17e0  Havok/common/base/types/hkBaseTypes.h:759
 namespace ns_hkEnum_operator_enum_hknpManifoldBase_ManifoldType {

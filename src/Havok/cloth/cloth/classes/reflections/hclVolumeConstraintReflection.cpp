@@ -202,58 +202,14 @@ void* DeletehclVolumeConstraint(void* object, uint32_t flags) {
 // @f4 0x141e04e50  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate {
 struct ApplyData { const char* name; int type; const char* valueClass; int flags; };
-struct hkMemoryAllocator {
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hclVolumeConstraint_ApplyData {
-    ApplyData* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void hkArrayBase_hclVolumeConstraint_ApplyData::hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(ApplyData));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate::ApplyData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141e04eb0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate {
 struct FrameData { const char* name; int type; const char* valueClass; int flags; };
-
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hclVolumeConstraint_FrameData
-{
-    FrameData* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_hclVolumeConstraint_FrameData::hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(FrameData));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate::FrameData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141e04f30  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ApplyData {

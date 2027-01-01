@@ -2965,17 +2965,6 @@ bool BSTArray<hkbVariableValue*, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewS
 
 // @f4 0x141db8bb0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_BonePenetration {
-// src: PC_PDB_2019 0x141db8bb0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
 namespace hkaNpRagdollPenetrationDetector
 {
 	class BonePenetration
@@ -2986,33 +2975,9 @@ namespace hkaNpRagdollPenetrationDetector
 		char m_pad[48];
 	};
 }
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x141db8bb0
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-template class hkArrayBase<hkaNpRagdollPenetrationDetector::BonePenetration>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_BonePenetration
+// src: PC_PDB_2019 0x141db8bb0
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_BonePenetration::hkaNpRagdollPenetrationDetector::BonePenetration>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141db8c40  bshavok/bhkRagdollPenetrationUtil.cpp:395
 namespace ns_hknpRagdollPenetrationHitCollector_addHit {
@@ -3138,35 +3103,6 @@ Cursor* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_begin(Contai
 
 // @f4 0x141db8d90  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_clear {
-
-namespace hkArrayUtil
-{
-    template<typename T>
-    inline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    // src: PC_PDB_2019 0x141db8d90
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 namespace hkaNpRagdollPenetrationDetector { struct BonePenetration
 {
     ~BonePenetration();
@@ -3179,9 +3115,8 @@ namespace hkaNpRagdollPenetrationDetector { struct BonePenetration
     uint64_t unk28;
 };
 }
-
-template void hkArrayBase<hkaNpRagdollPenetrationDetector::BonePenetration>::clear();
 }   // namespace ns_hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_clear
+template void hkArrayBase<ns_hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_clear::hkaNpRagdollPenetrationDetector::BonePenetration>::clear();
 
 // @f4 0x141db8df0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BonePenetration {

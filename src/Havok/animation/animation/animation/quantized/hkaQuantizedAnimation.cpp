@@ -916,22 +916,4 @@ void hkArray_hkQsTransformf_hkContainerTempAllocator_dtor(hkArray_hkQsTransformf
 }   // namespace ns_hkArray_hkQsTransformf_hkContainerTempAllocator_dtor
 
 // @f4 0x141fadbe0  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hkQsTransformf_hkContainerTempAllocator_clearAndDeallocate {
-extern "C" extern const void* hkContainerTempAllocator_s_alloc[];
-
-struct hkArray_hkQsTransformf_hkContainerTempAllocator {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-void hkArray_hkQsTransformf_hkContainerTempAllocator_clearAndDeallocate(hkArray_hkQsTransformf_hkContainerTempAllocator* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerTempAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 48);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
-}   // namespace ns_hkArray_hkQsTransformf_hkContainerTempAllocator_clearAndDeallocate
+template void hkArray<hkQsTransformf, hkContainerTempAllocator>::clearAndDeallocate();

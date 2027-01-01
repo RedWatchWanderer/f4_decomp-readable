@@ -1146,44 +1146,9 @@ HashSlot* hkArrayBase_hkbExpressionData_reserve(hkArrayBase_hkbExpressionData* t
 
 // @f4 0x141ed26e0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_setSize {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void _setSize(hkMemoryAllocator& alloc, int n);
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 class hkbEvaluateExpressionModifier { public: struct InternalExpressionData { uint8_t a, b; }; };
-typedef hkbEvaluateExpressionModifier::InternalExpressionData IED;
-
-// src: PC_PDB_2019 0x141ed26e0
-template <>
-void hkArrayBase<IED>::_setSize(hkMemoryAllocator& alloc, int n) {
-    const int cap = getCapacity();
-    if (cap < n) {
-        int cc = (n < 2 * cap) ? 2 * cap : n;
-        hkArrayUtil::_reserve(alloc, this, cc, sizeof(IED));
-    }
-    m_size = n;
-}
 }   // namespace ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_setSize
+template void hkArrayBase<ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_setSize::hkbEvaluateExpressionModifier::InternalExpressionData>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141ed2740  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkbExpressionData_copy {
@@ -1243,32 +1208,8 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 
 // @f4 0x141ed29d0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hkbEvaluateExpressionModifier {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
+struct InternalExpressionData {
     uint8_t unk00[2];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x141ed29d0
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
 }   // namespace ns_hkArray_setSize_hkbEvaluateExpressionModifier
+template void hkArray<ns_hkArray_setSize_hkbEvaluateExpressionModifier::InternalExpressionData, hkContainerHeapAllocator>::setSize(int);

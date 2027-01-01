@@ -369,43 +369,15 @@ void hknpEventMergeAndDispatcher_operator_delete(GameObject* object, uint64_t in
 
 // @f4 0x141774d40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hknpEventMergeAndDispatcher {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141774d40)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-struct Elem {
+struct TriggerEventWithCount {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hknpEventMergeAndDispatcher
+// src: PC_PDB_2019 0x14005f6c0 (twin 0x141774d40)
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hknpEventMergeAndDispatcher::TriggerEventWithCount>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141774da0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount_pushBack {
-struct IntArray;
-
 struct TriggerEventWithCount
 {
     uint32_t unk00;
@@ -417,70 +389,20 @@ struct TriggerEventWithCount
     uint32_t unk18;
     uint32_t m_count;
 };
-
-struct hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount
-{
-    TriggerEventWithCount* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
-
-void hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount_pushBack(hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount* array, void* alloc, const TriggerEventWithCount* t)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, (IntArray*)array, 0x20);
-
-    TriggerEventWithCount* slot = array->m_data + array->m_size;
-    if (slot != 0)
-        *slot = *t;
-
-    array->m_size++;
-}
 }   // namespace ns_hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount_pushBack
+template void hkArrayBase<ns_hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount_pushBack::TriggerEventWithCount>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount_pushBack::TriggerEventWithCount&);
 
 // @f4 0x141774e30  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpEventMergeAndDispatcher {
-// src: PC_PDB_2019 0x140060630 (twin 0x141774e30)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct TriggerEventWithCount {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpEventMergeAndDispatcher
+// src: PC_PDB_2019 0x140060630 (twin 0x141774e30)
+template void hkArray<ns_hkArray_clearAndDeallocate_hknpEventMergeAndDispatcher::TriggerEventWithCount, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141774eb0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hknpEventMergeAndDispatcher {
-struct IntArray;
-
 struct TriggerEventWithCount
 {
     uint32_t unk00;
@@ -492,26 +414,5 @@ struct TriggerEventWithCount
     uint32_t unk18;
     uint32_t m_count;
 };
-
-struct hkArray_hknpEventMergeAndDispatcher_TriggerEventWithCount
-{
-    TriggerEventWithCount* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
-
-void hkArray_pushBack_hknpEventMergeAndDispatcher(hkArray_hknpEventMergeAndDispatcher_TriggerEventWithCount* array, const TriggerEventWithCount* e)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (IntArray*)array, 0x20);
-
-    TriggerEventWithCount* slot = array->m_data + array->m_size;
-    if (slot != 0)
-        *slot = *e;
-
-    array->m_size++;
-}
 }   // namespace ns_hkArray_pushBack_hknpEventMergeAndDispatcher
+template void hkArray<ns_hkArray_pushBack_hknpEventMergeAndDispatcher::TriggerEventWithCount, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_hknpEventMergeAndDispatcher::TriggerEventWithCount&);

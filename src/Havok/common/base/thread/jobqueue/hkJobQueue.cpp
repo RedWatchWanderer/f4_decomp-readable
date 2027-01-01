@@ -1346,40 +1346,9 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 
 // @f4 0x1418f1400  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkJobQueue_CustomJobTypeSetup_expandOne {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    T& _expandOne(hkMemoryAllocator& alloc);
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 class hkJobQueue { public: struct CustomJobTypeSetup { int a, b, c; }; };
-
-// src: PC_PDB_2019 0x1418f1400
-template <>
-hkJobQueue::CustomJobTypeSetup& hkArrayBase<hkJobQueue::CustomJobTypeSetup>::_expandOne(hkMemoryAllocator& alloc) {
-    if (m_size == getCapacity())
-        hkArrayUtil::_reserveMore(alloc, this, sizeof(hkJobQueue::CustomJobTypeSetup));
-    return m_data[m_size++];
-}
 }   // namespace ns_hkArrayBase_hkJobQueue_CustomJobTypeSetup_expandOne
+template ns_hkArrayBase_hkJobQueue_CustomJobTypeSetup_expandOne::hkJobQueue::CustomJobTypeSetup& hkArrayBase<ns_hkArrayBase_hkJobQueue_CustomJobTypeSetup_expandOne::hkJobQueue::CustomJobTypeSetup>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1418f1460  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkJobQueue {
@@ -1656,32 +1625,14 @@ void hkQueue<hkJobQueue::JobQueueEntry>::enqueueInFront(const hkJobQueue::JobQue
 
 // @f4 0x1418f1ab0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_expandOne {
-// addr: 0x1414b88f0
-// src: reasoned
-
 struct CustomJobTypeSetup
 {
     float v[3];
 };
-
-struct hkArray_hkJobQueue_CustomJobTypeSetup
-{
-    CustomJobTypeSetup* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-extern uint8_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(uint8_t& alloc, void* array, int sizeElem);
-
-CustomJobTypeSetup* hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_expandOne(hkArray_hkJobQueue_CustomJobTypeSetup* array)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(CustomJobTypeSetup));
-    return &array->m_data[array->m_size++];
-}
 }   // namespace ns_hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_expandOne
+// addr: 0x1414b88f0
+// src: reasoned
+template ns_hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_expandOne::CustomJobTypeSetup& hkArray<ns_hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_expandOne::CustomJobTypeSetup, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x1418f1f00  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:941
 namespace ns_hkJobQueue_findNextJob {

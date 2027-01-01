@@ -404,16 +404,6 @@ hkArray<hkbExpressionData,hkContainerHeapAllocator>& hkArray_hkbExpressionData_h
 
 // @f4 0x141ed27c0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbExpressionData_copyFromArray {
-
-struct hkResult {
-    int32_t m_enum;
-    hkResult() {}
-};
-
-struct hkArrayUtil {
-    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
-};
-
 class hkStringPtr {
 public:
     const char* m_stringAndFlag;
@@ -422,47 +412,6 @@ public:
     ~hkStringPtr();
     hkStringPtr& operator=(const hkStringPtr& other);
 };
-
-namespace hkTrait {
-template <bool B>
-struct TraitBool {};
-}
-
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    __forceinline hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    static __forceinline void destruct(T* p, int32_t n)
-    {
-        for (int32_t i = n - 1; i >= 0; --i) {
-            p[i].~T();
-        }
-    }
-
-    static __forceinline void copy(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            dst[i] = src[i];
-        }
-    }
-
-    static __forceinline void construct(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            new (&dst[i]) T(src[i]);
-        }
-    }
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<false>);
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<true>);
-};
-
 struct hkbExpressionData {
     hkStringPtr m_expression;
     int32_t m_assignmentVariableIndex;
@@ -471,28 +420,5 @@ struct hkbExpressionData {
     uint8_t m_raisedEvent;
     uint8_t m_wasTrueInPreviousFrame;
 };
-
-// src: PC_PDB_2019 0x141ed27c0
-template <>
-hkArrayBase<hkbExpressionData>&
-hkArrayBase<hkbExpressionData>::copyFromArray(
-    hkMemoryAllocator& alloc,
-    const hkArrayBase<hkbExpressionData>& a,
-    hkTrait::TraitBool<false>)
-{
-    int32_t oldSize = m_size;
-    int32_t newSize = a.m_size;
-    int32_t common = (newSize > oldSize) ? oldSize : newSize;
-    int32_t cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int32_t cap2 = 2 * cap;
-        int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkbExpressionData));
-    }
-    destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, a.m_data, common);
-    construct(m_data + common, a.m_data + common, newSize - common);
-    m_size = newSize;
-    return *this;
-}
 }   // namespace ns_hkArrayBase_hkbExpressionData_copyFromArray
+template hkArrayBase<ns_hkArrayBase_hkbExpressionData_copyFromArray::hkbExpressionData>& hkArrayBase<ns_hkArrayBase_hkbExpressionData_copyFromArray::hkbExpressionData>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkbExpressionData_copyFromArray::hkbExpressionData>&, hkTrait::TraitBool<0>);

@@ -177004,7 +177004,7 @@
 },
 {
 "address":"0x140fa0890",
-"symbol":"?_reserve@?$hkArrayBase@I@ns_hkArrayBase_unsigned_int_reserve@@QEAA?AUhkResult@@AEAVhkMemoryAllocator@@H@Z",
+"symbol":"?_reserve@?$hkArrayBase@I@@QEAA?AUhkResult@@AEAVhkMemoryAllocator@@H@Z",
 "size":80
 },
 {
@@ -177024,7 +177024,7 @@
 },
 {
 "address":"0x140fa0c10",
-"symbol":"?hkArray_unsigned_int_hkContainerHeapAllocator_reserve@ns_hkArray_unsigned_int_hkContainerHeapAllocator_reserve@@YAPEAIPEAUhkArray_unsigned_int@1@PEAIH@Z",
+"symbol":"?reserve@?$hkArray@IUhkContainerHeapAllocator@@@@QEAA?AUhkResult@@H@Z",
 "size":84
 },
 {
@@ -177039,7 +177039,7 @@
 },
 {
 "address":"0x140fa0d50",
-"symbol":"?setSize@?$hkArray@IUhkContainerHeapAllocator@ns_hkArray_unsigned_int_hkContainerHeapAllocator_setSize_BSRagdollContactListenerModifierInterfac@@@ns_hkArray_unsigned_int_hkContainerHeapAllocator_setSize_BSRagdollContactListenerModifierInterfac@@QEAAXH@Z",
+"symbol":"?setSize@?$hkArray@IUhkContainerHeapAllocator@@@@QEAAXH@Z",
 "size":94
 },
 {
@@ -177500,6 +177500,7 @@
 "?UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld@ns_BSVisit_TraverseScenegraphNPCollision_lambda_b2dc7135@@YAXIPEAX_N@Z":"0x140f9c850",
 "?WorldFromModelFeedbackGainSC@ns_atexit_FootIKUtils_WorldFromModelFeedbackGainSC@@3DA":"0x145ad6b60",
 "?WorldFromModelFeedbackGainSC@ns_init_FootIKUtils_WorldFromModelFeedbackGainSC@@3VBSFixedString@1@A":"0x145ad6b60",
+"?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z":"0x1414d7140",
 "?acquireReadAccess@hknpThreadSafetyCheck@ns_SubscribeToBodyContact@@QEAAXXZ":"0x1414b2500",
 "?acquireReadAccess@hknpThreadSafetyCheck@ns_UnsubscribeFromBodyContact@@QEAAXXZ":"0x1414b2500",
 "?acquireReadAccess@hknpThreadSafetyCheck@ns_onManifoldEvent@@QEAAXXZ":"0x1414b2500",
@@ -177689,20 +177690,15 @@
 "?getEventSignal@hknpWorld@ns_UnsubscribeFromBodyContact@@QEAAAEAUhknpEventSignal@2@W4Enum@hknpEventType@2@UhknpBodyId@2@@Z":"0x1414c1bb0",
 "?getManifold@hknpManifoldProcessedEvent@ns_onManifoldEvent@@QEBAXAEBVhknpWorld@2@AEAUhkcdManifold4@2@@Z":"0x141739b30",
 "?hkArrayUtil_reserve@hkArrayUtil@ns_hkArrayBase_unsigned_int_reserve@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z":"0x1414d7140",
-"?hkArrayUtil_reserve@hkArrayUtil@ns_hkArrayBase_unsigned_int_reserve@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z":"0x1414d7140",
 "?hkArrayUtil_reserve@hkArrayUtil@ns_hkArray_unsigned_int_hkContainerHeapAllocator_setSize_BSRagdollContactListenerModifierInterfac@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z":"0x1414d7140",
-"?hkArrayUtil_reserve@hkArrayUtil@ns_hkArray_unsigned_int_hkContainerHeapAllocator_setSize_BSRagdollContactListenerModifierInterfac@@SA?AUhkResult@@AEAVhkMemoryAllocator@2@PEAXHH@Z":"0x1414d7140",
 "?hkArrayUtil_reserve@ns_hkArrayBase_unsigned_int_setSize_BSRagdollContactListenerModifierInterfac@@YA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z":"0x1414d7140",
 "?hkArrayUtil_reserve@ns_hkArrayBase_unsigned_int_setSize_BSRagdollContactListenerModifierInterfac@@YA?AVhkResult@1@AEAVhkMemoryAllocator@1@PEAXHH@Z":"0x1414d7140",
-"?hkArrayUtil_reserve@ns_hkArray_unsigned_int_hkContainerHeapAllocator_reserve@@YAXPEAIPEAXPEAUhkArray_unsigned_int@1@HH@Z":"0x1414d7140",
 "?hkArrayUtil_reserve@ns_hkBitFieldBase_trySetSize@@YA?AVhkResult@1@AEAVhkMemoryAllocator@1@PEAXHH@Z":"0x1414d7140",
 "?hkArrayUtil_reserve@ns_hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator_resize@@YA?AUhkResult@@AEAVhkMemoryAllocator@1@PEAXHH@Z":"0x1414d7140",
 "?hkArrayUtil_reserve@ns_hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator_resize@@YA?AVhkResult@1@AEAVhkMemoryAllocator@1@PEAXHH@Z":"0x1414d7140",
 "?hkBitFieldBase_setSizeAndFill@hkBitFieldBase@ns_hkBitFieldBase_trySetSize@@QEAAXHHH@Z":"0x140fa0db0",
 "?hkContainerHeapAllocator_s_alloc@ns_ContactListenerData_dtor@@3UHeap@1@A":"0x14382a4d0",
 "?hkContainerHeapAllocator_s_alloc@ns_hkArray_unsigned_int_hkContainerHeapAllocator_ctor@@3VAllocator@1@A":"0x14382a4d0",
-"?hkContainerHeapAllocator_s_alloc@ns_hkArray_unsigned_int_hkContainerHeapAllocator_reserve@@3DA":"0x14382a4d0",
-"?hkContainerHeapAllocator_s_alloc@ns_hkArray_unsigned_int_hkContainerHeapAllocator_setSize_BSRagdollContactListenerModifierInterfac@@3VhkMemoryAllocator@1@A":"0x14382a4d0",
 "?hkContainerHeapAllocator_s_alloc@ns_hkBitFieldBase_dtor_hkBitFieldStorage@@3VAllocator@1@A":"0x14382a4d0",
 "?hkContainerHeapAllocator_s_alloc@ns_hkBitFieldBase_dtor_hkBitFieldStorage@@3VhkMemoryAllocator@1@A":"0x14382a4d0",
 "?hkContainerHeapAllocator_s_alloc@ns_hkBitFieldBase_trySetSize@@3VhkMemoryAllocator@1@A":"0x14382a4d0",
@@ -177722,6 +177718,7 @@
 "?releaseReadAccess@hknpThreadSafetyCheck@ns_onManifoldEvent@@QEAAXXZ":"0x1414b2640",
 "?sDefaultExplosionFactory@ns_atexit_sDefaultExplosionFactory@@3VDefaultExplosionFactory@1@A":"0x1437b2bb8",
 "?sDefaultExplosionFactory@ns_init_sDefaultExplosionFactory@@3VIExplosionFactory@1@A":"0x1437b2bb8",
+"?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A":"0x14382a4d0",
 "?stbeamEnd@ns_atexit_BeamProjectile_FindBeamLength_stbeamEnd@@3DA":"0x145ad6c40",
 "?unsubscribeInternal@hkSignal@ns_UnsubscribeFromBodyContact@@QEAA?AVhkBool@@PEAXPEBXH@Z":"0x1416a52e0",
 "?vBS2HkScaleSC_ArrowProjectile@ns_init_bhkConvert_vBS2HkScaleSC_ArrowProjectile@@3MA":"0x145ad6bc0",

@@ -14300,62 +14300,14 @@ unsigned long bhkMultithreadedSystem::WaitJobsComplete() const
 // @f4 0x141d7ca90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate {
 struct ObjectInteraction { unsigned int values[12]; };
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hknpCharacterProxy_ObjectInteraction
-{
-    ObjectInteraction* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-
-// src: New Vegas Havok array release reference.
-void hkArrayBase_hknpCharacterProxy_ObjectInteraction::hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(ObjectInteraction));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate::ObjectInteraction>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141d7cae0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclFullClothJob_clearAndDeallocate {
 struct hclFullClothJob { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
-
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hclFullClothJob
-{
-    hclFullClothJob* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hclFullClothJob_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_hclFullClothJob::hkArrayBase_hclFullClothJob_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(hclFullClothJob));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hclFullClothJob_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hclFullClothJob_clearAndDeallocate::hclFullClothJob>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141d7cb40  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal1_hknpBodyQualityId_fire {

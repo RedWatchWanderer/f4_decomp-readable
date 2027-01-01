@@ -2361,51 +2361,6 @@ hkMonitorStreamAnalyzerPrintByTypeInfo::~hkMonitorStreamAnalyzerPrintByTypeInfo(
 
 // @f4 0x141aa7840  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkMonitorStreamFrameInfo_expandOne {
-typedef unsigned short hkUint16;
-
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    // Default-constructs n elements (the non-POD path).
-    template<typename T>
-    static void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T();
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // Appends one default-constructed element and returns it.
-    // src: PC_PDB_2019 0x141aa7840
-    T& _expandOne(hkMemoryAllocator& alloc)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::construct(m_data + m_size, 1);
-        return m_data[m_size++];
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
 struct hkMonitorStreamFrameInfo
 {
     enum AbsoluteTimeCounter
@@ -2427,6 +2382,5 @@ struct hkMonitorStreamFrameInfo
     int                 m_frameStreamStart;
     int                 m_frameStreamEnd;
 };
-
-template hkMonitorStreamFrameInfo& hkArrayBase<hkMonitorStreamFrameInfo>::_expandOne(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkMonitorStreamFrameInfo_expandOne
+template ns_hkArrayBase_hkMonitorStreamFrameInfo_expandOne::hkMonitorStreamFrameInfo& hkArrayBase<ns_hkArrayBase_hkMonitorStreamFrameInfo_expandOne::hkMonitorStreamFrameInfo>::_expandOne(hkMemoryAllocator&);

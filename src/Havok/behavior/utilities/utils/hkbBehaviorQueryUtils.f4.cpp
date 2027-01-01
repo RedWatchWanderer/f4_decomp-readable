@@ -1178,61 +1178,13 @@ template class hkLocalPointerMap<unsigned __int64, unsigned __int64, hkMapOperat
 
 // @f4 0x141a81650  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkbAssetBundleStringData_expandOne {
-typedef unsigned short hkUint16;
-
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    // Default-constructs n elements (the non-POD path).
-    template<typename T>
-    static void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T();
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // Appends one default-constructed element and returns it.
-    // src: PC_PDB_2019 0x141a81650
-    T& _expandOne(hkMemoryAllocator& alloc)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::construct(m_data + m_size, 1);
-        return m_data[m_size++];
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
-
 struct hkbAssetBundleStringData
 {
     hkStringPtr                                    m_bundleName;
     hkArray<hkStringPtr, hkContainerHeapAllocator> m_assetNames;
 };
-
-template hkbAssetBundleStringData& hkArrayBase<hkbAssetBundleStringData>::_expandOne(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkbAssetBundleStringData_expandOne
+template ns_hkArrayBase_hkbAssetBundleStringData_expandOne::hkbAssetBundleStringData& hkArrayBase<ns_hkArrayBase_hkbAssetBundleStringData_expandOne::hkbAssetBundleStringData>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141a819a0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbAssetBundleStringData_setSize {

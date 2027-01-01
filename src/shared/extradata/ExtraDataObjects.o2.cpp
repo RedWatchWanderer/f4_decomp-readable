@@ -5404,58 +5404,11 @@ void BSTArrayInternal_SwapItems_ExtraLinkedRef_LinkedRef_16_Swap(void* apItem1, 
 }   // namespace ns_BSTArrayInternal_SwapItems_ExtraLinkedRef_LinkedRef_16_Swap
 
 // @f4 0x1400ddd10  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hknpBodyId_clearAndDeallocate {
-
-
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void _clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Empties the array and frees its heap block (unless it does not own it).  src: modding community (Buffout 4 PDB)
-template <>
-void hkArrayBase<hknpBodyId>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if (m_capacityAndFlags >= 0) {
-        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hknpBodyId)));
-    }
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-}   // namespace ns_hkArrayBase_hknpBodyId_clearAndDeallocate
+template void hkArrayBase<hknpBodyId>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1400ddd70  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_hknpBodyId_pushBack {
-struct hkArrayBase_hknpBodyId { hknpBodyId* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
-
-extern "C" void hkArrayUtil_reserveMore(void* allocator, void* array, int32_t elementSize);
-
-// src: reasoned name
-void AppendHavokArrayDword(hkArrayBase_hknpBodyId* array, void* alloc, const uint32_t* t)
-{
-    hkArrayBase_hknpBodyId* storage = array;
-    int32_t& size = storage->m_size;
-    const int32_t capacity = storage->m_capacityAndFlags & 0x3fffffff;
-
-    if (size == capacity)
-        hkArrayUtil_reserveMore(alloc, array, sizeof(*t));
-
-    uint32_t* destination = reinterpret_cast<uint32_t*>(storage->m_data) + size;
-    if (destination)
-        *destination = *t;
-
-    ++size;
-}
-}   // namespace ns_hkArrayBase_hknpBodyId_pushBack
+template void hkArrayBase<hknpBodyId>::_pushBack(hkMemoryAllocator&, const hknpBodyId&);
 
 // @f4 0x1400de070  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_begin {
@@ -5533,26 +5486,7 @@ Cursor* BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_begin(Containe
 }   // namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x1400de170  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hknpBodyId_hkContainerHeapAllocator_clearAndDeallocate {
-struct hkArray_hknpBodyId {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hknpBodyId_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hknpBodyId* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 4);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
-}   // namespace ns_hkArray_hknpBodyId_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<hknpBodyId, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1400de610  Havok/physics/physics/dynamics/world/hknpWorld.inl:228
 namespace ns_hknpWorld_getMotion {
@@ -5607,28 +5541,7 @@ const hknpMotion& hknpWorld::hknpWorld_getMotion(hknpMotionId motionId) const
 }   // namespace ns_hknpWorld_getMotion
 
 // @f4 0x1400de700  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hknpBodyId_hkContainerHeapAllocator_pushBack {
-struct ArrayAllocator;
-extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkArray_hknpBodyId
-{
-    uint32_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(ArrayAllocator* allocator, hkArray_hknpBodyId* array, uint32_t elementSize);
-
-void hkArray_hknpBodyId_hkContainerHeapAllocator_pushBack(hkArray_hknpBodyId* array, const uint32_t& e)
-{
-    if (array->m_size == static_cast<int32_t>(array->m_capacityAndFlags & 0x3fffffffu))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, sizeof(e));
-
-    new (array->m_data + array->m_size) uint32_t(e);
-    ++array->m_size;
-}
-}   // namespace ns_hkArray_hknpBodyId_hkContainerHeapAllocator_pushBack
+template void hkArray<hknpBodyId, hkContainerHeapAllocator>::pushBack(const hknpBodyId&);
 
 // @f4 0x1429a6130  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExtraDataObjects {

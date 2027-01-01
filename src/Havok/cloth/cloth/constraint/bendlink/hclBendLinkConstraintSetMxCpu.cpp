@@ -312,23 +312,4 @@ void Array::hkArrayBase_hkMxVectorf_4_clearAndDeallocate(Allocator& allocator) {
 }
 
 // @f4 0x141f7afa0  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hkMxVectorf_4_hkContainerHeapAllocator_clearAndDeallocate {
-struct hkArray_hkMxVectorf_4 {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hkMxVectorf_4_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hkMxVectorf_4* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 64);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
-}   // namespace ns_hkArray_hkMxVectorf_4_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<hkMxVectorf<4>, hkContainerHeapAllocator>::clearAndDeallocate();

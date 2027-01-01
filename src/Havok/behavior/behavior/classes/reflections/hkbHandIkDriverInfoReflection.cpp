@@ -301,18 +301,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1419b5bf0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbHandIkDriverInfo_Hand_clearAndDeallocate {
-// src: PC_PDB_2019 0x1419b5bf0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-
 namespace hkbHandIkDriverInfo
 {
 	struct Hand
@@ -323,39 +311,12 @@ namespace hkbHandIkDriverInfo
 		~Hand() {}
 	};
 }
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x1419b5bf0
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-template class hkArrayBase<hkbHandIkDriverInfo::Hand>;
 }   // namespace ns_hkArrayBase_hkbHandIkDriverInfo_Hand_clearAndDeallocate
+// src: PC_PDB_2019 0x1419b5bf0
+template void hkArrayBase<ns_hkArrayBase_hkbHandIkDriverInfo_Hand_clearAndDeallocate::hkbHandIkDriverInfo::Hand>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419b5c80  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbHandIkDriverInfo_Hand_clear {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-
 namespace hkbHandIkDriverInfo
 {
     struct Hand
@@ -364,31 +325,12 @@ namespace hkbHandIkDriverInfo
         hkStringPtr m_localFrameName;
     };
 }
-
-template <class T>
-class hkArrayBase
-{
-public:
-    T* m_data;
-    int m_size;
-};
-
-void hkArrayBase_hkbHandIkDriverInfo_Hand_clear(hkArrayBase<hkbHandIkDriverInfo::Hand>* object)
-{
-    hkbHandIkDriverInfo::Hand* items = object->m_data;
-    for (int index = object->m_size - 1; index >= 0; --index)
-        items[index].m_localFrameName.~hkStringPtr();
-    object->m_size = 0;
-}
 }   // namespace ns_hkArrayBase_hkbHandIkDriverInfo_Hand_clear
+// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
+template void hkArrayBase<ns_hkArrayBase_hkbHandIkDriverInfo_Hand_clear::hkbHandIkDriverInfo::Hand>::clear();
 
 // @f4 0x1419b5ce0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbHandIkDriverInfo {
-
-extern void* hkContainerHeapAllocator_s_alloc[];
-
-
-
 namespace hkbHandIkDriverInfo
 {
     struct Hand
@@ -402,34 +344,8 @@ namespace hkbHandIkDriverInfo
         hkStringPtr m_boneName;
     };
 }
-
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    void clearAndDeallocate();
-};
-
-// src: PC_PDB_2019 0x1419b5ce0
-template <>
-void hkArray<hkbHandIkDriverInfo::Hand, hkContainerHeapAllocator>::clearAndDeallocate()
-{
-    hkbHandIkDriverInfo::Hand* data = m_data;
-    for (int i = m_size - 1; i >= 0; --i)
-    {
-        data[i].m_boneName.~hkStringPtr();
-    }
-    m_size = 0;
-    if (m_capacityAndFlags >= 0)
-    {
-        int cap = (m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(hkbHandIkDriverInfo::Hand));
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, cap);
-    }
-    m_data = 0;
-    m_capacityAndFlags = static_cast<int>(0x80000000);
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hkbHandIkDriverInfo
+template void hkArray<ns_hkArray_clearAndDeallocate_hkbHandIkDriverInfo::hkbHandIkDriverInfo::Hand, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142ae5620  Havok/behavior/behavior/classes/reflections/hkbHandIkDriverInfoReflection.cpp:370
 namespace ns_init_hkbHandIkDriverInfoClass {

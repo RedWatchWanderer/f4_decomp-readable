@@ -1299,53 +1299,7 @@ hkBool hkaPose::checkPoseTransformsValidity() const
 }   // namespace ns_hkaPose_checkPoseTransformsValidity
 
 // @f4 0x1418be120  Havok/common/base/container/array/hkarray.inl:65
-namespace ns_hkArrayBase_float_reserveExactly {
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
-// Common/Base/Container/Array/hkArrayUtil.h,
-// Common/Base/Types/hkBaseTypes.h
-// src: PC_PDB_2019 0x1418be120 (struct hkResult hkArrayBase<float>::_reserveExactly(class hkMemoryAllocator &,int)); 0x1414d7140 (hkArrayUtil::_reserve)
-
-
-
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) { m_enum = b; }
-
-    hkResultEnum m_enum;
-};
-
-struct hkArrayUtil
-{
-    static hkResult _reserve(hkMemoryAllocator& a, void* array, int reqElem, int sizeElem);
-};
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = int(0x3FFFFFFF) };
-
-    int getCapacity() const { return (m_capacityAndFlags & static_cast<int>(CAPACITY_MASK)); }
-    hkResult _reserveExactly(hkMemoryAllocator& alloc, int n);
-
-    uint8_t unknown000[0xc];
-    int m_capacityAndFlags;
-};
-
-template <typename T>
-hkResult hkArrayBase<T>::_reserveExactly(hkMemoryAllocator& alloc, int n)
-{
-    if (getCapacity() < n)
-    {
-        return hkArrayUtil::_reserve(alloc, this, n, sizeof(T));
-    }
-
-    return HK_SUCCESS;
-}
-
-template hkResult hkArrayBase<float>::_reserveExactly(hkMemoryAllocator& alloc, int n);
-}   // namespace ns_hkArrayBase_float_reserveExactly
+template hkResult hkArrayBase<float>::_reserveExactly(hkMemoryAllocator&, int);
 
 // @f4 0x1418be1c0  Havok/animation/animation/rig/hkaPose.inl:173
 extern void hkaPose_calculateBoneModelSpace(uint64_t, uint32_t);
@@ -1372,68 +1326,4 @@ void hkaPose_makeFirstChildrenModelSpace(int64_t *self,int boneIdx)
 }
 
 // @f4 0x1418be260  Havok/common/base/container/array/hkarray.h:347
-namespace ns_hkArray_float_hkContainerHeapAllocator_reserveExactly {
-// The static member hkContainerHeapAllocator::s_alloc, declared as a placeholder global because the checker binds only placeholders.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
-// Common/Base/Container/Array/hkArrayUtil.h,
-// Common/Base/Types/hkBaseTypes.h,
-// Common/Base/Container/hkContainerAllocators.h
-// src: PC_PDB_2019 0x1418be260 (struct hkResult hkArray<float,struct hkContainerHeapAllocator>::reserveExactly(int)); 0x1414d7140 (hkArrayUtil::_reserve)
-
-class hkMemoryAllocator;
-
-
-struct hkArrayUtil
-{
-    static hkResult _reserve(hkMemoryAllocator& a, void* array, int reqElem, int sizeElem);
-};
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = int(0x3FFFFFFF) };
-
-    int getCapacity() const { return (m_capacityAndFlags & static_cast<int>(CAPACITY_MASK)); }
-    hkResult _reserveExactly(hkMemoryAllocator& alloc, int n);
-
-    uint8_t unknown000[0xc];
-    int m_capacityAndFlags;
-};
-
-template <typename T>
-hkResult hkArrayBase<T>::_reserveExactly(hkMemoryAllocator& alloc, int n)
-{
-    if (getCapacity() < n)
-    {
-        return hkArrayUtil::_reserve(alloc, this, n, sizeof(T));
-    }
-
-    return HK_SUCCESS;
-}
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerHeapAllocator
-{
-    hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
-};
-
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    typedef Allocator AllocatorType;
-
-    hkResult reserveExactly(int size);
-};
-
-template <typename T, typename Allocator>
-hkResult hkArray<T, Allocator>::reserveExactly(int size)
-{
-    return hkArrayBase<T>::_reserveExactly(AllocatorType().get(this), size);
-}
-
-template hkResult hkArray<float, hkContainerHeapAllocator>::reserveExactly(int size);
-}   // namespace ns_hkArray_float_hkContainerHeapAllocator_reserveExactly
+template hkResult hkArray<float, hkContainerHeapAllocator>::reserveExactly(int);

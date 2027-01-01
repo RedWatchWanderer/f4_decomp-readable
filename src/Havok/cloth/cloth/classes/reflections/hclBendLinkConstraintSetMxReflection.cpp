@@ -238,7 +238,6 @@ void LargeElementArray::hkArrayBase_hclBendLinkConstraintSetMx_Batch_clearAndDea
 
 // @f4 0x141df4b80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclBendLinkConstraintSetMx_Single_clearAndDeallocate {
-
 // src: RTTI (class key)
 class hclBendLinkConstraintSetMx {
 public:
@@ -247,32 +246,8 @@ public:
         uint8_t data[0x1C];  // src: reasoned (the size the code uses)
     };
 };
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void _clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Empties the array and frees its heap block (unless it does not own it).  src: modding community (Buffout 4 PDB)
-template <>
-void hkArrayBase<hclBendLinkConstraintSetMx::Single>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if (m_capacityAndFlags >= 0) {
-        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclBendLinkConstraintSetMx::Single)));
-    }
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArrayBase_hclBendLinkConstraintSetMx_Single_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hclBendLinkConstraintSetMx_Single_clearAndDeallocate::hclBendLinkConstraintSetMx::Single>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141df4c00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Batch {

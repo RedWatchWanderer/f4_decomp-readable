@@ -974,13 +974,6 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 
 // @f4 0x1418e50b0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_expandOne {
-
-class hkArrayUtil
-{
-public:
-	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-
 namespace hkStackTracer
 {
 	namespace CallTree
@@ -991,31 +984,8 @@ namespace hkStackTracer
 		};
 	}
 }
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	T& _expandOne(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x1418e50b0
-template <typename T>
-T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
-{
-	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
-		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	T& ref = m_data[m_size];
-	++m_size;
-	return ref;
-}
-
-template class hkArrayBase<hkStackTracer::CallTree::Node>;
 }   // namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_expandOne
+template ns_hkArrayBase_hkStackTracer_CallTree_Node_expandOne::hkStackTracer::CallTree::Node& hkArrayBase<ns_hkArrayBase_hkStackTracer_CallTree_Node_expandOne::hkStackTracer::CallTree::Node>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1418e5100  Havok/common/base/container/array/hkarray.inl:400
 namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_insertAt {

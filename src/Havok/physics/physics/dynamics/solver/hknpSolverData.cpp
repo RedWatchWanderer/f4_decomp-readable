@@ -1869,17 +1869,6 @@ void* target(void* self, uint32_t flags) {
 
 // @f4 0x1418f6180  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpSolverData_ThreadData_clearAndDeallocate {
-// src: PC_PDB_2019 0x1418f6180
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
 namespace hknpSolverData
 {
 	class ThreadData
@@ -1890,33 +1879,9 @@ namespace hknpSolverData
 		char m_pad[1280];
 	};
 }
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x1418f6180
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-template class hkArrayBase<hknpSolverData::ThreadData>;
 }   // namespace ns_hkArrayBase_hknpSolverData_ThreadData_clearAndDeallocate
+// src: PC_PDB_2019 0x1418f6180
+template void hkArrayBase<ns_hkArrayBase_hknpSolverData_ThreadData_clearAndDeallocate::hknpSolverData::ThreadData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418f6210  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpCsAtomJacRange_clearAndDeallocate {
@@ -2364,35 +2329,6 @@ void hkArrayBase_hknpCsContactJacRange_setSize(hkArrayBase<hknpCsContactJacRange
 
 // @f4 0x1418f6720  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpSolverData_ThreadData_clear {
-
-namespace hkArrayUtil
-{
-    template<typename T>
-    inline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    // src: PC_PDB_2019 0x1418f6720
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 namespace hknpSolverData { struct ThreadData
 {
     ~ThreadData();
@@ -2559,9 +2495,8 @@ namespace hknpSolverData { struct ThreadData
     uint64_t unk4F8;
 };
 }
-
-template void hkArrayBase<hknpSolverData::ThreadData>::clear();
 }   // namespace ns_hkArrayBase_hknpSolverData_ThreadData_clear
+template void hkArrayBase<ns_hkArrayBase_hknpSolverData_ThreadData_clear::hknpSolverData::ThreadData>::clear();
 
 // @f4 0x1418f67a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpSolverData {

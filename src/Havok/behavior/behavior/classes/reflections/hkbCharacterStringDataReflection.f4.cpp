@@ -377,18 +377,6 @@ template void instantiateDestructor<hkbCharacterStringData>(hkbCharacterStringDa
 
 // @f4 0x1419b5000  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkbCharacterStringData {
-// src: PC_PDB_2019 0x1419b5000
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-
 namespace hkbCharacterStringData
 {
 	struct FileNameMeshNamePair
@@ -397,34 +385,9 @@ namespace hkbCharacterStringData
 		hkStringPtr m_value;
 	};
 }
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x1419b5000
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template class hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkbCharacterStringData
+// src: PC_PDB_2019 0x1419b5000
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hkbCharacterStringData::hkbCharacterStringData::FileNameMeshNamePair>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419b5090  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbAssetBundleStringData_clearAndDeallocate {
@@ -538,44 +501,14 @@ template void hkArrayBase<hkbAssetBundleStringData>::_clearAndDeallocate(hkMemor
 
 // @f4 0x1419b51a0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbCharacterStringData_FileNameMeshNamePair_clear {
-
-namespace hkArrayUtil
-{
-    template<typename T>
-    inline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    // src: PC_PDB_2019 0x1419b51a0
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 namespace hkbCharacterStringData { struct FileNameMeshNamePair
 {
     hkStringPtr m_string00;
     hkStringPtr m_string08;
 };
 }
-
-template void hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::clear();
 }   // namespace ns_hkArrayBase_hkbCharacterStringData_FileNameMeshNamePair_clear
+template void hkArrayBase<ns_hkArrayBase_hkbCharacterStringData_FileNameMeshNamePair_clear::hkbCharacterStringData::FileNameMeshNamePair>::clear();
 
 // @f4 0x1419b5200  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbAssetBundleStringData_clear {
@@ -689,20 +622,6 @@ template void hkArrayBase<hkbAssetBundleStringData>::clear();
 
 // @f4 0x1419b52e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbCharacterStringData {
-// src: PC_PDB_2019 0x1419b52e0
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
 namespace hkbCharacterStringData
 {
 	struct FileNameMeshNamePair
@@ -714,55 +633,9 @@ namespace hkbCharacterStringData
 		~FileNameMeshNamePair() {}
 	};
 }
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-	void clearAndDeallocate();
-};
-
-// src: PC_PDB_2019 0x1419b52e0
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-// src: PC_PDB_2019 0x1419b52e0
-template <typename T, typename A>
-void hkArray<T, A>::clearAndDeallocate()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template void hkArray<hkbCharacterStringData::FileNameMeshNamePair, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_hkbCharacterStringData
+// src: PC_PDB_2019 0x1419b52e0
+template void hkArray<ns_hkArray_clearAndDeallocate_hkbCharacterStringData::hkbCharacterStringData::FileNameMeshNamePair, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419b5370  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbAssetBundleStringData {

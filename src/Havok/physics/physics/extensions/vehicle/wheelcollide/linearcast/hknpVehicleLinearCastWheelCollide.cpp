@@ -1363,59 +1363,16 @@ LocalHashSlot* hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_reserve(
 
 // @f4 0x141f9d140  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_setSize {
-struct Elem {
+struct WheelState {
     uint8_t unk00[128];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141f9d140
-template <>
-void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = n;
-}
 }   // namespace ns_hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_setSize
+template void hkArrayBase<ns_hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_setSize::WheelState>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141f9d230  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hknpVehicleLinearCastWheelCollide {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
+struct WheelState {
     uint8_t unk00[128];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x141f9d230
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
 }   // namespace ns_hkArray_setSize_hknpVehicleLinearCastWheelCollide
+template void hkArray<ns_hkArray_setSize_hknpVehicleLinearCastWheelCollide::WheelState, hkContainerHeapAllocator>::setSize(int);

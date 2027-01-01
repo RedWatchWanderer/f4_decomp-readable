@@ -1137,75 +1137,10 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x1419174d0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_PtrPair {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-    void _setSize(hkMemoryAllocator& alloc, int n);
-    void _reserveImpl(hkMemoryAllocator& alloc, int n) {
-        const int cap = getCapacity();
-        if (cap < n) {
-            int cc = (n < 2 * cap) ? 2 * cap : n;
-            hkArrayUtil::_reserve(alloc, this, cc, sizeof(T));
-        }
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n) {
-        const int cap = this->getCapacity();
-        if (cap < n) {
-            int cc = (n < 2 * cap) ? 2 * cap : n;
-            return hkArrayUtil::_reserve(Allocator::get(), this, cc, sizeof(T));
-        }
-        return hkResult(0);
-    }
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-};
-
 struct hkAabb16 { uint16_t m_min[4]; uint16_t m_max[4]; };
 template <class A, class B, class C> class hknpHybridAabbTree { public: struct PtrPair { void* m_a; void* m_b; }; };
-typedef hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::PtrPair HPtrPair;
-
-// src: PC_PDB_2019 0x1419174d0
-template <>
-void hkArrayBase<HPtrPair>::_setSize(hkMemoryAllocator& alloc, int n) {
-    _reserveImpl(alloc, n);
-    m_size = n;
-}
 }   // namespace ns_hkArrayBase_setSize_PtrPair
+template void hkArrayBase<ns_hkArrayBase_setSize_PtrPair::hknpHybridAabbTree<unsigned int,unsigned int,ns_hkArrayBase_setSize_PtrPair::hkAabb16>::PtrPair>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141918500  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.cpp:351
 namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_clear {
@@ -1306,38 +1241,10 @@ template struct hkArray<Elem>;
 
 // @f4 0x141918670  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_LeafData {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-    virtual void* bufRealloc(void* pold, int oldNumBytes, int& reqNumBytesInOut);
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-
-
-template <typename T, typename Allocator>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    void clearAndDeallocate();
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 struct hkAabb16 {
     uint16_t m_min[4];
     uint16_t m_max[4];
 };
-
 template <typename K, typename V, typename A>
 class hknpHybridAabbTree {
 public:
@@ -1345,17 +1252,8 @@ public:
         uint8_t m_data[512];
     };
 };
-
-// src: PC_PDB_2019 0x141918670
-template <>
-void hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData, hkContainerHeapAllocator>::clearAndDeallocate() {
-    m_size = 0;
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData));
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_LeafData
+template void hkArray<ns_hkArray_clearAndDeallocate_LeafData::hknpHybridAabbTree<unsigned int,unsigned int,ns_hkArray_clearAndDeallocate_LeafData::hkAabb16>::LeafData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419186d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpHybridAabbTree {

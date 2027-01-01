@@ -1189,11 +1189,6 @@ int32_t BSClothExtraData_lambda_aad48b3b_operator_call(Ctx* ctx, void* pskeleton
 
 // @f4 0x141daaa60  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkRootLevelContainer_NamedVariant_pushBack {
-
-
-
-
-
 class hkRootLevelContainer
 {
 public:
@@ -1210,33 +1205,5 @@ public:
         hkRefVariant m_variant;
     };
 };
-
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & static_cast<int>(CAPACITY_MASK); }
-    void _pushBack(hkMemoryAllocator& alloc, const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x141daaa60
-template <>
-void hkArrayBase<hkRootLevelContainer::NamedVariant>::_pushBack(hkMemoryAllocator& alloc,
-                                                               const hkRootLevelContainer::NamedVariant& t)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil::_reserveMore(alloc, this, sizeof(hkRootLevelContainer::NamedVariant));
-    new (&m_data[m_size]) hkRootLevelContainer::NamedVariant(t);
-    m_size++;
-}
 }   // namespace ns_hkArrayBase_hkRootLevelContainer_NamedVariant_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkRootLevelContainer_NamedVariant_pushBack::hkRootLevelContainer::NamedVariant>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkRootLevelContainer_NamedVariant_pushBack::hkRootLevelContainer::NamedVariant&);

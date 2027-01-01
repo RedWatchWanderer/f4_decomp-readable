@@ -163,56 +163,6 @@ template struct hkArray<Elem>;
 
 // @f4 0x141988da0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_clearAndDeallocate {
-// Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
-// to every operation that allocates or frees.
-
-
-namespace hkArrayUtil
-{
-// Destroys n elements, last first.
-template <class T>
-__forceinline void destruct(T* ptr, int numElements)
-{
-    for (int i = numElements - 1; i >= 0; --i)
-        ptr[i].~T();
-}
-}
-
-template <class T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class T>
-__forceinline void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc._bufFree<T>(m_data, getCapacity());
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-
 class hkaSkeletonMapperData
 {
 public:
@@ -235,18 +185,8 @@ public:
         void* unk68;
     };
 };
-
-// src: PC_PDB_2019 0x141988da0
-template <>
-void hkArrayBase<hkaSkeletonMapperData::ChainMapping>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc._bufFree<hkaSkeletonMapperData::ChainMapping>(m_data, getCapacity());
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_clearAndDeallocate::hkaSkeletonMapperData::ChainMapping>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141988e00  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkaSkeletonMapperData {
@@ -278,38 +218,12 @@ void hkArrayBase_clearAndDeallocate_hkaSkeletonMapperData(ValueBuffer* buffer, h
 
 // @f4 0x141988e60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141988e60)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-struct Elem {
+struct SimpleMapping {
     uint64_t f[8];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_clearAndDeallocate
+// src: PC_PDB_2019 0x14005f6c0 (twin 0x141988e60)
+template void hkArrayBase<ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_clearAndDeallocate::SimpleMapping>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141988ef0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ChainMapping {
@@ -351,76 +265,18 @@ void hkArray_clearAndDeallocate_hkaSkeletonMapperData(hkArray_hkaSkeletonMapperD
 
 // @f4 0x141988f50  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_PartitionMappingRange {
-// src: PC_PDB_2019 0x140060630 (twin 0x141988f50)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct PartitionMappingRange {
     uint64_t f;
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_PartitionMappingRange
+// src: PC_PDB_2019 0x140060630 (twin 0x141988f50)
+template void hkArray<ns_hkArray_clearAndDeallocate_PartitionMappingRange::PartitionMappingRange, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141988fb0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_SimpleMapping {
-// src: PC_PDB_2019 0x140060630 (twin 0x141988fb0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct SimpleMapping {
     uint64_t f[8];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_SimpleMapping
+// src: PC_PDB_2019 0x140060630 (twin 0x141988fb0)
+template void hkArray<ns_hkArray_clearAndDeallocate_SimpleMapping::SimpleMapping, hkContainerHeapAllocator>::clearAndDeallocate();

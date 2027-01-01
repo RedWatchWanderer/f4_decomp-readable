@@ -2217,36 +2217,6 @@ void hkFreeListArray_clear_hkTaskQueue(hkFreeListArray* container)
 
 // @f4 0x141764040  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_GraphInfo {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
-template <typename T, typename Allocator>
-class hkArray {
-public:
-    void clearAndDeallocate();
-    void clear() {
-        T* p = m_data;
-        for (int i = m_size - 1; i >= 0; --i)
-            p[i].~T();
-        m_size = 0;
-    }
-    void releaseMemory() {
-        if ((m_capacityAndFlags & 0x80000000) == 0)
-            Allocator::get().bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 struct hkTaskQueue { struct GraphInfo {
         uint64_t unk00;
         uint64_t unk08;
@@ -2261,14 +2231,8 @@ struct hkTaskQueue { struct GraphInfo {
         uint64_t unk50;
     }; };
 template <typename T> struct hkFreeListArrayElement { T m_element; };
-
-// src: PC_PDB_2019 0x141764040
-template <>
-void hkArray<hkFreeListArrayElement<hkTaskQueue::GraphInfo>, hkContainerHeapAllocator>::clearAndDeallocate() {
-    clear();
-    releaseMemory();
-}
 }   // namespace ns_hkArray_clearAndDeallocate_GraphInfo
+template void hkArray<ns_hkArray_clearAndDeallocate_GraphInfo::hkFreeListArrayElement<ns_hkArray_clearAndDeallocate_GraphInfo::hkTaskQueue::GraphInfo>, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417640a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_TaskIdDiscriminant {

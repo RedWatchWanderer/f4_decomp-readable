@@ -325,10 +325,6 @@ void* hkcdPlanarSolid_NodeStorage_scalar_deleting_dtor(NodeStorage* apArg1, int 
 
 // @f4 0x141de9e60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdPlanarSolid_Node_clearAndDeallocate {
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
-// Common/Base/Memory/Allocator/hkMemoryAllocator.h
-// src: PC_PDB_2019 0x141de9e60 (void hkArrayBase<struct hkcdPlanarSolid::Node>::_clearAndDeallocate(class hkMemoryAllocator &))
-
 class hkcdPlanarSolid
 {
 public:
@@ -337,56 +333,11 @@ public:
         uint8_t unknown000[0x1c];
     };
 };
-
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = int(0x3FFFFFFF), DONT_DEALLOCATE_FLAG = int(0x80000000) };
-
-    int getCapacity() const { return (m_capacityAndFlags & static_cast<int>(CAPACITY_MASK)); }
-    void clear() { m_size = 0; }
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-    {
-        const int SIZE_ELEM = sizeof(T);
-        int numBytes = getCapacity() * SIZE_ELEM;
-        void* dataPtr = m_data;
-        alloc.bufFree(dataPtr, numBytes);
-    }
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-
-template void hkArrayBase<hkcdPlanarSolid::Node>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkcdPlanarSolid_Node_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkcdPlanarSolid_Node_clearAndDeallocate::hkcdPlanarSolid::Node>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141de9ed0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x141de9ed0
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
 namespace hkcdPlanarSolid
 {
 	struct Node
@@ -394,34 +345,9 @@ namespace hkcdPlanarSolid
 		char m_pad[28];
 	};
 }
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void clearAndDeallocate();
-};
-
-// src: PC_PDB_2019 0x141de9ed0
-template <typename T, typename A>
-void hkArray<T, A>::clearAndDeallocate()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template void hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_clearAndDeallocate
+// src: PC_PDB_2019 0x141de9ed0
+template void hkArray<ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_clearAndDeallocate::hkcdPlanarSolid::Node, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b01a90  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:216
 extern unsigned char hkcdPlanarSolidEnums[];

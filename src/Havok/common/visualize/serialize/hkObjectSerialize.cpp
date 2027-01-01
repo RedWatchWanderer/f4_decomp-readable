@@ -161,13 +161,6 @@ void hkArrayBase_hkObjectSerialize_LocalFixup_clearAndDeallocate(ValueBuffer* bu
 
 // @f4 0x141a9cbc0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_expandOne {
-
-class hkArrayUtil
-{
-public:
-	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-
 namespace hkObjectSerialize
 {
 	struct GlobalFixup
@@ -175,31 +168,8 @@ namespace hkObjectSerialize
 		char m_pad[24];
 	};
 }
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	T& _expandOne(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x141a9cbc0
-template <typename T>
-T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
-{
-	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
-		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	T& ref = m_data[m_size];
-	++m_size;
-	return ref;
-}
-
-template class hkArrayBase<hkObjectSerialize::GlobalFixup>;
 }   // namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_expandOne
+template ns_hkArrayBase_hkObjectSerialize_GlobalFixup_expandOne::hkObjectSerialize::GlobalFixup& hkArrayBase<ns_hkArrayBase_hkObjectSerialize_GlobalFixup_expandOne::hkObjectSerialize::GlobalFixup>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141a9cc10  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_reserve {
@@ -270,107 +240,28 @@ hkResult* hkArrayBase_hkObjectSerialize_LocalFixup_reserve(hkArrayBase_hkObjectS
 
 // @f4 0x141a9ccb0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_setSize {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
+struct GlobalFixup {
     uint8_t unk00[24];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141a9ccb0
-template <>
-void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = n;
-}
 }   // namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_setSize
+template void hkArrayBase<ns_hkArrayBase_hkObjectSerialize_GlobalFixup_setSize::GlobalFixup>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141a9cd10  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkObjectSerialize_LocalFixup_setSize {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
+struct LocalFixup {
     uint8_t unk00[8];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141a9cd10
-template <>
-void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = n;
-}
 }   // namespace ns_hkArrayBase_hkObjectSerialize_LocalFixup_setSize
+template void hkArrayBase<ns_hkArrayBase_hkObjectSerialize_LocalFixup_setSize::LocalFixup>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141a9cd80  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_LocalFixup {
-// src: PC_PDB_2019 0x140060630 (twin 0x141a9cd80)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct LocalFixup {
     uint64_t f;
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_LocalFixup
+// src: PC_PDB_2019 0x140060630 (twin 0x141a9cd80)
+template void hkArray<ns_hkArray_clearAndDeallocate_LocalFixup::LocalFixup, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141a9cde0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_expandOne {
@@ -384,34 +275,8 @@ public:
         unsigned __int64 toClassID;
     };
 };
-
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    Element& expandOne();
-};
-
-// src: PC_PDB_2019 0x141a9cde0
-template <>
-hkObjectSerialize::GlobalFixup& hkArray<hkObjectSerialize::GlobalFixup, hkContainerHeapAllocator>::expandOne()
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkObjectSerialize::GlobalFixup));
-    return m_data[m_size++];
-}
 }   // namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_expandOne
+template ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_expandOne::hkObjectSerialize::GlobalFixup& hkArray<ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_expandOne::hkObjectSerialize::GlobalFixup, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141a9ce50  Havok/common/base/container/pointermap/hkpointermap.h:179
 namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_hasKey {
@@ -440,104 +305,24 @@ void* hkPointerMap_void_hkClass_hkContainerHeapAllocator_hasKey(hkPointerMap_voi
 
 // @f4 0x141a9ce80  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_reserve {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
+struct GlobalFixup {
     uint8_t unk00[24];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n);
-};
-
-// src: PC_PDB_2019 0x141a9ce80
-template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_reserve
+template hkResult hkArray<ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_reserve::GlobalFixup, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x141a9cee0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
+struct GlobalFixup {
     uint8_t unk00[24];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x141a9cee0
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
 }   // namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_setSize::GlobalFixup, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x141a9cf40  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkObjectSerialize_LocalFixup_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
+struct LocalFixup {
     uint8_t unk00[8];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x141a9cf40
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
 }   // namespace ns_hkArray_hkObjectSerialize_LocalFixup_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hkObjectSerialize_LocalFixup_hkContainerHeapAllocator_setSize::LocalFixup, hkContainerHeapAllocator>::setSize(int);

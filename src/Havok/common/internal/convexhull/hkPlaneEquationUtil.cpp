@@ -470,38 +470,12 @@ template struct hkArray<Elem>;
 
 // @f4 0x141893450  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141893450)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-struct Elem {
+struct IntersectionPoint {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_clearAndDeallocate
+// src: PC_PDB_2019 0x14005f6c0 (twin 0x141893450)
+template void hkArrayBase<ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_clearAndDeallocate::IntersectionPoint>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418934b0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_clearAndDeallocate {
@@ -533,77 +507,27 @@ void hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_clearAndDeallocate(Val
 
 // @f4 0x141893510  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack {
-// addr: 0x1418a6030
-// src: reasoned from the exported symbol name and instruction flow
-
-
-struct hkArrayUtilBase {};
-
 struct IntersectionPoint
 {
     __m128 unk00;
     __m128 unk10;
 };
-
-struct hkArrayBase_hkPlaneEquationUtil_IntersectionPoint
-{
-    IntersectionPoint* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack(hkArrayBase_hkPlaneEquationUtil_IntersectionPoint* array, hkMemoryAllocator& alloc, const IntersectionPoint* t)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(alloc, array, 0x20);
-
-    IntersectionPoint* slot = array->m_data + array->m_size;
-    if (slot != 0)
-    {
-        slot->unk00 = t->unk00;
-        slot->unk10 = t->unk10;
-    }
-
-    ++array->m_size;
-}
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack
+// addr: 0x1418a6030
+// src: reasoned from the exported symbol name and instruction flow
+template void hkArrayBase<ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack::IntersectionPoint>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack::IntersectionPoint&);
 
 // @f4 0x141893570  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack {
-// addr: 0x1418a6030
-// src: reasoned from the exported symbol name and instruction flow
-
-
-struct hkArrayUtilBase {};
-
 struct VisitedEdge
 {
     __m128 unk00;
     __m128 unk10;
 };
-
-struct hkArrayBase_hkPlaneEquationUtil_VisitedEdge
-{
-    VisitedEdge* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack(hkArrayBase_hkPlaneEquationUtil_VisitedEdge* array, hkMemoryAllocator& alloc, const VisitedEdge* t)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(alloc, array, 0x20);
-
-    VisitedEdge* slot = array->m_data + array->m_size;
-    if (slot != 0)
-    {
-        slot->unk00 = t->unk00;
-        slot->unk10 = t->unk10;
-    }
-
-    ++array->m_size;
-}
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack
+// addr: 0x1418a6030
+// src: reasoned from the exported symbol name and instruction flow
+template void hkArrayBase<ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack::VisitedEdge>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack::VisitedEdge&);
 
 // @f4 0x1418935d0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_pushBack {
@@ -629,79 +553,21 @@ void hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_pushBack(hkArrayBase_h
 
 // @f4 0x141893650  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_IntersectionPoint {
-// src: PC_PDB_2019 0x140060630 (twin 0x141893650)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct IntersectionPoint {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_IntersectionPoint
+// src: PC_PDB_2019 0x140060630 (twin 0x141893650)
+template void hkArray<ns_hkArray_clearAndDeallocate_IntersectionPoint::IntersectionPoint, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418936b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkpPlaneEqnIndexPair {
-// src: PC_PDB_2019 0x140060630 (twin 0x1418936b0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct hkpPlaneEqnIndexPair {
     uint64_t f;
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkpPlaneEqnIndexPair
+// src: PC_PDB_2019 0x140060630 (twin 0x1418936b0)
+template void hkArray<ns_hkArray_clearAndDeallocate_hkpPlaneEqnIndexPair::hkpPlaneEqnIndexPair, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141893750  Havok/common/base/container/array/hkarray.inl:236
 namespace ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_indexOf {
@@ -747,77 +613,23 @@ int hkArrayBase_hkPlaneEquationUtil_VisitedEdge_indexOf(const hkArrayBase* objec
 
 // @f4 0x141893810  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_IntersectionPoint {
-// addr: 0x1418a60a0
-// src: reasoned from Havok hkArray pushBack of a 32-byte element
-
 struct IntersectionPoint
 {
     __m128 unk00;
     __m128 unk10;
 };
-
-struct hkArray_hkPlaneEquationUtil_IntersectionPoint
-{
-    IntersectionPoint* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern uint8_t hkContainerHeapAllocator_s_alloc[];
-void hkArrayUtil_reserveMore(void*, void*, int);
-
-void hkArray_pushBack_IntersectionPoint(hkArray_hkPlaneEquationUtil_IntersectionPoint* array, const IntersectionPoint* e)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
-
-    IntersectionPoint* slot = array->m_data + array->m_size;
-    if (slot != 0)
-    {
-        slot->unk00 = e->unk00;
-        slot->unk10 = e->unk10;
-    }
-
-    ++array->m_size;
-}
 }   // namespace ns_hkArray_pushBack_IntersectionPoint
+template void hkArray<ns_hkArray_pushBack_IntersectionPoint::IntersectionPoint, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_IntersectionPoint::IntersectionPoint&);
 
 // @f4 0x141893870  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_VisitedEdge {
-// addr: 0x1418a60a0
-// src: reasoned from Havok hkArray pushBack of a 32-byte element
-
 struct VisitedEdge
 {
     __m128 unk00;
     __m128 unk10;
 };
-
-struct hkArray_hkPlaneEquationUtil_VisitedEdge
-{
-    VisitedEdge* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern uint8_t hkContainerHeapAllocator_s_alloc[];
-void hkArrayUtil_reserveMore(void*, void*, int);
-
-void hkArray_pushBack_VisitedEdge(hkArray_hkPlaneEquationUtil_VisitedEdge* array, const VisitedEdge* e)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
-
-    VisitedEdge* slot = array->m_data + array->m_size;
-    if (slot != 0)
-    {
-        slot->unk00 = e->unk00;
-        slot->unk10 = e->unk10;
-    }
-
-    ++array->m_size;
-}
 }   // namespace ns_hkArray_pushBack_VisitedEdge
+template void hkArray<ns_hkArray_pushBack_VisitedEdge::VisitedEdge, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_VisitedEdge::VisitedEdge&);
 
 // @f4 0x1418938d0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkpPlaneEqnIndexPair {

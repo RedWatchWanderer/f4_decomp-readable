@@ -20152,8 +20152,6 @@ void hkArrayBase_hkTaskGraph_Dependency_clear(hkArrayBase_hkTaskGraph_Dependency
 
 // @f4 0x1414d2a20  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkTaskGraph_TaskInfo_clear {
-
-
 namespace hkTaskGraph
 {
 	struct TaskInfo
@@ -20169,30 +20167,8 @@ namespace hkTaskGraph
 		}
 	};
 }
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void clear();
-};
-
-// src: PC_PDB_2019 0x1414d2a20
-template <typename T>
-void hkArrayBase<T>::clear()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-}
-
-template class hkArrayBase<hkTaskGraph::TaskInfo>;
 }   // namespace ns_hkArrayBase_hkTaskGraph_TaskInfo_clear
+template void hkArrayBase<ns_hkArrayBase_hkTaskGraph_TaskInfo_clear::hkTaskGraph::TaskInfo>::clear();
 
 // @f4 0x1414d2b60  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkBlockStreamBase_Block {
@@ -20388,125 +20364,23 @@ template void hkArray<Elem, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1414d2d50  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x0x
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
-
-class hkContainerTempAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-extern hkContainerTempAllocator hkContainerTempAllocator_s_alloc;
-
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
-
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
-};
-
-struct Elem
+struct hknpBodyId
 {
 	char m_pad[4];
 };
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void clearAndDeallocate();
-};
-
-template <typename T, typename A>
-void hkArray<T, A>::clearAndDeallocate()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerTempAllocator& alloc = hkContainerTempAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-template void hkArray<Elem, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_clearAndDeallocate
+// src: PC_PDB_2019 0x0x
+template void hkArray<ns_hkArray_hknpBodyId_hkContainerTempAllocator_clearAndDeallocate::hknpBodyId, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x1414d2db0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpBodyIdPair_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x1414d2db0
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-struct BodyIdPair
+struct hknpBodyIdPair
 {
 	char m_pad[8];
 };
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void clearAndDeallocate();
-};
-
-template <typename T, typename A>
-void hkArray<T, A>::clearAndDeallocate()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template void hkArray<BodyIdPair, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_hknpBodyIdPair_hkContainerHeapAllocator_clearAndDeallocate
+// src: PC_PDB_2019 0x1414d2db0
+template void hkArray<ns_hkArray_hknpBodyIdPair_hkContainerHeapAllocator_clearAndDeallocate::hknpBodyIdPair, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1414d2e10  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_LinkedRange {
@@ -21016,48 +20890,13 @@ void hknpSimulationThreadContext::endCommands(int gridEntryIndex) const
 
 // @f4 0x1414d33e0  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_hknpBodyIdPair_hkContainerHeapAllocator_expandBy {
-// hkArray<hknpBodyIdPair, hkContainerHeapAllocator>::expandBy
-// src: PDB 1.10.155 0x1414d33e0
-
 struct hknpBodyIdPair
 {
     uint32_t m_bodyA;
     uint32_t pad;
 };
-
-class hkMemoryAllocator;
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int numElements, int sizeElem);
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkArray
-{
-    hknpBodyIdPair* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-hknpBodyIdPair* hkArray_hknpBodyIdPair_hkContainerHeapAllocator_expandBy(hkArray* array, int n)
-{
-    int oldSize = array->m_size;
-    int newSize = oldSize + n;
-    if ((array->m_capacityAndFlags & 0x3FFFFFFF) < newSize)
-    {
-        int grown = (array->m_capacityAndFlags & 0x3FFFFFFF) * 2;
-        if (newSize < grown)
-            newSize = grown;
-        hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, array, newSize, sizeof(hknpBodyIdPair));
-    }
-    array->m_size += n;
-    return array->m_data + oldSize;
-}
 }   // namespace ns_hkArray_hknpBodyIdPair_hkContainerHeapAllocator_expandBy
+template ns_hkArray_hknpBodyIdPair_hkContainerHeapAllocator_expandBy::hknpBodyIdPair* hkArray<ns_hkArray_hknpBodyIdPair_hkContainerHeapAllocator_expandBy::hknpBodyIdPair, hkContainerHeapAllocator>::expandBy(int);
 
 // @f4 0x1414d3450  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkTaskGraph_TaskInfo_hkContainerHeapAllocator_expandOne {

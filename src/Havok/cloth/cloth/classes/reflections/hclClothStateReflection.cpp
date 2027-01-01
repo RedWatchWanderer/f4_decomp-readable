@@ -365,32 +365,8 @@ void* DeletehclClothState(void* object, uint32_t flags) {
 // @f4 0x141df9ee0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclClothState_BufferAccess_clearAndDeallocate {
 struct BufferAccess { void* agent; void* collidable; };
-
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hclClothState_BufferAccess
-{
-    BufferAccess* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hclClothState_BufferAccess_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_hclClothState_BufferAccess::hkArrayBase_hclClothState_BufferAccess_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(BufferAccess));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hclClothState_BufferAccess_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hclClothState_BufferAccess_clearAndDeallocate::BufferAccess>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141df9f40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclClothState_TransformSetAccess_clearAndDeallocate {
@@ -404,13 +380,15 @@ void hkArrayBase_hclClothState_TransformSetAccess::hkArrayBase_hclClothState_Tra
 
 // @f4 0x141dfa060  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hclClothState_TransformSetAccess_clear {
-struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;extern void* hclClothState_vftable[];extern void* hkBaseObject_vftable[];
+struct Heap;
+struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};
+struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};
+extern Heap hkContainerHeapAllocator_s_alloc;
 struct Element72{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void hclTransformSetUsage_TransformTracker_dtor();~Element72(){hclTransformSetUsage_TransformTracker_dtor();}};
 template<class T>struct Array{T* m_data;int m_size,m_capacityAndFlags;void Clear(){T* start=m_data;for(int i=m_size-1;i>=0;--i)start[i].~T();m_size=0;if(m_capacityAndFlags>=0)hkContainerHeapAllocator_s_alloc.Free(m_data,(m_capacityAndFlags&0x3fffffff)*sizeof(T));m_data=0;m_capacityAndFlags=0x80000000u;}};
 struct TransformSetAccess{void* p0;void* p8;Array<Element72> m_transformSetUsage_m_perComponentTransformTrackers;~TransformSetAccess(){m_transformSetUsage_m_perComponentTransformTrackers.Clear();}};
-struct hkArrayBase_hclClothState_TransformSetAccess{TransformSetAccess* m_data;int m_size,m_capacityAndFlags;void hkArrayBase_hclClothState_TransformSetAccess_clear();};
-void hkArrayBase_hclClothState_TransformSetAccess::hkArrayBase_hclClothState_TransformSetAccess_clear(){TransformSetAccess*start=m_data;for(int i=m_size-1;i>=0;--i)start[i].~TransformSetAccess();m_size=0;}
 }   // namespace ns_hkArrayBase_hclClothState_TransformSetAccess_clear
+template void hkArrayBase<ns_hkArrayBase_hclClothState_TransformSetAccess_clear::TransformSetAccess>::clear();
 
 // @f4 0x141dfa140  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BufferAccess {

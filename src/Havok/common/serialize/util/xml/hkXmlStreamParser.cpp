@@ -1275,13 +1275,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1419430e0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkXmlStreamParser_SubString_expandOne {
-
-class hkArrayUtil
-{
-public:
-	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-
 namespace hkXmlStreamParser
 {
 	struct SubString
@@ -1289,71 +1282,11 @@ namespace hkXmlStreamParser
 		char m_pad[8];
 	};
 }
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	T& _expandOne(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x1419430e0
-template <typename T>
-T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
-{
-	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
-		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	T& ref = m_data[m_size];
-	++m_size;
-	return ref;
-}
-
-template class hkArrayBase<hkXmlStreamParser::SubString>;
 }   // namespace ns_hkArrayBase_hkXmlStreamParser_SubString_expandOne
+template ns_hkArrayBase_hkXmlStreamParser_SubString_expandOne::hkXmlStreamParser::SubString& hkArrayBase<ns_hkArrayBase_hkXmlStreamParser_SubString_expandOne::hkXmlStreamParser::SubString>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141943140  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkXmlStreamParser_SubString_hkContainerHeapAllocator_expandOne {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    T& expandOne();
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-};
 class hkXmlStreamParser { public: struct SubString { int m_start; int m_end; }; };
-
-// src: PC_PDB_2019 0x141943140
-template <>
-hkXmlStreamParser::SubString& hkArray<hkXmlStreamParser::SubString, hkContainerHeapAllocator>::expandOne() {
-    if (this->m_size == this->getCapacity())
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator::get(), this, sizeof(hkXmlStreamParser::SubString));
-    return this->m_data[this->m_size++];
-}
 }   // namespace ns_hkArray_hkXmlStreamParser_SubString_hkContainerHeapAllocator_expandOne
+template ns_hkArray_hkXmlStreamParser_SubString_hkContainerHeapAllocator_expandOne::hkXmlStreamParser::SubString& hkArray<ns_hkArray_hkXmlStreamParser_SubString_hkContainerHeapAllocator_expandOne::hkXmlStreamParser::SubString, hkContainerHeapAllocator>::expandOne();

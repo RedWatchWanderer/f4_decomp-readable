@@ -1086,78 +1086,9 @@ void* hknpBodyCinfo::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x14005f7f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpBodyCinfo_clearAndDeallocate {
-typedef uint16_t hkUint16;
-typedef uint32_t hkUint32;
-
-
-
-
-
-namespace hkArrayUtil
-{
-    // (Havok declares this HK_FORCE_INLINE.)
-    template<typename T>
-    __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    // Destroys the elements and frees the buffer (unless it is not owned).
-    // src: PC_PDB_2019 0x14005f7f0
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
-
-
-
-
-
 class hkLocalFrame : public hkReferencedObject
 {
 };
-
-
-
-
-
 struct hknpBodyCinfo
 {
     const hknpShape*       m_shape;
@@ -1175,84 +1106,14 @@ struct hknpBodyCinfo
     unsigned char          m_spuFlags;
     hkRefPtr<hkLocalFrame> m_localFrame;
 };
-
-template void hkArrayBase<hknpBodyCinfo>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hknpBodyCinfo_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hknpBodyCinfo_clearAndDeallocate::hknpBodyCinfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14005fe90  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpBodyCinfo_clear {
-typedef uint16_t hkUint16;
-typedef uint32_t hkUint32;
-
-
-
-
-
-namespace hkArrayUtil
-{
-    // (Havok declares this HK_FORCE_INLINE.)
-    template<typename T>
-    __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // Destroys the elements.
-    // src: PC_PDB_2019 0x14005fe90
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    // Destroys the elements and frees the buffer (unless it is not owned).
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
-
-
-
-
-
 class hkLocalFrame : public hkReferencedObject
 {
 };
-
-
-
-
-
 struct hknpBodyCinfo
 {
     const hknpShape*       m_shape;
@@ -1270,150 +1131,41 @@ struct hknpBodyCinfo
     unsigned char          m_spuFlags;
     hkRefPtr<hkLocalFrame> m_localFrame;
 };
-
-template void hkArrayBase<hknpBodyCinfo>::clear();
 }   // namespace ns_hkArrayBase_hknpBodyCinfo_clear
+template void hkArrayBase<ns_hkArrayBase_hknpBodyCinfo_clear::hknpBodyCinfo>::clear();
 
 // @f4 0x1400602c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x1400602c0
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-
-struct Elem
+struct hknpBodyCinfo
 {
 	char m_head[0x20];
 	hkStringPtr m_str;
 	char m_mid[0x30];
 	hkReferencedObject* m_ref;
 
-	~Elem()
+	~hknpBodyCinfo()
 	{
 		if (m_ref != 0)
 			m_ref->removeReference();
 		m_ref = 0;
 	}
 };
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-};
-
-// src: PC_PDB_2019 0x1400602c0
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_clearAndDeallocate
+// src: PC_PDB_2019 0x1400602c0
+template void hkArray<ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_clearAndDeallocate::hknpBodyCinfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1400606f0  Havok/common/base/container/array/hkarray.h:351
-namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_expandOne {
 // src: PC_PDB_2019 0x1400606f0
 // Grows a Havok array of physics materials by one default-constructed element
 // and returns a reference to the new element.
-
-class hkMemoryAllocator;
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int numElems);
-};
-
-// The container heap allocator instance the array template grows from.
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-
-
-
-struct hknpSurfaceVelocity;
-
-
-
-
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    T& expandOne();
-};
-
-template <>
-hknpMaterial& hkArray<hknpMaterial, hkContainerHeapAllocator>::expandOne()
-{
-    if (this->m_size == (this->m_capacityAndFlags & hkArrayBase<hknpMaterial>::CAPACITY_MASK))
-    {
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hknpMaterial));
-    }
-    new (&this->m_data[this->m_size]) hknpMaterial();
-    return this->m_data[this->m_size++];
-}
-}   // namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_expandOne
+template hknpMaterial& hkArray<hknpMaterial, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x140060b00  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_pushBack {
-// src: PC_PDB_2019 0x140060b00
-// Appends a body descriptor to a Havok array, growing the storage first when
-// the array is full, and copy-constructs the new element in place.
-
-class hkMemoryAllocator;
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int numElems);
-};
-
-// The container heap allocator instance the array template grows from.
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-
-
-
-
-
-
-
-
 struct hknpBodySpuFlags
 {
     unsigned char m_storage;
 };
-
-
-
 struct hknpBodyCinfo
 {
     const hknpShape* m_shape;             // 0
@@ -1433,24 +1185,8 @@ struct hknpBodyCinfo
 
     hknpBodyCinfo(const hknpBodyCinfo& other);
 };
-
-
-
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    void pushBack(const T& e);
-};
-
-template <>
-void hkArray<hknpBodyCinfo, hkContainerHeapAllocator>::pushBack(const hknpBodyCinfo& e)
-{
-    if (this->m_size == (this->m_capacityAndFlags & hkArrayBase<hknpBodyCinfo>::CAPACITY_MASK))
-    {
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hknpBodyCinfo));
-    }
-    new (&this->m_data[this->m_size]) hknpBodyCinfo(e);
-    this->m_size++;
-}
 }   // namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_pushBack
+// src: PC_PDB_2019 0x140060b00
+// Appends a body descriptor to a Havok array, growing the storage first when
+// the array is full, and copy-constructs the new element in place.
+template void hkArray<ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_pushBack::hknpBodyCinfo, hkContainerHeapAllocator>::pushBack(const ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_pushBack::hknpBodyCinfo&);

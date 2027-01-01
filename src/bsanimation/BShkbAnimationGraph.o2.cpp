@@ -3328,20 +3328,11 @@ uint64_t* hkArrayBase_hkbNodeInfo_ptr::hkArrayBase_hkbNodeInfo_operator_index(in
 // @f4 0x14163a3c0  Havok/common/base/container/array/hkarray.inl:13
 namespace ns_hkArrayBase_hkbFootIkDriverInfo_Leg_operator_index {
 // src: reasoned; an 80-byte element
-struct Element {
+struct Leg {
     char data[0x50];
 };
-
-struct hkArrayBase_hkbFootIkDriverInfo_Leg {
-    Element* m_data;  // 00
-};
-
-// src: reasoned; address of element i. Name unknown.
-Element* hkArrayBase_hkbFootIkDriverInfo_Leg_operator_index(const hkArrayBase_hkbFootIkDriverInfo_Leg* array, int i)
-{
-    return &array->m_data[i];
-}
 }   // namespace ns_hkArrayBase_hkbFootIkDriverInfo_Leg_operator_index
+template ns_hkArrayBase_hkbFootIkDriverInfo_Leg_operator_index::Leg& hkArrayBase<ns_hkArrayBase_hkbFootIkDriverInfo_Leg_operator_index::Leg>::operator[](int);
 
 // @f4 0x14163a3d0  Havok/common/base/container/array/hkarray.inl:20
 namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_operator_index {
@@ -3374,20 +3365,7 @@ Entry* hkArrayBase_hkaSkeletonMapperData_SimpleMapping::hkArrayBase_hkaSkeletonM
 }   // namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_operator_index
 
 // @f4 0x14163a3e0  Havok/common/base/container/array/hkarray.inl:13
-namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_operator_index {
-struct hkArrayBase_hkRefPtr_hkReferencedObject
-{
-    uint64_t* hkArrayBase_hkRefPtr_hkReferencedObject_operator_index(int32_t index) const;
-
-    uint64_t* m_data; // 0x00
-};
-
-// The address of the item at the index.
-uint64_t* hkArrayBase_hkRefPtr_hkReferencedObject::hkArrayBase_hkRefPtr_hkReferencedObject_operator_index(int32_t i) const
-{
-    return &m_data[i];
-}
-}   // namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_operator_index
+template hkRefPtr<hkReferencedObject const>& hkArrayBase<hkRefPtr<hkReferencedObject const> >::operator[](int);
 
 // @f4 0x14163a3f0  Havok/common/base/container/array/hkarray.inl:20
 namespace ns_hkArrayBase_hkQsTransformf_operator_index {
@@ -3426,27 +3404,13 @@ uint64_t* hkArrayBase_hkStringPtr::hkArrayBase_hkStringPtr_operator_index(int32_
 // @f4 0x14163a410  Havok/common/base/container/array/hkarray.inl:13
 namespace ns_hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph {
 // One 0x10-byte item of the run below (its contents are not known here).
-struct Item
+struct hkaBone
 {
 	void* m_name;
 	void* unk08;
 };
-
-// A run of 0x10-byte items that starts at the pointer at +0x0, indexed by a signed item number.
-struct hkArrayBase_hkaBone
-{
-	Item* m_data;  // 00
-
-	Item* hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph(int a_index);
-	const Item* hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph_2(int a_index) const;
-};
-
-// Address of item a_index.
-Item* hkArrayBase_hkaBone::hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph(int i)
-{
-	return &m_data[i];
-}
 }   // namespace ns_hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph
+template ns_hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph::hkaBone& hkArrayBase<ns_hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph::hkaBone>::operator[](int);
 
 // @f4 0x14163a420  Havok/common/base/container/array/hkarray.inl:20
 namespace ns_hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph_2 {
@@ -3474,20 +3438,7 @@ const Item* hkArrayBase_hkaBone::hkArrayBase_hkaBone_operator_index_BShkbAnimati
 }   // namespace ns_hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph_2
 
 // @f4 0x14163a430  Havok/common/base/container/array/hkarray.inl:13
-namespace ns_hkArrayBase_hkbVariableValue_operator_index_BShkbAnimationGraph {
-struct hkArrayBase_hkbVariableValue
-{
-    uint32_t* hkArrayBase_hkbVariableValue_operator_index_BShkbAnimationGraph(int32_t index) const;
-
-    uint32_t* m_data; // 0x00
-};
-
-// The address of the item at the index.
-uint32_t* hkArrayBase_hkbVariableValue::hkArrayBase_hkbVariableValue_operator_index_BShkbAnimationGraph(int32_t i) const
-{
-    return &m_data[i];
-}
-}   // namespace ns_hkArrayBase_hkbVariableValue_operator_index_BShkbAnimationGraph
+template hkbVariableValue& hkArrayBase<hkbVariableValue>::operator[](int);
 
 // @f4 0x14163a440  Havok/common/base/container/array/hkarray.inl:20
 namespace ns_hkArrayBase_hkbVariableValue_operator_index_BShkbAnimationGraph_2 {

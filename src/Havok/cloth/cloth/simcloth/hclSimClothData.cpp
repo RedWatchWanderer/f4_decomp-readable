@@ -367,18 +367,8 @@ void* hclSimClothInstance_operator_new(hk_size_t nbytes)
 namespace ns_hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 struct CollidablePinchingData { int a,m_pinchDetectionRadius; };
-struct Allocator;
-extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct hkArrayBase_hclSimClothData_CollidablePinchingData {
- CollidablePinchingData* m_data; int m_size; int m_capacityAndFlags;
- void hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack(Allocator& allocator, const CollidablePinchingData& value);
-};
-void hkArrayBase_hclSimClothData_CollidablePinchingData::hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack(Allocator& alloc, const CollidablePinchingData& t) {
- if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(CollidablePinchingData));
- new (m_data+m_size) CollidablePinchingData(t);
- ++m_size;
-}
 }   // namespace ns_hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack
+template void hkArrayBase<ns_hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack::CollidablePinchingData>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack::CollidablePinchingData&);
 
 // @f4 0x141ec2ee0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hclSimClothData_ParticleData_reserve {

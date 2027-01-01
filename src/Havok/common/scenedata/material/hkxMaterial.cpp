@@ -246,26 +246,6 @@ HashSlot* hkArrayBase_hkxMaterial_Property_reserve(hkArrayBase_hkxMaterial_Prope
 
 // @f4 0x141ab6890  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy {
-// src: placeholder name hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct Property { char bytes[8]; };
-struct hkArray_hkxMaterial_Property {
-    Property *m_data; int m_size; int m_capacityAndFlags;
-    Property *hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy(int n);
-};
-Property *hkArray_hkxMaterial_Property::hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy(int n)
-{
-    int oldSize = m_size;
-    int newSize = oldSize + n;
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int want = cap * 2;
-        hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newSize < want ? want : newSize, 8);
-    }
-    Property *p = m_data + oldSize;
-    m_size += n;
-    return p;
-}
 }   // namespace ns_hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy
+template ns_hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy::Property* hkArray<ns_hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy::Property, hkContainerHeapAllocator>::expandBy(int);

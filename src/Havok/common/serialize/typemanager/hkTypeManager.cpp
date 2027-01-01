@@ -1778,50 +1778,9 @@ void hkArrayBase_hkTypeManager_Type_clearAndDeallocate(ValueBuffer* buffer, hkMe
 
 // @f4 0x141937ae0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkTypeManager_Type_pushBack {
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
 namespace hkTypeManager { struct Type; }
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // src: PC_PDB_2019 0x141937ae0
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template void hkArrayBase<hkTypeManager::Type*>::_pushBack(hkMemoryAllocator& alloc, hkTypeManager::Type* const& t);
 }   // namespace ns_hkArrayBase_hkTypeManager_Type_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkTypeManager_Type_pushBack::hkTypeManager::Type*>::_pushBack(hkMemoryAllocator&, ns_hkArrayBase_hkTypeManager_Type_pushBack::hkTypeManager::Type* const&);
 
 // @f4 0x141937b90  Havok/common/base/container/stringmap/hkstoragestringmap.h:85
 namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_clear {

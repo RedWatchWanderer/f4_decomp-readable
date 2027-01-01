@@ -258,14 +258,6 @@ void hkbAttributeModifier_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x141ecc110  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkbAttributeModifier {
-
-class hkMemoryAllocator;
-
-struct hkArrayUtil
-{
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-};
-
 struct hkbAttributeModifier
 {
     struct Assignment
@@ -274,64 +266,8 @@ struct hkbAttributeModifier
         float m_attributeValue;
     };
 };
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    T* m_data;              // 0x00
-    int m_size;             // 0x08
-    int m_capacityAndFlags; // 0x0c
-};
-
-
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    hkArray& operator=(const hkArray& a);
-};
-
-// src: PC_PDB_2019 0x141ecc110
-template <>
-hkArray<hkbAttributeModifier::Assignment, hkContainerHeapAllocator>&
-hkArray<hkbAttributeModifier::Assignment, hkContainerHeapAllocator>::operator=(const hkArray& a)
-{
-    typedef hkbAttributeModifier::Assignment T;
-    const int n = a.m_size;
-    const int common = n > this->m_size ? this->m_size : n;
-    this->_reserve(hkContainerHeapAllocator_s_alloc, n);
-    const T* src = a.m_data;
-    T* dst = this->m_data;
-    for (int i = 0; i < common; ++i)
-        dst[i] = src[i];
-    const T* srcTail = a.m_data + common;
-    T* tail = this->m_data + common;
-    const int rest = n - common;
-    for (int i = 0; i < rest; ++i) {
-        T* p = &tail[i];
-        if (p)
-            *p = srcTail[i];
-    }
-    this->m_size = n;
-    return *this;
-}
 }   // namespace ns_hkArray_operator_assign_hkbAttributeModifier
+template hkArray<ns_hkArray_operator_assign_hkbAttributeModifier::hkbAttributeModifier::Assignment,hkContainerHeapAllocator>& hkArray<ns_hkArray_operator_assign_hkbAttributeModifier::hkbAttributeModifier::Assignment, hkContainerHeapAllocator>::operator=(const hkArray<ns_hkArray_operator_assign_hkbAttributeModifier::hkbAttributeModifier::Assignment,hkContainerHeapAllocator>&);
 
 // @f4 0x141ecc2a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbAttributeModifier_Assignment_clearAndDeallocate {
@@ -435,46 +371,5 @@ public:
         float m_attributeValue;
     };
 };
-template <typename T>
-class hkArrayBase {
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    int getSize() const { return m_size; }
-    void reserve(hkMemoryAllocator& alloc, int n) {
-        const int cap = getCapacity();
-        if (cap < n) {
-            const int cap2 = 2 * cap;
-            const int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-    hkArrayBase& copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& a);
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-namespace hkArrayUtilT {
-template <typename T>
-inline void copy(T* dst, const T* src, int n) {
-    for (int i = 0; i < n; ++i)
-        dst[i] = src[i];
-}
-template <typename T>
-inline void constructWithArray(T* dst, int n, const T* src) {
-    for (int i = 0; i < n; ++i)
-        new (dst + i) T(src[i]);
-}
-}
-
-// src: PC_PDB_2019 0x141ecc3f0
-template <>
-hkArrayBase<hkbAttributeModifier::Assignment>& hkArrayBase<hkbAttributeModifier::Assignment>::copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase<hkbAttributeModifier::Assignment>& a) {
-    const int newSize = a.getSize();
-    const int copiedSize = newSize > m_size ? m_size : newSize;
-    reserve(alloc, newSize);
-    hkArrayUtilT::copy(m_data, a.m_data, copiedSize);
-    hkArrayUtilT::constructWithArray(m_data + copiedSize, newSize - copiedSize, a.m_data + copiedSize);
-    m_size = newSize;
-    return *this;
-}
 }   // namespace ns_hkArrayBase_hkbAttributeModifier_Assignment_copyFromArray
+template hkArrayBase<ns_hkArrayBase_hkbAttributeModifier_Assignment_copyFromArray::hkbAttributeModifier::Assignment>& hkArrayBase<ns_hkArrayBase_hkbAttributeModifier_Assignment_copyFromArray::hkbAttributeModifier::Assignment>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkbAttributeModifier_Assignment_copyFromArray::hkbAttributeModifier::Assignment>&, hkTrait::TraitBool<0>);

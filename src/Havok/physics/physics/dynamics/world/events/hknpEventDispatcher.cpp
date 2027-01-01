@@ -2341,18 +2341,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141773e60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpEventDispatcher_Entry_clearAndDeallocate {
-// src: PC_PDB_2019 0x141773e60
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-
 namespace hknpEventDispatcher
 {
 	struct Entry
@@ -2364,94 +2352,12 @@ namespace hknpEventDispatcher
 		~Entry() { m_signal.destroy(); }
 	};
 }
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x141773e60
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template class hkArrayBase<hknpEventDispatcher::Entry>;
 }   // namespace ns_hkArrayBase_hknpEventDispatcher_Entry_clearAndDeallocate
+// src: PC_PDB_2019 0x141773e60
+template void hkArrayBase<ns_hkArrayBase_hknpEventDispatcher_Entry_clearAndDeallocate::hknpEventDispatcher::Entry>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141773ef0  Havok/common/base/container/array/hkarray.inl:351
-namespace ns_hkArrayBase_hknpEventDispatcher_Entry_expandBy {
-
-
-
-struct hknpEventSignal
-{
-    unsigned __int64 m_value;
-};
-
-namespace hknpEventDispatcher
-{
-    struct Entry
-    {
-        unsigned short m_nextEntry;
-        unsigned short m_eventType;
-        unsigned int m_reserved;
-        hknpEventSignal m_signal;
-    };
-}
-
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-public:
-    hknpEventDispatcher::Entry* _expandBy(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141773ef0
-template <>
-hknpEventDispatcher::Entry* hkArrayBase<hknpEventDispatcher::Entry>::_expandBy(hkMemoryAllocator& alloc, int n)
-{
-    typedef hknpEventDispatcher::Entry Entry;
-    int oldSize = m_size;
-    int capacity = m_capacityAndFlags & 0x3fffffff;
-    int newSize = oldSize + n;
-    if (capacity < newSize)
-    {
-        int doubled = capacity + capacity;
-        int reserveSize = (newSize < doubled) ? doubled : newSize;
-        hkArrayUtil::_reserve(alloc, this, reserveSize, sizeof(Entry));
-    }
-    Entry* e = m_data + m_size;
-    for (intptr_t i = 0; i < (intptr_t)n; ++i)
-    {
-        if (e)
-        {
-            e->m_signal.m_value = 0;
-        }
-        ++e;
-    }
-    m_size += n;
-    return m_data + oldSize;
-}
-}   // namespace ns_hkArrayBase_hknpEventDispatcher_Entry_expandBy
+template hknpEventDispatcher::Entry* hkArrayBase<hknpEventDispatcher::Entry>::_expandBy(hkMemoryAllocator&, int);
 
 // @f4 0x141773f80  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher {
@@ -2500,158 +2406,36 @@ void hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher(hkSignal
 }   // namespace ns_hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher
 
 // @f4 0x141774050  Havok/common/base/container/array/hkarray.inl:76
-namespace ns_hkArrayBase_hknpEventDispatcher_Entry_reserve {
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
-    uint8_t unk00[16];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    hkResult _reserve(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141774050
-template <>
-hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
-}   // namespace ns_hkArrayBase_hknpEventDispatcher_Entry_reserve
+template hkResult hkArrayBase<hknpEventDispatcher::Entry>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1417740e0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpEventDispatcher_Entry_clear {
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-
-
-namespace hkTrait
-{
-	template <int N>
-	struct TraitBool
-	{
-	};
-}
-
-class hkArrayUtil
-{
-public:
-	template <typename T>
-	static void destruct(T* p, int n, hkTrait::TraitBool<0> aTrait);
-};
-
-// src: PC_PDB_2019 0x0x
-template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
-{
-	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
-}
-
-struct Elem
+struct Entry
 {
 	char m_pad[8];
 	hkSignal m_signal;
 
-	~Elem()
+	~Entry()
 	{
 		m_signal.destroy();
 	}
 };
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void clear();
-};
-
-template <typename T>
-void hkArrayBase<T>::clear()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-}
-template class hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hknpEventDispatcher_Entry_clear
+template void hkArrayBase<ns_hkArrayBase_hknpEventDispatcher_Entry_clear::Entry>::clear();
 
 // @f4 0x141774140  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpEventDispatcher {
-// src: PC_PDB_2019 0x141774140
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-class Elem
+class Entry
 {
 public:
 	char m_head[8];
 	hkSignal m_member;
 
-	~Elem() { m_member.destroy(); }
+	~Entry() { m_member.destroy(); }
 };
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-};
-
-// src: PC_PDB_2019 0x141774140
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_clearAndDeallocate_hknpEventDispatcher
+// src: PC_PDB_2019 0x141774140
+template void hkArray<ns_hkArray_clearAndDeallocate_hknpEventDispatcher::Entry, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417741d0  Havok/physics/physics/dynamics/world/events/hknpEventDispatcher.inl:11
 namespace ns_hknpEventDispatcher_exec {
@@ -2761,69 +2545,7 @@ void hknpEventDispatcher::exec(const hkCommand& command) {
 }   // namespace ns_hknpEventDispatcher_exec
 
 // @f4 0x141774380  Havok/common/base/container/array/hkarray.h:352
-namespace ns_hkArray_hknpEventDispatcher_Entry_hkContainerHeapAllocator_expandBy {
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
-};
-
-struct hknpEventSignal
-{
-    unsigned __int64 m_value;
-};
-
-namespace hknpEventDispatcher
-{
-    struct Entry
-    {
-        unsigned short m_nextEntry;
-        unsigned short m_eventType;
-        unsigned int m_reserved;
-        hknpEventSignal m_signal;
-    };
-}
-
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    hknpEventDispatcher::Entry* expandBy(int n);
-};
-
-// src: PC_PDB_2019 0x141774380
-template <>
-hknpEventDispatcher::Entry* hkArray<hknpEventDispatcher::Entry, hkContainerHeapAllocator>::expandBy(int n)
-{
-    typedef hknpEventDispatcher::Entry Entry;
-    int oldSize = m_size;
-    int capacity = m_capacityAndFlags & 0x3fffffff;
-    int newSize = oldSize + n;
-    if (capacity < newSize)
-    {
-        int doubled = capacity + capacity;
-        int reserveSize = (newSize < doubled) ? doubled : newSize;
-        hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, reserveSize, sizeof(Entry));
-    }
-    Entry* e = m_data + m_size;
-    for (intptr_t i = 0; i < (intptr_t)n; ++i)
-    {
-        if (e)
-        {
-            e->m_signal.m_value = 0;
-        }
-        ++e;
-    }
-    m_size += n;
-    return m_data + oldSize;
-}
-}   // namespace ns_hkArray_hknpEventDispatcher_Entry_hkContainerHeapAllocator_expandBy
+template hknpEventDispatcher::Entry* hkArray<hknpEventDispatcher::Entry, hkContainerHeapAllocator>::expandBy(int);
 
 // @f4 0x141774420  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher_2 {
@@ -2962,37 +2684,4 @@ extern "C" void hknpEmptyEvent_printCommand()
 }
 
 // @f4 0x141774550  Havok/common/base/container/array/hkarray.h:346
-namespace ns_hkArray_hknpEventDispatcher_Entry_hkContainerHeapAllocator_reserve {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
-    uint8_t unk00[16];
-};
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n);
-};
-
-// src: PC_PDB_2019 0x141774550
-template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
-}   // namespace ns_hkArray_hknpEventDispatcher_Entry_hkContainerHeapAllocator_reserve
+template hkResult hkArray<hknpEventDispatcher::Entry, hkContainerHeapAllocator>::reserve(int);

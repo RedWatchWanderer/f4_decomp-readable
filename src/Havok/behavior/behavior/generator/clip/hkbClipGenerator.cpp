@@ -3966,8 +3966,6 @@ void hkArrayBase_hkbClipGenerator_Echo_clearAndDeallocate(PooledPairArray* array
 
 // @f4 0x1418b0000  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbClipTrigger_clearAndDeallocate {
-
-
 // class key unknown (no RTTI)
 class hkbClipTrigger {
 public:
@@ -3975,56 +3973,16 @@ public:
     hkRefPtr<hkReferencedObject> m_object;  // src: reasoned (the one member with a destructor)
     uint8_t pad18[0x8];  // src: reasoned (the loop step)
 };
-
-// Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
-namespace hkTrait {
-template <int VALUE>
-struct TraitBool {
-};
-}
-
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void clear();
-    void _clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Destroys every item and frees the heap block (unless the array does not own it).  src: modding community (Buffout 4 PDB)
-template <>
-void hkArrayBase<hkbClipTrigger>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    hkbClipTrigger* elements = m_data;
-    for (int i = m_size - 1; i >= 0; i--) {
-        elements[i].~hkbClipTrigger();
-    }
-    m_size = 0;
-    if (m_capacityAndFlags >= 0) {
-        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hkbClipTrigger)));
-    }
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArrayBase_hkbClipTrigger_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkbClipTrigger_clearAndDeallocate::hkbClipTrigger>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418b00e0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbClipTrigger_pushBack {
-extern "C" void hkArrayUtil_reserveMore(hkMemoryAllocator& alloc, void* array, int size);
-
 class hkbEventPayload : public hkReferencedObject
 {
 public:
     virtual ~hkbEventPayload();
 };
-
 struct hkbEventBase
 {
     int m_id;
@@ -4042,7 +4000,6 @@ struct hkbEventBase
         m_payload = newPayload;
     }
 };
-
 struct hkbEventProperty : public hkbEventBase
 {
     __forceinline __declspec(nothrow) hkbEventProperty(const hkbEventProperty& other)
@@ -4050,7 +4007,6 @@ struct hkbEventProperty : public hkbEventBase
     {
     }
 };
-
 struct hkbClipTrigger
 {
     float m_localTime;
@@ -4068,32 +4024,8 @@ struct hkbClipTrigger
     {
     }
 };
-
-class hkArrayBase_hkbClipTrigger
-{
-public:
-    void hkArrayBase_hkbClipTrigger_pushBack(hkMemoryAllocator& alloc, const hkbClipTrigger& t);
-
-private:
-    hkbClipTrigger* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayBase_hkbClipTrigger::hkArrayBase_hkbClipTrigger_pushBack(hkMemoryAllocator& alloc, const hkbClipTrigger& t)
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-    {
-        hkArrayUtil_reserveMore(alloc, this, sizeof(hkbClipTrigger));
-    }
-    hkbClipTrigger* const dst = m_data + m_size;
-    if (dst)
-    {
-        new (dst) hkbClipTrigger(t);
-    }
-    ++m_size;
-}
 }   // namespace ns_hkArrayBase_hkbClipTrigger_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkbClipTrigger_pushBack::hkbClipTrigger>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkbClipTrigger_pushBack::hkbClipTrigger&);
 
 // @f4 0x1418b01f0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbClipGenerator_Echo_reserve {
@@ -4190,8 +4122,6 @@ public:
         };
     };
 };
-
-
 // class key unknown (no RTTI)
 class hkbClipTrigger {
 public:
@@ -4199,40 +4129,8 @@ public:
     hkRefPtr<hkReferencedObject> m_object;  // src: reasoned (the one member with a destructor)
     uint8_t pad18[0x8];  // src: reasoned (the loop step)
 };
-
-// Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
-namespace hkTrait {
-template <int VALUE>
-struct TraitBool {
-};
-}
-
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void clear();
-    void _clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Destroys every item; keeps the block.  src: modding community (Buffout 4 PDB)
-template <>
-void hkArrayBase<hkbClipTrigger>::clear()
-{
-    hkbClipTrigger* elements = m_data;
-    for (int i = m_size - 1; i >= 0; i--) {
-        elements[i].~hkbClipTrigger();
-    }
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_hkbClipTrigger_clear
+template void hkArrayBase<ns_hkArrayBase_hkbClipTrigger_clear::hkbClipTrigger>::clear();
 
 // @f4 0x1418b04f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaAnimationSampleOnlyJob {

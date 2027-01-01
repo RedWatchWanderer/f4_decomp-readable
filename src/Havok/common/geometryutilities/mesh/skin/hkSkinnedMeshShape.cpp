@@ -1263,106 +1263,22 @@ void hkArrayBase_hkMeshShape_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAll
 
 // @f4 0x141f590b0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSection_clearAndDeallocate {
-// _clearAndDeallocate: empties an array of 16-byte entries that each hold a reference-counted object pointer, releasing each
-// reference from the last entry to the first, and gives the buffer back to the given allocator unless the array does
-// not own it.
-// Written after the Havok 2014.1.0 SDK headers (hkArrayBase, hkArrayUtil, hkRefPtr, hkReferencedObject,
-// hkMemoryAllocator), whose HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins of those classes until
-// include/ has them.
-
-
-
-// src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
-class hkClass;
-
-
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-            t[i].~T();
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = (int)0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-    {
-        int numBytes = getCapacity() * sizeof(T);
-        alloc.bufFree(m_data, numBytes);
-    }
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-
-struct Entry
+struct BoneSection
 {
     hkRefPtr<hkReferencedObject> object;
     uint8_t unknown008[0x8];
 };
-
-template void hkArrayBase<Entry>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSection_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkSkinnedMeshShape_BoneSection_clearAndDeallocate::BoneSection>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f59180  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141f59180)
-
-
-struct Elem {
+struct BoneSet {
     uint32_t f;
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_clearAndDeallocate
+// src: PC_PDB_2019 0x14005f6c0 (twin 0x141f59180)
+template void hkArrayBase<ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_clearAndDeallocate::BoneSet>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f591e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkSkinnedMeshShape_Part_clearAndDeallocate {
@@ -1449,66 +1365,8 @@ LocalHashSlot* hkArrayBase_hkMeshShape_reserve(LocalHashTable* table, LocalHashS
 }
 
 // @f4 0x141f593a0  Havok/common/base/container/array/hkarray.inl:310
-namespace ns_hkArrayBase_hkMeshShape_setSize {
 // src: PC_PDB_2019 0x141f593a0
-
-
-class hkMeshShape;
-
-class hkMemoryAllocator
-{
-public:
-	virtual ~hkMemoryAllocator();
-};
-
-struct hkResult
-{
-	enum Result
-	{
-		RESULT_OK = 0,
-		RESULT_FAILURE = 1
-	};
-
-	hkResult(Result r = RESULT_OK) : m_enum(r) {}
-	hkResult(const hkResult& other) : m_enum(other.m_enum) {}
-
-	Result m_enum;
-};
-
-class hkArrayUtil
-{
-public:
-	static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int n, int sizeElem);
-};
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	void _setSize(hkMemoryAllocator& alloc, int n);
-
-	int getAllocatedSize() const { return m_capacityAndFlags & 0x3fffffff; }
-
-private:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-};
-
-template <>
-void hkArrayBase<hkMeshShape const*>::_setSize(hkMemoryAllocator& alloc, int n)
-{
-	const int capacity = getAllocatedSize();
-	if (capacity < n)
-	{
-		int newCapacity = n;
-		if (newCapacity < capacity * 2)
-			newCapacity = capacity * 2;
-		hkArrayUtil::_reserve(alloc, this, newCapacity, sizeof(hkMeshShape const*));
-	}
-	m_size = n;
-}
-}   // namespace ns_hkArrayBase_hkMeshShape_setSize
+template void hkArrayBase<hkMeshShape const*>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141f59400  Havok/common/geometryutilities/mesh/skin/hkSkinnedMeshShape.h:140
 // Empty stub: returns immediately without touching any state.
@@ -1542,25 +1400,10 @@ void* hkArrayBase_hkSkinnedMeshShape_Part::hkArrayBase_hkSkinnedMeshShape_Part_b
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_Part_begin
 
 // @f4 0x141f59440  Havok/common/base/container/array/hkarray.inl:90
-namespace ns_hkArrayBase_hkMeshShape_clear {
-struct hkArrayBase_hkMeshShape_ptr;
-
-struct hkArrayBase_hkMeshShape_ptr
-{
-    uint8_t pad0[0x8];
-    int m_size; // +0x8
-};
-
-
-void hkArrayBase_hkMeshShape_clear(hkArrayBase_hkMeshShape_ptr* apArg1)
-{
-    apArg1->m_size = 0;
-}
-}   // namespace ns_hkArrayBase_hkMeshShape_clear
+template void hkArrayBase<hkMeshShape const*>::clear();
 
 // @f4 0x141f59450  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSection_clear {
-
 namespace hkSkinnedMeshShape
 {
 	struct BoneSection
@@ -1576,30 +1419,8 @@ namespace hkSkinnedMeshShape
 		}
 	};
 }
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void clear();
-};
-
-// src: PC_PDB_2019 0x141f59450
-template <typename T>
-void hkArrayBase<T>::clear()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-}
-
-template class hkArrayBase<hkSkinnedMeshShape::BoneSection>;
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSection_clear
+template void hkArrayBase<ns_hkArrayBase_hkSkinnedMeshShape_BoneSection_clear::hkSkinnedMeshShape::BoneSection>::clear();
 
 // @f4 0x141f59520  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkMeshShape_hkContainerHeapAllocator_clearAndDeallocate {
@@ -1618,62 +1439,21 @@ template struct hkArray<Elem>;
 
 // @f4 0x141f59580  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BoneSection {
-// src: PC_PDB_2019 0x141f59580
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-struct Elem
+struct BoneSection
 {
 	hkReferencedObject* m_ref;
 	char m_tail[8];
 
-	~Elem()
+	~BoneSection()
 	{
 		if (m_ref != 0)
 			m_ref->removeReference();
 		m_ref = 0;
 	}
 };
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-};
-
-// src: PC_PDB_2019 0x141f59580
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_clearAndDeallocate_BoneSection
+// src: PC_PDB_2019 0x141f59580
+template void hkArray<ns_hkArray_clearAndDeallocate_BoneSection::BoneSection, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f59650  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BoneSet {
@@ -1692,41 +1472,12 @@ template struct hkArray<Elem>;
 
 // @f4 0x141f596b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_Part {
-// src: PC_PDB_2019 0x1400653a0 (twin 0x141f596b0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct Part {
     uint64_t f[6];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_Part
+// src: PC_PDB_2019 0x1400653a0 (twin 0x141f596b0)
+template void hkArray<ns_hkArray_clearAndDeallocate_Part::Part, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f59770  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHeapAllocator_expandOne {
@@ -1852,16 +1603,6 @@ bool hkSkinnedMeshShape_Part_less(hkSkinnedMeshShape_Part* pA, Part* pB)
 
 // @f4 0x141f59860  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkSkinnedMeshShape_Part_hkContainerHeapAllocator_pushBack {
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
 class hkSkinnedMeshShape
 {
 public:
@@ -1870,27 +1611,8 @@ public:
         uint8_t m_data[0x30];
     };
 };
-
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    void pushBack(const Element& e);
-};
-
-// src: PC_PDB_2019 0x141f59860
-template <>
-void hkArray<hkSkinnedMeshShape::Part, hkContainerHeapAllocator>::pushBack(const hkSkinnedMeshShape::Part& e)
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-    {
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkSkinnedMeshShape::Part));
-    }
-    new (m_data + m_size) hkSkinnedMeshShape::Part(e);
-    ++m_size;
-}
 }   // namespace ns_hkArray_hkSkinnedMeshShape_Part_hkContainerHeapAllocator_pushBack
+template void hkArray<ns_hkArray_hkSkinnedMeshShape_Part_hkContainerHeapAllocator_pushBack::hkSkinnedMeshShape::Part, hkContainerHeapAllocator>::pushBack(const ns_hkArray_hkSkinnedMeshShape_Part_hkContainerHeapAllocator_pushBack::hkSkinnedMeshShape::Part&);
 
 // @f4 0x141f598d0  Havok/common/geometryutilities/mesh/skin/hkSkinnedMeshShape.h:124
 // Empty stub: returns immediately without touching any state.
@@ -1898,36 +1620,7 @@ void hkSkinnedMeshShape_setName() {
 }
 
 // @f4 0x141f598e0  Havok/common/base/container/array/hkarray.h:348
-namespace ns_hkArray_hkMeshShape_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
-    uint8_t unk00[8];
-};
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x141f598e0
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
-}   // namespace ns_hkArray_hkMeshShape_hkContainerHeapAllocator_setSize
+template void hkArray<hkMeshShape const*, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x141f59940  Havok/common/geometryutilities/mesh/skin/hkSkinnedMeshShape.h:146
 // Empty stub: returns immediately without touching any state.

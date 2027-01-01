@@ -852,93 +852,11 @@ void* hkbCustomTestGeneratorAnnotatedTypes::hkbCustomTestGeneratorAnnotatedTypes
 
 // @f4 0x141f50420  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copyFromArray {
-
-struct hkResult {
-    int32_t m_enum;
-    hkResult() {}
-};
-
-struct hkArrayUtil {
-    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
-};
-
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& other);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& other);
-};
-
-namespace hkTrait {
-template <bool B>
-struct TraitBool {};
-}
-
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    __forceinline hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    static __forceinline void destruct(T* p, int32_t n)
-    {
-        for (int32_t i = n - 1; i >= 0; --i) {
-            p[i].~T();
-        }
-    }
-
-    static __forceinline void copy(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            dst[i] = src[i];
-        }
-    }
-
-    static __forceinline void construct(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            new (&dst[i]) T(src[i]);
-        }
-    }
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<false>);
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<true>);
-};
-
 struct hkbCustomTestGeneratorNestedTypesBase {
     uint8_t unk08[0x2b8];
     hkbCustomTestGeneratorNestedTypesBase(const hkbCustomTestGeneratorNestedTypesBase& other);
     virtual ~hkbCustomTestGeneratorNestedTypesBase();
     hkbCustomTestGeneratorNestedTypesBase& operator=(const hkbCustomTestGeneratorNestedTypesBase& other);
 };
-
-// src: PC_PDB_2019 0x141f50420
-template <>
-hkArrayBase<hkbCustomTestGeneratorNestedTypesBase>&
-hkArrayBase<hkbCustomTestGeneratorNestedTypesBase>::copyFromArray(
-    hkMemoryAllocator& alloc,
-    const hkArrayBase<hkbCustomTestGeneratorNestedTypesBase>& a,
-    hkTrait::TraitBool<false>)
-{
-    int32_t oldSize = m_size;
-    int32_t newSize = a.m_size;
-    int32_t common = (newSize > oldSize) ? oldSize : newSize;
-    int32_t cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int32_t cap2 = 2 * cap;
-        int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkbCustomTestGeneratorNestedTypesBase));
-    }
-    destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, a.m_data, common);
-    construct(m_data + common, a.m_data + common, newSize - common);
-    m_size = newSize;
-    return *this;
-}
 }   // namespace ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copyFromArray
+template hkArrayBase<ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copyFromArray::hkbCustomTestGeneratorNestedTypesBase>& hkArrayBase<ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copyFromArray::hkbCustomTestGeneratorNestedTypesBase>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copyFromArray::hkbCustomTestGeneratorNestedTypesBase>&, hkTrait::TraitBool<0>);

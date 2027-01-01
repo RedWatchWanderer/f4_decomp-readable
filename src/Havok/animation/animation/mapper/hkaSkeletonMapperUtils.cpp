@@ -1487,39 +1487,7 @@ template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkaSkeletonMapperUtils_UserMapping_clearAndDeallocate
 
 // @f4 0x1419aa9f0  Havok/common/base/container/array/hkarray.inl:361
-namespace ns_hkArrayBase_Match_expandOne {
-
-class hkArrayUtil
-{
-public:
-	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	T& _expandOne(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x1419aa9f0
-template <typename T>
-T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
-{
-	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
-		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	T& ref = m_data[m_size];
-	++m_size;
-	return ref;
-}
-
-template class hkArrayBase<Match>;
-}   // namespace ns_hkArrayBase_Match_expandOne
+template Match& hkArrayBase<Match>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1419aaa40  Havok/common/base/container/array/hkarray.inl:436
 namespace ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_insertAt_hkaSkeletonMapperUtils {
@@ -2349,27 +2317,7 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_UserMapping
 
 // @f4 0x1419ab380  Havok/common/base/container/array/hkarray.h:351
-namespace ns_hkArray_Match_hkContainerHeapAllocator_expandOne {
-struct hkArray_Match {
-    uint64_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(void* lockBase, hkArray_Match* array, uint32_t itemSize);
-
-uint64_t* hkArray_Match_hkContainerHeapAllocator_expandOne(hkArray_Match* array)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
-
-    uint64_t* slot = &array->m_data[array->m_size];
-    array->m_size++;
-    return slot;
-}
-}   // namespace ns_hkArray_Match_hkContainerHeapAllocator_expandOne
+template Match& hkArray<Match, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x1419ab400  Havok/animation/animation/rig/hkaSkeleton.inl:100
 namespace ns_hkaSkeleton_getPartitionIndexForBone {

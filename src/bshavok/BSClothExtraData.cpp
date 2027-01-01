@@ -3527,13 +3527,6 @@ StreamCursor StreamReader::BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaSc
 
 // @f4 0x141daace0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkRootLevelContainer {
-extern uint8_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*, void*, int) throw();
-void hkStringPtr_ctor_2(void*, const void*) throw();
-
-
-
-
 struct NamedVariant {
     hkStringPtr m_name;
     hkStringPtr m_className;
@@ -3546,25 +3539,8 @@ struct NamedVariant {
     {
     }
 };
-
-class hkArray {
-public:
-    NamedVariant* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void pushBack(const NamedVariant& e);
-};
-
-void hkArray::pushBack(const NamedVariant& e)
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, this, 0x18);
-    }
-    new (&m_data[m_size]) NamedVariant(e);
-    m_size++;
-}
 }   // namespace ns_hkArray_pushBack_hkRootLevelContainer
+template void hkArray<ns_hkArray_pushBack_hkRootLevelContainer::NamedVariant, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_hkRootLevelContainer::NamedVariant&);
 
 // @f4 0x142af7ed0  bshavok/BSClothExtraData.cpp:32
 namespace ns_init_BSClothExtraData_ExtraDataStr {

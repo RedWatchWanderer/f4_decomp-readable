@@ -547,31 +547,12 @@ DefaultTreeStorage6* hkcdStaticTree_DefaultTreeStorage6_scalar_deleting_dtor(Def
 
 // @f4 0x141a60400  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdStaticTree_CodecRaw_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141a60400)
-
-
-struct Elem {
+struct CodecRaw {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkcdStaticTree_CodecRaw_clearAndDeallocate
+// src: PC_PDB_2019 0x14005f6c0 (twin 0x141a60400)
+template void hkArrayBase<ns_hkArrayBase_hkcdStaticTree_CodecRaw_clearAndDeallocate::CodecRaw>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141a60470  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_CodecRaw {

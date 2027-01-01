@@ -1198,37 +1198,4 @@ int32_t* hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_reserve(hkArray_hk
 }   // namespace ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_reserve
 
 // @f4 0x141dd9480  Havok/common/base/container/array/hkarray.h:348
-namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_setSize {
-struct hkArray_hknpMotionId
-{
-    int32_t* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    void hkArray_hknpMotionId_hkContainerHeapAllocator_setSize(int32_t newSize);
-};
-
-struct ArrayAllocator;
-extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-
-struct ReserveResult
-{
-    int32_t m_enum;
-};
-
-void hkArrayUtil_reserve(ReserveResult* result, ArrayAllocator* allocator, hkArray_hknpMotionId* array,
-                   int32_t capacity, int32_t elementSize);
-
-void hkArray_hknpMotionId::hkArray_hknpMotionId_hkContainerHeapAllocator_setSize(int32_t newSize)
-{
-    const int32_t capacity = m_capacityAndFlags & 0x3fffffff;
-    if (capacity < newSize)
-    {
-        ReserveResult result;
-        const int32_t doubled = capacity * 2;
-        const int32_t newCapacity = newSize < doubled ? doubled : newSize;
-        hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, this, newCapacity, sizeof(*m_data));
-    }
-    m_size = newSize;
-}
-}   // namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_setSize
+template void hkArray<hknpMotionId, hkContainerHeapAllocator>::setSize(int);

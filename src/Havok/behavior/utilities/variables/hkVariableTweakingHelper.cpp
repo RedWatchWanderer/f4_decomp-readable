@@ -1177,7 +1177,6 @@ hkArray<V4Info, hkContainerHeapAllocator>::~hkArray() {
 
 // @f4 0x141f56430  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_clearAndDeallocate {
-
 namespace hkVariableTweakingHelper
 {
 	struct BoolVariableInfo
@@ -1189,47 +1188,11 @@ namespace hkVariableTweakingHelper
 	void hknpShapeScalingUtil_ShapePair_dtor(void* apElement);
 
 }
-
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template class hkArrayBase<hkVariableTweakingHelper::BoolVariableInfo>;
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_clearAndDeallocate::hkVariableTweakingHelper::BoolVariableInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f564c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_clearAndDeallocate {
-
 namespace hkVariableTweakingHelper
 {
 	struct IntVariableInfo
@@ -1241,47 +1204,11 @@ namespace hkVariableTweakingHelper
 	void hknpShapeScalingUtil_ShapePair_dtor(void* apElement);
 
 }
-
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template class hkArrayBase<hkVariableTweakingHelper::IntVariableInfo>;
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_clearAndDeallocate::hkVariableTweakingHelper::IntVariableInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f56550  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_clearAndDeallocate {
-
 namespace hkVariableTweakingHelper
 {
 	struct RealVariableInfo
@@ -1293,93 +1220,20 @@ namespace hkVariableTweakingHelper
 	void hknpShapeScalingUtil_ShapePair_dtor(void* apElement);
 
 }
-
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template class hkArrayBase<hkVariableTweakingHelper::RealVariableInfo>;
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_clearAndDeallocate::hkVariableTweakingHelper::RealVariableInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f565e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkVariableTweakingHelper {
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-struct Elem
+struct Vector4VariableInfo
 {
 	hkStringPtr m_str;
 	char m_pad[0x18];
 
-	~Elem() {}
+	~Vector4VariableInfo() {}
 };
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-template class hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkVariableTweakingHelper
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hkVariableTweakingHelper::Vector4VariableInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f56670  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_pushBack {
@@ -1554,48 +1408,17 @@ void hkArrayBase_hkVariableTweakingHelper_Vector4VariableInfo_pushBack(hkArrayBa
 
 // @f4 0x141f56840  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_clear {
-
-namespace hkArrayUtil
-{
-    template<typename T>
-    inline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    // src: PC_PDB_2019 0x141f56840
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 namespace hkVariableTweakingHelper { struct BoolVariableInfo
 {
     hkStringPtr m_name;
     uint64_t unk08;
 };
 }
-
-template void hkArrayBase<hkVariableTweakingHelper::BoolVariableInfo>::clear();
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_clear
+template void hkArrayBase<ns_hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_clear::hkVariableTweakingHelper::BoolVariableInfo>::clear();
 
 // @f4 0x141f56890  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_clear {
-
 namespace hkVariableTweakingHelper
 {
 struct IntVariableInfo
@@ -1605,131 +1428,34 @@ struct IntVariableInfo
     int m_tweakOn;
 };
 }
-
-template <typename T>
-struct hkArrayBase
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clear();
-};
-
-void hkArrayBase<hkVariableTweakingHelper::IntVariableInfo>::clear()  // src: PC_PDB_2019 0x141f56890
-{
-    hkVariableTweakingHelper::IntVariableInfo* data = m_data;
-    for (int index = m_size - 1; index >= 0; --index)
-        data[index].m_name.~hkStringPtr();
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_clear
+template void hkArrayBase<ns_hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_clear::hkVariableTweakingHelper::IntVariableInfo>::clear();
 
 // @f4 0x141f568e0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_clear {
-
-namespace hkArrayUtil
-{
-    template<typename T>
-    inline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    // src: PC_PDB_2019 0x141f568e0
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 namespace hkVariableTweakingHelper { struct RealVariableInfo
 {
     hkStringPtr m_name;
     uint64_t unk08;
 };
 }
-
-template void hkArrayBase<hkVariableTweakingHelper::RealVariableInfo>::clear();
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_clear
+template void hkArrayBase<ns_hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_clear::hkVariableTweakingHelper::RealVariableInfo>::clear();
 
 // @f4 0x141f56930  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkVariableTweakingHelper_Vector4VariableInfo_clear {
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-
-
-namespace hkTrait
-{
-	template <int N>
-	struct TraitBool
-	{
-	};
-}
-
-class hkArrayUtil
-{
-public:
-	template <typename T>
-	static void destruct(T* p, int n, hkTrait::TraitBool<0> aTrait);
-};
-
-// src: PC_PDB_2019 0x0x
-template <typename T>
-void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
-{
-	for (int i = n - 1; i >= 0; --i)
-		p[i].~T();
-}
-
-struct Elem
+struct Vector4VariableInfo
 {
 	hkStringPtr m_str;
 	char m_pad[0x18];
 
-	~Elem() {}
+	~Vector4VariableInfo() {}
 };
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void clear();
-};
-
-template <typename T>
-void hkArrayBase<T>::clear()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-}
-template class hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_Vector4VariableInfo_clear
+template void hkArrayBase<ns_hkArrayBase_hkVariableTweakingHelper_Vector4VariableInfo_clear::Vector4VariableInfo>::clear();
 
 // @f4 0x141f56980  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BoolVariableInfo {
-
 class hkVariableTweakingHelper
 {
 public:
@@ -1739,79 +1465,11 @@ public:
 		bool m_value;        // 08
 	};
 };
-
-class hkMemoryAllocator
-{
-public:
-	virtual void Unk00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);  // 20
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;  // container heap allocator
-
-struct hkContainerHeapAllocator
-{
-	static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-
-template <class T, class Allocator> class hkArray
-{
-public:
-	enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-	int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-	void clear()
-	{
-		T* data = m_data;
-		for (int i = m_size - 1; i >= 0; --i)
-			data[i].~T();
-		m_size = 0;
-	}
-	void releaseMemory()
-	{
-		if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-			Allocator::get().bufFree(m_data, getCapacity() * sizeof(T));
-		m_data = 0;
-		m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-	}
-	void clearAndDeallocate();
-
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x141f56980
-template <>
-void hkArray<hkVariableTweakingHelper::BoolVariableInfo, hkContainerHeapAllocator>::clearAndDeallocate()
-{
-	clear();
-	releaseMemory();
-}
 }   // namespace ns_hkArray_clearAndDeallocate_BoolVariableInfo
+template void hkArray<ns_hkArray_clearAndDeallocate_BoolVariableInfo::hkVariableTweakingHelper::BoolVariableInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f56b00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_Vector4VariableInfo {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);           // 0x20
-};
-
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get();
-};
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-inline hkMemoryAllocator& hkContainerHeapAllocator::get() { return hkContainerHeapAllocator_s_alloc; }
-
-
 struct hkVariableTweakingHelper
 {
     struct Vector4VariableInfo
@@ -1821,29 +1479,8 @@ struct hkVariableTweakingHelper
         char pad[8];
     };
 };
-
-
-template <class T, class A>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    void clearAndDeallocate();
-};
-
-// src: PC_PDB_2019 0x141f56b00
-template <>
-void hkArray<hkVariableTweakingHelper::Vector4VariableInfo, hkContainerHeapAllocator>::clearAndDeallocate()
-{
-    hkVariableTweakingHelper::Vector4VariableInfo* data = m_data;
-    for (int i = m_size - 1; i >= 0; --i)
-        data[i].~Vector4VariableInfo();
-    m_size = 0;
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(hkVariableTweakingHelper::Vector4VariableInfo));
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_Vector4VariableInfo
+template void hkArray<ns_hkArray_clearAndDeallocate_Vector4VariableInfo::hkVariableTweakingHelper::Vector4VariableInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f56c00  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_BoolVariableInfo {
