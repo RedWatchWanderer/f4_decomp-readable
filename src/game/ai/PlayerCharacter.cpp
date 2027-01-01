@@ -25826,8 +25826,8 @@ uint32_t PlayerCharacter_ProcessEvent_OtherEventEnabledEvent(uint64_t self, uint
     if ((static_cast<uint8_t>((newOtherEventFlag >> 8)) & 1) == 0) {
         return Continue;
     }
-    const uint32_t otherEventFlag = *reinterpret_cast<const uint32_t*>(arEvent + 0x4);
-    if ((static_cast<uint8_t>((otherEventFlag >> 8)) & 1) != 0) {
+    const uint32_t oldOtherEventFlag = *reinterpret_cast<const uint32_t*>(arEvent + 0x4);
+    if ((static_cast<uint8_t>((oldOtherEventFlag >> 8)) & 1) != 0) {
         return Continue;
     }
     Actor_ForceUpdateCachedMovementType((self + 0xfffffffffffffb58ULL));

@@ -2135,8 +2135,8 @@ void PipboyManager_TriggerVScan()
 {
     char* prenderer = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
     if (prenderer != 0) {
-        char* screenEffectControl = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
-        *reinterpret_cast<uint32_t*>((screenEffectControl + 0x50)) = 0;
+        char* oldScreenEffectControl = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
+        *reinterpret_cast<uint32_t*>((oldScreenEffectControl + 0x50)) = 0;
     }
 }
 }   // namespace ns_PipboyManager_TriggerVScan
@@ -2152,8 +2152,8 @@ void PipboyManager_TriggerFlicker()
 {
     char* prenderer = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
     if (prenderer != 0) {
-        char* screenEffectControl = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
-        *reinterpret_cast<uint32_t*>((screenEffectControl + 0x54)) = 0;
+        char* oldScreenEffectControl = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
+        *reinterpret_cast<uint32_t*>((oldScreenEffectControl + 0x54)) = 0;
     }
 }
 }   // namespace ns_PipboyManager_TriggerFlicker
