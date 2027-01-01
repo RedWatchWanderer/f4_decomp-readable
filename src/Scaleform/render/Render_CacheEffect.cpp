@@ -2697,9 +2697,9 @@ struct FilterEffect   // the members used here
 void Scaleform_Render_FilterEffect_GetRange(FilterEffect* self, layout::Render_BundleEntryRange* result)
 {
     if (self->Contributing != 0) {
-        const uint32_t nextPattern = self->Length;
+        const uint32_t value2 = self->Length;
         result->pFirst = &self->StartEntry;
-        result->Length = nextPattern;
+        result->Length = value2;
         result->pLast = &self->EndEntry;
         return;
     }

@@ -19887,8 +19887,8 @@ void GameScript_ReadExtraData_lambda_527243cd(layout::GameScript_RefrOrInventory
     if (value1 != 0) {
         const uint64_t callResult1 = ExtraDataList_GetOwner(value1->spExtraList.pPtr);
         if (callResult1 != 0) {
-            const uint8_t container = *reinterpret_cast<const uint8_t*>(callResult1 + 0x1a);
-            if (container == 0x2d) {
+            const uint8_t value4 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x1a);
+            if (value4 == 0x2d) {
                 *reinterpret_cast<uint64_t*>(aFunctor->pretVal) = callResult1;
                 return;
             }

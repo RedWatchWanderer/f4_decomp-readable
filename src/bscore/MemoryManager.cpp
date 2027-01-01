@@ -544,15 +544,15 @@ uint8_t MemoryManager_GetHeapStats(uint64_t self, uint64_t auiIndex, uint64_t ab
     const uint16_t numHeaps = *reinterpret_cast<const uint16_t*>(self + 0x2);
     if (!(static_cast<uint32_t>(auiIndex) >= static_cast<uint32_t>(numHeaps))) {
         const uint64_t heaps = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t physicalHeaps = *reinterpret_cast<const uint64_t*>(heaps + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
-        if (physicalHeaps != 0) {
-            const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(physicalHeaps)->GetHeapStats(apStats);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(heaps + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
+        if (value3 != 0) {
+            const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value3)->GetHeapStats(apStats);
             return 1;
         }
         return 0;
     }
-    const uint16_t heaps = *reinterpret_cast<const uint16_t*>(self + 0x4);
-    if (!((static_cast<uint32_t>(auiIndex) - static_cast<uint32_t>(numHeaps)) >= static_cast<uint32_t>(heaps))) {
+    const uint16_t numPhysicalHeaps = *reinterpret_cast<const uint16_t*>(self + 0x4);
+    if (!((static_cast<uint32_t>(auiIndex) - static_cast<uint32_t>(numHeaps)) >= static_cast<uint32_t>(numPhysicalHeaps))) {
         const uint64_t physicalHeaps = *reinterpret_cast<const uint64_t*>(self + 0x418);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(physicalHeaps + (static_cast<uint64_t>((static_cast<uint32_t>(auiIndex) - static_cast<uint32_t>(numHeaps))) * 8));
         if (value4 != 0) {
@@ -643,15 +643,15 @@ uint8_t MemoryManager_GetDefaultHeapStats(uint64_t self, uint64_t auiDefaultHeap
     const uint16_t numHeaps = *reinterpret_cast<const uint16_t*>(self + 0x2);
     if (!(static_cast<uint32_t>(auiDefaultHeapIndex) >= static_cast<uint32_t>(numHeaps))) {
         const uint64_t heaps = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t physicalHeaps = *reinterpret_cast<const uint64_t*>(heaps + (static_cast<uint64_t>(static_cast<uint32_t>(auiDefaultHeapIndex)) * 8));
-        if (physicalHeaps != 0) {
-            const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(physicalHeaps)->GetHeapStats(apStats);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(heaps + (static_cast<uint64_t>(static_cast<uint32_t>(auiDefaultHeapIndex)) * 8));
+        if (value3 != 0) {
+            const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value3)->GetHeapStats(apStats);
             return 1;
         }
         return 0;
     }
-    const uint16_t heaps = *reinterpret_cast<const uint16_t*>(self + 0x4);
-    if (!((static_cast<uint32_t>(auiDefaultHeapIndex) - static_cast<uint32_t>(numHeaps)) >= static_cast<uint32_t>(heaps))) {
+    const uint16_t numPhysicalHeaps = *reinterpret_cast<const uint16_t*>(self + 0x4);
+    if (!((static_cast<uint32_t>(auiDefaultHeapIndex) - static_cast<uint32_t>(numHeaps)) >= static_cast<uint32_t>(numPhysicalHeaps))) {
         const uint64_t physicalHeaps = *reinterpret_cast<const uint64_t*>(self + 0x418);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(physicalHeaps + (static_cast<uint64_t>((static_cast<uint32_t>(auiDefaultHeapIndex) - static_cast<uint32_t>(numHeaps))) * 8));
         if (value4 != 0) {

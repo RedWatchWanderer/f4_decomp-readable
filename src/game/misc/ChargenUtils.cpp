@@ -538,12 +538,12 @@ void BGSChargenUtils_CopyToNPC(BGSChargenUtils* self, uint64_t arCopyTo)
         const uint64_t callResult2 = Actor_GetNPC(pPlayer);
         if (arCopyTo == callResult2) {
             const uint64_t oldTintingData = *reinterpret_cast<const uint64_t*>(arCopyTo + 0x300);
-            const uint64_t oldPlayer = pPlayer;
+            const uint64_t player = pPlayer;
             if (oldTintingData != 0) {
-                BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<const uint64_t*>(oldPlayer + 0xd00), oldTintingData);
+                BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<const uint64_t*>(player + 0xd00), oldTintingData);
                 return;
             }
-            PlayerCharacter_FreeTintingData(oldPlayer, oldTintingData);
+            PlayerCharacter_FreeTintingData(player, oldTintingData);
             return;
         }
         return;
@@ -6742,12 +6742,12 @@ void CopyNPCFaceData(char* arCopyTo)
     char* npc = Actor_GetNPC(pPlayer);
     if (arCopyTo == npc) {
         char* oldTintingData = *reinterpret_cast<char**>((arCopyTo + 0x300));
-        char* oldPlayer = pPlayer;
+        char* player = pPlayer;
         if (oldTintingData != 0) {
-            BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<char**>((oldPlayer + 0xD00)), oldTintingData);
+            BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<char**>((player + 0xD00)), oldTintingData);
             return;
         }
-        PlayerCharacter_FreeTintingData(oldPlayer, oldTintingData);
+        PlayerCharacter_FreeTintingData(player, oldTintingData);
         return;
     }
 }
@@ -6805,11 +6805,11 @@ uint8_t CopyNPCFaceDataToActor(uint64_t arCopyTo, uint64_t apNPCToCopyFrom)
             const uint64_t callResult491 = Actor_GetNPC(pPlayer);
             if (callResult131 == callResult491) {
                 const uint64_t oldTintingData = *reinterpret_cast<const uint64_t*>(callResult131 + 0x300);
-                const uint64_t oldPlayer = pPlayer;
+                const uint64_t player = pPlayer;
                 if (oldTintingData != 0) {
-                    BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<const uint64_t*>(oldPlayer + 0xd00), oldTintingData);
+                    BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<const uint64_t*>(player + 0xd00), oldTintingData);
                 } else {
-                    PlayerCharacter_FreeTintingData(oldPlayer, oldTintingData);
+                    PlayerCharacter_FreeTintingData(player, oldTintingData);
                 }
             }
             reinterpret_cast<TESActorBase*>(callResult131)->AddChange(0x800);

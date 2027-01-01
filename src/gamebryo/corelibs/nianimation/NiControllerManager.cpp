@@ -3687,7 +3687,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
     unsigned int uiArraySize;
     __int64 v1011;
     IntHolder v_lh0;
-    __int64 result;
+    __int64 v1015;
     unsigned int ui;
     __int64 v1017;
     __int64 v1018;
@@ -3726,22 +3726,22 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
     uiArraySize = (unsigned int)(*(int*)((char*)(pkSequence) + 24));
     v1011 = (unsigned int)0;
     v_lh0.value = (int)((unsigned int)(v1011));
-    result = (unsigned int)(v1011);
+    v1015 = (unsigned int)(v1011);
     ui = (unsigned int)(v1011);
     if (tempBlendSeqsUsed != (unsigned int)0) {
         v1017 = *(__int64*)((char*)(self) + 176);
         LocalL:;
         v1018 = *(__int64*)((char*)(v1017));
-        if (*(int*)((char*)(v1018) + 104) != (int)((unsigned int)(result))) {
+        if (*(int*)((char*)(v1018) + 104) != (int)((unsigned int)(v1015))) {
             ui = ui + (unsigned int)1;
             v1017 = v1017 + (__int64)8;
             if (ui < tempBlendSeqsUsed) goto LocalL;
         } else {
-            result = v1018;
+            v1015 = v1018;
         }
     }
     v1019 = (unsigned char)0;
-    if (result == (__int64)0) {
+    if (v1015 == (__int64)0) {
         if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
         }
@@ -3753,16 +3753,16 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
             v1060 = BSFixedString_ctor_char((__int64)&v_lh1, (const char*)v1054);
             v1069 = v1052 + (unsigned int)11;
             bSFixedString = NiControllerSequence_ctor_BSFixedString(allocate, v1060, (int)(uiArraySize), (int)(v1069));
-            result = bSFixedString;
+            v1015 = bSFixedString;
         } else {
-            result = v1011;
+            v1015 = v1011;
         }
         t21 = (unsigned char)((unsigned char)(v1052) & (unsigned char)(v1011));
         if (t21 != (unsigned char)0) {
             BSFixedString_dtor((__int64)&v_lh1);
         }
-        if (result != (__int64)0) {
-            t25 = (__int64)&*(int*)((char*)(result) + 8);
+        if (v1015 != (__int64)0) {
+            t25 = (__int64)&*(int*)((char*)(v1015) + 8);
             t27 = (int)_InterlockedIncrement((long*)(t25));
         }
         v1100 = self + (__int64)176;
@@ -3780,12 +3780,12 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
         v1121 = (unsigned int)(v1117) + (unsigned int)1;
         *(int*)((char*)(v1100) + 12) = (int)(v1121);
         v1122 = *(__int64*)((char*)(v1120));
-        if (v1122 != result) {
-            if (result != (__int64)0) {
-                t35 = (__int64)&*(int*)((char*)(result) + 8);
+        if (v1122 != v1015) {
+            if (v1015 != (__int64)0) {
+                t35 = (__int64)&*(int*)((char*)(v1015) + 8);
                 t37 = (int)_InterlockedIncrement((long*)(t35));
             }
-            *(__int64*)((char*)(v1120)) = result;
+            *(__int64*)((char*)(v1120)) = v1015;
             if (v1122 != (__int64)0) {
                 t39 = (__int64)&*(int*)((char*)(v1122) + 8);
                 t41 = (int)_InterlockedDecrement((long*)(t39));
@@ -3794,12 +3794,12 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
                 }
             }
         }
-        if (result != (__int64)0) {
-            t46 = (__int64)&*(int*)((char*)(result) + 8);
+        if (v1015 != (__int64)0) {
+            t46 = (__int64)&*(int*)((char*)(v1015) + 8);
             t48 = (int)_InterlockedDecrement((long*)(t46));
             if (t48 == 0) {
-                v1137 = *(__int64*)((char*)(result));
-                ((void (*)(__int64))(*(__int64*)((char*)(v1137) + 8)))(result);
+                v1137 = *(__int64*)((char*)(v1015));
+                ((void (*)(__int64))(*(__int64*)((char*)(v1137) + 8)))(v1015);
             }
         }
         v1152 = (unsigned int)(*(int*)BSFixedString_QEmptyString_local_static_guard);
@@ -3811,18 +3811,18 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
             BSFixedString_ctor_char(v1155, (const char*)v1154);
             atexit((void (*)(void))(__int64)atexit_BSFixedString_QEmptyString_empty);
         }
-        NiControllerManager_AddSequence(self, result, (__int64)BSFixedString_QEmptyString_empty, (int)(0));
+        NiControllerManager_AddSequence(self, v1015, (__int64)BSFixedString_QEmptyString_empty, (int)(0));
     } else {
-        NiControllerSequence_ClearTargets(result);
-        if (*(__int64*)((char*)(result) + 96) == v1011) {
-            *(__int64*)((char*)(result) + 96) = self;
+        NiControllerSequence_ClearTargets(v1015);
+        if (*(__int64*)((char*)(v1015) + 96) == v1011) {
+            *(__int64*)((char*)(v1015) + 96) = self;
         }
         target = *(__int64*)((char*)(self) + 56);
-        BSFixedString_operator_assign(result + (__int64)136, target + (__int64)16);
+        BSFixedString_operator_assign(v1015 + (__int64)136, target + (__int64)16);
         v1019 = (unsigned char)1;
     }
-    NiControllerSequence_PopulatePoseSequence(pkSequence, result, (int)(uiArraySize), pkSequenceToSynchronize, v1019);
-    return result;
+    NiControllerSequence_PopulatePoseSequence(pkSequence, v1015, (int)(uiArraySize), pkSequenceToSynchronize, v1019);
+    return v1015;
 }
 }   // namespace ns_NiControllerManager_CreateTempBlendSequence
 

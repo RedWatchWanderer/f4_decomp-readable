@@ -1840,8 +1840,8 @@ uint8_t BSTextureDB_lambda_0084b712_operator_call(lambda_0084b712* self, layout:
 {
     const uint64_t callResult1 = BSTextureStreamer_ExistsIn(reinterpret_cast<uint64_t>(aHandle->pEntry));
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint32_t handleEntry = self->aeNewPriority;
-        if (handleEntry == 0) {
+        const uint32_t value3 = self->aeNewPriority;
+        if (value3 == 0) {
             const uint64_t callResult2 = BSTextureStreamer_WaitForStreamedHandle(aHandle);
             return 1;
         }

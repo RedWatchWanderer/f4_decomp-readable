@@ -153,8 +153,8 @@ extern BGSSaveLoadManager* pSaveLoadManager;
 uint64_t BGSSaveLoadFile_GetFilePosition(BGSSaveLoadFile* self)
 {
     if (pSaveLoadManager->bSimulatedMode != 0) {
-        const uint32_t file = self->iSimulatedFilePosition;
-        return static_cast<uint64_t>(file);
+        const uint32_t value3 = self->iSimulatedFilePosition;
+        return static_cast<uint64_t>(value3);
     }
     const uint64_t file = reinterpret_cast<uint64_t>(self->pFile);
     const int32_t auxTrueFilePos = *reinterpret_cast<const int32_t*>(file + 0x60);

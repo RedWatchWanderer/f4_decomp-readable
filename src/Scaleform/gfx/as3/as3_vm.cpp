@@ -11116,8 +11116,8 @@ uint64_t Scaleform_HashNode_ctor_GFx_AS3_Object_DynAttrsKey_Value_HashFunctor_No
                     } else {
                         const uint64_t value1101 = *reinterpret_cast<const uint64_t*>(value221 + 0x10);
                         if (value1101 != 0) {
-                            const uint32_t refCount = *reinterpret_cast<const uint32_t*>(value1101 + 0x20);
-                            *reinterpret_cast<uint32_t*>(value1101 + 0x20) = ((refCount + 1) & 0x8fbfffffu);
+                            const uint32_t value1191 = *reinterpret_cast<const uint32_t*>(value1101 + 0x20);
+                            *reinterpret_cast<uint32_t*>(value1101 + 0x20) = ((value1191 + 1) & 0x8fbfffffu);
                         }
                     }
                 }
@@ -11580,8 +11580,8 @@ uint64_t Scaleform_HashNode_ctor_GFx_ASString_AS3_Value_ASStringHashFunctor_Node
                     } else {
                         const uint64_t value1041 = *reinterpret_cast<const uint64_t*>(value161 + 0x10);
                         if (value1041 != 0) {
-                            const uint32_t refCount = *reinterpret_cast<const uint32_t*>(value1041 + 0x20);
-                            *reinterpret_cast<uint32_t*>(value1041 + 0x20) = ((refCount + 1) & 0x8fbfffffu);
+                            const uint32_t value1131 = *reinterpret_cast<const uint32_t*>(value1041 + 0x20);
+                            *reinterpret_cast<uint32_t*>(value1041 + 0x20) = ((value1131 + 1) & 0x8fbfffffu);
                         }
                     }
                 }

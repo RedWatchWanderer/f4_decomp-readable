@@ -488,17 +488,17 @@ public:
 void SetupTexturesLightingShader(BSShaderData* self, uint64_t apShaderProp)
 {
     const uint64_t textureSet = *reinterpret_cast<const uint64_t*>(reinterpret_cast<char*>(self) + 0x1d0);
-    const uint64_t oldMaterial = *reinterpret_cast<const uint64_t*>(apShaderProp + 0x58);
-    const uint64_t value241 = *reinterpret_cast<const uint64_t*>(oldMaterial + 0x78);
+    const uint64_t value171 = *reinterpret_cast<const uint64_t*>(apShaderProp + 0x58);
+    const uint64_t value241 = *reinterpret_cast<const uint64_t*>(value171 + 0x78);
     if (value241 != textureSet) {
         if (textureSet != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(textureSet)->value);
         }
-        *reinterpret_cast<uint64_t*>(oldMaterial + 0x78) = textureSet;
+        *reinterpret_cast<uint64_t*>(value171 + 0x78) = textureSet;
         if (value241 != 0) {
             const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value241)->value));
             if (atomicValue541 == 0) {
-                reinterpret_cast<NiRefObject*>(value241)->DeleteThis(apShaderProp, oldMaterial);
+                reinterpret_cast<NiRefObject*>(value241)->DeleteThis(apShaderProp, value171);
             }
         }
     }

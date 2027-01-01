@@ -345,29 +345,29 @@ extern "C" void* (__stdcall *imp_VirtualAlloc)(void*, uintptr_t, uintptr_t, uint
 
 Store* CompactingStore_Store_ctor(Store* apArg1, void* auiSize, void* auiPrecommit)
 {
-    Store* result = apArg1;
-    IMemoryStoreBase_ctor(result, auiSize, auiPrecommit);
+    Store* value1 = apArg1;
+    IMemoryStoreBase_ctor(value1, auiSize, auiPrecommit);
     int zero = 0;
-    *(void**)result = CompactingStore_Store_vftable;
-    (&result->Lock)[0] = zero;
-    (&result->pAllocBase)[0] = (CompactingStore_FreeBlock*)(uintptr_t)zero;
-    (&result->pAllocEndMin)[0] = (void*)(uintptr_t)zero;
-    (&result->pAllocEnd)[0] = (void*)(uintptr_t)zero;
-    (&result->pStoreEnd)[0] = (void*)(uintptr_t)zero;
-    (&result->pLastBlock)[0] = (void*)(uintptr_t)zero;
-    (&result->pCurrentFree)[0] = (void*)(uintptr_t)zero;
-    (&result->pNextMerge)[0] = (void*)(uintptr_t)zero;
-    (&result->pStoreBlockMin)[0] = (void*)(uintptr_t)zero;
-    (&result->pNextStoreBlock)[0] = (void*)(uintptr_t)zero;
-    (&result->pFreeStoreBlockList)[0] = (void*)(uintptr_t)zero;
+    *(void**)value1 = CompactingStore_Store_vftable;
+    (&value1->Lock)[0] = zero;
+    (&value1->pAllocBase)[0] = (CompactingStore_FreeBlock*)(uintptr_t)zero;
+    (&value1->pAllocEndMin)[0] = (void*)(uintptr_t)zero;
+    (&value1->pAllocEnd)[0] = (void*)(uintptr_t)zero;
+    (&value1->pStoreEnd)[0] = (void*)(uintptr_t)zero;
+    (&value1->pLastBlock)[0] = (void*)(uintptr_t)zero;
+    (&value1->pCurrentFree)[0] = (void*)(uintptr_t)zero;
+    (&value1->pNextMerge)[0] = (void*)(uintptr_t)zero;
+    (&value1->pStoreBlockMin)[0] = (void*)(uintptr_t)zero;
+    (&value1->pNextStoreBlock)[0] = (void*)(uintptr_t)zero;
+    (&value1->pFreeStoreBlockList)[0] = (void*)(uintptr_t)zero;
     uint32_t currentThreadId = imp_GetCurrentThreadId();
-    (&result->uiAllocated)[0] = (void*)(uintptr_t)zero;
-    (&result->uiNumAllocatedBlocks)[0] = zero;
-    (&result->uiFree)[0] = (void*)(uintptr_t)zero;
-    *(void**)((uint8_t*)result + 0x290) = (void*)(uintptr_t)zero;
-    (&result->CurrentThread)[0] = (int)currentThreadId;
+    (&value1->uiAllocated)[0] = (void*)(uintptr_t)zero;
+    (&value1->uiNumAllocatedBlocks)[0] = zero;
+    (&value1->uiFree)[0] = (void*)(uintptr_t)zero;
+    *(void**)((uint8_t*)value1 + 0x290) = (void*)(uintptr_t)zero;
+    (&value1->CurrentThread)[0] = (int)currentThreadId;
     uint32_t tlsAlloc = imp_TlsAlloc();
-    (&result->uiBatchDeallocateTlsSlot)[0] = tlsAlloc;
+    (&value1->uiBatchDeallocateTlsSlot)[0] = tlsAlloc;
 
     uint32_t value6;
     uint32_t value7;
@@ -393,28 +393,28 @@ Store* CompactingStore_Store_ctor(Store* apArg1, void* auiSize, void* auiPrecomm
     uint32_t value8save = value6;
     void* virtualAlloc = imp_VirtualAlloc(0, value6, 0x2000, 4);
     void* value9 = (uint8_t*)virtualAlloc + value7;
-    (&result->pAllocBase)[0] = (CompactingStore_FreeBlock*)virtualAlloc;
-    (&result->pAllocEnd)[0] = value9;
-    (&result->pAllocEndMin)[0] = value9;
+    (&value1->pAllocBase)[0] = (CompactingStore_FreeBlock*)virtualAlloc;
+    (&value1->pAllocEnd)[0] = value9;
+    (&value1->pAllocEndMin)[0] = value9;
     imp_VirtualAlloc(virtualAlloc, value7, 0x1000, 4);
 
-    void* value12 = (uint8_t*)result->pAllocBase + value8save;
-    (&result->pStoreEnd)[0] = value12;
-    (&result->pNextStoreBlock)[0] = (uint8_t*)value12 - 0x10;
+    void* value12 = (uint8_t*)value1->pAllocBase + value8save;
+    (&value1->pStoreEnd)[0] = value12;
+    (&value1->pNextStoreBlock)[0] = (uint8_t*)value12 - 0x10;
     void* value13 = (uint8_t*)value12 - 0x10000;
-    (&result->pStoreBlockMin)[0] = value13;
+    (&value1->pStoreBlockMin)[0] = value13;
     imp_VirtualAlloc(value13, 0x10000, 0x1000, 4);
 
-    CompactingStore_FreeBlock* pfreeBlock = result->pAllocBase;
+    CompactingStore_FreeBlock* pfreeBlock = value1->pAllocBase;
     (&pfreeBlock->m0)[0] = (void*)(uintptr_t)value7;
     (&pfreeBlock->pRight)[0] = pfreeBlock;
     (&pfreeBlock->pLeft)[0] = pfreeBlock;
-    (&result->pCurrentFree)[0] = pfreeBlock;
-    (&result->pLastBlock)[0] = pfreeBlock;
-    (&result->uiNumFreeBlocks)[0] = 1;
-    (&result->uiFree)[0] = (void*)(uintptr_t)value7;
-    memset_2(&result->m38, 0, 0x210);
-    return result;
+    (&value1->pCurrentFree)[0] = pfreeBlock;
+    (&value1->pLastBlock)[0] = pfreeBlock;
+    (&value1->uiNumFreeBlocks)[0] = 1;
+    (&value1->uiFree)[0] = (void*)(uintptr_t)value7;
+    memset_2(&value1->m38, 0, 0x210);
+    return value1;
 }
 }   // namespace ns_CompactingStore_Store_ctor
 

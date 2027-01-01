@@ -5482,8 +5482,8 @@ uint8_t TESTopicInfo_GetPlayerAddressDataForName(uint64_t arPlayerName, uint64_t
             const uint64_t callResult4 = BSFixedString_operator_shl(arOutFileName, sDefaultPlayerAddressFileMale_uValue_str);
             return 0;
         }
-        const uint64_t defaultPlayerAddressDisplayMale = sDefaultPlayerAddressDisplayFemale_uValue_str;
-        const uint64_t callResult3 = BSFixedStringCS_operator_shl(arOutDisplayName, defaultPlayerAddressDisplayMale);
+        const uint64_t value4 = sDefaultPlayerAddressDisplayFemale_uValue_str;
+        const uint64_t callResult3 = BSFixedStringCS_operator_shl(arOutDisplayName, value4);
         const uint64_t callResult4 = BSFixedString_operator_shl(arOutFileName, sDefaultPlayerAddressFileFemale_uValue_str);
         return 0;
     }

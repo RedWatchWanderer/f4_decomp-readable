@@ -2774,8 +2774,8 @@ void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(Pa
         self->pPages = reinterpret_cast<Page*>(callResult1);
         self->pLast = reinterpret_cast<Page*>(callResult1);
         *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
-        const uint64_t last = reinterpret_cast<uint64_t>(self->pLast);
-        *reinterpret_cast<uint32_t*>(last + 0x8) = 0;
+        const uint64_t value8 = reinterpret_cast<uint64_t>(self->pLast);
+        *reinterpret_cast<uint32_t*>(value8 + 0x8) = 0;
         return;
     }
     if (!((oldLast->Count + static_cast<uint32_t>(count)) <= 8)) {
@@ -2783,8 +2783,8 @@ void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(Pa
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_58*>(value3)->AllocAutoHeap(reinterpret_cast<uint64_t>(self), 0x150, 0);
         self->pLast = reinterpret_cast<Page*>(callResult1);
         oldLast->pNext = reinterpret_cast<Page*>(callResult1);
-        const uint64_t last = reinterpret_cast<uint64_t>(self->pLast);
-        *reinterpret_cast<uint64_t*>(last) = static_cast<uint64_t>(0);
+        const uint64_t value8 = reinterpret_cast<uint64_t>(self->pLast);
+        *reinterpret_cast<uint64_t*>(value8) = static_cast<uint64_t>(0);
         self->pLast->Count = 0;
         return;
     }

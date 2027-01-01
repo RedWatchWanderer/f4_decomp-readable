@@ -13925,18 +13925,18 @@ void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t self, uint64_t m
             *reinterpret_cast<uint64_t*>(value10 + ((static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value4)) & 15)) + static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value4)) & 15))) * 8) + 0x8) = 0;
             return;
         }
-        const uint32_t monoVerticesSize = *reinterpret_cast<const uint32_t*>(m + 0xc);
+        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(m + 0xc);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(m + 0x10);
         *reinterpret_cast<uint32_t*>(m + 0x10) = 0xffffffffu;
-        *reinterpret_cast<uint32_t*>(m + 0x8) = monoVerticesSize;
+        *reinterpret_cast<uint32_t*>(m + 0x8) = value3;
         *reinterpret_cast<uint32_t*>(m + 0xc) = value4;
-        if (monoVerticesSize == 0xffffffffu) {
+        if (value3 == 0xffffffffu) {
             *reinterpret_cast<uint64_t*>(m) = 0;
             return;
         }
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x310);
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8 + ((static_cast<uint64_t>(monoVerticesSize) >> 4) * 8));
-        *reinterpret_cast<uint64_t*>(value9 + ((static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(monoVerticesSize)) & 15)) + static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(monoVerticesSize)) & 15))) * 8) + 0x8) = 0;
+        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8 + ((static_cast<uint64_t>(value3) >> 4) * 8));
+        *reinterpret_cast<uint64_t*>(value9 + ((static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value3)) & 15)) + static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value3)) & 15))) * 8) + 0x8) = 0;
         return;
     }
 }

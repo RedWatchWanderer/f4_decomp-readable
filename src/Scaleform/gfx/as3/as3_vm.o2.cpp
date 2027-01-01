@@ -1477,7 +1477,7 @@ static inline __int64 GetParent(__int64 a1)
 
 Traits* Traits::Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(__int64 vm, __int64 ci)
 {
-    Traits* result;
+    Traits* v1007;
     __int64 v1017;
     __int64 retrieveParentClassTraits;
     __int64 traitsClassClass;
@@ -1495,24 +1495,24 @@ Traits* Traits::Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(__int64 vm, 
     __int64 t18;
     __int64 t19;
     __int64 t24;
-    result = this;
+    v1007 = this;
     v1017 = (*(__int64*)((char*)(vm) + 240) != 0 && *Scaleform_GFx_AS3_VMAppDomain_Enabled != 0)
         ? GetParent(vm)
         : ((Scaleform::GFx::AS3::VM*)vm)->CurrentDomain;
     retrieveParentClassTraits = Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(vm, ci, v1017);
-    Scaleform_GFx_AS3_Traits_ctor(result, vm, retrieveParentClassTraits, 1, 0);
-    result->m0 = (void*)&Scaleform_GFx_AS3_ClassTraits_Traits_vftable;
-    result->ITraits = 0;
+    Scaleform_GFx_AS3_Traits_ctor(v1007, vm, retrieveParentClassTraits, 1, 0);
+    v1007->m0 = (void*)&Scaleform_GFx_AS3_ClassTraits_Traits_vftable;
+    v1007->ITraits = 0;
     traitsClassClass = *(__int64*)((char*)(vm) + 464);
     iTraits = *(__int64*)((char*)(traitsClassClass) + 200);
     if (*(__int64*)((char*)(iTraits) + 136) == 0) {
         v1053 = *(__int64*)((char*)(iTraits));
         ((void (*)(__int64))(*(__int64*)((char*)(v1053) + 80)))(iTraits);
     }
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&result->pConstructor, *(__int64*)((char*)(iTraits) + 136));
-    result->Flags |= 32;
-    if (result->pParent == 0) {
-        Scaleform_GFx_AS3_ClassTraits_Traits_RegisterSlots(result);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&v1007->pConstructor, *(__int64*)((char*)(iTraits) + 136));
+    v1007->Flags |= 32;
+    if (v1007->pParent == 0) {
+        Scaleform_GFx_AS3_ClassTraits_Traits_RegisterSlots(v1007);
     }
     v1097 = *(__int64*)((char*)(ci));
     v1098 = 0;
@@ -1522,7 +1522,7 @@ Traits* Traits::Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(__int64 vm, 
             v1100 = (unsigned int)(v1098);
             t18 = v1100 << 1;
             t19 = (v1100 + t18) << 3;
-            Scaleform_GFx_AS3_Traits_AddSlot(result, *(__int64*)((char*)(ci) + 24) + t19);
+            Scaleform_GFx_AS3_Traits_AddSlot(v1007, *(__int64*)((char*)(ci) + 24) + t19);
             v1098 = (unsigned char)(v1098 + 1);
         } while ((int)(v1098) < (int)(classMemberNum));
     }
@@ -1534,11 +1534,11 @@ Traits* Traits::Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(__int64 vm, 
             v1122 = (unsigned int)(v1120);
             t24 = v1122 << 1;
             v1127 = ((v1122 + t24) << 4) + *(__int64*)((char*)(ci) + 16);
-            Scaleform_GFx_AS3_Traits_Add2VT_ClassInfo(result, ci, v1127);
+            Scaleform_GFx_AS3_Traits_Add2VT_ClassInfo(v1007, ci, v1127);
             v1120 = (unsigned char)(v1120 + 1);
         } while ((int)(v1120) < (int)(classMethodNum));
     }
-    return result;
+    return v1007;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo
 

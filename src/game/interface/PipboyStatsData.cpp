@@ -705,7 +705,7 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent,
     __int64 player;
     __int64 inventoryObjectCount;
     __int64 v1044;
-    __int64 sinksBuffer;
+    __int64 playerStatsObject;
     unsigned int v1059;
     layout::PipboyPrimitiveValue_unsigned_int* pipboyInventoryData;
     if ((__int64)arEvent->pEquipper == *(__int64*)pPlayer) {
@@ -746,9 +746,9 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent,
                 inventoryObjectCount = TESObjectREFR_GetInventoryObjectCount(player, *(__int64*)RadAwayObject_pForm);
                 v1044 = (__int64)PipboyStatsData_RadawayCountKeySC;
             }
-            sinksBuffer = *(__int64*)((char*)(self) + 16);
+            playerStatsObject = *(__int64*)((char*)(self) + 16);
             v1059 = (unsigned int)(inventoryObjectCount) + (unsigned int)(-1);
-            pipboyInventoryData = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(sinksBuffer, v1044);
+            pipboyInventoryData = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(playerStatsObject, v1044);
             if ((int)pipboyInventoryData->Value != (int)(v1059)) {
                 pipboyInventoryData->Value = (int)(v1059);
                 ((vc0*)(pipboyInventoryData))->OnValueChanged();

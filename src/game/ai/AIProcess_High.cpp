@@ -2104,7 +2104,7 @@ void AIProcess_SetPreloadedInitialSubgraphs(int64_t self,uint64_t arActorC,int64
 
 {
   int64_t value2;
-  int64_t oldSubGraphHandleBuffer;
+  int64_t value3;
 
   uint64_t subGraphHandleBuffer = *(uint64_t *)(arPreloadExtra + 0x30);
   if (*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh != 0) {
@@ -2117,9 +2117,9 @@ void AIProcess_SetPreloadedInitialSubgraphs(int64_t self,uint64_t arActorC,int64
   }
   value2 = *(int64_t *)(arPreloadExtra + 0x30);
   if (*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh != 0) {
-    oldSubGraphHandleBuffer = *(int64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8);
-    if (*(int *)(oldSubGraphHandleBuffer + 0x58) != 0) {
-      BGSAnimationSystemUtils_ReleaseSubGraph(arActorC,(uint64_t)(oldSubGraphHandleBuffer + 0x40),(uint8_t)(1));
+    value3 = *(int64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8);
+    if (*(int *)(value3 + 0x58) != 0) {
+      BGSAnimationSystemUtils_ReleaseSubGraph(arActorC,(uint64_t)(value3 + 0x40),(uint8_t)(1));
     }
     BSTArray_CopyTo_SubgraphHandle_16((uint64_t)(value2 + 0x40),(uint64_t)(*(int64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8) + 0x40));
     BSTArray_CopyTo_SubgraphIdentifier((uint64_t)(arPreloadExtra + 0x110),(uint64_t)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x310));
@@ -18933,10 +18933,10 @@ void AIProcess_SetDefaultSubgraph(uint64_t self, uint64_t arActorC, uint64_t arN
     if (value181 == 0) {
         return;
     } else {
-        const uint64_t oldSubGraphHandleBuffer = *reinterpret_cast<const uint64_t*>(value181 + 0x2b8);
-        const uint32_t value431 = *reinterpret_cast<const uint32_t*>(oldSubGraphHandleBuffer + 0x18);
+        const uint64_t subGraphHandleBuffer = *reinterpret_cast<const uint64_t*>(value181 + 0x2b8);
+        const uint32_t value431 = *reinterpret_cast<const uint32_t*>(subGraphHandleBuffer + 0x18);
         if (value431 != 0) {
-            BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, oldSubGraphHandleBuffer, 1);
+            BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, subGraphHandleBuffer, 1);
         }
         const uint64_t value601 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         BSTArray_CopyTo_SubgraphHandle_16(arNewDefaultSubgraphHandle, *reinterpret_cast<const uint64_t*>(value601 + 0x2b8));
@@ -18961,10 +18961,10 @@ void AIProcess_SetFurnitureSubgraph(AIProcess* self, uint64_t arActorC, uint64_t
     if (self->pMiddleHigh == 0) {
         return;
     } else {
-        const uint64_t oldSubGraphHandleBuffer = reinterpret_cast<uint64_t>(self->pMiddleHigh->SubGraphHandleA.pBuffer);
-        const uint32_t value351 = *reinterpret_cast<const uint32_t*>(oldSubGraphHandleBuffer + 0xb8);
+        const uint64_t value281 = reinterpret_cast<uint64_t>(self->pMiddleHigh->SubGraphHandleA.pBuffer);
+        const uint32_t value351 = *reinterpret_cast<const uint32_t*>(value281 + 0xb8);
         if (value351 != 0) {
-            BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, (oldSubGraphHandleBuffer + 0xa0), 1);
+            BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, (value281 + 0xa0), 1);
         }
         const uint64_t subGraphHandleBuffer = reinterpret_cast<uint64_t>(self->pMiddleHigh->SubGraphHandleA.pBuffer);
         BSTArray_CopyTo_SubgraphHandle_16(arNewFurnitureSubgraphHandle, (subGraphHandleBuffer + 0xa0));
@@ -18985,10 +18985,10 @@ void AIProcess_SetWeaponSubgraph(uint64_t self, uint64_t arActorC, uint64_t arNe
     if (value181 == 0) {
         return;
     } else {
-        const uint64_t oldSubGraphHandleBuffer = *reinterpret_cast<const uint64_t*>(value181 + 0x2b8);
-        const uint32_t value431 = *reinterpret_cast<const uint32_t*>(oldSubGraphHandleBuffer + 0x58);
+        const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value181 + 0x2b8);
+        const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value361 + 0x58);
         if (value431 != 0) {
-            BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, (oldSubGraphHandleBuffer + 0x40), 1);
+            BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, (value361 + 0x40), 1);
         }
         const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t subGraphHandleBuffer = *reinterpret_cast<const uint64_t*>(value641 + 0x2b8);

@@ -12693,8 +12693,8 @@ void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
     if (self->pRef != 0) {
         const uint64_t callResult1 = TESObjectREFR_Get3D(self->pRef);
         if (callResult1 == 0) {
-            const uint64_t oldNode = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
-            TESObjectREFR_Set3DSimple(self->pRef, oldNode, 1);
+            const uint64_t value3 = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
+            TESObjectREFR_Set3DSimple(self->pRef, value3, 1);
             const uint64_t value6 = reinterpret_cast<uint64_t>(self->pRef);
             TES_AttachModel(tes, value6, *reinterpret_cast<const uint64_t*>(value6 + 0xb8), 0, 0, 0);
             TESObjectREFR_SetHasTemp3D(self->pRef, 1);

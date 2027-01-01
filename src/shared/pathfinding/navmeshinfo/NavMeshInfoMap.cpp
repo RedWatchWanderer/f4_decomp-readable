@@ -1584,8 +1584,8 @@ uint32_t GetKeyForNavMeshInfo(BSNavmeshInfo* apNavMeshInfo)
 {
     TESObjectCELL* pcell = PathingCell_GetInteriorCell(reinterpret_cast<uint64_t>(apNavMeshInfo->spCell.pPtr));
     if (pcell != 0) {
-        const uint32_t cell = pcell->iFormID;
-        return cell;
+        const uint32_t formID = pcell->iFormID;
+        return formID;
     }
     const uint64_t cell = reinterpret_cast<uint64_t>(apNavMeshInfo->spCell.pPtr);
     return *reinterpret_cast<const uint32_t*>(cell + 0x14);

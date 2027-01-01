@@ -6347,7 +6347,7 @@ void Scaleform_Render_Text_StyledText_Clear(layout::Text_StyledText* self)
     __int64 allocHeap;
     __int64 memory;
     __int64 v1048;
-    __int64 oldGlobalHeap;
+    __int64 v1079;
     __int64 v1080;
     __int64 v1082;
     __int64 v1099;
@@ -6382,10 +6382,10 @@ void Scaleform_Render_Text_StyledText_Clear(layout::Text_StyledText* self)
                 }
                 self->pTextAllocator.pObject = reinterpret_cast<layout::Text_Allocator*>(v1048);
             }
-            oldGlobalHeap = *(__int64*)Scaleform_Memory_pGlobalHeap;
+            v1079 = *(__int64*)Scaleform_Memory_pGlobalHeap;
             v1080 = *(__int64*)((char*)(self->Paragraphs.Data.Data) + (v1012)*8);
             v1082 = *(__int64*)((char*)(v1080));
-            ((vc1*)(oldGlobalHeap))->Free(v1082);
+            ((vc1*)(v1079))->Free(v1082);
             v1012 = v1012 + (__int64)1;
             *(__int64*)((char*)(v1080)) = v1010;
             *(__int64*)((char*)(v1080) + 16) = v1010;

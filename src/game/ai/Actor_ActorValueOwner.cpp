@@ -1492,9 +1492,9 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
         int64_t index = 4;
         do {
             uint8_t *self = *v9;
-            MagicItem *activeEffectList;
+            MagicItem *v4;
             uint64_t v2;
-            if (((self != nullptr) && (activeEffectList = *(MagicItem **)(self + 0x28), activeEffectList != nullptr)) && (v2 = (*(uint64_t (**)(MagicItem *))(*(int64_t *)activeEffectList + 0x348))(activeEffectList), (int)v2 == 2)) {
+            if (((self != nullptr) && (v4 = *(MagicItem **)(self + 0x28), v4 != nullptr)) && (v2 = (*(uint64_t (**)(MagicItem *))(*(int64_t *)v4 + 0x348))(v4), (int)v2 == 2)) {
                 uint8_t *instance = BSTSingletonImplicit_ActorValue_QInstance();
                 if (MagicItem_HasActorValueEffect(*(uint8_t **)(self + 0x28), *(uint8_t **)(instance + 0x270))) {
                     MagicCaster_InterruptCast(self, false);
@@ -1510,11 +1510,11 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
     }
     else {
         if (!(afDelta >= 0.0f)) {
-            MagicItem *activeEffectList = (MagicItem *)reinterpret_cast<MagicTarget*>(apActor + 0x110)->GetActiveEffectList();
-            if (activeEffectList != nullptr) {
-                ++activeEffectList->busy;
-                uint8_t **it = activeEffectList->begin();
-                uint8_t **end = activeEffectList->end();
+            MagicItem *v4 = (MagicItem *)reinterpret_cast<MagicTarget*>(apActor + 0x110)->GetActiveEffectList();
+            if (v4 != nullptr) {
+                ++v4->busy;
+                uint8_t **it = v4->begin();
+                uint8_t **end = v4->end();
                 if (it != end) {
                     do {
                         if (*it != nullptr) {
@@ -1530,7 +1530,7 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
                         ++it;
                     } while (it != end);
                 }
-                --activeEffectList->busy;
+                --v4->busy;
             }
         }
     }

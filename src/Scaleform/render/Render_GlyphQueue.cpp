@@ -991,14 +991,14 @@ struct glyph_head {
 
 GlyphNode* Scaleform_ListAllocBase_Alloc_GlyphNode(uint64_t self,GlyphNode* v)
 {
-  GlyphNode* result = Scaleform_ListAllocBase_allocate_GlyphNode();
-  *(glyph_head *)result = *(glyph_head *)v;
+  GlyphNode* value2 = Scaleform_ListAllocBase_allocate_GlyphNode();
+  *(glyph_head *)value2 = *(glyph_head *)v;
   uint16_t originX = v->Origin.x;
   uint16_t originY = v->Origin.y;
-  result->Origin.x = originX;
-  result->Origin.y = originY;
-  *reinterpret_cast<uint32_t*>(&result->Scale) = *reinterpret_cast<uint32_t*>(&v->Scale);
-  return result;
+  value2->Origin.x = originX;
+  value2->Origin.y = originY;
+  *reinterpret_cast<uint32_t*>(&value2->Scale) = *reinterpret_cast<uint32_t*>(&v->Scale);
+  return value2;
 }
 }   // namespace ns_Scaleform_ListAllocBase_Alloc_GlyphNode
 
