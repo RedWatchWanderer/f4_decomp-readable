@@ -983,8 +983,7 @@ float BSPathingSolution_FindMinimumTurnRadius(uint64_t self, float afParameter, 
     const float value1 = real_7f7fffff;
     radiusFunctor = value1;
     BSPathingSolution_IterateOverPathTangentAndAcceleration(value1, reinterpret_cast<uintptr_t>(&radiusFunctor), afParameter, afMaxLookAheadDistance);
-    const float value4 = radiusFunctor;
-    return value4;
+    return radiusFunctor;
 }
 
 // @f4 0x1424a0500  bspathfinding/BSPathingSolution.cpp:1831

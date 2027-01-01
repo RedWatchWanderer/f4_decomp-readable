@@ -774,8 +774,7 @@ float BSNavmeshMath_SqrLengthFromVerticalSegment(NiPoint3* arPoint, NiPoint3* ar
     const float value3 = arPoint->x;
     const float value4 = arPoint->y;
     const float value5 = arSegmentMidPoint->y;
-    const float value6 = arSegmentMidPoint->x;
-    return (((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6)));
+    return (((value4 - value5) * (value4 - value5)) + ((value3 - arSegmentMidPoint->x) * (value3 - arSegmentMidPoint->x)));
 }
 
 // @f4 0x1424ca620  bspathfinding/BSNavmeshMath.cpp:2641

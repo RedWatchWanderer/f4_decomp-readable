@@ -3126,8 +3126,7 @@ uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 uint64_t BSResource_EntryDBTraits_CArgs_ctor_BShkbHkxDB_ArgsType(CArgs* self, uint64_t aNameText, layout::BShkbHkxDB_DBTraits_ArgsType* arUserArgs)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arUserArgs->pLoadedToken);
-    self->UserArgs.pLoadedToken = reinterpret_cast<bool*>(value1);
+    self->UserArgs.pLoadedToken = reinterpret_cast<bool*>(arUserArgs->pLoadedToken);
     BSFixedString_ctor_2((reinterpret_cast<uint64_t>(&self->UserArgs.DBDataType)), reinterpret_cast<uint64_t>(&arUserArgs->DBDataType));
     BSFixedString_ctor_2(reinterpret_cast<uint64_t>(&self->NameText), aNameText);
     return reinterpret_cast<uint64_t>(self);

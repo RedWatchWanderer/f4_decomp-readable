@@ -321,8 +321,7 @@ uint64_t BSScript_Object_PreSave(Object* self, uint64_t akSaveLoadInterface)
     if ((value721 & 1) == 0) {
         return callResult671;
     } else {
-        ObjectTypeInfo* value771 = self->pType.pPtr;
-        const uint64_t callResult811 = BSScript_ObjectTypeInfo_GetVariableCount(value771);
+        const uint64_t callResult811 = BSScript_ObjectTypeInfo_GetVariableCount(self->pType.pPtr);
         if (static_cast<uint32_t>(callResult811) == 0) {
             return callResult811;
         } else {
@@ -997,8 +996,7 @@ void BSScript_Object_ClearCircularRefsToSelf(uint64_t self)
     if ((value61 & 1) == 0) {
         return;
     } else {
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t callResult181 = BSScript_ObjectTypeInfo_GetVariableCount(value141);
+        const uint64_t callResult181 = BSScript_ObjectTypeInfo_GetVariableCount(*reinterpret_cast<const uint64_t*>(self + 0x8));
         if (static_cast<uint32_t>(callResult181) == 0) {
             return;
         } else {

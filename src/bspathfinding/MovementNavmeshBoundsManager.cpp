@@ -238,8 +238,7 @@ void BSTSmartPointer_dtor_NavmeshBoundsBuildObstacleOperation(char* self)
         if (interlockedDecrement == 0) {
             BSPathingLocation_dtor((value1 + 0x2c0));
             BSTArray_dtor_VelocityObstacle((value1 + 0x8));
-            int value5 = MemoryManager_Instance_uiinitFence;
-            if (value5 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -472,9 +471,8 @@ void BSTArray_Clear_NavmeshBoundsBuildObstacleOperation(BSTArray* apArg1, unsign
         if (apArg1->iSize != 0)
         {
             void* value = apArg1->pBuffer;
-            int value2 = apArg1->iSize;
             Object2* cur = (Object2*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             void* value10;
             do
             {

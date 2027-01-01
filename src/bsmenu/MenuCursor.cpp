@@ -518,8 +518,7 @@ extern float fDefaultGamepadCursorSpeed_G_uValue_str;
 
 void MenuCursor::RestoreDefaultGamepadCursorSpeed()
 {
-	float v0 = fDefaultGamepadCursorSpeed_G_uValue_str;
-	fGamepadCursorSpeed = v0;
+	fGamepadCursorSpeed = fDefaultGamepadCursorSpeed_G_uValue_str;
 }
 
 // @f4 0x1421140d0  bsmenu/MenuCursor.cpp:161

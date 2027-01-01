@@ -15,12 +15,9 @@ void BSPathingGoal_SetFaceTarget(layout::BSPathingGoal* self, BSPathingFaceTarge
     if (!(value1 == 0)) {
         if (!(value1 == 1)) {
             if (!((value1 + 0xfffffffeu) > 1)) {
-                const uint32_t value221 = *reinterpret_cast<uint32_t*>(&arTarget->Point.x);
-                *reinterpret_cast<uint32_t*>(&self->TargetPoint.x) = value221;
-                const uint32_t value271 = *reinterpret_cast<uint32_t*>(&arTarget->Point.y);
-                *reinterpret_cast<uint32_t*>(&self->TargetPoint.y) = value271;
-                const uint32_t value331 = *reinterpret_cast<uint32_t*>(&arTarget->Point.z);
-                *reinterpret_cast<uint32_t*>(&self->TargetPoint.z) = value331;
+                *reinterpret_cast<uint32_t*>(&self->TargetPoint.x) = *reinterpret_cast<uint32_t*>(&arTarget->Point.x);
+                *reinterpret_cast<uint32_t*>(&self->TargetPoint.y) = *reinterpret_cast<uint32_t*>(&arTarget->Point.y);
+                *reinterpret_cast<uint32_t*>(&self->TargetPoint.z) = *reinterpret_cast<uint32_t*>(&arTarget->Point.z);
                 const uint32_t value391 = arTarget->eType;
                 const uint8_t value551 = self->Location.uiClientData;
                 self->Location.uiClientData = (static_cast<uint8_t>((value391 == 2) ? 8 : 12) | (static_cast<uint8_t>(static_cast<uint32_t>(value551)) & 0xf3));
@@ -28,16 +25,14 @@ void BSPathingGoal_SetFaceTarget(layout::BSPathingGoal* self, BSPathingFaceTarge
         } else {
             self->Location.uiClientData = (self->Location.uiClientData & 0xf7);
             self->Location.uiClientData = (self->Location.uiClientData | 4);
-            const uint32_t value781 = *reinterpret_cast<uint32_t*>(&arTarget->fAngle);
-            *reinterpret_cast<uint32_t*>(&self->TargetPoint.x) = value781;
+            *reinterpret_cast<uint32_t*>(&self->TargetPoint.x) = *reinterpret_cast<uint32_t*>(&arTarget->fAngle);
         }
     } else {
         self->Location.uiClientData = (self->Location.uiClientData & 0xf3);
     }
     const float value891 = arTarget->fAngleToleranceCW;
-    const float value941 = arTarget->fAngleToleranceCCW;
-    if (!(value941 >= value891)) {
-        self->fTargetAngleTolerance = value941;
+    if (!(arTarget->fAngleToleranceCCW >= value891)) {
+        self->fTargetAngleTolerance = arTarget->fAngleToleranceCCW;
     } else {
         self->fTargetAngleTolerance = value891;
     }
@@ -131,20 +126,13 @@ public:
 void BSPathingGoal_Write(layout::BSPathingGoal* self, uint64_t arStream)
 {
     BSPathingLocation_Write((reinterpret_cast<uint64_t>(&self->Location)));
-    const float value3 = self->fGoalRadius;
-    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(value3);
-    const float value6 = self->fZDelta;
-    reinterpret_cast<DispatchInterface_32*>(arStream)->DoWrite(value6);
-    const float value9 = self->TargetPoint.x;
-    reinterpret_cast<DispatchInterface_3f*>(arStream)->DoWrite(value9);
-    const float value12 = self->TargetPoint.y;
-    reinterpret_cast<DispatchInterface_4d*>(arStream)->DoWrite(value12);
-    const float value15 = self->TargetPoint.z;
-    reinterpret_cast<DispatchInterface_5b*>(arStream)->DoWrite(value15);
-    const float value18 = self->fTargetAngleTolerance;
-    reinterpret_cast<DispatchInterface_69*>(arStream)->DoWrite(value18);
-    const float value21 = self->fNormalizedSpeedAtGoal;
-    reinterpret_cast<DispatchInterface_81*>(arStream)->DoWrite(value21);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(self->fGoalRadius);
+    reinterpret_cast<DispatchInterface_32*>(arStream)->DoWrite(self->fZDelta);
+    reinterpret_cast<DispatchInterface_3f*>(arStream)->DoWrite(self->TargetPoint.x);
+    reinterpret_cast<DispatchInterface_4d*>(arStream)->DoWrite(self->TargetPoint.y);
+    reinterpret_cast<DispatchInterface_5b*>(arStream)->DoWrite(self->TargetPoint.z);
+    reinterpret_cast<DispatchInterface_69*>(arStream)->DoWrite(self->fTargetAngleTolerance);
+    reinterpret_cast<DispatchInterface_81*>(arStream)->DoWrite(self->fNormalizedSpeedAtGoal);
 }
 
 // @f4 0x142503a00  bspathfinding/BSPathingGoal.cpp:36

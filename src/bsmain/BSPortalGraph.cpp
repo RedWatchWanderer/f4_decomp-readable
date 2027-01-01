@@ -960,8 +960,7 @@ void BSPortalGraph_AddPortal(uint64_t self, uint64_t apPortal)
         const uint64_t callResult301 = BSPointerAllocator_Allocate((self + 0x38));
         *reinterpret_cast<uint64_t*>(callResult301 + 0x10) = apPortal;
         *reinterpret_cast<uint64_t*>(callResult301) = 0;
-        const uint64_t value461 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        *reinterpret_cast<uint64_t*>(callResult301 + 0x8) = value461;
+        *reinterpret_cast<uint64_t*>(callResult301 + 0x8) = *reinterpret_cast<const uint64_t*>(self + 0x30);
         const uint64_t value541 = *reinterpret_cast<const uint64_t*>(self + 0x30);
         if (!(value541 == 0)) {
             *reinterpret_cast<uint64_t*>(value541) = callResult301;

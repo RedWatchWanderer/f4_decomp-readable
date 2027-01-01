@@ -541,7 +541,6 @@ int BSPathBuilder::UpdatePathMoveToHigh(unsigned int aiCurrentVirtualNodeIndex)
         return BSPathing_UPDATE_DETAILED_PATH_RESULT::NO_CHANGE;
     }
     BSPathingSolution* value = spSolution;
-    int value5 = 0;
     int cur2 = 0;
     if (value->VirtualPathingNodes_iSize > (unsigned int)cur2)
     {
@@ -565,9 +564,8 @@ int BSPathBuilder::UpdatePathMoveToHigh(unsigned int aiCurrentVirtualNodeIndex)
     int value11 = inewLastLoadedNodeIndex;
     if (inewFirstLoadedNodeIndex <= inewLastLoadedNodeIndex)
     {
-        int value6 = inewFirstLoadedNodeIndex;
         int value7 = inewLastLoadedNodeIndex;
-        int i = value6;
+        int i = inewFirstLoadedNodeIndex;
         do
         {
             void* value9;
@@ -1534,26 +1532,19 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
     __int64 v1063;
     __int64 v1064;
     __int64 v1065;
-    __int64 v1066;
-    float v1067;
     unsigned int v1081;
     __int64 v1082;
     __int64 v1083;
-    unsigned int v1084;
     __int64 v1085;
     unsigned int v1086;
-    __int64 v1087;
-    unsigned int v1088;
     __int64 v1102;
     unsigned int v1103;
     __int64 v1104;
     int v_lh1;
     __int64 v1105;
     __int64 v1106;
-    __int64 v1107;
     __int64 v1108;
     __int64 v1109;
-    __int64 v1110;
     __int64 v1111;
     __int64 v1126;
     __int64 v1140;
@@ -1584,20 +1575,15 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
         v1063 = (__int64)((__int64)&lframe + (__int64)16);
         v1064 = (__int64)(arOrigin);
         v1065 = (__int64)(arOriginInfo);
-        v1066 = (__int64)(v1049);
-        v1067 = (float)(v1057);
-        BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint((__int64)(v1066), (__int64)(v1065), (__int64)(v1064), (float)(v1067), (__int64)(v1063));
+        BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint((__int64)(v1049), (__int64)(v1065), (__int64)(v1064), (float)(v1057), (__int64)(v1063));
         v1081 = (unsigned int)((unsigned int)(v1013));
         if ((unsigned int)*(int*)((char*)((__int64)&lframe) + 40) > (unsigned int)(v1013)) {
             do {
                 v1082 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
                 v1083 = (unsigned int)(v1081);
-                v1084 = (unsigned int)((unsigned int)0);
                 v1085 = (__int64)(*(__int64*)((char*)(v1082) + (v1083)*8));
                 v1086 = (unsigned int)(*(int*)((char*)(v1085)));
-                v1087 = (__int64)((__int64)&v_lh1);
-                v1088 = (unsigned int)(v1086);
-                BSCRC32_GenerateCRC_2((__int64)(v1087), (int)((int)(v1088)), (int)((int)(v1084)));
+                BSCRC32_GenerateCRC_2((__int64)(&v_lh1), (int)((int)(v1086)), (int)((int)(0)));
                 v1102 = (__int64)(*(__int64*)((char*)(aspLoadedNavmeshes) + 40));
                 if (v1102 != (__int64)0) {
                     v1103 = (unsigned int)(*(int*)((char*)(aspLoadedNavmeshes) + 12));
@@ -1605,8 +1591,7 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
                     v1105 = (unsigned int)(v1103 - (unsigned int)1);
                     v1106 = (__int64)(v1105 & v1104);
                     t18 = (__int64)(v1106 << (int)1);
-                    v1107 = (__int64)(v1106 + t18);
-                    t19 = (__int64)(v1107 << (int)3);
+                    t19 = (__int64)((__int64)(v1106 + t18) << (int)3);
                     v1108 = (__int64)(v1102 + t19);
                     if (v1108 != (__int64)0 && (__int64)*(__int64*)((char*)(v1108) + 16) != v1013) {
                         for (;;) {
@@ -1615,10 +1600,9 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
                                 if (v1108 != (__int64)0 && v1108 != (__int64)*(__int64*)((char*)(aspLoadedNavmeshes) + 24)) continue;
                             } else {
                                 v1109 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
-                                v1110 = (__int64)(arOutAllowedMeshesA);
                                 t25 = (__int64)(v1083 << (int)3);
                                 v1111 = (__int64)(v1109 + t25);
-                                AddUnique_BSNavmeshInfo_BSScrapArrayAllocator((__int64)(v1110), (__int64)(v1111));
+                                AddUnique_BSNavmeshInfo_BSScrapArrayAllocator((__int64)(arOutAllowedMeshesA), (__int64)(v1111));
                             }
                             break;
                         }

@@ -7883,19 +7883,14 @@ struct ObservedLayout1 {
 void bnet_impl_detail_FixedString_reserve_wchar_t(const ObservedLayout1* typed1, uint64_t arg2)
 {
     if (!(arg2 <= 0xfd0)) {
-        const uint64_t value231 = bnet_Logger_s_logFct;
-        if (!(value231 == 0)) {
-            const uint32_t value391 = bnet_Logger_s_minSeverity;
-            if (!(static_cast<int32_t>(value391) > static_cast<int32_t>(4))) {
-                const uint32_t value481 = bnet_Logger_s_maxDetail;
-                if (!(static_cast<int32_t>(value481) < static_cast<int32_t>(0))) {
+        if (!(bnet_Logger_s_logFct == 0)) {
+            if (!(static_cast<int32_t>(bnet_Logger_s_minSeverity) > static_cast<int32_t>(4))) {
+                if (!(static_cast<int32_t>(bnet_Logger_s_maxDetail) < static_cast<int32_t>(0))) {
                     bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, reinterpret_cast<uintptr_t>("FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert."), reinterpret_cast<uintptr_t>("FixedString size exceeded original capacity, memory will be allocated"));
                 }
             }
         }
-        const uint64_t value811 = typed1->field10;
-        const uint64_t value851 = typed1->field0;
-        if (!(static_cast<uint64_t>((static_cast<int64_t>((value811 - value851)) >> 1)) >= arg2)) {
+        if (!(static_cast<uint64_t>((static_cast<int64_t>((typed1->field10 - typed1->field0)) >> 1)) >= arg2)) {
             if (!(arg2 <= 0x7fffffffffffffffULL)) {
                 std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("vector<T> too long")));
             } else {

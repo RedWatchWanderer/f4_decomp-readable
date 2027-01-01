@@ -142,7 +142,6 @@ void bnet_ServerInfo_SetAllServers(Object* apArg1, void* apArg2, unsigned short 
     __int64 cur2;
     void* result;
     void* result2;
-    void* result3;
     cur = (Object2*)&apArg1->m10;
     cur2 = 0x14;
     do
@@ -160,7 +159,7 @@ void bnet_ServerInfo_SetAllServers(Object* apArg1, void* apArg2, unsigned short 
         else
         {
             result2 = bnet_impl_StringUtil_CodePointLength_char(apArg2);
-            result3 = bnet_impl_detail_FixedString_Append_char_256_0_1_uint64((uint8_t*)cur - 0x10, apArg2, result2);
+            bnet_impl_detail_FixedString_Append_char_256_0_1_uint64((uint8_t*)cur - 0x10, apArg2, result2);
         }
         L_86: ;
         ((Object2*)((uint8_t*)cur - 0x8))->m218 = apArg3;

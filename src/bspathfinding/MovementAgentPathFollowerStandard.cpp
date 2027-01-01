@@ -2630,18 +2630,15 @@ void MovementAgentPathFollowerStandard_SaveGame(__int64 obj, __int64 arStream)
     CheckEndReachedFunctorMapper_ctor((__int64)&mapper, obj + 296, obj + 312, obj + 328);
     ((PathFollowerStatePlayIdle *)(obj + 80))->SaveGame(*(BSPathingStreamWrite *)arStream, *(const ICheckEndReachedFunctorMapper *)((__int64)&mapper));
     __int64 ptr3 = obj + 144;
-    __int64 value2 = (__int64)&mapper;
     *(__int64*)ptr3;
-    ((PathFollowerStateFollowPathToParameter*)ptr3)->SaveGame(arStream, value2);
+    ((PathFollowerStateFollowPathToParameter*)ptr3)->SaveGame(arStream, (__int64)&mapper);
     ((PathFollowerStateTurnToAngle *)(obj + 104))->SaveGame(*(BSPathingStreamWrite *)arStream, *(const ICheckEndReachedFunctorMapper *)((__int64)&mapper));
     __int64 ptr4 = obj + 208;
-    __int64 value3 = (__int64)&mapper;
     *(__int64*)ptr4;
-    ((PathFollowerStateKeepLastDirection*)ptr4)->SaveGame(arStream, value3);
+    ((PathFollowerStateKeepLastDirection*)ptr4)->SaveGame(arStream, (__int64)&mapper);
     __int64 ptr5 = obj + 256;
-    __int64 value4 = (__int64)&mapper;
     *(__int64*)ptr5;
-    ((PathFollowerStateShortcut*)ptr5)->SaveGame(arStream, value4);
+    ((PathFollowerStateShortcut*)ptr5)->SaveGame(arStream, (__int64)&mapper);
     mapper.first = (__int64)CheckEndReachedFunctorMapper_vftable;
     if (mapper.third != 0) {
         BSScrapArrayAllocator_Deallocate((__int64)&mapper.second);
@@ -3106,7 +3103,6 @@ void MovementAgentPathFollowerStandard::StartLoadedPathCompleteState()
 {
 	BSPathingRequest* p1b02 = spRequest;
 	unsigned __int64 k1482 = PathFollowerStateKeepLastDirection_Init_float(&KeepLastDirectionState, &LastMovementEuler, spRequest->Goal_fNormalizedSpeedAtGoal, &StoppedMovingFunctor);
-	unsigned __int64 v1 = k1482;
 	pCurrentState = &KeepLastDirectionState;
 	eState = 0xa;
 }
@@ -3148,7 +3144,6 @@ unsigned __int64 PathFollowerStateKeepLastDirection_Init_float(void*, void*, flo
 void MovementAgentPathFollowerStandard::StartWaitingForFullStopState()
 {
 	unsigned __int64 k1482 = PathFollowerStateKeepLastDirection_Init_float(&KeepLastDirectionState, &LastMovementEuler, 0.0f, &StoppedMovingFunctor);
-	unsigned __int64 v0 = k1482;
 	pCurrentState = &KeepLastDirectionState;
 	eState = 8;
 }
@@ -3290,7 +3285,6 @@ unsigned __int64 PathFollowerStateKeepLastDirection_Init_float(void*, void*, flo
 void MovementAgentPathFollowerStandard::StartWaitForPathUpdateState()
 {
 	unsigned __int64 k1482 = PathFollowerStateKeepLastDirection_Init_float(&KeepLastDirectionState, &LastMovementEuler, 0.0f, &StoppedMovingFunctor);
-	unsigned __int64 v0 = k1482;
 	pCurrentState = &KeepLastDirectionState;
 	eState = 0xb;
 }

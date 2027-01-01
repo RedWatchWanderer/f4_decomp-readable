@@ -1922,8 +1922,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_char_Hash(uint64_t self, uint64_t aKey
     uint32_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aKey);
     BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&outputValue1), value1, BSCRC32::FORCE_CASE_NONE, 0);
-    const uint32_t value3 = outputValue1;
-    return value3;
+    return outputValue1;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_char_Hash
 

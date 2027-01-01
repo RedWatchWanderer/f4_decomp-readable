@@ -305,8 +305,7 @@ void BSCombinedTriShape_LinkObject(BSCombinedTriShape* apThis)
 {
 	BSTriShape_LinkObject();
 	unsigned __int64 createStructuredBuffer = BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, apThis->uiMaterialSize, apThis->uiNumObjects, 1, 1, apThis->pLocalMaterialData->u8, 0, 0);
-	unsigned __int64 v0 = createStructuredBuffer;
-	apThis->pMaterialData = v0;
+	apThis->pMaterialData = createStructuredBuffer;
 }
 }   // namespace ns_BSCombinedTriShape_LinkObject
 

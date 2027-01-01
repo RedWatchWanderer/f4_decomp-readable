@@ -828,28 +828,19 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
 {
     struct { __int64 q[12]; } lframe;
     unsigned int v1007;
-    layout::BSTSmartPointer_NavMesh* v1008;
-    BSScrapArray* v1009;
     __int64 v1010;
     __int64 v1012;
-    unsigned int v1013;
     unsigned int addUninitialized;
     __int64 v1027;
-    __int64 v1028;
     __int64 v1029;
-    NavMesh* v1030;
     NavMesh* v1031;
-    NavMesh* v1032;
     __int64 parentCell;
     __int64 pparentCell;
     __int64 v1046;
-    __int64 v1048;
     __int64 v1049;
-    __int64 v1063;
     __int64 threadScrapHeap;
     __int64 v1077;
     __int64 v1078;
-    __int64 v1079;
     __int64 v1080;
     __int64 v1081;
     __int64 v1095;
@@ -859,12 +850,10 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
     unsigned int v1099;
     unsigned int v1100;
     unsigned int v1101;
-    __int64 v1102;
     GridCell* get;
     TESObjectCELL* v1116;
     __int64 v1117;
     unsigned int v1122;
-    __int64 v1131;
     TESObjectCELL* skyCell;
     __int64 v1145;
     TESObjectCELL* v1146;
@@ -874,30 +863,24 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
     int t11;
     unsigned char t14;
     v1007 = (unsigned int)(static_cast<int>(arOutNewNavmeshesA->uiAllocSize));
-    v1008 = arspNavmesh;
-    v1009 = arOutNewNavmeshesA;
     v1010 = (__int64)((__int64)(arOutNewNavmeshesA) + (__int64)24);
     new ((AllocFunctor*)&lframe) AllocFunctor((void*)arOutNewNavmeshesA);
     v1012 = (__int64)((__int64)&lframe);
-    v1013 = (unsigned int)((int)8);
-    addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1010), (__int64)(v1012), (int)((int)(v1007)), (int)((int)(v1013)));
+    addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1010), (__int64)(v1012), (int)((int)(v1007)), (int)((int)(8)));
     if (addUninitialized != (unsigned int)(-1)) {
         v1027 = (unsigned int)(addUninitialized);
-        v1028 = (__int64)(v1009->pBuffer);
         t6 = (__int64)(v1027 << (int)3);
-        v1029 = (__int64)(v1028 + t6);
+        v1029 = (__int64)((__int64)(arOutNewNavmeshesA->pBuffer) + t6);
         if (v1029 != (__int64)0) {
-            v1030 = v1008->pPtr;
-            *(__int64*)((char*)(v1029)) = (__int64)(v1030);
-            v1031 = v1008->pPtr;
+            *(__int64*)((char*)(v1029)) = (__int64)(arspNavmesh->pPtr);
+            v1031 = arspNavmesh->pPtr;
             if (v1031 != (__int64)0) {
                 t9 = (__int64)((__int64)&v1031->uiRefCount);
                 t11 = (int)_InterlockedIncrement((long*)(t9));
             }
         }
     }
-    v1032 = v1008->pPtr;
-    parentCell = (__int64)NavMesh_GetParentCell((__int64)(v1032));
+    parentCell = (__int64)NavMesh_GetParentCell((__int64)(arspNavmesh->pPtr));
     pparentCell = (__int64)(parentCell);
     if (parentCell != (__int64)0) {
         t14 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(parentCell) + 64) & (unsigned char)1);
@@ -906,20 +889,17 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
             new ((ZeroPair*)((char*)&lframe + 60)) ZeroPair();
             *(__int64*)((char*)((__int64)&lframe) + 72) = (__int64)(v1046);
             if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                v1048 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
                 v1049 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                MemoryManager_UpdateInitState((__int64)(v1049), (__int64)(v1048));
+                MemoryManager_UpdateInitState((__int64)(v1049), (__int64)(MemoryManager_Instance_uiinitFence));
             }
-            v1063 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            threadScrapHeap = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(v1063));
+            threadScrapHeap = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(MemoryManager_Instance_cbuffer));
             v1077 = (__int64)((__int64)(*(__int64*)tes));
             new ((HeapPair*)((char*)&lframe + 80)) HeapPair((void*)threadScrapHeap);
             v1078 = (__int64)(((TES*)v1077)->pInteriorCell);
-            v1079 = (__int64)((__int64)&pparentCell);
-            *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1079);
+            *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(&pparentCell);
             v1080 = (__int64)((__int64)&lframe + (__int64)48);
-            *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)(v1008);
-            *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)(v1009);
+            *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)(arspNavmesh);
+            *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)(arOutNewNavmeshesA);
             *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1080);
             if (v1078 != (__int64)0) {
                 v1081 = (__int64)((__int64)&lframe + (__int64)16);
@@ -938,8 +918,7 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
                             if (v1097 == (unsigned int)1) {
                                 v1100 = (unsigned int)(v1099);
                                 v1101 = (unsigned int)(v1098);
-                                v1102 = (__int64)(v1095);
-                                get = GridCellArray_Get((__int64)(v1102), (int)((int)(v1101)), (int)((int)(v1100)));
+                                get = GridCellArray_Get((__int64)(v1095), (int)((int)(v1101)), (int)((int)(v1100)));
                                 v1116 = get->pCell;
                                 if (v1116 != (__int64)0) {
                                     if ((unsigned char)v1116->cCellState == (unsigned char)8) {
@@ -957,8 +936,7 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
                     } while (v1098 < v1096);
                     if (v1097 != (unsigned int)1) goto LCopy;
                 }
-                v1131 = (__int64)(v1077);
-                skyCell = TES_GetSkyCell((__int64)(v1131));
+                skyCell = TES_GetSkyCell((__int64)(v1077));
                 if (skyCell != (__int64)0) {
                     if ((unsigned char)skyCell->cCellState == (unsigned char)8) {
                         v1145 = (__int64)((__int64)&lframe + (__int64)16);
@@ -2547,10 +2525,9 @@ unsigned int BSTArray_Add_InjectedNavmeshRecord(Object* apThis, InjectedNavmeshR
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x20);
-	unsigned int v1 = (unsigned int)iindex;
 	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->u0 = aValue->uiNavmeshID;
@@ -2569,7 +2546,7 @@ unsigned int BSTArray_Add_InjectedNavmeshRecord(Object* apThis, InjectedNavmeshR
 	}
 	}
 	}
-	return v1;
+	return (unsigned int)iindex;
 }
 }   // namespace ns_BSTArray_Add_InjectedNavmeshRecord
 
@@ -2768,10 +2745,9 @@ unsigned int BSTArray_Add_ConnectExternalPortals(Object* apThis, ValidPortalLink
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x38);
-	unsigned int v1 = (unsigned int)iindex;
 	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->u0 = aValue->EdgeA_pNavMesh;
@@ -2783,7 +2759,7 @@ unsigned int BSTArray_Add_ConnectExternalPortals(Object* apThis, ValidPortalLink
 	v2->u30 = aValue->Score;
 	}
 	}
-	return v1;
+	return (unsigned int)iindex;
 }
 }   // namespace ns_BSTArray_Add_ConnectExternalPortals
 
@@ -2964,9 +2940,8 @@ void BSTArray_Clear_InjectedNavmeshRecord(BSTArray_DynamicNavmesh_BuildThread_In
         if (apArg1->iSize != 0)
         {
             void* value = &apArg1->pBuffer->spParentCell;
-            int value2 = apArg1->iSize;
             Object3* cur = (Object3*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 if (cur->m10 != 0)

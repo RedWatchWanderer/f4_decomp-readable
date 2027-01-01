@@ -527,17 +527,13 @@ uint64_t DamageImpactData_operator_assign(uint64_t arg1, uint64_t arSource)
             if (!(value211 == 0)) {
                 const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value211)->value));
                 if (!(atomicValue521 != 0)) {
-                    const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value211);
                     reinterpret_cast<NiRefObject*>(value211)->DeleteThis();
                 }
             }
         }
-        const __m128 value641 = _mm_load_ps(reinterpret_cast<const float*>(arSource));
-        _mm_store_ps(reinterpret_cast<float*>(arg1), value641);
-        const __m128 value701 = _mm_load_ps(reinterpret_cast<const float*>(arSource + 0x10));
-        _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x10), value701);
-        const __m128 value781 = _mm_load_ps(reinterpret_cast<const float*>(arSource + 0x20));
-        _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x20), value781);
+        _mm_store_ps(reinterpret_cast<float*>(arg1), _mm_load_ps(reinterpret_cast<const float*>(arSource)));
+        _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x10), _mm_load_ps(reinterpret_cast<const float*>(arSource + 0x10)));
+        _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x20), _mm_load_ps(reinterpret_cast<const float*>(arSource + 0x20)));
     }
     return arg1;
 }
@@ -5109,13 +5105,12 @@ bool GetCharacterBumperLayer(Object* areBumperLayer)
     void* value;
     void* result;
     unsigned char result2;
-    void* result3;
     if (echarBumperLayer == 0)
     {
         value = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
         result = BSFixedString_ctor_char(&tmp, "L_CHARBUMPER");
         result2 = bhkCollisionFilter_FindLayerByName(value, result, &echarBumperLayer);
-        result3 = BSFixedString_dtor(&tmp);
+        BSFixedString_dtor(&tmp);
         if (result2 == 0)
         {
             goto L_73;

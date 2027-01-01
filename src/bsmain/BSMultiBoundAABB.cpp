@@ -247,8 +247,7 @@ BSMultiBoundAABB* BSMultiBoundAABB_ctor(BSMultiBoundAABB* apThis)
 	apThis->Center_y = NiPoint3_ZERO_y;
 	apThis->Center_z = NiPoint3_ZERO_z;
 	apThis->HalfExtents_x = NiPoint3_ZERO;
-	float v0 = NiPoint3_ZERO_y;
-	apThis->HalfExtents_y = v0;
+	apThis->HalfExtents_y = NiPoint3_ZERO_y;
 	apThis->HalfExtents_z = NiPoint3_ZERO_z;
 	return apThis;
 }

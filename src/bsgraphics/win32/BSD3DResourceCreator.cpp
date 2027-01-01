@@ -1984,8 +1984,7 @@ uint64_t BSTLocklessQueue_PtrMultiProdCons_Add_Request(uint64_t);
 void BSD3DResourceCreator_AddRequestToQueue(uint64_t self)
 {
     BSTLocklessQueue_PtrMultiProdCons_Add_Request((self + 0x38100));
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x99150);
-    SetEvent(reinterpret_cast<void*>(value2));
+    SetEvent(reinterpret_cast<void*>(*reinterpret_cast<const uint64_t*>(self + 0x99150)));
 }
 }   // namespace ns_BSD3DResourceCreator_AddRequestToQueue
 

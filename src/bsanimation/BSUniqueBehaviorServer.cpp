@@ -1929,9 +1929,7 @@ unsigned __int64 BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(void*);
 void UniqueBehaviorServerHelper_dtor(UniqueBehaviorServerHelper* apThis)
 {
 	unsigned __int64 k482 = BSTScatterTableBase_dtor_hkbBehaviorGraph_BSTScatterTableHeapAllocator(&apThis->k48);
-	unsigned __int64 v0 = k482;
 	unsigned __int64 k182 = BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(&apThis->k18);
-	unsigned __int64 v1 = k182;
 	BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper = 0;
 }
 }   // namespace ns_UniqueBehaviorServerHelper_dtor
@@ -3069,9 +3067,7 @@ unsigned __int64 BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(void*);
 void BSTSingletonSDMOpStaticBuffer_UniqueBehaviorServerHelper_Destroy(UniqueBehaviorServerHelper* apPtr)
 {
 	unsigned __int64 k482 = BSTScatterTableBase_dtor_hkbBehaviorGraph_BSTScatterTableHeapAllocator(&apPtr->k48);
-	unsigned __int64 v0 = k482;
 	unsigned __int64 k182 = BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(&apPtr->k18);
-	unsigned __int64 v1 = k182;
 	BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper = 0;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_UniqueBehaviorServerHelper_Destroy

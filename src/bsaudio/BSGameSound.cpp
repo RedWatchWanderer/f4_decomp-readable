@@ -721,17 +721,14 @@ public:
 void BSGameSound_Pause(BSGameSound* self, uint64_t abFromCategory)
 {
     if (static_cast<uint8_t>(abFromCategory) != 0) {
-        const uint32_t value1 = self->uiStateFlags;
-        if ((static_cast<uint8_t>((value1 >> 7)) & 1) == 0) {
+        if ((static_cast<uint8_t>((self->uiStateFlags >> 7)) & 1) == 0) {
             return;
         }
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         reinterpret_cast<DispatchInterface_1e*>(self)->PauseImpl();
         return;
     }
     self->uiStateFlags = (self->uiStateFlags | 0x80000);
-    const uint32_t value2 = self->uiStateFlags;
-    if ((static_cast<uint8_t>((value2 >> 7)) & 1) == 0) {
+    if ((static_cast<uint8_t>((self->uiStateFlags >> 7)) & 1) == 0) {
         return;
     }
     reinterpret_cast<DispatchInterface_1e*>(self)->PauseImpl();
@@ -784,13 +781,10 @@ void BSGameSound_UnPause(BSGameSound* self, uint64_t abFromCategory)
         if (static_cast<uint8_t>(abFromCategory) == 0) {
             const uint64_t value501 = reinterpret_cast<uint64_t>(self->pCategory);
             if (value501 == 0) {
-                const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
                 reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
             } else {
-                const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value501);
                 const uint64_t callResult621 = reinterpret_cast<DispatchInterface_3e*>(value501)->CategoryPaused();
                 if (!(static_cast<uint8_t>(callResult621) != 0)) {
-                    const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
                     reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
                 }
             }
@@ -798,13 +792,10 @@ void BSGameSound_UnPause(BSGameSound* self, uint64_t abFromCategory)
             if (!((static_cast<uint8_t>((value231 >> 0x13)) & 1) != 0)) {
                 const uint64_t value501 = reinterpret_cast<uint64_t>(self->pCategory);
                 if (value501 == 0) {
-                    const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
                     reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
                 } else {
-                    const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value501);
                     const uint64_t callResult621 = reinterpret_cast<DispatchInterface_3e*>(value501)->CategoryPaused();
                     if (!(static_cast<uint8_t>(callResult621) != 0)) {
-                        const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
                         reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
                     }
                 }

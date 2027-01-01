@@ -158,12 +158,9 @@ public:
 void MovementMessageWarpToLocation_Write(uint64_t self, uint64_t arStream)
 {
     BSPathingLocation_Write((self + 16));
-    const float value3 = *reinterpret_cast<const float*>(self + 0x40);
-    reinterpret_cast<DispatchInterface_24*>(arStream)->DoWrite(value3);
-    const float value6 = *reinterpret_cast<const float*>(self + 0x44);
-    reinterpret_cast<DispatchInterface_32*>(arStream)->DoWrite(value6);
-    const float value9 = *reinterpret_cast<const float*>(self + 0x48);
-    reinterpret_cast<DispatchInterface_4a*>(arStream)->DoWrite(value9);
+    reinterpret_cast<DispatchInterface_24*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x40));
+    reinterpret_cast<DispatchInterface_32*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x44));
+    reinterpret_cast<DispatchInterface_4a*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x48));
 }
 
 // @f4 0x1425358e0  bspathfinding/MovementMessageWarpToLocation.cpp:84

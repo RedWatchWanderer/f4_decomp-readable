@@ -213,7 +213,6 @@ uint64_t BSParticleSystemManager_DetachChild(uint64_t self, uint64_t pkChild)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -329,7 +328,6 @@ uint64_t BSParticleSystemManager_DetachChildAt(uint64_t self, uint64_t i)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -483,7 +481,6 @@ uint64_t BSParticleSystemManager_SetAt(uint64_t self, uint64_t i, uint64_t pkChi
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -1224,7 +1221,6 @@ void BSParticleSystemManager_RemoveMasterParticleSystem_uint(__int64 obj, unsign
     __int64 ptr;
     __int64 value4;
     __int64 ptr2;
-    __int64 value5;
     __int64 ptr3;
     int interlockedDecrement;
     BSReadWriteLock_LockForRead((__int64)ParticleSystemManagerLock);
@@ -1237,9 +1233,8 @@ void BSParticleSystemManager_RemoveMasterParticleSystem_uint(__int64 obj, unsign
     if (value3 != 0) {
         ptr = *(__int64*)obj;
         value4 = (__int64)&ptr2;
-        value5 = value3;
         ptr2 = 0;
-        reinterpret_cast<BSParticleSystemManager*>(obj)->DetachChild(reinterpret_cast<NiAVObject *>(value5), *reinterpret_cast<NiPointer<NiAVObject>*>(value4));
+        reinterpret_cast<BSParticleSystemManager*>(obj)->DetachChild(reinterpret_cast<NiAVObject *>(value3), *reinterpret_cast<NiPointer<NiAVObject>*>(value4));
         ptr3 = ptr2;
         if (ptr3 != 0) {
             interlockedDecrement = _InterlockedDecrement((long*)(ptr3 + 8));
@@ -2428,7 +2423,6 @@ uint64_t BSParticleSystemManager_RemoveMasterParticleSystem_BSMasterParticleSyst
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }

@@ -45,7 +45,6 @@ inline uint32_t decref_15(int64_t * v1, int64_t * v3)
 
 void BSTextureStreamer_lambda_b91db845_operator_call(int64_t *self,int64_t *arTexture)
 {
-    int64_t *v1;
     int64_t *v3;
 
     MemoryContextScope ctx0(0x2a);
@@ -59,8 +58,7 @@ void BSTextureStreamer_lambda_b91db845_operator_call(int64_t *self,int64_t *arTe
         }
         *arTexture = (int64_t)self;
         if (v3 != (int64_t *)0x0) {
-            v1 = v3 + 1;
-            decref_15(v1, v3);
+            decref_15(v3 + 1, v3);
         }
     }
     return;
@@ -90,7 +88,6 @@ inline uint32_t decref_16(int64_t * v1, int64_t * v3, int64_t * v4)
 
 void BSTextureStreamer_lambda_629cb2bb_operator_call(int64_t *self,int64_t *arTexture)
 {
-    int64_t *v1;
     int64_t *v3;
     int64_t *v4;
 
@@ -105,8 +102,7 @@ void BSTextureStreamer_lambda_629cb2bb_operator_call(int64_t *self,int64_t *arTe
         }
         *arTexture = (int64_t)v4;
         if (v3 != (int64_t *)0x0) {
-            v1 = v3 + 1;
-            decref_16(v1, v3, v4);
+            decref_16(v3 + 1, v3, v4);
         }
     }
     return;
@@ -136,7 +132,6 @@ inline uint32_t decref_16(int64_t * v1, int64_t * v3, int64_t * v4)
 
 void BSTextureStreamer_lambda_b977ca9a_operator_call(int64_t *self,int64_t *arTexture)
 {
-    int64_t *v1;
     int64_t *v3;
     int64_t *v4;
 
@@ -151,8 +146,7 @@ void BSTextureStreamer_lambda_b977ca9a_operator_call(int64_t *self,int64_t *arTe
         }
         *arTexture = (int64_t)v4;
         if (v3 != (int64_t *)0x0) {
-            v1 = v3 + 1;
-            decref_16(v1, v3, v4);
+            decref_16(v3 + 1, v3, v4);
         }
     }
     return;

@@ -986,12 +986,11 @@ int BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_hkStringPtr(BSTArray_BSFixe
     {
         hkStringPtr* result2 = hkStringPtr_ctor_2(&tmp2, aP0);
         void** dest = apArg1->pBuffer + iindex;
-        hkStringPtr* result3 = result2;
         if (dest)
         {
-            BSFixedString_ctor_char(dest, ((unsigned __int64)result3->m_stringAndFlag) & 0xfffffffffffffffe);
+            BSFixedString_ctor_char(dest, ((unsigned __int64)result2->m_stringAndFlag) & 0xfffffffffffffffe);
         }
-        hkStringPtr_dtor(result3);
+        hkStringPtr_dtor(result2);
     }
     hkStringPtr_dtor((hkStringPtr*)aP0);
     return iindex;
@@ -2293,15 +2292,13 @@ extern unsigned char BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_vft
 void BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_dtor(BSAutoQueuedResourceCollection* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_vftable);
-    QueuedSubBehaviorHandles* value191 = self->spCollection.pPtr;
-    if (!(value191 == 0)) {
-        QueuedFile_QueueMe(reinterpret_cast<uint64_t>(value191));
+    if (!(self->spCollection.pPtr == 0)) {
+        QueuedFile_QueueMe(reinterpret_cast<uint64_t>(self->spCollection.pPtr));
     }
     QueuedSubBehaviorHandles* value331 = self->spCollection.pPtr;
     if (!(value331 == 0)) {
         const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value331->iRefCount)->fetch_sub(1) - 1);
         if (!(atomicValue421 != 0)) {
-            const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
             reinterpret_cast<IOTask*>(value331)->Invoke(1);
         }
     }
@@ -2758,10 +2755,8 @@ void BSSubBehaviorGraphSingletonData_dtor(BSSubBehaviorGraphSingletonData* apThi
         void* value8 = sub->m0;
         if (sub->m10 != 0)
         {
-            int value3 = sub->m10;
-            void* value4 = sub->m0;
-            void* cur = value4;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            void* cur = sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSFixedString_dtor(cur);
@@ -2783,10 +2778,8 @@ void BSSubBehaviorGraphSingletonData_dtor(BSSubBehaviorGraphSingletonData* apThi
         void* value19 = sub2->m0;
         if (sub2->m10 != 0)
         {
-            void* value14 = sub2->m0;
-            int value15 = sub2->m10;
-            void* cur3 = value14;
-            unsigned __int64 cur4 = (unsigned int)value15;
+            void* cur3 = sub2->m0;
+            unsigned __int64 cur4 = (unsigned int)sub2->m10;
             do
             {
                 BSFixedString_dtor(cur3);

@@ -216,10 +216,8 @@ BSNonUniformScaleExtraData* BSNonUniformScaleExtraData_ctor(BSNonUniformScaleExt
 	NiExtraData_ctor();
 	apThis->pVtable = BSNonUniformScaleExtraData_vftable;
 	apThis->Scale_x = NiPoint3_UNIT_ALL;
-	float v0 = NiPoint3_UNIT_ALL_y;
-	apThis->Scale_y = v0;
-	float v1 = NiPoint3_UNIT_ALL_z;
-	apThis->Scale_z = v1;
+	apThis->Scale_y = NiPoint3_UNIT_ALL_y;
+	apThis->Scale_z = NiPoint3_UNIT_ALL_z;
 	NiExtraData_SetName(apThis, BSNonUniformScaleExtraData_TagS);
 	return apThis;
 }

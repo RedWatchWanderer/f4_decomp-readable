@@ -490,10 +490,8 @@ void BSMasterParticleSystem::ClearAllEmitterObj()
         Object3* value8 = (Object3*)sub->m0;
         if (sub->m10 != 0)
         {
-            void* value2 = sub->m0;
-            int value3 = sub->m10;
-            Object3* cur = (Object3*)value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            Object3* cur = (Object3*)sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 if (cur->m0 != 0)

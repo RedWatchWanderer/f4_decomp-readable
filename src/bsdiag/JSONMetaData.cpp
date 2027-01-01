@@ -799,14 +799,11 @@ void* BGSJSONUtil_AddSpinnerData(void* arValue, float afMin, float afMax, float 
     JsonTemp temp;
     Json_Value_ctor_ValueType(&wip, Json::nullValue);
     void* result2 = Json_Value_ctor_double(&temp, (double)afMin);
-    void* result3 = Json_Value_operator_index_char_jsoncpp(&wip, MIN_JSON_NAME);
-    Json_Value_operator_assign(result3, result2);
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(&wip, MIN_JSON_NAME), result2);
     void* result5 = Json_Value_ctor_double(&temp, (double)afMax);
-    void* result6 = Json_Value_operator_index_char_jsoncpp(&wip, MAX_JSON_NAME);
-    Json_Value_operator_assign(result6, result5);
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(&wip, MAX_JSON_NAME), result5);
     void* result8 = Json_Value_ctor_double(&temp, (double)afStep);
-    void* result9 = Json_Value_operator_index_char_jsoncpp(&wip, STEP_JSON_NAME);
-    Json_Value_operator_assign(result9, result8);
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(&wip, STEP_JSON_NAME), result8);
     void* result11 = Json_Value_ctor_uint(&temp, auiPrec);
     void* result12 = Json_Value_operator_index_char_jsoncpp(&wip, PRECISION_JSON_NAME);
     Json_Value_operator_assign(result12, result11);

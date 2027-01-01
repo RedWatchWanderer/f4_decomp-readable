@@ -197,8 +197,7 @@ bool bhkCollisionQuery_CancelQuery(const bhkCollisionQueryResultHandle& arReques
         bcancelled = true;
     }
 
-    uint64_t value3 = arRequestHandle.ullData;
-    uint8_t type2 = (uint8_t)((value3 >> 0x3d) & 7);
+    uint8_t type2 = (uint8_t)((arRequestHandle.ullData >> 0x3d) & 7);
     if (type2 == 1 && ullrequestHandleID >= ullShapeCastRequestedBegin && ullrequestHandleID <= ullShapeCastRequestedEnd)
     {
         uint8_t low = (uint8_t)ullrequestHandleID;

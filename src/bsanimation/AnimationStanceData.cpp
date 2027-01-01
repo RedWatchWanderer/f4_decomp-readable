@@ -267,25 +267,21 @@ uint32_t BSTArray_Add_AnimationStanceFireLocationData_NiPoint3(BSTPointerArray* 
     if (iindex != -1)
     {
         unsigned char c = aP1->GridExtents_x;
-        float v0 = aP1->FireLocation_x;
         float v4 = aP1->FireLocation_y;
         unsigned char d = aP1->GridExtents_y;
-        (&tmp2.m0)[0] = v0;
+        (&tmp2.m0)[0] = aP1->FireLocation_x;
         float v8 = aP1->FireLocation_z;
         (&tmp2.m4)[0] = v4;
         tmp2.mc = c;
         tmp2.md = d;
         (&tmp2.m8)[0] = v8;
-        float v14 = aP1->GridStart_y;
-        (&tmp2.m14)[0] = v14;
-        float v10 = aP1->GridStart_x;
-        (&tmp2.m10)[0] = v10;
+        (&tmp2.m14)[0] = aP1->GridStart_y;
+        (&tmp2.m10)[0] = aP1->GridStart_x;
         void* p20 = aP1->pFireLocationGridArray;
         tmp2.m20 = p20;
-        float v18 = aP1->GridSize_x;
         float v1c = aP1->GridSize_y;
         void* arg = &tmp2;
-        (&tmp2.m18)[0] = v18;
+        (&tmp2.m18)[0] = aP1->GridSize_x;
         (&tmp2.m1c)[0] = v1c;
         BSTArray_ConstructItems_AnimationStanceFireLocationData_NiPoint3(apArg1, iindex, 1, aP0, arg);
     }
@@ -2155,28 +2151,24 @@ void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(__int6
 float AnimationStanceData_NiPoint3_AddFireLocationData(__int64 self, uint32_t auiFireLocationIndex, __int64 arGridLocation, __int64 arFireLocationTransformData)
 {
     struct { __int64 q[4]; } lframe;
-    uint32_t v1003;
     __int64 v1004;
     uint32_t v1006;
     __int64 v1007;
     uint32_t v1008;
     __int64 v1009;
     __int64 v1010;
-    uint32_t v1011;
     uint32_t v1012;
     uint32_t v1013;
     __int64 v1014;
     float v1029;
     float v1030;
     float v1031;
-    v1003 = (uint32_t)(auiFireLocationIndex);
     v1006 = (uint32_t)(*(signed char*)((char*)((__int64)(arGridLocation))));
-    v1007 = (__int64)v1003 * 6;
+    v1007 = (__int64)auiFireLocationIndex * 6;
     v1004 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 0x28));
     v1008 = (uint32_t)(*(signed char*)((char*)(v1004) + (v1007)*8 + 0x15));
-    v1011 = (uint32_t)(v1008 * v1006);
     v1012 = (uint32_t)(*(signed char*)((char*)((__int64)(arGridLocation)) + 1));
-    v1013 = (uint32_t)(v1011 + v1012);
+    v1013 = (uint32_t)((uint32_t)(v1008 * v1006) + v1012);
     v1014 = (__int64)v1013 + ((__int64)v1013 << 1);
     v1009 = (__int64)(*(__int64*)((char*)(v1004) + (v1007)*8 + 0x28));
     v1010 = (__int64)(__int64)&lframe;
@@ -2201,7 +2193,6 @@ float AnimationStanceFireLocationData_NiPoint3_AddFireLocationData(__int64 self,
     unsigned int v1003;
     unsigned int v1004;
     __int64 v1005;
-    unsigned int v1006;
     unsigned int v1007;
     __int64 v1008;
     __int64 v1009;
@@ -2212,9 +2203,8 @@ float AnimationStanceFireLocationData_NiPoint3_AddFireLocationData(__int64 self,
     float v1027;
     v1004 = (unsigned int)(*(signed char*)((char*)((__int64)(arGridLocation))));
     v1003 = (unsigned int)(*(signed char*)((char*)((__int64)(self)) + 13));
-    v1006 = (unsigned int)(v1003 * v1004);
     v1007 = (unsigned int)(*(signed char*)((char*)((__int64)(arGridLocation)) + 1));
-    uigridOffset = (unsigned int)(v1006 + v1007);
+    uigridOffset = (unsigned int)((unsigned int)(v1003 * v1004) + v1007);
     v1011 = (__int64)uigridOffset + ((__int64)uigridOffset << 1);
     v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 32));
     v1008 = (__int64)(__int64)&lframe;

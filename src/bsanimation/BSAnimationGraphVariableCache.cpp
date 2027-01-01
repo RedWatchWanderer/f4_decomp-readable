@@ -137,9 +137,8 @@ BSAnimationGraphVariableCache::~BSAnimationGraphVariableCache()
         if (this->VariableCacheA_iSize != 0)
         {
             void* value = this->VariableCacheA_pBuffer;
-            int value2 = this->VariableCacheA_iSize;
             void* cur = value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)this->VariableCacheA_iSize;
             do
             {
                 BSFixedString_dtor(cur);
@@ -182,10 +181,8 @@ BSAnimationGraphVariableCache::~BSAnimationGraphVariableCache()
         void* value21 = this->VariableCacheA_pBuffer;
         if (this->VariableCacheA_iSize != 0)
         {
-            void* value16 = this->VariableCacheA_pBuffer;
-            int value17 = this->VariableCacheA_iSize;
-            void* cur3 = value16;
-            unsigned __int64 cur4 = (unsigned int)value17;
+            void* cur3 = this->VariableCacheA_pBuffer;
+            unsigned __int64 cur4 = (unsigned int)this->VariableCacheA_iSize;
             do
             {
                 BSFixedString_dtor(cur3);

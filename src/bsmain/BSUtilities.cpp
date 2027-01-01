@@ -789,8 +789,7 @@ extern unsigned char BSFlattenedBoneTree_ms_RTTI[];
 
 uint32_t BSUtilities_lambda_0df06984_operator_call(lambda_0df06984* self, uint64_t apObj)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pretVal);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self->pretVal);
     if (value2 != 0) {
         return BSVisit::Continue;
     }
@@ -801,8 +800,7 @@ uint32_t BSUtilities_lambda_0df06984_operator_call(lambda_0df06984* self, uint64
     if (callResult1 != reinterpret_cast<uintptr_t>(BSFlattenedBoneTree_ms_RTTI)) {
         return BSVisit::Continue;
     }
-    const uint64_t value5 = reinterpret_cast<uint64_t>(self->pretVal);
-    *reinterpret_cast<uint64_t*>(value5) = apObj;
+    *reinterpret_cast<uint64_t*>(self->pretVal) = apObj;
     return BSVisit::Continue;
 }
 }   // namespace ns_BSUtilities_lambda_0df06984_operator_call
@@ -998,12 +996,10 @@ extern uint64_t BSGraphics_pDefaultContext;
 
 uint64_t BSGraphics_Renderer_QPosAdjust()
 {
-    const uint64_t value241 = BSGraphics_pCurContext;
-    if (value241 != 0) {
-        return (value241 + 0x2220);
+    if (BSGraphics_pCurContext != 0) {
+        return (BSGraphics_pCurContext + 0x2220);
     } else {
-        const uint64_t value331 = BSGraphics_pDefaultContext;
-        return (value331 + 0x2220);
+        return (BSGraphics_pDefaultContext + 0x2220);
     }
 }
 

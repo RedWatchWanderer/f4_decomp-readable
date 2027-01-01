@@ -691,8 +691,7 @@ bool bhkNPCollisionObject::GetLinearVelocity(hkVector4f& arLinVel)
             value4 = (hknpBodyId*)&tmp;
         }
         int value5 = value4->m_value;
-        void* result3 = bhkPhysicsSystem_getWorld(spSystem);
-        Object3* result4 = (Object3*)(hknpWorld_getBodyLinearVelocity(result3, value5));
+        Object3* result4 = (Object3*)(hknpWorld_getBodyLinearVelocity(bhkPhysicsSystem_getWorld(spSystem), value5));
         arLinVel.m_quad = result4->m_quad;
         return true;
     }
@@ -1197,8 +1196,7 @@ bool bhkNPCollisionObject::ApplyLinearImpulse(void* arLinImpl)
             value4 = (hknpBodyId*)&tmp;
         }
         int value5 = value4->m_value;
-        void* result3 = bhkPhysicsSystem_accessWorld(spSystem);
-        hknpBSWorld_applyBodyLinearImpulse(result3, value5, arLinImpl);
+        hknpBSWorld_applyBodyLinearImpulse(bhkPhysicsSystem_accessWorld(spSystem), value5, arLinImpl);
         return true;
     }
     return false;

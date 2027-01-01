@@ -1061,8 +1061,7 @@ struct BSStateVariableFilter_XAPO
 void BSStateVariableFilter_XAPO::DoApplyParams(Arg1* arParams)
 {
 	fCenterFrequency = arParams->u8;
-	float v0 = 1.0f / arParams->fc;
-	fInverseQ = v0;
+	fInverseQ = 1.0f / arParams->fc;
 	unsigned int u102 = arParams->u10;
 	eFilterMode = u102;
 }

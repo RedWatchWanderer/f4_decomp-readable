@@ -741,13 +741,11 @@ extern layout::BSGraphics_Context* BSGraphics_pDefaultContext;
 
 uint32_t BSGraphics_RenderTargetManager_QCurrentRenderTarget()
 {
-    const uint64_t value241 = BSGraphics_pCurContext;
-    if (!(value241 == 0)) {
-        const uint32_t value331 = *reinterpret_cast<const uint32_t*>(value241 + 0x1bf4);
+    if (!(BSGraphics_pCurContext == 0)) {
+        const uint32_t value331 = *reinterpret_cast<const uint32_t*>(BSGraphics_pCurContext + 0x1bf4);
         return value331;
     } else {
-        layout::BSGraphics_Context* value401 = BSGraphics_pDefaultContext;
-        const uint32_t value471 = value401->ShadowState.CurrentRenderTargetIndex;
+        const uint32_t value471 = BSGraphics_pDefaultContext->ShadowState.CurrentRenderTargetIndex;
         return value471;
     }
 }
@@ -1443,13 +1441,11 @@ extern layout::BSGraphics_Context* BSGraphics_pDefaultContext;
 
 uint32_t BSGraphics_RenderTargetManager_QCurrentCubeMapRenderTarget()
 {
-    const uint64_t value241 = BSGraphics_pCurContext;
-    if (!(value241 == 0)) {
-        const uint32_t value331 = *reinterpret_cast<const uint32_t*>(value241 + 0x1bfc);
+    if (!(BSGraphics_pCurContext == 0)) {
+        const uint32_t value331 = *reinterpret_cast<const uint32_t*>(BSGraphics_pCurContext + 0x1bfc);
         return value331;
     } else {
-        layout::BSGraphics_Context* value401 = BSGraphics_pDefaultContext;
-        const uint32_t value471 = value401->ShadowState.CurrentCubeMapRenderTargetIndex;
+        const uint32_t value471 = BSGraphics_pDefaultContext->ShadowState.CurrentCubeMapRenderTargetIndex;
         return value471;
     }
 }
@@ -8937,7 +8933,6 @@ unsigned int BSGraphicsRenderTargetManager_lambda_c100f464_operator_call(Object*
 	{
 	if (apHandles->Properties_bEnableFastClear == (unsigned char)v0->bEnableFastClear)
 	{
-	Type3_8* v1 = apThis->aprHandles;
 	apThis->aprHandles->p0 = apHandles;
 	return BSContainer::Stop;
 	}
@@ -9037,7 +9032,6 @@ unsigned int BSGraphicsRenderTargetManager_lambda_ee2d7e17_operator_call(Object*
 	{
 	if (apHandles->Properties_Use16BitsDepth == (unsigned char)v0->Use16BitsDepth)
 	{
-	Type3_8* v1 = apThis->aprHandles;
 	apThis->aprHandles->p0 = apHandles;
 	return BSContainer::Stop;
 	}
@@ -9968,37 +9962,27 @@ struct LFrame { __int64 q[3]; LFrame(__int64 table, __int64 allocator) { q[0] = 
 
 __int64 BSTArray_Add_CubeMapRenderTargetProperties(BSTArray* self, __int64 aValue)
 {
-    __int64 v1003;
-    BSTArray* v1004;
     __int64 v1005;
     __int64 v1006;
-    unsigned int v1007;
     unsigned int v1008;
-    __int64 v1009;
     __int64 addUninitialized;
     __int64 v1023;
-    __int64 v1024;
     __int64 v1025;
     __int64 v1026;
     __int64 t6;
-    v1003 = (__int64)((__int64)(aValue));
-    v1004 = self;
     v1005 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
     {
         LFrame lframe(v1005, (__int64)(self));
         v1006 = (__int64)((__int64)(self) + (__int64)16);
-        v1007 = (unsigned int)((int)8);
-        v1008 = (unsigned int)(static_cast<int>(v1004->iAllocSize));
-        v1009 = (__int64)((__int64)&lframe);
-        addUninitialized = (__int64)BSTArrayBase_AddUninitialized((__int64)(v1006), (__int64)(v1009), (int)((int)(v1008)), (int)((int)(v1007)));
+        v1008 = (unsigned int)(static_cast<int>(self->iAllocSize));
+        addUninitialized = (__int64)BSTArrayBase_AddUninitialized((__int64)(v1006), (__int64)(&lframe), (int)((int)(v1008)), (int)((int)(8)));
     }
     if ((unsigned int)(addUninitialized) != (unsigned int)(-1)) {
         v1023 = (unsigned int)((unsigned int)(addUninitialized));
-        v1024 = (__int64)(v1004->pBuffer);
         t6 = (__int64)(v1023 << (int)3);
-        v1025 = (__int64)(v1024 + t6);
+        v1025 = (__int64)((__int64)(self->pBuffer) + t6);
         if (v1025 != (__int64)0) {
-            v1026 = (__int64)(*(__int64*)((char*)(v1003)));
+            v1026 = (__int64)(*(__int64*)((char*)(aValue)));
             *(__int64*)((char*)(v1025)) = (__int64)(v1026);
         }
     }
@@ -10025,37 +10009,27 @@ struct LFrame { __int64 q[3]; LFrame(__int64 table, __int64 allocator) { q[0] = 
 
 __int64 BSTArray_Add_DepthStencilTargetProperties(BSTArray* self, __int64 aValue)
 {
-    __int64 v1003;
-    BSTArray* v1004;
     __int64 v1005;
     __int64 v1006;
-    unsigned int v1007;
     unsigned int v1008;
-    __int64 v1009;
     __int64 addUninitialized;
     __int64 v1023;
-    __int64 v1024;
     __int64 v1025;
     __int64 v1026;
     __int64 t6;
-    v1003 = (__int64)((__int64)(aValue));
-    v1004 = self;
     v1005 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
     {
         LFrame lframe(v1005, (__int64)(self));
         v1006 = (__int64)((__int64)(self) + (__int64)16);
-        v1007 = (unsigned int)((int)8);
-        v1008 = (unsigned int)(static_cast<int>(v1004->iAllocSize));
-        v1009 = (__int64)((__int64)&lframe);
-        addUninitialized = (__int64)BSTArrayBase_AddUninitialized((__int64)(v1006), (__int64)(v1009), (int)((int)(v1008)), (int)((int)(v1007)));
+        v1008 = (unsigned int)(static_cast<int>(self->iAllocSize));
+        addUninitialized = (__int64)BSTArrayBase_AddUninitialized((__int64)(v1006), (__int64)(&lframe), (int)((int)(v1008)), (int)((int)(8)));
     }
     if ((unsigned int)(addUninitialized) != (unsigned int)(-1)) {
         v1023 = (unsigned int)((unsigned int)(addUninitialized));
-        v1024 = (__int64)(v1004->pBuffer);
         t6 = (__int64)(v1023 << (int)3);
-        v1025 = (__int64)(v1024 + t6);
+        v1025 = (__int64)((__int64)(self->pBuffer) + t6);
         if (v1025 != (__int64)0) {
-            v1026 = (__int64)(*(__int64*)((char*)(v1003)));
+            v1026 = (__int64)(*(__int64*)((char*)(aValue)));
             *(__int64*)((char*)(v1025)) = (__int64)(v1026);
         }
     }
@@ -10082,37 +10056,27 @@ struct LFrame { __int64 q[3]; LFrame(__int64 table, __int64 allocator) { q[0] = 
 
 __int64 BSTArray_Add_RenderTargetProperties(BSTArray* self, __int64 aValue)
 {
-    __int64 v1003;
-    BSTArray* v1004;
     __int64 v1005;
     __int64 v1006;
-    unsigned int v1007;
     unsigned int v1008;
-    __int64 v1009;
     __int64 addUninitialized;
     __int64 v1023;
-    __int64 v1024;
     __int64 v1025;
     __int64 v1026;
     __int64 t6;
-    v1003 = (__int64)((__int64)(aValue));
-    v1004 = self;
     v1005 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
     {
         LFrame lframe(v1005, (__int64)(self));
         v1006 = (__int64)((__int64)(self) + (__int64)16);
-        v1007 = (unsigned int)((int)8);
-        v1008 = (unsigned int)(static_cast<int>(v1004->iAllocSize));
-        v1009 = (__int64)((__int64)&lframe);
-        addUninitialized = (__int64)BSTArrayBase_AddUninitialized((__int64)(v1006), (__int64)(v1009), (int)((int)(v1008)), (int)((int)(v1007)));
+        v1008 = (unsigned int)(static_cast<int>(self->iAllocSize));
+        addUninitialized = (__int64)BSTArrayBase_AddUninitialized((__int64)(v1006), (__int64)(&lframe), (int)((int)(v1008)), (int)((int)(8)));
     }
     if ((unsigned int)(addUninitialized) != (unsigned int)(-1)) {
         v1023 = (unsigned int)((unsigned int)(addUninitialized));
-        v1024 = (__int64)(v1004->pBuffer);
         t6 = (__int64)(v1023 << (int)3);
-        v1025 = (__int64)(v1024 + t6);
+        v1025 = (__int64)((__int64)(self->pBuffer) + t6);
         if (v1025 != (__int64)0) {
-            v1026 = (__int64)(*(__int64*)((char*)(v1003)));
+            v1026 = (__int64)(*(__int64*)((char*)(aValue)));
             *(__int64*)((char*)(v1025)) = (__int64)(v1026);
         }
     }

@@ -1956,7 +1956,6 @@ extern unsigned int uiArccastAngleCountC;
 void init_uiArccastAngleCountC()
 {
 	unsigned __int64 v0 = (__int64)(TWOPI_BSPathSmootherRayCast / fArccastAngleIncC);
-	float v1 = TWOPI_BSPathSmootherRayCast / fArccastAngleIncC;
 	uiArccastAngleCountC = (unsigned int)(v0);
 }
 }   // namespace ns_init_uiArccastAngleCountC

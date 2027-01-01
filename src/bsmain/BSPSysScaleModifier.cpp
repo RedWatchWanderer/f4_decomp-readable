@@ -41,7 +41,6 @@ void BSPSysScaleModifier_CopyMembers(uint64_t self, uint64_t pkDest)
         if (!(value211 == 0)) {
             const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value211)->value));
             if (!(atomicValue521 != 0)) {
-                const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value211);
                 reinterpret_cast<DispatchInterface_3d*>(value211)->DeleteThis();
             }
         }
@@ -93,8 +92,7 @@ void BSPSysScaleModifier_LoadBinary(BSPSysScaleModifier* apArg1, void* kStream)
     Object2* value5 = (Object2*)result3;
     if (result3 != 0)
     {
-        Object2* result4 = BSTableCurve_ctor(result3);
-        value5 = result4;
+        value5 = BSTableCurve_ctor(result3);
     }
     if (apArg1->spTableCurve != (void*)value5)
     {

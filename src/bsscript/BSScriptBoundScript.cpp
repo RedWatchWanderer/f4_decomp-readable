@@ -2805,11 +2805,10 @@ uint64_t BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(uint64_t, uin
 
 void BSTHashMapBase_GetAt_BoundScript(uint64_t self, ConstIterator* aWhere, uint64_t aKey, uint64_t aValue)
 {
-    layout::BSTScatterTableEntry_BSFixedString_SimpleValue* value1 = aWhere->pCurr;
-    if (value1 == 0) {
+    if (aWhere->pCurr == 0) {
         return;
     }
-    BSFixedString_operator_assign(aKey, reinterpret_cast<uint64_t>(value1));
+    BSFixedString_operator_assign(aKey, reinterpret_cast<uint64_t>(aWhere->pCurr));
     layout::BSTScatterTableEntry_BSFixedString_SimpleValue* value3 = aWhere->pCurr;
     if ((reinterpret_cast<uint64_t>(&value3->Value)) == aValue) {
         return;
@@ -2833,11 +2832,10 @@ uint64_t BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(uint64_t, uin
 
 void BSTScatterTableBase_GetAtImpl_SimpleValue(uint64_t self, ConstIterator* aWhere, uint64_t aKey, uint64_t aValue)
 {
-    layout::BSTScatterTableEntry_BSFixedString_SimpleValue* value1 = aWhere->pCurr;
-    if (value1 == 0) {
+    if (aWhere->pCurr == 0) {
         return;
     }
-    BSFixedString_operator_assign(aKey, reinterpret_cast<uint64_t>(value1));
+    BSFixedString_operator_assign(aKey, reinterpret_cast<uint64_t>(aWhere->pCurr));
     layout::BSTScatterTableEntry_BSFixedString_SimpleValue* value3 = aWhere->pCurr;
     if ((reinterpret_cast<uint64_t>(&value3->Value)) == aValue) {
         return;

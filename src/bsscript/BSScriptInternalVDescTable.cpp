@@ -40,12 +40,9 @@ uint64_t BSScript_Internal_VDescTable_RemoveTable();
 void BSScript_Internal_VDescTable_Adopt(layout::Internal_VDescTable* self, layout::Internal_VDescTable* arDescTable)
 {
     BSScript_Internal_VDescTable_RemoveTable();
-    layout::BSTTuple_BSFixedString* value2 = arDescTable->pEntries;
-    self->pEntries = value2;
-    const uint16_t value4 = arDescTable->usParamCount;
-    self->usParamCount = static_cast<uint16_t>(static_cast<uint32_t>(value4));
-    const uint16_t value6 = arDescTable->usTotalEntries;
-    self->usTotalEntries = static_cast<uint16_t>(static_cast<uint32_t>(value6));
+    self->pEntries = arDescTable->pEntries;
+    self->usParamCount = static_cast<uint16_t>(static_cast<uint32_t>(arDescTable->usParamCount));
+    self->usTotalEntries = static_cast<uint16_t>(static_cast<uint32_t>(arDescTable->usTotalEntries));
     arDescTable->pEntries = 0;
     arDescTable->usParamCount = 0;
     arDescTable->usTotalEntries = 0;

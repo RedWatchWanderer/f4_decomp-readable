@@ -1581,9 +1581,8 @@ BSTArray_BSFixedString* BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_dele
         if (apArg1->iSize != 0)
         {
             void* value = apArg1->pBuffer;
-            int value2 = apArg1->iSize;
             void* cur = value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 BSFixedString_dtor(cur);

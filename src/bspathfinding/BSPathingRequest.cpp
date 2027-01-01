@@ -267,10 +267,8 @@ BSPathingRequest::~BSPathingRequest()
         void* value7 = sub->m0;
         if (sub->m10 != 0)
         {
-            int value2 = sub->m10;
-            void* value3 = sub->m0;
-            void* cur = value3;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            void* cur = sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSPathingLocation_dtor(cur);

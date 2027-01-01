@@ -1470,32 +1470,24 @@ extern unsigned char PathingTaskData_ProcessPhysicsPathingTask_address[];
 uint32_t BSPathManager_lambda_86052b62_operator_call(lambda_86052b62* self, uint64_t arg2, BSTSmartPointer_PathingTaskData* aspTaskData)
 {
     PathingTaskData* value1 = aspTaskData->pPtr;
-    const uint8_t value2 = value1->bWaitingForRayCasts;
-    if (value2 != 0) {
-        const uint64_t value3 = reinterpret_cast<uint64_t>(self->jobsSubmitted);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3);
+    if (value1->bWaitingForRayCasts != 0) {
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self->jobsSubmitted);
         value1->bFirstOfJobBatch = static_cast<uint8_t>(value4 == 0);
-        const uint64_t value6 = reinterpret_cast<uint64_t>(self->apPhysicsPathingJobList);
         const uint64_t value7 = reinterpret_cast<uint64_t>(aspTaskData->pPtr);
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value6);
+        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self->apPhysicsPathingJobList);
         const uint64_t callResult1 = BSJobs_JobList_AddJob(value8, reinterpret_cast<uintptr_t>(PathingTaskData_ProcessPhysicsPathingTask_address), value7, 0);
-        const uint64_t value10 = reinterpret_cast<uint64_t>(self->jobsSubmitted);
-        *reinterpret_cast<uint32_t*>(value10) = (*reinterpret_cast<const uint32_t*>(value10) + 1);
+        *reinterpret_cast<uint32_t*>(self->jobsSubmitted) = (*reinterpret_cast<const uint32_t*>(self->jobsSubmitted) + 1);
         return BSContainer::Continue;
     }
-    const uint8_t value3 = value1->bWaitingForHavokPath;
-    if (value3 == 0) {
+    if (value1->bWaitingForHavokPath == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value4 = reinterpret_cast<uint64_t>(self->jobsSubmitted);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self->jobsSubmitted);
     value1->bFirstOfJobBatch = static_cast<uint8_t>(value5 == 0);
-    const uint64_t value7 = reinterpret_cast<uint64_t>(self->apPhysicsPathingJobList);
     const uint64_t value8 = reinterpret_cast<uint64_t>(aspTaskData->pPtr);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value7);
+    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self->apPhysicsPathingJobList);
     const uint64_t callResult1 = BSJobs_JobList_AddJob(value9, reinterpret_cast<uintptr_t>(PathingTaskData_ProcessPhysicsPathingTask_address), value8, 0);
-    const uint64_t value11 = reinterpret_cast<uint64_t>(self->jobsSubmitted);
-    *reinterpret_cast<uint32_t*>(value11) = (*reinterpret_cast<const uint32_t*>(value11) + 1);
+    *reinterpret_cast<uint32_t*>(self->jobsSubmitted) = (*reinterpret_cast<const uint32_t*>(self->jobsSubmitted) + 1);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSPathManager_lambda_86052b62_operator_call
@@ -1577,21 +1569,16 @@ uint64_t PathManagerServer_AttachTask(uint64_t, BSTSmartPointer_PathingTaskData*
 
 uint32_t BSPathManager_lambda_0e022c9f_operator_call(lambda_0e022c9f* self, uint64_t arg2, BSTSmartPointer_PathingTaskData* aspTaskData)
 {
-    PathingTaskData* value1 = aspTaskData->pPtr;
-    const uint8_t value2 = value1->bWaitingForRayCasts;
-    if (value2 != 0) {
+    if (aspTaskData->pPtr->bWaitingForRayCasts != 0) {
         return 1;
     }
-    const uint8_t value3 = value1->bWaitingForHavokPath;
-    if (value3 != 0) {
+    if (aspTaskData->pPtr->bWaitingForHavokPath != 0) {
         return 1;
     }
-    const uint8_t value4 = value1->bAttachFailed;
-    if (value4 == 0) {
+    if (aspTaskData->pPtr->bAttachFailed == 0) {
         return 1;
     }
-    PathManagerImpl* value5 = self->__this;
-    PathManagerServer_AttachTask(reinterpret_cast<uint64_t>(value5), aspTaskData);
+    PathManagerServer_AttachTask(reinterpret_cast<uint64_t>(self->__this), aspTaskData);
     return 1;
 }
 }   // namespace ns_BSPathManager_lambda_0e022c9f_operator_call

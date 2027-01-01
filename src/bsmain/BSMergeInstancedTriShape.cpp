@@ -30,20 +30,17 @@ void BSMergeInstancedTriShape_CopyMembers(BSMergeInstancedTriShape* self, uint64
             return;
         }
         const uint64_t callResult2 = BSGraphics_Renderer_IncRef_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value3);
-        const uint64_t value5 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
-        *reinterpret_cast<uint64_t*>(pkDest + 0x178) = value5;
+        *reinterpret_cast<uint64_t*>(pkDest + 0x178) = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
         return;
     }
     const uint64_t callResult2 = BSGraphics_Renderer_IncRef_StructuredBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value2);
-    const uint64_t value4 = reinterpret_cast<uint64_t>(self->pShapeDataBuffer);
-    *reinterpret_cast<uint64_t*>(pkDest + 0x170) = value4;
+    *reinterpret_cast<uint64_t*>(pkDest + 0x170) = reinterpret_cast<uint64_t>(self->pShapeDataBuffer);
     const uint64_t value6 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
     if (value6 == 0) {
         return;
     }
     BSGraphics_Renderer_IncRef_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value6);
-    const uint64_t value8 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
-    *reinterpret_cast<uint64_t*>(pkDest + 0x178) = value8;
+    *reinterpret_cast<uint64_t*>(pkDest + 0x178) = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
 }
 }   // namespace ns_BSMergeInstancedTriShape_CopyMembers
 
@@ -363,8 +360,7 @@ unsigned __int64 BSGraphics_Renderer_CreateByteBuffer(void*, unsigned int, unsig
 void BSMergeInstancedTriShape::SetupShapeIdLookupTable(unsigned __int64 apLookupTableData, unsigned int aDataSize)
 {
 	unsigned __int64 createByteBuffer = BSGraphics_Renderer_CreateByteBuffer(BSGraphics_gRenderer, (unsigned int)aDataSize, apLookupTableData);
-	unsigned __int64 v0 = createByteBuffer;
-	pLookupTableBuffer = v0;
+	pLookupTableBuffer = createByteBuffer;
 }
 }   // namespace ns_BSMergeInstancedTriShape_SetupShapeIdLookupTable
 

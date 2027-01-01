@@ -701,8 +701,7 @@ uint64_t BSCompoundFrustum_ProcessOcclusionShape(uint64_t self, uint64_t apShape
         return BSCompoundFrustum_ProcessPlane(self, apShape);
     }
     BSOcclusionBox_UpdateVertices(apShape);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apShape + 0x1d0);
-    return BSCompoundFrustum_ProcessMultiBound(self, value4);
+    return BSCompoundFrustum_ProcessMultiBound(self, *reinterpret_cast<const uint64_t*>(apShape + 0x1d0));
 }
 }   // namespace ns_BSCompoundFrustum_ProcessOcclusionShape
 

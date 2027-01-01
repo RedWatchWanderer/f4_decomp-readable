@@ -77,11 +77,10 @@ extern uint64_t DebugText_pInstance;
 
 void DebugText::Free()
 {
-    const uint64_t value1 = DebugText_pInstance;
-    if (value1 == 0) {
+    if (DebugText_pInstance == 0) {
         return;
     }
-    delete reinterpret_cast<DispatchInterface_18*>(value1);
+    delete reinterpret_cast<DispatchInterface_18*>(DebugText_pInstance);
     DebugText_pInstance = 0;
     return;
 }

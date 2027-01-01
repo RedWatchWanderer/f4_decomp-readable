@@ -799,9 +799,8 @@ void IMenu_ReleaseMenu(uint64_t self)
     SWFToCodeFunctionHandler_UnregisterCodeObject(self, self + 0x20);
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x28);
     if (!((static_cast<uint8_t>((value4 >> 6)) & 1) == 0)) {
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x30);
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value6, self + 0x20, value5);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value6, self + 0x20, *reinterpret_cast<const uint64_t*>(self + 0x30));
         *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint32_t*>(self + 0x28) = 0;
         return;

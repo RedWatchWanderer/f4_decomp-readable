@@ -229,7 +229,6 @@ uint8_t bnet_Job_SetIfNoError(uint64_t arg1, uint64_t arg2)
     if (!(!atomicSuccess2)) {
         const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(arg1 + 0x14)->exchange(1));
         if (!(atomicValue3 != 0)) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
             reinterpret_cast<DispatchInterface_1d*>(arg1)->Invoke();
             return 1;
         }

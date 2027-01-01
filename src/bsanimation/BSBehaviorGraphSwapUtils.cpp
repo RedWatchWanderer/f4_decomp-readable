@@ -493,9 +493,7 @@ unsigned __int64 hkbStateMachine_dtor(void*);
 void StateMachineDefaultConstruction_dtor(StateMachineDefaultConstruction* apThis)
 {
 	unsigned __int64 k1502 = hkbGenerator_dtor(&apThis->ReferencePoseGenerator);
-	unsigned __int64 v0 = k1502;
 	unsigned __int64 r1 = hkbStateMachine_dtor(&apThis->SwapStateMachineTemplate);
-	unsigned __int64 v1 = r1;
 	BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
 }
 }   // namespace ns_StateMachineDefaultConstruction_dtor
@@ -542,8 +540,7 @@ void BehaviorGraphSwapSetupFunctor_operator_call(uint64_t arg1, uint64_t arg2, u
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg3 + 0x43);
     if (!(value1 != 0x16)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        *reinterpret_cast<uint64_t*>(arg3 + 0x90) = value2;
+        *reinterpret_cast<uint64_t*>(arg3 + 0x90) = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
         *reinterpret_cast<uint8_t*>(arg1 + 0x10) = 1;
     }
 }
@@ -707,9 +704,7 @@ unsigned __int64 hkbStateMachine_dtor(void*);
 void BSTSingletonSDMOpStaticBuffer_StateMachineDefaultConstruction_Destroy(StateMachineDefaultConstruction* apPtr)
 {
 	unsigned __int64 k1502 = hkbGenerator_dtor(&apPtr->ReferencePoseGenerator);
-	unsigned __int64 v0 = k1502;
 	unsigned __int64 r1 = hkbStateMachine_dtor(&apPtr->SwapStateMachineTemplate);
-	unsigned __int64 v1 = r1;
 	BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_StateMachineDefaultConstruction_Destroy

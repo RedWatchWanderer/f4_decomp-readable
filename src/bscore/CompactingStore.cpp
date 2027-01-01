@@ -341,10 +341,8 @@ extern "C" void* (__stdcall *imp_VirtualAlloc)(void*, uintptr_t, uintptr_t, uint
 
 Store* CompactingStore_Store_ctor(Store* apArg1, void* auiSize, void* auiPrecommit)
 {
-    void* value3 = auiPrecommit;
-    void* value2 = auiSize;
     Store* value1 = apArg1;
-    IMemoryStoreBase_ctor(value1, value2, value3);
+    IMemoryStoreBase_ctor(value1, auiSize, auiPrecommit);
     int zero = 0;
     *(void**)value1 = CompactingStore_Store_vftable;
     (&value1->Lock)[0] = zero;
@@ -369,21 +367,21 @@ Store* CompactingStore_Store_ctor(Store* apArg1, void* auiSize, void* auiPrecomm
 
     uint32_t value6;
     uint32_t value7;
-    if ((uint64_t)value2 <= 0x10000)
+    if ((uint64_t)auiSize <= 0x10000)
     {
         value6 = 0x20000;
         value7 = 0x10000;
     }
     else
     {
-        value6 = ((uint32_t)(uint64_t)value2 + 0xffff) & 0xffff0000;
-        if ((uint64_t)value3 <= 0x10000)
+        value6 = ((uint32_t)(uint64_t)auiSize + 0xffff) & 0xffff0000;
+        if ((uint64_t)auiPrecommit <= 0x10000)
         {
             value7 = 0x10000;
         }
         else
         {
-            value7 = ((uint32_t)(uint64_t)value3 + 0xffff) & 0xffff0000;
+            value7 = ((uint32_t)(uint64_t)auiPrecommit + 0xffff) & 0xffff0000;
             value7 = value7 - 0x10000;
         }
     }
@@ -396,8 +394,7 @@ Store* CompactingStore_Store_ctor(Store* apArg1, void* auiSize, void* auiPrecomm
     (&value1->pAllocEndMin)[0] = value9;
     imp_VirtualAlloc(virtualAlloc, value7, 0x1000, 4);
 
-    CompactingStore_FreeBlock* value11 = value1->pAllocBase;
-    void* value12 = (uint8_t*)value11 + value8save;
+    void* value12 = (uint8_t*)value1->pAllocBase + value8save;
     (&value1->pStoreEnd)[0] = value12;
     (&value1->pNextStoreBlock)[0] = (uint8_t*)value12 - 0x10;
     void* value13 = (uint8_t*)value12 - 0x10000;
@@ -2328,22 +2325,16 @@ unsigned char CompactingStore_Store_QBlockIsValid(__int64 self, __int64 apBlock)
     __int64 v1003;
     __int64 v1004;
     __int64 v1005;
-    unsigned int v1006;
     unsigned char v1007;
     __int64 v1008;
-    __int64 v1009;
     __int64 v1010;
-    __int64 v1011;
     __int64 v1012;
     __int64 v1013;
     __int64 v1014;
     __int64 v1015;
     __int64 v1016;
     __int64 v1017;
-    __int64 v1018;
     __int64 v1019;
-    unsigned char v1020;
-    unsigned char v1021;
     unsigned char t1;
     unsigned char t5;
     unsigned char t13;
@@ -2357,18 +2348,15 @@ unsigned char CompactingStore_Store_QBlockIsValid(__int64 self, __int64 apBlock)
         if ((unsigned __int64)((__int64)(apBlock)) > (unsigned __int64)(v1003)) goto LocalL;
         v1004 = (__int64)(*(__int64*)((char*)((__int64)(apBlock)) + 8));
         v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 600));
-        v1006 = (unsigned int)((unsigned char)(v1004));
-        v1007 = (unsigned char)((unsigned char)(v1006) - (unsigned char)(v1005));
+        v1007 = (unsigned char)((unsigned char)(v1004) - (unsigned char)(v1005));
         t5 = (unsigned char)(v1007 & (unsigned char)15);
         if (t5 != (unsigned char)0) goto LocalL;
         if ((unsigned __int64)(v1004) < (unsigned __int64)(v1005)) goto LocalL;
         if ((unsigned __int64)(v1004) >= (unsigned __int64)*(__int64*)((char*)((__int64)(self)) + 40)) goto LocalL;
         v1008 = (__int64)(*(__int64*)((char*)(v1004)));
-        v1009 = (__int64)(v1008 - (__int64)16);
-        if (v1009 != (__int64)(apBlock)) goto LocalL;
+        if ((__int64)(v1008 - (__int64)16) != (__int64)(apBlock)) goto LocalL;
         v1010 = (unsigned int)((int)(-4));
-        v1011 = (__int64)(v1002 & v1010);
-        v1012 = (__int64)(v1011 + (__int64)(apBlock));
+        v1012 = (__int64)((__int64)(v1002 & v1010) + (__int64)(apBlock));
         if ((unsigned __int64)(v1012) > (unsigned __int64)(v1003)) goto LocalL;
     } else {
         v1013 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 16));
@@ -2392,15 +2380,12 @@ unsigned char CompactingStore_Store_QBlockIsValid(__int64 self, __int64 apBlock)
         t25 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1015)) & (unsigned char)1);
         if (t25 != (unsigned char)0) goto LocalL;
         v1017 = (unsigned int)((int)(-4));
-        v1018 = (__int64)(v1002 & v1017);
-        v1019 = (__int64)(v1018 + (__int64)(apBlock));
+        v1019 = (__int64)((__int64)(v1002 & v1017) + (__int64)(apBlock));
         if ((unsigned __int64)(v1019) > (unsigned __int64)(v1014)) goto LocalL;
     }
-    v1020 = (unsigned char)((unsigned char)1);
-    return (unsigned char)(v1020);
+    return (unsigned char)(1);
     LocalL:;
-    v1021 = (unsigned char)((unsigned char)0);
-    return (unsigned char)(v1021);
+    return (unsigned char)(0);
 }
 }   // namespace ns_CompactingStore_Store_QBlockIsValid
 

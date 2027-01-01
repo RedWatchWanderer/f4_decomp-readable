@@ -622,8 +622,7 @@ struct BlockPage { char pad00[0x10]; FreeBlock* pBlocks; char pad18[0x2]; unsign
 FreeBlock* bhkThreadMemorySource_BlockPage_PopBlock(BlockPage* self)
 {
     FreeBlock* pblock = self->pBlocks;
-    FreeBlock* value2 = pblock->pNext;
-    self->pBlocks = value2;
+    self->pBlocks = pblock->pNext;
     self->usFreeElem = (self->usFreeElem + static_cast<uint16_t>(0xffff));
     return pblock;
 }
@@ -1408,10 +1407,9 @@ struct CriticalSectionGuard {
 HeapBlock* __fastcall bhkThreadMemorySource_BaseAllocate(bhkThreadMemorySource* thisPtr, unsigned __int64 ainBytes, int& arOutBytes) {
     CriticalSectionGuard guard(&thisPtr->Lock);
     HeapBlock* result = bhkThreadMemorySource_BaseBlockAllocate(thisPtr, (ainBytes + 15) & 0xFFFFFFFFFFFFFFF0ULL, &arOutBytes);
-    HeapBlock* v8 = result;
     if (guard.section != nullptr) {
         LeaveCriticalSection(&guard.section->CriticalSection);
-        return v8;
+        return result;
     }
     return result;
 }

@@ -52,8 +52,7 @@ void PathIdleData_Write(uint64_t self, uint64_t arStream)
 {
     MovementCorrection_Write((self + 4));
     IdleResultMovementData_Write(self + 0xa0, arStream);
-    const float value4 = *reinterpret_cast<const float*>(self + 0x180);
-    reinterpret_cast<DispatchInterface142567a40_36*>(arStream)->DoWrite(value4);
+    reinterpret_cast<DispatchInterface142567a40_36*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x180));
     const uint8_t value7 = *reinterpret_cast<const uint8_t*>(self + 0x184);
     reinterpret_cast<DispatchInterface142567a40_46*>(arStream)->DoWrite(static_cast<uint32_t>(value7));
     const uint8_t value10 = *reinterpret_cast<const uint8_t*>(self + 0x185);

@@ -13932,9 +13932,8 @@ uint64_t BSFixedString_dtor(uint64_t, uint32_t);
 
 void BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveLast(layout::BSTArray_BSFixedString_BSScrapArrayAllocator* self)
 {
-    const uint32_t value1 = self->iSize;
     const uint64_t value2 = reinterpret_cast<uint64_t>(self->pBuffer);
-    BSFixedString_dtor(value2 + (static_cast<uint64_t>((value1 - 1)) * 8), (value1 - 1));
+    BSFixedString_dtor(value2 + (static_cast<uint64_t>((self->iSize - 1)) * 8), (self->iSize - 1));
     self->iSize = (self->iSize - 1);
 }
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveLast

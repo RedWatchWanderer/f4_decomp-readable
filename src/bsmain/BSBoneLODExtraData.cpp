@@ -590,8 +590,7 @@ uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 BSBoneLODTuple* BSBoneLODTuple_ctor_BSBoneLODExtraData(BSBoneLODTuple* self, const BSBoneLODTuple* aBoneLOD)
 {
-    const uint32_t value1 = aBoneLOD->uiDistance;
-    self->uiDistance = value1;
+    self->uiDistance = aBoneLOD->uiDistance;
     BSFixedString_ctor_2((reinterpret_cast<uint64_t>(&self->BoneName)), (reinterpret_cast<uint64_t>(aBoneLOD) + 8));
     return self;
 }

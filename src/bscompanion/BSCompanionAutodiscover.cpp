@@ -70,7 +70,6 @@ void BSCompanionAutodiscover_dtor(BSCompanionAutodiscover* apThis)
 {
 	apThis->pVtable = BSCompanionAutodiscover_vftable;
 	unsigned __int64 k182 = BSThread_dtor(&apThis->k18);
-	unsigned __int64 v0 = k182;
 	BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover = 0;
 }
 }   // namespace ns_BSCompanionAutodiscover_dtor
@@ -145,11 +144,10 @@ void BSCompanionAutodiscover_KillSDM()
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
     *reinterpret_cast<uint8_t*>((value1 + 0x18) + 0x60) = 0;
     BSCompanionThread_Close((value1 + 0x18));
-    const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
-    if (value4 == 0) {
+    if (BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover == 0) {
         return;
     }
-    reinterpret_cast<BSCompanionAutodiscover*>(value4)->Invoke(0);
+    reinterpret_cast<BSCompanionAutodiscover*>(BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover)->Invoke(0);
     BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover = 0;
 }
 }   // namespace ns_BSCompanionAutodiscover_KillSDM

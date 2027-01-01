@@ -255,8 +255,7 @@ bool BSMultisound_lambda_d1e6de3c_operator_call(uint64_t self, uint64_t arComp)
     const uint64_t callResult1 = BSSoundHandle_IsValid(arComp + 0x58);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint8_t*>(value2) = static_cast<uint8_t>(callResult1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
-    const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4);
+    const uint8_t value5 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(self));
     return value5 == static_cast<uint8_t>(0);
 }
 

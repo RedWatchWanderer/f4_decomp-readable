@@ -1272,11 +1272,9 @@ void NiObjectNET_SetName(NiAVObject*, unsigned __int64);
 
 unsigned int BSConnectPoint_lambda_aef4d95e_operator_call(Object* apThis, NiAVObject* apObject)
 {
-	unsigned __int64 v0 = apThis->newName;
-	unsigned char newName = BSConnectPoint_GetNewName(&apObject->m_kName, apThis->apSuffix->u0, v0);
+	unsigned char newName = BSConnectPoint_GetNewName(&apObject->m_kName, apThis->apSuffix->u0, apThis->newName);
 	if ((unsigned char)newName)
 	{
-	unsigned __int64 v1 = newName;
 	NiObjectNET_SetName(apObject, apThis->newName);
 	}
 	return BSVisit::Continue;
@@ -2312,10 +2310,9 @@ unsigned int BSConnectPoint_lambda_a7b8fb39_operator_call(Object* apThis, NiObje
 	v0 = 0;
 	}
 	apThis->newData->pParent = v0;
-	Type2_0* v1 = apThis->newData;
 	if (apThis->newData->pParent)
 	{
-	unsigned char u102 = BSConnectPoint_ConnectToParent(v1, apThis->arChildren);
+	unsigned char u102 = BSConnectPoint_ConnectToParent(apThis->newData, apThis->arChildren);
 	apThis->bres->u0 = (unsigned char)u102;
 	}
 	return !apThis->bres->u0;
@@ -3411,7 +3408,6 @@ bool bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject(__int64 arArra
 {
     struct { __int64 q[6]; } lframe;
     __int64 v1007;
-    __int64 v1008;
     __int64 v1009;
     bool bsuccess;
     __int64 v1023;
@@ -3422,14 +3418,12 @@ bool bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject(__int64 arArra
     __int64 v1028;
     __int64 v1042;
     __int64 v1043;
-    __int64 v1044;
     __int64 v1045;
     __int64 v1046;
     __int64 v1047;
     __int64 v1048;
     __int64 v_lh1;
     int v1062;
-    __int64 v1063;
     __int64 v1064;
     __int64 v1065;
     __int64 v1079;
@@ -3440,14 +3434,9 @@ bool bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject(__int64 arArra
     __int64 v1097;
     __int64 v1111;
     __int64 v1125;
-    __int64 v1139;
-    bool v1140;
-    __int64 v1141;
-    __int64 v1142;
     __int64 v_l24;
     __int64 v_w_rsp;
     v1007 = (unsigned int)((unsigned int)0);
-    v1008 = (__int64)((__int64)(arArray));
     v1009 = (__int64)((__int64)&lframe + (__int64)40);
     bsuccess = false;
     *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1007);
@@ -3463,11 +3452,10 @@ bool bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject(__int64 arArra
     v1028 = (__int64)((__int64)&lframe + (__int64)40);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1024);
     BSTArrayBase_InitialReserve((__int64)(v1028), (__int64)(v1027), (int)((int)(v1026)), (int)((int)(v1025)));
-    ScrapArrayView* view = (ScrapArrayView*)(v1008);
+    ScrapArrayView* view = (ScrapArrayView*)(arArray);
     v1042 = (unsigned int)(view->size);
     v1043 = (unsigned int)((unsigned int)(v1007));
     v1043 = (__int64)(view->begin());
-    v1044 = (unsigned int)(v1042);
     v1045 = (__int64)(view->end());
     v1042 = (__int64)(v1043);
     while (v1043 != v1045)
@@ -3481,11 +3469,10 @@ bool bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject(__int64 arArra
         }
     v1062 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 40));
     if (v1062 != (unsigned int)0) {
-        v1063 = (__int64)((__int64)&bsuccess);
         v1064 = (__int64)((__int64)&lframe);
         v1065 = (__int64)((__int64)&lframe + (__int64)16);
-        *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1063);
-        *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1008);
+        *(__int64*)((char*)((__int64)&lframe)) = (__int64)(&bsuccess);
+        *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(arArray);
         BSTArray_ForEach_lambda_67436ce3((__int64)(v1065), (__int64)(v1064));
         v1062 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 40));
     }
@@ -3511,12 +3498,8 @@ bool bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject(__int64 arArra
     }
     v1125 = (__int64)((__int64)&lframe + (__int64)40);
     BSTArrayBase_dtor((__int64)(v1125));
-    v1139 = (__int64)((__int64)&v_l24);
-    v1140 = v1080;
-    v1141 = (__int64)(*(__int64*)((char*)(v1139) + 48));
-    v1142 = (__int64)(*(__int64*)((char*)(v1139) + 56));
-    v_w_rsp = (__int64)(v1139);
-    return v1140;
+    v_w_rsp = (__int64)(&v_l24);
+    return v1080;
 }
 }   // namespace ns_bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject
 

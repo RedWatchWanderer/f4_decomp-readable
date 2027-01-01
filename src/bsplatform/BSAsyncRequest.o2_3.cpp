@@ -281,10 +281,8 @@ uint64_t BSPlatform_BSDownloadRequest_ctor(uint64_t self, uint64_t rhs)
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(rhs + 0x60);
     *reinterpret_cast<uint64_t*>(rhs + 0x60) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x60) = value3;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(rhs + 0x68);
-    *reinterpret_cast<uint64_t*>(self + 0x68) = value6;
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(rhs + 0x70);
-    *reinterpret_cast<uint64_t*>(self + 0x70) = value8;
+    *reinterpret_cast<uint64_t*>(self + 0x68) = *reinterpret_cast<const uint64_t*>(rhs + 0x68);
+    *reinterpret_cast<uint64_t*>(self + 0x70) = *reinterpret_cast<const uint64_t*>(rhs + 0x70);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(rhs + 0x78);
     *reinterpret_cast<uint64_t*>(rhs + 0x78) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x78) = value10;

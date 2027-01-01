@@ -514,8 +514,7 @@ void hkObjectResource_stealContents_hkRootLevelContainer(uint64_t self)
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult2 = hkRootLevelContainer_staticClass();
     const uint64_t callResult3 = hkClass_getName(callResult2);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value4 + 0x48);
-    reinterpret_cast<HelperCallback_4e>(value7)(self, callResult3, callResult1);
+    reinterpret_cast<HelperCallback_4e>(*reinterpret_cast<const uint64_t*>(value4 + 0x48))(self, callResult3, callResult1);
     return;
 }
 }   // namespace ns_hkObjectResource_stealContents_hkRootLevelContainer

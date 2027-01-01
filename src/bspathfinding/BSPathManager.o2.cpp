@@ -1225,10 +1225,8 @@ unsigned __int64 BSPrecisionTimer_GetTimer();
 void BSPathManager::SetUpdateTime(float afTime)
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
-	unsigned __int64 v0 = timer;
-	UpdateTimer_iStartTime = v0;
+	UpdateTimer_iStartTime = timer;
 	unsigned __int64 v1 = (__int64)(BSPrecisionTimer_fFrequencyMS * afTime);
-	float v2 = BSPrecisionTimer_fFrequencyMS * afTime;
 	UpdateTimer_iTargetTime = v1;
 }
 

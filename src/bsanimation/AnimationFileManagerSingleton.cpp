@@ -1134,8 +1134,7 @@ uint32_t SendEventForLoadedIdles(uint64_t arSendEventA)
     bsent = false;
     localState1.value2 = reinterpret_cast<uintptr_t>(&bsent);
     BSAnimationGraphManager_VisitActiveGraph_lambda_24438e4e(value2, reinterpret_cast<uintptr_t>(&localState1));
-    const uint8_t value6 = bsent;
-    return static_cast<uint32_t>(value6);
+    return static_cast<uint32_t>(bsent);
 }
 }   // namespace ns_SendEventForLoadedIdles
 

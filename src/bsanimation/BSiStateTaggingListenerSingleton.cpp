@@ -58,7 +58,6 @@ void BSiStateTaggingListenerSingleton_dtor(BSiStateTaggingListenerSingleton* apT
 {
 	apThis->pVtable = BSiStateTaggingListenerSingleton_vftable;
 	unsigned __int64 r0 = IiStateTaggingListenerSingleton_dtor();
-	unsigned __int64 v0 = r0;
 	BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton = 0;
 }
 }   // namespace ns_BSiStateTaggingListenerSingleton_dtor

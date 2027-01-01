@@ -1016,8 +1016,7 @@ uint64_t MovementAgentPathFollowerVirtual_LoadGame(uint64_t self, uint64_t arStr
 {
     uint32_t outputValue1;
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value351 = outputValue1;
-    *reinterpret_cast<uint32_t*>(self + 0x40) = value351;
+    *reinterpret_cast<uint32_t*>(self + 0x40) = outputValue1;
     reinterpret_cast<DispatchInterface_34*>(arStream)->DoReadPathingRequest(self + 0x48);
     const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(arStream)->DoReadPathingSolution(self + 0x50);
     const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x50);

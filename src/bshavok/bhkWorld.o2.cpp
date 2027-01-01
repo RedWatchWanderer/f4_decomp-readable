@@ -905,8 +905,7 @@ void atexit_TheadLocalColObjDeferredReleaseA()
         if (TheadLocalColObjDeferredReleaseA_iSize != 0)
         {
             void* value = TheadLocalColObjDeferredReleaseA;
-            int value2 = TheadLocalColObjDeferredReleaseA_iSize;
-            unsigned __int64 cur = (unsigned int)value2;
+            unsigned __int64 cur = (unsigned int)TheadLocalColObjDeferredReleaseA_iSize;
             Object* cur2 = (Object*)value;
             Object2* value11;
             do
@@ -917,10 +916,8 @@ void atexit_TheadLocalColObjDeferredReleaseA()
                     Object2* value10 = (Object2*)cur2->m0;
                     if (cur2->m10 != 0)
                     {
-                        void* value5 = cur2->m0;
-                        int value6 = cur2->m10;
-                        Object2* cur3 = (Object2*)value5;
-                        unsigned __int64 cur4 = (unsigned int)value6;
+                        Object2* cur3 = (Object2*)cur2->m0;
+                        unsigned __int64 cur4 = (unsigned int)cur2->m10;
                         do
                         {
                             if (cur3->m0 != 0)

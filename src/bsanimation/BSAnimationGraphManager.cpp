@@ -499,7 +499,6 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
 { bool r_ret1;
     struct { __int64 rz_v; } v1009;
 
-    __int64 v1011;
     __int64 rz_v2;
     unsigned __int64 v1013;
     __int64 v_l72;
@@ -508,30 +507,21 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
     bool v1029;
 
     unsigned int v1034;
-    unsigned int v1035;
 
-    __int64 v1037;
 
     __int64 v1040;
     __int64 v1041;
     __int64 v1042;
-    __int64 v1043;
-    __int64 v1044;
     unsigned int processGraphEvent;
-    __int64 v1060;
-    __int64 v1062;
     __int64 v1063;
 
     U_v1061 v1061;
     struct { __int64 rz_v; } v1065;
-    unsigned int v1066;
     ;
     __int64 rz_v3;
     __int64 v1082;
     __int64 v1083;
     __int64 v1084;
-    __int64 v1085;
-    __int64 v1086;
     unsigned int v1100;
     unsigned int v1101;
 
@@ -553,7 +543,6 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
     v1009.rz_v = (__int64)((__int64)(self) + (__int64)208);
 
     v1013 = (unsigned int)((unsigned int)0);
-    v1011 = (__int64)((__int64)(self));
     rz_v2 = (__int64)(v1009.rz_v);
     v_l72 = (__int64)(v1009.rz_v);
     BSSpinLock_Lock((__int64)(rz_v2), (int)((int)(v1013)));
@@ -561,49 +550,41 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
     v1028 = (unsigned int)((unsigned int)0);
 
         v1034 = (unsigned int)((int)2496);
-        v1035 = (unsigned int)((unsigned int)0);
-        v1029 = false; for (BSAnimationGraphManager_DependentManagerSmartPtr curr : *(BSTArray_BSAnimationGraphManager_DependentManagerSmartPtr*)((char*)(v1011) + 88)) {
+        v1029 = false; for (BSAnimationGraphManager_DependentManagerSmartPtr curr : *(BSTArray_BSAnimationGraphManager_DependentManagerSmartPtr*)((char*)(self) + 88)) {
 
-            v1037 = (__int64)(curr.uiPtrAndFlagsStorage);
 
             v1040 = (__int64)(curr.uiPtrAndFlagsStorage);
             v1041 = (__int64)(v1040);
 
             v1042 = (__int64)(v1041 & (__int64)(-2));
             if (v1042 != (__int64)0) {
-                v1043 = (__int64)(((__int64)((__int64)(arEventC))));
-                v1044 = (__int64)(v1042);
-                processGraphEvent = (int)BSAnimationGraphManager_ProcessGraphEvent((__int64)(v1044), (__int64)(v1043));
+                processGraphEvent = (int)BSAnimationGraphManager_ProcessGraphEvent((__int64)(v1042), (__int64)(arEventC));
                 if (processGraphEvent != (unsigned int)0) {
-                    v1060 = (__int64)(curr.uiPtrAndFlagsStorage);
-                    v1062 = (unsigned int)(v1034);
-                    v1063 = (__int64)(v1060 & (__int64)(-2));
+                    v1063 = (__int64)((__int64)(curr.uiPtrAndFlagsStorage) & (__int64)(-2));
                     Smc_etMemContextS smc_v1064(115);
                     v1065.rz_v = (__int64)(v1063 + (__int64)200);
-                    v1066 = (unsigned int)((unsigned int)0);
 
                     rz_v3 = (__int64)(v1065.rz_v);
 
                     v1029 = true;
-                    BSSpinLock_Lock((__int64)(rz_v3), (int)((int)(v1066)));
+                    BSSpinLock_Lock((__int64)(rz_v3), (int)((int)(0)));
                     v1082 = (unsigned int)(*(int*)((char*)(v1063) + 216));
                     if ((unsigned int)(v1082) < (unsigned int)*(int*)((char*)(v1063) + 80)) {
                         t18 = (int)((int)*(int*)((char*)(v1063) + 64) & (int)((-2147483647 - 1)));
                         v1083 = (t18 != (int)0) ? (__int64)(v1063 + (__int64)72) : (__int64)(*(__int64*)((char*)(v1063) + 72));
 
                         v1084 = (__int64)(*(__int64*)((char*)(v1083) + (v1082)*8));
-                        struct { } v_lh0; v1085 = (__int64)((__int64)&v_lh0);
-                        v1086 = (__int64)(v1084 + (__int64)16);
-                        BSTEventSource_BSActiveGraphIfInactiveEvent_Notify((__int64)(v1086), (__int64)(v1085));
+                        struct { } v_lh0; 
+                        BSTEventSource_BSActiveGraphIfInactiveEvent_Notify((__int64)(v1084 + (__int64)16), (__int64)(&v_lh0));
                     }
                     if (v1065.rz_v != (__int64)0) {
                         v1100 = (unsigned int)(*(int*)((char*)(v1065.rz_v) + 4));
                         v1101 = (unsigned int)(v1100 + (unsigned int)(-1));
                         if (v1101 == (unsigned int)0) {
-                            *(int*)((char*)(v1065.rz_v)) = (int)(v1035);
+                            *(int*)((char*)(v1065.rz_v)) = (int)(0);
                             _mm_mfence();
                             t24 = (__int64)((__int64)&*(int*)((char*)(v1065.rz_v) + 4));
-                            v_w_rax = (int)_InterlockedCompareExchange((long*)(t24), (long)((int)(v1035)), (long)((int)(v1100)));
+                            v_w_rax = (int)_InterlockedCompareExchange((long*)(t24), (long)((int)(0)), (long)((int)(v1100)));
                             goto LocalL;
                         }
                         t28 = (__int64)((__int64)&*(int*)((char*)(v1065.rz_v) + 4));

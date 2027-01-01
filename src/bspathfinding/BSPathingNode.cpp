@@ -90,10 +90,8 @@ extern "C" BSPathingNode* BSPathingNode_ctor_BSPathingLocation_NiPoint3(BSPathin
     uint32_t v0 = arTangent.x;
     self->spActionAtNode = nullptr;
     self->Tangent_x = v0;
-    uint32_t v1 = arTangent.y;
-    self->Tangent_y = v1;
-    uint32_t v2 = arTangent.z;
-    self->Tangent_z = v2;
+    self->Tangent_y = arTangent.y;
+    self->Tangent_z = arTangent.z;
     self->Location_uiClientData = 0;
     return self;
 }

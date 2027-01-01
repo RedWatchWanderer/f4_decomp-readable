@@ -89,7 +89,6 @@ void BSMultiBoundNode_CopyMembers(BSMultiBoundNode* self, uint64_t pDest, uint64
         if (!(value481 == 0)) {
             const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value481)->value));
             if (!(atomicValue811 != 0)) {
-                const uint64_t value871 = *reinterpret_cast<const uint64_t*>(value481);
                 reinterpret_cast<NiRefObject*>(value481)->DeleteThis();
             }
         }
@@ -107,8 +106,7 @@ void BSMultiBoundNode_LoadBinary(uint64_t self, NiStream* arStream)
 {
     NiNode_LoadBinary();
     NiStream_ReadLinkID(arStream);
-    const uint32_t value3 = arStream->m_BSStreamHeader.uiVersion;
-    if (value3 < 0x4e) {
+    if (arStream->m_BSStreamHeader.uiVersion < 0x4e) {
         return;
     }
     arStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x148), 4);
@@ -150,7 +148,6 @@ void BSMultiBoundNode_LinkObject(BSMultiBoundNode* self, uint64_t arStream)
             if (atomicValue621 != 0) {
                 return;
             } else {
-                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value291);
                 reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
                 return;
             }

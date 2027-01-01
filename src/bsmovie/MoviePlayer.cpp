@@ -172,7 +172,6 @@ void Movie_dtor(Movie* apThis)
 {
 	apThis->pVtable = Movie_vftable;
 	unsigned __int64 stop = Movie_Stop();
-	unsigned __int64 v0 = stop;
 	unsigned __int64 instance = BSAudioManager_QInstance();
 	BSAudioManager_MasterVolumeChangedSinkRegistrar(instance, 0, apThis);
 	apThis->pVtable = BSTEventSink_BSAudioUtil_MasterVolumeChangedEvent_vftable;
@@ -1270,8 +1269,7 @@ void* Movie_scalar_deleting_dtor(Movie* apArg1, int apArg2)
 {
     apArg1->m0 = Movie_vftable;
     Movie_Stop(apArg1, apArg2);
-    void* result2 = BSAudioManager_QInstance();
-    BSAudioManager_MasterVolumeChangedSinkRegistrar(result2, 0, apArg1);
+    BSAudioManager_MasterVolumeChangedSinkRegistrar(BSAudioManager_QInstance(), 0, apArg1);
     apArg1->m0 = BSTEventSink_BSAudioUtil_MasterVolumeChangedEvent_vftable;
     if ((apArg2 & 1) != 0)
     {

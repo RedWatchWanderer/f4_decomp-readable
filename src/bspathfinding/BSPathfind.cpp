@@ -945,10 +945,8 @@ void BSPathing::UnlockExpiredNavMeshesForRead()
             Object3* value7 = (Object3*)ExpiredNavmeshArray_pBuffer;
             if (sub->m10 != 0)
             {
-                void* value2 = ExpiredNavmeshArray_pBuffer;
-                int value3 = sub->m10;
-                Object3* cur = (Object3*)value2;
-                unsigned __int64 cur2 = (unsigned int)value3;
+                Object3* cur = (Object3*)ExpiredNavmeshArray_pBuffer;
+                unsigned __int64 cur2 = (unsigned int)sub->m10;
                 do
                 {
                     if (cur->m0 != 0)
@@ -1048,8 +1046,7 @@ uint64_t TrianglePathWaterAndLedgeSplitter_ctor(uint64_t self, uint64_t arReques
 {
     *reinterpret_cast<uint64_t*>(self + 0x8) = arRequest;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TrianglePathWaterAndLedgeSplitter_vftable);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arRequest + 0xc0);
-    *reinterpret_cast<uint32_t*>((self + 0x14) - 0x4) = value3;
+    *reinterpret_cast<uint32_t*>((self + 0x14) - 0x4) = *reinterpret_cast<const uint32_t*>(arRequest + 0xc0);
     GenerateNodeForArcParameters_ctor((self + 0x14));
     *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
@@ -1094,12 +1091,10 @@ extern uint64_t BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
 void ExpiredNavmeshesReadLock_Lock(ExpiredNavmeshesReadLock* self)
 {
-    const uint8_t value1 = self->bLocked;
-    if (value1 != 0) {
+    if (self->bLocked != 0) {
         return;
     }
-    const uint64_t value2 = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-    BSReadWriteLock_LockForRead((value2 + 0x30));
+    BSReadWriteLock_LockForRead((BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 0x30));
     self->bLocked = 1;
     return;
 }
@@ -1113,12 +1108,10 @@ extern uint64_t BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
 void ExpiredNavmeshesReadLock_Unlock(ExpiredNavmeshesReadLock* self)
 {
-    const uint8_t value1 = self->bLocked;
-    if (value1 == 0) {
+    if (self->bLocked == 0) {
         return;
     }
-    const uint64_t value2 = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-    BSPathing_UnlockExpiredNavMeshesForRead(value2);
+    BSPathing_UnlockExpiredNavMeshesForRead(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS);
     self->bLocked = 0;
     return;
 }

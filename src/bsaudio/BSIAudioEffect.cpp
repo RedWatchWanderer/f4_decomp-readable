@@ -462,8 +462,7 @@ float BSAudioEffects_BSStateVariableFilterParams_CalculateMaxCenterFreq(float af
     const float value41 = 2.0f;
     const float value201 = 1.0f;
     const float callResult391 = asinf_2((value201 - (value201 / (afQValue * value41))), (afQValue * value41), (value201 / (afQValue * value41)));
-    const float value441 = 0.318309873f;
-    return (callResult391 * (afSampleRate * value441));
+    return (callResult391 * (afSampleRate * 0.318309873f));
 }
 
 // @f4 0x141aec0f0  bsaudio/BSIAudioEffect.cpp:154

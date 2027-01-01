@@ -4619,10 +4619,8 @@ Manager::~Manager()
         void* value12 = sub2->m0;
         if (sub2->m10 != 0)
         {
-            int value7 = sub2->m10;
-            void* value8 = sub2->m0;
-            void* cur = value8;
-            unsigned __int64 cur2 = (unsigned int)value7;
+            void* cur = sub2->m0;
+            unsigned __int64 cur2 = (unsigned int)sub2->m10;
             do
             {
                 BSFixedString_dtor(cur);
@@ -6099,7 +6097,6 @@ uint64_t BSResource_Location_CreateAsyncStream(uint64_t self, uint64_t apPath, u
     uint64_t pdummy;
     pdummy = 0;
     if (!(apPath == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult1 = reinterpret_cast<Location*>(self)->DoCreateAsyncStream(apPath, arpResult, reinterpret_cast<uintptr_t>(&pdummy), static_cast<uint8_t>(abWritable), apTraverser);
         return callResult1;
     }
@@ -8605,8 +8602,7 @@ uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t self, uint64_t arResult)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = 0;
     const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value4 = outputValue1;
-    *reinterpret_cast<uint64_t*>(arResult) = value4;
+    *reinterpret_cast<uint64_t*>(arResult) = outputValue1;
     return callResult1;
 }
 

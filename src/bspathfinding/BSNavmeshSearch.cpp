@@ -36,8 +36,7 @@ BSNavmeshSearch* BSNavmeshSearch_ctor(BSNavmeshSearch* apThis)
 	AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor();
 	apThis->pVtable = BSNavmeshSearch_vftable;
 	apThis->pFilters = 0;
-	float v0 = fPreferredTriangleMultiplierSC_uValue_str;
-	apThis->fPreferredTriangleMultiplier = v0;
+	apThis->fPreferredTriangleMultiplier = fPreferredTriangleMultiplierSC_uValue_str;
 	return apThis;
 }
 }   // namespace ns_BSNavmeshSearch_ctor

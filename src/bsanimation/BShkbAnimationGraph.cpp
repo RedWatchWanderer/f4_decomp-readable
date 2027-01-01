@@ -1038,14 +1038,11 @@ uint64_t BShkbAnimationGraph_SyncNonTransControllers(uint64_t, uint64_t);
 void BShkbAnimationGraph_PostGenerate(uint64_t self, uint64_t apResults)
 {
     if (!(apResults == 0)) {
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(self + 0x390);
-        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(value141);
+        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x390));
         *reinterpret_cast<uint32_t*>(value211 + 0x38) = 0x3f800000;
-        const uint64_t value311 = *reinterpret_cast<const uint64_t*>(self + 0x390);
-        BShkbAnimationGraph_SyncNonTransControllers(self, value311);
+        BShkbAnimationGraph_SyncNonTransControllers(self, *reinterpret_cast<const uint64_t*>(self + 0x390));
     }
-    const uint16_t value431 = *reinterpret_cast<const uint16_t*>(self + 0x3c0);
-    BShkbAnimationGraph_InterpPose(self, static_cast<uint32_t>(value431), 0);
+    BShkbAnimationGraph_InterpPose(self, static_cast<uint32_t>(*reinterpret_cast<const uint16_t*>(self + 0x3c0)), 0);
     const uint64_t callResult671 = reinterpret_cast<BSIRagdollDriver*>(self)->IsPhysicsDrivenImpl();
     if (static_cast<uint8_t>(callResult671) != 0) {
         return;
@@ -1054,8 +1051,7 @@ void BShkbAnimationGraph_PostGenerate(uint64_t self, uint64_t apResults)
         if (static_cast<uint16_t>(static_cast<uint32_t>(value771)) == 0) {
             return;
         } else {
-            const uint64_t value891 = *reinterpret_cast<const uint64_t*>(self + 0x1f8);
-            const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value891);
+            const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x1f8));
             const int16_t value1171 = *reinterpret_cast<const int16_t*>(value1071 + 0x34);
             BShkbUtils_SyncSceneGraphs((static_cast<uint64_t>(static_cast<int64_t>(value1171)) + value1071), self + 0x2a0, static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value771))), self + 0x360);
             return;
@@ -3393,8 +3389,7 @@ void BShkbAnimationGraph_GetRagdollPhysicsWorldImpl(BShkbAnimationGraph* self, v
     hkbnpRagdollInterface* pinterface = BSRagdollUtils_GetNPRagdollInterface(rag);
     if (pinterface && pinterface->m_ragdoll.m_pntr) {
         void* vt = *(void**)pinterface;
-        void** v2 = (void**)vt;
-        if (((bool(__fastcall*)(void*))v2[4])(pinterface)) {
+        if (((bool(__fastcall*)(void*))((void**)vt)[4])(pinterface)) {
             void* p = pinterface->m_ragdoll.m_pntr;
             *arpWorld = *(void**)((char*)p + 0x18);
         }
@@ -13857,8 +13852,7 @@ uint64_t BSTScatterTableEntry_ctor_SavedLookAtModifierData(uint64_t self, uint64
     *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
     const uint8_t value6 = *reinterpret_cast<const uint8_t*>(aValue + 0x2);
     *reinterpret_cast<uint8_t*>(self + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(aValue + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0xc) = value8;
+    *reinterpret_cast<uint32_t*>(self + 0xc) = *reinterpret_cast<const uint32_t*>(aValue + 0x4);
     const uint8_t value10 = *reinterpret_cast<const uint8_t*>(aValue + 0x8);
     *reinterpret_cast<uint8_t*>(self + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(value10));
     BSTArray_ctor_BShkbAnimationGraph(self + 0x18, aValue + 0x10);
@@ -13942,8 +13936,7 @@ uint64_t BSTScatterTableEntry_ctor_SavedPoseMatchingGenData(BSTScatterTableEntry
     self->Value.iBestMatch = value4;
     const uint32_t value6 = *reinterpret_cast<uint32_t*>(&aValue->fTimeSinceBetterMatch);
     *reinterpret_cast<uint32_t*>(&self->Value.fTimeSinceBetterMatch) = value6;
-    const uint32_t value8 = *reinterpret_cast<uint32_t*>(&aValue->fError);
-    *reinterpret_cast<uint32_t*>(&self->Value.fError) = value8;
+    *reinterpret_cast<uint32_t*>(&self->Value.fError) = *reinterpret_cast<uint32_t*>(&aValue->fError);
     const uint32_t value10 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(aValue) + 0x10);
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + 0x18) = value10;
     self->pNext = reinterpret_cast<BSTScatterTableEntry*>(apNext);

@@ -53,16 +53,13 @@ extern uint32_t bnet_Logger_s_maxDetail;
 
 uint8_t bnet_DefaultAssertHandler(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = bnet_Logger_s_logFct;
-    if (value1 == 0) {
+    if (bnet_Logger_s_logFct == 0) {
         return 0;
     }
-    const uint32_t value2 = bnet_Logger_s_minSeverity;
-    if (static_cast<int32_t>(value2) > static_cast<int32_t>(6)) {
+    if (static_cast<int32_t>(bnet_Logger_s_minSeverity) > static_cast<int32_t>(6)) {
         return 0;
     }
-    const uint32_t value3 = bnet_Logger_s_maxDetail;
-    if (static_cast<int32_t>(value3) < static_cast<int32_t>(0)) {
+    if (static_cast<int32_t>(bnet_Logger_s_maxDetail) < static_cast<int32_t>(0)) {
         return 0;
     }
     bnet_Logger_Log_bnet_BdkAssertLogT(6, reinterpret_cast<uintptr_t>("(%s, line %d ) %s : %s"), arg3, arg4, arg1, arg2);

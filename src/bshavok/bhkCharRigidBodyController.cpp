@@ -1477,8 +1477,7 @@ void bhkCharRigidBodyController::SyncCharRB()
 	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld();
 	hknpBSCharacterRigidBody_setWorld(p4702, accessWorld);
 	GetBodyIdImpl(&kLocal8);
-	unsigned int v1 = kLocal8.u0;
-	CharRigidBody_spCharRigidObject->u10 = v1;
+	CharRigidBody_spCharRigidObject->u10 = kLocal8.u0;
 }
 }   // namespace ns_bhkCharRigidBodyController_SyncCharRB
 
@@ -1788,8 +1787,7 @@ uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t self)
     uint32_t outputValue1;
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
     (*reinterpret_cast<const MemberCallback_11*>(value61 + 0x208))(self, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value231 = outputValue1;
-    if (!(value231 == 0x7fffffff)) {
+    if (!(outputValue1 == 0x7fffffff)) {
         const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value331 + 0x210))(self);
         const uint32_t value451 = *reinterpret_cast<const uint32_t*>(callResult391 + 0x6c);
@@ -1799,8 +1797,7 @@ uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t self)
                 const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
                 const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x20);
                 if (!(value711 == 0)) {
-                    const uint64_t value801 = *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
-                    return value801;
+                    return *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
                 } else {
                     return static_cast<uint64_t>(0);
                 }
@@ -1811,8 +1808,7 @@ uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t self)
             const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x20);
             if (!(value711 == 0)) {
-                const uint64_t value801 = *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
-                return value801;
+                return *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
             } else {
                 return static_cast<uint64_t>(0);
             }

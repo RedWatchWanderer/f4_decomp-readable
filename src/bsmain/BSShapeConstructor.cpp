@@ -270,8 +270,6 @@ extern "C" void BSSphereConstructor_CreateVertexArray();
 unsigned char BSSphereConstructor_CreateTriangleData(__int64 self, BSScrapArray_NiPoint3* arVertexArray, __int64 arColorArray, BSScrapArray_unsigned_short* arIndicesArray)
 {
     struct { __int64 q[2]; } lframe;
-    BSScrapArray_unsigned_short* v1007;
-    BSScrapArray_NiPoint3* v1008;
     uint32_t v1022;
     uint32_t v1023;
     __int64 v1024;
@@ -285,41 +283,37 @@ unsigned char BSSphereConstructor_CreateTriangleData(__int64 self, BSScrapArray_
     uint32_t addUninitialized;
     __int64 v1059;
     __int64 v1060;
-    unsigned char v1064;
     __int64 t11;
-    v1007 = arIndicesArray;
-    v1008 = arVertexArray;
     BSSphereConstructor_CreateVertexArray();
-    v1022 = (uint32_t)(static_cast<int>(v1008->iSize));
-    v1023 = (uint32_t)(static_cast<int>(v1007->uiAllocSize));
+    v1022 = (uint32_t)(static_cast<int>(arVertexArray->iSize));
+    v1023 = (uint32_t)(static_cast<int>(arIndicesArray->uiAllocSize));
     v1024 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
     v1025 = (__int64)((__int64)&lframe);
-    v1026 = (__int64)(reinterpret_cast<__int64>(v1007) + (__int64)24);
+    v1026 = (__int64)(reinterpret_cast<__int64>(arIndicesArray) + (__int64)24);
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1024);
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1007);
+    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(arIndicesArray);
     v1031 = (unsigned char)BSTArrayBase_SetAllocSize((__int64)(v1026), (__int64)(v1025), (int)(v1023), (int)(v1022), (int)2);
     i = (uint32_t)((uint32_t)0);
-    if ((uint32_t)v1008->iSize > i) {
+    if ((uint32_t)arVertexArray->iSize > i) {
         v1041 = (__int64)((__int64)BSTArrayBase_IAllocatorFunctor_vftable);
         do {
             v1043 = (__int64)((__int64)&lframe);
-            v1044 = (__int64)(reinterpret_cast<__int64>(v1007) + (__int64)24);
+            v1044 = (__int64)(reinterpret_cast<__int64>(arIndicesArray) + (__int64)24);
             *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1024);
-            *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1007);
+            *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(arIndicesArray);
             addUninitialized = BSTArrayBase_AddUninitialized((__int64)(v1044), (__int64)(v1043), (int)(*(int*)((char*)(v1026) - 8)), (int)2);
             *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1041);
             v1059 = (uint32_t)(addUninitialized);
-            v1031 = (__int64)(v1007->pBuffer);
+            v1031 = (__int64)(arIndicesArray->pBuffer);
             t11 = (__int64)(v1059 << (int)1);
             v1060 = (__int64)(v1031 + t11);
             if (v1060 != (__int64)0) {
                 *(uint16_t*)((char*)(v1060)) = (uint16_t)((uint16_t)(i));
             }
             i = (uint32_t)(i + (uint32_t)1);
-        } while (i < (uint32_t)v1008->iSize);
+        } while (i < (uint32_t)arVertexArray->iSize);
     }
-    v1064 = (unsigned char)((unsigned char)1);
-    return (unsigned char)(v1064);
+    return (unsigned char)(1);
 }
 }   // namespace ns_BSSphereConstructor_CreateTriangleData
 

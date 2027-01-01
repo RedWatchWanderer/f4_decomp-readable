@@ -1133,8 +1133,7 @@ void StateData::Init()
 	PreviousLocation_y = NiPoint3_ZERO_y;
 	PreviousLocation_z = NiPoint3_ZERO_z;
 	PreviousEuler_x = NiPoint3_ZERO;
-	float v0 = NiPoint3_ZERO_y;
-	PreviousEuler_y = v0;
+	PreviousEuler_y = NiPoint3_ZERO_y;
 	PreviousEuler_z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_StateData_Init

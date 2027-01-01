@@ -152,52 +152,34 @@ float NiPoint3_GetZAngleFromVector(__int64);
 
 unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArraysImpl(IndividualClipAnimationSpeedContour* self, __int64 arDirectionMinA, __int64 arDirectionMaxA)
 {
-    IndividualClipAnimationSpeedContour* v1008;
     float fpercentModifyC;
     __int64 v1010;
-    __int64 v1011;
-    __int64 v1012;
     unsigned char v1013;
     float zAngleFromVector;
     float v1027;
     float v1028;
     float v1029;
     float v1030;
-    float v1031;
     float v1039;
-    float v1045;
     float v1046;
     float v1047;
     float v1048;
-    float v1049;
     float v1057;
-    float v1063;
     __int64 v1064;
     unsigned int length;
-    float v1078;
-    __int64 v1079;
     float v1080;
-    float v1081;
     float v1082;
     __int64 v1087;
-    float v1096;
-    __int64 v1097;
     unsigned int v1098;
-    __int64 v1112;
     float v1113;
     float v1114;
-    float v1115;
     __int64 v1120;
-    float v1129;
     __int64 v1130;
     unsigned int v1131;
     unsigned char animationSpeedInformationConcreteClasses;
     __int64 v_lh0;
-    v1008 = self;
     fpercentModifyC = (float)((float)0);
     v1010 = (__int64)((__int64)(self) + (__int64)88);
-    v1011 = (__int64)((__int64)(arDirectionMaxA));
-    v1012 = (__int64)((__int64)(arDirectionMinA));
     if (!(fpercentModifyC != (float)*(float*)((char*)(v1010))) && !(fpercentModifyC != (float)*(float*)((char*)(v1010) + 4))) {
         v1013 = (unsigned char)((unsigned char)0);
     } else {
@@ -207,45 +189,33 @@ unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArra
         if (!(v1028 <= v1027)) {
             v1029 = (float)(v1028 - (float)(*(float*)real_c0490fdb));
             v1030 = (float)((float)(*(float*)real_40c90fdb));
-            v1031 = (float)(v1029);
-            v1039 = (float)fmodf((float)(v1031), (float)(v1030));
-            v1045 = (float)(v1039);
-            v1028 = (float)(v1045 - v1027);
+            v1039 = (float)fmodf((float)(v1029), (float)(v1030));
+            v1028 = (float)((float)(v1039) - v1027);
         } else {
             v1046 = (float)((float)(*(float*)real_c0490fdb));
             if (!(v1028 >= v1046)) {
                 v1047 = (float)((float)(*(float*)real_40c90fdb));
                 v1048 = (float)(v1028 - v1046);
-                v1049 = (float)(v1048);
-                v1057 = (float)fmodf((float)(v1049), (float)(v1047));
-                v1063 = (float)(v1057);
-                v1028 = (float)(v1063 + v1027);
+                v1057 = (float)fmodf((float)(v1048), (float)(v1047));
+                v1028 = (float)((float)(v1057) + v1027);
             }
         }
-        v1064 = (__int64)(reinterpret_cast<__int64>(v1008) + (__int64)104);
+        v1064 = (__int64)(reinterpret_cast<__int64>(self) + (__int64)104);
         length = (int)BSFixedString_QLength((__int64)(v1064));
         if (length != (unsigned int)0) {
             fpercentModifyC = (float)((float)(*(float*)fMaxSpeedAdjustmentPercentS_uValue_str));
         }
-        v1078 = (float)((float)1.0f);
-        v1079 = (__int64)((__int64)&v_lh0);
-        v1080 = (float)(v1078);
-        v1081 = (float)(v1080 - fpercentModifyC);
-        v1082 = (float)(v1081 * (float)v1008->fSpeed);
-        v1087 = (__int64)AnimationSpeedInformationTypes_RequestedSpeed_ctor_float((__int64)(v1079), (float)(v1082));
-        v1096 = (float)(v1028);
-        v1097 = (__int64)(v1012);
+        v1080 = (float)(1.0f);
+        v1082 = (float)((float)(v1080 - fpercentModifyC) * (float)self->fSpeed);
+        v1087 = (__int64)AnimationSpeedInformationTypes_RequestedSpeed_ctor_float((__int64)(&v_lh0), (float)(v1082));
         v1098 = (unsigned int)(*(int*)((char*)(v1087)));
-        BSTArray_Add_AnimationSpeedInformationConcreteClasses((__int64)(v1097), (float)(v1096), (int)((int)(v1098)));
-        v1112 = (__int64)((__int64)&v_lh0);
-        v1113 = (float)(v1078 + fpercentModifyC);
-        v1114 = (float)(v1113 * (float)v1008->fSpeed);
-        v1115 = (float)(v1114);
-        v1120 = (__int64)AnimationSpeedInformationTypes_RequestedSpeed_ctor_float((__int64)(v1112), (float)(v1115));
-        v1129 = (float)(v1028);
-        v1130 = (__int64)(v1011);
+        BSTArray_Add_AnimationSpeedInformationConcreteClasses((__int64)(arDirectionMinA), (float)(v1028), (int)((int)(v1098)));
+        v1113 = (float)((float)((float)1.0f) + fpercentModifyC);
+        v1114 = (float)(v1113 * (float)self->fSpeed);
+        v1120 = (__int64)AnimationSpeedInformationTypes_RequestedSpeed_ctor_float((__int64)(&v_lh0), (float)(v1114));
+        v1130 = (__int64)(arDirectionMaxA);
         v1131 = (unsigned int)(*(int*)((char*)(v1120)));
-        animationSpeedInformationConcreteClasses = (unsigned char)BSTArray_Add_AnimationSpeedInformationConcreteClasses((__int64)(v1130), (float)(v1129), (int)((int)(v1131)));
+        animationSpeedInformationConcreteClasses = (unsigned char)BSTArray_Add_AnimationSpeedInformationConcreteClasses((__int64)(v1130), (float)(v1028), (int)((int)(v1131)));
         v1013 = (unsigned char)((unsigned char)1);
     }
     return (unsigned char)(v1013);

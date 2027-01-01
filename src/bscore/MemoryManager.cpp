@@ -546,7 +546,6 @@ uint8_t MemoryManager_GetHeapStats(uint64_t self, uint64_t auiIndex, uint64_t ab
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
         if (!(value3 == 0)) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
             const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value3)->GetHeapStats(apStats);
             return 1;
         }
@@ -557,7 +556,6 @@ uint8_t MemoryManager_GetHeapStats(uint64_t self, uint64_t auiIndex, uint64_t ab
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x418);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(auiIndex) - static_cast<uint32_t>(value1))) * 8));
         if (!(value4 == 0)) {
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
             const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value4)->GetHeapStats(apStats);
             return 1;
         }
@@ -647,7 +645,6 @@ uint8_t MemoryManager_GetDefaultHeapStats(uint64_t self, uint64_t auiDefaultHeap
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiDefaultHeapIndex)) * 8));
         if (!(value3 == 0)) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
             const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value3)->GetHeapStats(apStats);
             return 1;
         }
@@ -658,7 +655,6 @@ uint8_t MemoryManager_GetDefaultHeapStats(uint64_t self, uint64_t auiDefaultHeap
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x418);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(auiDefaultHeapIndex) - static_cast<uint32_t>(value1))) * 8));
         if (!(value4 == 0)) {
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
             const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value4)->GetHeapStats(apStats);
             return 1;
         }
@@ -1069,8 +1065,7 @@ unsigned __int64 BSSmallBlockAllocator_ctor(void*);
 void MemoryManager::CreatePoolStore()
 {
 	unsigned __int64 r0 = BSSmallBlockAllocator_ctor(cpoolStoreBuffer);
-	unsigned __int64 v0 = r0;
-	u430 = v0;
+	u430 = r0;
 }
 }   // namespace ns_MemoryManager_CreatePoolStore
 

@@ -4368,12 +4368,9 @@ uint32_t MovementControllerAI_KillArbiter(ActiveArbiterSmartPtr* arArbiter)
     arArbiter->uiPtrAndFlagsStorage = (arArbiter->uiPtrAndFlagsStorage & 0xfffffffffffffffeULL);
     const uint64_t value2 = arArbiter->uiPtrAndFlagsStorage;
     reinterpret_cast<DispatchInterface_17*>((value2 & 0xfffffffffffffffeULL))->Invoke();
-    const uint64_t value5 = arArbiter->uiPtrAndFlagsStorage;
-    reinterpret_cast<DispatchInterface_27*>((value5 & 0xfffffffffffffffeULL))->Invoke();
-    const uint64_t value8 = arArbiter->uiPtrAndFlagsStorage;
-    reinterpret_cast<DispatchInterface_34*>((value8 & 0xfffffffffffffffeULL))->Invoke();
-    const uint64_t value11 = arArbiter->uiPtrAndFlagsStorage;
-    reinterpret_cast<DispatchInterface_41*>((value11 & 0xfffffffffffffffeULL))->Invoke();
+    reinterpret_cast<DispatchInterface_27*>((arArbiter->uiPtrAndFlagsStorage & 0xfffffffffffffffeULL))->Invoke();
+    reinterpret_cast<DispatchInterface_34*>((arArbiter->uiPtrAndFlagsStorage & 0xfffffffffffffffeULL))->Invoke();
+    reinterpret_cast<DispatchInterface_41*>((arArbiter->uiPtrAndFlagsStorage & 0xfffffffffffffffeULL))->Invoke();
     return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerAI_KillArbiter

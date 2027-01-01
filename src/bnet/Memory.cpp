@@ -2284,8 +2284,7 @@ uint64_t bnet_impl_Memory_New_HINSTANCE_HINSTANCE(uint64_t arg1)
 {
     const uint64_t callResult1 = bnet_impl_Memory_s_allocator(8);
     if (!(callResult1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-        *reinterpret_cast<uint64_t*>(callResult1) = value2;
+        *reinterpret_cast<uint64_t*>(callResult1) = *reinterpret_cast<const uint64_t*>(arg1);
         return callResult1;
     }
     return callResult1;

@@ -566,9 +566,8 @@ void ControlMap_SetTextEntryMode(ControlMap* self, uint64_t abAllow)
         self->byTextEntryCount = (self->byTextEntryCount + 1);
         return;
     }
-    const uint8_t value1 = self->byTextEntryCount;
-    if (!(static_cast<uint8_t>(static_cast<uint32_t>(value1)) == 0)) {
-        self->byTextEntryCount = (static_cast<uint8_t>(static_cast<uint32_t>(value1)) - 1);
+    if (!(static_cast<uint8_t>(static_cast<uint32_t>(self->byTextEntryCount)) == 0)) {
+        self->byTextEntryCount = (static_cast<uint8_t>(static_cast<uint32_t>(self->byTextEntryCount)) - 1);
         return;
     }
     return;

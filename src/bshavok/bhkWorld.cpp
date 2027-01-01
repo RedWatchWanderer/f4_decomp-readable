@@ -1624,68 +1624,38 @@ void bhkWorld_GetOrigin(__int64 self, NiPoint3* arOrigin)
     __m128 v1001;
     float v1002;
     __m128 v1003;
-    __m128 v1004;
-    __m128 v1005;
     __m128 v1006;
-    __m128 v1007;
-    __m128 v1008;
     __m128 v1009;
     __m128 t5001;
-    __m128 v1010;
     __m128 v1011;
     __m128 v1012;
-    __m128 v1013;
-    __m128 v1014;
     __m128 v1015;
-    __m128 v1016;
-    __m128 v1017;
     __m128 v1018;
     __m128 t5002;
-    __m128 v1019;
     __m128 v1020;
     __m128 v1021;
-    __m128 v1022;
-    __m128 v1023;
     __m128 v1024;
-    __m128 v1025;
-    __m128 v1026;
     __m128 v1027;
     __m128 t5003;
-    __m128 v1028;
     v1001 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_4_bhkWorld));
     v1002 = (float)((float)(*(float*)fHk2BSScaleSC_bhkWorld));
     v1003 = _mm_and_ps(v1001, *(__m128*)((char*)((__int64)(self)) + 80));
-    v1004 = (__m128)(v1003);
-    v1005 = _mm_shuffle_ps(v1004, v1003, (int)78);
-    v1006 = _mm_or_ps(v1005, v1003);
-    v1007 = (__m128)(v1006);
-    v1008 = _mm_shuffle_ps(v1007, v1006, (int)177);
-    v1009 = _mm_or_ps(v1008, v1006);
+    v1006 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1003), v1003, (int)78), v1003);
+    v1009 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1006), v1006, (int)177), v1006);
     t5001 = _mm_set_ss(v1002);
-    v1010 = _mm_mul_ss(v1009, t5001);
-    _mm_store_ss((float*)((__int64)&arOrigin->x), v1010);
+    _mm_store_ss((float*)((__int64)&arOrigin->x), _mm_mul_ss(v1009, t5001));
     v1011 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_8_bhkWorld));
     v1012 = _mm_and_ps(v1011, *(__m128*)((char*)((__int64)(self)) + 80));
-    v1013 = (__m128)(v1012);
-    v1014 = _mm_shuffle_ps(v1013, v1012, (int)78);
-    v1015 = _mm_or_ps(v1014, v1012);
-    v1016 = (__m128)(v1015);
-    v1017 = _mm_shuffle_ps(v1016, v1015, (int)177);
-    v1018 = _mm_or_ps(v1017, v1015);
+    v1015 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1012), v1012, (int)78), v1012);
+    v1018 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1015), v1015, (int)177), v1015);
     t5002 = _mm_set_ss(v1002);
-    v1019 = _mm_mul_ss(v1018, t5002);
-    _mm_store_ss((float*)((__int64)&arOrigin->y), v1019);
+    _mm_store_ss((float*)((__int64)&arOrigin->y), _mm_mul_ss(v1018, t5002));
     v1020 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_16_bhkWorld));
     std::atomic_signal_fence(std::memory_order_seq_cst); v1021 = _mm_and_ps(v1020, *(__m128*)((char*)((__int64)(self)) + 80));
-    v1022 = (__m128)(v1021);
-    v1023 = _mm_shuffle_ps(v1022, v1021, (int)78);
-    v1024 = _mm_or_ps(v1023, v1021);
-    v1025 = (__m128)(v1024);
-    v1026 = _mm_shuffle_ps(v1025, v1024, (int)177);
-    v1027 = _mm_or_ps(v1026, v1024);
+    v1024 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1021), v1021, (int)78), v1021);
+    v1027 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1024), v1024, (int)177), v1024);
     t5003 = _mm_set_ss(v1002);
-    v1028 = _mm_mul_ss(v1027, t5003);
-    _mm_store_ss((float*)((__int64)&arOrigin->z), v1028);
+    _mm_store_ss((float*)((__int64)&arOrigin->z), _mm_mul_ss(v1027, t5003));
     return;
 }
 }   // namespace ns_bhkWorld_GetOrigin
@@ -1709,21 +1679,14 @@ float bhkWorld_SethkOrigin(layout::bhkWorld* self, __int64 arOrigin)
 {
     Frame effectiveOrigin;
     layout::bhkWorld* v1007;
-    unsigned int v1009;
-    __int64 v1010;
     unsigned int v1011;
     hknpBSWorld* v1012;
     __int64 v1013;
-    hknpBSWorld* v1027;
-    __int64 v1028;
-    unsigned int v1029;
     __int64 v1030;
     __int64 v1044;
     __m128 v1071;
     float t5001;
     v1007 = self;
-    v1009 = (unsigned int)((int)5433);
-    v1010 = (__int64)((__int64)(arOrigin));
     v1011 = (unsigned int)((int)1);
     if (bhkAutoWorldMark_UseEmptyMarks == 0) {
         if (v1007 == (__int64)0) goto LocalL;
@@ -1737,11 +1700,8 @@ float bhkWorld_SethkOrigin(layout::bhkWorld* self, __int64 arOrigin)
     LocalL:;
     v1012 = nullptr;
     LCopy:;
-    v1027 = v1007->spWorldNP.m_pntr;
-    v1028 = (__int64)((__int64)&effectiveOrigin);
-    v1029 = (unsigned int)((unsigned int)0);
-    v1030 = (__int64)(v1010);
-    hknpWorld_shiftBroadPhase((__int64)(v1027), (__int64)(v1030), (__int64)(v1028), (int)((int)(v1029)));
+    v1030 = (__int64)(arOrigin);
+    hknpWorld_shiftBroadPhase((__int64)(v1007->spWorldNP.m_pntr), (__int64)(v1030), (__int64)(&effectiveOrigin), (int)((int)(0)));
     if (v1012 != (__int64)0) {
         v1044 = (__int64)(reinterpret_cast<__int64>(v1012) + (__int64)1752);
         if (v1011 == (unsigned int)0) {
@@ -3569,8 +3529,7 @@ extern uint64_t bhkWorld_WindActionPoolA;
 
 uint64_t bhkWorld_GetRandomWindActionFromPool(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint32_t value1 = bhkWorld_uiactionPoolSize;
-    const uint64_t uint = BSRandom_UnsignedInt_uint(value1, arg2, arg3, arg4);
+    const uint64_t uint = BSRandom_UnsignedInt_uint(bhkWorld_uiactionPoolSize, arg2, arg3, arg4);
     const uint64_t value3 = bhkWorld_WindActionPoolA;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>(static_cast<uint32_t>(uint)) * 8));
     return value4;
@@ -3764,7 +3723,6 @@ unsigned __int64 hkMemoryRouter_alignedAlloc(unsigned __int64, unsigned int, uns
 void bhkWorld::ResizeClothBuffer()
 {
 	int bufferSize = hclWorld_calcStepBufferSize(spClothWorld);
-	unsigned int v0 = (unsigned int)bufferSize;
 	if ((int)((unsigned int)bufferSize) > (int)iClothStepBufferSize)
 	{
 	unsigned __int64 u1502 = pClothStepBuffer;
@@ -3774,8 +3732,8 @@ void bhkWorld::ResizeClothBuffer()
 	hkMemoryRouter_alignedFree(r1->u58, u1502);
 	}
 	Result3* r3 = (Result3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	unsigned __int64 alignedAlloc = hkMemoryRouter_alignedAlloc(r3->u58, v0, 0x10);
-	iClothStepBufferSize = v0;
+	unsigned __int64 alignedAlloc = hkMemoryRouter_alignedAlloc(r3->u58, (unsigned int)bufferSize, 0x10);
+	iClothStepBufferSize = (unsigned int)bufferSize;
 	pClothStepBuffer = alignedAlloc;
 	}
 }
@@ -3899,8 +3857,7 @@ uint64_t bhkPickData_GetNiAVObject_bhkWorld(uint64_t self, uint64_t arg2, uint64
     if (!(value1 == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xc0);
         if (!(value2 == 0)) {
-            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0xa0);
-            return bhkUtilFunctions_GetAVObjectFromBodyID(value2, value3, arg3, arg4);
+            return bhkUtilFunctions_GetAVObjectFromBodyID(value2, *reinterpret_cast<const uint32_t*>(self + 0xa0), arg3, arg4);
         }
         return static_cast<uint64_t>(0);
     }
@@ -7625,14 +7582,10 @@ VectorRecord& VectorRecord::DeferredPhysicsWorld_Command_hknpSetBodyPositionComm
 // @f4 0x141d76ce0  bshavok/bhkWorld.cpp:2994
 uint64_t DeferredPhysicsWorld_Command_hknpSetBodyPositionCommand_ctor_hknpBSWorld(uint64_t self, uint64_t arNPCommand, uint64_t apPhysicsWorld)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arNPCommand);
-    *reinterpret_cast<uint32_t*>(self) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arNPCommand + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x4) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arNPCommand + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arNPCommand + 0xc);
-    *reinterpret_cast<uint32_t*>(self + 0xc) = value7;
+    *reinterpret_cast<uint32_t*>(self) = *reinterpret_cast<const uint32_t*>(arNPCommand);
+    *reinterpret_cast<uint32_t*>(self + 0x4) = *reinterpret_cast<const uint32_t*>(arNPCommand + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = *reinterpret_cast<const uint32_t*>(arNPCommand + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0xc) = *reinterpret_cast<const uint32_t*>(arNPCommand + 0xc);
     const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(arNPCommand + 0x10));
     _mm_store_ps(reinterpret_cast<float*>(self + 0x10), value9);
     *reinterpret_cast<uint64_t*>(self + 0x20) = apPhysicsWorld;
@@ -11181,12 +11134,11 @@ Object* bhkBlockStreamAllocator_2048_scalar_deleting_dtor(Object* apThis, unsign
 	apThis->pVtable = hkBaseObject_vftable;
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
-	unsigned short v2 = apThis->ua;
 	unsigned int v3;
 	v3 = 0x38;
-	if ((unsigned short)v2 != 0xffff)
+	if ((unsigned short)apThis->ua != 0xffff)
 	{
-	v3 = (unsigned short)v2;
+	v3 = (unsigned short)apThis->ua;
 	}
 	Result4* r4 = (Result4*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r4->p58->blockFree(apThis, v3);
@@ -12310,9 +12262,8 @@ void BSTArray_Clear_DeferredHkObjectInteractionsCmd(BSTArray* apArg1, unsigned c
         if (apArg1->iSize != 0)
         {
             void* value = &apArg1->pBuffer->ObjectInteractionsA_m_capacityAndFlags;
-            int value2 = apArg1->iSize;
             Object3* cur = (Object3*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 int value5 = ((Object3*)((uint8_t*)cur - 0xc))->mc;

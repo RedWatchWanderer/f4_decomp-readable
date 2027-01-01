@@ -896,17 +896,14 @@ uint8_t BSPathingStreamRead_Read_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator(u
 {
     uint32_t outputValue1;
     reinterpret_cast<BSPathingStreamRead*>(self)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value321 = outputValue1;
-    BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arRetVal, value321);
-    const uint32_t value461 = outputValue1;
+    BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arRetVal, outputValue1);
     uint32_t loopValue1 = 0;
-    if (!(value461 <= 0)) {
+    if (!(outputValue1 <= 0)) {
         for (;;) {
             const uint64_t value611 = reinterpret_cast<uint64_t>(arRetVal->pBuffer);
             AvoidActorInfo_Read(((static_cast<uint64_t>(loopValue1) << 6) + value611), self);
             loopValue1 = (loopValue1 + 1);
-            const uint32_t value711 = outputValue1;
-            if (!(loopValue1 < value711)) {
+            if (!(loopValue1 < outputValue1)) {
                 break;
             }
         }

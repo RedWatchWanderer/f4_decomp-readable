@@ -614,8 +614,7 @@ float BSGFxDisplayObject_GetAlphaNormalized(uint64_t self, uint64_t arg2, uint64
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x60);
     const uint64_t cxform = Scaleform_GFx_DisplayObjectBase_GetCxform(value2, arg2, arg3, arg4);
-    const float value4 = *reinterpret_cast<const float*>(cxform + 0xc);
-    return value4;
+    return *reinterpret_cast<const float*>(cxform + 0xc);
 }
 
 // @f4 0x14210db90  bsmenu/components/BSGFxDisplayObject.cpp:619
@@ -784,9 +783,8 @@ void BSGFxDisplayObjectScopedUpdate_dtor(uint64_t self)
         return;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(value4, value3, (self + 0xf0));
+    Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(value4, *reinterpret_cast<const uint64_t*>(value2 + 0x18), (self + 0xf0));
     return;
 }
 

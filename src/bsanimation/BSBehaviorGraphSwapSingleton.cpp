@@ -103,12 +103,10 @@ void BSBehaviorGraphSwapSingleton::KillSDM()
         if (value4 == 0) {
             return;
         }
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_41*>(value4)->Invoke(0);
         BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy = static_cast<uint64_t>(0);
         return;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_27*>(value1)->Invoke(0);
     BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton = static_cast<uint64_t>(0);
     const uint64_t value7 = BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy;
@@ -1213,10 +1211,9 @@ struct Type1_8
 
 unsigned char CompareBehaviorGraphSwapDataToSubBehaviorRoot(Object* arGraphSwapData, unsigned __int64 apSubBehaviorRoot)
 {
-	Type1_8* v0 = arGraphSwapData->pSharedData;
-	if (v0)
+	if (arGraphSwapData->pSharedData)
 	{
-	if (v0->pRootSubGraph == apSubBehaviorRoot)
+	if (arGraphSwapData->pSharedData->pRootSubGraph == apSubBehaviorRoot)
 	{
 	return 1;
 	}
@@ -1676,10 +1673,9 @@ Result0* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve();
 unsigned int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_int(BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32* apThis, unsigned int aP0)
 {
 	Result0* reserve = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve();
-	Result0* v0 = reserve;
-	if (v0)
+	if (reserve)
 	{
-	v0->u0 = (unsigned int)aP0;
+	reserve->u0 = (unsigned int)aP0;
 	}
 	return apThis->Size - 1;
 }
@@ -1695,12 +1691,10 @@ uint32_t BSTObjectArena_Add_BShkbAnimationGraph_32(BSTObjectArena* self, uint64_
 {
     const uint64_t callResult1 = BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Reserve();
     if (callResult1 == 0) {
-        const uint32_t value2 = self->Size;
-        return (value2 - 1);
+        return (self->Size - 1);
     }
     *reinterpret_cast<uint64_t*>(callResult1) = aP0;
-    const uint32_t value3 = self->Size;
-    return (value3 - 1);
+    return (self->Size - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_BShkbAnimationGraph_32
 
@@ -5942,11 +5936,10 @@ const void* BGSProcedureRangeExecState::CleanupQueue_GetName_GlobalTransitionDat
 uint32_t BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkRefPtr(layout::BSTLocklessQueue_PtrMultiProdCons_GlobalTransitionData* self)
 {
     const uint32_t value1 = self->uiQueueEnd;
-    const uint32_t value2 = self->uiQueueStart;
-    if (!(static_cast<int32_t>((value1 & 0x7f)) < static_cast<int32_t>((value2 & 0x7f)))) {
-        return ((value1 & 0x7f) - (value2 & 0x7f));
+    if (!(static_cast<int32_t>((value1 & 0x7f)) < static_cast<int32_t>((self->uiQueueStart & 0x7f)))) {
+        return ((value1 & 0x7f) - (self->uiQueueStart & 0x7f));
     }
-    return (((value1 & 0x7f) - (value2 & 0x7f)) - 0xffffff80u);
+    return (((value1 & 0x7f) - (self->uiQueueStart & 0x7f)) - 0xffffff80u);
 }
 
 // @f4 0x1416faf60  bscore/bstlocklessqueue.h:373

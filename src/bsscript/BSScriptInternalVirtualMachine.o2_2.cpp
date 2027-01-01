@@ -2367,7 +2367,6 @@ void BSScript_Internal_VirtualMachine_MarkSaveInvalid(uint64_t self, uint64_t ar
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(arBuffer + 0x18);
     outputValue1 = static_cast<uint16_t>(0xffff);
     if ((value61 == 0) || ((*reinterpret_cast<const uint64_t*>(arBuffer + 0x10)) == 0)) {
-        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(arBuffer);
         reinterpret_cast<BSStorage*>(arBuffer)->Write(2, reinterpret_cast<uintptr_t>(&outputValue1));
     } else {
         const uint64_t callResult401 = BSStorage_PrepareStreamBuffer(arBuffer, 2);
@@ -3916,27 +3915,19 @@ void BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_uint(__int64 self,
 {
     struct { __int64 q[7]; } lframe;
     __int64 v1004;
-    __int64 v1005;
-    __int64 v1006;
     __int64 v1007;
     unsigned int v1008;
     __int64 v1022;
     __int64 v1023;
     __int64 v1024;
-    __int64 v1038;
-    unsigned int v1039;
-    __int64 v1040;
     __int64 v1054;
-    __int64 v1068;
     v1004 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 128));
-    v1005 = (__int64)((__int64)&aStackID);
     *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)((__int64)(self));
-    *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)((__int64)(v1005));
-    v1006 = (__int64)((__int64)&aSeverity);
+    *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)((__int64)(&aStackID));
     v1007 = (__int64)((__int64)&lframe);
     v1008 = (unsigned int)((unsigned int)(aSeverity));
     *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)((__int64)(aErrorFunctor));
-    *(__int64*)((char*)((__int64)&lframe) + 48) = (__int64)((__int64)(v1006));
+    *(__int64*)((char*)((__int64)&lframe) + 48) = (__int64)((__int64)(&aSeverity));
     BSScript_ICachedErrorMessage_ctor((__int64)(v1007));
     v1022 = (__int64)((__int64)BSScript_Internal_CachedErrorMessageImpl_lambda_82258dc9_vftable);
     v1023 = (__int64)((__int64)&lframe + (__int64)16);
@@ -3944,14 +3935,10 @@ void BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_uint(__int64 self,
     v1024 = (__int64)((__int64)&lframe + (__int64)24);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1024);
     BSFixedString_ctor((__int64)(v1023));
-    v1038 = (__int64)((__int64)&lframe);
-    v1039 = (unsigned int)(v1008);
-    v1040 = (__int64)(v1004);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((__int64)(v1040), (__int64)(v1038), (int)((int)(v1039)));
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((__int64)(v1004), (__int64)(&lframe), (int)((int)(v1008)));
     v1054 = (__int64)((__int64)&lframe + (__int64)16);
     BSFixedString_dtor((__int64)(v1054));
-    v1068 = (__int64)((__int64)&lframe);
-    BSScript_ICachedErrorMessage_dtor((__int64)(v1068));
+    BSScript_ICachedErrorMessage_dtor((__int64)(&lframe));
     return;
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_uint
@@ -5042,8 +5029,7 @@ void BSFixedString_operator_shl(void*, const char*);
 
 void BSScriptInternalVirtualMachine_lambda_94a0b9b0_operator_call(lambda_6f50e4ae* apArg1, void* arsError)
 {
-    void* v1 = apArg1->uiscriptHandle;
-    void* v2 = *(void**)v1;
+    void* v2 = *(void**)apArg1->uiscriptHandle;
     char serrorText[1024];
     FormatTextBuffer(serrorText, sizeof(serrorText), "Failed to write array table entry for array 0x%016I64X to save game", v2);
     BSFixedString_operator_shl(arsError, serrorText);
@@ -6454,8 +6440,7 @@ void BSFixedString_operator_shl(void*, const char*);
 
 void BSScriptInternalVirtualMachine_lambda_313bb608_operator_call(lambda_313bb608* apArg1, void* arsError)
 {
-    void* v1 = apArg1->uiscriptHandle;
-    void* v2 = *(void**)v1;
+    void* v2 = *(void**)apArg1->uiscriptHandle;
     char serrorString[1024];
     FormatTextBuffer(serrorString, sizeof(serrorString), "Duplicate struct handle 0x%016I64X loaded from struct handle table - second struct ignored", v2);
     BSFixedString_operator_shl(arsError, serrorString);
@@ -6471,8 +6456,7 @@ void BSFixedString_operator_shl(void*, const char*);
 
 void BSScriptInternalVirtualMachine_lambda_305d2cc5_operator_call(lambda_305d2cc5* apArg1, void* arsError)
 {
-    void* v1 = apArg1->uiscriptHandle;
-    void* v2 = *(void**)v1;
+    void* v2 = *(void**)apArg1->uiscriptHandle;
     char serrorString[1024];
     FormatTextBuffer(serrorString, sizeof(serrorString), "Unable to re-create struct 0x%016I64X", v2);
     BSFixedString_operator_shl(arsError, serrorString);
@@ -6488,8 +6472,7 @@ void BSFixedString_operator_shl(void*, const char*);
 
 void BSScriptInternalVirtualMachine_lambda_03937cd3_operator_call(lambda_03937cd3* apArg1, void* arsError)
 {
-    void* v1 = apArg1->uiscriptHandle;
-    void* v2 = *(void**)v1;
+    void* v2 = *(void**)apArg1->uiscriptHandle;
     char serrorString[1024];
     FormatTextBuffer(serrorString, sizeof(serrorString), "Duplicate array handle 0x%016I64X loaded from array handle table - second array ignored", v2);
     BSFixedString_operator_shl(arsError, serrorString);
@@ -6505,10 +6488,8 @@ void BSFixedString_operator_shl(void*, const char*);
 
 void BSScriptInternalVirtualMachine_lambda_9c72b51f_operator_call(lambda_9c72b51f* apArg1, void* arsError)
 {
-    void* v1 = apArg1->uiscriptHandle;
-    void* v2 = *(void**)v1;
     char serrorString[1024];
-    FormatTextBuffer(serrorString, sizeof(serrorString), "Unable to re-create array 0x%016I64X", v2);
+    FormatTextBuffer(serrorString, sizeof(serrorString), "Unable to re-create array 0x%016I64X", *(void**)apArg1->uiscriptHandle);
     BSFixedString_operator_shl(arsError, serrorString);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_9c72b51f_operator_call
@@ -6522,8 +6503,7 @@ void BSFixedString_operator_shl(void*, const char*);
 
 void BSScriptInternalVirtualMachine_lambda_ece9c0d9_operator_call(lambda_ece9c0d9* apArg1, void* arsError)
 {
-    void* v1 = apArg1->uiscriptHandle;
-    void* v2 = *(void**)v1;
+    void* v2 = *(void**)apArg1->uiscriptHandle;
     char serrorText[1024];
     FormatTextBuffer(serrorText, sizeof(serrorText), "Failed to write array 0x%016I64X to save game", v2);
     BSFixedString_operator_shl(arsError, serrorText);
@@ -6539,8 +6519,7 @@ void BSFixedString_operator_shl(void*, const char*);
 
 void BSScriptInternalVirtualMachine_lambda_9455d53f_operator_call(lambda_9455d53f* apArg1, void* arsError)
 {
-    void* v1 = apArg1->uistructHandle;
-    void* v2 = *(void**)v1;
+    void* v2 = *(void**)apArg1->uistructHandle;
     char serrorText[1024];
     FormatTextBuffer(serrorText, sizeof(serrorText), "Unable to load struct 0x%016I64X from save game", v2);
     BSFixedString_operator_shl(arsError, serrorText);
@@ -6556,10 +6535,8 @@ void BSFixedString_operator_shl(void*, const char*);
 
 void BSScriptInternalVirtualMachine_lambda_fb99de77_operator_call(lambda_fb99de77* apArg1, void* arsError)
 {
-    void* v1 = apArg1->uistructHandle;
-    void* v2 = *(void**)v1;
     char serrorText[1024];
-    FormatTextBuffer(serrorText, sizeof(serrorText), "Struct 0x%016I64X not found on load", v2);
+    FormatTextBuffer(serrorText, sizeof(serrorText), "Struct 0x%016I64X not found on load", *(void**)apArg1->uistructHandle);
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_fb99de77_operator_call
@@ -6730,10 +6707,9 @@ unsigned int BSTArray_Add_BSScriptInternalVirtualMachine(Object* apThis, unsigne
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	unsigned int v1 = (unsigned int)iindex;
 	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem1_0* v2 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem1_0* v2 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->u0 = aP0;
@@ -6743,7 +6719,7 @@ unsigned int BSTArray_Add_BSScriptInternalVirtualMachine(Object* apThis, unsigne
 	}
 	}
 	}
-	return v1;
+	return (unsigned int)iindex;
 }
 }   // namespace ns_BSTArray_Add_BSScriptInternalVirtualMachine
 
@@ -6962,7 +6938,6 @@ void BSTBTreePolicy_ClearNode_BSScript(__int64 obj, __int64 appNode, __int64 arF
     __int64 ppcurr;
     __int64 ptr4;
     unsigned int uientry;
-    __int64 ptr5;
     __int64 value3;
     __int64 pnode = *(__int64*)appNode;
     __int64 ptr2 = appNode;
@@ -6973,7 +6948,6 @@ void BSTBTreePolicy_ClearNode_BSScript(__int64 obj, __int64 appNode, __int64 arF
             ppcurr = pnode + 48;
             ptr4 = pnode - ppcurr;
             uientry = value2;
-            ptr5 = ptr4;
             do {
                 BSTBTreePolicy_ClearNode_BSScript(obj, ppcurr, arFunctor, abFreeMemory);
                 value3 = *(__int64*)(ptr4 + ppcurr);
@@ -19702,8 +19676,7 @@ void BSFixedString_ctor_2(char*, char*);
 char* BSTScatterTableEntry_ctor_ScriptNode(char* self, char* apNext, char* aKey, char* aValue)
 {
     BSFixedString_ctor_2(self, aKey);
-    char* value2 = *reinterpret_cast<char**>(aValue);
-    *reinterpret_cast<char**>((self + 0x8)) = value2;
+    *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>(aValue);
     char* value3 = *reinterpret_cast<char**>(aValue);
     if (value3 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value3));
@@ -19833,12 +19806,10 @@ uint64_t BSTSmallSharedArray_BSScript_Internal_AttachedScript_ctor(uint64_t self
             if (!((value391 & 0xfffffffffffffffeULL) == 0)) {
                 BSScript_Object_IncRef((value391 & 0xfffffffffffffffeULL));
             }
-            const uint64_t value571 = *reinterpret_cast<const uint64_t*>(arOther + 0x8);
-            *reinterpret_cast<uint64_t*>(self + 0x8) = value571;
+            *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(arOther + 0x8);
         }
     } else {
-        const uint64_t value831 = *reinterpret_cast<const uint64_t*>(arOther + 0x8);
-        *reinterpret_cast<uint64_t*>(self + 0x8) = value831;
+        *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(arOther + 0x8);
     }
     result = self;
     return result;

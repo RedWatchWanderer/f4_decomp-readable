@@ -4996,18 +4996,13 @@ uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 uint64_t AnimationGraphData_WeightedClipData_ctor_BShkbUtils(uint64_t self, uint64_t arCopyClip)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arCopyClip);
-    *reinterpret_cast<uint64_t*>(self) = value1;
+    *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<const uint64_t*>(arCopyClip);
     BSFixedString_ctor_2((self + 8), (arCopyClip + 8));
     BSFixedString_ctor_2(self + 0x10, arCopyClip + 0x10);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x18);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x1c);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x20);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x24);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value11;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x18);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x1c);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x20);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x24);
     const uint8_t value13 = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x28);
     *reinterpret_cast<uint8_t*>(self + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(value13));
     const uint8_t value15 = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x29);
@@ -6336,12 +6331,10 @@ uint32_t BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add(BSTObject
 {
     const uint64_t callResult1 = BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Reserve();
     if (callResult1 == 0) {
-        const uint32_t value2 = self->Size;
-        return (value2 - 1);
+        return (self->Size - 1);
     }
     LoadedBehavior_ctor_BSLoadedBehavior_2(callResult1, arElem);
-    const uint32_t value3 = self->Size;
-    return (value3 - 1);
+    return (self->Size - 1);
 }
 }   // namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add
 
@@ -6382,12 +6375,10 @@ uint32_t BSTObjectArena_Add_AnimationGraphData(BSTObjectArena* self, uint64_t am
 {
     const uint64_t callResult1 = BSTObjectArena_Reserve_AnimationGraphData();
     if (callResult1 == 0) {
-        const uint32_t value2 = self->Size;
-        return (value2 - 1);
+        return (self->Size - 1);
     }
     AnimationGraphData_WeightedClipData_ctor_BShkbUtils(callResult1, amValue);
-    const uint32_t value3 = self->Size;
-    return (value3 - 1);
+    return (self->Size - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_AnimationGraphData
 

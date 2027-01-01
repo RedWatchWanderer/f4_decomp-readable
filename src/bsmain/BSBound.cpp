@@ -147,8 +147,7 @@ void* BSBound_CreateObject()
     void* value5;
     if (result2 != 0)
     {
-        void* result3 = BSBound_ctor(result2);
-        value5 = result3;
+        value5 = BSBound_ctor(result2);
     }
     else
     {

@@ -213,10 +213,8 @@ UI::~UI()
         void* value9 = sub->m0;
         if (sub->m10 != 0)
         {
-            int value4 = sub->m10;
-            void* value5 = sub->m0;
-            void* cur = value5;
-            unsigned __int64 cur2 = (unsigned int)value4;
+            void* cur = sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSFixedString_dtor(cur);
@@ -2265,8 +2263,7 @@ int UI_lambda_5be6560c_operator_call(void* apArg1, IMenu* arMenu)
     if (result3 != 0)
     {
         BSScaleformRenderer_BeginScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->m18);
-        unsigned char result5 = IMenu_IsMenuDisplayEnabled(arMenu);
-        IMenu_DisplayMenu(arMenu, result5);
+        IMenu_DisplayMenu(arMenu, IMenu_IsMenuDisplayEnabled(arMenu));
         BSScaleformRenderer_EndScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->m18);
     }
     return BSContainer::Continue;
@@ -2328,12 +2325,10 @@ bool UI_lambda_b5de1dde_operator_call(uint64_t self, uint64_t arMenu)
     if (!(static_cast<uint8_t>(callResult311) == 0)) {
         const uint64_t callResult411 = IMenu_IsMenuDisplayEnabled(arMenu);
         if (!(static_cast<uint8_t>(callResult411) == 0)) {
-            const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self);
-            *reinterpret_cast<uint8_t*>(value501) = 1;
+            *reinterpret_cast<uint8_t*>(*reinterpret_cast<const uint64_t*>(self)) = 1;
         }
     }
-    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self);
-    const uint8_t value661 = *reinterpret_cast<const uint8_t*>(value561);
+    const uint8_t value661 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(self));
     return value661 == static_cast<uint8_t>(0);
 }
 }   // namespace ns_UI_lambda_b5de1dde_operator_call
@@ -5334,21 +5329,19 @@ unsigned int BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Add(Object* apTh
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
-	unsigned int v1 = (unsigned int)iindex;
 	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
-	unsigned __int64 v3 = aValue->pObject;
-	if (v3)
+	if (aValue->pObject)
 	{
-	Scaleform_RefCountImpl_AddRef(v3);
+	Scaleform_RefCountImpl_AddRef(aValue->pObject);
 	}
 	v2->u0 = aValue->pObject;
 	}
 	}
-	return v1;
+	return (unsigned int)iindex;
 }
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Add
 
@@ -5381,21 +5374,19 @@ unsigned int BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Add(Object* apTh
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	unsigned int v1 = (unsigned int)iindex;
 	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
-	unsigned __int64 v3 = aValue->pObject;
-	if (v3)
+	if (aValue->pObject)
 	{
-	Scaleform_RefCountImpl_AddRef(v3);
+	Scaleform_RefCountImpl_AddRef(aValue->pObject);
 	}
 	v2->u0 = aValue->pObject;
 	}
 	}
-	return v1;
+	return (unsigned int)iindex;
 }
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Add
 

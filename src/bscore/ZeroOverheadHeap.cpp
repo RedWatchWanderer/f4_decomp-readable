@@ -254,8 +254,7 @@ void ZeroOverheadHeap_GetMemoryStats(uint64_t self, MemoryStats* apStats)
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x20);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x18);
     apStats->uiUsedSize = static_cast<uint64_t>((value4 - value5));
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    apStats->uiCommittedSize = static_cast<uint64_t>(value7);
+    apStats->uiCommittedSize = static_cast<uint64_t>(*reinterpret_cast<const uint32_t*>(self + 0x8));
     const uint32_t value9 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     apStats->uiOverhead = 0x38;
     apStats->uiReservedSize = static_cast<uint64_t>(value9);

@@ -2562,7 +2562,6 @@ void* BSTObjectArena_Reserve_bhkRagdollPenetrationUtil(BSTObjectArena* apArg1)
     void* value;
     void* result;
     Object5* sub;
-    void* value6;
     Object7* presult;
     if (apArg1->pCurr == 0 || !(apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext))
     {
@@ -2585,7 +2584,6 @@ void* BSTObjectArena_Reserve_bhkRagdollPenetrationUtil(BSTObjectArena* apArg1)
         {
             sub = (Object5*)&value3->m100;
             sub->m0 = 0;
-            value6 = apArg1->ppTail;
             apArg1->ppTail->m0 = value3;
             apArg1->ppTail = (Object6*)sub;
         }
@@ -2665,7 +2663,6 @@ void* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve(BSTObj
     void* value;
     void* result;
     Object5* sub;
-    void* value6;
     Object7* presult;
     if (apArg1->pCurr == 0 || !(apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext))
     {
@@ -2688,7 +2685,6 @@ void* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve(BSTObj
         {
             sub = (Object5*)&value3->m100;
             sub->m0 = 0;
-            value6 = apArg1->ppTail;
             apArg1->ppTail->m0 = value3;
             apArg1->ppTail = (Object6*)sub;
         }

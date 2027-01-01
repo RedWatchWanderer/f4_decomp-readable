@@ -2273,9 +2273,8 @@ uint8_t BSCullingProcess_lambda_b7c0f22d_operator_call(uint64_t self, uint64_t a
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arData + 0x18);
     if (!((value1 & 1) != 0)) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arData + 0x18);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arData + 0x10);
         BSCullingGroup_AddP1(value4, value6, arData, (static_cast<uint8_t>((value2 >> 2)) & 1), (static_cast<uint8_t>((value2 >> 4)) & 1), (static_cast<uint8_t>((value2 >> 3)) & 1), value5);
         return 1;
@@ -2343,19 +2342,16 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 
 void CullingJob_KillSDM()
 {
-    const uint64_t value41 = BSTSingletonSDMBase_pinstanceS_BatchCull;
-    if (!(value41 == 0)) {
-        CullingJob_BatchCull_dtor(value41);
+    if (!(BSTSingletonSDMBase_pinstanceS_BatchCull == 0)) {
+        CullingJob_BatchCull_dtor(BSTSingletonSDMBase_pinstanceS_BatchCull);
         BSTSingletonSDMBase_pinstanceS_BatchCull = 0;
     }
-    const uint64_t value321 = BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
-    if (!(value321 == 0)) {
-        ScrapHeap_dtor((value321 + 8));
+    if (!(BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap == 0)) {
+        ScrapHeap_dtor((BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap + 8));
         BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap = 0;
     }
-    const uint64_t value641 = BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
-    if (!(value641 == 0)) {
-        ScrapHeap_dtor((value641 + 8));
+    if (!(BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap == 0)) {
+        ScrapHeap_dtor((BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap + 8));
         BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap = 0;
     }
 }
@@ -3097,11 +3093,9 @@ BatchCull* CullingJob_BatchCull_ctor(BatchCull* apArg1)
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     tmp.m8 = sub2;
     BSTArrayBase_InitialReserve(&sub2->m10, &tmp, 0x100, 0x28);
-    void* result7 = CreateEventA(0, 0 + 1, 0, 0);
     BSEventFlag* sub3 = (BSEventFlag*)&apArg1->m38;
-    sub3->hEvent = result7;
-    void* result8 = BSFixedString_ctor_char(&tmp2, "BatchCull");
-    BSJobs_JobList_ctor(&apArg1->m40, result8, 0, 4, 0x4000, 0x800, 0, sub3, 1);
+    sub3->hEvent = CreateEventA(0, 0 + 1, 0, 0);
+    BSJobs_JobList_ctor(&apArg1->m40, BSFixedString_ctor_char(&tmp2, "BatchCull"), 0, 4, 0x4000, 0x800, 0, sub3, 1);
     BSFixedString_dtor(&tmp2);
     apArg1->SubGroupAllocLock = 0;
     return apArg1;
@@ -6175,8 +6169,7 @@ uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(BSTOb
     uint64_t result;
     Page* value131 = self->pHead;
     Page* pnext = value131->pNext;
-    Page* value231 = self->pCurr;
-    if (!(value131 != value231)) {
+    if (!(value131 != self->pCurr)) {
         self->ppTail = reinterpret_cast<Page**>(self);
         self->pCurrAddPos = nullptr;
         self->pCurrHeadPos = nullptr;
@@ -6190,8 +6183,7 @@ uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(BSTOb
         self->pHead = pnext;
         result = callResult671;
     } else {
-        Page* value861 = self->pAvail;
-        value131->pNext = value861;
+        value131->pNext = self->pAvail;
         Page* value971 = self->pHead;
         self->pHead = pnext;
         self->pAvail = value971;

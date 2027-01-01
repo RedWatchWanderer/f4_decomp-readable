@@ -29,8 +29,7 @@ public:
 void BSSubIndexTriShape_CopyMembers(uint64_t self, uint64_t pkDest)
 {
     BSTriShape_CopyMembers();
-    const uint64_t value211 = *reinterpret_cast<const uint64_t*>(self + 0x170);
-    const uint64_t callResult281 = NiObject_Clone(value211);
+    const uint64_t callResult281 = NiObject_Clone(*reinterpret_cast<const uint64_t*>(self + 0x170));
     const uint64_t value331 = *reinterpret_cast<const uint64_t*>(pkDest + 0x170);
     if (!(value331 == callResult281)) {
         if (!(callResult281 == 0)) {
@@ -40,7 +39,6 @@ void BSSubIndexTriShape_CopyMembers(uint64_t self, uint64_t pkDest)
         if (!(value331 == 0)) {
             const uint32_t atomicValue661 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value331)->value));
             if (!(atomicValue661 != 0)) {
-                const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value331);
                 reinterpret_cast<DispatchInterface_4b*>(value331)->DeleteThis();
                 return;
             } else {
@@ -137,8 +135,7 @@ void BSSubIndexTriShape_LoadBinary(BSSubIndexTriShape* apArg1, NiStream& kStream
     Object2* value5 = (Object2*)result3;
     if (result3 != 0)
     {
-        Object2* result4 = BSGeometrySegmentData_ctor(result3);
-        value5 = result4;
+        value5 = BSGeometrySegmentData_ctor(result3);
     }
     if (apArg1->spSegmentData != (void*)value5)
     {
@@ -632,7 +629,6 @@ void BSSubIndexTriShape::SetCustomIndexBuffer(unsigned int aNewNumCustomIndices,
 	}
 	pCustomIndexBuffer = arNewCustomIndexBuffer;
 	unsigned __int64 indexBuffer = BSGraphics_Renderer_IncRef_IndexBuffer(BSGraphics_gRenderer, arNewCustomIndexBuffer);
-	unsigned __int64 v1 = indexBuffer;
 	uiNumCustomIndices = (unsigned int)aNewNumCustomIndices;
 }
 }   // namespace ns_BSSubIndexTriShape_SetCustomIndexBuffer

@@ -92,41 +92,31 @@ bool MovementUtils_CanStrafe(const layout::Movement_MaxSpeeds* arCurrentMaxSpeed
 float MovementUtils_DenormalizeSpeed(float afSpeedC, layout::Movement_MaxSpeeds* arCurrentMaxSpeedsC, uint64_t abSprintingC)
 {
     if (!(static_cast<uint8_t>(abSprintingC) == 0)) {
-        const float value51 = 1.99000001f;
-        if (!(!(afSpeedC >= value51))) {
-            const float value141 = arCurrentMaxSpeedsC->Speeds[2][3];
-            return value141;
+        if (!(!(afSpeedC >= 1.99000001f))) {
+            return arCurrentMaxSpeedsC->Speeds[2][3];
         } else {
             const float value201 = 1.0f;
             if (!(afSpeedC > value201)) {
-                const float value331 = arCurrentMaxSpeedsC->Speeds[2][1];
-                return (afSpeedC * value331);
+                return (afSpeedC * arCurrentMaxSpeedsC->Speeds[2][1]);
             } else {
-                const float value391 = 2.0f;
-                if (!(afSpeedC > value391)) {
-                    const float value601 = arCurrentMaxSpeedsC->Speeds[2][2];
+                if (!(afSpeedC > 2.0f)) {
                     const float value651 = arCurrentMaxSpeedsC->Speeds[2][1];
-                    return (((value391 - afSpeedC) * value651) + ((afSpeedC - value201) * value601));
+                    return (((2.0f - afSpeedC) * value651) + ((afSpeedC - value201) * arCurrentMaxSpeedsC->Speeds[2][2]));
                 } else {
-                    const float value821 = arCurrentMaxSpeedsC->Speeds[2][2];
-                    return ((afSpeedC - value201) * value821);
+                    return ((afSpeedC - value201) * arCurrentMaxSpeedsC->Speeds[2][2]);
                 }
             }
         }
     } else {
         const float value201 = 1.0f;
         if (!(afSpeedC > value201)) {
-            const float value331 = arCurrentMaxSpeedsC->Speeds[2][1];
-            return (afSpeedC * value331);
+            return (afSpeedC * arCurrentMaxSpeedsC->Speeds[2][1]);
         } else {
-            const float value391 = 2.0f;
-            if (!(afSpeedC > value391)) {
-                const float value601 = arCurrentMaxSpeedsC->Speeds[2][2];
+            if (!(afSpeedC > 2.0f)) {
                 const float value651 = arCurrentMaxSpeedsC->Speeds[2][1];
-                return (((value391 - afSpeedC) * value651) + ((afSpeedC - value201) * value601));
+                return (((2.0f - afSpeedC) * value651) + ((afSpeedC - value201) * arCurrentMaxSpeedsC->Speeds[2][2]));
             } else {
-                const float value821 = arCurrentMaxSpeedsC->Speeds[2][2];
-                return ((afSpeedC - value201) * value821);
+                return ((afSpeedC - value201) * arCurrentMaxSpeedsC->Speeds[2][2]);
             }
         }
     }

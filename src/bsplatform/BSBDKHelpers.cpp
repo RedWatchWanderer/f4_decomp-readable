@@ -5757,14 +5757,10 @@ uint64_t std_Pop_heap_bnet_StringCountryPair_lambda_57038108(uint64_t arg1, uint
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 - 0x10);
-    localState1.value1 = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 - 0x8);
-    localState1.value2 = value3;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1);
-    *reinterpret_cast<uint64_t*>(arg2 - 0x10) = value5;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg2 - 0x8) = value7;
+    localState1.value1 = *reinterpret_cast<const uint64_t*>(arg2 - 0x10);
+    localState1.value2 = *reinterpret_cast<const uint64_t*>(arg2 - 0x8);
+    *reinterpret_cast<uint64_t*>(arg2 - 0x10) = *reinterpret_cast<const uint64_t*>(arg1);
+    *reinterpret_cast<uint64_t*>(arg2 - 0x8) = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     const uint64_t callResult1 = std_Adjust_heap_StringCountryPair(arg1, 0, static_cast<uint64_t>((static_cast<int64_t>(((arg2 - arg1) - 16)) >> 4)), reinterpret_cast<uintptr_t>(&localState1), static_cast<uint8_t>(arg3));
     return callResult1;
 }

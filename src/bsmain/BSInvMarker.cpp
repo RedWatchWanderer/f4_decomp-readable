@@ -493,8 +493,7 @@ void BSInvMarker::SetMark(const InvMarkerData& arMark)
 	Mark_usXRot = (unsigned short)arMark.usXRot;
 	Mark_usYRot = (unsigned short)arMark.usYRot;
 	Mark_usZRot = (unsigned short)arMark.usZRot;
-	unsigned int v0 = arMark.fScale;
-	Mark_fScale = v0;
+	Mark_fScale = arMark.fScale;
 }
 }   // namespace ns_BSInvMarker_SetMark
 

@@ -2671,8 +2671,7 @@ uint64_t BSXAudio2GameSound_lambda_f37815d3_operator_call(uint64_t, uint64_t, ui
 
 uint64_t BSIAudioEffectVisitor_operator_call(uint64_t self, uint64_t apParams, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
     return BSXAudio2GameSound_lambda_f37815d3_operator_call(value2, apParams, arg3, arg4);
 }
 
@@ -3510,8 +3509,7 @@ unsigned char BSXAudio2GameSound::QStreamDriver()
 {
 	if (spStreamState)
 	{
-	unsigned int v0 = uiStateFlags >> 0x12;
-	if (((unsigned char)(v0) & 1))
+	if (((unsigned char)(uiStateFlags >> 0x12) & 1))
 	{
 	return 1;
 	}

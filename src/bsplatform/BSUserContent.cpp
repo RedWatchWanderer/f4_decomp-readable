@@ -2391,10 +2391,8 @@ void BSSearchParams::ClearCategories()
         Object3* value6 = (Object3*)Categories_pBuffer;
         if (sub->m10 != 0)
         {
-            void* value2 = Categories_pBuffer;
-            int value3 = sub->m10;
-            Object3* cur = (Object3*)value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            Object3* cur = (Object3*)Categories_pBuffer;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 if (cur->m0 != 0)
@@ -3400,7 +3398,6 @@ unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(BNetImage*, voi
 void BNetImage::Clear()
 {
 	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(this, "", 0);
-	unsigned __int64 v0 = set;
 	u10 = 0;
 }
 }   // namespace ns_BSPlatform_BNetImage_Clear

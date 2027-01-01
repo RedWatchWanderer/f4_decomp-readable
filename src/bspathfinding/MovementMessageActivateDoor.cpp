@@ -191,14 +191,12 @@ extern uint8_t MovementMessageApproachingDoor_vftable[];
 uint64_t * MovementMessageApproachingDoor_ctor_BSTSmartPointer(uint64_t *self,int64_t *aspDoor)
 
 {
-  int *value1;
 
   *(uint32_t *)(self + 1) = 0;
   *self = (uint64_t)MovementMessageDoor_vftable;
   self[2] = *aspDoor;
   if (*aspDoor != 0) {
-    value1 = (int *)(*aspDoor + 8);
-    _InterlockedIncrement((long *)(value1));
+    _InterlockedIncrement((long *)(*aspDoor + 8));
   }
   *self = (uint64_t)MovementMessageApproachingDoor_vftable;
   return self;
@@ -270,14 +268,12 @@ extern uint8_t MovementMessageActivateDoor_vftable_IPathFollowerAction[];
 uint64_t * MovementMessageActivateDoor_ctor(uint64_t *self,int64_t *aspDoor)
 
 {
-  int *value1;
 
   *(uint32_t *)(self + 1) = 0;
   *self = (uint64_t)MovementMessageDoor_vftable;
   self[2] = *aspDoor;
   if (*aspDoor != 0) {
-    value1 = (int *)(*aspDoor + 8);
-    _InterlockedIncrement((long *)(value1));
+    _InterlockedIncrement((long *)(*aspDoor + 8));
   }
   *self = (uint64_t)MovementMessageActivateDoor_vftable_MovementMessageDoor;
   self[3] = (uint64_t)MovementMessageActivateDoor_vftable_IPathFollowerAction;

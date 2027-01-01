@@ -617,8 +617,7 @@ void BSResource_CacheDrive_Task_CleanFilesFromDrive(uint64_t self, uint64_t arCt
     if (value1 == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arCtx + 0x20);
-    functor = value2;
+    functor = *reinterpret_cast<const uint64_t*>(arCtx + 0x20);
     BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(value1, reinterpret_cast<uintptr_t>(&functor));
     return;
 }
@@ -2965,8 +2964,7 @@ uint64_t BSResource_CacheDrive_ValidateContext_ctor(uint64_t self, uint64_t arCa
     *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(static_cast<uint32_t>(auiInitialTargetPriority));
     *reinterpret_cast<uint8_t*>(self + 0x38) = static_cast<uint8_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x3c) = 0;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arspTask);
-    BSResource_CacheDrive_Task_AccumulateTotals(value6, self + 0x28);
+    BSResource_CacheDrive_Task_AccumulateTotals(*reinterpret_cast<const uint64_t*>(arspTask), self + 0x28);
     return self;
 }
 

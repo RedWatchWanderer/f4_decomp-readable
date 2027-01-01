@@ -63,20 +63,13 @@ public:
 
 void VelocityObstacle_MovingSphere_Write(MovingSphere* self, uint64_t arStream)
 {
-    const float value1 = self->Center.x;
-    reinterpret_cast<DispatchInterface142563220_1a*>(arStream)->DoWrite(value1);
-    const float value5 = self->Center.y;
-    reinterpret_cast<DispatchInterface142563220_28*>(arStream)->DoWrite(value5);
-    const float value8 = self->Center.z;
-    reinterpret_cast<DispatchInterface142563220_36*>(arStream)->DoWrite(value8);
-    const float value11 = self->fRadius;
-    reinterpret_cast<DispatchInterface142563220_44*>(arStream)->DoWrite(value11);
-    const float value14 = self->Velocity.x;
-    reinterpret_cast<DispatchInterface142563220_52*>(arStream)->DoWrite(value14);
-    const float value17 = self->Velocity.y;
-    reinterpret_cast<DispatchInterface142563220_60*>(arStream)->DoWrite(value17);
-    const float value20 = self->Velocity.z;
-    reinterpret_cast<DispatchInterface142563220_78*>(arStream)->DoWrite(value20);
+    reinterpret_cast<DispatchInterface142563220_1a*>(arStream)->DoWrite(self->Center.x);
+    reinterpret_cast<DispatchInterface142563220_28*>(arStream)->DoWrite(self->Center.y);
+    reinterpret_cast<DispatchInterface142563220_36*>(arStream)->DoWrite(self->Center.z);
+    reinterpret_cast<DispatchInterface142563220_44*>(arStream)->DoWrite(self->fRadius);
+    reinterpret_cast<DispatchInterface142563220_52*>(arStream)->DoWrite(self->Velocity.x);
+    reinterpret_cast<DispatchInterface142563220_60*>(arStream)->DoWrite(self->Velocity.y);
+    reinterpret_cast<DispatchInterface142563220_78*>(arStream)->DoWrite(self->Velocity.z);
 }
 }   // namespace ns_VelocityObstacle_MovingSphere_Write
 
@@ -401,9 +394,8 @@ void ObstacleMovingSphere::CreateDebugGeometry(unsigned __int64 arConstructor, u
 	kLocalm18.f0 = SphereData_Velocity_x + SphereData_Center_x;
 	float f182 = SphereData_Velocity_z;
 	kLocalm18.f4 = v0;
-	float v2 = f182 + SphereData_Center_z;
 	float v3 = SphereData_fRadius;
-	kLocalm18.f8 = v2;
+	kLocalm18.f8 = f182 + SphereData_Center_z;
 	BSGeometryConstructor_AddCircle(arConstructor, v3, &kLocalm18, arColor, NiMatrix3_IDENTITY);
 }
 }   // namespace ns_VelocityObstacle_ObstacleMovingSphere_CreateDebugGeometry

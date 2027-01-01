@@ -1029,8 +1029,7 @@ uint64_t BSTScatterTableKernel_GetAt_BSThread(uint64_t, uint64_t, uint32_t, uint
 uint64_t BSTScatterTableBase_GetAtImpl_BSThread(uint64_t self, uint64_t aKey, uint64_t aValue)
 {
     uint32_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aKey);
-    BSCRC32_GenerateCRC_uint64(reinterpret_cast<uintptr_t>(&outputValue1), value1, 0);
+    BSCRC32_GenerateCRC_uint64(reinterpret_cast<uintptr_t>(&outputValue1), *reinterpret_cast<const uint64_t*>(aKey), 0);
     const uint32_t value3 = outputValue1;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x1018);
     const uint64_t callResult2 = BSTScatterTableKernel_GetAt_BSThread(self, value4, value3, aKey, aValue);
@@ -1333,8 +1332,7 @@ void BSTSmartPointer_operator_assign_BSHavok();
 void BSTTuple_Set(Object* apThis, BSTTuple* aRhs)
 {
 	BSTSmartPointer_operator_assign_BSHavok();
-	unsigned int v0 = aRhs->Second;
-	apThis->Second = v0;
+	apThis->Second = aRhs->Second;
 }
 }   // namespace ns_BSTTuple_Set
 

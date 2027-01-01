@@ -3120,8 +3120,7 @@ uint32_t libpadGetMotionFilter(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = getDeviceByHandle(arg1, 0);
     if (!(callResult1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x48);
-        *reinterpret_cast<uint32_t*>(arg2) = value2;
+        *reinterpret_cast<uint32_t*>(arg2) = *reinterpret_cast<const uint32_t*>(callResult1 + 0x48);
         return 0;
     }
     return 0x8001002du;
@@ -3203,10 +3202,9 @@ Result0* getDeviceByHandle(unsigned __int64, unsigned int);
 unsigned int libpadSetUpdateCounter(unsigned __int64 auiArg0, unsigned int auiArg1)
 {
 	Result0* r0 = getDeviceByHandle(auiArg0, 0);
-	Result0* v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	v0->u128 = (unsigned int)auiArg1;
+	r0->u128 = (unsigned int)auiArg1;
 	return 0;
 	}
 	return 0x8001002d;

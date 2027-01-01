@@ -125,18 +125,15 @@ void BSRangeNode_LoadBinary(BSRangeNode* self, NiStream* arStream)
     const uint64_t value2 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(reinterpret_cast<uintptr_t>(&cval), 1);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint8_t value6 = cval;
-    self->cMin = static_cast<uint8_t>(static_cast<uint32_t>(value6));
+    self->cMin = static_cast<uint8_t>(static_cast<uint32_t>(cval));
     const uint64_t value8 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5c*>(value8)->DoRead(reinterpret_cast<uintptr_t>(&cval), 1);
     *reinterpret_cast<uint64_t*>(value8 + 0x8) = (*reinterpret_cast<const uint64_t*>(value8 + 0x8) + callResult3);
-    const uint8_t value12 = cval;
-    self->cMax = static_cast<uint8_t>(static_cast<uint32_t>(value12));
+    self->cMax = static_cast<uint8_t>(static_cast<uint32_t>(cval));
     const uint64_t value14 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_86*>(value14)->DoRead(reinterpret_cast<uintptr_t>(&cval), 1);
     *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult4);
-    const uint8_t value18 = cval;
-    BSRangeNode_SetCurrent(reinterpret_cast<uint64_t>(self), static_cast<uint32_t>(value18));
+    BSRangeNode_SetCurrent(reinterpret_cast<uint64_t>(self), static_cast<uint32_t>(cval));
 }
 }   // namespace ns_BSRangeNode_LoadBinary
 
