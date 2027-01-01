@@ -323,16 +323,16 @@ void hknpManifoldCollisionCache::fireManifoldDestroyed(hknpSimulationThreadConte
     uint8_t * a4 = (uint8_t *)&cdBodyB;
     uint32_t a5 = (uint32_t)reason;
     struct { uint32_t v; } w_v1;
-    uint32_t *v2;
+    uint32_t *modifierManager;
     int64_t *v3;
     uint32_t *v4;
     int index;
 
-    v2 = *(uint32_t **)(a1 + 0x30);
+    modifierManager = *(uint32_t **)(a1 + 0x30);
     w_v1.v = *(uint32_t *)(self + 0x24);
-    if ((*v2 & w_v1.v) != 0) {
+    if ((*modifierManager & w_v1.v) != 0) {
         index = 0;
-        v4 = v2;
+        v4 = modifierManager;
         do {
             if ((v4[2] & w_v1.v) != 0) {
                 v3 = *(int64_t **)(v4 + 4);
@@ -340,7 +340,7 @@ void hknpManifoldCollisionCache::fireManifoldDestroyed(hknpSimulationThreadConte
             }
             index = index + 1;
             v4 = v4 + 4;
-        } while (index < (int)v2[1]);
+        } while (index < (int)modifierManager[1]);
     }
     return;
 }

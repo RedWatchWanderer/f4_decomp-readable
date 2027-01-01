@@ -7453,13 +7453,13 @@ void Scaleform_Render_TransformerWrapper_Transform_Matrix2x4(TransformerWrapper*
 {
   float value1;
   float value2;
-  const layout::Render_Matrix2x4_float* value3;
+  const layout::Render_Matrix2x4_float* tr;
 
-  value3 = self->Tr;
+  tr = self->Tr;
   value1 = *x;
   value2 = *y;
-  *x = value2 * value3->M[0][1] + value1 * value3->M[0][0] + value3->M[0][3];
-  *y = value2 * value3->M[1][1] + value1 * value3->M[1][0] + value3->M[1][3];
+  *x = value2 * tr->M[0][1] + value1 * tr->M[0][0] + tr->M[0][3];
+  *y = value2 * tr->M[1][1] + value1 * tr->M[1][0] + tr->M[1][3];
   return;
 }
 }   // namespace ns_Scaleform_Render_TransformerWrapper_Transform_Matrix2x4

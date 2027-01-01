@@ -1902,18 +1902,18 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_fl_net(uint64_t to,Scaleform_GFx_AS3_SPtr* from)
 {
-  SharedObject* value1;
+  SharedObject* oldFrom;
 
-  value1 = from->pObject;
-  if (value1 != 0) {
-    value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
+  oldFrom = from->pObject;
+  if (oldFrom != 0) {
+    oldFrom->RefCount = oldFrom->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
-  if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(oldFrom));
+  if (((oldFrom == 0) || ((reinterpret_cast<uint64_t>(oldFrom) & 1) != 0)) || ((static_cast<uint32_t>(oldFrom->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
-  Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
+  oldFrom->RefCount = oldFrom->RefCount - 1;
+  Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(oldFrom));
   return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_fl_net
@@ -9097,9 +9097,9 @@ __int64 Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor(__int64 obj)
     *(int*)(obj + 0x48) = 0;
     *(__int64*)(obj + 0x50) = 0;
     __int64 value = *(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80) + 0x10) + 0x208);
-    layout::ASStringNode* ptr2 = Scaleform_GFx_ASStringManager_CreateStringNode_char(value, (__int64)"GET");
-    *(__int64*)(obj + 0x68) = reinterpret_cast<__int64>(ptr2);
-    ptr2->RefCount += 1;
+    layout::ASStringNode* stringNode = Scaleform_GFx_ASStringManager_CreateStringNode_char(value, (__int64)"GET");
+    *(__int64*)(obj + 0x68) = reinterpret_cast<__int64>(stringNode);
+    stringNode->RefCount += 1;
     __int64 ptr3 = *(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80) + 0x10) + 0x208) + 64;
     *(__int64*)(obj + 0x70) = ptr3;
     *(int*)(ptr3 + 0x18) += 1;
@@ -11391,38 +11391,38 @@ void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_dtor(URLRequest* apArg1)
         {
             if ((apArg1->Headers->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->Headers;
+                void* oldHeaders = apArg1->Headers;
                 apArg1->Headers->RefCount = apArg1->Headers->RefCount - 1;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldHeaders);
             }
         }
     }
-    void* value4 = apArg1->ContentType;
+    void* oldContentType = apArg1->ContentType;
     if (--apArg1->ContentType->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value4);
+        Scaleform_GFx_ASStringNode_ReleaseNode(oldContentType);
     }
-    void* value6 = apArg1->Method;
+    void* oldMethod = apArg1->Method;
     if (--apArg1->Method->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value6);
+        Scaleform_GFx_ASStringNode_ReleaseNode(oldMethod);
     }
-    unsigned int value8 = apArg1->DataObj_Flags;
-    if ((int)(value8 & 0x1f) > 9)
+    unsigned int dataObjFlags = apArg1->DataObj_Flags;
+    if ((int)(dataObjFlags & 0x1f) > 9)
     {
-        if (((value8 >> 9) & 1) != 0)
+        if (((dataObjFlags >> 9) & 1) != 0)
         {
-            Scaleform_GFx_AS3_Value_ReleaseWeakRef(&apArg1->DataObj_Flags, value8 >> 9);
+            Scaleform_GFx_AS3_Value_ReleaseWeakRef(&apArg1->DataObj_Flags, dataObjFlags >> 9);
         }
         else
         {
-            Scaleform_GFx_AS3_Value_ReleaseInternal(&apArg1->DataObj_Flags, value8 >> 9);
+            Scaleform_GFx_AS3_Value_ReleaseInternal(&apArg1->DataObj_Flags, dataObjFlags >> 9);
         }
     }
-    void* value11 = apArg1->Url;
+    void* oldUrl = apArg1->Url;
     if (--apArg1->Url->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value11);
+        Scaleform_GFx_ASStringNode_ReleaseNode(oldUrl);
     }
     Scaleform_GFx_AS3_Instance_dtor(apArg1);
 }
@@ -13290,10 +13290,10 @@ void* Scaleform_GFx_AS3_Instances_fl_net_URLRequestHeader_scalar_deleting_dtor(U
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(value);
     }
-    void* value3 = apArg1->name;
+    void* oldName = apArg1->name;
     if (--apArg1->name->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value3);
+        Scaleform_GFx_ASStringNode_ReleaseNode(oldName);
     }
     Scaleform_GFx_AS3_Instance_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -15160,7 +15160,7 @@ bool Scaleform::GFx::AS3::Instances::fl_net::SharedObject::FlushImpl(Scaleform::
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)writer;
-    uint64_t v1;
+    uint64_t dataObj;
     int64_t v2;
     int64_t index;
     struct { int64_t f0; uint64_t f1; uint8_t *f2; } visitor;
@@ -15168,13 +15168,13 @@ bool Scaleform::GFx::AS3::Instances::fl_net::SharedObject::FlushImpl(Scaleform::
     if (a1 == (uint8_t *)0x0) {
         return false;
     }
-    v1 = *(uint64_t *)(self + 0x58);
+    dataObj = *(uint64_t *)(self + 0x58);
     visitor.f1 = *(uint64_t *)(*(int64_t *)(self + 0x28) + 0x80);
     visitor.f0 = 0;
     index = 0;
     visitor.f2 = a1;
     ((::Scaleform::GFx::SharedObjectVisitor *)a1)->Begin();
-    Scaleform_GFx_AS3_Instances_fl_net_SharedObject_FlushImpl_DataWriter_VisitMembers(&visitor.f0,v1);
+    Scaleform_GFx_AS3_Instances_fl_net_SharedObject_FlushImpl_DataWriter_VisitMembers(&visitor.f0,dataObj);
     ((::Scaleform::GFx::SharedObjectVisitor *)a1)->End();
     if (visitor.f0 != 0) {
         v2 = *(int64_t *)(visitor.f0 + 8) + 1;
@@ -20157,21 +20157,21 @@ void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_requestHeadersSet(__int64 obj
     __int64 index;
     __int64 ptr;
     __int64 value;
-    __int64 value2;
+    __int64 currentDomain;
     __int64 value3;
     __int64 value4;
-    __int64 ptr2;
-    unsigned int value5;
+    __int64 oldHeaders;
+    unsigned int refCount;
     if (obj2 != 0) {
         index = 0;
         if ((unsigned __int64)*(__int64*)(obj2 + 0x40) > (unsigned __int64)index) {
             do {
                 ptr = *(__int64*)(obj + 0x28);
                 value = index;
-                value2 = *(__int64*)((char*)*(__int64*)(ptr + 0x80) + 0x1a0);
+                currentDomain = *(__int64*)((char*)*(__int64*)(ptr + 0x80) + 0x1a0);
                 value3 = Scaleform_GFx_AS3_Impl_SparseArray_At(obj2 + 64, value);
                 value4 = *(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80);
-                if (Scaleform_GFx_AS3_VM_IsOfType(value4, value3, (__int64)"flash.net.URLRequestHeader", value2) == 0) return;
+                if (Scaleform_GFx_AS3_VM_IsOfType(value4, value3, (__int64)"flash.net.URLRequestHeader", currentDomain) == 0) return;
                 index = index + 1;
             } while ((unsigned __int64)index < (unsigned __int64)*(__int64*)(obj2 + 0x40));
         }
@@ -20180,15 +20180,15 @@ void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_requestHeadersSet(__int64 obj
         if (obj2 != 0) {
             *(int*)(obj2 + 0x20) = ((unsigned int)*(int*)(obj2 + 0x20) + 1) & -1883242497;
         }
-        ptr2 = *(__int64*)(obj + 0x78);
-        if (ptr2 != 0) {
-            if (((unsigned char)ptr2 & 1) != 0) {
-                *(__int64*)(obj + 0x78) = ptr2 + -1;
+        oldHeaders = *(__int64*)(obj + 0x78);
+        if (oldHeaders != 0) {
+            if (((unsigned char)oldHeaders & 1) != 0) {
+                *(__int64*)(obj + 0x78) = oldHeaders + -1;
             } else {
-                value5 = *(int*)(ptr2 + 0x20);
-                if ((value5 & 4194303) != 0) {
-                    *(int*)(ptr2 + 0x20) = value5 - 1;
-                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ptr2);
+                refCount = *(int*)(oldHeaders + 0x20);
+                if ((refCount & 4194303) != 0) {
+                    *(int*)(oldHeaders + 0x20) = refCount - 1;
+                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldHeaders);
                 }
             }
         }

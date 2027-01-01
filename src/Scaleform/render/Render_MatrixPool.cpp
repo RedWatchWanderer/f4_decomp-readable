@@ -184,22 +184,22 @@ void Scaleform_Render_MatrixPoolImpl_MatrixPool_dtor(MatrixPool* apArg1)
     Object2* sub = (Object2*)&apArg1->m60;
     if (sub->m8 != sub)
     {
-        DataPage* value2;
+        DataPage* newLastFreedPage;
         do
         {
-            value2 = apArg1->m68;
+            newLastFreedPage = apArg1->m68;
             apArg1->m68->m0->m8 = apArg1->m68->m8;
-            value2->m8->m0 = value2->m0;
-            (*(__int64*)&value2->m0) = -1;
-            (*(__int64*)&value2->m8) = -1;
-            void* value6 = apArg1->pLastFreedPage;
+            newLastFreedPage->m8->m0 = newLastFreedPage->m0;
+            (*(__int64*)&newLastFreedPage->m0) = -1;
+            (*(__int64*)&newLastFreedPage->m8) = -1;
+            void* oldLastFreedPage = apArg1->pLastFreedPage;
             apArg1->AllocatedSpace += -0xfe0;
             --apArg1->DataPageCount;
-            if (value6 != 0)
+            if (oldLastFreedPage != 0)
             {
-                Scaleform_Memory_pGlobalHeap->Free(value6);
+                Scaleform_Memory_pGlobalHeap->Free(oldLastFreedPage);
             }
-            apArg1->pLastFreedPage = value2;
+            apArg1->pLastFreedPage = newLastFreedPage;
         } while (sub->m8 != sub);
     }
     if (apArg1->pLastFreedPage != 0)
@@ -2331,11 +2331,11 @@ void Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage(uint64_t self, uint
     *reinterpret_cast<uint64_t*>(value4) = *reinterpret_cast<const uint64_t*>(page);
     *reinterpret_cast<uint64_t*>(page) = 0xffffffffffffffffULL;
     *reinterpret_cast<uint64_t*>(page + 0x8) = 0xffffffffffffffffULL;
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x80);
+    const uint64_t oldLastFreedPage = *reinterpret_cast<const uint64_t*>(self + 0x80);
     *reinterpret_cast<uint64_t*>(self + 0x18) = (*reinterpret_cast<const uint64_t*>(self + 0x18) + 0xfffffffffffff020ULL);
     *reinterpret_cast<uint64_t*>(self + 0x20) = (*reinterpret_cast<const uint64_t*>(self + 0x20) - 1);
-    if (!(value9 == 0)) {
-        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(value9, value4);
+    if (!(oldLastFreedPage == 0)) {
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(oldLastFreedPage, value4);
         *reinterpret_cast<uint64_t*>(self + 0x80) = page;
         return;
     }

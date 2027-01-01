@@ -288,9 +288,9 @@ ZlibImageSource* Scaleform_GFx_ZlibImageSource_ctor(ZlibImageSource* apThis, uns
 	apThis->Zlib = zlib;
 	apThis->ColorTableSize = (unsigned short)((unsigned short)colorTableSize);
 	apThis->BitmapFormatId = (unsigned int)bmpFormatId;
-	unsigned int v0 = size->Height;
+	unsigned int height = size->Height;
 	apThis->Size_Width = size->Width;
-	apThis->Size_Height = v0;
+	apThis->Size_Height = height;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_ZlibImageSource_ctor
@@ -386,9 +386,9 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_GFx_MemoryBufferZlibImage_dtor(uint64_t self)
 {
-    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    if (!(value91 == 0)) {
-        Scaleform_RefCountImpl_Release(value91);
+    const uint64_t oldZlib = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    if (!(oldZlib == 0)) {
+        Scaleform_RefCountImpl_Release(oldZlib);
     }
     const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     const uint32_t atomicValue311 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value231 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
@@ -406,8 +406,8 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 uint64_t Scaleform_GFx_Params_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x3598);
-    if (value1 == 0) {
+    const uint64_t oldZlibFile = *reinterpret_cast<const uint64_t*>(self + 0x3598);
+    if (oldZlibFile == 0) {
         const uint64_t callResult1 = Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0x2558);
         const uint64_t callResult2 = Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0x1d00);
         const uint64_t callResult3 = Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0x14c0);
@@ -415,7 +415,7 @@ uint64_t Scaleform_GFx_Params_dtor(uint64_t self)
         const uint64_t callResult5 = Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0x840);
         return Scaleform_Render_ImageScanlineBufferImpl_dtor(self);
     }
-    const uint64_t callResult1 = Scaleform_RefCountImpl_Release(value1);
+    const uint64_t callResult1 = Scaleform_RefCountImpl_Release(oldZlibFile);
     const uint64_t callResult2 = Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0x2558);
     const uint64_t callResult3 = Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0x1d00);
     const uint64_t callResult4 = Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0x14c0);

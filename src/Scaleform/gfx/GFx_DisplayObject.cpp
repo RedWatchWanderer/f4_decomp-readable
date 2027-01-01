@@ -2547,17 +2547,17 @@ extern uint8_t Scaleform_Render_Matrix3x4_float_Identity[];
 
 uint32_t * Scaleform_GFx_DisplayObjectBase_GetMatrix3D(int64_t self)
 {
-  uint64_t value1;
+  uint64_t renNode;
   uint32_t *value2;
 
   value2 = *(uint32_t **)(self + 0x60);
   if (value2 == (uint32_t *)0x0) {
-    value1 = *(uint64_t *)(self + 0x48);
-    if (value1 != 0) {
+    renNode = *(uint64_t *)(self + 0x48);
+    if (renNode != 0) {
       return (uint32_t *)
              (*(int64_t *)
-               (*(int64_t *)((value1 & 0xfffffffffffff000) + 0x20) + 0x28 +
-               ((int64_t)((value1 - (value1 & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8
+               (*(int64_t *)((renNode & 0xfffffffffffff000) + 0x20) + 0x28 +
+               ((int64_t)((renNode - (renNode & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8
                ) + 0x10);
     }
     value2 = (uint32_t *)Scaleform_Render_Matrix3x4_float_Identity;
@@ -2630,17 +2630,17 @@ extern uint8_t Scaleform_Render_Matrix2x4_float_Identity[];
 
 uint32_t * Scaleform_GFx_DisplayObjectBase_GetMatrix(int64_t self)
 {
-  uint64_t value1;
+  uint64_t renNode;
   uint32_t *value2;
 
   value2 = *(uint32_t **)(self + 0x60);
   if (value2 == (uint32_t *)0x0) {
-    value1 = *(uint64_t *)(self + 0x48);
-    if (value1 != 0) {
+    renNode = *(uint64_t *)(self + 0x48);
+    if (renNode != 0) {
       return (uint32_t *)
              (*(int64_t *)
-               (*(int64_t *)((value1 & 0xfffffffffffff000) + 0x20) + 0x28 +
-               ((int64_t)((value1 - (value1 & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8
+               (*(int64_t *)((renNode & 0xfffffffffffff000) + 0x20) + 0x28 +
+               ((int64_t)((renNode - (renNode & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8
                ) + 0x10);
     }
     value2 = (uint32_t *)Scaleform_Render_Matrix2x4_float_Identity;
@@ -6418,17 +6418,17 @@ extern void Scaleform_GFx_DisplayObjectBase_OnEventUnload(void);
 
 void Scaleform_GFx_DisplayObject_OnEventUnload(layout::DisplayObject* self)
 {
-  uint8_t value1;
+  uint8_t avmObjOffset;
 
   Scaleform_GFx_DisplayObjectBase_OnEventUnload();
   if (self->pNameHandle.pObject != 0) {
     self->pNameHandle.pObject->pCharacter = nullptr;
   }
-  value1 = self->AvmObjOffset;
-  if (value1 == 0) {
+  avmObjOffset = self->AvmObjOffset;
+  if (avmObjOffset == 0) {
     return;
   }
-                     ((Callback1V)(*(uint64_t *)(*(int64_t *)(reinterpret_cast<int64_t>(self) + (uint64_t)value1 * 4) + 0x50)))((uint64_t)(reinterpret_cast<int64_t>(self) + (uint64_t)value1 * 4));
+                     ((Callback1V)(*(uint64_t *)(*(int64_t *)(reinterpret_cast<int64_t>(self) + (uint64_t)avmObjOffset * 4) + 0x50)))((uint64_t)(reinterpret_cast<int64_t>(self) + (uint64_t)avmObjOffset * 4));
   return;
 }
 
@@ -8700,7 +8700,7 @@ extern void Scaleform_GFx_DisplayObject_SetName(void);
 void Scaleform_GFx_DisplayObject_SetOriginalName(layout::DisplayObject* self,layout::ASString* name)
 {
   int *value1;
-  layout::ASStringNode* value2;
+  layout::ASStringNode* node;
   layout::CharacterHandle* value3;
 
   Scaleform_GFx_DisplayObject_SetName();
@@ -8708,8 +8708,8 @@ void Scaleform_GFx_DisplayObject_SetOriginalName(layout::DisplayObject* self,lay
   if ((value3 == 0) && (value3 = Scaleform_GFx_DisplayObject_CreateCharacterHandle((uint64_t)(self)), value3 == 0)) {
     return;
   }
-  value2 = name->pNode;
-  value1 = (int *)(reinterpret_cast<int64_t>(value2) + 0x18);
+  node = name->pNode;
+  value1 = (int *)(reinterpret_cast<int64_t>(node) + 0x18);
   *value1 = *value1 + 1;
   layout::ASStringNode* last = value3->OriginalName.pNode;
   value1 = (int *)(reinterpret_cast<int64_t>(last) + 0x18);
@@ -8717,7 +8717,7 @@ void Scaleform_GFx_DisplayObject_SetOriginalName(layout::DisplayObject* self,lay
   if (*value1 == 0) {
     Scaleform_GFx_ASStringNode_ReleaseNode((void *)last);
   }
-  value3->OriginalName.pNode = value2;
+  value3->OriginalName.pNode = node;
   return;
 }
 

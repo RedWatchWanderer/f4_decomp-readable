@@ -8215,9 +8215,9 @@ uint64_t Scaleform_GFx_AS3_AvmTextField_CSSHolder_dtor(uint64_t self)
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
             return Scaleform_ArrayDataBase_dtor_TextField(self + 0x8);
         }
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-        if (!((value2 & 0x3fffff) == 0)) {
-            *reinterpret_cast<uint32_t*>(value1 + 0x20) = (value2 - 1);
+        const uint32_t refCount = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
+        if (!((refCount & 0x3fffff) == 0)) {
+            *reinterpret_cast<uint32_t*>(value1 + 0x20) = (refCount - 1);
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
             return Scaleform_ArrayDataBase_dtor_TextField(self + 0x8);
@@ -13419,8 +13419,8 @@ public:
 
 uint64_t Scaleform_GFx_AS3_ToAvmTextField(uint64_t po)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(po + 0x6d);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(po + (static_cast<uint64_t>(static_cast<uint32_t>(value1)) * 4))->Invoke();
+    const uint8_t avmObjOffset = *reinterpret_cast<const uint8_t*>(po + 0x6d);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(po + (static_cast<uint64_t>(static_cast<uint32_t>(avmObjOffset)) * 4))->Invoke();
     if (!(callResult1 == 0)) {
         return (callResult1 + 0xffffffffffffffc8ULL);
     }
@@ -13728,9 +13728,9 @@ void* TextField::alwaysShowSelectionSet(void* result, bool apArg3)
         pDispObj->mfc |= 0x200;
         return value;
     }
-    void* value2 = pDispObj;
+    void* dispObj = pDispObj;
     pDispObj->mfc &= -0x201;
-    return value2;
+    return dispObj;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionSet
 

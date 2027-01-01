@@ -1926,15 +1926,15 @@ uint64_t Scaleform_Render_GlyphTextureMapper_dtor(const GlyphTextureMapper* type
         reinterpret_cast<DispatchInterface_32*>(typed1->pRawImg)->Release();
     }
     const uint64_t callResult571 = Scaleform_Render_ImageData_freePlanes(reinterpret_cast<uintptr_t>(typed1) + 0x20);
-    const uint64_t value621 = typed1->Data_pPalette;
-    if (value621 == 0) {
+    const uint64_t oldPalette = typed1->Data_pPalette;
+    if (oldPalette == 0) {
         return callResult571;
     } else {
-        const uint32_t atomicValue711 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At0*>(value621)->value));
+        const uint32_t atomicValue711 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At0*>(oldPalette)->value));
         if (atomicValue711 != 0) {
             return callResult571;
         } else {
-            return reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(value621);
+            return reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(oldPalette);
         }
     }
 }

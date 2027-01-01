@@ -4708,15 +4708,15 @@ extern uint64_t security_cookie;
 
 void Scaleform_Render_ShapeDataInterface_SkipPathData(int64_t *self,uint64_t pos)
 {
-  int value1;
+  int edge;
   uint8_t buffer48 [32];
   uint8_t coords [24];
   uint64_t frame10;
 
   frame10 = security_cookie ^ (uint64_t)buffer48;
   do {
-    value1 = (int32_t)(((Scaleform::Render::ShapeDataInterface *)self)->ReadEdge((Scaleform::Render::ShapePosInfo *)pos, (float *)coords));
-  } while (value1 != 0);
+    edge = (int32_t)(((Scaleform::Render::ShapeDataInterface *)self)->ReadEdge((Scaleform::Render::ShapePosInfo *)pos, (float *)coords));
+  } while (edge != 0);
   return;
 }
 }   // namespace ns_Scaleform_Render_ShapeDataInterface_SkipPathData

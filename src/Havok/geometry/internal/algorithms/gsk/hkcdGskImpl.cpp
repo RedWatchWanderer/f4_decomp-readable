@@ -1428,11 +1428,11 @@ hkcdWingedEdge::WingedEdgeStatus hkcdWingedEdge::initializePolytopeExpansion(Tri
 		currentT->m_edge[2].m_triangle = currentT;
 		currentT->m_edge[2].m_next = &currentT->m_edge[0];
 
-		Vertex* v1 = currentEdge->m_next->m_vertex;
-		Vertex* v2 = currentEdge->m_vertex;
+		Vertex* nextVertex = currentEdge->m_next->m_vertex;
+		Vertex* currentEdgeVertex = currentEdge->m_vertex;
 		Vertex* v3 = v;
-		currentT->m_edge[0].m_vertex = v1;
-		currentT->m_edge[1].m_vertex = v2;
+		currentT->m_edge[0].m_vertex = nextVertex;
+		currentT->m_edge[1].m_vertex = currentEdgeVertex;
 		currentT->m_edge[2].m_vertex = v3;
 
 		currentEdge->m_neighbour = &currentT->m_edge[0];
@@ -1440,7 +1440,7 @@ hkcdWingedEdge::WingedEdgeStatus hkcdWingedEdge::initializePolytopeExpansion(Tri
 		nextT->m_edge[1].m_neighbour = &currentT->m_edge[2];
 		currentT->m_edge[2].m_neighbour = &nextT->m_edge[1];
 
-		if (!calculateTriangleDataWithCheck(currentT, v1->m_position, v2->m_position, v3->m_position))
+		if (!calculateTriangleDataWithCheck(currentT, nextVertex->m_position, currentEdgeVertex->m_position, v3->m_position))
 		{
 			return HKCD_WINGED_EDGE_FAIL;
 		}

@@ -5573,13 +5573,13 @@ namespace ns_Scaleform_DoubleFormatter_GetResult {
 
 int64_t * Scaleform_DoubleFormatter_GetResult(int64_t *argument1,int64_t *argument2)
 {
-  int64_t value1;
-  int64_t value2;
+  int64_t valueStr;
+  int64_t size;
 
-  value2 = ((Scaleform::DoubleFormatter *)argument1)->GetSize();
-  value1 = argument1[5];
-  argument2[1] = value2;
-  *argument2 = value1;
+  size = ((Scaleform::DoubleFormatter *)argument1)->GetSize();
+  valueStr = argument1[5];
+  argument2[1] = size;
+  *argument2 = valueStr;
   return argument2;
 }
 }   // namespace ns_Scaleform_DoubleFormatter_GetResult
@@ -5589,13 +5589,13 @@ namespace ns_Scaleform_LongFormatter_GetResult {
 
 int64_t * Scaleform_LongFormatter_GetResult(int64_t *argument1,int64_t *argument2)
 {
-  int64_t value1;
-  int64_t value2;
+  int64_t valueStr;
+  int64_t size;
 
-  value2 = ((Scaleform::LongFormatter *)argument1)->GetSize();
-  value1 = argument1[5];
-  argument2[1] = value2;
-  *argument2 = value1;
+  size = ((Scaleform::LongFormatter *)argument1)->GetSize();
+  valueStr = argument1[5];
+  argument2[1] = size;
+  *argument2 = valueStr;
   return argument2;
 }
 }   // namespace ns_Scaleform_LongFormatter_GetResult

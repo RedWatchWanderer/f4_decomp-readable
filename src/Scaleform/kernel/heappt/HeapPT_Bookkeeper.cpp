@@ -486,9 +486,9 @@ void Scaleform_HeapPT_Bookkeeper_freeSegment(uint64_t self, uint64_t seg)
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = *reinterpret_cast<const uint64_t*>(seg + 0x8);
     *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(seg + 0x8)) = *reinterpret_cast<const uint64_t*>(seg);
     Scaleform_HeapPT_PageTable_UnmapRange(Scaleform_HeapPT_GlobalPageTable, seg, *reinterpret_cast<const uint64_t*>(seg + 0x10));
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(seg + 0x10);
-    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(self);
-    *reinterpret_cast<uint64_t*>(self + 0x650) = (*reinterpret_cast<const uint64_t*>(self + 0x650) - value11);
-    reinterpret_cast<SysAllocPaged*>(value12)->Free(seg, *reinterpret_cast<const uint64_t*>(seg + 0x10), 0x1000);
+    const uint64_t selfSize = *reinterpret_cast<const uint64_t*>(seg + 0x10);
+    const uint64_t oldSysAlloc = *reinterpret_cast<const uint64_t*>(self);
+    *reinterpret_cast<uint64_t*>(self + 0x650) = (*reinterpret_cast<const uint64_t*>(self + 0x650) - selfSize);
+    reinterpret_cast<SysAllocPaged*>(oldSysAlloc)->Free(seg, *reinterpret_cast<const uint64_t*>(seg + 0x10), 0x1000);
 }
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_freeSegment

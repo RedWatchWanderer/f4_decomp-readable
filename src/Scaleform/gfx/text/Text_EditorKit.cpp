@@ -1327,18 +1327,18 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_Text_EditorKit_ClearRestrict(layout::Text_EditorKit* self)
 {
-    layout::EditorKit_RestrictParams* value101 = self->pRestrict.pObject;
-    if (!(value101 == 0)) {
+    layout::EditorKit_RestrictParams* oldRestrict = self->pRestrict.pObject;
+    if (!(oldRestrict == 0)) {
         if (!(self->pRestrict.Owner == 0)) {
             self->pRestrict.Owner = false;
-            const uint64_t value321 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value101) + 0x18);
+            const uint64_t value321 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(oldRestrict) + 0x18);
             const uint32_t atomicValue401 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value321 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
             if (!(atomicValue401 != 0)) {
                 reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free((value321 & 0xfffffffffffffffcULL));
             }
-            layout::RangeData_void* value661 = value101->RestrictRanges.Ranges.Data.Data;
+            layout::RangeData_void* value661 = oldRestrict->RestrictRanges.Ranges.Data.Data;
             reinterpret_cast<DispatchInterface_48*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<uint64_t>(value661));
-            reinterpret_cast<DispatchInterface_58*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<uint64_t>(value101));
+            reinterpret_cast<DispatchInterface_58*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<uint64_t>(oldRestrict));
         }
         self->pRestrict.pObject = nullptr;
     }
@@ -1501,26 +1501,26 @@ void Scaleform_RefCountImpl_Release(unsigned __int64);
 unsigned __int64 EditorKit::CreateCompositionString()
 {
 	Local8 kLocal8;
-	MemoryHeap* v0 = Scaleform_Memory_pGlobalHeap;
+	MemoryHeap* globalHeap = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x4a;
-	unsigned __int64 r0 = v0->AllocAutoHeap(this, 0x100, &kLocal8);
-	unsigned __int64 v1;
+	unsigned __int64 r0 = globalHeap->AllocAutoHeap(this, 0x100, &kLocal8);
+	unsigned __int64 result;
 	if (r0)
 	{
 	unsigned __int64 r1 = Scaleform_GFx_Text_CompositionString_ctor(r0, this);
-	v1 = r1;
+	result = r1;
 	}
 	else
 	{
-	v1 = 0;
+	result = 0;
 	}
 	unsigned __int64 u282 = pComposStr;
 	if (u282)
 	{
 	Scaleform_RefCountImpl_Release(u282);
 	}
-	pComposStr = v1;
-	return v1;
+	pComposStr = result;
+	return result;
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_CreateCompositionString
 

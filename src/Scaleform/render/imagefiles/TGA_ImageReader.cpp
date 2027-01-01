@@ -916,39 +916,39 @@ void Scaleform_Render_FileImageSource_ctor(__int64, __int64, int, int);
 
 __int64 Scaleform_Render_TGA_FileReader_ReadImageSource(__int64 self, __int64 file, __int64 args)
 {
-    unsigned char v1012;
+    unsigned char isValid;
     __int64 v1021;
     unsigned int v1024;
-    __int64 v1029;
+    __int64 memory;
     __int64 v1038;
     unsigned int v1039;
     __int64 v1056;
     __int64 v1057;
-    __int64 v1058;
+    __int64 heap;
     __int64 v1059;
     __int64 v1060;
     unsigned char readHeader;
     __int64 v1074;
     __int64 v1075;
     if ((__int64)(file) != (__int64)0) {
-        v1012 = (unsigned char)((Scaleform::File *)file)->IsValid();
-        if (v1012 != (unsigned char)0) {
+        isValid = (unsigned char)((Scaleform::File *)file)->IsValid();
+        if (isValid != (unsigned char)0) {
             v1021 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
             v1024 = (unsigned int)((unsigned int)((unsigned int)0) + (unsigned int)72);
-            v1029 = (__int64)((MemoryHeap*)(v1021))->Alloc((int)((int)(v1024)), (int)((int)(0)));
-            v1038 = (__int64)(v1029);
-            if (v1029 != (__int64)0) {
+            memory = (__int64)((MemoryHeap*)(v1021))->Alloc((int)((int)(v1024)), (int)((int)(0)));
+            v1038 = (__int64)(memory);
+            if (memory != (__int64)0) {
                 v1039 = (unsigned int)(*(int*)((char*)(args) + 32));
-                Scaleform_Render_FileImageSource_ctor((__int64)(v1029), (__int64)(file), (int)((int)(v1039)), (int)((int)(0)));
+                Scaleform_Render_FileImageSource_ctor((__int64)(memory), (__int64)(file), (int)((int)(v1039)), (int)((int)(0)));
                 *(int*)((char*)(v1038) + 56) = (int)((int)0);
                 *(unsigned char*)((char*)(v1038) + 60) = (unsigned char)((unsigned char)0);
                 v1056 = (__int64)((__int64)Scaleform_Render_TGA_TGAFileImageSource_vftable);
                 v1057 = (__int64)(v1038);
                 *(__int64*)((char*)(v1038)) = (__int64)(v1056);
                 (&(*(__int64*)((char*)(v1038) + 64)))[0] = (__int64)((__int64)0);
-                v1058 = (__int64)(*(__int64*)((char*)(args) + 8));
+                heap = (__int64)(*(__int64*)((char*)(args) + 8));
                 v1059 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
-                v1060 = (__int64)((v1058 != (__int64)0) ? v1058 : v1059);
+                v1060 = (__int64)((heap != (__int64)0) ? heap : v1059);
                 readHeader = (unsigned char)Scaleform_Render_TGA_TGAFileImageSource_ReadHeader((__int64)(v1057), (__int64)(v1060));
                 if (readHeader != (unsigned char)0) goto LocalL;
                 v1074 = (__int64)(*(__int64*)((char*)(v1038)));

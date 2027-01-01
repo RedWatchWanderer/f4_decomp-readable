@@ -5221,9 +5221,9 @@ bool Scaleform_GFx_AS3_AvmDisplayObj_GetObjectsUnderPoint(AvmDisplayObj* apArg1,
         void* value3 = apArg1->pDispObj;
         if (apArg1->pDispObj != 0)
         {
-            void* value2 = apArg1->pDispObj;
+            void* dispObj = apArg1->pDispObj;
             ++apArg1->pDispObj->RefCount;
-            value3 = value2;
+            value3 = dispObj;
         }
         tmp = value3;
         Scaleform_ArrayBase_InsertAt_DisplayObjectBase(destArray, 0, &tmp);
@@ -5244,15 +5244,15 @@ extern void Scaleform_GFx_AS3_Tracer_EmitCode(uint64_t);
 
 int64_t Scaleform_GFx_AS3_VMAbcFile_GetOpCode(int64_t self,int64_t cf)
 {
-  int64_t value1;
+  int64_t vmRef;
   int64_t value2;
   uint8_t buffer148 [320];
 
-  value1 = *(int64_t *)(self + 0x28);
+  vmRef = *(int64_t *)(self + 0x28);
   value2 = (int64_t)*(int *)(cf + 0x30) * 0x38 + *(int64_t *)(self + 0xd0);
   if (*(int64_t *)(value2 + 0x10) == 0) {
-    Scaleform_GFx_AS3_Tracer_ctor((uint64_t)(buffer148), (uint64_t)(*(uint64_t *)(value1 + 0x30)), (uint64_t)(cf), (uint64_t)(value2));
-    if (*(char *)(value1 + 0xa8) == '\0') {
+    Scaleform_GFx_AS3_Tracer_ctor((uint64_t)(buffer148), (uint64_t)(*(uint64_t *)(vmRef + 0x30)), (uint64_t)(cf), (uint64_t)(value2));
+    if (*(char *)(vmRef + 0xa8) == '\0') {
       Scaleform_GFx_AS3_Tracer_EmitCode((uint64_t)(buffer148));
     }
     Scaleform_GFx_AS3_Tracer_dtor((uint64_t)(buffer148));

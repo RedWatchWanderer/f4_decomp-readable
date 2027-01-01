@@ -671,9 +671,9 @@ uint64_t Scaleform_GFx_MovieImpl_IsAccelerometerSupported(uint64_t);
 
 void Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_isSupportedGet(uint64_t self, uint64_t result)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x80);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x2d0);
+    const uint64_t traits = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t vm = *reinterpret_cast<const uint64_t*>(traits + 0x80);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(vm + 0x2d0);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x10);
     const uint64_t callResult1 = Scaleform_GFx_MovieImpl_IsAccelerometerSupported(value4);
     *reinterpret_cast<uint8_t*>(result) = static_cast<uint8_t>(callResult1);

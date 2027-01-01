@@ -943,10 +943,10 @@ void Scaleform_Hash_Add_Text(uint64_t self, layout::Text_StyleKey* key, uint64_t
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = key->HashValue;
+    const uint64_t hashValue = key->HashValue;
     localState1.value2 = value;
     localState1.value1 = reinterpret_cast<uint64_t>(key);
-    Scaleform_HashSetBase_add_StyleKey(self, self, reinterpret_cast<uintptr_t>(&localState1), value1);
+    Scaleform_HashSetBase_add_StyleKey(self, self, reinterpret_cast<uintptr_t>(&localState1), hashValue);
 }
 
 // @f4 0x142454650  Scaleform/gfx/text/Text_StyleSheet.cpp:1495

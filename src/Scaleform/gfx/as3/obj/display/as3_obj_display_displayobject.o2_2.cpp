@@ -1654,9 +1654,9 @@ void LoaderInfo::bytesTotalGet(Object6* apArg2)
     DisplayObjectBase* result = Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(this);
     if (result != 0)
     {
-        DisplayObjectBase* result2 = Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(this);
-        Object2* result3 = result2->GetResourceMovieDef();
-        apArg2->FileLength = result3->m38->m18->m40->m50;
+        DisplayObjectBase* contentDispObj = Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(this);
+        Object2* resourceMovieDef = contentDispObj->GetResourceMovieDef();
+        apArg2->FileLength = resourceMovieDef->m38->m18->m40->m50;
         return;
     }
     apArg2->FileLength = BytesTotal;
@@ -13618,9 +13618,9 @@ void Stage::stageFocusRectSet(void* result, bool apArg3)
         pDispObj->mb8 |= 0x180;
         return;
     }
-    Object2* value2 = pDispObj;
+    Object2* dispObj = pDispObj;
     pDispObj->mb8 &= -0x81;
-    value2->mb8 |= 0x100;
+    dispObj->mb8 |= 0x100;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_stageFocusRectSet
 
@@ -15996,9 +15996,9 @@ void SimpleButton::useHandCursorSet(void* result, unsigned char apArg3)
         pDispObj->mb8 |= 0x600;
         return;
     }
-    Object2* value2 = pDispObj;
+    Object2* dispObj = pDispObj;
     pDispObj->mb8 &= -0x201;
-    value2->mb8 |= 0x400;
+    dispObj->mb8 |= 0x400;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_useHandCursorSet
 
@@ -16030,9 +16030,9 @@ void Sprite::useHandCursorSet(void* result, unsigned char apArg3)
         pDispObj->mb8 |= 0x600;
         return;
     }
-    Object2* value2 = pDispObj;
+    Object2* dispObj = pDispObj;
     pDispObj->mb8 &= -0x201;
-    value2->mb8 |= 0x400;
+    dispObj->mb8 |= 0x400;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Sprite_useHandCursorSet
 

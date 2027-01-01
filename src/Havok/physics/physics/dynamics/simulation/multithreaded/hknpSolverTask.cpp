@@ -477,10 +477,10 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpSolverStepInfo_operator_new(void)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xd0);
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0xd0);
   return;
 }
 }   // namespace ns_hknpSolverStepInfo_operator_new
@@ -492,11 +492,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpSolverStepInfo_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0xd0);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0xd0);
   }
   return;
 }

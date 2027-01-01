@@ -186,8 +186,8 @@ void Scaleform_Render_TextMeshProvider_Clear(__int64);
 void Scaleform_Render_TreeCacheText_HandleChanges(__int64 obj, int value)
 {
     __int64 ptr;
-    __int64 value2;
-    __int64 ptr2;
+    __int64 node;
+    __int64 parent;
     __int64 ptr3;
     __int64 value3;
     unsigned int value4;
@@ -201,12 +201,12 @@ void Scaleform_Render_TreeCacheText_HandleChanges(__int64 obj, int value)
         Scaleform_Render_TextMeshProvider_Clear(obj + 192);
     }
     if (((unsigned char)(unsigned int)value & 32) != 0) {
-        value2 = *(__int64*)(obj + 0x20);
-        ptr2 = *(__int64*)(obj + 0x30);
-        ptr3 = value2 & -4096;
-        value3 = (value2 - ptr3 - 56) / 56;
-        if (ptr2 != 0) {
-            value4 = (unsigned int)*(unsigned short*)(ptr2 + 0x4a) & 12;
+        node = *(__int64*)(obj + 0x20);
+        parent = *(__int64*)(obj + 0x30);
+        ptr3 = node & -4096;
+        value3 = (node - ptr3 - 56) / 56;
+        if (parent != 0) {
+            value4 = (unsigned int)*(unsigned short*)(parent + 0x4a) & 12;
             if (value4 != 12) goto done;
             value5 = value4;
             goto done2;

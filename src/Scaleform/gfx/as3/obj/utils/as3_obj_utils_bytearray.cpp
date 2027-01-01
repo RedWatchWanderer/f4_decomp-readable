@@ -4899,9 +4899,9 @@ void* DictionaryClassTraits_ScalarDeletingDestructor(Scaleform_GFx_AS3_ClassTrai
         {
             if ((self->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = self->ITraits;
+                void* oldITraits = self->ITraits;
                 self->ITraits->RefCount = self->ITraits->RefCount - 1;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, flags);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, flags);
             }
         }
     }
@@ -5031,9 +5031,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_utils_Endian_scalar_deleting_dtor(Endian*
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 apArg1->ITraits->RefCount = apArg1->ITraits->RefCount - 1;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }

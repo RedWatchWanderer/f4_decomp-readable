@@ -9466,16 +9466,16 @@ uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x68);
-    if (!(value1 == 0)) {
-        if (!((static_cast<uint8_t>(value1) & 1) == 0)) {
-            *reinterpret_cast<uint64_t*>(self + 0x68) = value1 - 0x1;
+    const uint64_t oldRelatedObj = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    if (!(oldRelatedObj == 0)) {
+        if (!((static_cast<uint8_t>(oldRelatedObj) & 1) == 0)) {
+            *reinterpret_cast<uint64_t*>(self + 0x68) = oldRelatedObj - 0x1;
             return Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(self);
         }
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-        if (!((value2 & 0x3fffff) == 0)) {
-            *reinterpret_cast<uint32_t*>(value1 + 0x20) = (value2 - 1);
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
+        const uint32_t refCount = *reinterpret_cast<const uint32_t*>(oldRelatedObj + 0x20);
+        if (!((refCount & 0x3fffff) == 0)) {
+            *reinterpret_cast<uint32_t*>(oldRelatedObj + 0x20) = (refCount - 1);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldRelatedObj);
             return Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(self);
         }
         return Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(self);
@@ -9871,16 +9871,16 @@ uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_MouseEventEx_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x68);
-    if (!(value1 == 0)) {
-        if (!((static_cast<uint8_t>(value1) & 1) == 0)) {
-            *reinterpret_cast<uint64_t*>(self + 0x68) = value1 - 0x1;
+    const uint64_t oldRelatedObj = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    if (!(oldRelatedObj == 0)) {
+        if (!((static_cast<uint8_t>(oldRelatedObj) & 1) == 0)) {
+            *reinterpret_cast<uint64_t*>(self + 0x68) = oldRelatedObj - 0x1;
             return Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(self);
         }
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-        if (!((value2 & 0x3fffff) == 0)) {
-            *reinterpret_cast<uint32_t*>(value1 + 0x20) = (value2 - 1);
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
+        const uint32_t refCount = *reinterpret_cast<const uint32_t*>(oldRelatedObj + 0x20);
+        if (!((refCount & 0x3fffff) == 0)) {
+            *reinterpret_cast<uint32_t*>(oldRelatedObj + 0x20) = (refCount - 1);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldRelatedObj);
             return Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(self);
         }
         return Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(self);
@@ -12011,15 +12011,15 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_TextField_ClearImageSubstitutor(layout::TextField* self)
 {
-    layout::Text_DocView* value1 = self->pDocument.pObject;
-    layout::DocView_ImageSubstitutor* value2 = value1->pImageSubstitutor;
-    if (value2 == 0) {
-        value1->pImageSubstitutor = nullptr;
+    layout::Text_DocView* document = self->pDocument.pObject;
+    layout::DocView_ImageSubstitutor* oldImageSubstitutor = document->pImageSubstitutor;
+    if (oldImageSubstitutor == 0) {
+        document->pImageSubstitutor = nullptr;
         return;
     }
-    Scaleform_ArrayDataBase_dtor_DocView(reinterpret_cast<uint64_t>(value2));
-    reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<uint64_t>(value2));
-    value1->pImageSubstitutor = nullptr;
+    Scaleform_ArrayDataBase_dtor_DocView(reinterpret_cast<uint64_t>(oldImageSubstitutor));
+    reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<uint64_t>(oldImageSubstitutor));
+    document->pImageSubstitutor = nullptr;
     return;
 }
 }   // namespace ns_Scaleform_GFx_TextField_ClearImageSubstitutor
@@ -14177,24 +14177,24 @@ void TextFieldEx::appendHtml(void* apArg2, TextField* textField, ASString* newHt
     }
     if (pTraits->pVM->m3c0 != 0)
     {
-        Object9* value5 = textField->pDispObj;
-        unsigned char result4 = Scaleform_GFx_TextField_HasStyleSheet(value5);
+        Object9* dispObj = textField->pDispObj;
+        unsigned char result4 = Scaleform_GFx_TextField_HasStyleSheet(dispObj);
         if (result4 == 0)
         {
-            void* result5 = Scaleform_Memory_pGlobalHeap->GetAllocHeap(value5);
+            void* allocHeap = Scaleform_Memory_pGlobalHeap->GetAllocHeap(dispObj);
             ASStringNode* value8 = newHtml->pNode;
             void* zero = 0;
             imageInfoArray.Data_Data = zero;
-            imageInfoArray.Data_pHeap = result5;
+            imageInfoArray.Data_pHeap = allocHeap;
             imageInfoArray.Data_Size = (Object3 *)(zero);
             imageInfoArray.Data_Policy = zero;
-            Scaleform_Render_Text_DocView_AppendHtml_char(value5->me0, value8->pData, -1, 0, &imageInfoArray);
-            value5->mfc |= 0x10000;
+            Scaleform_Render_Text_DocView_AppendHtml_char(dispObj->me0, value8->pData, -1, 0, &imageInfoArray);
+            dispObj->mfc |= 0x10000;
             if (imageInfoArray.Data_Size > 0)
             {
-                Scaleform_GFx_TextField_ProcessImageTags(value5, &imageInfoArray);
+                Scaleform_GFx_TextField_ProcessImageTags(dispObj, &imageInfoArray);
             }
-            Scaleform_GFx_TextField_SetDirtyFlag(value5);
+            Scaleform_GFx_TextField_SetDirtyFlag(dispObj);
             Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(imageInfoArray.Data_Data, (unsigned __int64)(imageInfoArray.Data_Size));
             Scaleform_Memory_pGlobalHeap->Free(imageInfoArray.Data_Data);
         }
@@ -15449,8 +15449,8 @@ uint64_t Scaleform_GFx_MovieImpl_GetControllerMaskByFocusGroup(uint64_t, uint32_
 
 void Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getControllerMaskByFocusGroup(uint64_t self, uint64_t result, uint64_t focusGroupIdx)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x80);
+    const uint64_t traits = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(traits + 0x80);
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0x3c0);
     if (!(value3 == 0)) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x2d0);

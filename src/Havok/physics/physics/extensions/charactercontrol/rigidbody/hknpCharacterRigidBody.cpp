@@ -3549,9 +3549,9 @@ void hknpThreadSafetyCheck_releaseReadAccess(void*);
 void* hknpCharacterRigidBody_isActive(hknpCharacterRigidBody* apArg1, hkBool* apArg2)
 {
     hknpWorld* value = apArg1->m_world;
-    __int64 value2 = (__int64)apArg1->m_bodyId;
+    __int64 bodyId = (__int64)apArg1->m_bodyId;
     hknpThreadSafetyCheck_acquireReadAccess(apArg1->m_world->m_threadSafetyCheck, apArg2);
-    Object3* value3 = (Object3*)((uint8_t*)value->m_bodyManager_m_bodies_m_data + (value2 * 144));
+    Object3* value3 = (Object3*)((uint8_t*)value->m_bodyManager_m_bodies_m_data + (bodyId * 144));
     hknpThreadSafetyCheck_releaseReadAccess(value->m_threadSafetyCheck);
     if ((value3->m40 & 8) == 0)
     {

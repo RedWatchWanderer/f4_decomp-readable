@@ -821,13 +821,13 @@ void Scaleform_GFx_ZLibFileImpl_Reset(uint64_t self)
         *reinterpret_cast<uint32_t*>(self + 0x6c) = 1;
         return;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x60);
+    const uint64_t in = *reinterpret_cast<const uint64_t*>(self);
+    const uint32_t initialStreamPos = *reinterpret_cast<const uint32_t*>(self + 0x60);
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
-    reinterpret_cast<DispatchInterface_59*>(value4)->Seek(value5, 0);
+    reinterpret_cast<DispatchInterface_59*>(in)->Seek(initialStreamPos, 0);
     *reinterpret_cast<uint32_t*>(self + 0x64) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x74) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x70) = 0;

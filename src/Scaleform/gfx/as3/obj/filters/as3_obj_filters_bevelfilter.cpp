@@ -2260,11 +2260,11 @@ void* Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_ctor(BevelFilter* apArg
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1);
     apArg1->FilterData = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_vftable;
-    void* result2 = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x48, 0);
+    void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x48, 0);
     void* value4 = 0;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        void* result3 = Scaleform_Render_BevelFilter_ctor_uint(result2, 4.0f, 4.0f, 0 + 1);
+        void* result3 = Scaleform_Render_BevelFilter_ctor_uint(memory, 4.0f, 4.0f, 0 + 1);
         value4 = result3;
     }
     if (apArg1->FilterData != 0)
@@ -2813,11 +2813,11 @@ void* Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor(ColorMatrixF
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1);
     apArg1->FilterData = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_vftable;
-    void* result2 = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x68, 0);
+    void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x68, 0);
     void* value4 = 0;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        value4 = Scaleform_Render_ColorMatrixFilter_ctor(result2);
+        value4 = Scaleform_Render_ColorMatrixFilter_ctor(memory);
     }
     if (apArg1->FilterData != 0)
     {

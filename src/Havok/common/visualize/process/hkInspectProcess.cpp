@@ -341,7 +341,7 @@ extern void hkOArchive_write64u(uint64_t, uint64_t);
 
 uint64_t hkInspectProcess_addTopLevelObject(int64_t self,uint64_t ptr,int64_t klass,uint64_t tag)
 {
-  int64_t *value1;
+  int64_t *classReg;
   char *value2;
   int64_t value3;
   uint8_t buffer8 [8];
@@ -350,8 +350,8 @@ uint64_t hkInspectProcess_addTopLevelObject(int64_t self,uint64_t ptr,int64_t kl
   value3 = klass;
   if ((*(int64_t *)(*(int64_t *)&((fields::hkInspectProcess *)self)->m_vdb + 0x70) != 0) &&
      (value2 = (char *)hkClass_hasVtable((uint64_t)(klass), (uint64_t)(buffer8)), *value2 != '\0')) {
-    value1 = *(int64_t **)(*(int64_t *)&((fields::hkInspectProcess *)self)->m_vdb + 0x70);
-    value3 = (uint64_t)((hkVtableClassRegistry *)value1)->getClassFromVirtualInstance((const void *)ptr);
+    classReg = *(int64_t **)(*(int64_t *)&((fields::hkInspectProcess *)self)->m_vdb + 0x70);
+    value3 = (uint64_t)((hkVtableClassRegistry *)classReg)->getClassFromVirtualInstance((const void *)ptr);
     if (value3 == 0) {
       value3 = klass;
     }

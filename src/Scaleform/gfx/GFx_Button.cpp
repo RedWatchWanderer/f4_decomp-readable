@@ -2275,16 +2275,16 @@ extern void Scaleform_GFx_InteractiveObject_OnEventLoad(void);
 
 void Scaleform_GFx_Button_OnEventLoad(int64_t self)
 {
-  uint8_t value1;
+  uint8_t avmObjOffset;
   int64_t *value2;
 
   Scaleform_GFx_InteractiveObject_OnEventLoad();
-  value1 = ((Scaleform::GFx::Button*)self)->AvmObjOffset;
-  if (value1 == 0) {
+  avmObjOffset = ((Scaleform::GFx::Button*)self)->AvmObjOffset;
+  if (avmObjOffset == 0) {
     return;
   }
   value2 = (int64_t *)
-           ((Callback1R)(*(uint64_t *)(*(int64_t *)(self + (uint64_t)value1 * 4) + 0x18)))((uint64_t)(self + (uint64_t)value1 * 4));
+           ((Callback1R)(*(uint64_t *)(*(int64_t *)(self + (uint64_t)avmObjOffset * 4) + 0x18)))((uint64_t)(self + (uint64_t)avmObjOffset * 4));
                      ((Callback1V)(*(uint64_t *)(*value2 + 0xb0)))((uint64_t)(value2));
   return;
 }

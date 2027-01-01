@@ -1634,11 +1634,11 @@ int64_t Scaleform_FixedSizeHash_unsigned_short_operator_call(uint64_t self,int64
 
   int64_t value1;
 
-  int64_t value2;
+  int64_t result;
 
   int64_t value3;
 
-  value2 = 0x1505;
+  result = 0x1505;
 
   value3 = 2;
 
@@ -1648,11 +1648,11 @@ int64_t Scaleform_FixedSizeHash_unsigned_short_operator_call(uint64_t self,int64
 
     value3 = value3 + -1;
 
-    value2 = value2 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + data);
+    result = result * 0x1003f + (uint64_t)*(uint8_t *)(value1 + data);
 
   } while (value3 != 0);
 
-  return value2;
+  return result;
 
 }
 
@@ -1990,9 +1990,9 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 uint64_t Scaleform_AllocatorBaseGH_261_Alloc(uint64_t arg1, uint64_t size, uint64_t arg3, uint64_t arg4)
 {
     uint32_t outputValue1;
-    const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
+    const uint64_t globalHeap = Scaleform_Memory_pGlobalHeap;
     outputValue1 = 0x105;
-    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->Alloc(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
+    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(globalHeap)->Alloc(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
     return callResult1;
 }
 }   // namespace ns_Scaleform_AllocatorBaseGH_261_Alloc
@@ -2000,10 +2000,10 @@ uint64_t Scaleform_AllocatorBaseGH_261_Alloc(uint64_t arg1, uint64_t size, uint6
 // @f4 0x1424255a0  Scaleform/gfx/GFx_FontCompactor.cpp:552
 void Scaleform_GFx_FontCompactor_AssignGlyphAdvance(uint64_t self, uint64_t glyphIndex, uint64_t advanceX)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xb8);
-    if (!(static_cast<uint64_t>(static_cast<uint32_t>(glyphIndex)) >= value1)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xd0);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + ((static_cast<uint64_t>(static_cast<uint32_t>(glyphIndex)) >> 6) * 8));
+    const uint64_t glyphInfoTableSize = *reinterpret_cast<const uint64_t*>(self + 0xb8);
+    if (!(static_cast<uint64_t>(static_cast<uint32_t>(glyphIndex)) >= glyphInfoTableSize)) {
+        const uint64_t pages = *reinterpret_cast<const uint64_t*>(self + 0xd0);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(pages + ((static_cast<uint64_t>(static_cast<uint32_t>(glyphIndex)) >> 6) * 8));
         *reinterpret_cast<uint16_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(glyphIndex) & 0x3f)) * 8) + 0x2) = static_cast<uint16_t>(advanceX);
     }
 }

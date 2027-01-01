@@ -406,14 +406,14 @@ void Scaleform_GFx_Sprite_dtor(Sprite* apArg1)
     void* value6 = apArg1->pHitAreaHandle;
     if (apArg1->pHitAreaHandle != 0)
     {
-        CharacterHandle* value3 = apArg1->pHitAreaHandle;
+        CharacterHandle* oldHitAreaHandle = apArg1->pHitAreaHandle;
         --apArg1->pHitAreaHandle->RefCount;
-        if (value3->RefCount <= 0)
+        if (oldHitAreaHandle->RefCount <= 0)
         {
-            Scaleform_GFx_CharacterHandle_dtor(value3);
-            Scaleform_Memory_pGlobalHeap->Free(value3);
+            Scaleform_GFx_CharacterHandle_dtor(oldHitAreaHandle);
+            Scaleform_Memory_pGlobalHeap->Free(oldHitAreaHandle);
         }
-        value6 = value3;
+        value6 = oldHitAreaHandle;
     }
     if (apArg1->pDrawingAPI != 0)
     {
@@ -1982,22 +1982,22 @@ extern uint64_t Scaleform_GFx_InteractiveObject_GetRenderContainer(void);
 
 uint64_t Scaleform_GFx_Sprite_GetRenderContainer(layout::Sprite* self)
 {
-  uint64_t value1;
+  uint64_t result;
   uint64_t *value2;
 
-  value1 = Scaleform_GFx_InteractiveObject_GetRenderContainer();
+  result = Scaleform_GFx_InteractiveObject_GetRenderContainer();
   if (self->pDrawingAPI.pObject != 0) {
     value2 = (uint64_t *)
              (*(int64_t *)
-               (*(int64_t *)((value1 & 0xfffffffffffff000) + 0x20) + 0x28 +
-               ((int64_t)((value1 - (value1 & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8
+               (*(int64_t *)((result & 0xfffffffffffff000) + 0x20) + 0x28 +
+               ((int64_t)((result - (result & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8
                ) + 0x90);
     if ((*(uint8_t *)value2 & 1) != 0) {
       value2 = (uint64_t *)((*value2 & 0xfffffffffffffffe) + 0x10);
     }
-    value1 = value2[1];
+    result = value2[1];
   }
-  return value1;
+  return result;
 }
 
 // @f4 0x14226c3f0  Scaleform/gfx/GFx_Sprite.cpp:312

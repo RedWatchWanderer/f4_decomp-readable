@@ -1025,10 +1025,10 @@ struct TextMeshProvider { char pad00[0x18]; layout::Render_GlyphCache* pCache; u
 
 void Scaleform_Render_TextMeshProvider_AddToInUseList(TextMeshProvider* self)
 {
-    const uint32_t value1 = self->Flags;
-    if (!((static_cast<uint8_t>(value1) & 6) != 0)) {
+    const uint32_t flags = self->Flags;
+    if (!((static_cast<uint8_t>(flags) & 6) != 0)) {
         layout::Render_GlyphCache* value2 = self->pCache;
-        self->Flags = (value1 | 2);
+        self->Flags = (flags | 2);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(&value2->TextInUse);
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x8) = value4;
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x10) = reinterpret_cast<uint64_t>(value2) + 0x1238;
@@ -3597,10 +3597,10 @@ uint64_t Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(u
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer(Scaleform_ArrayDataBase* self, uint64_t pheapAddr, uint64_t newSize)
 {
-    const uint64_t value1 = self->Size;
-    if (!(newSize >= value1)) {
+    const uint64_t oldSize = self->Size;
+    if (!(newSize >= oldSize)) {
         const uint64_t value2 = reinterpret_cast<uint64_t>(self->Data);
-        const uint64_t callResult1 = Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(((newSize << 6) + value2), (value1 - newSize));
+        const uint64_t callResult1 = Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(((newSize << 6) + value2), (oldSize - newSize));
         if (!(newSize >= (self->Policy.Capacity >> 1))) {
             Scaleform_ArrayDataBase_Reserve_TextMeshLayer(self, pheapAddr, newSize);
             self->Size = newSize;

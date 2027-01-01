@@ -3214,16 +3214,16 @@ unsigned char Reader::Read(void* t, MethodBodyInfo* obj)
     obj->max_scope_depth = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&CP);
     obj->code_code = CP;
     (*(__int64*)&CP) += (__int64)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&CP);
-    unsigned char value2;
+    unsigned char result;
     if (((Scaleform_GFx_AS3_Abc_Reader_Read_Exception(this, &obj->m40)) != 0 && (Scaleform_GFx_AS3_Abc_Reader_ReadTraits(this, t, obj)) != 0) && obj->method_info_ind >= 0)
     {
-        value2 = 1;
+        result = 1;
     }
     else
     {
-        value2 = 0;
+        result = 0;
     }
-    return value2;
+    return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_TraitTable_MethodBodyInfo
 
@@ -3336,7 +3336,7 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 self, Cons
     __int64 v1044;
     unsigned int v1050;
     __int64 v1059;
-    bool v1060;
+    bool result;
     __int64 v1061;
     __int64 v1062;
 
@@ -3370,7 +3370,7 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 self, Cons
     }
     v1050 = (int)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((__int64)(v1008));
     v1059 = (__int64)(reinterpret_cast<__int64>(v1009) + (__int64)16);
-    v1060 = true;
+    result = true;
     v1062 = (unsigned int)(v1050);
     v1061 = (__int64)((int)(v1050));
     if ((unsigned __int64)(v1061) > (unsigned __int64)*(__int64*)((char*)(v1059) + 16)) {
@@ -3382,12 +3382,12 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 self, Cons
         do {
             v1079 = (__int64)(v1059);
             pushDefault = (__int64)Scaleform_ArrayBase_PushDefault((__int64)(v1079));
-            if (v1060) {
+            if (result) {
                 v1099 = (int)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((__int64)(v1008));
                 *(int*)((char*)(pushDefault)) = (int)(v1099);
-                v1060 = true;
+                result = true;
             } else {
-                v1060 = false;
+                result = false;
             }
             v1062 = (__int64)(v1062 - (__int64)1);
         } while (v1062 != (__int64)0);
@@ -3398,18 +3398,18 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 self, Cons
             v1109 = (__int64)(*(__int64*)((char*)(v1059)));
             t17 = (__int64)(v1012 << (int)3);
             v1110 = (__int64)(v1109 + t17);
-            if (v1060) {
+            if (result) {
                 v1111 = (__int64)(v1008);
                 v1116 = (int)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((__int64)(v1111));
                 *(int*)((char*)(v1110) + 4) = (int)(v1116);
-                v1060 = true;
+                result = true;
             } else {
-                v1060 = false;
+                result = false;
             }
             v1012 = (__int64)(v1012 + (__int64)1);
         } while (v1012 < v1061);
     }
-    return v1060;
+    return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo
 

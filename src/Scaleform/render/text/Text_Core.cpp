@@ -769,7 +769,7 @@ __int64 Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash(__int64);
 
 __int64 Scaleform_HashSetBase_findIndex_ParagraphFormat(__int64 self, __int64 key)
 {
-    __int64 v1004;
+    __int64 table;
     __int64 v1007;
     __int64 v1023;
     __int64 v1024;
@@ -780,16 +780,16 @@ __int64 Scaleform_HashSetBase_findIndex_ParagraphFormat(__int64 self, __int64 ke
     __int64 t4;
     __int64 t10;
     __int64 t11;
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self))));
-    if (v1004 == (__int64)0) {
+    table = (__int64)(*(__int64*)((char*)((__int64)(self))));
+    if (table == (__int64)0) {
         return (__int64)(-1);
     }
     v1007 = (__int64)(*(__int64*)((char*)((__int64)(key))));
-    v1023 = (__int64)((__int64)Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash((__int64)(v1007)) & (__int64)*(__int64*)((char*)(v1004) + 8));
+    v1023 = (__int64)((__int64)Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash((__int64)(v1007)) & (__int64)*(__int64*)((char*)(table) + 8));
     v1024 = (__int64)(v1023);
     t3 = (__int64)((__int64)(v1023 + (__int64)1) << (int)1);
     t4 = (__int64)((__int64)(v1023 + t3) << (int)3);
-    v1027 = (__int64)(v1004 + t4);
+    v1027 = (__int64)(table + t4);
     if ((__int64)*(__int64*)((char*)(v1027)) != (__int64)(-2) && (__int64)*(__int64*)((char*)(v1027) + 8) == v1023) {
         for (;;) {
             if ((__int64)*(__int64*)((char*)(v1027) + 8) == v1023 && (__int64)*(__int64*)((char*)(v1027) + 16) == v1007) goto LCopy;
@@ -799,7 +799,7 @@ __int64 Scaleform_HashSetBase_findIndex_ParagraphFormat(__int64 self, __int64 ke
             t10 = (__int64)(v1028 << (int)1);
             v1029 = (__int64)(v1024 + t10);
             t11 = (__int64)(v1029 << (int)3);
-            v1027 = (__int64)(v1004 + t11);
+            v1027 = (__int64)(table + t11);
         }
     }
     v1024 = (__int64)((__int64)(-1));
@@ -3220,11 +3220,11 @@ void ParagraphFormat::SetTabStops(uint32_t* psrcTabStops)
 // @f4 0x142271b20  Scaleform/render/text/Text_Core.cpp:535
 void Scaleform_Render_Text_ParagraphFormat_SetTabStopsElement(layout::Text_ParagraphFormat* self,uint32_t idx,uint32_t val)
 {
-  uint32_t *value1;
+  uint32_t *tabStops;
 
-  value1 = reinterpret_cast<uint32_t*>(self->pTabStops);
-  if ((value1 != (uint32_t *)0x0) && (idx < *value1)) {
-    value1[idx + 1] = val;
+  tabStops = reinterpret_cast<uint32_t*>(self->pTabStops);
+  if ((tabStops != (uint32_t *)0x0) && (idx < *tabStops)) {
+    tabStops[idx + 1] = val;
   }
   return;
 }
@@ -3303,16 +3303,16 @@ void Scaleform_Render_Text_TextFormat_SetUrl_wchar_t(layout::Text_TextFormat* se
 // @f4 0x142271c70  Scaleform/render/text/Text_Core.cpp:556
 bool Scaleform_Render_Text_ParagraphFormat_TabStopsEqual(layout::Text_ParagraphFormat* self,uint32_t *psrcTabStops)
 {
-  uint32_t *value1;
+  uint32_t *tabStops;
   int value2;
 
-  value1 = reinterpret_cast<uint32_t*>(self->pTabStops);
-  if (value1 == psrcTabStops) {
+  tabStops = reinterpret_cast<uint32_t*>(self->pTabStops);
+  if (tabStops == psrcTabStops) {
     return true;
   }
-  if ((value1 != (uint32_t *)0x0) && (psrcTabStops != (uint32_t *)0x0)) {
-    if (*value1 == *psrcTabStops) {
-      value2 = memcmp((const void *)(value1 + 1), (const void *)(psrcTabStops + 1), (size_t)(((uint64_t)*value1) << 2));
+  if ((tabStops != (uint32_t *)0x0) && (psrcTabStops != (uint32_t *)0x0)) {
+    if (*tabStops == *psrcTabStops) {
+      value2 = memcmp((const void *)(tabStops + 1), (const void *)(psrcTabStops + 1), (size_t)(((uint64_t)*tabStops) << 2));
       return value2 == 0;
     }
   }

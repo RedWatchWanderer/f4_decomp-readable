@@ -1074,23 +1074,23 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
         __int64 second;
     } locals;
     unsigned int value;
-    __int64 value2;
+    __int64 node;
     __int64 ptr;
     __int64 ptr2;
     __int64 ptr3;
     unsigned int value3;
     __int64 value4;
     int value5;
-    __int64 ptr5;
+    __int64 renderer2D;
     __int64 value7;
-    __int64 ptr6;
+    __int64 hal;
     value = *(unsigned short*)(obj + 0x4a);
     if (((unsigned char)(unsigned int)(unsigned char)value & 3) != 1) {
         if (((unsigned char)value & 64) == 0) return;
     }
-    value2 = *(__int64*)(obj + 0x20);
-    ptr = value2 & -4096;
-    ptr2 = *(__int64*)((char*)*(__int64*)(ptr + 0x28) + (__int64)(unsigned int)((value2 - ptr - 56) / 56) * 8 + 40) & -2;
+    node = *(__int64*)(obj + 0x20);
+    ptr = node & -4096;
+    ptr2 = *(__int64*)((char*)*(__int64*)(ptr + 0x28) + (__int64)(unsigned int)((node - ptr - 56) / 56) * 8 + 40) & -2;
     ptr3 = ptr2 + 160;
     if (*(int*)ptr3 != 0) {
         if (*(int*)(ptr3 + 4) != 0) {
@@ -1100,13 +1100,13 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
             Scaleform_Render_HAL_BeginDisplay(*(__int64*)(*(__int64*)(obj + 0x28) + 0x50), value4, ptr3);
         }
     }
-    ptr5 = *(__int64*)(obj + 0x28);
+    renderer2D = *(__int64*)(obj + 0x28);
     value7 = (__int64)&locals;
-    ptr6 = *(__int64*)(ptr5 + 0x50);
+    hal = *(__int64*)(renderer2D + 0x50);
     locals.first = *(__int64*)(obj + 0x80);
     locals.second = *(__int64*)(obj + 0x88);
-    *(__int64*)ptr6;
-    ((VObject*)ptr6)->DrawBundleEntries(value7, ptr5);
+    *(__int64*)hal;
+    ((VObject*)hal)->DrawBundleEntries(value7, renderer2D);
     if (*(int*)ptr3 != 0) {
         if (*(int*)(ptr3 + 4) != 0) {
             Scaleform_Render_HAL_EndDisplay(*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x50));
@@ -2033,9 +2033,9 @@ public:
 
 uint8_t Scaleform_Render_CacheEffectChain_GetRange(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value1 == 0)) {
-        reinterpret_cast<DispatchInterface_f*>(value1)->GetRange();
+    const uint64_t effect = *reinterpret_cast<const uint64_t*>(self);
+    if (!(effect == 0)) {
+        reinterpret_cast<DispatchInterface_f*>(effect)->GetRange();
         return 1;
     }
     return 0;
@@ -3578,7 +3578,7 @@ __int64 printf_2(__int64, int, __int64, int);
 
 void Scaleform_Render_VerifyPattern(layout::Render_BundleEntryRange* obj)
 {
-    layout::Render_TreeCacheNode* ptr2;
+    layout::Render_TreeCacheNode* sourceNode;
     __int64 ptr3;
     __int64 ptr4;
     __int64 ptr5;
@@ -3589,10 +3589,10 @@ void Scaleform_Render_VerifyPattern(layout::Render_BundleEntryRange* obj)
     unsigned int index = 0;
     if (ptr != 0) {
         do {
-            ptr2 = ptr->pSourceNode;
+            sourceNode = ptr->pSourceNode;
             ptr3 = reinterpret_cast<__int64>(ptr);
-            if (ptr2->pRoot == 0) {
-                ptr4 = printf_2((__int64)"Null pRoot in %p - %p node\n", reinterpret_cast<__int64>(ptr), reinterpret_cast<__int64>(ptr2));
+            if (sourceNode->pRoot == 0) {
+                ptr4 = printf_2((__int64)"Null pRoot in %p - %p node\n", reinterpret_cast<__int64>(ptr), reinterpret_cast<__int64>(sourceNode));
             }
             ptr5 = reinterpret_cast<__int64>(ptr) + 8;
             value2 = 0;
@@ -3610,8 +3610,8 @@ void Scaleform_Render_VerifyPattern(layout::Render_BundleEntryRange* obj)
             if (ptr != obj->pLast) {
                 if (ptr->pNextPattern == 0) {
                     printf_2((__int64)"Frame %d: Null NextPattern after %p, count = %d\n", (int)(unsigned int)BundlePatternFrameId, reinterpret_cast<__int64>(ptr), (int)index);
-                    ptr6 = ptr2->pParent;
-                    ptr4 = printf_2((__int64)"SourceNode = %p, parent = %p\n", reinterpret_cast<__int64>(ptr2), reinterpret_cast<__int64>(ptr6));
+                    ptr6 = sourceNode->pParent;
+                    ptr4 = printf_2((__int64)"SourceNode = %p, parent = %p\n", reinterpret_cast<__int64>(sourceNode), reinterpret_cast<__int64>(ptr6));
                     if (ptr6 != 0) {
                         do {
                             ptr4 = printf_2((__int64)"%p Depth = %d\n", reinterpret_cast<__int64>(ptr6), (int)(unsigned int)ptr6->Depth);

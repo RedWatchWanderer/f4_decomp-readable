@@ -1759,7 +1759,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(uint8_t *);
 void * Scaleform::HeapPT::AllocEngine::allocSysDirect(unsigned __int64 dataSize, unsigned __int64 alignSize)
 {
     uint8_t *self = (uint8_t *)this;
-    uint64_t v1;
+    uint64_t sysGranularity;
     int64_t v2;
     HeapSegment* v3;
     bool limHandlerOK [8];
@@ -1774,12 +1774,12 @@ void * Scaleform::HeapPT::AllocEngine::allocSysDirect(unsigned __int64 dataSize,
             }
         } while (limHandlerOK[0] != false);
     }
-    v1 = *(uint64_t *)(self + 0x6f0);
+    sysGranularity = *(uint64_t *)(self + 0x6f0);
     limHandlerOK[0] = false;
     do {
         v2 = Scaleform_HeapPT_GlobalRoot;
         EnterCriticalSection((uint8_t *)(Scaleform_HeapPT_GlobalRoot + 0x888));
-        v3 = Scaleform_HeapPT_AllocEngine_allocSegment(self,9,(((v1 - 1) + ((alignSize - 1) + dataSize & ~(alignSize - 1))) / v1) * v1,alignSize,0,limHandlerOK);
+        v3 = Scaleform_HeapPT_AllocEngine_allocSegment(self,9,(((sysGranularity - 1) + ((alignSize - 1) + dataSize & ~(alignSize - 1))) / sysGranularity) * sysGranularity,alignSize,0,limHandlerOK);
         LeaveCriticalSection((uint8_t *)(v2 + 0x888));
         if (v3 != 0) {
             *(int64_t *)(self + 0x728) = *(int64_t *)(self + 0x728) + v3->DataSize;

@@ -172,18 +172,18 @@ extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
 void Scaleform_StringBuffer_AppendChar(layout::StringBuffer* self,uint32_t ch)
 {
-  int64_t value1;
+  int64_t size;
   uint8_t buffer48 [32];
   int64_t frame28;
   uint8_t buffer20 [8];
   uint64_t frame18;
 
   frame18 = security_cookie ^ (uint64_t)buffer48;
-  value1 = self->Size;
+  size = self->Size;
   frame28 = 0;
   Scaleform_UTF8Util_EncodeChar((uint64_t)(buffer20), (uint64_t)(&frame28), (uint64_t)(ch));
-  Scaleform_StringBuffer_Resize((uint64_t)(self), (uint64_t)(frame28 + value1));
-  memcpy((void *)(reinterpret_cast<int64_t>(self->pData) + value1), (const void *)(buffer20), (size_t)(frame28));
+  Scaleform_StringBuffer_Resize((uint64_t)(self), (uint64_t)(frame28 + size));
+  memcpy((void *)(reinterpret_cast<int64_t>(self->pData) + size), (const void *)(buffer20), (size_t)(frame28));
   return;
 }
 

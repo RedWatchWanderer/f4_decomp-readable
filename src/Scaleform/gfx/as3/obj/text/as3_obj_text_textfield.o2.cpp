@@ -616,8 +616,8 @@ uint64_t Scaleform_Render_Text_DocView_GetParagraphLength(uint64_t, int64_t);
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_getParagraphLength(uint64_t self, uint64_t result, uint64_t charIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0xe0);
+    const uint64_t dispObj = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(dispObj + 0xe0);
     const uint64_t callResult1 = Scaleform_Render_Text_DocView_GetParagraphLength(value2, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(charIndex))));
     *reinterpret_cast<uint32_t*>(result) = static_cast<uint32_t>(callResult1);
 }
@@ -1531,8 +1531,8 @@ extern double real_3fa999999999999a;
 
 int32_t Scaleform_GFx_AS3_Instances_fl_text_TextField_maxScrollHGet(uint64_t self, uint64_t result)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0xe0);
+    const uint64_t dispObj = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(dispObj + 0xe0);
     const uint64_t callResult1 = Scaleform_Render_Text_DocView_GetMaxHScroll(value2);
     const double value4 = real_3fa999999999999a;
     *reinterpret_cast<uint32_t*>(result) = static_cast<uint32_t>(static_cast<int32_t>((static_cast<double>(static_cast<int64_t>(static_cast<uint64_t>(static_cast<uint32_t>(callResult1)))) * value4)));
@@ -1616,9 +1616,9 @@ void*TextField::mouseWheelEnabledSet(void* result, bool apArg3)
         pDispObj->mfc |= 0x80;
         return value;
     }
-    void* value2 = pDispObj;
+    void* dispObj = pDispObj;
     pDispObj->mfc &= -0x81;
-    return value2;
+    return dispObj;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledSet
 
@@ -1727,8 +1727,8 @@ uint64_t Scaleform_Render_Text_DocView_GetLinesCount(uint64_t);
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_numLinesGet(uint64_t self, uint64_t result)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0xe0);
+    const uint64_t dispObj = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(dispObj + 0xe0);
     const uint64_t callResult1 = Scaleform_Render_Text_DocView_GetLinesCount(value2);
     *reinterpret_cast<uint32_t*>(result) = static_cast<uint32_t>(callResult1);
 }
@@ -1739,14 +1739,14 @@ uint64_t Scaleform_GFx_Text_StyleManager_ParseCSS(uint64_t, uint64_t, uint32_t);
 void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_parseCSS(uint64_t self, uint64_t result, uint64_t CSSText)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(CSSText);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
+    const uint32_t size = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t callResult1 = Scaleform_GFx_Text_StyleManager_ParseCSS((self + 0x58), value3, value2);
+    const uint64_t callResult1 = Scaleform_GFx_Text_StyleManager_ParseCSS((self + 0x58), value3, size);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x28);
+        const uint64_t traits = *reinterpret_cast<const uint64_t*>(self + 0x28);
         *reinterpret_cast<uint32_t*>(self + 0x80) = 2;
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5 + 0x80);
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value7 + 0x2d0);
+        const uint64_t vm = *reinterpret_cast<const uint64_t*>(traits + 0x80);
+        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(vm + 0x2d0);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8 + 0x10);
         *reinterpret_cast<uint32_t*>(value9 + 0x2f80) = (*reinterpret_cast<const uint32_t*>(value9 + 0x2f80) | 0x80000);
         return;
@@ -2068,8 +2068,8 @@ extern double real_3fa999999999999a;
 
 int32_t Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollHGet(uint64_t self, uint64_t result)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0xe0);
+    const uint64_t dispObj = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(dispObj + 0xe0);
     const uint64_t callResult1 = Scaleform_Render_Text_DocView_GetHScrollOffset(value2);
     const double value4 = real_3fa999999999999a;
     *reinterpret_cast<uint32_t*>(result) = static_cast<uint32_t>(static_cast<int32_t>((static_cast<double>(static_cast<int64_t>(static_cast<uint64_t>(static_cast<uint32_t>(callResult1)))) * value4)));
@@ -4461,22 +4461,22 @@ uint64_t Scaleform_Render_Text_DocView_SetWordWrap(uint64_t);
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_wordWrapSet(uint64_t self, uint64_t result, uint64_t value)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0xe0);
+    const uint64_t dispObj = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(dispObj + 0xe0);
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0x148);
     if (!(((static_cast<uint8_t>(static_cast<uint32_t>(value3)) >> 3) & 1) == static_cast<uint8_t>(value))) {
         if (!(static_cast<uint8_t>(value) == 0)) {
             const uint64_t callResult1 = Scaleform_Render_Text_DocView_SetWordWrap(value2);
             const uint64_t callResult2 = Scaleform_GFx_AS3_Instances_fl_text_TextField_UpdateAutosizeSettings(self);
-            Scaleform_GFx_TextField_SetDirtyFlag(value1);
+            Scaleform_GFx_TextField_SetDirtyFlag(dispObj);
             return;
         }
         const uint64_t callResult1 = Scaleform_Render_Text_DocView_ClearWordWrap(value2);
         const uint64_t callResult2 = Scaleform_GFx_AS3_Instances_fl_text_TextField_UpdateAutosizeSettings(self);
-        Scaleform_GFx_TextField_SetDirtyFlag(value1);
+        Scaleform_GFx_TextField_SetDirtyFlag(dispObj);
         return;
     }
-    Scaleform_GFx_TextField_SetDirtyFlag(value1);
+    Scaleform_GFx_TextField_SetDirtyFlag(dispObj);
 }
 
 // @f4 0x142b31ad0  Scaleform/kernel/sf_hash.h:1209

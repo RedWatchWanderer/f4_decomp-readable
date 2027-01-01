@@ -1028,16 +1028,16 @@ void Scaleform_Ptr_Scaleform_Render_MeshKey_Clear(Scaleform_Ptr_Scaleform_Render
 // @f4 0x1421e0f40  Scaleform/render/Render_TreeShape.cpp:92
 uint64_t Scaleform_Render_TreeCacheShapeLayer_GetMeshProvider(layout::Render_TreeCacheShapeLayer* self)
 {
-  layout::Render_TreeNode* value1;
+  layout::Render_TreeNode* node;
 
-  value1 = self->pNode;
-  if (value1 == 0) {
-    value1 = self->pParent->pNode;
+  node = self->pNode;
+  if (node == 0) {
+    node = self->pParent->pNode;
   }
   return *(uint64_t *)
           ((*(uint64_t *)
-             (*(int64_t *)((reinterpret_cast<uint64_t>(value1) & 0xfffffffffffff000) + 0x28) + 0x28 +
-             ((int64_t)((reinterpret_cast<uint64_t>(value1) - (reinterpret_cast<uint64_t>(value1) & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8)
+             (*(int64_t *)((reinterpret_cast<uint64_t>(node) & 0xfffffffffffff000) + 0x28) + 0x28 +
+             ((int64_t)((reinterpret_cast<uint64_t>(node) - (reinterpret_cast<uint64_t>(node) & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8)
            & 0xfffffffffffffffe) + 0x90);
 }
 
@@ -1405,15 +1405,15 @@ void* Scaleform_Ptr_Scaleform_Render_PrimitiveFill::Scaleform_Ptr_Scaleform_Rend
 // @f4 0x1421e11a0  Scaleform/render/Render_TreeShape.cpp:86
 uint64_t Scaleform_Render_TreeCacheShapeLayer_GetShapeNodeData(layout::Render_TreeCacheShapeLayer* self)
 {
-  layout::Render_TreeNode* value1;
+  layout::Render_TreeNode* node;
 
-  value1 = self->pNode;
-  if (value1 == 0) {
-    value1 = self->pParent->pNode;
+  node = self->pNode;
+  if (node == 0) {
+    node = self->pParent->pNode;
   }
   return *(uint64_t *)
-          (*(int64_t *)((reinterpret_cast<uint64_t>(value1) & 0xfffffffffffff000) + 0x28) + 0x28 +
-          ((int64_t)((reinterpret_cast<uint64_t>(value1) - (reinterpret_cast<uint64_t>(value1) & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8) &
+          (*(int64_t *)((reinterpret_cast<uint64_t>(node) & 0xfffffffffffff000) + 0x28) + 0x28 +
+          ((int64_t)((reinterpret_cast<uint64_t>(node) - (reinterpret_cast<uint64_t>(node) & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8) &
          0xfffffffffffffffe;
 }
 
@@ -2753,16 +2753,16 @@ extern void Scaleform_Render_TreeCacheShapeLayer_updateSortKey(uint64_t);
 
 void Scaleform_Render_TreeCacheShapeLayer_updateSortKeyGradientMorph(layout::Render_TreeCacheShapeLayer* self)
 {
-  layout::Render_TreeNode* value1;
+  layout::Render_TreeNode* node;
 
-  value1 = self->pNode;
-  if (value1 == 0) {
-    value1 = self->pParent->pNode;
+  node = self->pNode;
+  if (node == 0) {
+    node = self->pParent->pNode;
   }
   if (*(char *)(*(int64_t *)
                  ((*(uint64_t *)
-                    (*(int64_t *)((reinterpret_cast<uint64_t>(value1) & 0xfffffffffffff000) + 0x28) + 0x28 +
-                    ((int64_t)((reinterpret_cast<uint64_t>(value1) - (reinterpret_cast<uint64_t>(value1) & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU
+                    (*(int64_t *)((reinterpret_cast<uint64_t>(node) & 0xfffffffffffff000) + 0x28) + 0x28 +
+                    ((int64_t)((reinterpret_cast<uint64_t>(node) - (reinterpret_cast<uint64_t>(node) & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU
                     ) * 8) & 0xfffffffffffffffe) + 0x90) + 0x80) == '\0') {
     return;
   }

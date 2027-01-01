@@ -1727,9 +1727,9 @@ void TreeText::SetLayout(unsigned __int64 b)
 {
 	Local8 kLocal8;
 	Result0* writableData = Scaleform_Render_ContextImpl_Entry_getWritableData(this, 0x400);
-	MemoryHeap* v0 = Scaleform_Memory_pGlobalHeap;
+	MemoryHeap* globalHeap = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x4a;
-	unsigned __int64 r1 = v0->AllocAutoHeap(this, 0xc0, &kLocal8);
+	unsigned __int64 r1 = globalHeap->AllocAutoHeap(this, 0xc0, &kLocal8);
 	unsigned __int64 v1;
 	if (r1)
 	{

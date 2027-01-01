@@ -364,11 +364,11 @@ void hknpExternMeshShape_castRayImpl(hknpExternMeshShape* apThis, hknpCollisionQ
     emsQuery.m_targetShape = apThis;
     hknpExternMeshShapeData* bvData = apThis->m_boundingVolumeData;
     emsQuery.m_targetShapeInfo = targetShapeInfo;
-    void* value2 = queryContext->m_shapeTagCodec;
+    void* shapeTagCodec = queryContext->m_shapeTagCodec;
     emsQuery.m_targetShapeFilterData = targetShapeFilterData;
     emsQuery.m_query = query;
     emsQuery.m_queryContext = queryContext;
-    emsQuery.m_shapeTagCodec = value2;
+    emsQuery.m_shapeTagCodec = shapeTagCodec;
     emsQuery.m_collector = collector;
     __m128 value3 = _mm_cmple_ps(bvData->m_simdTree_m_nodes_m_data->m70, bvData->m_simdTree_m_nodes_m_data->m80);
     if (_mm_movemask_ps(value3) != 0)
@@ -17713,10 +17713,10 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpExternMeshShapeBuildContext_operator_new(void)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x58);
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x58);
   return;
 }
 }   // namespace ns_hknpExternMeshShapeBuildContext_operator_new
@@ -17758,11 +17758,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkcdSimdTree_BuildContext_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x30);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x30);
   }
   return;
 }
@@ -17775,11 +17775,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkcdDynamicTree_Tree_SAHBin_operator_delete_DynamicStorage32(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x40);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x40);
   }
   return;
 }
@@ -19201,12 +19201,12 @@ extern void hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap(v
 
 void hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint(DynamicStorage* self,DynamicStorage* other)
 {
-  uint32_t value1;
+  uint32_t oldFirstFree;
 
   hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap();
-  value1 = self->m_firstFree;
+  oldFirstFree = self->m_firstFree;
   self->m_firstFree = other->m_firstFree;
-  other->m_firstFree = value1;
+  other->m_firstFree = oldFirstFree;
   return;
 }
 }   // namespace ns_hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint

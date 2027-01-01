@@ -12361,9 +12361,9 @@ bool Scaleform_Render_D3D1x_HAL_ShutdownHAL(HAL* apArg1)
         Scaleform_Render_D3D1x_ShaderManager_Reset(&apArg1->m358);
         Scaleform_Render_D3D1x_MeshCache_Reset(&apArg1->m386a8);
         apArg1->pDeviceContext->Release();
-        ID3D11Device* value21 = apArg1->pDevice;
+        ID3D11Device* oldDevice = apArg1->pDevice;
         apArg1->pDeviceContext = 0;
-        value21->Release();
+        oldDevice->Release();
         apArg1->pDevice = 0;
     }
     return true;

@@ -2097,8 +2097,8 @@ uint32_t Scaleform_Render_Tessellator_GetMeshTriangleCount_Table::Scaleform_Rend
 // @f4 0x1423731f0  Scaleform/render/Render_Tessellator.h:285
 uint32_t Scaleform_Render_Tessellator_GetMeshVertexCount(uint64_t self, uint64_t meshIdx)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x378);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + ((static_cast<uint64_t>(static_cast<uint32_t>(meshIdx)) >> 4) * 8));
+    const uint64_t pages = *reinterpret_cast<const uint64_t*>(self + 0x378);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pages + ((static_cast<uint64_t>(static_cast<uint32_t>(meshIdx)) >> 4) * 8));
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + (static_cast<uint64_t>((static_cast<uint32_t>(meshIdx) & 15)) * 0x1c) + 0x18);
     return value3;
 }
@@ -13933,9 +13933,9 @@ void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t self, uint64_t m
     if (!(value1 == 0xffffffffu)) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x2f8);
         if (!(value1 != (value2 - 1))) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x2f8);
-            if (!(value3 == 0)) {
-                *reinterpret_cast<uint64_t*>(self + 0x2f8) = (value3 - 1);
+            const uint64_t monoVerticesSize = *reinterpret_cast<const uint64_t*>(self + 0x2f8);
+            if (!(monoVerticesSize == 0)) {
+                *reinterpret_cast<uint64_t*>(self + 0x2f8) = (monoVerticesSize - 1);
                 const uint32_t value5 = *reinterpret_cast<const uint32_t*>(m + 0xc);
                 const uint32_t value6 = *reinterpret_cast<const uint32_t*>(m + 0x10);
                 *reinterpret_cast<uint32_t*>(m + 0x10) = 0xffffffffu;

@@ -59,11 +59,11 @@ void* LoadProcess::AllocTag()
     if ((unsigned __int64)((unsigned __int64)pLoadData->TagMemAllocator_BytesLeft) >= 0x10)
     {
         LoadTaskData* value = pLoadData;
-        void* value2 = pLoadData->TagMemAllocator_BytesLeft;
-        void* value3 = pLoadData->TagMemAllocator_pCurrent;
+        void* bytesLeft = pLoadData->TagMemAllocator_BytesLeft;
+        void* oldCurrent = pLoadData->TagMemAllocator_pCurrent;
         pLoadData->TagMemAllocator_pCurrent = (Object3*)&pLoadData->TagMemAllocator_pCurrent->m10;
-        value->TagMemAllocator_BytesLeft = ((uint8_t*)value2 - 0x10);
-        value6 = (Scaleform_GFx_AS3_DoAbc*)value3;
+        value->TagMemAllocator_BytesLeft = ((uint8_t*)bytesLeft - 0x10);
+        value6 = (Scaleform_GFx_AS3_DoAbc*)oldCurrent;
     }
     else
     {

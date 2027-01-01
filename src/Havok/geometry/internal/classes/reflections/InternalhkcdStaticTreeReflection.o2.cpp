@@ -469,8 +469,8 @@ DefaultTreeStorage5* hkcdStaticTree_DefaultTreeStorage5_scalar_deleting_dtor(Def
     apArg1->m_nodes_m_capacityAndFlags = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
-        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, 0x30);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, 0x30);
     }
     return apArg1;
 }

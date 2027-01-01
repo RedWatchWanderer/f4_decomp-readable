@@ -52,8 +52,8 @@ void* Scaleform_Render_PNG_LibPNGInput_ctor(LibPNGInput* apArg1, File* pin)
     apArg1->IsInitialized = 0;
     if (pin != 0)
     {
-        unsigned char result2 = pin->IsValid();
-        if (result2 != 0)
+        unsigned char isValid = pin->IsValid();
+        if (isValid != 0)
         {
             memset_2(&apArg1->m8, 0, 0x190);
             strcpy_s_2(&apArg1->m94, 0x100, pin->GetFilePath());

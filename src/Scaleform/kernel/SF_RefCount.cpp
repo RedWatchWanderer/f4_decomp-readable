@@ -45,15 +45,15 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountWeakSupportImpl_dtor(RefCountWeakSupportImpl* self)
 {
-    WeakPtrProxy* v1;
+    WeakPtrProxy* oldWeakProxy;
 
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_RefCountWeakSupportImpl_vftable);
     if (self->pWeakProxy != 0) {
         self->pWeakProxy->pObject = nullptr;
-        v1 = self->pWeakProxy;
-        v1->RefCount = v1->RefCount + -1;
-        if (v1->RefCount == 0) {
-            ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<int*>(v1));
+        oldWeakProxy = self->pWeakProxy;
+        oldWeakProxy->RefCount = oldWeakProxy->RefCount + -1;
+        if (oldWeakProxy->RefCount == 0) {
+            ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<int*>(oldWeakProxy));
             *(uint8_t ***)self = &Scaleform_RefCountNTSImplCore_vftable;
             return;
         }

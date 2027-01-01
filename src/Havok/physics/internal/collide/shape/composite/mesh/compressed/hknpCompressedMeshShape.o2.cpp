@@ -3082,8 +3082,8 @@ void hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uint64_
         uint32_t value3;
     };
     LocalHelperState1 localState1;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
-    reinterpret_cast<DispatchInterface_1f*>(value2)->getIndices(ti, reinterpret_cast<uintptr_t>(&localState1), arg4);
+    const uint64_t info = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
+    reinterpret_cast<DispatchInterface_1f*>(info)->getIndices(ti, reinterpret_cast<uintptr_t>(&localState1), arg4);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint32_t value12 = localState1.value1;
     const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value5 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value12))) * 4));
@@ -3287,11 +3287,11 @@ void hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 self, 
 
     unsigned int v1006;
     unsigned int v1012;
-    __int64 v1013;
+    __int64 shapeTagCodec;
 
     v1004 = (unsigned int)((unsigned int)0);
-    __int64 v1005;
-    v1005 = (__int64)(*(__int64*)((char*)(targetShapeInfo) + 40));
+    __int64 shapeKeyMask;
+    shapeKeyMask = (__int64)(*(__int64*)((char*)(targetShapeInfo) + 40));
     *(__int64*)((char*)((__int64)(self)) + 72) = (__int64)(v1004);
     *(__int64*)((char*)((__int64)(self)) + 80) = (__int64)(v1004);
     *(__int64*)((char*)((__int64)(self)) + 88) = (__int64)(v1004);
@@ -3307,19 +3307,19 @@ void hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 self, 
     *(__m128*)((char*)((__int64)(self))) = *(__m128*)((char*)(mesh) + 16);
     *(__m128*)((char*)((__int64)(self)) + 16) = _mm_mul_ps(scale, *(__m128*)((char*)((__int64)(self)) + 16));
     v1012 = (unsigned int)(v1006 - (unsigned int)*(int*)((char*)(mesh) + 52));
-    *(__int64*)((char*)((__int64)(self)) + 152) = (__int64)(v1005);
+    *(__int64*)((char*)((__int64)(self)) + 152) = (__int64)(shapeKeyMask);
     *(__int64*)((char*)((__int64)(self)) + 0xa0) = (__int64)((__int64)(queryContext));
     *(int*)((char*)((__int64)(self)) + 144) = (int)(v1012);
     *(__int64*)((char*)((__int64)(self)) + 168) = (__int64)((__int64)(query));
     *(__int64*)((char*)((__int64)(self)) + 176) = (__int64)((__int64)(targetShape));
-    v1013 = (__int64)(*(__int64*)((char*)((__int64)(queryContext)) + 8));
+    shapeTagCodec = (__int64)(*(__int64*)((char*)((__int64)(queryContext)) + 8));
     *(__int64*)((char*)((__int64)(self)) + 192) = (__int64)(targetShapeInfo);
-    *(__int64*)((char*)((__int64)(self)) + 184) = (__int64)(v1013);
+    *(__int64*)((char*)((__int64)(self)) + 184) = (__int64)(shapeTagCodec);
     *(__int64*)((char*)((__int64)(self)) + 200) = (__int64)(targetShapeFilterData);
     *(__int64*)((char*)((__int64)(self)) + 208) = (__int64)(collector);
-    unsigned int v1017;
-    v1017 = (unsigned int)(*(int*)((char*)((__int64)(query)) + 80));
-    *(int*)((char*)((__int64)(self)) + 216) = (int)(v1017);
+    unsigned int flags;
+    flags = (unsigned int)(*(int*)((char*)((__int64)(query)) + 80));
+    *(int*)((char*)((__int64)(self)) + 216) = (int)(flags);
 }
 
 // @f4 0x1415e8a50  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:516

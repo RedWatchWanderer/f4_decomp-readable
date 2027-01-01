@@ -3115,8 +3115,8 @@ layout::Ptr_CharacterHandle* Scaleform_Ptr_Scaleform_GFx_CharacterHandle_operato
     layout::CharacterHandle* value281 = self->pObject;
     if (!(value281 == 0)) {
         value281->RefCount = (value281->RefCount - 1);
-        const uint32_t value381 = value281->RefCount;
-        if (!(static_cast<int32_t>(value381) > static_cast<int32_t>(0))) {
+        const uint32_t refCount = value281->RefCount;
+        if (!(static_cast<int32_t>(refCount) > static_cast<int32_t>(0))) {
             Scaleform_GFx_CharacterHandle_dtor(value281);
             reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<uint64_t>(value281));
         }
@@ -5049,9 +5049,9 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 uint64_t Scaleform_AllocatorBaseGH_327_Alloc(uint64_t arg1, uint64_t size, uint64_t arg3, uint64_t arg4)
 {
     uint32_t outputValue1;
-    const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
+    const uint64_t globalHeap = Scaleform_Memory_pGlobalHeap;
     outputValue1 = 0x147;
-    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->Alloc(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
+    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(globalHeap)->Alloc(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
     return callResult1;
 }
 }   // namespace ns_Scaleform_AllocatorBaseGH_327_Alloc
@@ -15744,7 +15744,7 @@ void Scaleform_RefCountImpl_Release(__int64);
 void Scaleform_GFx_Movie_Release(__int64 self, __int64 a1)
 {
     __int64 v1004;
-    __int64 v1010;
+    __int64 memoryContext;
     __int64 v1034;
     __int64 t1;
     __int64 t3;
@@ -15752,14 +15752,14 @@ void Scaleform_GFx_Movie_Release(__int64 self, __int64 a1)
     t3 = (__int64)_InterlockedDecrement((long*)(t1));
     if (t3 == (__int64)0) {
         v1004 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 24));
-        v1010 = (__int64)((ASMovieRootBase*)(v1004))->GetMemoryContext();
-        if (v1010 != (__int64)0) {
-            Scaleform_RefCountImpl_AddRef((__int64)(v1010));
+        memoryContext = (__int64)((ASMovieRootBase*)(v1004))->GetMemoryContext();
+        if (memoryContext != (__int64)0) {
+            Scaleform_RefCountImpl_AddRef((__int64)(memoryContext));
         }
         v1034 = (__int64)(*(__int64*)((char*)(self)));
         ((void (*)(__int64, int))(*(__int64*)((char*)(v1034))))((__int64)(self), (int)((int)(1)));
-        if ((__int64)(v1010) != (__int64)0) {
-            Scaleform_RefCountImpl_Release((__int64)(v1010));
+        if ((__int64)(memoryContext) != (__int64)0) {
+            Scaleform_RefCountImpl_Release((__int64)(memoryContext));
         }
     }
     return;
@@ -16097,21 +16097,21 @@ void memmove_2(__int64, __int64, __int64);
 
 void Scaleform_GFx_MovieImpl_RemoveTopmostLevelCharacter(layout::MovieImpl* obj, __int64 value)
 {
-    __int64 value2;
+    __int64 size;
     __int64 index;
     __int64 ptr;
     __int64 cursor;
     __int64 value3;
     __int64 value6;
-    value2 = obj->TopmostLevelCharacters.Data.Size;
+    size = obj->TopmostLevelCharacters.Data.Size;
     index = 0;
-    if (value2 != 0) {
+    if (size != 0) {
         ptr = reinterpret_cast<__int64>(obj) + 10496;
         cursor = *(__int64*)ptr;
         while (*(__int64*)cursor != value) {
             ++index;
             cursor += 8;
-            if ((unsigned __int64)index < (unsigned __int64)value2) continue;
+            if ((unsigned __int64)index < (unsigned __int64)size) continue;
             return;
         }
         Scaleform_Render_TreeContainer_Remove(obj->pTopMostRoot.pObject, index, 1);
@@ -17154,7 +17154,7 @@ void Scaleform_GFx_MovieImpl_ResetFocusForChar(__int64 self, __int64 ch)
     struct { unsigned int rz_v; } v1106;
     unsigned int v1107;
     struct { unsigned int rz_v; } v1108;
-    __int64 v1115;
+    __int64 controllerCount;
     unsigned int v1126;
     unsigned int v1127;
     __int64 v1128;
@@ -17245,10 +17245,10 @@ void Scaleform_GFx_MovieImpl_ResetFocusForChar(__int64 self, __int64 ch)
                             v1099 = (__int64)(v1099 + (__int64)4);
                             v1101 = (__int64)(v1101 - (__int64)1);
                         } while (v1101 != (__int64)0);
-                        v1115 = (__int64)((MovieImpl*)(v1012))->GetControllerCount((__int64)(v1099), (__int64)(v1101));
+                        controllerCount = (__int64)((MovieImpl*)(v1012))->GetControllerCount((__int64)(v1099), (__int64)(v1101));
                         v1008s = (unsigned int)((unsigned int)0);
                         while (v1098 != (unsigned int)0) {
-                            if (v1008s >= (unsigned int)((unsigned int)(v1115))) break;
+                            if (v1008s >= (unsigned int)((unsigned int)(controllerCount))) break;
                             v1126 = (unsigned int)(v1008s);
                             v1127 = (unsigned int)((unsigned int)0);
                             v1128 = (__int64)(v1012);
@@ -18341,10 +18341,10 @@ uint64_t Scaleform_ArrayDataBase_Reserve_DisplayObject(uint64_t, uint64_t, uint6
 
 void Scaleform_ArrayDataDH_Resize_DisplayObject(Scaleform_ArrayDataDH* self, uint64_t newSize)
 {
-    const MemoryHeap* value1 = self->pHeap;
+    const MemoryHeap* heap = self->pHeap;
     if (!(newSize >= self->Size)) {
         if (!(newSize >= (self->Policy.Capacity >> 1))) {
-            const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_DisplayObject(reinterpret_cast<uint64_t>(self), reinterpret_cast<uint64_t>(value1), newSize);
+            const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_DisplayObject(reinterpret_cast<uint64_t>(self), reinterpret_cast<uint64_t>(heap), newSize);
             self->Size = newSize;
             return;
         }
@@ -18352,7 +18352,7 @@ void Scaleform_ArrayDataDH_Resize_DisplayObject(Scaleform_ArrayDataDH* self, uin
         return;
     }
     if (!(newSize <= self->Policy.Capacity)) {
-        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_DisplayObject(reinterpret_cast<uint64_t>(self), reinterpret_cast<uint64_t>(value1), ((newSize >> 2) + newSize));
+        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_DisplayObject(reinterpret_cast<uint64_t>(self), reinterpret_cast<uint64_t>(heap), ((newSize >> 2) + newSize));
         self->Size = newSize;
         return;
     }

@@ -3014,9 +3014,9 @@ uint64_t Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(uint64_t, uin
 void Scaleform_GFx_RemoveObject2Tag_Execute(uint64_t self, uint64_t m)
 {
     uint32_t outputValue1;
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x8);
+    const uint16_t depth = *reinterpret_cast<const uint16_t*>(self + 0x8);
     outputValue1 = 0x40000;
-    Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(m, static_cast<uint32_t>(value1), reinterpret_cast<uintptr_t>(&outputValue1));
+    Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(m, static_cast<uint32_t>(depth), reinterpret_cast<uintptr_t>(&outputValue1));
 }
 
 // @f4 0x142315d30  Scaleform/gfx/GFx_SpriteDef.cpp:1432
@@ -4282,8 +4282,8 @@ uint64_t Scaleform_ArrayBase_RemoveAt_TimelineSnapshot(uint64_t, uint64_t, uint6
 
 void Scaleform_GFx_TimelineSnapshot_RemoveAtIndex(uint64_t self, uint64_t idx)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (idx * 8));
+    const uint64_t snapshotSortedArray = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(snapshotSortedArray + (idx * 8));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
     *reinterpret_cast<uint64_t*>(value3 + 0x8) = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
@@ -4556,12 +4556,12 @@ uint64_t Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(uint64_t, uint64_t, ui
 
 void Scaleform_ArrayDataDH_Resize_TimelineSnapshot(uint64_t self, uint64_t newSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(newSize >= value2)) {
+    const uint64_t heap = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t oldSize = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(newSize >= oldSize)) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         if (!(newSize >= (value3 >> 1))) {
-            const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(self, value1, newSize);
+            const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(self, heap, newSize);
             *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
             return;
         }
@@ -4570,7 +4570,7 @@ void Scaleform_ArrayDataDH_Resize_TimelineSnapshot(uint64_t self, uint64_t newSi
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (!(newSize <= value3)) {
-        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(self, value1, ((newSize >> 2) + newSize));
+        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(self, heap, ((newSize >> 2) + newSize));
         *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
         return;
     }

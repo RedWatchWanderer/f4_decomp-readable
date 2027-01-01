@@ -2729,8 +2729,8 @@ void* XMLElement::Scaleform_GFx_AS3_Instances_fl_XMLElement_Replace_Multiname(Sc
         Scaleform_GFx_AS3_Instances_fl_XMLElement_Replace_uint64(this, apArg2, ind, value);
         return apArg2;
     }
-    void* __restrict value3 = (&this->pTraits->pVM)[0];
-    Scaleform_GFx_AS3_VM_ThrowTypeError(value3, (Scaleform_GFx_AS3_VM_Error_ctor(&tmp3, Scaleform::GFx::AS3::VM_ErrorID::eXMLAssignmentToIndexedXMLNotAllowed, value3)));
+    void* __restrict vm = (&this->pTraits->pVM)[0];
+    Scaleform_GFx_AS3_VM_ThrowTypeError(vm, (Scaleform_GFx_AS3_VM_Error_ctor(&tmp3, Scaleform::GFx::AS3::VM_ErrorID::eXMLAssignmentToIndexedXMLNotAllowed, vm)));
     Scaleform_GFx_ASStringNode* node = tmp3.Message;
     if (--node->RefCount == 0)
     {
@@ -7278,11 +7278,11 @@ void ClassClass::SetupPrototype()
                 void* value7 = result->pV;
                 if ((pPrototype->RefCount & 0x3fffff) != 0)
                 {
-                    void* value4 = pPrototype;
+                    void* oldPrototype = pPrototype;
                     void* value5 = result->pV;
                     pPrototype->RefCount = pPrototype->RefCount - 1;
                     value7 = value5;
-                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value4);
+                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldPrototype);
                 }
                 value8 = value7;
             }

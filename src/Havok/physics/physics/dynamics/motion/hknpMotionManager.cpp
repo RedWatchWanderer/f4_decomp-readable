@@ -953,10 +953,10 @@ extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
 void hkAlignedDeallocate_hknpMotion(uint64_t ptr)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(ptr));
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(memoryRouter + 0x58)), (uint64_t)(ptr));
   return;
 }
 }   // namespace ns_hkAlignedDeallocate_hknpMotion

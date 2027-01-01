@@ -23965,8 +23965,8 @@ hknpDynamicCompoundShapeData* hknpDynamicCompoundShapeData_scalar_deleting_dtor(
         {
             value3 = apArg1->ma;
         }
-        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, value3);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, value3);
         value6 = value3;
     }
     return apArg1;
@@ -25780,15 +25780,15 @@ void hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpDynamicCompoundShape
 
 {
 
-  uint64_t value1;
+  uint64_t shapeKeyMask;
 
-  value1 = *(uint64_t *)(targetShapeInfo + 0x28);
+  shapeKeyMask = *(uint64_t *)(targetShapeInfo + 0x28);
 
   *self = targetShape;
 
   self[0xb] = targetShapeFilterData;
 
-  self[1] = value1;
+  self[1] = shapeKeyMask;
 
   self[8] = queryContext;
 
@@ -25879,15 +25879,15 @@ void hknpCompoundShapeInternals_RayCast_0_initialize_hknpDynamicCompoundShapeInt
 
 {
 
-  uint64_t value1;
+  uint64_t shapeKeyMask;
 
-  value1 = *(uint64_t *)(targetShapeInfo + 0x28);
+  shapeKeyMask = *(uint64_t *)(targetShapeInfo + 0x28);
 
   *self = targetShape;
 
   self[3] = query;
 
-  self[1] = value1;
+  self[1] = shapeKeyMask;
 
   self[2] = queryContext;
 
@@ -27785,7 +27785,7 @@ uint16_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_Codec32(layout::hkcdDyna
 
 {
 
-  uint16_t value1;
+  uint16_t oldFirstFree;
 
   int value2;
 
@@ -27815,10 +27815,10 @@ uint16_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_Codec32(layout::hkcdDyna
 
   }
 
-  value1 = self->m_firstFree;
+  oldFirstFree = self->m_firstFree;
 
-  self->m_firstFree = *(uint16_t *)((uint64_t)value1 * 0x20 + reinterpret_cast<int64_t>(self->m_nodes.m_data));
+  self->m_firstFree = *(uint16_t *)((uint64_t)oldFirstFree * 0x20 + reinterpret_cast<int64_t>(self->m_nodes.m_data));
 
-  return value1;
+  return oldFirstFree;
 
 }

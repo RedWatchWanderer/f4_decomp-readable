@@ -2647,12 +2647,12 @@ public:
 
 void Scaleform_Render_D3D1x_VertexShader_Shutdown(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value1 == 0) {
+    const uint64_t oldProg = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (oldProg == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
         return;
     }
-    reinterpret_cast<DispatchInterface_15*>(value1)->Release();
+    reinterpret_cast<DispatchInterface_15*>(oldProg)->Release();
     *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
     return;
 }
@@ -2757,22 +2757,22 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(PagedItemBuffer* self, uint64_t count)
 {
-    Page* value1 = self->pLast;
-    if (!(value1 != 0)) {
+    Page* oldLast = self->pLast;
+    if (!(oldLast != 0)) {
         const uint64_t value2 = Scaleform_Memory_pGlobalHeap;
         const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value2)->AllocAutoHeap(reinterpret_cast<uint64_t>(self), 0x150, 0);
         self->pPages = reinterpret_cast<Page*>(callResult1);
         self->pLast = reinterpret_cast<Page*>(callResult1);
         *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
-        const uint64_t value8 = reinterpret_cast<uint64_t>(self->pLast);
-        *reinterpret_cast<uint32_t*>(value8 + 0x8) = 0;
+        const uint64_t last = reinterpret_cast<uint64_t>(self->pLast);
+        *reinterpret_cast<uint32_t*>(last + 0x8) = 0;
         return;
     }
-    if (!((value1->Count + static_cast<uint32_t>(count)) <= 8)) {
+    if (!((oldLast->Count + static_cast<uint32_t>(count)) <= 8)) {
         const uint64_t value3 = Scaleform_Memory_pGlobalHeap;
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_58*>(value3)->AllocAutoHeap(reinterpret_cast<uint64_t>(self), 0x150, 0);
         self->pLast = reinterpret_cast<Page*>(callResult1);
-        value1->pNext = reinterpret_cast<Page*>(callResult1);
+        oldLast->pNext = reinterpret_cast<Page*>(callResult1);
         *reinterpret_cast<uint64_t*>(self->pLast) = static_cast<uint64_t>(0);
         self->pLast->Count = 0;
         return;

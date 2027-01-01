@@ -3155,10 +3155,10 @@ extern "C" void* memmove(void*, const void*, __int64);
 void Scaleform_ArrayBase_RemoveMultipleAt_Text(ArrayBase* self, __int64 index, __int64 num)
 {
     __int64 v1004;
-    __int64 v1005;
+    __int64 oldSize;
     __int64 v1006;
     __int64 v1008;
-    __int64 v1010;
+    __int64 oldGlobalHeap;
     __int64 v1027;
     __int64 v1028;
     __int64 v1029;
@@ -3168,16 +3168,16 @@ void Scaleform_ArrayBase_RemoveMultipleAt_Text(ArrayBase* self, __int64 index, _
     __int64 t10;
     __int64 t11;
     v1004 = (__int64)((__int64)(num));
-    v1005 = (__int64)(static_cast<__int64>(self->Data.Size));
+    oldSize = (__int64)(static_cast<__int64>(self->Data.Size));
     v1006 = (__int64)((__int64)(index));
-    if (v1005 == v1004) {
+    if (oldSize == v1004) {
         v1008 = (unsigned int)((unsigned int)0);
-        if (v1005 != (__int64)0) {
+        if (oldSize != (__int64)0) {
             t3 = (__int64)((__int64)self->Data.Policy.Capacity & (__int64)(-2));
             if ((unsigned __int64)(t3) > (unsigned __int64)0) {
                 if ((__int64)(self->Data.Data) != (__int64)0) {
-                    v1010 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
-                    ((MemoryHeap*)(v1010))->Free((__int64)(self->Data.Data), (__int64)(v1005), (__int64)(v1006));
+                    oldGlobalHeap = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
+                    ((MemoryHeap*)(oldGlobalHeap))->Free((__int64)(self->Data.Data), (__int64)(oldSize), (__int64)(v1006));
                     self->Data.Data = reinterpret_cast<Line**>((__int64)(v1008));
                 }
                 self->Data.Policy.Capacity = (__int64)(v1008);
@@ -3189,7 +3189,7 @@ void Scaleform_ArrayBase_RemoveMultipleAt_Text(ArrayBase* self, __int64 index, _
         } while (v1004 != (__int64)0);
         return;
     }
-    v1027 = (__int64)(v1005 - (__int64)(index));
+    v1027 = (__int64)(oldSize - (__int64)(index));
     v1028 = (__int64)((__int64)(index) + v1004);
     t10 = (__int64)(v1028 << (int)3);
     v1029 = (__int64)((__int64)(self->Data.Data) + t10);

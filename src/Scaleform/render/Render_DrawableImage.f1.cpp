@@ -98,7 +98,7 @@ uint64_t Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage(uint8_t *,
 
 void Scaleform_Render_DrawableImage_ColorTransform(uint8_t *self,uint8_t *rect,uint8_t *cxform)
 {
-    int64_t v1;
+    int64_t controlContext;
     bool v2;
     uint8_t *this_00;
     uint64_t v3;
@@ -108,8 +108,8 @@ void Scaleform_Render_DrawableImage_ColorTransform(uint8_t *self,uint8_t *rect,u
 
     s18 = security_cookie ^ (uint64_t)buf_88;
     this_00 = (uint8_t *) Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage((uint8_t *)&m_s68.f0,self,rect,cxform);
-    if ((*(int64_t *)(self + 0xb0) != 0) && (v1 = *(int64_t *)(*(int64_t *)(self + 0xb0) + 0x148), v1 != 0)) {
-        ((Scaleform::Render::ContextImpl::Context*)v1)->DIChangesRequired = 1;
+    if ((*(int64_t *)(self + 0xb0) != 0) && (controlContext = *(int64_t *)(*(int64_t *)(self + 0xb0) + 0x148), controlContext != 0)) {
+        ((Scaleform::Render::ContextImpl::Context*)controlContext)->DIChangesRequired = 1;
     }
     v2 = ((Scaleform::Render::DICommand *)(this_00))->ExecuteSWOnAddCommand((Scaleform::Render::DrawableImage *)(self));
     if (!v2) {

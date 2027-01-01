@@ -982,8 +982,8 @@ void* Scaleform_Render_ArrayReserveLH_Mov_GetAllocSize(void* p)
 // @f4 0x142478230  Scaleform/render/render_containers.h:1301
 uint64_t Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Ptr(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value1 <= 2)) {
+    const uint64_t size = *reinterpret_cast<const uint64_t*>(self);
+    if (!(size <= 2)) {
         return *reinterpret_cast<const uint64_t*>(self + 0x8);
     }
     return self + 0x8;

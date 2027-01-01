@@ -738,9 +738,9 @@ void hknpStreamContactJacobianUtil::setDistances(const hknpSolverInfo& si, const
 // @f4 0x1416b35e0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:357
 uint32_t hknpStreamContactJacobianUtil_getCellIndexA(layout::hknpWorld* world, layout::hknpStreamContactJacobian* jh)
 {
-    const int32_t value1 = jh->m_bodyA.m_value;
+    const int32_t body = jh->m_bodyA.m_value;
     hknpBody* value2 = world->m_bodyManager.m_bodies.m_data;
-    const int32_t value3 = *reinterpret_cast<const int32_t*>(reinterpret_cast<uint64_t>(value2) + ((static_cast<uint64_t>(static_cast<int64_t>(value1)) + (static_cast<uint64_t>(static_cast<int64_t>(value1)) * 8) + static_cast<uint64_t>(static_cast<int64_t>(value1)) + (static_cast<uint64_t>(static_cast<int64_t>(value1)) * 8)) * 8) + 0x68);
+    const int32_t value3 = *reinterpret_cast<const int32_t*>(reinterpret_cast<uint64_t>(value2) + ((static_cast<uint64_t>(static_cast<int64_t>(body)) + (static_cast<uint64_t>(static_cast<int64_t>(body)) * 8) + static_cast<uint64_t>(static_cast<int64_t>(body)) + (static_cast<uint64_t>(static_cast<int64_t>(body)) * 8)) * 8) + 0x68);
     hknpMotion* value4 = world->m_motionManager.m_motions.m_data;
     const uint8_t value5 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(value3)) << 7) + reinterpret_cast<uint64_t>(value4) + 0x3e);
     return static_cast<uint32_t>(value5);
@@ -749,9 +749,9 @@ uint32_t hknpStreamContactJacobianUtil_getCellIndexA(layout::hknpWorld* world, l
 // @f4 0x1416b3610  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:362
 uint32_t hknpStreamContactJacobianUtil_getCellIndexB(layout::hknpWorld* world, layout::hknpStreamContactJacobian* jh)
 {
-    const int32_t value1 = jh->m_bodyB.m_value;
+    const int32_t bodyB = jh->m_bodyB.m_value;
     hknpBody* value2 = world->m_bodyManager.m_bodies.m_data;
-    const int32_t value3 = *reinterpret_cast<const int32_t*>(reinterpret_cast<uint64_t>(value2) + ((static_cast<uint64_t>(static_cast<int64_t>(value1)) + (static_cast<uint64_t>(static_cast<int64_t>(value1)) * 8) + static_cast<uint64_t>(static_cast<int64_t>(value1)) + (static_cast<uint64_t>(static_cast<int64_t>(value1)) * 8)) * 8) + 0x68);
+    const int32_t value3 = *reinterpret_cast<const int32_t*>(reinterpret_cast<uint64_t>(value2) + ((static_cast<uint64_t>(static_cast<int64_t>(bodyB)) + (static_cast<uint64_t>(static_cast<int64_t>(bodyB)) * 8) + static_cast<uint64_t>(static_cast<int64_t>(bodyB)) + (static_cast<uint64_t>(static_cast<int64_t>(bodyB)) * 8)) * 8) + 0x68);
     hknpMotion* value4 = world->m_motionManager.m_motions.m_data;
     const uint8_t value5 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(value3)) << 7) + reinterpret_cast<uint64_t>(value4) + 0x3e);
     return static_cast<uint32_t>(value5);

@@ -1841,9 +1841,9 @@ void Scaleform_GFx_AS3_Instances_fl_system_LoaderContext_dtor(LoaderContext* apA
         {
             if ((apArg1->securityDomain->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->securityDomain;
+                void* oldSecurityDomain = apArg1->securityDomain;
                 apArg1->securityDomain->RefCount = apArg1->securityDomain->RefCount - 1;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldSecurityDomain);
             }
         }
     }
@@ -1857,9 +1857,9 @@ void Scaleform_GFx_AS3_Instances_fl_system_LoaderContext_dtor(LoaderContext* apA
         }
         if ((apArg1->applicationDomain->RefCount & 0x3fffff) != 0)
         {
-            void* value4 = apArg1->applicationDomain;
+            void* oldApplicationDomain = apArg1->applicationDomain;
             apArg1->applicationDomain->RefCount = apArg1->applicationDomain->RefCount - 1;
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value4);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldApplicationDomain);
         }
     }
     Scaleform_GFx_AS3_Instance_dtor(apArg1);
@@ -2241,9 +2241,9 @@ void* Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_scalar_deleting_dt
         {
             if ((apArg1->VMDomain->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->VMDomain;
+                void* oldVmDomain = apArg1->VMDomain;
                 apArg1->VMDomain->RefCount = apArg1->VMDomain->RefCount - 1;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldVmDomain, apArg2);
             }
         }
     }
@@ -2371,9 +2371,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_system_IME_scalar_deleting_dtor(IME* apAr
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* iTraits = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 apArg1->ITraits->RefCount = apArg1->ITraits->RefCount - 1;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(iTraits, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }

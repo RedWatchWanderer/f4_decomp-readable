@@ -110,15 +110,15 @@ extern void hkcdBspBooleanImpl_dtor(uint64_t);
 
 void hkcdPlanarGeometryBooleanUtil_finalizeInPlaceMerge(int64_t bState)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   hkcdBspBooleanImpl_finalizeInPlaceMerge();
   if (bState == 0) {
     return;
   }
   hkcdBspBooleanImpl_dtor((uint64_t)(bState));
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)bState, 0x30);
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)bState, 0x30);
   return;
 }
 }   // namespace ns_hkcdPlanarGeometryBooleanUtil_finalizeInPlaceMerge
@@ -638,10 +638,10 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkcdBspBooleanImpl_operator_new(void)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x30);
   return;
 }
 }   // namespace ns_hkcdBspBooleanImpl_operator_new

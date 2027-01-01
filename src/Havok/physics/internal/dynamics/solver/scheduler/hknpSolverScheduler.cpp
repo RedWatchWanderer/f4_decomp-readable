@@ -52,13 +52,13 @@ void hknpSolverSchedulerTask_process(__int64 obj)
     __int64 ptr5 = *(__int64 *)&((fields::hknpSolverSchedulerTask *)obj)->m_solverStepInfo;
     hknpSolverScheduler_executeTask((__int64)(int)value * 992 + (*(__int64*)(ptr5 + 0x10) + 16), ptr5, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_subStep, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_microStep, (int)value, obj + 24);
     __int64 ptr6 = *(__int64 *)&((fields::hknpSolverSchedulerTask *)obj)->m_solverStepInfo;
-    unsigned int value4 = ((fields::hknpSolverSchedulerTask *)obj)->m_microStep;
+    unsigned int oldMicroStep = ((fields::hknpSolverSchedulerTask *)obj)->m_microStep;
     __int64 result = (unsigned int)*(int*)((char*)*(__int64*)(ptr6 + 0x28) + 0xbc) - 1;
-    if (value4 == (unsigned int)result) {
+    if (oldMicroStep == (unsigned int)result) {
         ((fields::hknpSolverSchedulerTask *)obj)->m_subStep += (unsigned char)1;
         ((fields::hknpSolverSchedulerTask *)obj)->m_microStep = 0;
     } else {
-        ((fields::hknpSolverSchedulerTask *)obj)->m_microStep = (unsigned char)((unsigned char)value4 + 1);
+        ((fields::hknpSolverSchedulerTask *)obj)->m_microStep = (unsigned char)((unsigned char)oldMicroStep + 1);
     }
     if ((int)(unsigned int)value > 0) {
         ptr7 = *(__int64*)(ptr + 8);

@@ -2376,10 +2376,10 @@ void ImageData::Clear()
     (&RawPlaneCount)[0] = 1;
     if (pPalette != 0)
     {
-        void* value3 = pPalette;
+        void* oldPalette = pPalette;
         if (_InterlockedDecrement((long*)&pPalette->RefCount) == 0)
         {
-            Scaleform_Memory_pGlobalHeap->Free(value3);
+            Scaleform_Memory_pGlobalHeap->Free(oldPalette);
         }
     }
     pPalette = 0;
@@ -2407,11 +2407,11 @@ uint8_t * Scaleform_Render_RawImage_Create(uint32_t, uint32_t, uint8_t *, uint32
 
 uint8_t * Scaleform_Render_Image_Create(uint32_t format,uint32_t mipLevels,uint8_t *size,uint32_t use, uint8_t *pheap,uint8_t *pmanager,uint8_t *pupdateSync)
 {
-    char v1;
-    uint32_t v2;
+    char canCreateTextureCurrentThread;
+    uint32_t textureUseCaps;
     uint8_t *self;
     uint8_t *create;
-    int64_t v4;
+    int64_t texture;
 
     if (pheap == (uint8_t *)0x0) {
         pheap = Scaleform_Memory_pGlobalHeap;
@@ -2428,13 +2428,13 @@ uint8_t * Scaleform_Render_Image_Create(uint32_t format,uint32_t mipLevels,uint8
         return (uint8_t *)0x0;
     }
     if (pmanager != (uint8_t *)0x0) {
-        v1 = ((Scaleform::Render::TextureManager *)pmanager)->CanCreateTextureCurrentThread();
-        if (v1 == '\0') {
+        canCreateTextureCurrentThread = ((Scaleform::Render::TextureManager *)pmanager)->CanCreateTextureCurrentThread();
+        if (canCreateTextureCurrentThread == '\0') {
             pmanager = (uint8_t *)0x0;
         }
         else {
-            v2 = ((Scaleform::Render::TextureManager *)pmanager)->GetTextureUseCaps(format);
-            if (((((v2 >> 8 & 1) != 0) && (((v2 ^ use) & 0xc0) == 0)) && (self = (uint8_t *)(*(uint64_t (**)(uint8_t *, uint64_t, uint32_t))(*(int64_t *)pheap + 0x50))(pheap,0x38,0), self != (uint8_t *)0x0)) && (create = (uint8_t *)Scaleform_Render_TextureImage_ctor(self,format,size,use,(uint8_t *)0x0,pupdateSync), create != (uint8_t *)0x0)) goto LAB;
+            textureUseCaps = ((Scaleform::Render::TextureManager *)pmanager)->GetTextureUseCaps(format);
+            if (((((textureUseCaps >> 8 & 1) != 0) && (((textureUseCaps ^ use) & 0xc0) == 0)) && (self = (uint8_t *)(*(uint64_t (**)(uint8_t *, uint64_t, uint32_t))(*(int64_t *)pheap + 0x50))(pheap,0x38,0), self != (uint8_t *)0x0)) && (create = (uint8_t *)Scaleform_Render_TextureImage_ctor(self,format,size,use,(uint8_t *)0x0,pupdateSync), create != (uint8_t *)0x0)) goto LAB;
         }
     }
     create = Scaleform_Render_RawImage_Create(format,mipLevels,size,use,pheap,pupdateSync);
@@ -2445,12 +2445,12 @@ LAB:
     if (pmanager == (uint8_t *)0x0) {
         return create;
     }
-    v4 = (int64_t)((Scaleform::Render::TextureManager *)pmanager)->CreateTexture(format, mipLevels, size, use, (Scaleform::Render::ImageBase *)create, nullptr);
-    if (v4 == 0) {
+    texture = (int64_t)((Scaleform::Render::TextureManager *)pmanager)->CreateTexture(format, mipLevels, size, use, (Scaleform::Render::ImageBase *)create, nullptr);
+    if (texture == 0) {
         (*(void (**)(uint8_t *))(*(int64_t *)create + 0x10))(create);
         return (uint8_t *)0x0;
     }
-    *(int64_t *)(create + 0x10) = v4;
+    *(int64_t *)(create + 0x10) = texture;
     return create;
 }
 
@@ -3272,10 +3272,10 @@ namespace ns_Scaleform_Render_ImageBase_GetFormatNoConv {
 
 uint32_t Scaleform_Render_ImageBase_GetFormatNoConv(int64_t *self)
 {
-  uint32_t value1;
+  uint32_t format;
 
-  value1 = (uint32_t)(((Scaleform::Render::ImageBase *)self)->GetFormat());
-  return value1 & 0xffefffff;
+  format = (uint32_t)(((Scaleform::Render::ImageBase *)self)->GetFormat());
+  return format & 0xffefffff;
 }
 }   // namespace ns_Scaleform_Render_ImageBase_GetFormatNoConv
 
@@ -3776,15 +3776,15 @@ unsigned char SubImage::GetMatrixInverse(Object4* mat) const
         {
             return result;
         }
-        Object3* value2 = this->pInverseMatrix;
+        Object3* inverseMatrix = this->pInverseMatrix;
         mat->M[0][0] = this->pInverseMatrix->m0;
-        mat->M[0][1] = value2->m4;
-        mat->M[0][2] = value2->m8;
-        mat->M[0][3] = value2->mc;
-        mat->M[1][0] = value2->m10;
-        mat->M[1][1] = value2->m14;
-        mat->M[1][2] = value2->m18;
-        mat->M[1][3] = value2->m1c;
+        mat->M[0][1] = inverseMatrix->m4;
+        mat->M[0][2] = inverseMatrix->m8;
+        mat->M[0][3] = inverseMatrix->mc;
+        mat->M[1][0] = inverseMatrix->m10;
+        mat->M[1][1] = inverseMatrix->m14;
+        mat->M[1][2] = inverseMatrix->m18;
+        mat->M[1][3] = inverseMatrix->m1c;
     }
     if (this->pInverseMatrix != 0 && result != 0)
     {
@@ -4300,11 +4300,11 @@ extern void Scaleform_Render_ImageData_GetPixelInScanline(uint64_t, uint64_t, ui
 
 uint32_t * Scaleform_Render_ImageData_GetPixel(layout::Render_ImageData* argument1,uint32_t *argument2,uint32_t argument3,uint32_t argument4)
 {
-  layout::Render_ImagePlane* value1;
+  layout::Render_ImagePlane* planes;
 
-  value1 = argument1->pPlanes;
-  if ((argument3 < static_cast<uint32_t>(value1->Width)) && (argument4 < static_cast<uint32_t>(value1->Height))) {
-    Scaleform_Render_ImageData_GetPixelInScanline((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value1->Pitch * (uint64_t)argument4 + reinterpret_cast<int64_t>(value1->pData)), (uint32_t)(argument3));
+  planes = argument1->pPlanes;
+  if ((argument3 < static_cast<uint32_t>(planes->Width)) && (argument4 < static_cast<uint32_t>(planes->Height))) {
+    Scaleform_Render_ImageData_GetPixelInScanline((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(planes->Pitch * (uint64_t)argument4 + reinterpret_cast<int64_t>(planes->pData)), (uint32_t)(argument3));
     return argument2;
   }
   *argument2 = 0;
@@ -7235,14 +7235,14 @@ void Scaleform_Render_ImageSwizzler_SetPixelInScanline_Color(ImageSwizzler* apAr
 // @f4 0x14213c880  Scaleform/render/Render_Image.h:634
 void Scaleform_Render_ImageData_SetPlane(layout::Render_ImageData* self,uint32_t plane,layout::Render_Size_unsigned_long* sz,uint64_t pitch, uint64_t dataSize,uint64_t pdata)
 {
-  uint32_t value1;
+  uint32_t height;
   uint32_t *value2;
 
   value2 = (uint32_t *)((uint64_t)plane * 0x20 + reinterpret_cast<int64_t>(self->pPlanes));
   *value2 = sz->Width;
-  value1 = sz->Height;
+  height = sz->Height;
   *(uint64_t *)(value2 + 2) = pitch;
-  value2[1] = value1;
+  value2[1] = height;
   *(uint64_t *)(value2 + 4) = dataSize;
   *(uint64_t *)(value2 + 6) = pdata;
   return;

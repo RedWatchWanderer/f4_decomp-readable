@@ -47,7 +47,7 @@ struct StrBuf {
 };
 void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *incommingMemory)
 {
-    uint8_t * v1;
+    uint8_t * memoryRouter;
     uint8_t *this_00;
     uint8_t *this_01;
     uint8_t *this_02;
@@ -55,8 +55,8 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
     uint8_t *clients_m_data;
 
     (*(vfunc_t *)(*(vfunc_t **)(*hkSingleton_hkError_s_instance + 0x50)))(hkSingleton_hkError_s_instance,0xbebefec4,"Capturing to memory stream");
-    v1 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    this_00 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)v1 + 0x58) + 8)) (*(int64_t **)((int64_t)v1 + 0x58),0x20);
+    memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    this_00 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)memoryRouter + 0x58) + 8)) (*(int64_t **)((int64_t)memoryRouter + 0x58),0x20);
     if (this_00 != (uint8_t *)0x0) {
         *(uint32_t *)(this_00 + 8) = 0xffff0001;
         *(uint8_t ***)this_00 = (uint8_t **)(&hkMemoryTrackStreamWriter_vftable);
@@ -66,8 +66,8 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
     else {
         this_00 = (uint8_t *)0x0;
     }
-    v1 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    this_01 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)v1 + 0x58) + 8)) (*(int64_t **)((int64_t)v1 + 0x58),0x28);
+    memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    this_01 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)memoryRouter + 0x58) + 8)) (*(int64_t **)((int64_t)memoryRouter + 0x58),0x28);
     if (this_01 != (uint8_t *)0x0) {
         this_02 = (uint8_t *)hkMemoryTrackStreamReader_ctor(this_01,incommingMemory,hkMemoryTrackStreamReader::MEMORY_INPLACE,true);
     }

@@ -4701,8 +4701,8 @@ public:
 
 void Scaleform_Render_MaskPrimitive_EmitToHAL(uint64_t self, uint64_t arg2, layout::Render_RenderQueueProcessor* qp)
 {
-    const uint32_t value1 = qp->QueueEmitFilter;
-    if (value1 != 0) {
+    const uint32_t queueEmitFilter = qp->QueueEmitFilter;
+    if (queueEmitFilter != 0) {
         return;
     }
     reinterpret_cast<DispatchInterface_14*>(qp->pHAL)->PushMask_BeginSubmit((self + 0xfffffffffffffff0ULL));
@@ -5634,18 +5634,18 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
     struct { __int64 q[2]; } e;
     __int64 v1008;
     __int64 v1009;
-    __int64 v1010;
+    __int64 hal;
     __int64 v1013;
     __int64 v1014;
     __int64 v1015;
     unsigned int v1016;
-    __int64 v1021;
+    __int64 meshCache;
     __int64 v1036;
     __int64 v1046;
     unsigned int v1048;
     unsigned int v1049;
     unsigned int v1050;
-    __int64 v1051;
+    __int64 globalHeap;
     unsigned int v1055;
     __int64 v1060;
     __int64 v1069;
@@ -5653,14 +5653,14 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
     __int64 v1071;
     __int64 v1072;
     unsigned int v1073;
-    __int64 v1074;
+    __int64 meshes;
     __int64 v1075;
     __int64 v1076;
     __int64 v1077;
     __int64 v1078;
     __int64 v1079;
     __int64 v1080;
-    __int64 v1081;
+    __int64 handle;
     __int64 v1082;
     __int64 v1083;
     __int64 v1098;
@@ -5673,13 +5673,13 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
     unsigned char v1145;
     v1008 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 48));
     v1009 = (__int64)((__int64)(self));
-    v1010 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 24));
+    hal = (__int64)(*(__int64*)((char*)((__int64)(self)) + 24));
     v1013 = (__int64)((__int64)(pmesh));
     v1014 = (unsigned int)((unsigned int)(index));
     v1015 = (unsigned int)((unsigned int)0);
     v1016 = (unsigned int)((unsigned int)0);
-    v1021 = (__int64)((HAL*)(v1010))->GetMeshCache();
-    v1036 = (__int64)(__int64)(&((Scaleform::Render::MeshCacheConfig *)(v1021 + (__int64)8))->GetParams());
+    meshCache = (__int64)((HAL*)(hal))->GetMeshCache();
+    v1036 = (__int64)(__int64)(&((Scaleform::Render::MeshCacheConfig *)(meshCache + (__int64)8))->GetParams());
     LocalL:;
     if (v1016 == (unsigned int)(v1014)) {
         if (v1015 != (__int64)0) {
@@ -5690,9 +5690,9 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
         }
         v1046 = (__int64)(v1009 + (__int64)40);
         if (v1008 == v1046 || (int)*(int*)((char*)(v1008) + 40) != (int)3) {
-            v1051 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
+            globalHeap = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
             v1055 = (unsigned int)((unsigned int)((unsigned int)0) + (unsigned int)80);
-            v1060 = (__int64)((MemoryHeap*)(v1051))->AllocAutoHeap((__int64)(v1009), (int)((int)(v1055)), (int)((int)(0)));
+            v1060 = (__int64)((MemoryHeap*)(globalHeap))->AllocAutoHeap((__int64)(v1009), (int)((int)(v1055)), (int)((int)(0)));
             *(__int64*)((char*)(v1060) + 32) = (__int64)((__int64)0);
             *(int*)((char*)(v1060) + 40) = (int)((int)3);
             *(__int64*)((char*)(v1060) + 48) = (__int64)((__int64)0);
@@ -5724,10 +5724,10 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
     *(int*)((char*)(v1008) + 72) += (int)1;
     v1073 = (unsigned int)(*(int*)((char*)(v1008) + 72));
     if ((int)*(int*)((char*)(v1008) + 40) == (int)2) {
-        v1074 = (__int64)(*(__int64*)((char*)(v1009) + 64));
+        meshes = (__int64)(*(__int64*)((char*)(v1009) + 64));
         v1075 = (unsigned int)(v1016);
         v1076 = (__int64)(v1075 + v1075);
-        if ((__int64)*(__int64*)((char*)(v1074) + (v1076)*8 + 8) == v1013) {
+        if ((__int64)*(__int64*)((char*)(meshes) + (v1076)*8 + 8) == v1013) {
             if (v1073 <= (unsigned int)*(int*)((char*)(v1036) + 48)) goto L14232d8c7;
         }
     }
@@ -5745,11 +5745,11 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
         *(__int64*)((char*)(v1008) + 32) = (__int64)((__int64)0);
     }
     L14232d8c7:;
-    v1081 = (__int64)(*(__int64*)((char*)(m)));
+    handle = (__int64)(*(__int64*)((char*)(m)));
     v1082 = (__int64)((__int64)Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle);
-    *(__int64*)((char*)((__int64)&e)) = (__int64)(v1081);
-    if (v1081 != v1082) {
-        v1083 = (__int64)(*(__int64*)((char*)(v1081)));
+    *(__int64*)((char*)((__int64)&e)) = (__int64)(handle);
+    if (handle != v1082) {
+        v1083 = (__int64)(*(__int64*)((char*)(handle)));
         *(int*)((char*)(v1083) + 8) += (int)1;
     }
     if (v1013 != (__int64)0) {
@@ -7447,10 +7447,10 @@ uint64_t Scaleform_ConstructorMov_DestructArray_Primitive(uint64_t, uint64_t);
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Primitive(Scaleform_ArrayDataBase* self, uint64_t pheapAddr, uint64_t newSize)
 {
-    const uint64_t value1 = self->Size;
-    if (!(newSize >= value1)) {
+    const uint64_t oldSize = self->Size;
+    if (!(newSize >= oldSize)) {
         const uint64_t value2 = reinterpret_cast<uint64_t>(self->Data);
-        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_Primitive(((newSize << 4) + value2), (value1 - newSize));
+        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_Primitive(((newSize << 4) + value2), (oldSize - newSize));
         if (!(newSize >= (self->Policy.Capacity >> 1))) {
             Scaleform_ArrayDataBase_Reserve_Primitive(self, pheapAddr, newSize);
             self->Size = newSize;

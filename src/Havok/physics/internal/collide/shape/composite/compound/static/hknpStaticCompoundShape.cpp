@@ -51307,12 +51307,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpCompoundShapeKeyMask_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -51326,12 +51326,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpShapeKeyMask_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -54284,15 +54284,15 @@ void hknpCompoundShapeInternals_RayCast_1_initialize(uint64_t *self,int64_t quer
 
 {
 
-  uint64_t value1;
+  uint64_t shapeKeyMask;
 
-  value1 = *(uint64_t *)(targetShapeInfo + 0x28);
+  shapeKeyMask = *(uint64_t *)(targetShapeInfo + 0x28);
 
   *self = targetShape;
 
   self[3] = query;
 
-  self[1] = value1;
+  self[1] = shapeKeyMask;
 
   self[2] = queryContext;
 
@@ -54315,15 +54315,15 @@ void hknpCompoundShapeInternals_RayCast_0_initialize_hknpStaticCompoundShapeInte
 
 {
 
-  uint64_t value1;
+  uint64_t shapeKeyMask;
 
-  value1 = *(uint64_t *)(targetShapeInfo + 0x28);
+  shapeKeyMask = *(uint64_t *)(targetShapeInfo + 0x28);
 
   *self = targetShape;
 
   self[3] = query;
 
-  self[1] = value1;
+  self[1] = shapeKeyMask;
 
   self[2] = queryContext;
 

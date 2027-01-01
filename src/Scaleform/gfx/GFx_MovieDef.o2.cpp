@@ -2965,13 +2965,13 @@ namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_SetMetadata {
 
 void Scaleform_GFx_MovieDataDef_LoadTaskData_SetMetadata(int64_t self,uint64_t pdata,uint32_t size)
 {
-  int64_t value1;
+  int64_t memory;
 
-  value1 = (uint64_t)(*(Scaleform::MemoryHeap **)(self + 0x38))->Alloc((uint64_t)(size), nullptr);
-  *(int64_t *)(self + 0xd8) = value1;
-  if (value1 != 0) {
+  memory = (uint64_t)(*(Scaleform::MemoryHeap **)(self + 0x38))->Alloc((uint64_t)(size), nullptr);
+  *(int64_t *)(self + 0xd8) = memory;
+  if (memory != 0) {
     *(uint32_t *)(self + 0xe0) = size;
-    memcpy((void *)(value1), (const void *)(pdata), (size_t)(size));
+    memcpy((void *)(memory), (const void *)(pdata), (size_t)(size));
   }
   return;
 }

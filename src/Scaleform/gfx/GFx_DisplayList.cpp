@@ -182,13 +182,13 @@ void Scaleform_Alg_Swap_Scaleform_GFx_DisplayList_DisplayEntry(Scaleform_GFx_Dis
     DisplayObjectBase* value9 = b->pCharacter;
     if (a->pCharacter != 0)
     {
-        int value3 = a->TreeIndex;
-        int value4 = a->MaskTreeIndex;
-        void* value5 = b->pCharacter;
+        int treeIndex = a->TreeIndex;
+        int maskTreeIndex = a->MaskTreeIndex;
+        void* character = b->pCharacter;
         Scaleform_RefCountNTSImpl_Release(a->pCharacter);
-        value7 = value3;
-        value8 = value4;
-        value9 = (DisplayObjectBase*)value5;
+        value7 = treeIndex;
+        value8 = maskTreeIndex;
+        value9 = (DisplayObjectBase*)character;
     }
     a->pCharacter = (Object2*)value9;
     if (value9 != 0)

@@ -3069,11 +3069,11 @@ void VM::PickResult(Value* result)
             Scaleform_GFx_AS3_Value_ReleaseInternal(result);
         }
     }
-    Scaleform_GFx_AS3_Value* value6 = OpStack_pCurrent;
-    result->Flags = value6->Flags;
-    result->Bonus = (Scaleform_GFx_AS3_WeakProxy*)value6->Bonus;
-    result->m10 = value6->m10;
-    result->value_2 = value6->value_2;
+    Scaleform_GFx_AS3_Value* current = OpStack_pCurrent;
+    result->Flags = current->Flags;
+    result->Bonus = (Scaleform_GFx_AS3_WeakProxy*)current->Bonus;
+    result->m10 = current->m10;
+    result->value_2 = current->value_2;
     (*(__int64*)&OpStack_pCurrent) += -0x20;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PickResult
@@ -13073,12 +13073,12 @@ extern void Scaleform_GFx_AS3_RefCountCollector_328_RemoveFromRoots(uint64_t, ui
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseCall(uint64_t prcc,int64_t *pchild)
 {
   int *value1;
-  int64_t value2;
+  int64_t child;
 
-  value2 = *pchild;
-  value1 = (int *)(value2 + 0x20);
+  child = *pchild;
+  value1 = (int *)(child + 0x20);
   *value1 = *value1 + -1;
-  if ((*(uint32_t *)(value2 + 0x20) & 0x3fffff) == 0) {
+  if ((*(uint32_t *)(child + 0x20) & 0x3fffff) == 0) {
     Scaleform_GFx_AS3_RefCountCollector_328_RemoveFromRoots((uint64_t)(prcc), (uint64_t)(*pchild));
     *(uint32_t *)(*pchild + 0x20) = *(uint32_t *)(*pchild + 0x20) | 0x800000;
     Scaleform_GFx_AS3_RefCountCollector_328_AddToList((uint64_t)(prcc), (uint64_t)(*pchild));
@@ -21677,16 +21677,16 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_MethodInfo(uint8_t *, void*, uint
 
 void Scaleform_ArrayData_Resize_MethodInfo(layout::ArrayData_MethodInfo_AllocatorLH_MethodInfo* self,uint64_t newSize)
 {
-    uint64_t v1;
+    uint64_t size;
     uint64_t *v2;
     int64_t v3;
     uint64_t *v4;
 
-    v1 = self->Size;
+    size = self->Size;
     Scaleform_ArrayDataBase_ResizeNoConstruct_MethodInfo(reinterpret_cast<uint8_t*>(self),self,newSize);
-    if (newSize > v1) {
-        v4 = (uint64_t *)(v1 * 0x38 + reinterpret_cast<int64_t>(self->Data));
-        v3 = newSize - v1;
+    if (newSize > size) {
+        v4 = (uint64_t *)(size * 0x38 + reinterpret_cast<int64_t>(self->Data));
+        v3 = newSize - size;
         if (v3 != 0) {
             v2 = v4 + 3;
             do {
@@ -22053,16 +22053,16 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_ASString_323(uint8_t *, uint8_t *
 void Scaleform_ArrayDataCC_Resize(uint8_t *self,uint64_t newSize)
 {
     int *v1;
-    uint64_t v2;
+    uint64_t size;
     int64_t v3;
     int64_t *v4;
     int64_t v5;
 
-    v2 = *(uint64_t *)(self + 8);
+    size = *(uint64_t *)(self + 8);
     Scaleform_ArrayDataBase_ResizeNoConstruct_ASString_323(self,self,newSize);
-    if (newSize > v2) {
-        v4 = (int64_t *)(*(int64_t *)self + v2 * 8);
-        for (v5 = newSize - v2; v5 != 0; v5 = v5 + -1) {
+    if (newSize > size) {
+        v4 = (int64_t *)(*(int64_t *)self + size * 8);
+        for (v5 = newSize - size; v5 != 0; v5 = v5 + -1) {
             if (v4 != (int64_t *)0x0) {
                 v3 = *(int64_t *)(self + 0x18);
                 *v4 = v3;

@@ -339,7 +339,7 @@ uint8_t * Scaleform_GFx_ShapeBaseCharacterDef_CreateTreeShape(uint8_t *self,uint
 {
     uint8_t *v1;
     int64_t v2;
-    char v3;
+    char needsResolving;
     uint8_t *this_00;
     struct { uint8_t *v; } w_this_01;
     int64_t *v4;
@@ -354,8 +354,8 @@ uint8_t * Scaleform_GFx_ShapeBaseCharacterDef_CreateTreeShape(uint8_t *self,uint
         *(uint32_t *)(this_00 + 0x98) = 0;
     }
     w_this_01.v = Scaleform_Render_ContextImpl_Context_createEntryHelper(context,this_00);
-    v3 = ((::Scaleform::GFx::ShapeBaseCharacterDef *)self)->NeedsResolving();
-    if (v3 != '\0') {
+    needsResolving = ((::Scaleform::GFx::ShapeBaseCharacterDef *)self)->NeedsResolving();
+    if (needsResolving != '\0') {
         Scaleform_GFx_MovieDefImpl_BindTaskData_GetShapeMeshProvider (*(uint8_t **)(defImpl + 0x38), (uint8_t *)&w_home_8.v, *(uint8_t **)(self + 0x20));
         if (w_home_8.v == (uint8_t *)0x0) {
             v4 = (int64_t *)(*(uint64_t (**)(uint8_t *, int64_t *, int64_t))(*(int64_t *)self + 0x68))(self,&w_home_10.v,*(int64_t *)(defImpl + 0x38) + 0x30);

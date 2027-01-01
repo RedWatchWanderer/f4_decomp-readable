@@ -1494,11 +1494,11 @@ public:
 
 void Scaleform_Render_Renderer2DImpl_EntryDestroy(uint64_t self, uint64_t p)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(p + 0x18);
-    if (value1 == 0) {
+    const uint64_t oldRenderer = *reinterpret_cast<const uint64_t*>(p + 0x18);
+    if (oldRenderer == 0) {
         return;
     }
-    delete reinterpret_cast<DispatchInterface_1a*>(value1);
+    delete reinterpret_cast<DispatchInterface_1a*>(oldRenderer);
     *reinterpret_cast<uint64_t*>(p + 0x18) = 0;
     return;
 }
@@ -2165,8 +2165,8 @@ void Scaleform_Render_Renderer2DImpl_SetGlyphCacheParam(uint64_t self, uint64_t 
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }
-    const uint64_t value33 = *reinterpret_cast<const uint64_t*>(self + 0xdd8);
-    Scaleform_Render_GlyphCache_Initialize(value33, *reinterpret_cast<const uint64_t*>(self + 0x50), self + 0xd20);
+    const uint64_t glyphCache = *reinterpret_cast<const uint64_t*>(self + 0xdd8);
+    Scaleform_Render_GlyphCache_Initialize(glyphCache, *reinterpret_cast<const uint64_t*>(self + 0x50), self + 0xd20);
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_SetGlyphCacheParam
 

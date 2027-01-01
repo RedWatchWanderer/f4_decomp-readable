@@ -3499,10 +3499,10 @@ uint64_t Scaleform_ArrayData_Resize_UserDataState(uint64_t, uint64_t);
 
 uint64_t Scaleform_ArrayBase_Pop_UserDataState(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t size = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (value1 * 8) - 0x8);
-    Scaleform_ArrayData_Resize_UserDataState(self, (value1 - 1));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (size * 8) - 0x8);
+    Scaleform_ArrayData_Resize_UserDataState(self, (size - 1));
     return value3;
 }
 }   // namespace ns_Scaleform_ArrayBase_Pop_UserDataState
@@ -7173,9 +7173,9 @@ void Scaleform_RefCountImpl_Release(unsigned __int64);
 void Scaleform_Render_HAL_initMatrices(HAL* apThis)
 {
 	Local8 kLocal8;
-	MemoryHeap* v0 = Scaleform_Memory_pGlobalHeap;
+	MemoryHeap* globalHeap = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x41;
-	unsigned __int64 r0 = v0->AllocAutoHeap(apThis, 0x2c0, &kLocal8);
+	unsigned __int64 r0 = globalHeap->AllocAutoHeap(apThis, 0x2c0, &kLocal8);
 	unsigned __int64 v1;
 	if (r0)
 	{

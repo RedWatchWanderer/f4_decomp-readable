@@ -2483,11 +2483,11 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 hkpPointToPathConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPointToPathConstraintData(Object3* constraintIn)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result2 = result->m58->blockAlloc(0xd0);
+    void* memory = result->m58->blockAlloc(0xd0);
     hkpPointToPathConstraintData* value5;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        value5 = hkpPointToPathConstraintData_ctor(result2);
+        value5 = hkpPointToPathConstraintData_ctor(memory);
     }
     else
     {

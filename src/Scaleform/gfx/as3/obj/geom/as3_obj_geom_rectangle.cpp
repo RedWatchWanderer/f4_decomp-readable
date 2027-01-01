@@ -7195,9 +7195,9 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 uint64_t Scaleform_operator_add_String_GFx(uint64_t arg1, uint64_t l, layout::ASString* r)
 {
     uint64_t outputValue1;
-    const uint32_t value191 = r->pNode->Size;
+    const uint32_t nodeSize = r->pNode->Size;
     const uint64_t value231 = reinterpret_cast<uint64_t>(r->pNode->pData);
-    const uint64_t callResult311 = Scaleform_String_ctor_uint64(reinterpret_cast<uintptr_t>(&outputValue1), value231, value191);
+    const uint64_t callResult311 = Scaleform_String_ctor_uint64(reinterpret_cast<uintptr_t>(&outputValue1), value231, nodeSize);
     Scaleform_String_operator_add_SF_String(l, arg1, callResult311);
     const uint64_t value501 = outputValue1;
     const uint32_t atomicValue591 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value501 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
