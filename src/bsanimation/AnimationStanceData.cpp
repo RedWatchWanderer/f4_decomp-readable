@@ -1,4 +1,6 @@
 // Functions of bsanimation/AnimationStanceData in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <intrin.h>
@@ -368,16 +370,6 @@ unsigned int BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<Ani
 // @f4 0x1416ae730  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_AnimationStanceNodeLocationData_NiPoint3 {
 // src: PC_PDB_2019 0x1416ae730
-
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& aSrc) : x(aSrc.x), y(aSrc.y), z(aSrc.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 template <class T>
 class AnimationStanceNodeLocationData

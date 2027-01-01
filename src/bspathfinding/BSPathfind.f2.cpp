@@ -955,9 +955,6 @@ int EdgeSortFunction(const void* apEdge1, const void* apEdge2)
 
 // @f4 0x14249a060  bspathfinding/BSPathfind.cpp:325
 namespace ns_FindClosestOpenEdgeFunctor_operator_call {
-struct NiPoint3 {
-    float x, y, z;
-};
 
 struct Functor {
     void* vptr;

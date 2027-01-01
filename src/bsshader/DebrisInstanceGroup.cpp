@@ -27,6 +27,9 @@
 #include "types/BSRenderPass.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace NVFlex { class DebrisInstanceNode; }
+
 // @f4 0x1428352a0  bsshader/DebrisInstanceGroup.cpp:86
 namespace ns_NVFlex_DebrisInstanceGroup_dtor {
 struct DebrisInstanceGroup;
@@ -909,11 +912,13 @@ struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase
 {
     Item** items() const { return static_cast<Item**>(data); }
 
-    int32_t Find_NiPointer_NVFlex_DebrisInstanceNode_ArrayEqualFunctor(Item* const& item, uint32_t start) const;
+    int32_t Find_NiPointer_NVFlex_DebrisInstanceNode_ArrayEqualFunctor(Item* const& item, uint32_t start,
+    const ArrayEqualFunctor<NiPointer<NVFlex::DebrisInstanceNode>,NVFlex::DebrisInstanceNode*>& arFunctor) const;
 };
 
 // Returns the index of the first occurrence of item at or after start, or -1.
-int32_t ItemArray::Find_NiPointer_NVFlex_DebrisInstanceNode_ArrayEqualFunctor(Item* const& arValue, uint32_t aiStartIndex) const
+int32_t ItemArray::Find_NiPointer_NVFlex_DebrisInstanceNode_ArrayEqualFunctor(Item* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<NiPointer<NVFlex::DebrisInstanceNode>,NVFlex::DebrisInstanceNode*>& arFunctor) const
 {
     int32_t found = -1;
     for (uint32_t i = aiStartIndex; i < size && found == -1; ++i)
@@ -4521,7 +4526,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_0130c5f5(void*, void* _Ptr)
+void std_allocator_deallocate_lambda_0130c5f5(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4540,7 +4545,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_0f372fe2(void*, void* _Ptr)
+void std_allocator_deallocate_lambda_0f372fe2(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4559,7 +4564,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_2e935399(void*, void* _Ptr)
+void std_allocator_deallocate_lambda_2e935399(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4578,7 +4583,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_2f6d6b02(void*, void* _Ptr)
+void std_allocator_deallocate_lambda_2f6d6b02(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4597,7 +4602,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_8e243b3f(void*, void* _Ptr)
+void std_allocator_deallocate_lambda_8e243b3f(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4616,7 +4621,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_caa16e10(void*, void* _Ptr)
+void std_allocator_deallocate_lambda_caa16e10(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4635,7 +4640,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_cc5f5a55(void*, void* _Ptr)
+void std_allocator_deallocate_lambda_cc5f5a55(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4654,7 +4659,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_fc0b1edd(void*, void* _Ptr)
+void std_allocator_deallocate_lambda_fc0b1edd(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

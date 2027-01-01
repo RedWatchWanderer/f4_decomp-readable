@@ -26,6 +26,8 @@
 #include "enums/bnet_Country.h"
 #include "enums/bnet_Product_BILoggingPlatform.h"
 
+namespace BSPlatform { class BSCreation; }
+
 // @f4 0x142572260  bsplatform/BSBethesdaPlatform.cpp:159
 namespace ns_BSPlatform_BSBethesdaPlatform_Initialize {
 // ---- globals of the unit -------------------------------------------------
@@ -511,7 +513,7 @@ extern int BSPlatform_BSBNetAccountManager_Login(void* object);
 class BSBethesdaPlatform
 {
 public:
-    int BSPlatform_BSBethesdaPlatform_Login();
+    int BSPlatform_BSBethesdaPlatform_Login(const char* apUsername, const char* apPassword);
 
     uint8_t unknown000[0x9];
     uint8_t bEnablePlatform;
@@ -519,7 +521,7 @@ public:
     void* unknown0a0;
 };
 
-int BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_Login()
+int BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_Login(const char* apUsername, const char* apPassword)
 {
     if (bEnablePlatform != 0) {
         if (unknown0a0 != NULL)
@@ -2718,7 +2720,8 @@ int32_t BSPlatform_BSCreationClubManager_GetCreationsListFromVccsEntitlements(BS
 // Reasoned: state: 5 when inactive (0x09), else from the part (0xb0), 6 without one.
 struct BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements_Object
 {
-    int32_t BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements() const;
+    int32_t BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements(const BSTArray<unsigned int,BSTArrayHeapAllocator>& arEntitlementIdList,
+    BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator>& arCreationsOut) const;
 
     uint8_t        unk00[9];
     bool           active; // 0x09
@@ -2726,7 +2729,8 @@ struct BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements_Object
     BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements_Part*   part;   // 0xb0
 };
 
-int32_t BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements_Object::BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements() const
+int32_t BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements_Object::BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements(
+    const BSTArray<unsigned int,BSTArrayHeapAllocator>& arEntitlementIdList, BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator>& arCreationsOut) const
 {
     if (active)
     {

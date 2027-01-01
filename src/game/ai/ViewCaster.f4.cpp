@@ -1,4 +1,6 @@
 // Functions of game/ai/ViewCaster in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -145,10 +147,6 @@ void LocalFn(ViewCasterBase* self, GrabObjectData* arOutData) {
 
 // @f4 0x1409de0b0  game/ai/ViewCaster.cpp:152
 namespace ns_ViewCasterBase_SetViewCasterData {
-class NiPoint3 { public: float x,y,z;
- NiPoint3(const NiPoint3& v):x(v.x),y(v.y),z(v.z) {}
- NiPoint3& operator=(const NiPoint3& v) { x=v.x; y=v.y; z=v.z; return *this; }
-};
 template<class T> class BSTOptional {
 public:
  union { unsigned char AlignedBuffer[sizeof(T)]; float alignment; };

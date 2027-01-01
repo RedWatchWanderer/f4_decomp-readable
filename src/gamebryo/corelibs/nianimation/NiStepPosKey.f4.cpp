@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiStepPosKey in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "NiPoint3.h"
@@ -143,19 +144,6 @@ inline void NiMemcpy(void* pvDest, size_t uiDestSize, const void* pvSrc, size_t 
     memcpy_s(pvDest, uiDestSize, pvSrc, uiCount);
 }
 
-// src: PC_PDB_2019
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019
 class NiAnimationKey {

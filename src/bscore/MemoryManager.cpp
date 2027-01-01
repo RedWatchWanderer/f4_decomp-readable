@@ -16,6 +16,10 @@
 #include "types/MemoryStats.h"
 #include "layout/MemoryManager_AutoScrapBuffer.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0> class BSTEventSink;
+namespace MemoryManagement { struct PMPEvent; }
+
 // @f4 0x141b0de20  bscore/MemoryManager.cpp:99
 namespace ns_MemoryManagement_RegisterSink {
 struct Object;
@@ -1381,7 +1385,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_MemoryManagement_PMPEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_MemoryManagement_PMPEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<MemoryManagement::PMPEvent>*,BSTEventSink<MemoryManagement::PMPEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

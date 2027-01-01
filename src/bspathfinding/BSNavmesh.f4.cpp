@@ -1,4 +1,6 @@
 // Functions of bspathfinding/BSNavmesh in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -611,11 +613,6 @@ void BSNavmesh::AddDoorPortal(BSNavmeshTriangleDoorPortal& aDoorPortal)
 
 // @f4 0x1424ad680  bspathfinding/BSNavmesh.cpp:716
 namespace ns_BSNavmesh_GetOrCreateVertexAt {
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    float x, y, z;
-};
 
 struct BSNavmeshVertex {
     explicit BSNavmeshVertex(const NiPoint3& point) : position(point) {}

@@ -1,4 +1,8 @@
 // Functions of game/ai/combat/ConeProjectile in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_ConeProjectile
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
@@ -12,6 +16,7 @@
 #include "shared/TESMagicTargetForm.h"
 #include "types/NiNode.h"
 #include "enums/BGSBodyPartDefs.h"
+#include "NiPoint3.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_ConeProjectile[16 * 4]; }
 
 // @f4 0x140fa80f0  game/ai/combat/ConeProjectile.cpp:325
@@ -123,38 +128,6 @@ public:
 extern float fHk2BSScaleSC_ConeProjectile;
 extern float DEG_TO_RAD_ConeProjectile;
 extern float fBS2HkScaleSC_ConeProjectile;
-
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3 &operator=(const NiPoint3 &p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-    float &operator[](int i) { return (&x)[i]; }
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    __forceinline NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
-    __forceinline NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-    __forceinline float Dot(const NiPoint3 &p) const { return x * p.x + y * p.y + z * p.z; }
-    __forceinline float Unitize() {
-        float fLength = sqrtf(x * x + y * y + z * z);
-        if (fLength > 1e-6f) {
-            float fInv = 1.0f / fLength;
-            x *= fInv;
-            y *= fInv;
-            z *= fInv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return fLength;
-    }
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:

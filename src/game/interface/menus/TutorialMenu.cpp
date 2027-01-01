@@ -11,6 +11,10 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
+class UIMessage;
+
+class BGSLoadGameBuffer;
+
 // @f4 0x1412b5260  game/interface/menus/TutorialMenu.cpp:35
 namespace ns_TutorialMenu_ctor {
 struct UI;
@@ -49,7 +53,7 @@ void GameMenuBase_ctor(TutorialMenu* menu);
 bool BSScaleformManager_LoadMovie(UI* ui, TutorialMenu* menu, MovieView** movie, const char* movieName,
                   const char* rootName, uint32_t scaleMode, float backgroundAlpha);
 
-TutorialMenu* TutorialMenu_ctor(TutorialMenu* menu)
+TutorialMenu* TutorialMenu_ctor(TutorialMenu* menu, const UIMessage&)
 {
     GameMenuBase_ctor(menu);
     menu->vtable = TutorialMenu_vftable_SWFToCodeFunctionHandler;
@@ -162,7 +166,7 @@ extern "C" {
     extern uint32_t TutorialMenu_TutorialsShownA_iSize;
 }
 
-void TutorialMenu_Revert()
+void TutorialMenu_Revert(BGSLoadGameBuffer*)
 {
     if (TutorialMenu_TutorialsShownA.data != nullptr)
     {

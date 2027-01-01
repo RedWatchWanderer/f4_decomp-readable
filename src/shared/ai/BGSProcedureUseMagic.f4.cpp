@@ -68,11 +68,11 @@ public:
     void InterruptCast(bool force);
     virtual void E000(); virtual void E001(); virtual void E002(); virtual void E003(); virtual void E004(); virtual void E005(); virtual void E006(); virtual void E007(); virtual void E008(); virtual void E009(); virtual void E010(); virtual void E011();
     virtual void E012(); virtual void E013(); virtual void E014(); virtual void E015(); virtual void E016(); virtual void E017(); virtual void E018(); virtual void E019();
-    virtual void Refresh();
+    virtual void SetSkipCheckCast();
     virtual void E021();
-    virtual int GetSlot();
+    virtual int GetCastingSource();
     virtual void E023();
-    virtual void SetDrawn(bool drawn);
+    virtual void SetDualCasting(bool drawn);
     uint8_t unk08[0x20];
     MagicItem* pCurrentSpell;
     int32_t eState;
@@ -755,8 +755,8 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                     else
                         pCaster = ractor->GetMagicCaster(pSlot);
                 }
-                pExecState->slot = pCaster->GetSlot();
-                pCaster->SetDrawn(bDualCast);
+                pExecState->slot = pCaster->GetCastingSource();
+                pCaster->SetDualCasting(bDualCast);
                 if (bDualCast) {
                     MagicItem* current = pExecState->item;
                     bEquipped = current == pproc->GetEquippedItem(pLeftSlot).pObject;
@@ -858,7 +858,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                     if (bDualCast) {
                         bresult = Actor_DualCastSpell(ractor, spTargetRef);
                     } else {
-                        pCaster->Refresh();
+                        pCaster->SetSkipCheckCast();
                         bresult = pCaster->CastSpell(pExecState->item, spTargetRef, false);
                     }
                     if (bresult) {
@@ -877,7 +877,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 int state = pCaster->eState;
                 if (state == 6 || (uint32_t)(state - 1) <= 3) {
                     pExecState->timer = pExecState->timer - arContext.rParams.delta;
-                    pCaster->Refresh();
+                    pCaster->SetSkipCheckCast();
                     if (pExecState->state == 3 && pExecState->timer <= 0.0f) {
                         if (pExecState->item->GetFireMode() == 2) {
                             --pExecState->shots;

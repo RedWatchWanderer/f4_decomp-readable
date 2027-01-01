@@ -71,6 +71,8 @@
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14037d400  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSLocation_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -7340,7 +7342,7 @@ void BSTScatterTableBase_KillTable_BSTArray_BSTTuple_BSContainer(BSTScatterTable
 
 struct ValueArray
 {
-    bool RemoveFirstEqual_uint_ArrayEqualFunctor(const uint32_t& value);
+    bool RemoveFirstEqual_uint_ArrayEqualFunctor(const uint32_t& value, const ArrayEqualFunctor<unsigned int,unsigned int>& arFunctor);
 
     uint32_t Find(const uint32_t& value) const
     {
@@ -7375,7 +7377,7 @@ struct ValueArray
     BSTArrayBase base;
 };
 
-bool ValueArray::RemoveFirstEqual_uint_ArrayEqualFunctor(const uint32_t& value)
+bool ValueArray::RemoveFirstEqual_uint_ArrayEqualFunctor(const uint32_t& value, const ArrayEqualFunctor<unsigned int,unsigned int>& arFunctor)
 {
     uint32_t index = Find(value);
     if (index != 0xFFFFFFFF)

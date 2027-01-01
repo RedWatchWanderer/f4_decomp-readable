@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESLand in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "NiPoint2.h"
@@ -75,6 +76,8 @@
 #include "types/INTERIOR_DATA.h"
 #include "types/NavMeshArray.h"
 #include "layout/TESObjectLAND.h"
+
+template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x14039c3b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLand_lambda_3917b636_operator_call {
@@ -789,7 +792,7 @@ struct TESObjectLAND
 {
     char pad000[0x28];
     unsigned int Data;  // 0x28
-    void AssignTexture(void* aCoord);
+    void AssignTexture(void* aCoord, TESLandTexture* apTexture);
 };
 
 // The record buffer.  src: reasoned name
@@ -800,7 +803,7 @@ struct Record
 
 // Reads the record and marks the object as updated.
 // src: reasoned name
-void TESObjectLAND::AssignTexture(void* aCoord)
+void TESObjectLAND::AssignTexture(void* aCoord, TESLandTexture* apTexture)
 {
     Record coordData;
     if (TESObjectLAND_GetCoordData(this, &coordData, aCoord, 8))
@@ -1935,17 +1938,6 @@ void TESObjectLAND::UpdateCullState()
 
 // @f4 0x1403a28e0  shared/tesforms/world/TESLand.cpp:4480
 namespace ns_TESObjectLAND_GetCoordData_int {
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 struct COORD_DATA {
     float Cellpoint_x, Cellpoint_y;
@@ -4121,7 +4113,8 @@ uint32_t BSScrapArrayOfPointers::AddUnique(void* const& arValue)
 }   // namespace ns_AddUnique_TESGrass_BSScrapArrayAllocator
 
 // @f4 0x1403a9900  bscore/bstarrayalg.h:197
-int32_t Find_BGSTextureSet_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_BGSTextureSet_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<BGSTextureSet*,BGSTextureSet*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -4160,7 +4153,7 @@ int Find_BGSTextureSet_BSScrapArrayAllocator_BGSTextureSet(BSTArray_BGSTextureSe
 }   // namespace ns_Find_BGSTextureSet_BSScrapArrayAllocator_BGSTextureSet
 
 // @f4 0x1403a99a0  bscore/bstarrayalg.h:197
-int32_t Find_TESGrass(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_TESGrass(const void* self, const uint64_t* val, uint32_t startIdx, const ArrayEqualFunctor<TESGrass*,TESGrass*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;

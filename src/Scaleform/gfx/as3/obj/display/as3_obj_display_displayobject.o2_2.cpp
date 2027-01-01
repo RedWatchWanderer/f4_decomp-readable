@@ -7563,7 +7563,7 @@ struct Stage
 {
     uint8_t pad0[0x28];
     Object2* m28; // +0x28
-    void* invalidate();
+    void* invalidate(const Scaleform::GFx::AS3::Value& result);
 };
 
 struct Object2
@@ -7585,7 +7585,7 @@ struct Object4
 };
 
 
-void* Stage::invalidate()
+void* Stage::invalidate(const Scaleform::GFx::AS3::Value& result)
 {
     void* value = m28->m80->m2d0;
     m28->m80->m2d0->m460 = 1;

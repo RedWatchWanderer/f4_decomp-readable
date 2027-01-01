@@ -347,7 +347,7 @@ __int64 MemoryManager_Allocate(__int64, int, int, int);
 void MemoryManager_Deallocate(__int64, __int64, int);
 void MemoryManager_UpdateInitState(__int64, __int64);
 
-__int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self)
+__int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self, Actor* apCaster)
 {
     __int64 v1009;
     __int64 v1010;

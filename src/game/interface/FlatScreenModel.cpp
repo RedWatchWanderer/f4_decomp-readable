@@ -13,6 +13,9 @@
 #include "enums/Interface3D.h"
 #include "enums/BSEventNotifyControl.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct UIAdvanceMenusFunctionCompleteEvent;
+
 // @f4 0x140a01e60  game/interface/FlatScreenModel.cpp:66
 namespace ns_FlatScreenModel_dtor {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
@@ -238,7 +241,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_UIAdvanceMenusFunctionCompleteEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_UIAdvanceMenusFunctionCompleteEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>*,BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -319,7 +323,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_UIAdvanceMenusFunctionCompleteEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_UIAdvanceMenusFunctionCompleteEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>*,BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {

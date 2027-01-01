@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatUtilities in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -1317,13 +1318,6 @@ struct TESObjectREFR
 };
 
 struct StackObj60
-{
-    float x;
-    float y;
-    float z;
-};
-
-struct NiPoint3
 {
     float x;
     float y;
@@ -3464,167 +3458,6 @@ namespace CombatMathUtilities
     float CalculateDistanceSquared(const Box& arBox, const NiPoint3& arPoint);
 }
 
-// src: PDB 1.10.155 (the destructor in slot 0, GetBoundMin in slot 147 and GetBoundMax in slot 148, GetOrientation, members data and pParentCell; the size, 0x110)
-class TESObjectREFR
-{
-public:
-    virtual ~TESObjectREFR();
-    virtual void unknownVirtual008();
-    virtual void unknownVirtual010();
-    virtual void unknownVirtual018();
-    virtual void unknownVirtual020();
-    virtual void unknownVirtual028();
-    virtual void unknownVirtual030();
-    virtual void unknownVirtual038();
-    virtual void unknownVirtual040();
-    virtual void unknownVirtual048();
-    virtual void unknownVirtual050();
-    virtual void unknownVirtual058();
-    virtual void unknownVirtual060();
-    virtual void unknownVirtual068();
-    virtual void unknownVirtual070();
-    virtual void unknownVirtual078();
-    virtual void unknownVirtual080();
-    virtual void unknownVirtual088();
-    virtual void unknownVirtual090();
-    virtual void unknownVirtual098();
-    virtual void unknownVirtual0a0();
-    virtual void unknownVirtual0a8();
-    virtual void unknownVirtual0b0();
-    virtual void unknownVirtual0b8();
-    virtual void unknownVirtual0c0();
-    virtual void unknownVirtual0c8();
-    virtual void unknownVirtual0d0();
-    virtual void unknownVirtual0d8();
-    virtual void unknownVirtual0e0();
-    virtual void unknownVirtual0e8();
-    virtual void unknownVirtual0f0();
-    virtual void unknownVirtual0f8();
-    virtual void unknownVirtual100();
-    virtual void unknownVirtual108();
-    virtual void unknownVirtual110();
-    virtual void unknownVirtual118();
-    virtual void unknownVirtual120();
-    virtual void unknownVirtual128();
-    virtual void unknownVirtual130();
-    virtual void unknownVirtual138();
-    virtual void unknownVirtual140();
-    virtual void unknownVirtual148();
-    virtual void unknownVirtual150();
-    virtual void unknownVirtual158();
-    virtual void unknownVirtual160();
-    virtual void unknownVirtual168();
-    virtual void unknownVirtual170();
-    virtual void unknownVirtual178();
-    virtual void unknownVirtual180();
-    virtual void unknownVirtual188();
-    virtual void unknownVirtual190();
-    virtual void unknownVirtual198();
-    virtual void unknownVirtual1a0();
-    virtual void unknownVirtual1a8();
-    virtual void unknownVirtual1b0();
-    virtual void unknownVirtual1b8();
-    virtual void unknownVirtual1c0();
-    virtual void unknownVirtual1c8();
-    virtual void unknownVirtual1d0();
-    virtual void unknownVirtual1d8();
-    virtual void unknownVirtual1e0();
-    virtual void unknownVirtual1e8();
-    virtual void unknownVirtual1f0();
-    virtual void unknownVirtual1f8();
-    virtual void unknownVirtual200();
-    virtual void unknownVirtual208();
-    virtual void unknownVirtual210();
-    virtual void unknownVirtual218();
-    virtual void unknownVirtual220();
-    virtual void unknownVirtual228();
-    virtual void unknownVirtual230();
-    virtual void unknownVirtual238();
-    virtual void unknownVirtual240();
-    virtual void unknownVirtual248();
-    virtual void unknownVirtual250();
-    virtual void unknownVirtual258();
-    virtual void unknownVirtual260();
-    virtual void unknownVirtual268();
-    virtual void unknownVirtual270();
-    virtual void unknownVirtual278();
-    virtual void unknownVirtual280();
-    virtual void unknownVirtual288();
-    virtual void unknownVirtual290();
-    virtual void unknownVirtual298();
-    virtual void unknownVirtual2a0();
-    virtual void unknownVirtual2a8();
-    virtual void unknownVirtual2b0();
-    virtual void unknownVirtual2b8();
-    virtual void unknownVirtual2c0();
-    virtual void unknownVirtual2c8();
-    virtual void unknownVirtual2d0();
-    virtual void unknownVirtual2d8();
-    virtual void unknownVirtual2e0();
-    virtual void unknownVirtual2e8();
-    virtual void unknownVirtual2f0();
-    virtual void unknownVirtual2f8();
-    virtual void unknownVirtual300();
-    virtual void unknownVirtual308();
-    virtual void unknownVirtual310();
-    virtual void unknownVirtual318();
-    virtual void unknownVirtual320();
-    virtual void unknownVirtual328();
-    virtual void unknownVirtual330();
-    virtual void unknownVirtual338();
-    virtual void unknownVirtual340();
-    virtual void unknownVirtual348();
-    virtual void unknownVirtual350();
-    virtual void unknownVirtual358();
-    virtual void unknownVirtual360();
-    virtual void unknownVirtual368();
-    virtual void unknownVirtual370();
-    virtual void unknownVirtual378();
-    virtual void unknownVirtual380();
-    virtual void unknownVirtual388();
-    virtual void unknownVirtual390();
-    virtual void unknownVirtual398();
-    virtual void unknownVirtual3a0();
-    virtual void unknownVirtual3a8();
-    virtual void unknownVirtual3b0();
-    virtual void unknownVirtual3b8();
-    virtual void unknownVirtual3c0();
-    virtual void unknownVirtual3c8();
-    virtual void unknownVirtual3d0();
-    virtual void unknownVirtual3d8();
-    virtual void unknownVirtual3e0();
-    virtual void unknownVirtual3e8();
-    virtual void unknownVirtual3f0();
-    virtual void unknownVirtual3f8();
-    virtual void unknownVirtual400();
-    virtual void unknownVirtual408();
-    virtual void unknownVirtual410();
-    virtual void unknownVirtual418();
-    virtual void unknownVirtual420();
-    virtual void unknownVirtual428();
-    virtual void unknownVirtual430();
-    virtual void unknownVirtual438();
-    virtual void unknownVirtual440();
-    virtual void unknownVirtual448();
-    virtual void unknownVirtual450();
-    virtual void unknownVirtual458();
-    virtual void unknownVirtual460();
-    virtual void unknownVirtual468();
-    virtual void unknownVirtual470();
-    virtual void unknownVirtual478();
-    virtual void unknownVirtual480();
-    virtual void unknownVirtual488();
-    virtual void unknownVirtual490();
-    virtual NiPoint3 GetBoundMin() const;
-    virtual NiPoint3 GetBoundMax() const;
-
-    NiMatrix3& GetOrientation(NiMatrix3& arOrientation) const;
-
-    uint8_t unknown008[0xb0];
-    TESObjectCELL* pParentCell;  // b8
-    OBJ_REFR data;               // c0
-    uint8_t unknown0f0[0x20];
-};
 
 // src: PC_PDB_2019 0x1410b7100 (the function); src: PDB 1.10.155 (class CombatUtilities, the static member fWorldGravity)
 class CombatUtilities
@@ -4243,145 +4076,6 @@ struct OBJ_REFR
 {
     NiPoint3A Angle;                    // +00 guess
     NiPoint3A Location;                 // +10 guess
-};
-
-class TESObjectREFR : public TESForm,
-                      public BSHandleRefObject,
-                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-                      public BSTEventSink<BSAnimationGraphEvent>,
-                      public BSTEventSink<BGSInventoryListEvent::Event>,
-                      public IAnimationGraphManagerHolder,
-                      public IKeywordFormBase,
-                      public ActorValueOwner,
-                      public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
-{
-public:
-    struct RemoveItemData;
-
-    virtual void Predestroy();
-    virtual void UnknownVirtual258();
-    virtual BGSLocation* GetEditorLocation() const;
-    virtual bool GetEditorLocation(NiPoint3& position, NiPoint3& rotation, TESForm*& location, TESForm* defaultLocation);
-    virtual void UnknownVirtual270();
-    virtual void UnknownVirtual278();
-    virtual void Update3DPosition(bool warp);
-    virtual void UpdateSoundCallBack(bool endSound);
-    virtual void UnknownVirtual290();
-    virtual void UnknownVirtual298();
-    virtual void UnknownVirtual2A0();
-    virtual void UnknownVirtual2A8();
-    virtual void UnknownVirtual2B0();
-    virtual void UnknownVirtual2B8();
-    virtual void UnknownVirtual2C0();
-    virtual void UnknownVirtual2C8();
-    virtual void UnknownVirtual2D0();
-    virtual void UnknownVirtual2D8();
-    virtual void UnknownVirtual2E0();
-    virtual void UnknownVirtual2E8();
-    virtual bool UpdateInDialogue(DialogueResponse* response, bool unused);
-    virtual void UnknownVirtual2F8();
-    virtual void UnknownVirtual300();
-    virtual void StopCurrentDialogue(bool force);
-    virtual void FadeCurrentDialogue();
-    virtual void UnknownVirtual318();
-    virtual void UnknownVirtual320();
-    virtual void SetActorCause(ActorCause* cause);
-    virtual void UnknownVirtual330();
-    virtual void UnknownVirtual338();
-    virtual float GetActorHeightOrRefBound() const;
-    virtual void UnknownVirtual348();
-    virtual void UnknownVirtual350();
-    virtual void SetStartingPosition(const NiPoint3& position);
-    virtual void UpdateRefLight(float delta);
-    virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RemoveItem(RemoveItemData& data);
-    virtual void UnknownVirtual370();
-    virtual void UnknownVirtual378();
-    virtual void UnknownVirtual380();
-    virtual void UnknownVirtual388();
-    virtual void UnknownVirtual390();
-    virtual void UnknownVirtual398();
-    virtual void UnknownVirtual3A0();
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject(const BGSObjectInstance& object, const BGSEquipSlot* slot);
-    virtual void UnknownVirtual3B8();
-    virtual void UnknownVirtual3C0();
-    virtual void UnknownVirtual3C8();
-    virtual void AddObjecttoContainer(TESBoundObject* object, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> extra, int count, TESObjectREFR* oldContainer, ITEM_REMOVE_REASON reason);
-    virtual NiPoint3 GetLookingAtLocation() const;
-    virtual MagicCaster* GetMagicCaster(MagicSystem::CastingSource source);
-    virtual MagicTarget* GetMagicTarget();
-    virtual void UnknownVirtual3F0();
-    virtual void UnknownVirtual3F8();
-    virtual void UnknownVirtual400();
-    virtual void UnknownVirtual408();
-    virtual void UnknownVirtual410();
-    virtual void UnknownVirtual418();
-    virtual bool DetachHavok(NiAVObject* object3D);
-    virtual void InitHavok();
-    virtual NiAVObject* Load3D(bool backgroundLoading);
-    virtual void Release3DRelatedData();
-    virtual void Set3D(NiAVObject* object3D, bool queue3DTasks);
-    virtual void UnknownVirtual448();
-    virtual void UnknownVirtual450();
-    virtual NiAVObject* Get3D(bool firstPerson) const;
-    virtual NiAVObject* Get3D() const;
-    virtual void UnknownVirtual468();
-    virtual void UnknownVirtual470();
-    virtual void UnknownVirtual478();
-    virtual TESModel* GetTESModel() const;
-    virtual void UnknownVirtual488();
-    virtual void GetPhysicsTransform(NiTransform& transform) const;
-    virtual NiPoint3 GetBoundMin() const;
-    virtual NiPoint3 GetBoundMax() const;
-    virtual void UnknownVirtual4A8();
-    virtual void UnknownVirtual4B0();
-    virtual bool GetBehaviorRootData(bool firstPerson, BSScrapArray<BGSBehaviorRootData>& data) const;
-    virtual void UnknownVirtual4C0();
-protected:
-    virtual bool InitNonNPCAnimation(NiNode& node);
-    virtual bool CheckAndFixSkinAndBoneOrder(NiNode& node);
-public:
-    virtual void UnknownVirtual4D8();
-    virtual void UnknownVirtual4E0();
-    virtual void UnknownVirtual4E8();
-    virtual void UnknownVirtual4F0();
-    virtual void UpdateAnimation(float delta);
-    virtual void UnknownVirtual500();
-    virtual void UnknownVirtual508();
-    virtual void UnknownVirtual510();
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetCurrentBiped() const;
-    virtual void UnknownVirtual520();
-    virtual void AttachWeapon(const BGSObjectInstanceT<TESObjectWEAP>& weapon, BGSEquipIndex index);
-    virtual void UnknownVirtual530();
-    virtual void CreateInventoryList(const TESContainer* container);
-    virtual void UnknownVirtual540();
-    virtual void UnknownVirtual548();
-    virtual void SetObjectReference(TESBoundObject* object);
-    virtual void UnknownVirtual558();
-    virtual void GetLinearVelocity(NiPoint3& velocity) const;
-    virtual void ApplyMovementDelta(float delta, const NiPoint3A& translation, const NiPoint3& rotation);
-    virtual void UnknownVirtual570();
-    virtual void UnknownVirtual578();
-    virtual void Disable();
-    virtual void ResetInventory(bool leveledOnly);
-    virtual NiAVObject* GetCurrent3D() const;
-    virtual void UnknownVirtual598();
-    virtual void UnknownVirtual5A0();
-    virtual void UnknownVirtual5A8();
-    virtual void UnknownVirtual5B0();
-    virtual void UnknownVirtual5B8();
-    virtual void UnknownVirtual5C0();
-    virtual void UnknownVirtual5C8();
-    virtual void UnknownVirtual5D0();
-    virtual void UnknownVirtual5D8();
-    virtual void UnknownVirtual5E0();
-    virtual void SaveGameTest();
-    virtual void UnknownVirtual5F0();
-    virtual void SetParentCell(TESObjectCELL* cell);
-    virtual bool IsDead(bool notEssential) const;
-
-    TESObjectCELL* pParentCell;
-    OBJ_REFR data;
 };
 
 extern const DirectX::XMVECTORI32 DirectX_g_XMInfinity; // DirectX::g_XMInfinity
@@ -6788,42 +6482,6 @@ template unsigned int AddUnique<BSFastNavmeshEdgeHandle, Functor, BSScrapArrayAl
 
 // @f4 0x1410bb800  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_CheckNavmeshLineOfSightFilter {
-// A point or vector in game space.  src: modding community (Buffout 4 PDB)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
 struct BSNavmeshTriangle {
@@ -7007,42 +6665,6 @@ template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, CombatNa
 
 // @f4 0x1410bbc60  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_CheckPathingLineOfSightFilter {
-// A point or vector in game space.  src: modding community (Buffout 4 PDB)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
 struct BSNavmeshTriangle {
@@ -7226,42 +6848,6 @@ template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, CombatNa
 
 // @f4 0x1410bc0c0  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_CheckStraightPathLineOfSightFilter {
-// A point or vector in game space.  src: modding community (Buffout 4 PDB)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
 struct BSNavmeshTriangle {
@@ -7485,14 +7071,6 @@ FloatResult CombatUtilities_CheckDistance_Actor_TESObjectREFR(void* const* arArg
 
 // @f4 0x1410bc660  game/ai/combat/CombatUtilities.cpp:1894
 namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_BSFastNavmeshEdgeLocation {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt) { x = kPt.x; y = kPt.y; z = kPt.z; return *this; }
-};
 
 struct BSNavmeshTriangle {
     uint64_t unk00, unk08;
@@ -7601,14 +7179,6 @@ namespace CombatNavmeshUtilities {
 
 // @f4 0x1410bc810  game/ai/combat/CombatUtilities.cpp:1894
 namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_BSFastNavmeshEdgeLocation {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt) { x = kPt.x; y = kPt.y; z = kPt.z; return *this; }
-};
 
 struct BSNavmeshTriangle {
     uint64_t unk00, unk08;
@@ -7759,14 +7329,6 @@ bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSight
 
 // @f4 0x1410bc9c0  game/ai/combat/CombatUtilities.cpp:1894
 namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_BSFastNavmeshEdgeLocation {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt) { x = kPt.x; y = kPt.y; z = kPt.z; return *this; }
-};
 
 struct BSNavmeshTriangle {
     uint64_t unk00, unk08;
@@ -9517,15 +9079,6 @@ HalfSpace::HalfSpace(const NiPoint3& arPoint, float afAngle) {
 
 // @f4 0x1410be450  game/ai/combat/CombatMathUtilities.h:83
 namespace ns_CombatMathUtilities_Plane_ctor_float {
-// src: Gamebryo (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x, y, z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 

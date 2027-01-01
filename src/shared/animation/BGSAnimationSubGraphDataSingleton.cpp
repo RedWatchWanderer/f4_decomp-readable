@@ -2162,7 +2162,8 @@ struct BSTArray_BGSKeyword_ptr_BSTSmallArrayHeapAllocator_8
 
 const FixedString& BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_operator_index(const BSTArray_BGSKeyword_ptr_BSTSmallArrayHeapAllocator_8* array, uint32_t index);
 
-bool CompareArraysIgnoreOrder_BGSKeyword_ArrayEqualFunctor(const BSTArray_BGSKeyword_ptr_BSTSmallArrayHeapAllocator_8* arArray, const BSTArray_BGSKeyword_ptr_BSTSmallArrayHeapAllocator_8* arOtherArray)
+bool CompareArraysIgnoreOrder_BGSKeyword_ArrayEqualFunctor(const BSTArray_BGSKeyword_ptr_BSTSmallArrayHeapAllocator_8* arArray, const BSTArray_BGSKeyword_ptr_BSTSmallArrayHeapAllocator_8* arOtherArray,
+    const ArrayEqualFunctor<BGSKeyword const*,BGSKeyword const*>& arFunctor)
 {
     const uint32_t actualCount = arOtherArray->iSize;
     const uint32_t expectedCount = arArray->iSize;
@@ -2203,7 +2204,8 @@ struct PackedList
     uint32_t count;     // 0x10
 };
 
-bool CompareArraysIgnoreOrder_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator(ElementList* left, PackedList* right)
+bool CompareArraysIgnoreOrder_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator(ElementList* left, PackedList* right,
+    const ArrayEqualFunctor<BGSKeyword const*,BGSKeyword const*>& arFunctor)
 {
     uint32_t rightCount = right->count;
     uint32_t leftCount = left->count;
@@ -2491,7 +2493,8 @@ struct BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8
     uint32_t iSize;
 };
 
-int Find_BSTSmallArrayHeapAllocator_8(BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8* arArray, SearchValue* arValue, uint32_t aiStartIndex)
+int Find_BSTSmallArrayHeapAllocator_8(BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8* arArray, SearchValue* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<unsigned int,unsigned int>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -2553,7 +2556,8 @@ struct BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator
     uint32_t iSize;
 };
 
-int Find_BGSAnimationSubGraphDataSingleton(BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator* arArray, SearchValue* arValue, uint32_t aiStartIndex)
+int Find_BGSAnimationSubGraphDataSingleton(BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator* arArray, SearchValue* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSKeyword const*,BGSKeyword const*>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int found = -1;

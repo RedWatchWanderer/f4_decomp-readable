@@ -47,6 +47,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1412965f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LoadingMenu_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -1566,7 +1568,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESLoadScreen(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_TESLoadScreen(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<TESLoadScreen*,TESLoadScreen*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1670,7 +1673,7 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_TESLoadScreen(PointerArray* arArray, void** arValue)
+bool RemoveFirstEqual_TESLoadScreen(PointerArray* arArray, void** arValue, const ArrayEqualFunctor<TESLoadScreen*,TESLoadScreen*>& arFunctor)
 {
     uint32_t index = 0xFFFFFFFF;
     for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {

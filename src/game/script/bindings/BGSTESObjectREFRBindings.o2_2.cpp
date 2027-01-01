@@ -28,6 +28,8 @@
 #include "layout/BSScript_StackFrame.h"
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x141436a90  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_TESForm_0_BGSTESObjectREFRBindings_2 {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
@@ -4423,7 +4425,7 @@ void* BSScript_TypeTraits_TESWorldSpace_CreateVarFromValue(void* apThis)
 void BSScript_Variable_Assign(void*);
 void BSScript_Variable_Cleanup(void*);
 
-void* BSScript_TypeTraits_BSScript_ArrayWrapper_float_CreateVarFromValue(void* apArg1, void* apArg2)
+void* BSScript_TypeTraits_BSScript_ArrayWrapper_float_CreateVarFromValue(void* apArg1, void* apArg2, BSScript::IVirtualMachine&)
 {
     *(void**)apArg1 = nullptr;
     *(int*)apArg1 = 0;
@@ -4438,7 +4440,7 @@ namespace ns_BSScript_TypeTraits_CreateVarFromValue_BGSLocationRefType {
 void BSScript_Variable_Assign(void*);
 void BSScript_Variable_Cleanup(void*);
 
-void* BSScript_TypeTraits_CreateVarFromValue_BGSLocationRefType(void* apArg1, void* akValue)
+void* BSScript_TypeTraits_CreateVarFromValue_BGSLocationRefType(void* apArg1, void* akValue, BSScript::IVirtualMachine&)
 {
     *(void**)apArg1 = nullptr;
     *(int*)apArg1 = 0;
@@ -4454,7 +4456,7 @@ namespace ns_BSScript_TypeTraits_CreateVarFromValue_TESObjectREFR {
 void BSScript_Variable_Assign(void*);
 void BSScript_Variable_Cleanup(void*);
 
-void* BSScript_TypeTraits_CreateVarFromValue_TESObjectREFR(void* apArg1, void* akValue)
+void* BSScript_TypeTraits_CreateVarFromValue_TESObjectREFR(void* apArg1, void* akValue, BSScript::IVirtualMachine&)
 {
     *(void**)apArg1 = nullptr;
     *(int*)apArg1 = 0;
@@ -4502,7 +4504,7 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x68)
-void* UnpackScriptForm(const void* akVar) {
+void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     void* result = 0;
     bool valid = IsObjectType(akVar);
     if (valid) {
@@ -4538,7 +4540,7 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x87)
-void* UnpackScriptForm(const void* akVar) {
+void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     void* result = 0;
     bool valid = IsObjectType(akVar);
     if (valid) {
@@ -4694,7 +4696,7 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x4)
-void* UnpackScriptForm(const void* akVar) {
+void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     void* result = 0;
     bool valid = IsObjectType(akVar);
     if (valid) {

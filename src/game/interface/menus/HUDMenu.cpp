@@ -71,6 +71,12 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/Interface3D_Renderer.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace ExitPowerArmor { struct Event; }
+namespace PreloadPowerArmor { struct Event; }
+struct PowerArmorLightData;
+class PipboyLightEvent;
+
 // @f4 0x141278360  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDMenu_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -6767,7 +6773,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ExitPowerArmor_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_ExitPowerArmor_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ExitPowerArmor::Event>*,BSTEventSink<ExitPowerArmor::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -6805,7 +6812,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PreloadPowerArmor_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_PreloadPowerArmor_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PreloadPowerArmor::Event>*,BSTEventSink<PreloadPowerArmor::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -6843,7 +6851,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PowerArmorLightData_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_PowerArmorLightData_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PowerArmorLightData>*,BSTEventSink<PowerArmorLightData>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -6881,7 +6890,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_RequestHUDModesEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_RequestHUDModesEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<RequestHUDModesEvent>*,BSTEventSink<RequestHUDModesEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -6919,7 +6929,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_PipboyLightEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_PipboyLightEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent> >*,BSTEventSink<BSTValueRequestEvent<PipboyLightEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

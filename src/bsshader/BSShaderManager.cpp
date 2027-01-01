@@ -1070,7 +1070,7 @@ void BSShaderManager_ReloadShaders_bool(bool abClear)
 // @f4 0x1427d6ec0  bsshader/BSShaderManager.cpp:858
 namespace ns_BSShaderManager_ReloadShaders_char {
 // Does nothing (an empty override or callback).
-void BSShaderManager_ReloadShaders_char()
+void BSShaderManager_ReloadShaders_char(const char* apFXPFilename)
 {
 }
 }   // namespace ns_BSShaderManager_ReloadShaders_char
@@ -1078,7 +1078,7 @@ void BSShaderManager_ReloadShaders_char()
 // @f4 0x1427d6ed0  bsshader/BSShaderManager.cpp:883
 namespace ns_BSShaderManager_RegisterShaderLoader {
 // Does nothing (an empty override or callback).
-void BSShaderManager_RegisterShaderLoader()
+void BSShaderManager_RegisterShaderLoader(const char* apFXPFilename, BSReloadShaderI* apShaderLoader)
 {
 }
 }   // namespace ns_BSShaderManager_RegisterShaderLoader

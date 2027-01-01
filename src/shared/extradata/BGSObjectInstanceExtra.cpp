@@ -62,6 +62,11 @@
 #include "layout/BSTSmartPointer_TBO_InstanceData.h"
 #include "layout/NiPointer_NiAVObject.h"
 
+class BGSAttachParentArray;
+
+template <class L, class R> struct ArrayEqualFunctor;
+namespace BGSMod { namespace Attachment { class Mod; } }
+
 // @f4 0x14003b520  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSObjectInstanceExtra_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1021,7 +1026,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void v50();
-    virtual TESObjectREFR* GetObjectReference();  // 0x198
+    virtual TESObjectREFR* IsReference();  // 0x198
     virtual void GetRefCount();
     virtual void GetTextForParsedSubTag();
     virtual void Copy();
@@ -1108,8 +1113,8 @@ void BGSObjectInstanceExtra::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         TESForm* ploadform = BGSLoadFormData_GetForm(reinterpret_cast<char*>(apLoadGameBuffer) + 0x28);
         if (ploadform)
         {
-            if (ploadform->GetObjectReference())
-                pForm = reinterpret_cast<TESForm*>(ploadform->GetObjectReference()->data.pObjectReference);
+            if (ploadform->IsReference())
+                pForm = reinterpret_cast<TESForm*>(ploadform->IsReference()->data.pObjectReference);
             else if (ploadform->IsBoundObject())
                 pForm = ploadform;
 
@@ -3816,7 +3821,8 @@ struct BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator {
     uint32_t iSize;
 };
 
-int Find_BGSKeyword_BGSObjectInstanceExtra(BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator* arArray, void** arValue, uint32_t aiStartIndex)
+int Find_BGSKeyword_BGSObjectInstanceExtra(BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator* arArray, void** arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSKeyword const*,BGSKeyword*>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -3871,7 +3877,8 @@ struct BSTArray_BGSMod_Attachment_Mod_ptr_BSScrapArrayAllocator {
     uint32_t iSize;
 };
 
-int Find_BGSMod_BGSObjectInstanceExtra(BSTArray_BGSMod_Attachment_Mod_ptr_BSScrapArrayAllocator* arArray, void** arValue, uint32_t aiStartIndex)
+int Find_BGSMod_BGSObjectInstanceExtra(BSTArray_BGSMod_Attachment_Mod_ptr_BSScrapArrayAllocator* arArray, void** arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSMod::Attachment::Mod const*,BGSMod::Attachment::Mod const*>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -6236,7 +6243,7 @@ struct PointerList {
     BSTArrayBase base;                // 0x18 size
 };
 
-bool RemoveFirstEqual_BGSObjectInstanceExtra(PointerList* arArray, void** arValue)
+bool RemoveFirstEqual_BGSObjectInstanceExtra(PointerList* arArray, void** arValue, const ArrayEqualFunctor<BGSKeyword const*,BGSKeyword*>& arFunctor)
 {
     uint32_t count = arArray->base.size;
     uint32_t index = ~0u;
@@ -8822,7 +8829,7 @@ unsigned Actor_IsPlayerTeammate(const Record* self)
 }
 
 // @f4 0x140043a30  bscore/BSTScatterTable.h:148
-void BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BGSAttachParentArray()
+void BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BGSAttachParentArray(BGSKeyword* const&, const BGSAttachParentArray* const&)
 {
 }
 

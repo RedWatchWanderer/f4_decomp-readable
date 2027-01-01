@@ -1,4 +1,6 @@
 // Functions of bsshader/BSShaderUtil in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
@@ -1097,18 +1099,6 @@ namespace ns_BSShaderUtil_GenerateHemisphere {
 extern float cosf_2(float angle); // cosine
 extern float sinf_2(float angle); // sine
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-    NiPoint3& operator=(const NiPoint3& p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-};
-
 struct NiColorA {
     float r, g, b, a;
     NiColorA() : r(0), g(0), b(0), a(0) {}
@@ -1305,17 +1295,6 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
 
 // @f4 0x14281f670  bsshader/BSShaderUtil.cpp:735
 namespace ns_BSShaderUtil_GenerateBox {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-    NiPoint3& operator=(const NiPoint3& p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-};
 
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1432,17 +1411,6 @@ BSTriShape* BSShaderUtil_GenerateBox(float afLength, float afWidth, float afHeig
 
 // @f4 0x14281f9c0  bsshader/BSShaderUtil.cpp:802
 namespace ns_BSShaderUtil_GenerateUnscaledBox {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1560,17 +1528,6 @@ BSGeometry *BSShaderUtil::GenerateUnscaledBox() {
 
 // @f4 0x14281fc50  bsshader/BSShaderUtil.cpp:1417
 namespace ns_BSShaderUtil_MakePlanesForMinMaxBox {
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {

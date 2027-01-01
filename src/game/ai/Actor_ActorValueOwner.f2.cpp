@@ -826,7 +826,7 @@ public:
 };
 
 // Actor value callback: sets the highest update flag of the actor when the value leaves zero, clears it when it returns.
-void Actor_ParalysisModifiedCallback(Actor* apActor, const ActorValueInfo&, float afOriginalValue, float afDelta)
+void Actor_ParalysisModifiedCallback(Actor* apActor, const ActorValueInfo&, float afOriginalValue, float afDelta, Actor*)
 {
     if (afOriginalValue == 0.0f)
     {
@@ -845,7 +845,7 @@ class ActorValueInfo;
 
 
 // Actor value callback: bit 1 of the magic target flags is set while the value is not zero.
-void Actor_InvisibilityModifiedCallback(Actor* actor, const ActorValueInfo&, float oldValue, float change)
+void Actor_InvisibilityModifiedCallback(Actor* actor, const ActorValueInfo&, float oldValue, float change, Actor*)
 {
     if (actor && change != 0.0f)
     {
@@ -880,7 +880,7 @@ class ActorValueInfo;
 
 
 // Actor value callback: flight is blocked while the value is above zero.
-void Actor_BlockFlyingModifiedCallback(Actor* actor, const ActorValueInfo&, float oldValue, float change)
+void Actor_BlockFlyingModifiedCallback(Actor* actor, const ActorValueInfo&, float oldValue, float change, Actor*)
 {
     if (oldValue == 0.0f && change > 0.0f)
         actor->bFlightBlocked = true;

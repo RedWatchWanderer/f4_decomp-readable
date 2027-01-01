@@ -236,7 +236,7 @@ float BSGameSound::BSGameSound_UpdateFrequencyModifier() {
 // @f4 0x141aeefa0  bsaudio/BSGameSound.cpp:472
 __int64 FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(__int64, __int64);
 
-int BSGameSound_CalcEnvFastSeekSample(int value, int value2, int value3, int value4, __int64 obj)
+int BSGameSound_CalcEnvFastSeekSample(int value, int value2, int value3, int value4, __int64 obj, const char* apDebugID)
 {
     unsigned int uiprevCue;
     unsigned int value6;

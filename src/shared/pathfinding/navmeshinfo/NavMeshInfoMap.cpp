@@ -39,6 +39,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTSmartPointer_BSPathingCell.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14074da80  shared/pathfinding/navmeshinfo/NavMeshInfoMap.cpp:98
 namespace ns_NavMeshInfoMap_dtor {
 extern uint8_t NavMeshInfoMap_vftable_TESForm[];
@@ -1160,7 +1162,8 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, ScatterTableEntry* apTabl
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_BSNavmeshInfo
 
 // @f4 0x140751920  bscore/bstarrayalg.h:197
-int32_t Find_BSNavmeshInfo_ArrayEqualFunctor_BSScrapArrayAllocator_NavMeshInfoMap(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_BSNavmeshInfo_ArrayEqualFunctor_BSScrapArrayAllocator_NavMeshInfoMap(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<BSNavmeshInfo*,BSNavmeshInfo*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -1180,7 +1183,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSNavmeshInfo_ArrayEqualFunctor_BSTArray_NavMeshInfoMap(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSNavmeshInfo_ArrayEqualFunctor_BSTArray_NavMeshInfoMap(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSNavmeshInfo*,BSNavmeshInfo*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

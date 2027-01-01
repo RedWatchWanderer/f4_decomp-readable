@@ -67,6 +67,8 @@
 #include "layout/EffectSetting.h"
 #include "layout/EffectSetting_EffectSettingData.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140c6ab60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicTarget_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -6703,7 +6705,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,ActiveEffect*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -11317,7 +11320,8 @@ struct PointerArray {
 
 void BSTArray_Remove_ActiveEffect(PointerArray* array, uint32_t index, uint32_t count);
 
-bool RemoveFirstEqual_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(PointerArray* arArray, void* const* arValue)
+bool RemoveFirstEqual_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(PointerArray* arArray, void* const* arValue,
+    const ArrayEqualFunctor<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,ActiveEffect*>& arFunctor)
 {
     uint32_t found = 0xFFFFFFFF;
     uint32_t count = arArray->base.size;

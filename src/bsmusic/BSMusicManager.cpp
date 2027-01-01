@@ -13,6 +13,8 @@
 #include "types/BSIMusicType.h"
 #include "types/BSMusicEvent.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x142486d40  bsmusic/BSMusicManager.cpp:163
 namespace ns_BSMusicEvent_ProcessEvent {
 // src: reasoned name
@@ -129,7 +131,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSMusicEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSMusicEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSMusicEvent>*,BSTEventSink<BSMusicEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

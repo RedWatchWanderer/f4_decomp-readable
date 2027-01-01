@@ -73,6 +73,10 @@
 #include "layout/bhkWorld.h"
 #include "layout/hkRefPtr_hknpBSWorld.h"
 
+namespace bhkWorldNS { struct ObjectRecData; }
+template <class L, class R> struct ArrayEqualFunctor;
+class bhkIWorldStepListener;
+
 // @f4 0x141d6c650  bshavok/bhkWorld.cpp:3419
 namespace ns_hclBSWorld_RemoveClothInstances {
 struct PhysicsObject;
@@ -2903,7 +2907,7 @@ void bhkWorld_RemoveObject(bhkNPCollisionObject* apCollision)
 // @f4 0x141d71e00  bshavok/bhkWorld.cpp:2465
 namespace ns_bhkWorld_NI2HKObject {
 // Sets bit 0x40 of the 16-bit flag word at +0x18 of the object.
-void bhkWorld_NI2HKObject(void *apCollision)
+void bhkWorld_NI2HKObject(void *apCollision, bhkWorldNS::ObjectRecData&)
 {
     *(unsigned short *)&((fields::bhkNPCollisionObject *)apCollision)->m_uFlags_Flags |= 0x40;
 }
@@ -2912,7 +2916,7 @@ void bhkWorld_NI2HKObject(void *apCollision)
 // @f4 0x141d71e10  bshavok/bhkWorld.cpp:2475
 namespace ns_bhkWorld_EnableObject {
 // Does nothing (an empty override or callback).
-void bhkWorld_EnableObject()
+void bhkWorld_EnableObject(bhkNPCollisionObject*, bhkWorldNS::ObjectRecData&)
 {
 }
 }   // namespace ns_bhkWorld_EnableObject
@@ -5024,7 +5028,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_bhkIWorldStepListener(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_bhkIWorldStepListener(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<bhkIWorldStepListener*,bhkIWorldStepListener*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -7771,7 +7776,7 @@ namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_ctor {
 extern uint8_t hkSlot_vftable[];
 extern uint8_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_vftable[];
 
-uint64_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_ctor(uint8_t* self, uint8_t* _slots, uint64_t method)
+uint64_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_ctor(uint8_t* self, uint8_t* _slots, uint64_t method, const char* name)
 {
     *(uint64_t*)(self) = (uint64_t)hkSlot_vftable;
     *(uint64_t*)(self + 0x8) = (*(uint64_t*)(_slots) & 0xfffffffffffffffcull);
@@ -7790,7 +7795,7 @@ namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_cto
 extern uint8_t hkSlot_vftable[];
 extern uint8_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_vftable[];
 
-uint64_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_ctor(uint8_t* self, uint8_t* _slots, uint64_t method)
+uint64_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_ctor(uint8_t* self, uint8_t* _slots, uint64_t method, const char* name)
 {
     *(uint64_t*)(self) = (uint64_t)hkSlot_vftable;
     *(uint64_t*)(self + 0x8) = (*(uint64_t*)(_slots) & 0xfffffffffffffffcull);
@@ -7888,12 +7893,14 @@ struct LocalMemberSlot : HavokSlot
 	typedef void (bhkTrapListener::*Method)();
 	Method m_method;              // 18
 
-	LocalMemberSlot* hkSignal2_MemberSlot_ctor_bhkTrapListener(hkPtrAndInt_hkSlot_unsigned_int_3* a_signal, void* a_object, Method a_method);
+	LocalMemberSlot* hkSignal2_MemberSlot_ctor_bhkTrapListener(hkPtrAndInt_hkSlot_unsigned_int_3* a_signal, void* a_object, Method a_method,
+    const char* name);
 };
 
 // The constructor: links this slot at the head of the signal's list (keeping the list's flag bits), stores the
 // object and its method, then installs the MemberSlot vtable.
-LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_bhkTrapListener(hkPtrAndInt_hkSlot_unsigned_int_3* _slots, void* object, Method method)
+LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_bhkTrapListener(hkPtrAndInt_hkSlot_unsigned_int_3* _slots, void* object, Method method,
+    const char* name)
 {
 	m_vtable = &hkSlot_vftable;
 	m_next = _slots->m_ptrAndInt & ~static_cast<uintptr_t>(3);
@@ -7944,12 +7951,14 @@ struct LocalMemberSlot : HavokSlot
 	typedef void (hknpBSWorld::*Method)();
 	Method m_method;              // 18
 
-	LocalMemberSlot* hkSignal2_MemberSlot_ctor_hknpSolverData(hkPtrAndInt_hkSlot_unsigned_int_3* a_signal, void* a_object, Method a_method);
+	LocalMemberSlot* hkSignal2_MemberSlot_ctor_hknpSolverData(hkPtrAndInt_hkSlot_unsigned_int_3* a_signal, void* a_object, Method a_method,
+    const char* name);
 };
 
 // The constructor: links this slot at the head of the signal's list (keeping the list's flag bits), stores the
 // object and its method, then installs the MemberSlot vtable.
-LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_hknpSolverData(hkPtrAndInt_hkSlot_unsigned_int_3* _slots, void* object, Method method)
+LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_hknpSolverData(hkPtrAndInt_hkSlot_unsigned_int_3* _slots, void* object, Method method,
+    const char* name)
 {
 	m_vtable = &hkSlot_vftable;
 	m_next = _slots->m_ptrAndInt & ~static_cast<uintptr_t>(3);
@@ -8000,12 +8009,12 @@ struct LocalMemberSlot : HavokSlot
 	typedef void (hknpBSWorld::*Method)();
 	Method m_method;              // 18
 
-	LocalMemberSlot* hkSignal3_MemberSlot_ctor(hkPtrAndInt_hkSlot_unsigned_int_3* a_signal, void* a_object, Method a_method);
+	LocalMemberSlot* hkSignal3_MemberSlot_ctor(hkPtrAndInt_hkSlot_unsigned_int_3* a_signal, void* a_object, Method a_method, const char* name);
 };
 
 // The constructor: links this slot at the head of the signal's list (keeping the list's flag bits), stores the
 // object and its method, then installs the MemberSlot vtable.
-LocalMemberSlot* LocalMemberSlot::hkSignal3_MemberSlot_ctor(hkPtrAndInt_hkSlot_unsigned_int_3* _slots, void* object, Method method)
+LocalMemberSlot* LocalMemberSlot::hkSignal3_MemberSlot_ctor(hkPtrAndInt_hkSlot_unsigned_int_3* _slots, void* object, Method method, const char* name)
 {
 	m_vtable = &hkSlot_vftable;
 	m_next = _slots->m_ptrAndInt & ~static_cast<uintptr_t>(3);
@@ -8056,12 +8065,13 @@ struct LocalMemberSlot : HavokSlot
 	typedef void (hknpBSWorld::*Method)();
 	Method m_method;              // 18
 
-	LocalMemberSlot* hkSignal2_MemberSlot_ctor_hkHandle(hkPtrAndInt_hkSlot_unsigned_int_3* a_signal, void* a_object, Method a_method);
+	LocalMemberSlot* hkSignal2_MemberSlot_ctor_hkHandle(hkPtrAndInt_hkSlot_unsigned_int_3* a_signal, void* a_object, Method a_method, const char* name);
 };
 
 // The constructor: links this slot at the head of the signal's list (keeping the list's flag bits), stores the
 // object and its method, then installs the MemberSlot vtable.
-LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_hkHandle(hkPtrAndInt_hkSlot_unsigned_int_3* _slots, void* object, Method method)
+LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_hkHandle(hkPtrAndInt_hkSlot_unsigned_int_3* _slots, void* object, Method method,
+    const char* name)
 {
 	m_vtable = &hkSlot_vftable;
 	m_next = _slots->m_ptrAndInt & ~static_cast<uintptr_t>(3);
@@ -8112,12 +8122,14 @@ struct LocalMemberSlot : HavokSlot
 	typedef void (hknpBSWorld::*Method)();
 	Method m_method;              // 18
 
-	LocalMemberSlot* hkSignal2_MemberSlot_ctor_hknpBodyId_hknpBSWorld(hkPtrAndInt_hkSlot_unsigned_int_3* a_signal, void* a_object, Method a_method);
+	LocalMemberSlot* hkSignal2_MemberSlot_ctor_hknpBodyId_hknpBSWorld(hkPtrAndInt_hkSlot_unsigned_int_3* a_signal, void* a_object, Method a_method,
+    const char* name);
 };
 
 // The constructor: links this slot at the head of the signal's list (keeping the list's flag bits), stores the
 // object and its method, then installs the MemberSlot vtable.
-LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_hknpBodyId_hknpBSWorld(hkPtrAndInt_hkSlot_unsigned_int_3* _slots, void* object, Method method)
+LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_hknpBodyId_hknpBSWorld(hkPtrAndInt_hkSlot_unsigned_int_3* _slots, void* object, Method method,
+    const char* name)
 {
 	m_vtable = &hkSlot_vftable;
 	m_next = _slots->m_ptrAndInt & ~static_cast<uintptr_t>(3);
@@ -12203,7 +12215,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }

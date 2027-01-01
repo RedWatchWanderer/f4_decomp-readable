@@ -42,6 +42,10 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class PlayerCrosshairModeEvent;
+class PlayerWeaponReloadEvent;
+
 // @f4 0x140a0e4d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -2292,7 +2296,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_HUDExplosiveAmmoCounterData_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_HUDExplosiveAmmoCounterData_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<HUDExplosiveAmmoCounterData>*,BSTEventSink<HUDExplosiveAmmoCounterData>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -2332,7 +2337,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_BSTValueRequestEvent_PlayerAmmoCountEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_BSTValueRequestEvent_PlayerAmmoCountEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent> >*,BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent> >*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -2372,7 +2378,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_BSTValueRequestEvent_PlayerCrosshairModeEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_BSTValueRequestEvent_PlayerCrosshairModeEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent> >*,BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent> >*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -2412,7 +2419,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent> >*,BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent> >*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -2452,7 +2460,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_BSTValueRequestEvent_PlayerWeaponReloadEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_BSTValueRequestEvent_PlayerWeaponReloadEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent> >*,BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent> >*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -2492,7 +2501,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_PlayerAmmoCountEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_PlayerAmmoCountEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PlayerAmmoCountEvent>*,BSTEventSink<PlayerAmmoCountEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -2532,7 +2542,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_PlayerCrosshairModeEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_PlayerCrosshairModeEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PlayerCrosshairModeEvent>*,BSTEventSink<PlayerCrosshairModeEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -2572,7 +2583,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_PlayerSetWeaponStateEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_PlayerSetWeaponStateEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PlayerSetWeaponStateEvent>*,BSTEventSink<PlayerSetWeaponStateEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -2612,7 +2624,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_PlayerWeaponReloadEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_PlayerWeaponReloadEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PlayerWeaponReloadEvent>*,BSTEventSink<PlayerWeaponReloadEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -3027,7 +3040,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDExplosiveAmmoCounterData_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_HUDExplosiveAmmoCounterData_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<HUDExplosiveAmmoCounterData>*,BSTEventSink<HUDExplosiveAmmoCounterData>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
@@ -3065,7 +3079,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTValueRequestEvent_PlayerAmmoCountEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_BSTValueRequestEvent_PlayerAmmoCountEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent> >*,BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent> >*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
@@ -3103,7 +3118,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTValueRequestEvent_PlayerCrosshairModeEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_BSTValueRequestEvent_PlayerCrosshairModeEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent> >*,BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent> >*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
@@ -3141,7 +3157,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent> >*,BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent> >*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
@@ -3179,7 +3196,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSTValueRequestEvent_PlayerWeaponReloadEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_BSTValueRequestEvent_PlayerWeaponReloadEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent> >*,BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent> >*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
@@ -3217,7 +3235,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_PlayerAmmoCountEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_PlayerAmmoCountEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<PlayerAmmoCountEvent>*,BSTEventSink<PlayerAmmoCountEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
@@ -3268,7 +3287,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_PlayerCrosshairModeEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_PlayerCrosshairModeEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<PlayerCrosshairModeEvent>*,BSTEventSink<PlayerCrosshairModeEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
@@ -3306,7 +3326,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_PlayerSetWeaponStateEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_PlayerSetWeaponStateEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<PlayerSetWeaponStateEvent>*,BSTEventSink<PlayerSetWeaponStateEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
@@ -3346,10 +3367,12 @@ struct FormArray
     uint64_t capacity;
     uint32_t count;
 
-    bool IsInArray_PlayerWeaponReloadEvent_ArrayEqualFunctor(Form* const& form) const;
+    bool IsInArray_PlayerWeaponReloadEvent_ArrayEqualFunctor(Form* const& form,
+    const ArrayEqualFunctor<BSTEventSink<PlayerWeaponReloadEvent>*,BSTEventSink<PlayerWeaponReloadEvent>*>& arFunctor) const;
 };
 
-bool FormArray::IsInArray_PlayerWeaponReloadEvent_ArrayEqualFunctor(Form* const& form) const
+bool FormArray::IsInArray_PlayerWeaponReloadEvent_ArrayEqualFunctor(Form* const& form,
+    const ArrayEqualFunctor<BSTEventSink<PlayerWeaponReloadEvent>*,BSTEventSink<PlayerWeaponReloadEvent>*>& arFunctor) const
 {
     uint32_t found = UINT32_MAX;
     for (uint32_t index = 0; index < count && found == UINT32_MAX; ++index)

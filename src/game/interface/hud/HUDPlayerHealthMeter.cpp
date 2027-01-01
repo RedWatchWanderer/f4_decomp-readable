@@ -27,6 +27,9 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct CurrentRadsPercentOfLethal;
+
 // @f4 0x140a816a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDPlayerHealthMeter_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -600,7 +603,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_CurrentRadsPercentOfLethal_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_CurrentRadsPercentOfLethal_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<CurrentRadsPercentOfLethal>*,BSTEventSink<CurrentRadsPercentOfLethal>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -638,7 +642,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_CurrentRadsPercentOfLethal_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_CurrentRadsPercentOfLethal_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal> >*,BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

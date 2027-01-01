@@ -52,6 +52,8 @@
 #include "layout/BSTSmartPointer_StructTypeInfo.h"
 #include "layout/BoundScript_SimpleValue.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14131be20  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -2306,7 +2308,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_uint64_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_uint64_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<unsigned __int64,unsigned __int64>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

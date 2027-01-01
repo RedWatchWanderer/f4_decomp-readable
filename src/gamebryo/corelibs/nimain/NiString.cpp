@@ -2555,7 +2555,7 @@ struct Holder {
 void NiFree_NiMemoryDefines(void* block);
 
 // Releases the shared text (reference count 16 bytes before it), freeing its block (24 bytes before) on the last one.
-void NiString_DecRefCount(Holder* kHandle)
+void NiString_DecRefCount(Holder* kHandle, bool bValidate)
 {
     char* text = kHandle->text;
     if (text) {

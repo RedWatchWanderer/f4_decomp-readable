@@ -61,6 +61,8 @@
 #include "layout/Template_Item.h"
 #include "layout/WorkbenchMenuBase_ModChoiceData.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140ba2d70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PowerArmorModMenu_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -111,7 +113,7 @@ extern char PowerArmorModMenu_vftable_SWFToCodeFunctionHandler[];
 extern char PowerArmorModMenu_vftable_BSInputEventUser[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* PowerArmorModMenu_ctor(char* self)
+char* PowerArmorModMenu_ctor(char* self, const UIMessage&)
 {
     ExamineMenu_ctor_WorkbenchMenuBase(self, WorkbenchMenuBase::Highlight_World);
     *reinterpret_cast<char**>(self) = PowerArmorModMenu_vftable_SWFToCodeFunctionHandler;
@@ -3017,7 +3019,8 @@ uint32_t AddUnique_BGSMod_Attachment_Mod_BSScrapArrayAllocator_PowerArmorModMenu
 }   // namespace ns_AddUnique_BGSMod_Attachment_Mod_BSScrapArrayAllocator_PowerArmorModMenu
 
 // @f4 0x140ba5f50  bscore/bstarrayalg.h:197
-int32_t Find_BGSMod_Attachment_Mod_PowerArmorModMenu(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_BGSMod_Attachment_Mod_PowerArmorModMenu(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<BGSMod::Attachment::Mod*,BGSMod::Attachment::Mod*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -3032,7 +3035,8 @@ int32_t Find_BGSMod_Attachment_Mod_PowerArmorModMenu(const void* self, const uin
 }
 
 // @f4 0x140ba5fa0  bscore/bstarrayalg.h:197
-int32_t Find_BGSMod_Attachment_Mod_PowerArmorModMenu_2(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_BGSMod_Attachment_Mod_PowerArmorModMenu_2(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<BGSMod::Attachment::Mod*,BGSMod::Attachment::Mod const*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -5364,7 +5368,7 @@ BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* BSTScatterTableKernel_GetN
 // @f4 0x140ba82a0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BSTScatterTableScrapAllocator {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BSTScatterTableScrapAllocator()
+void BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BSTScatterTableScrapAllocator(BGSKeyword* const&, const unsigned int&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BSTScatterTableScrapAllocator

@@ -1,4 +1,6 @@
 // Functions of bspathfinding/BSPathingLOSMap in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -15,13 +17,6 @@
 
 // @f4 0x14251f740  bspathfinding/BSPathingLOSMap.cpp:37
 namespace ns_BSPathingLOSMap_ctor {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 extern char BSTScatterTableKernel_deadbeef[4];
 

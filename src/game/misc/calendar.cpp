@@ -12,6 +12,11 @@
 #include "types/Calendar.h"
 #include "enums/CALENDAR_MONTH.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0> class BSTEventSink;
+namespace DaysPassed { struct Event; }
+namespace HourPassed { struct Event; }
+
 // @f4 0x140d1d6c0  game/misc/Calendar.cpp:35
 namespace ns_DaysPassed_RegisterSink {
 struct Object;
@@ -807,7 +812,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_DaysPassed_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_DaysPassed_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<DaysPassed::Event>*,BSTEventSink<DaysPassed::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -845,7 +851,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_HourPassed_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_HourPassed_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<HourPassed::Event>*,BSTEventSink<HourPassed::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

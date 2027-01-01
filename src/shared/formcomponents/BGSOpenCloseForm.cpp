@@ -909,10 +909,6 @@ extern "C" uint64_t FixedStrings_strOpenString;
 extern "C" uint64_t FixedStrings_strCloseString;
 
 class TESBoundObject;
-struct TESObjectREFR {
-    uint8_t unk00[0xe0];
-    TESBoundObject* data_pObjectReference;
-};
 
 struct Cls_vtbl {
     uint8_t unk00[0x460];
@@ -928,7 +924,7 @@ extern "C" uint32_t BGSOpenCloseForm_GetOpenState(TESObjectREFR* self)
 {
     uint32_t local = 0;
     if (self != nullptr) {
-        if (BGSOpenCloseForm_IsOpenCloseForm(self->data_pObjectReference)) {
+        if (BGSOpenCloseForm_IsOpenCloseForm(self->data.pObjectReference)) {
             if (!GetQueuedState(self, &local)) {
                 uint32_t ebp = 4;
                 bool b = TESObjectREFR_GetAction(self, ebp);

@@ -19,6 +19,7 @@
 #include "types/NiUpdateData.h"
 #include "types/NiControllerSequence.h"
 #include "types/BGSLoadGameSubBuffer.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140c75f20  game/magic/ModelReferenceEffect.cpp:172
 namespace ns_ModelReferenceEffect_CheckArtReady {
@@ -81,44 +82,6 @@ namespace BGSInventoryListEvent { struct Event; }
 
 
 
-
-
-class TESObjectREFR : public TESForm,
-                      public BSHandleRefObject,
-                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-                      public BSTEventSink<BSAnimationGraphEvent>,
-                      public BSTEventSink<BGSInventoryListEvent::Event>,
-                      public IAnimationGraphManagerHolder,
-                      public IKeywordFormBase,
-                      public ActorValueOwner
-{
-public:
-    // Unused placeholder slots: they only keep the later slots at their real offsets.
-    virtual void UnknownVirtual250(); virtual void UnknownVirtual258(); virtual void UnknownVirtual260(); virtual void UnknownVirtual268();
-    virtual void UnknownVirtual270(); virtual void UnknownVirtual278(); virtual void UnknownVirtual280(); virtual void UnknownVirtual288();
-    virtual void UnknownVirtual290(); virtual void UnknownVirtual298(); virtual void UnknownVirtual2A0(); virtual void UnknownVirtual2A8();
-    virtual void UnknownVirtual2B0(); virtual void UnknownVirtual2B8(); virtual void UnknownVirtual2C0(); virtual void UnknownVirtual2C8();
-    virtual void UnknownVirtual2D0(); virtual void UnknownVirtual2D8(); virtual void UnknownVirtual2E0(); virtual void UnknownVirtual2E8();
-    virtual void UnknownVirtual2F0(); virtual void UnknownVirtual2F8(); virtual void UnknownVirtual300(); virtual void UnknownVirtual308();
-    virtual void UnknownVirtual310(); virtual void UnknownVirtual318(); virtual void UnknownVirtual320(); virtual void UnknownVirtual328();
-    virtual void UnknownVirtual330(); virtual void UnknownVirtual338(); virtual void UnknownVirtual340(); virtual void UnknownVirtual348();
-    virtual void UnknownVirtual350(); virtual void UnknownVirtual358(); virtual void UnknownVirtual360(); virtual void UnknownVirtual368();
-    virtual void UnknownVirtual370(); virtual void UnknownVirtual378(); virtual void UnknownVirtual380(); virtual void UnknownVirtual388();
-    virtual void UnknownVirtual390(); virtual void UnknownVirtual398(); virtual void UnknownVirtual3A0(); virtual void UnknownVirtual3A8();
-    virtual void UnknownVirtual3B0(); virtual void UnknownVirtual3B8(); virtual void UnknownVirtual3C0(); virtual void UnknownVirtual3C8();
-    virtual void UnknownVirtual3D0(); virtual void UnknownVirtual3D8(); virtual void UnknownVirtual3E0(); virtual void UnknownVirtual3E8();
-    virtual void UnknownVirtual3F0(); virtual void UnknownVirtual3F8(); virtual void UnknownVirtual400(); virtual void UnknownVirtual408();
-    virtual void UnknownVirtual410(); virtual void UnknownVirtual418(); virtual void UnknownVirtual420();
-    virtual void InitHavok();
-    virtual NiAVObject* Load3D(bool abBackgroundLoading);   // guess: parameter name
-    virtual void Release3DRelatedData();
-    virtual void Set3D(NiAVObject* apObject, bool abQueue3DTasks);   // guess: parameter names
-    virtual bool ShouldBackgroundClone() const;
-    virtual void UnknownVirtual450();   // unused placeholder
-    virtual NiAVObject* Get3D() const;
-    virtual NiAVObject* Get3D(bool abFirstPerson) const;   // guess: parameter name
-
-};
 
 
 template <class T, class Manager>

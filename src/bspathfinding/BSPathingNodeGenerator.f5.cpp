@@ -1,4 +1,8 @@
 // Functions of bspathfinding/BSPathingNodeGenerator in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
@@ -12,6 +16,7 @@
 #include "types/BSPathingNode.h"
 #include "types/BSPathSmootherPOV.h"
 #include "types/GenerateNodeForArcParameters.h"
+#include "NiPoint3.h"
 
 // @f4 0x1425581f0  bspathfinding/BSPathingNodeGenerator.cpp:717
 namespace ns_GroundPathPathingNodeGenerator_GenerateNodesForSegment {
@@ -175,42 +180,6 @@ bool GroundPathPathingNodeGenerator::GenerateNodesForSegment(const BSFastNavmesh
 
 // @f4 0x142558590  bspathfinding/BSPathingNodeGenerator.cpp:789
 namespace ns_WaterPathPathingNodeGenerator_GenerateNodesForSegment {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-    NiPoint3 operator-(const NiPoint3& arPoint) const
-    {
-        return NiPoint3(x - arPoint.x, y - arPoint.y, z - arPoint.z);
-    }
-
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-    void Unitize()
-    {
-        float fLength = Length();
-        if (fLength > 1e-06f) {
-            float fRecip = 1.0f / fLength;
-            x *= fRecip;
-            y *= fRecip;
-            z *= fRecip;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-    }
-};
 
 class ScrapHeap;
 

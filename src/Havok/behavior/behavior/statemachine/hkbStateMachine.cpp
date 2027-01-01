@@ -4593,7 +4593,7 @@ struct hkbStateMachine
     int m_timeInState;
     uint8_t pad134[0x4];
     int m_previousStateId;
-    void setStateInternal(int apArg2, unsigned char apArg3, void* apArg4);
+    void setStateInternal(int apArg2, unsigned char apArg3, void* apArg4, bool isGlobalTransition);
 };
 
 struct StateInfo
@@ -4608,7 +4608,7 @@ void hkbStateMachine_sendCurrentStateOnEnter(void*, void*);
 void hkbStateMachine_sendCurrentStateOnExit(void*, void*);
 void hkbStateMachine_setCurrentStateID(void*, int);
 
-void hkbStateMachine::setStateInternal(int stateId, unsigned char isReturnToPreviousState, void* context)
+void hkbStateMachine::setStateInternal(int stateId, unsigned char isReturnToPreviousState, void* context, bool isGlobalTransition)
 {
     int idx = hkbStateMachine_getStateIndex(this, stateId);
     hkbStateMachine_initTransitionIntervals(this, m_states_m_data[idx]->m_transitions, &m100);
@@ -5925,23 +5925,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbStateMachine_StateInfo_hkContainerHeapAllocator_dtor
 
@@ -5954,23 +5937,6 @@ extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Elem {
     uint64_t f;
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
 };
 
 template struct hkArray<Elem>;
@@ -7526,7 +7492,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }

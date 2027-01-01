@@ -1,4 +1,6 @@
 // Functions of game/ai/movement/MovementHandlerAgentDirectControl in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <cstdint>
@@ -13,6 +15,7 @@
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "shared/MovementAgent.h"
+#include "NiPoint3.h"
 
 // @f4 0x140f37bd0  game/ai/movement/MovementHandlerAgentDirectControl.cpp:37
 namespace ns_MovementHandlerAgentDirectControl_ctor {
@@ -578,25 +581,6 @@ extern "C" void RampValueAndDecrementTimer_float(float* arValue, float* arTarget
 }
 
 // @f4 0x140f386d0  game/ai/movement/MovementHandlerAgentDirectControl.cpp:123
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-
-    NiPoint3 operator+(const NiPoint3& arPoint) const { return NiPoint3(x + arPoint.x, y + arPoint.y, z + arPoint.z); }
-    NiPoint3 operator-(const NiPoint3& arPoint) const { return NiPoint3(x - arPoint.x, y - arPoint.y, z - arPoint.z); }
-    NiPoint3& operator+=(const NiPoint3& arPoint)
-    {
-        x += arPoint.x;
-        y += arPoint.y;
-        z += arPoint.z;
-        return *this;
-    }
-    NiPoint3 operator*(float afScalar) const { return NiPoint3(x * afScalar, y * afScalar, z * afScalar); }
-
-    float x, y, z;
-};
 
 
 void RampValueAndDecrementTimer_NiPoint3(NiPoint3& arValue, const NiPoint3& arTargetValue, float& afTimer, float afDeltaTime)

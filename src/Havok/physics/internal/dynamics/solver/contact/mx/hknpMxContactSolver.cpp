@@ -221,7 +221,7 @@ struct AllocatorVtable {
     void* slot0;
     void* slot1;
     void* slot2;
-    void* (*unk18)(void* self, uint32_t* size);
+    void* (*bufAlloc)(void* self, uint32_t* size);
 };
 
 struct Object {
@@ -233,7 +233,7 @@ extern Object hkContainerHeapAllocator_s_alloc;
 void hknpMxContactSolver_createInjectors(hknpMxContactSolver* unused, int numInjectors, void** injectors)
 {
     uint32_t sizeBytes = (uint32_t)numInjectors * 0x8e0;
-    void* block = hkContainerHeapAllocator_s_alloc.vtable->unk18(&hkContainerHeapAllocator_s_alloc, &sizeBytes);
+    void* block = hkContainerHeapAllocator_s_alloc.vtable->bufAlloc(&hkContainerHeapAllocator_s_alloc, &sizeBytes);
 
     for (int i = 0; i < numInjectors; ++i) {
         injectors[i] = block;

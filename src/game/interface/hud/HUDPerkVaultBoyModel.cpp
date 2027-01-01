@@ -28,6 +28,11 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class Event> class BSTValueRequestEvent;
+class ShowingDialogueSpeechChallengeAnim;
+class ShowingVATSCritAnim;
+
 // @f4 0x140a7ac80  game/interface/hud/HUDPerkVaultBoyModel.cpp:26
 namespace ns_HUDPerkVaultBoyModel_ctor {
 extern unsigned char HUDPerkVaultBoyModel_vftable[];
@@ -396,7 +401,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_HUDPerkVaultBoyData_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_HUDPerkVaultBoyData_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<HUDPerkVaultBoyData>*,BSTEventSink<HUDPerkVaultBoyData>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -434,7 +440,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim> >*,BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -472,7 +479,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_ShowingVATSCritAnim_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_ShowingVATSCritAnim_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim> >*,BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -510,7 +518,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ShowingDialogueSpeechChallengeAnim_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_ShowingDialogueSpeechChallengeAnim_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ShowingDialogueSpeechChallengeAnim>*,BSTEventSink<ShowingDialogueSpeechChallengeAnim>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -548,7 +557,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ShowingVATSCritAnim_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_ShowingVATSCritAnim_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ShowingVATSCritAnim>*,BSTEventSink<ShowingVATSCritAnim>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

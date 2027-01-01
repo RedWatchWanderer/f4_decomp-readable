@@ -29,6 +29,8 @@
 #include "types/IOSystemTask.h"
 #include "enums/BS_TASK_STATE.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x141ca21b0  bsmain/IOManager.cpp:62
 namespace ns_BSTaskThread_ctor {
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* attributes, int manualReset, int initialState, const char* name);
@@ -3388,7 +3390,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTaskManagerTaskCycleComleteEvent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTaskManagerTaskCycleComleteEvent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTaskManagerTaskCycleComleteEvent>*,BSTEventSink<BSTaskManagerTaskCycleComleteEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

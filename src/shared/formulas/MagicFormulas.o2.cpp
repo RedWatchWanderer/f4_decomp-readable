@@ -221,7 +221,7 @@ extern float fMagicExplosionPowerMult_uValue_str;
 extern float fMagicExplosionPowerBase_uValue_str;
 extern float fMagicExplosionAgilityMult_uValue_str;
 
-float MagicFormulas_CheckExplosionStrength(int aiCost, int aiArea, float afDistance, int aiAgility)
+float MagicFormulas_CheckExplosionStrength(int aiCost, int aiArea, float afDistance, int aiAgility, int)
 {
     float factor = 1.0f;
     if (aiArea > 0) {

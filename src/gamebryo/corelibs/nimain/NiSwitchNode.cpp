@@ -39,7 +39,6 @@
 #include "types/NiControllerManager.h"
 #include "types/NiAlphaProperty.h"
 #include "NiRefObject.h"
-#include "layout/NiBinaryStream.h"
 
 // @f4 0x141ba72e0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:381
 namespace ns_NiSwitchNode_CopyMembers {
@@ -91,34 +90,12 @@ struct NiTFlags_unsigned_short_NiSwitchNode { unsigned short Flags; };   // the 
 struct NiSwitchNode { char pad00[0x140]; NiTFlags_unsigned_short_NiSwitchNode m_uFlags; };   // the members used here
 
 uint64_t NiNode_LoadBinary();
-class DispatchInterface141ba7350_39 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141ba7350_5a {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 
 uint64_t NiSwitchNode_LoadBinary(NiSwitchNode* self, NiStream* kStream)
 {
     NiNode_LoadBinary();
-    layout::NiBinaryStream* value2 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141ba7350_39*>(value2)->Invoke(reinterpret_cast<uint64_t>(&self->m_uFlags), 2);
-    value2->m_uiAbsoluteCurrentPos = (value2->m_uiAbsoluteCurrentPos + callResult2);
-    layout::NiBinaryStream* value6 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141ba7350_5a*>(value6)->Invoke(reinterpret_cast<uint64_t>(self) + 0x144, 4);
-    value6->m_uiAbsoluteCurrentPos = (value6->m_uiAbsoluteCurrentPos + callResult3);
+    kStream->m_pkIstr->Read(&self->m_uFlags, 2);
+    const uint64_t callResult3 = kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x144, 4);
     self->m_uFlags.Flags = (self->m_uFlags.Flags | 2);
     return callResult3;
 }

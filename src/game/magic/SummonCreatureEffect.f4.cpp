@@ -1,4 +1,5 @@
 // Functions of game/magic/SummonCreatureEffect in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -293,17 +294,6 @@ void SummonCreatureEffect::DoSummon() {
 
 // @f4 0x140c85dd0  game/magic/SummonCreatureEffect.cpp:635
 namespace ns_SummonCreatureEffect_GetBestSummonLocation {
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-    NiPoint3 operator+(const NiPoint3& pt) const { return NiPoint3(x + pt.x, y + pt.y, z + pt.z); }
-    NiPoint3 operator*(float fScalar) const { return NiPoint3(x * fScalar, y * fScalar, z * fScalar); }
-
-    float x, y, z;
-};
 
 
 class TESBoundObject : public TESForm

@@ -43,6 +43,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_Stack.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1412635a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenu_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -2341,11 +2343,11 @@ struct PointerArrayHolder {
     BSTArrayHeapAllocator items;
     BSTArrayBase count;
 
-    bool IsInArray_TESQuest_BSScrapArrayAllocator(void* const& item);
+    bool IsInArray_TESQuest_BSScrapArrayAllocator(void* const& item, const ArrayEqualFunctor<TESQuest*,TESQuest*>& arFunctor);
 };
 
 // src: reasoned name (linear search of the pointer array, true when found)
-bool PointerArrayHolder::IsInArray_TESQuest_BSScrapArrayAllocator(void* const& item)
+bool PointerArrayHolder::IsInArray_TESQuest_BSScrapArrayAllocator(void* const& item, const ArrayEqualFunctor<TESQuest*,TESQuest*>& arFunctor)
 {
     uint32_t size = count.size;
     int32_t index = -1;

@@ -1231,7 +1231,7 @@ struct MeshProvider
     virtual void unknown010();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
+    virtual void GetIdentityBounds();
 };
 
 struct Inner
@@ -1248,7 +1248,7 @@ struct Object
 
 Object* Scaleform_Render_MeshKeySet_GetIdentityBounds(Object* object, Object* source)
 {
-    object->unknown020->unknown010.unknown028();
+    object->unknown020->unknown010.GetIdentityBounds();
     return source;
 }
 }   // namespace ns_Scaleform_Render_MeshKeySet_GetIdentityBounds

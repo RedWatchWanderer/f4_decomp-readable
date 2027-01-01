@@ -8,6 +8,8 @@
 #include <float.h>
 #include "types/MovementActorAvoidanceParameters.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x142562510  bspathfinding/MovementActorAvoidanceParameters.cpp:27
 void BSTArrayBase_ctor(void* array);  // the array base's constructor
 
@@ -461,7 +463,8 @@ void MovementActorAvoidanceParameters_CopyTo(TargetObject* self, SourceObject* a
 
 // @f4 0x142562be0  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, const uint32_t* key, uint32_t start) {
+uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, const uint32_t* key, uint32_t start,
+    const ArrayEqualFunctor<unsigned int,unsigned int>& arFunctor) {
     uint32_t result = UINT32_MAX;
     for (uint32_t i = start; i < fields[4] && result == UINT32_MAX; ++i) {
         const uint32_t* data = (fields[0] & 0x80000000u) ? (fields + 2) : *reinterpret_cast<const uint32_t* const*>(fields + 2);

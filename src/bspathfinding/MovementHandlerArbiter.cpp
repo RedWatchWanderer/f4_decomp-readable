@@ -24,6 +24,8 @@
 #include "types/NiNode.h"
 #include "shared/BSPathingStreamRead.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1424e7d30  bspathfinding/MovementHandlerArbiter.cpp:83
 namespace ns_MovementHandlerArbiter_ctor {
 extern const void* MovementHandlerArbiter_vftable;
@@ -915,7 +917,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_IMovementHandlerAgent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_IMovementHandlerAgent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<IMovementHandlerAgent*,IMovementHandlerAgent*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

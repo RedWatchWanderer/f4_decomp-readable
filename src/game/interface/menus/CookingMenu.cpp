@@ -38,6 +38,9 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0, class T1> struct BSTTuple;
+
 // @f4 0x140b10bd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CookingMenu_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -1483,7 +1486,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TutorialEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_TutorialEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<TutorialEvent>*,BSTEventSink<TutorialEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -1528,7 +1532,8 @@ struct BSTArray_BSTTuple_NiAVObject_BGSKeyword
     uint32_t iSize;
 };
 
-uint32_t Find_BSTTuple_NiAVObject_BGSKeyword_ArrayEqualFunctor(BSTArray_BSTTuple_NiAVObject_BGSKeyword* arArray, const PairKey* arValue, uint32_t aiStartIndex)
+uint32_t Find_BSTTuple_NiAVObject_BGSKeyword_ArrayEqualFunctor(BSTArray_BSTTuple_NiAVObject_BGSKeyword* arArray, const PairKey* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTTuple<NiAVObject*,BGSKeyword const*>,BSTTuple<NiAVObject*,BGSKeyword const*> >& arFunctor)
 {
     uint32_t found = UINT32_MAX;
     uint32_t isize = arArray->iSize;

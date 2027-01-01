@@ -14,6 +14,8 @@
 #include "types/Scaleform_GFx_CharacterDef.h"
 #include "types/Scaleform_GFx_DisplayObjectBase.h"
 
+namespace Scaleform { namespace GFx { class StaticTextRecord; } }
+
 // @f4 0x1422fd370  Scaleform/render/render_math2d.h:102
 // Reasoned: 2D distance between two points.
 struct Scaleform_Render_Math2D_Distance_Point
@@ -990,7 +992,7 @@ struct DispatchState {
     int flags;
 };
 
-void Scaleform_AllocatorBaseLH_258_Alloc(void* pheapAddr, void* size)
+void Scaleform_AllocatorBaseLH_258_Alloc(void* pheapAddr, void* size, const char*, unsigned int)
 {
     DispatchState state;
     state.code = 0x102;
@@ -1552,7 +1554,7 @@ unsigned char Scaleform_GFx_StaticTextDef_DefPointTestLocal(StaticTextDef* apThi
 
 // @f4 0x1422ff4c0  Scaleform/kernel/sf_allocator.h:359
 // Does nothing (an empty override or callback).
-void Scaleform_ConstructorMov_Scaleform_GFx_StaticTextRecord_Destruct()
+void Scaleform_ConstructorMov_Scaleform_GFx_StaticTextRecord_Destruct(Scaleform::GFx::StaticTextRecord** p)
 {
 }
 
@@ -1583,7 +1585,7 @@ void Scaleform_ConstructorMov_Destruct_StaticTextRecord()
 
 // @f4 0x1422ff4f0  Scaleform/kernel/sf_allocator.h:365
 // Does nothing (an empty override or callback).
-void Scaleform_ConstructorMov_Scaleform_GFx_StaticTextRecord_DestructArray()
+void Scaleform_ConstructorMov_Scaleform_GFx_StaticTextRecord_DestructArray(Scaleform::GFx::StaticTextRecord** p, unsigned __int64 count)
 {
 }
 

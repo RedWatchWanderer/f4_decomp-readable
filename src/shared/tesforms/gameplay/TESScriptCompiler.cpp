@@ -528,7 +528,7 @@ extern "C" void ScriptCompileData_ctor(ScriptCompileData*);
 void ScriptCompileData_dtor(ScriptCompileData*);
 uint8_t ScriptCompiler_Compile(void*, void*, ScriptCompileData*);
 
-uint8_t ScriptCompiler_CompilePartialScript(void* self, void* apScript, uint64_t apOwnerObject, int index)
+uint8_t ScriptCompiler_CompilePartialScript(void* self, void* apScript, uint64_t apOwnerObject, int index, bool abOnLoad)
 {
     __declspec(align(8)) ScriptCompileData compileData;
     void* saved = apScript;

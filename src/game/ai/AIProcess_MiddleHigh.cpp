@@ -1,4 +1,5 @@
 // Functions of game/ai/AIProcess_MiddleHigh in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -63,6 +64,9 @@
 #include "layout/EquippedItem.h"
 #include "layout/NiPointer_Actor.h"
 #include "layout/NiPointer_EquippedItemData.h"
+
+template <class L, class R> struct ArrayEqualFunctor;
+struct ActorInventoryEvent;
 
 // @f4 0x140e6e770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_MiddleHigh_lambda_3917b636_operator_call {
@@ -5095,10 +5099,6 @@ struct AIProcess {
 };
 
 class TESBoundObject;
-struct TESObjectREFR {
-    uint8_t unk00[0xe0];
-    TESBoundObject* data_pObjectReference;
-};
 
 extern "C" bool AIProcess_ShouldDisableCharController(const AIProcess* self, TESObjectREFR* apFurnitureRef, uint32_t aiFurnitureNum)
 {
@@ -5108,7 +5108,7 @@ extern "C" bool AIProcess_ShouldDisableCharController(const AIProcess* self, TES
     bool bisPerch = TESObjectREFR_IsPerch(apFurnitureRef);
     void* rcx;
     if (TESObjectREFR_IsFurniture(apFurnitureRef)) {
-        rcx = apFurnitureRef->data_pObjectReference;
+        rcx = apFurnitureRef->data.pObjectReference;
     } else {
         rcx = nullptr;
     }
@@ -6409,12 +6409,6 @@ void AIProcess::KnockParalyze(Actor& arActor) {
 // @f4 0x140e73f40  game/ai/AIProcess_MiddleHigh.cpp:3938
 namespace ns_AIProcess_KnockExplosion {
 class Actor;
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 class TaskQueueInterface;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
@@ -12903,13 +12897,6 @@ extern "C" void AIProcess_ClearNodes(AIProcess* self)
 namespace ns_AIProcess_LoadCharController {
 // src: PC_PDB_2019 0x140e7a360  AIProcess::LoadCharController (Game/AI/AIProcess_MiddleHigh.cpp)
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-};
 class hkVector4f {  // src: reasoned (stand-in for hkVector4f)
 public:
     __m128 m_quad;
@@ -18864,7 +18851,8 @@ bool BSTObjectArena_BSClothExtraData_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectA
 // @f4 0x140e88d00  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_ActorInventoryEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
+int Find_ActorInventoryEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start,
+    const ArrayEqualFunctor<BSTEventSink<ActorInventoryEvent>*,BSTEventSink<ActorInventoryEvent>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arr->count;
@@ -18936,7 +18924,8 @@ struct SegmentedPointerArray {
 };
 
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
+int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value,
+    const ArrayEqualFunctor<BSClothExtraData*,BSClothExtraData*>& arFunctor)
 {
     int iretIndex = 0;
     SegmentIterator it = array->Begin();
@@ -18959,7 +18948,8 @@ int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* val
 
 // @f4 0x140e88ec0  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride10FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
+uint32_t FindDwordKeyAt0Stride10FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start,
+    const ArrayEqualFunctor<CommandedActorData,CommandedActorData>& arFunctor) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
@@ -21313,11 +21303,12 @@ struct PointerArrayHolder {
     BSTArrayHeapAllocator items;
     BSTArrayBase count;
 
-    bool IsInArray_TESObjectREFR_BSScrapArrayAllocator(void* const& item);
+    bool IsInArray_TESObjectREFR_BSScrapArrayAllocator(void* const& item, const ArrayEqualFunctor<TESObjectREFR*,TESObjectREFR*>& arFunctor);
 };
 
 // src: reasoned name (linear search of the pointer array, true when found)
-bool PointerArrayHolder::IsInArray_TESObjectREFR_BSScrapArrayAllocator(void* const& arValue)
+bool PointerArrayHolder::IsInArray_TESObjectREFR_BSScrapArrayAllocator(void* const& arValue,
+    const ArrayEqualFunctor<TESObjectREFR*,TESObjectREFR*>& arFunctor)
 {
     uint32_t size = count.size;
     int32_t index = -1;

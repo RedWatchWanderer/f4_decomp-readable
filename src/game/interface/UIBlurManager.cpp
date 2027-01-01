@@ -11,6 +11,9 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/BlurEvent_BlurEventType.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct BlurEvent;
+
 // @f4 0x1412b82e0  game/interface/UIBlurManager.cpp:28
 namespace ns_UIBlurManager_dtor {
 uint64_t DefaultObjectsReadyEvent_UnregisterSink();
@@ -181,7 +184,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BlurEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BlurEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<BlurEvent>*,BSTEventSink<BlurEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

@@ -2787,7 +2787,7 @@ void BGSParticleObjectCloneTask::Run()
 
 // @f4 0x140736f00  bscore/bstscrapset.h:35
 // Copies the leading pointer-sized value from src into dst.
-void BSTScrapSet_Entry_Set_NiAVObject(void** dst, void** arKey) {
+void BSTScrapSet_Entry_Set_NiAVObject(void** dst, void** arKey, NiAVObject* const&) {
     *dst = *arKey;
 }
 

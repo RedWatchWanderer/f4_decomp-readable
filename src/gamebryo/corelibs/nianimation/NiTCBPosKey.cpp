@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiTCBPosKey in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -428,47 +429,6 @@ void FillTCBPositionCoefficients(NiTCBPosKey *pkKeys, unsigned uiNumKeys) {
 
 // @f4 0x141c53cb0  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:115
 namespace ns_NiTCBPosKey_CalculateDVals {
-struct NiPoint3 {
-    float x, y, z;
-
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3& operator+=(const NiPoint3& other) {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-
-    NiPoint3 operator-(const NiPoint3& other) const {
-        return NiPoint3(x - other.x, y - other.y, z - other.z);
-    }
-
-    NiPoint3 operator+(const NiPoint3& other) const {
-        NiPoint3 result = *this;
-        result += other;
-        return result;
-    }
-
-    NiPoint3 operator*(float scale) const {
-        return NiPoint3(scale * x, scale * y, scale * z);
-    }
-
-    NiPoint3& operator*=(float scale) {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-};
 
 struct NiTCBPosKey {
     float m_fTime;

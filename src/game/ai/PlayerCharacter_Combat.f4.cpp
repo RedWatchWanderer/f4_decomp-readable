@@ -1,4 +1,6 @@
 // Functions of game/ai/PlayerCharacter_Combat in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -11,6 +13,7 @@
 #include "shared/TESObjectWEAP.h"
 #include "types/BGSAction.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "NiPoint3.h"
 
 // @f4 0x140efb9d0  game/ai/PlayerCharacter_Combat.cpp:1941
 namespace ns_PlayerCharacter_DrawWeaponMagicHands {
@@ -193,16 +196,6 @@ void PlayerCharacter::DrawWeaponMagicHands(bool abDraw)
 
 // @f4 0x140efbed0  game/ai/PlayerCharacter_Combat.cpp:374
 namespace ns_PlayerCharacter_FindActorsToDisplayOnTheHUD {
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-};
 
 class Actor
 {

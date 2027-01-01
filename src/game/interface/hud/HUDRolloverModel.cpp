@@ -51,6 +51,17 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct HUDCommmandModeEvent;
+struct HUDReinitializedEvent;
+struct AutoLoadDoorRolloverEvent;
+struct PickRefStateChangedEvent;
+class CompanionMenuEnabled;
+class InventoryUpdateEvent;
+class PlayerCommandTypeEvent;
+class QuickContainerStateRequiresUpdate;
+class PipboyLightEvent;
+
 // @f4 0x140ab6060  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRolloverModel_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -7149,7 +7160,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_HUDCommmandModeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_HUDCommmandModeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<HUDCommmandModeEvent>*,BSTEventSink<HUDCommmandModeEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -7187,7 +7199,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_HUDReinitializedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_HUDReinitializedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<HUDReinitializedEvent>*,BSTEventSink<HUDReinitializedEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -7225,7 +7238,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<AutoLoadDoorRolloverEvent> >*,BSTEventSink<BSTValueRequestEvent<AutoLoadDoorRolloverEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -7263,7 +7277,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_HUDCommmandModeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_HUDCommmandModeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<HUDCommmandModeEvent> >*,BSTEventSink<BSTValueRequestEvent<HUDCommmandModeEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -7301,7 +7316,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_HUDReinitializedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_HUDReinitializedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<HUDReinitializedEvent> >*,BSTEventSink<BSTValueRequestEvent<HUDReinitializedEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -7339,7 +7355,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_PickRefStateChangedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_PickRefStateChangedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PickRefStateChangedEvent> >*,BSTEventSink<BSTValueRequestEvent<PickRefStateChangedEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -7377,7 +7394,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_CompanionMenuEnabled_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_CompanionMenuEnabled_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<CompanionMenuEnabled> >*,BSTEventSink<BSTValueRequestEvent<CompanionMenuEnabled> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -7415,7 +7433,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_InventoryUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_InventoryUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<InventoryUpdateEvent> >*,BSTEventSink<BSTValueRequestEvent<InventoryUpdateEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -7453,7 +7472,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_PlayerCommandTypeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_PlayerCommandTypeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<PlayerCommandTypeEvent> >*,BSTEventSink<BSTValueRequestEvent<PlayerCommandTypeEvent> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -7491,7 +7511,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_QuickContainerStateRequiresUpdate_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_QuickContainerStateRequiresUpdate_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<QuickContainerStateRequiresUpdate> >*,BSTEventSink<BSTValueRequestEvent<QuickContainerStateRequiresUpdate> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -7529,7 +7550,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_InventoryUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_InventoryUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<InventoryUpdateEvent>*,BSTEventSink<InventoryUpdateEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -7567,7 +7589,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PipboyLightEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_PipboyLightEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PipboyLightEvent>*,BSTEventSink<PipboyLightEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -7605,7 +7628,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PlayerCommandTypeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_PlayerCommandTypeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PlayerCommandTypeEvent>*,BSTEventSink<PlayerCommandTypeEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -8125,10 +8149,12 @@ struct ListenerList
     size_t capacity;
     uint32_t count;
 
-    bool IsInArray_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_ArrayEqualFunctor(EventListener* const& listener) const;
+    bool IsInArray_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_ArrayEqualFunctor(EventListener* const& listener,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<AutoLoadDoorRolloverEvent> >*,BSTEventSink<BSTValueRequestEvent<AutoLoadDoorRolloverEvent> >*>& arFunctor) const;
 };
 
-bool ListenerList::IsInArray_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_ArrayEqualFunctor(EventListener* const& listener) const
+bool ListenerList::IsInArray_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_ArrayEqualFunctor(EventListener* const& listener,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<AutoLoadDoorRolloverEvent> >*,BSTEventSink<BSTValueRequestEvent<AutoLoadDoorRolloverEvent> >*>& arFunctor) const
 {
     const uint32_t missing = uint32_t(-1);
     uint32_t found = missing;
@@ -8236,7 +8262,8 @@ struct BSTArray
 };
 
 // Reports whether the array holds the pointer given by address.
-bool IsInArray_BSTValueRequestEvent_HUDReinitializedEvent(BSTArray* arArray, void** arValue)
+bool IsInArray_BSTValueRequestEvent_HUDReinitializedEvent(BSTArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<HUDReinitializedEvent> >*,BSTEventSink<BSTValueRequestEvent<HUDReinitializedEvent> >*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i)

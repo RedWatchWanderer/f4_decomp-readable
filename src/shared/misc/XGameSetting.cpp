@@ -56,7 +56,7 @@ bool GameSettingCollection::GameSettingCollection_Close()
 
 // @f4 0x140254d50  shared/misc/XGameSetting.cpp:35
 // Always false (a trivial override).
-bool DefaultWriteSetting()
+bool DefaultWriteSetting(Setting&)
 {
     return false;
 }

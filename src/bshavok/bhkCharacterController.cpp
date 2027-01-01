@@ -65,6 +65,12 @@
 #include "enums/SHAPE_TYPES.h"
 #include "types/hknpCharacterState.h"
 
+struct hknpCollisionQueryContext;
+struct hknpClosestPointsQuery;
+struct hknpShapeQueryInfo;
+class hknpCollisionQueryCollector;
+struct hknpShapeCastQuery;
+
 // @f4 0x141d959d0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1199
 namespace ns_hkMath_quadSin_bhkCharacterController {
 extern __m128 hkMath_hkSse_signMask;
@@ -3739,7 +3745,9 @@ bool bhkCharacterController_CheckLayerPenetration(int aeLayer)
 // @f4 0x141d9dda0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:151
 namespace ns_notImplementedClosestPoints_bhkCharacterController {
 // Does nothing (an empty override or callback).
-void notImplementedClosestPoints_bhkCharacterController()
+void notImplementedClosestPoints_bhkCharacterController(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
 }
 }   // namespace ns_notImplementedClosestPoints_bhkCharacterController
@@ -3747,7 +3755,9 @@ void notImplementedClosestPoints_bhkCharacterController()
 // @f4 0x141d9ddb0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:162
 namespace ns_nopClosestPoints_bhkCharacterController {
 // Does nothing (an empty override or callback).
-void nopClosestPoints_bhkCharacterController()
+void nopClosestPoints_bhkCharacterController(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
 }
 }   // namespace ns_nopClosestPoints_bhkCharacterController
@@ -3755,14 +3765,20 @@ void nopClosestPoints_bhkCharacterController()
 // @f4 0x141d9ddc0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:173
 namespace ns_notImplementedShapeCast_bhkCharacterController {
 // Does nothing (an empty override or callback).
-void notImplementedShapeCast_bhkCharacterController()
+void notImplementedShapeCast_bhkCharacterController(hknpCollisionQueryContext* queryContext, const hknpShapeCastQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector,
+    hknpCollisionQueryCollector* startCollector)
 {
 }
 }   // namespace ns_notImplementedShapeCast_bhkCharacterController
 
 // @f4 0x141d9ddd0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:184
 // Does nothing (an empty override or callback).
-void nopShapeCast_bhkCharacterController()
+void nopShapeCast_bhkCharacterController(hknpCollisionQueryContext* queryContext, const hknpShapeCastQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector,
+    hknpCollisionQueryCollector* startCollector)
 {
 }
 
@@ -6451,19 +6467,6 @@ void BSTArrayBase_dtor(BSTArrayBase* array);
 class bhkNPCollisionObject : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 
 // BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>
@@ -7987,29 +7990,6 @@ private:
 //   leaves `this`'s home slot unused); not solved by six spellings of Clear and four of DestructItems.
 
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : object(0) {}
-    // Copy, then re-read the source (it may alias), count, and store again: the game's code (0x141da2df0).
-    NiPointer(const NiPointer& aRhs) : object(aRhs.object)
-    {
-        T* p = aRhs.object;
-        if (p) {
-            p->IncRefCount();
-        }
-        object = p;
-    }
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
-
 class bhkNPCollisionObject : public NiRefObject {
 };
 
@@ -8026,7 +8006,6 @@ public:
     void* data;           // 08
     uint32_t capacity;    // 10
 };
-template <class T> class NiPointer { public: T* m_pObject; };
 class bhkNPCollisionObject;
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

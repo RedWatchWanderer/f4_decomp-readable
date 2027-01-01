@@ -22,6 +22,10 @@
 #include "shared/FixedString.h"
 #include "shared/HashEntry.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0> class BSTEventSink;
+namespace BSScript { struct LogEvent; }
+
 // @f4 0x14270a120  bsscript/BSScriptErrorLogger.cpp:48
 namespace ns_BSScript_ICachedErrorMessage_ctor {
 extern const char BSScript_ICachedErrorMessage_vftable[];
@@ -972,7 +976,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_LogEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_LogEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSScript::LogEvent>*,BSTEventSink<BSScript::LogEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -1515,10 +1520,12 @@ public:
         return found;
     }
 
-    bool IsInArray_BSScript(const uint64_t& value) const;
+    bool IsInArray_BSScript(const uint64_t& value,
+    const ArrayEqualFunctor<BSTEventSink<BSScript::LogEvent>*,BSTEventSink<BSScript::LogEvent>*>& arFunctor) const;
 };
 
-bool BSTArray::IsInArray_BSScript(const uint64_t& arValue) const {
+bool BSTArray::IsInArray_BSScript(const uint64_t& arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSScript::LogEvent>*,BSTEventSink<BSScript::LogEvent>*>& arFunctor) const {
     return Find(arValue) != kInvalidIndex;
 }
 }   // namespace ns_IsInArray_BSScript_LogEvent_ArrayEqualFunctor

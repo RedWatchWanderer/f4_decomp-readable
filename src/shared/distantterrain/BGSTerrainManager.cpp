@@ -1,4 +1,7 @@
 // Functions of shared/distantterrain/BGSTerrainManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -32,6 +35,8 @@
 #include "layout/TES.h"
 #include "layout/TESObjectCELL.h"
 #include "MemoryManager.h"
+
+template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x1407c0e20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerrainManager_lambda_3917b636_operator_call {
@@ -325,10 +330,10 @@ struct BGSTerrainManager
 {
     uint8_t unknown000[0x10];
     BGSTerrainNode* pRootNode;
-    void* GetTreeBlockForPoint();
+    void* GetTreeBlockForPoint(const NiPoint3& aPoint);
 };
 
-void* BGSTerrainManager::GetTreeBlockForPoint()
+void* BGSTerrainManager::GetTreeBlockForPoint(const NiPoint3& aPoint)
 {
     void* field = pRootNode;
     if (field)
@@ -1067,20 +1072,6 @@ void* ResolveEffectiveObjectReference(layout::TESObjectCELL* apCurrentCell)
 
 // @f4 0x1407c2e90  shared/distantterrain/BGSTerrainManager.cpp:1065
 namespace ns_BGSTerrainManager_SetClipVolume {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3(const NiPoint3 &o) : x(o.x), y(o.y), z(o.z) {}
-    NiPoint3 &operator=(const NiPoint3 &o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-};
 class NiPoint4 {
 public:
     struct NiPoint4Struct {
@@ -1759,7 +1750,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSTerrainNode(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BGSTerrainNode(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BGSTerrainNode*,BGSTerrainNode*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

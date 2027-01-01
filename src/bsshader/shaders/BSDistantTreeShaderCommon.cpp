@@ -71,7 +71,7 @@ const char* BSDistantTreeShaderPixelConstants_GetString(uint32_t auiIndex)
 
 // @f4 0x1428dfb00  bsshader/shaders/BSDistantTreeShaderCommon.cpp:84
 // 1 for the values 0 and 1, 0 otherwise.
-uint32_t BSDistantTreeShaderPixelConstants_GetSize(uint32_t auiIndex)
+uint32_t BSDistantTreeShaderPixelConstants_GetSize(uint32_t auiIndex, unsigned int)
 {
     switch (auiIndex) {
     case 0:

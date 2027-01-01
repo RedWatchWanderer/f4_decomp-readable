@@ -1,4 +1,5 @@
 // Functions of game/ai/camera/PlayerCamera in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -71,6 +72,10 @@
 #include "layout/BSTSmallArray_TESCameraState.h"
 #include "layout/BSTSmartPointer_TESCameraState.h"
 #include "layout/PlayerCamera.h"
+
+template <class L, class R> struct ArrayEqualFunctor;
+class BleedoutCameraState;
+class FurnitureCameraState;
 
 // @f4 0x1412489b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerCamera_lambda_3917b636_operator_call {
@@ -2184,19 +2189,6 @@ public:
     void UpdateFollowersPackages();
 };
 
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3& operator+=(const NiPoint3& offset)
-    {
-        x += offset.x;
-        y += offset.y;
-        z += offset.z;
-        return *this;
-    }
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer {
 public:
@@ -2471,13 +2463,6 @@ struct Object4
 {
     uint8_t pad0[0x2a];
     unsigned char m2a;
-};
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
 };
 
 extern "C" Object4* appMain;
@@ -5138,7 +5123,8 @@ uint32_t BSTArray_Add_PlayerCamera(void* pThis, void* aP0) {
 }   // namespace ns_BSTArray_Add_PlayerCamera
 
 // @f4 0x14124efb0  bscore/bstarrayalg.h:197
-uint32_t Find_BleedoutCameraState(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_BleedoutCameraState(uint8_t* arr, const uint64_t* key, uint32_t start,
+    const ArrayEqualFunctor<BSTSmartPointer<TESCameraState,BSTSmartPointerIntrusiveRefCount>,BleedoutCameraState*>& arFunctor)
 {
     uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 112);
     uint32_t idx = static_cast<uint32_t>(-1);
@@ -5154,7 +5140,8 @@ uint32_t Find_BleedoutCameraState(uint8_t* arr, const uint64_t* key, uint32_t st
 }
 
 // @f4 0x14124f010  bscore/bstarrayalg.h:197
-uint32_t Find_PlayerCamera(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_PlayerCamera(uint8_t* arr, const uint64_t* key, uint32_t start,
+    const ArrayEqualFunctor<BSTSmartPointer<TESCameraState,BSTSmartPointerIntrusiveRefCount>,FurnitureCameraState*>& arFunctor)
 {
     uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 112);
     uint32_t idx = static_cast<uint32_t>(-1);
@@ -5170,7 +5157,8 @@ uint32_t Find_PlayerCamera(uint8_t* arr, const uint64_t* key, uint32_t start)
 }
 
 // @f4 0x14124f070  bscore/bstarrayalg.h:197
-uint32_t Find_PlayerCamera_2(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_PlayerCamera_2(uint8_t* arr, const uint64_t* key, uint32_t start,
+    const ArrayEqualFunctor<BSTSmartPointer<TESCameraState,BSTSmartPointerIntrusiveRefCount>,FurnitureCameraState const*>& arFunctor)
 {
     uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 112);
     uint32_t idx = static_cast<uint32_t>(-1);

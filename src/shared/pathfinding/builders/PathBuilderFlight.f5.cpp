@@ -28,6 +28,7 @@
 #include "OBJ_REFR.h"
 #include <DirectXMath.h>
 #include "enums/DEFAULT_OBJECT.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x14079b500  shared/pathfinding/builders/PathBuilderFlight.cpp:328
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -932,33 +933,6 @@ class TESObjectCELL;
 class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-  public:
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t mLock;
-    uint64_t pSinksA_pBuffer;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t pPendingRegistersA_pBuffer;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t pPendingUnregistersA_pBuffer;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    TESObjectCELL* pParentCell;
-    OBJ_REFR data;
-    LOADED_REF_DATA* pLoadedData;
-    BGSInventoryList* pInventoryList;
-    ExtraDataList* spExtraList;
-    uint64_t unk108;
-};
 
 
 // src: PC_PDB_2019 ActorState

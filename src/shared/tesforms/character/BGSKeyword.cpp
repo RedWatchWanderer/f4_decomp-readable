@@ -22,6 +22,8 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "types/BGSAttractionRule.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140568740  shared/tesforms/character/BGSKeyword.cpp:33
 namespace ns_BGSKeyword_ctor {
 uint64_t TESForm_ctor();
@@ -679,7 +681,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSKeyword_ArrayEqualFunctor_BSTArray_BGSKeyword(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSKeyword_ArrayEqualFunctor_BSTArray_BGSKeyword(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSKeyword*,BGSKeyword*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -697,7 +700,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSKeyword_ArrayEqualFunctor_BSTArray_BGSKeyword_2(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSKeyword_ArrayEqualFunctor_BSTArray_BGSKeyword_2(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSKeyword*,BGSKeyword const*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

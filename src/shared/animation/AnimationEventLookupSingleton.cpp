@@ -31,6 +31,9 @@
 #include "enums/BSEventNotifyControl.h"
 #include "layout/BSResource_ID.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct AnimationDataCleanupEvent;
+
 // @f4 0x14002acc0  shared/animation/AnimationEventLookupSingleton.cpp:87
 namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton {
 struct ImportantEventData;
@@ -1426,11 +1429,13 @@ namespace ns_Find_AnimationDataCleanupEvent_ArrayEqualFunctor {
 // An engine array of 8-byte elements (pointers): the heap block, then the element count.  src: modding community (layout)
 class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    int32_t Find_AnimationDataCleanupEvent_ArrayEqualFunctor(void* const& item, uint32_t startIndex) const;
+    int32_t Find_AnimationDataCleanupEvent_ArrayEqualFunctor(void* const& item, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<AnimationDataCleanupEvent>*,BSTEventSink<AnimationDataCleanupEvent>*>& arFunctor) const;
 };
 
 // Index of the first element equal to item at or after startIndex, or -1.
-int32_t BSTPointerArray::Find_AnimationDataCleanupEvent_ArrayEqualFunctor(void* const& arValue, uint32_t aiStartIndex) const
+int32_t BSTPointerArray::Find_AnimationDataCleanupEvent_ArrayEqualFunctor(void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<AnimationDataCleanupEvent>*,BSTEventSink<AnimationDataCleanupEvent>*>& arFunctor) const
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < size && index == -1; ++i) {
@@ -1614,7 +1619,8 @@ struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8
     uint32_t iSize;
 };
 
-uint32_t Find_BSFixedString_8(const BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* arArray, const uint64_t* arValue, uint32_t aiStartIndex)
+uint32_t Find_BSFixedString_8(const BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSFixedString,BSFixedString>& arFunctor)
 {
     const uint32_t isize = arArray->iSize;
     uint32_t result = UINT32_MAX;
@@ -1931,7 +1937,8 @@ struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8 {
 };
 
 // Returns whether the array holds the given pointer.  src: reasoned name
-bool IsInArray_BSFixedString_8(BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* arArray, void* const& arValue)
+bool IsInArray_BSFixedString_8(BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BSFixedString,BSFixedString>& arFunctor)
 {
     int index = -1;
     for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {

@@ -78,6 +78,9 @@
 #include "layout/BShkbUtils_SavedPoseMatchingGenData.h"
 #include "layout/NiQuaternion.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0, class T1> struct BSTTuple;
+
 // @f4 0x14161b6b0  bsanimation/BShkbAnimationGraph.cpp:99
 namespace ns_BSAnimationGraphEventUtils_QStateEnterPayload {
 extern int S2_BShkbAnimationGraph;
@@ -1097,7 +1100,7 @@ void BShkbAnimationGraph::KillNonTransControllers()
 namespace ns_BShkbAnimationGraph_OutputToGamebryo {
 extern void BShkbUtils_SyncSceneGraphs(uint64_t, uint64_t, uint64_t, uint64_t);
 
-short BShkbAnimationGraph_OutputToGamebryo(int64_t self, uint16_t auiNumBones)
+short BShkbAnimationGraph_OutputToGamebryo(int64_t self, uint16_t auiNumBones, const hkQsTransformf* apWorldFromModel)
 {
   if (auiNumBones != 0) {
     BShkbUtils_SyncSceneGraphs((uint64_t)((int64_t)*(short *)(**(int64_t * *)&((fields::BShkbAnimationGraph *)self)->CharacterInstance_m_generatorOutput + 0x34) +
@@ -1182,7 +1185,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -1216,7 +1219,7 @@ void BShkbAnimationGraph_RescanNonTransTargets(int64_t self)
                 } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
                 if ((newVal & 0xffff) == 0)
                 {
-                    ((HkReferencedObject*)tfinder[0])->vf3();
+                    ((HkReferencedObject*)tfinder[0])->deleteThisReferencedObject();
                 }
             }
         }
@@ -4070,7 +4073,7 @@ public:
     virtual void ReadVector4(void *out);
     virtual void ReadQuaternion(void *out);
     virtual void Unk_06();
-    virtual void ReadFloat(void *out);
+    virtual void ReadImpl(void *out);
 };
 
 struct Quad_ReadSavedLookAtModifierBoneData { uint8_t bytes[16]; };
@@ -4101,17 +4104,17 @@ void ReadSavedLookAtModifierBoneData(IAnimationStreamRead *arReadFrom, uint8_t *
 {
     ReadQuat(arReadFrom, arBoneData);
     ReadVec(arReadFrom, arBoneData + 0x10);
-    arReadFrom->ReadFloat(arBoneData + 0x20);
-    arReadFrom->ReadFloat(arBoneData + 0x24);
-    arReadFrom->ReadFloat(arBoneData + 0x28);
+    arReadFrom->ReadImpl(arBoneData + 0x20);
+    arReadFrom->ReadImpl(arBoneData + 0x24);
+    arReadFrom->ReadImpl(arBoneData + 0x28);
     ReadMat(arReadFrom, arBoneData + 0x2c);
     ReadMat(arReadFrom, arBoneData + 0x5c);
-    arReadFrom->ReadFloat(arBoneData + 0x8c);
-    arReadFrom->ReadFloat(arBoneData + 0x90);
+    arReadFrom->ReadImpl(arBoneData + 0x8c);
+    arReadFrom->ReadImpl(arBoneData + 0x90);
     ReadMat(arReadFrom, arBoneData + 0x94);
     ReadMat(arReadFrom, arBoneData + 0xc4);
-    arReadFrom->ReadFloat(arBoneData + 0xf4);
-    arReadFrom->ReadFloat(arBoneData + 0xf8);
+    arReadFrom->ReadImpl(arBoneData + 0xf4);
+    arReadFrom->ReadImpl(arBoneData + 0xf8);
 }
 }   // namespace ns_ReadSavedLookAtModifierBoneData
 
@@ -4921,7 +4924,8 @@ struct SearchValue
     uint64_t second;
 };
 
-int Find_BSTTuple_BSFixedString_ArrayEqualFunctor_BSScrapArrayAllocator(BSTArray* arArray, SearchValue* arValue, uint32_t aiStartIndex)
+int Find_BSTTuple_BSFixedString_ArrayEqualFunctor_BSScrapArrayAllocator(BSTArray* arArray, SearchValue* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTTuple<BSFixedString,BSFixedString>,BSTTuple<BSFixedString,BSFixedString> >& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -7364,7 +7368,8 @@ struct BSTArray {
 
 void BSTArray_Remove_BSFixedString_BSScrapArrayAllocator(BSTArray* array, uint32_t index, uint32_t count);
 
-bool RemoveFirstEqual_BSTTuple_BSFixedString_ArrayEqualFunctor_BSScrapArrayAllocator(BSTArray* arArray, const PairEntry* arValue)
+bool RemoveFirstEqual_BSTTuple_BSFixedString_ArrayEqualFunctor_BSScrapArrayAllocator(BSTArray* arArray, const PairEntry* arValue,
+    const ArrayEqualFunctor<BSTTuple<BSFixedString,BSFixedString>,BSTTuple<BSFixedString,BSFixedString> >& arFunctor)
 {
     uint32_t size = arArray->iSize;
     uint32_t index = UINT32_MAX;
@@ -9923,7 +9928,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -9952,7 +9957,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_48478ede(NiAVObject* apAVObject
                 collision->flags |= 0x400;
         }
 
-        Node* node = apAVObject->unk20();
+        Node* node = apAVObject->IsNode();
         if (node) {
             uint32_t count = node->count;
             for (; index < count; ++index) {

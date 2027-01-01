@@ -2269,7 +2269,7 @@ struct RangeSource {
 
 struct RangeTarget {
     virtual void unk00() = 0;
-    virtual void unk08(uint32_t first, uint32_t second, void* begin, uint64_t length) = 0;
+    virtual void Visit(uint32_t first, uint32_t second, void* begin, uint64_t length) = 0;
 };
 
 void Scaleform_HeapPT_AllocLite_visitUnusedNode(ShiftArg* shiftArg, RangeSource* source, RangeTarget* target, uint32_t first)
@@ -2281,5 +2281,5 @@ void Scaleform_HeapPT_AllocLite_visitUnusedNode(ShiftArg* shiftArg, RangeSource*
     uint64_t end = (base + byteCount) & ~0xfffULL;
     if (begin + 0x1000 > end)
         return;
-    target->unk08(first, 0, (void*)begin, end - begin);
+    target->Visit(first, 0, (void*)begin, end - begin);
 }

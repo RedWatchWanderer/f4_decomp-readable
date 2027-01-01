@@ -2422,7 +2422,7 @@ void DirectX_D3DXDecodeBC7(void* pColor, void* pBC)
 
 void DirectX_D3DX_BC6H_Encode(void*, int, void*);
 
-void DirectX_D3DXEncodeBC6HU(void* pBC, void* pColor)
+void DirectX_D3DXEncodeBC6HU(void* pBC, void* pColor, unsigned long flags)
 {
     DirectX_D3DX_BC6H_Encode(pBC, 0, pColor);
 }
@@ -2431,7 +2431,7 @@ void DirectX_D3DXEncodeBC6HU(void* pBC, void* pColor)
 namespace ns_DirectX_D3DXEncodeBC6HS {
 namespace DirectX { class HDRColorA; class D3DX_BC6H { public: void Encode(bool, const HDRColorA* const); }; }
 
-void DirectX_D3DXEncodeBC6HS(DirectX::D3DX_BC6H* pBC, const DirectX::HDRColorA* pColor)
+void DirectX_D3DXEncodeBC6HS(DirectX::D3DX_BC6H* pBC, const DirectX::HDRColorA* pColor, unsigned long flags)
 {
     pBC->Encode(true, pColor);
 }

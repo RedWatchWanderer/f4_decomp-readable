@@ -12,6 +12,8 @@
 #include "types/hclVectorBuffer.h"
 #include "types/hclTransformSet.h"
 
+namespace hclNSBoneSpaceDeformer { struct IgnoreComponent; }
+
 // @f4 0x141e60060  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPOperatorCpu.cpp:22
 extern "C" {
     extern void* hclBoneSpaceSkinPOperator_vftable[];
@@ -222,7 +224,9 @@ struct Output {
 };
 
 // Skins four vertices: each blends four weighted 4x4 matrices and stores the xyz result.
-void hclBoneSpaceDeformer_boneSpaceDeformBlock_FloatComponent_FourBlendEntryBlock(const __m128* input, const uint16_t* indices, const __m128* palette, Output** output)
+void hclBoneSpaceDeformer_boneSpaceDeformBlock_FloatComponent_FourBlendEntryBlock(const __m128* input, const uint16_t* indices, const __m128* palette, Output** output,
+    const hclNSBoneSpaceDeformer::IgnoreComponent& normalAccess, const hclNSBoneSpaceDeformer::IgnoreComponent& tangentAccess,
+    const hclNSBoneSpaceDeformer::IgnoreComponent& biTangentAccess)
 {
     _mm_prefetch((const char*)indices, _MM_HINT_NTA);
     const uint16_t* matrixIndex = indices + 4;
@@ -265,7 +269,9 @@ struct FloatComponent {
     hclVectorBuffer* buf;
 };
 
-void hclBoneSpaceDeformer_boneSpaceDeformBlock_FloatComponent_ThreeBlendEntryBlock(const __m128* currentBlendValues, const ThreeBlendEntryBlock* currentBlendBlock, const hkMatrix4f* compositeMatrices, FloatComponent* positionAccess)
+void hclBoneSpaceDeformer_boneSpaceDeformBlock_FloatComponent_ThreeBlendEntryBlock(const __m128* currentBlendValues, const ThreeBlendEntryBlock* currentBlendBlock, const hkMatrix4f* compositeMatrices, FloatComponent* positionAccess,
+    const hclNSBoneSpaceDeformer::IgnoreComponent& normalAccess, const hclNSBoneSpaceDeformer::IgnoreComponent& tangentAccess,
+    const hclNSBoneSpaceDeformer::IgnoreComponent& biTangentAccess)
 {
     _mm_prefetch((const char*)currentBlendBlock, _MM_HINT_NTA);
     const uint16_t* matIdx = currentBlendBlock->matIdx;
@@ -396,7 +402,9 @@ struct Buffer {
     uint8_t stride;             // 0x0c
 };
 
-void hclBoneSpaceDeformer_boneSpaceDeformBlock_SIMDComponent_FourBlendEntryBlock(const __m128* currentBlendValues, const uint16_t* currentBlendBlock, const hkMatrix4f* compositeMatrices, Buffer** positionAccess)
+void hclBoneSpaceDeformer_boneSpaceDeformBlock_SIMDComponent_FourBlendEntryBlock(const __m128* currentBlendValues, const uint16_t* currentBlendBlock, const hkMatrix4f* compositeMatrices, Buffer** positionAccess,
+    const hclNSBoneSpaceDeformer::IgnoreComponent& normalAccess, const hclNSBoneSpaceDeformer::IgnoreComponent& tangentAccess,
+    const hclNSBoneSpaceDeformer::IgnoreComponent& biTangentAccess)
 {
     _mm_prefetch((const char*)currentBlendBlock, _MM_HINT_NTA);
     const uint16_t* matIndex = currentBlendBlock + 4;
@@ -430,7 +438,9 @@ struct Buffer
     uint8_t stride;         // 0x0c
 };
 
-void hclBoneSpaceDeformer_boneSpaceDeformBlock_SIMDComponent_ThreeBlendEntryBlock(const __m128* currentBlendValues, const uint16_t* currentBlendBlock, const __m128* compositeMatrices, Buffer** positionAccess) throw()
+void hclBoneSpaceDeformer_boneSpaceDeformBlock_SIMDComponent_ThreeBlendEntryBlock(const __m128* currentBlendValues, const uint16_t* currentBlendBlock, const __m128* compositeMatrices, Buffer** positionAccess,
+    const hclNSBoneSpaceDeformer::IgnoreComponent& normalAccess, const hclNSBoneSpaceDeformer::IgnoreComponent& tangentAccess,
+    const hclNSBoneSpaceDeformer::IgnoreComponent& biTangentAccess) throw()
 {
     _mm_prefetch((const char*)currentBlendBlock, _MM_HINT_NTA);
     const uint16_t* bones = currentBlendBlock + 5;
@@ -474,7 +484,9 @@ struct SIMDComponent {
     hclVectorBuffer* buf;
 };
 
-void hclBoneSpaceDeformer_boneSpaceDeformBlock_TwoBlendEntryBlock(const __m128* currentBlendValues, const TwoBlendEntryBlock* currentBlendBlock, const hkMatrix4f* compositeMatrices, SIMDComponent* positionAccess)
+void hclBoneSpaceDeformer_boneSpaceDeformBlock_TwoBlendEntryBlock(const __m128* currentBlendValues, const TwoBlendEntryBlock* currentBlendBlock, const hkMatrix4f* compositeMatrices, SIMDComponent* positionAccess,
+    const hclNSBoneSpaceDeformer::IgnoreComponent& normalAccess, const hclNSBoneSpaceDeformer::IgnoreComponent& tangentAccess,
+    const hclNSBoneSpaceDeformer::IgnoreComponent& biTangentAccess)
 {
     _mm_prefetch((const char*)currentBlendBlock, _MM_HINT_NTA);
     const uint16_t* matIdx = currentBlendBlock->matIdx;
@@ -785,7 +797,9 @@ struct VertexBuffer
 
 // Blends four vertices, each from four weighted bone transforms, and writes them to the buffer
 // (Havok skinning: vertex indices first, then four bone indices per vertex).
-void hclBoneSpaceDeformer_boneSpaceDeformBlock_LocalBlockUnpackedP(const __m128* currentBlendValues, const uint16_t* currentBlendBlock, const hkMatrix4f* compositeMatrices, VertexBuffer** positionAccess)
+void hclBoneSpaceDeformer_boneSpaceDeformBlock_LocalBlockUnpackedP(const __m128* currentBlendValues, const uint16_t* currentBlendBlock, const hkMatrix4f* compositeMatrices, VertexBuffer** positionAccess,
+    const hclNSBoneSpaceDeformer::IgnoreComponent& normalAccess, const hclNSBoneSpaceDeformer::IgnoreComponent& tangentAccess,
+    const hclNSBoneSpaceDeformer::IgnoreComponent& biTangentAccess)
 {
     _mm_prefetch((const char*)currentBlendBlock, _MM_HINT_NTA);
     const uint16_t* boneIndex = currentBlendBlock + 4;
@@ -2271,7 +2285,9 @@ struct VertexBuffer {
     uint8_t stride;
 };
 
-void hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock(const __m128* currentBlendValues, const uint16_t* current1BlendBlock, const __m128* compositeMatrices, VertexBuffer** positionAccess)
+void hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock(const __m128* currentBlendValues, const uint16_t* current1BlendBlock, const __m128* compositeMatrices, VertexBuffer** positionAccess,
+    const hclNSBoneSpaceDeformer::IgnoreComponent& normalAccess, const hclNSBoneSpaceDeformer::IgnoreComponent& tangentAccess,
+    const hclNSBoneSpaceDeformer::IgnoreComponent& biTangentAccess)
 {
     _mm_prefetch((const char*)current1BlendBlock, _MM_HINT_NTA);
     const uint16_t* bones = current1BlendBlock + 16;

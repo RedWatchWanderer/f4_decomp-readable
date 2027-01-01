@@ -14,7 +14,9 @@ history under their own names.
 - Original names for many local variables and parameters.
 - Original names for class members, in place of raw offsets such as `*(int*)(p + 0x40)`.
 - Named enumerators in place of bare numbers.
-- Virtual functions called by name, in place of calls through a table.
+- Virtual functions called by name, in place of calls through a table (reading and writing files is now `stream->Read(...)`).
+- All original parameters for 2,430 more functions, with their original types.
+- A first trial of shared classes: about 1,100 local copies of `NiPoint3`, `NiPointer`, `hkArray` and `TESObjectREFR` replaced by one definition each.
 - Text and number constants written out, in place of compiler labels.
 - Exception handling written the way the game has it, for 21 more functions.
 - Original small functions called again, in place of their written-out code: about 690 calls so far, such as `NiPoint3::Dot` and
@@ -25,8 +27,8 @@ history under their own names.
 here. Most names were placed by programs that line the builds up. Matching machine code does not prove a name, so **some names can be wrong**.
 
 **How it was checked.** All 269,826 functions matched in a full comparison of this exact source. For 440 names of constants, members and virtual functions, 60 of them
-made wrong on purpose, AI reviewers judged without knowing which: they found 55 of the 60 and called none of the other 380 wrong. Names of local variables were not part of
-that test. Much of this work was done with AI tools (Claude, with reviews by other models).
+made wrong on purpose, AI reviewers judged without knowing which: they found 55 of the 60 and called none of the other 380 wrong. For 300 names of local variables
+(45 of them exchanged on purpose) they found 43 of the 45 and called 2 of the other 255 wrong. Much of this work was done with AI tools (Claude, with reviews by other models).
 
 **What is still rough.** Most files still have their own copies of the types they use, and many functions still use raw offsets.
 

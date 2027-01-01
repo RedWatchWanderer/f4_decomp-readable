@@ -23,6 +23,9 @@
 #include "types/bhkIWorldStepListener.h"
 #include "types/ScrapHeap.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class bhkCharProxyController;
+
 // @f4 0x141dd1f70  bshavok/bhkCharProxyManager.cpp:130
 namespace ns_bhkCharProxyManager_RegisterCharProxyController {
 class bhkCharProxyController;
@@ -707,7 +710,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_bhkCharProxyController_ArrayEqualFunctor_NiPointer(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_bhkCharProxyController_ArrayEqualFunctor_NiPointer(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<bhkCharProxyController*,NiPointer<bhkCharProxyController> >& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

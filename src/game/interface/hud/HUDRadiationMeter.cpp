@@ -23,6 +23,9 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct CurrentRadsDisplayMagnitude;
+
 // @f4 0x140aa7590  game/interface/hud/HUDRadiationMeter.cpp:124
 // src: reasoned name. An object shut down in two steps.
 class TwoStepObject {
@@ -177,7 +180,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_CurrentRadsDisplayMagnitude_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_CurrentRadsDisplayMagnitude_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<CurrentRadsDisplayMagnitude>*,BSTEventSink<CurrentRadsDisplayMagnitude>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -215,7 +219,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<CurrentRadsDisplayMagnitude> >*,BSTEventSink<BSTValueRequestEvent<CurrentRadsDisplayMagnitude> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -364,7 +369,8 @@ struct BSTArray {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_CurrentRadsDisplayMagnitude(BSTArray* arArray, void* const* arValue)
+bool IsInArray_CurrentRadsDisplayMagnitude(BSTArray* arArray, void* const* arValue,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<CurrentRadsDisplayMagnitude> >*,BSTEventSink<BSTValueRequestEvent<CurrentRadsDisplayMagnitude> >*>& arFunctor)
 {
     int found = -1;
 

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include "shared/PolymorphicObject.h"
+#include "NiPoint3.h"
 
 // @f4 0x1407990d0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSPathingNode {
@@ -27,13 +28,6 @@ struct Object2
     float m0;
     float m4;
     float m8;
-};
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
 };
 
 struct StackObj30

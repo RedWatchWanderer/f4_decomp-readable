@@ -69,7 +69,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Class(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Class(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358(Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358_at_8 + obj->unknown010, result, obj, result);
 }
@@ -111,7 +111,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_long {
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Scaleform_GFx_AS3_Class_1359_long_Func(void* unused, VM* vm, Source* obj, Value* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Scaleform_GFx_AS3_Class_1359_long_Func(void* unused, VM* vm, Source* obj, Value* record, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_UnboxArgV0_long args;
     args.Vm = vm;
@@ -17101,7 +17102,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual Scaleform_GFx_Value_ObjectInterface* vf10(int, int);
+    virtual Scaleform_GFx_Value_ObjectInterface* Alloc(int, int);
 };
 
 struct Scaleform_GFx_Value_ObjectInterface
@@ -17287,7 +17288,7 @@ MovieRoot* MovieRoot::Scaleform_GFx_AS3_MovieRoot_ctor(MemoryContextImpl* memCon
     self.ASFramesToExecute = 0;
     self.pMovieImpl = (MovieImpl*)pmovie;
     Scaleform_GFx_MovieImpl_SetASMovieRoot(pmovie, this);
-    Scaleform_GFx_Value_ObjectInterface* result7 = (Scaleform_GFx_Value_ObjectInterface*)(self.pMovieImpl->pHeap->vf10(0x10, 0));
+    Scaleform_GFx_Value_ObjectInterface* result7 = (Scaleform_GFx_Value_ObjectInterface*)(self.pMovieImpl->pHeap->Alloc(0x10, 0));
     Scaleform_GFx_Value_ObjectInterface* value9;
     if (result7 != 0)
     {

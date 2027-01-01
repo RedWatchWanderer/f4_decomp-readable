@@ -20,6 +20,9 @@
 #include "types/TESObjectCELL.h"
 #include "shared/Visitor.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class NavMesh;
+
 // @f4 0x1424e21b0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_ConnectExternalPortals {
 class ScrapHeap;
@@ -379,7 +382,8 @@ bool Unknown_Array::BSTArray_CopyTo_BSNavmeshObstacleData(Unknown_Array& arDestA
 
 // @f4 0x1424e26b0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator {
-int32_t Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTSmartPointer<NavMesh,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<NavMesh,BSTSmartPointerIntrusiveRefCount> >& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;

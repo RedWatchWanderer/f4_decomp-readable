@@ -1,6 +1,10 @@
 // Functions of shared/tempeffects/BSTerrainEffect in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
+#include "NiPoint3.h"
 
 // @f4 0x14073aa90  shared/tempeffects/BSTerrainEffect.cpp:165
 namespace ns_BSTerrainEffect_BoneAdjustment_SampleOrientation {
@@ -73,13 +77,6 @@ void BoneAdjustment::SampleOrientation(const NiMatrix3& arWorldToSkin) {
 
 // @f4 0x14073d140  shared/tempeffects/BSTerrainEffect.cpp:53
 namespace ns_PhysicsWorldHandler_AddToWorld {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    bool operator==(const NiPoint3& other) const { return x == other.x && y == other.y && z == other.z; }
-};
 
 struct hkVector4f {
     hkVector4f(float x, float y, float z, float w) : x(x), y(y), z(z), w(w) {}

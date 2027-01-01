@@ -24,6 +24,10 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/ButtonHintData.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0> class BSTEventSink;
+class ButtonBarMenuUpdateEvent;
+
 // @f4 0x140b04c70  game/interface/menus/ButtonBarMenu.cpp:33
 namespace ns_nsButtonBarMenu_ShowMenu {
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -1343,7 +1347,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ButtonBarMenuUpdateEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ButtonBarMenuUpdateEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<ButtonBarMenuUpdateEvent>*,BSTEventSink<ButtonBarMenuUpdateEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

@@ -7101,7 +7101,7 @@ struct BSPathingStreamRead {
     virtual void Unk_09();
     virtual void Unk_0A();
     virtual void Unk_0B();
-    virtual void Unk_0C(__int64);
+    virtual void DoReadNumericID(__int64);
 };
 struct BSNavmeshInfoMap {
     virtual void Unk_00();
@@ -7118,7 +7118,7 @@ unsigned char BSPathingStream_Trait_BSNavmeshTriLocation_Read(__int64 obj, BSNav
     *(__int64*)obj;
     __int64 value = (__int64)&value2;
     value2 = 0;
-    ((BSPathingStreamRead*)obj)->Unk_0C(value);
+    ((BSPathingStreamRead*)obj)->DoReadNumericID(value);
     unsigned int value3 = value2;
     if (value3 != 0) {
         ptr = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;

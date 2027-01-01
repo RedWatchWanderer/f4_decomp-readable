@@ -912,12 +912,6 @@ void Array::BSTArray_NiPoint3_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllo
 
 // @f4 0x140797880  bspathfinding/bspathingstreamhelper.h:226
 namespace ns_BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write {
-// An element of the source data: three consecutive floats.
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 // Stand-in for the source array: data pointer at 0x00, element count at 0x10.
 struct BSTArray_NiPoint3 {

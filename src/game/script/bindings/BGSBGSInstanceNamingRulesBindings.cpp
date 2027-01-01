@@ -10,6 +10,8 @@
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSTSmartPointer_IVirtualMachine.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x1412c7880  game/script/bindings/BGSBGSInstanceNamingRulesBindings.cpp:33
 namespace ns_GameScript_mem_InstanceNamingRules_MergeWith {
 // The base error-message constructor and destructor.  src: traced callee
@@ -412,7 +414,7 @@ extern uint8_t atexit_BSScript_Variable_QNoneValue_noneVar_address;
 void atexit_atonexit(void* arg);
 void BSScript_Variable_Assign(Object* entry, Object* state);
 
-Object* BSScript_TypeTraits_void_CreateVarFromValue(Object* entry)
+Object* BSScript_TypeTraits_void_CreateVarFromValue(Object* entry, BSScript::IVirtualMachine&)
 {
     uint32_t flags = BSScript_Variable_QNoneValue_noneVar.unk10;
     if (!(flags & 1))
@@ -444,7 +446,7 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x93)
-void* UnpackScriptForm(const void* akVar) {
+void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     void* result = 0;
     bool valid = IsObjectType(akVar);
     if (valid) {
@@ -480,7 +482,7 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x93)
-void* UnpackScriptForm(const void* akVar) {
+void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     void* result = 0;
     bool valid = IsObjectType(akVar);
     if (valid) {

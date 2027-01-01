@@ -29,6 +29,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiPointer_ActorKnowledge.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140f5d120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorKnowledge_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -742,7 +744,8 @@ unsigned int BSTArray_Add_DetectionListener(BSTArray_NiPointer_DetectionListener
 namespace ns_Find_ActorKnowledge {
 struct BSTArray_NiPointer_ActorKnowledge { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_ActorKnowledge(BSTArray_NiPointer_ActorKnowledge* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_ActorKnowledge(BSTArray_NiPointer_ActorKnowledge* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<NiPointer<ActorKnowledge>,ActorKnowledge*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -758,7 +761,8 @@ int Find_ActorKnowledge(BSTArray_NiPointer_ActorKnowledge* arArray, void* arValu
 namespace ns_Find_DetectionListener {
 struct BSTArray_NiPointer_DetectionListener { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_DetectionListener(BSTArray_NiPointer_DetectionListener* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_DetectionListener(BSTArray_NiPointer_DetectionListener* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<NiPointer<DetectionListener>,DetectionListener*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -799,10 +803,10 @@ struct PointerArray
     uint32_t growth;
     uint32_t count;
 
-    bool IsInArray_ActorKnowledge(void* const& value) const;
+    bool IsInArray_ActorKnowledge(void* const& value, const ArrayEqualFunctor<NiPointer<ActorKnowledge>,ActorKnowledge*>& arFunctor) const;
 };
 
-bool PointerArray::IsInArray_ActorKnowledge(void* const& arValue) const
+bool PointerArray::IsInArray_ActorKnowledge(void* const& arValue, const ArrayEqualFunctor<NiPointer<ActorKnowledge>,ActorKnowledge*>& arFunctor) const
 {
     int32_t foundIndex = -1;
     uint32_t index = 0;

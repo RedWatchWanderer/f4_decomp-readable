@@ -304,7 +304,7 @@ struct BSPathingStreamRead
     virtual void vf1(void*);
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(void*);
+    virtual void DoRead(void*);
 };
 
 struct MovementCorrection
@@ -331,7 +331,7 @@ void MovementCorrection::Read(BSPathingStreamRead& arStream)
 {
     {
         int tmp;
-        arStream.vf4(&tmp);
+        arStream.DoRead(&tmp);
         this->eCorrectionType = tmp;
     }
     void* cur = &this->mc;

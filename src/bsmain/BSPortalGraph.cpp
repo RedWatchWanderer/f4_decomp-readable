@@ -35,6 +35,8 @@
 #include "enums/BSContainer.h"
 #include "layout/NiPointer_BSMultiBoundRoom.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x141cbbd80  bsmain/BSPortalGraph.cpp:45
 namespace ns_BSPortalGraphEntry_dtor {
 struct BSPortalGraphEntry;
@@ -1825,7 +1827,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<NiPointer<BSMultiBoundRoom>,BSMultiBoundRoom*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1846,10 +1849,12 @@ struct ResourceArray
     uint32_t growth;
     uint32_t count;
 
-    int32_t Find_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph_2(Resource* const& resource, uint32_t start) const;
+    int32_t Find_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph_2(Resource* const& resource, uint32_t start,
+    const ArrayEqualFunctor<NiPointer<BSMultiBoundRoom>,NiPointer<BSMultiBoundRoom> >& arFunctor) const;
 };
 
-int32_t ResourceArray::Find_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph_2(Resource* const& arValue, uint32_t aiStartIndex) const
+int32_t ResourceArray::Find_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph_2(Resource* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<NiPointer<BSMultiBoundRoom>,NiPointer<BSMultiBoundRoom> >& arFunctor) const
 {
     int32_t found = -1;
     for (uint32_t index = aiStartIndex; index < count && found == -1; ++index)
@@ -1886,7 +1891,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_NiNode(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_NiNode(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<NiPointer<NiNode>,NiNode*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1971,7 +1977,8 @@ struct EntryArray
     uint32_t count;
 };
 
-bool IsInArray_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph(const EntryArray* arArray, Entry* const& arValue)
+bool IsInArray_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph(const EntryArray* arArray, Entry* const& arValue,
+    const ArrayEqualFunctor<NiPointer<BSMultiBoundRoom>,BSMultiBoundRoom*>& arFunctor)
 {
     const uint32_t missing = uint32_t(-1);
     const uint32_t count = arArray->count;
@@ -2009,7 +2016,8 @@ struct BSTArray_NiPointer_BSMultiBoundRoom {
 };
 
 // Returns whether the array contains the pointed-to value.
-bool IsInArray_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph_2(const BSTArray_NiPointer_BSMultiBoundRoom* arArray, const uint64_t* arValue)
+bool IsInArray_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph_2(const BSTArray_NiPointer_BSMultiBoundRoom* arArray, const uint64_t* arValue,
+    const ArrayEqualFunctor<NiPointer<BSMultiBoundRoom>,NiPointer<BSMultiBoundRoom> >& arFunctor)
 {
     uint32_t found = 0xFFFFFFFFu;
     for (uint32_t i = 0; i < arArray->iSize && found == 0xFFFFFFFFu; ++i) {

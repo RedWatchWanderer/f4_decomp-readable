@@ -1918,7 +1918,7 @@ void BGSSaveLoadGame::SaveGameWarningFunction()
 }   // namespace ns_BGSSaveLoadGame_SaveGameWarningFunction
 
 // @f4 0x140cde3f0  game/savegame/BGSSaveLoadGame.cpp:2269
-void BGSSaveLoadGame_DisplayReferenceDebugText(void* self)
+void BGSSaveLoadGame_DisplayReferenceDebugText(void* self, TESObjectREFR* apSelectedReference, IDebugText* apDebugText)
 {
 }
 

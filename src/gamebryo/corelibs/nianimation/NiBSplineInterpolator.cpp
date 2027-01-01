@@ -15,6 +15,7 @@
 #include "types/NiBSplineData.h"
 #include "types/NiBSplineBasisData.h"
 #include "types/NiRTTI.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c558f0  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:118
 namespace ns_NiBSplineInterpolator_CopyMembers {
@@ -131,24 +132,16 @@ void NiBSplineInterpolator_LoadBinary(uint8_t* self, uint8_t* kStream)
     uint8_t* v0;
     uint8_t* v1;
     uint64_t t0;
-    uint64_t t1;
-    uint64_t r2;
     uint64_t t3;
-    uint64_t t4;
-    uint64_t r5;
     uint8_t* resolveLinkID;
     uint64_t t7;
     uint8_t* resolveLinkID2;
     uint64_t t10;
     NiInterpolator_LoadBinary(self, kStream);
     t0 = *(uint64_t*)(kStream + 0x398);
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-    r2 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x28))(t0, (self + 0x18), 4);
-    *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) + r2);
+    reinterpret_cast<NiBinaryStream*>(t0)->Read(reinterpret_cast<void*>(self + 0x18), 4);
     t3 = *(uint64_t*)(kStream + 0x398);
-    t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
-    r5 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x28))(t3, (self + 0x1c), 4);
-    *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) + r5);
+    reinterpret_cast<NiBinaryStream*>(t3)->Read(reinterpret_cast<void*>(self + 0x1c), 4);
     resolveLinkID = NiStream_ResolveLinkID(kStream);
     t7 = *(uint64_t *)&((fields::NiBSplineInterpolator *)self)->m_spData_m_pObject;
     if ((t7 != (uint64_t)resolveLinkID)) {

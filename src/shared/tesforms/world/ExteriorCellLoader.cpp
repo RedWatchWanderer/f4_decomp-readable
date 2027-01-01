@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/ExteriorCellLoader in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include "BSReadWriteLock.h"
@@ -44,6 +45,7 @@
 #include "shared/BGSOpenCloseForm.h"
 #include "layout/NiPointer_QueuedFile.h"
 #include "layout/TESObjectCELL.h"
+#include "NiPoint3.h"
 
 // @f4 0x140391250  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExteriorCellLoader_lambda_3917b636_operator_call {
@@ -185,19 +187,6 @@ public:
     uint8_t flags;
 
     void QueueReferences(bool abImmediately);
-};
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(float afX, float afY, float afZ)
-        : x(afX), y(afY), z(afZ)
-    {
-    }
 };
 
 class Sky

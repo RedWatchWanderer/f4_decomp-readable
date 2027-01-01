@@ -65,6 +65,11 @@
 #include "layout/Movement_TypeData.h"
 #include "layout/TESRace.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace BGSCharacterMorph { struct Group; }
+struct EquipSlotData;
+class BGSEquipSlot;
+
 // @f4 0x1405fd050  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESRace_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -6559,7 +6564,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSCharacterMorph_Group_ArrayEqualFunctor_TESRace(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSCharacterMorph_Group_ArrayEqualFunctor_TESRace(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSCharacterMorph::Group*,BGSCharacterMorph::Group*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -6577,7 +6583,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSCharacterMorph_Group_ArrayEqualFunctor_TESRace_2(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSCharacterMorph_Group_ArrayEqualFunctor_TESRace_2(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSCharacterMorph::Group*,BGSCharacterMorph::Group const*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -6663,7 +6670,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSTextureSet_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSTextureSet_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSTextureSet*,BGSTextureSet*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -6706,7 +6714,7 @@ struct EquipSlotArray : BSTArrayHeapAllocator, BSTArrayBase
 uint32_t Find_EquipSlotData_TESRace(
     const EquipSlotArray* arArray,
     void* const* arValue,
-    uint32_t aiStartIndex)
+    uint32_t aiStartIndex, const ArrayEqualFunctor<EquipSlotData,BGSEquipSlot*>& arFunctor)
 {
     uint32_t isize = arArray->size;
     uint32_t result = 0xFFFFFFFFu;

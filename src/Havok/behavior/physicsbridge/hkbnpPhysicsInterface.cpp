@@ -4287,7 +4287,7 @@ struct Object
 extern unsigned char hkSlot_vftable[];
 extern unsigned char hkSignal2_Slot_vftable_hkHandle[];
 
-Object* hkSignal2_Slot_ctor_hkHandle(Object* apArg1, void* _slots, void* object)
+Object* hkSignal2_Slot_ctor_hkHandle(Object* apArg1, void* _slots, void* object, const char* name)
 {
     apArg1->m0 = hkSlot_vftable;
     uintptr_t value = *(uintptr_t*)_slots;
@@ -4314,7 +4314,7 @@ struct Object
 extern unsigned char hkSlot_vftable[];
 extern unsigned char hkSignal2_Slot_vftable_hknpBodyId[];
 
-Object* hkSignal2_Slot_ctor_hknpBodyId_hkbnpPhysicsInterface(Object* apArg1, void* _slots, void* object)
+Object* hkSignal2_Slot_ctor_hknpBodyId_hkbnpPhysicsInterface(Object* apArg1, void* _slots, void* object, const char* name)
 {
     apArg1->m0 = hkSlot_vftable;
     uintptr_t value = *(uintptr_t*)_slots;
@@ -4341,7 +4341,7 @@ struct Object
 extern unsigned char hkSlot_vftable[];
 extern unsigned char hkSignal3_Slot_vftable[];
 
-Object* hkSignal3_Slot_ctor(Object* apArg1, void* _slots, void* object)
+Object* hkSignal3_Slot_ctor(Object* apArg1, void* _slots, void* object, const char* name)
 {
     apArg1->m0 = hkSlot_vftable;
     uintptr_t value = *(uintptr_t*)_slots;
@@ -5443,23 +5443,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkbnpRefCountedId
 
@@ -5472,23 +5455,6 @@ extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Elem {
     uint64_t f;
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
 };
 
 template struct hkArray<Elem>;

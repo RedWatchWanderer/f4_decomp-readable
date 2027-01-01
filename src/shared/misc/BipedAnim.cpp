@@ -73,6 +73,8 @@
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/hkRefPtr_hclBSWorld.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1401bd4e0  bsmain/BSModelDB.h:365
 namespace ns_BipedAnim_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -3493,7 +3495,8 @@ struct BGSObjectInstance
     uint64_t spInstanceData;
 };
 
-int Find_BGSObjectInstance_ArrayEqualFunctor(BSTArray_BGSObjectInstance* arArray, BGSObjectInstance* arValue, uint32_t aiStartIndex)
+int Find_BGSObjectInstance_ArrayEqualFunctor(BSTArray_BGSObjectInstance* arArray, BGSObjectInstance* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSObjectInstance,BGSObjectInstance>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -4175,7 +4178,8 @@ struct BSTArray_BGSObjectInstance {
 };
 
 // Returns true when no entry of the table matches the given 16-byte key.
-bool IsInArray_BGSObjectInstance_ArrayEqualFunctor(BSTArray_BGSObjectInstance* arArray, const BGSObjectInstance* arValue) {
+bool IsInArray_BGSObjectInstance_ArrayEqualFunctor(BSTArray_BGSObjectInstance* arArray, const BGSObjectInstance* arValue,
+    const ArrayEqualFunctor<BGSObjectInstance,BGSObjectInstance>& arFunctor) {
     uint32_t index = 0;
     uint32_t found = 0xFFFFFFFF;
     for (; index < arArray->iSize && found == 0xFFFFFFFF; ++index) {

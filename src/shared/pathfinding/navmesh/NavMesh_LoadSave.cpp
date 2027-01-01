@@ -30,6 +30,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTArray_unsigned_short.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140749cb0  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:176
 // src: RTTI .?AVNavMesh@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -616,7 +618,8 @@ struct SearchKey
     uint16_t value;
 };
 
-int Find_ushort_BSScrapArrayAllocator(SearchObject* object, SearchKey* target, uint32_t startIndex)
+int Find_ushort_BSScrapArrayAllocator(SearchObject* object, SearchKey* target, uint32_t startIndex,
+    const ArrayEqualFunctor<unsigned short,unsigned short>& arFunctor)
 {
     uint32_t isize = object->count;
     int result = -1;

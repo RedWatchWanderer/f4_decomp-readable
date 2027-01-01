@@ -11,6 +11,8 @@
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1402d1fa0  shared/tesforms/gameplay/BGSDefaultObject.cpp:117
 namespace ns_BGSDefaultObject_InitItemImpl {
 class TESFile;
@@ -125,7 +127,7 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_BGSDefaultObject(PointerArray* arArray, void** arValue)
+bool RemoveFirstEqual_BGSDefaultObject(PointerArray* arArray, void** arValue, const ArrayEqualFunctor<BGSDefaultObject*,BGSDefaultObject*>& arFunctor)
 {
     uint32_t index = 0xFFFFFFFF;
     for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {

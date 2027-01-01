@@ -22,6 +22,8 @@
 #include "types/WrinkleWeightData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+namespace CompactingStore { class Accessor; }
+
 // @f4 0x1406832e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenMorphData_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -781,10 +783,10 @@ struct BSFaceGenBaseMorphExtraData {
     uint64_t unk08;
     uint64_t m_kName;
     NiPoint3* pBaseVerts;
-    void* AccessBaseVerts();
+    void* AccessBaseVerts(CompactingStore::Accessor& arAccessor);
 };
 
-void* BSFaceGenBaseMorphExtraData::AccessBaseVerts() {
+void* BSFaceGenBaseMorphExtraData::AccessBaseVerts(CompactingStore::Accessor& arAccessor) {
     return pBaseVerts;
 }
 }   // namespace ns_BSFaceGenBaseMorphExtraData_AccessBaseVerts

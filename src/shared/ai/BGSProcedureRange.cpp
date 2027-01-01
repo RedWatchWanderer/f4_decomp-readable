@@ -1,4 +1,7 @@
 // Functions of shared/ai/BGSProcedureRange in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
@@ -82,6 +85,8 @@
 #include "layout/BSAutoLock_BSReadWriteLock.h"
 #include "layout/BSPointerHandle_Actor.h"
 #include "layout/hknpMaterialId.h"
+
+template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x140014a00  bsmain/BSModelDB.h:365
 namespace ns_BGSProcedureRange_lambda_3763db3e_ctor {
@@ -2794,42 +2799,6 @@ int BSCRC32_CRC_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSIntToType(in
 
 // @f4 0x14001c290  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor {
-// A point or vector in game space.  src: modding community (Buffout 4 PDB)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
 struct BSNavmeshTriangle {
@@ -3386,7 +3355,8 @@ struct BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5
 };
 
 // Index of the first element equal to value at or after start, or -1.
-int Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTArray(const BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5* arArray, const uint32_t* arValue, uint32_t aiStartIndex)
+int Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTArray(const BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5* arArray, const uint32_t* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     int index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->iSize && index == -1; ++i)
@@ -3608,7 +3578,8 @@ struct SearchValue
     uint32_t value;
 };
 
-bool IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor(SearchArray* array, SearchValue* target)
+bool IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor(SearchArray* array, SearchValue* target,
+    const ArrayEqualFunctor<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     uint32_t count = array->count;
     int found = -1;
@@ -4574,11 +4545,11 @@ struct RecordQueue
     void* dispatch;
     RecordStorage storage;
 
-    RecordQueue* BSTBTree_ctor_Setting();
+    RecordQueue* BSTBTree_ctor_Setting(unsigned int auiBaseSize);
 };
 
 // BSTBTree<BSFixedString,Setting * __ptr64,SettingCollectionMap<Setting>::Entry,BSTObjectArenaHeapAlloc,128,0>::BSTBTree<BSFixedString,Setting * __ptr64,SettingCo in the 2019 PC symbols; placeholder name kept (template: BSTBTree<BSFixedString,Setting * __ptr64,SettingCollectionMap<Setting>::Entry,BSTObjectArenaHeapAlloc,128,0>::)
-RecordQueue* RecordQueue::BSTBTree_ctor_Setting()
+RecordQueue* RecordQueue::BSTBTree_ctor_Setting(unsigned int auiBaseSize)
 {
     storage.Initialize();
     return this;
@@ -4603,7 +4574,7 @@ struct OuterEc60 {
 
 extern "C" BSTBTreePolicy_Node* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t);
 
-OuterEc60* BSTBTreePolicy_ctor_Setting(OuterEc60* self)
+OuterEc60* BSTBTreePolicy_ctor_Setting(OuterEc60* self, unsigned int)
 {
     uint64_t zero = 0;
     self->f0 = (uint32_t)zero;
@@ -4658,10 +4629,10 @@ struct RecordQueue
     void* dispatch;
     RecordStorage storage;
 
-    RecordQueue* BSTHashMapBase_ctor_Setting();
+    RecordQueue* BSTHashMapBase_ctor_Setting(unsigned int auiBaseSize);
 };
 
-RecordQueue* RecordQueue::BSTHashMapBase_ctor_Setting()
+RecordQueue* RecordQueue::BSTHashMapBase_ctor_Setting(unsigned int auiBaseSize)
 {
     storage.Initialize();
     return this;
@@ -4737,7 +4708,7 @@ struct Obj {
 // Constructs a SettingCollectionMap<Setting>: installs its vftable, clears its
 // fields, and allocates and links an empty table into the embedded map.
 // src: RTTI (vftable of SettingCollectionMap<Setting>)
-void* SettingCollectionMapCtor(Obj* self) {
+void* SettingCollectionMapCtor(Obj* self, unsigned int auiMapSize) {
     self->field110 = nullptr;
     self->flag8 = false;
     ((void**)self)[0] = SettingCollectionMap_Setting_vftable;
@@ -8728,16 +8699,6 @@ bool BSTScatterTableBase_GetAtImpl_RangeLeaderInfo(const LookupTable* table, con
 
 // @f4 0x1400232b0  bspathfinding/BSNavmesh.inl:107
 namespace ns_BSNavmesh_GetCenter_ushort {
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 class BSNavmeshTriangle
 {

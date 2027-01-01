@@ -2758,7 +2758,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESGlobal_Hash(void* unused, const uin
 // @f4 0x140ce7fb0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool()
+void BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool(TESGlobal* const&, const bool&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool

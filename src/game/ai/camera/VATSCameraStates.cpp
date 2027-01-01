@@ -1,4 +1,5 @@
 // Functions of game/ai/camera/VATSCameraStates in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -686,15 +687,6 @@ void VATSCamera_LookAtCameraState_dtor(LookAtCameraState* apArg1)
 
 // @f4 0x14083f390  game/ai/camera/VATSCameraStates.cpp:309
 namespace ns_VATSCamera_LookAtCameraState_Activate {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3 &operator=(const NiPoint3 &other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 struct NiPoint4 {
     float x, y, z, w;
     void Set(float newX, float newY, float newZ, float newW) {

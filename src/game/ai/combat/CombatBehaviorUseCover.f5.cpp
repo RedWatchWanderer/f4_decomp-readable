@@ -724,10 +724,6 @@ void CombatBehaviorCoverFlank::Enter() {
 
 // @f4 0x1411be920  game/ai/combat/CombatBehaviorUseCover.cpp:1360
 namespace ns_CombatBehaviorCoverRush_Enter {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class CombatRange {
 public:
   float fMinRange, fMaxRange;
@@ -1259,24 +1255,6 @@ private:
     NiPointer(NiPointer&);
 };
 
-// src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
-class NiPoint3
-{
-public:
-    NiPoint3() { }
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) { }
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
 // AITimer::fTimer, the AI clock the timers are stamped from, is a static member of AITimer; its
@@ -1311,40 +1289,6 @@ public:
     uint64_t unk010;
     uint64_t unk018;
 };
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t pSinksA_pBuffer;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t pPendingRegistersA_pBuffer;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t pPendingUnregistersA_pBuffer;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t pParentCell;
-    uint64_t unk0c0;
-    uint64_t unk0c8;
-    uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t data_pObjectReference;
-    uint64_t unk0e8;
-    uint64_t pLoadedData;
-    uint64_t pInventoryList;
-    uint64_t spExtraList_pPtr;
-    uint64_t unk108;
-};
-
 
 class IMovementState
 {
@@ -1969,40 +1913,6 @@ public:
     uint64_t unk010;
     uint64_t unk018;
 };
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t pSinksA_pBuffer;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t pPendingRegistersA_pBuffer;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t pPendingUnregistersA_pBuffer;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t pParentCell;
-    uint64_t unk0c0;
-    uint64_t unk0c8;
-    uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t data_pObjectReference;
-    uint64_t unk0e8;
-    uint64_t pLoadedData;
-    uint64_t pInventoryList;
-    uint64_t spExtraList_pPtr;
-    uint64_t unk108;
-};
-
 
 class IMovementState
 {

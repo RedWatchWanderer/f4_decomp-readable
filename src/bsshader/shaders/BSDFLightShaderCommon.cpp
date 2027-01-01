@@ -262,7 +262,7 @@ LightKeyword* BuildLightKeywordList(unsigned int auiTechniqueID, LightKeyword* a
 }
 
 // @f4 0x1428dbfb0  bsshader/shaders/BSDFLightShaderCommon.cpp:289
-int BSDFLightShaderMacros_GetVertexShaderID()
+int BSDFLightShaderMacros_GetVertexShaderID(unsigned int auiID)
 {
     return 0;
 }

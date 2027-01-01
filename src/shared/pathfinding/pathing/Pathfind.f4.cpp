@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/pathing/Pathfind in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -109,18 +110,6 @@ unsigned int Pathing::GetSelectedDebugRef() const
 
 // @f4 0x140768b50  shared/pathfinding/pathing/Pathfind.cpp:954
 namespace ns_Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter {
-struct NiPoint3 {
-    __forceinline NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 class NiRefObject {
 public:
@@ -2009,12 +1998,6 @@ bool FindNavmeshesForLocation<MeshArena>(BSPathingLocation &aLocation, float afR
 
 // @f4 0x140770770  shared/pathfinding/pathing/Pathfind.cpp:1116
 namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSTArray {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-};
 
 struct BSNavmesh {
     virtual ~BSNavmesh();
@@ -2146,12 +2129,6 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
 
 // @f4 0x1407709c0  shared/pathfinding/pathing/Pathfind.cpp:1116
 namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-};
 
 struct BSNavmesh {
     virtual ~BSNavmesh();
@@ -2283,12 +2260,6 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
 
 // @f4 0x140770c10  shared/pathfinding/pathing/Pathfind.cpp:1116
 namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-};
 
 struct BSNavmesh {
     virtual ~BSNavmesh();
@@ -2420,12 +2391,6 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
 
 // @f4 0x140770e60  shared/pathfinding/pathing/Pathfind.cpp:1116
 namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-};
 
 struct BSNavmesh {
     virtual ~BSNavmesh();

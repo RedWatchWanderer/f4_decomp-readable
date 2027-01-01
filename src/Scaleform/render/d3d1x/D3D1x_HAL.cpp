@@ -2187,7 +2187,7 @@ struct RenderBuffer
 {
     virtual void unk00();
     virtual void AddRef();
-    virtual void unk10();
+    virtual void Release();
 };
 
 struct BlendStackEntry
@@ -2203,11 +2203,11 @@ void Scaleform_Render_HAL_BlendStackEntry_dtor(BlendStackEntry* holder)
 {
     RenderBuffer* first = holder->pLayerAlpha;
     if (first)
-        first->unk10();
+        first->Release();
 
     RenderBuffer* second = holder->pRenderTarget;
     if (second)
-        second->unk10();
+        second->Release();
 
     RenderBuffer* third = holder->pPrimitive;
     if (third)
@@ -7181,10 +7181,10 @@ namespace ns_Scaleform_Render_ProfileViews_GetProfileFlag {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
-    virtual int Scaleform_Render_ProfileViews_GetProfileFlag();
+    virtual int Scaleform_Render_ProfileViews_GetProfileFlag(unsigned int flag);
 };
 
-int BGSActionData::Scaleform_Render_ProfileViews_GetProfileFlag() {
+int BGSActionData::Scaleform_Render_ProfileViews_GetProfileFlag(unsigned int flag) {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetProfileFlag
