@@ -767,13 +767,9 @@ struct StructTypeInfo {
 extern "C" bool BSScript_StructTypeInfo_VariableHasUserFlag(StructTypeInfo* self, void* asName, void* asFlagName, bool abCheckValid)
 {
     int ebp = 0;
-    if (self->eLinkedValid != 3 && abCheckValid != 0) {
-        goto skip;
-    }
-    if (self->pContainingObjTypeInfo != nullptr) {
+    if ((self->eLinkedValid == 3 || abCheckValid == 0) && self->pContainingObjTypeInfo != nullptr) {
         ebp = BSScript_ObjectTypeInfo_GetUserFlagValue(self->pContainingObjTypeInfo, asFlagName, abCheckValid);
     }
-skip:
     int eax = BSScript_StructTypeInfo_GetVariableUserFlags(self, asName, abCheckValid);
     return (ebp & eax) != 0;
 }

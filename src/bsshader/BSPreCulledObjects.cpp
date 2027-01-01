@@ -799,45 +799,43 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 apObj)
         v1038 = (__int64)(v1037 & v1036);
         v1039 = (__int64)(v1038 << (unsigned char)5);
         v1040 = (__int64)(v1039 + v1034);
-        if (v1040 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1040) + 24) != (__int64)0) {
-                v1041 = (__int64)((__int64)(*(__int64*)BSPreCulledObjects_ObjToCallbackMap_pTerminator));
-                LocalL:;
+        if (v1040 != (__int64)0 && (__int64)*(__int64*)((char*)(v1040) + 24) != (__int64)0) {
+            v1041 = (__int64)((__int64)(*(__int64*)BSPreCulledObjects_ObjToCallbackMap_pTerminator));
+            for (;;) {
                 if ((__int64)*(__int64*)((char*)(v1040)) != v1002) {
                     v1040 = (__int64)(*(__int64*)((char*)(v1040) + 24));
-                    if (v1040 == (__int64)0) goto LCopy;
-                    if (v1040 != v1041) goto LocalL;
-                    goto LCopy;
+                    if (v1040 != (__int64)0 && v1040 != v1041) continue;
+                } else {
+                    v1042 = (__int64)((__int64)&v_lh3);
+                    v1043 = (unsigned int)((unsigned int)0);
+                    v1044 = (__int64)(v1002);
+                    BSCRC32_GenerateCRC_uint64((__int64)(v1042), (__int64)(v1044), (int)((int)(v1043)));
+                    v1058 = (unsigned int)(v_lh3);
+                    v1059 = (__int64)((__int64)(*(__int64*)BSPreCulledObjects_VisibleTrackedObjSet_pTable));
+                    v1060 = (__int64)((__int64)&v_lh1);
+                    v1061 = (__int64)((__int64)&apObj);
+                    v1062 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedObjSet_at_8);
+                    v1063 = (__int64)((__int64)&apObj);
+                    v1064 = (unsigned int)(v1058);
+                    noOpPreviousValueFunctor = (unsigned char)BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor((__int64)(v1062), (__int64)(v1059), (int)((int)(v1064)), (__int64)(v1061), (__int64)(v1063), (__int64)(v1060));
+                    if (noOpPreviousValueFunctor == (unsigned char)0) {
+                        do {
+                            v1078 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedObjSet_at_8);
+                            BSTScatterTableBase_Rehash_NiAVObject_BSTSetKeyValuePolicy((__int64)(v1078));
+                            v1092 = (__int64)((__int64)(*(__int64*)BSPreCulledObjects_VisibleTrackedObjSet_pTable));
+                            v1093 = (__int64)((__int64)&v_lh1);
+                            v1094 = (__int64)((__int64)&apObj);
+                            v1095 = (__int64)((__int64)&apObj);
+                            v1096 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedObjSet_at_8);
+                            v1097 = (unsigned int)(v1058);
+                            noOpPreviousValueFunctor2 = (unsigned char)BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor((__int64)(v1096), (__int64)(v1092), (int)((int)(v1097)), (__int64)(v1095), (__int64)(v1094), (__int64)(v1093));
+                        } while (noOpPreviousValueFunctor2 == (unsigned char)0);
+                    }
                 }
-                v1042 = (__int64)((__int64)&v_lh3);
-                v1043 = (unsigned int)((unsigned int)0);
-                v1044 = (__int64)(v1002);
-                BSCRC32_GenerateCRC_uint64((__int64)(v1042), (__int64)(v1044), (int)((int)(v1043)));
-                v1058 = (unsigned int)(v_lh3);
-                v1059 = (__int64)((__int64)(*(__int64*)BSPreCulledObjects_VisibleTrackedObjSet_pTable));
-                v1060 = (__int64)((__int64)&v_lh1);
-                v1061 = (__int64)((__int64)&apObj);
-                v1062 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedObjSet_at_8);
-                v1063 = (__int64)((__int64)&apObj);
-                v1064 = (unsigned int)(v1058);
-                noOpPreviousValueFunctor = (unsigned char)BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor((__int64)(v1062), (__int64)(v1059), (int)((int)(v1064)), (__int64)(v1061), (__int64)(v1063), (__int64)(v1060));
-                if (noOpPreviousValueFunctor == (unsigned char)0) {
-                    do {
-                        v1078 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedObjSet_at_8);
-                        BSTScatterTableBase_Rehash_NiAVObject_BSTSetKeyValuePolicy((__int64)(v1078));
-                        v1092 = (__int64)((__int64)(*(__int64*)BSPreCulledObjects_VisibleTrackedObjSet_pTable));
-                        v1093 = (__int64)((__int64)&v_lh1);
-                        v1094 = (__int64)((__int64)&apObj);
-                        v1095 = (__int64)((__int64)&apObj);
-                        v1096 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedObjSet_at_8);
-                        v1097 = (unsigned int)(v1058);
-                        noOpPreviousValueFunctor2 = (unsigned char)BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor((__int64)(v1096), (__int64)(v1092), (int)((int)(v1097)), (__int64)(v1095), (__int64)(v1094), (__int64)(v1093));
-                    } while (noOpPreviousValueFunctor2 == (unsigned char)0);
-                }
+                break;
             }
         }
     }
-    LCopy:;
     v1111 = (unsigned int)((int)(*(int*)BSPreCulledObjects_CallbackMapsLock_uiLockCount));
     v1112 = (unsigned int)(v1111 + (unsigned int)(-1));
     if (v1112 == (unsigned int)0) {
@@ -1404,45 +1402,43 @@ void BSPreCulledObjects_TrackVisibility_uint(unsigned int auiID)
         v1038 = (__int64)(v1037 & v1036);
         v1039 = (__int64)(v1038 << (unsigned char)5);
         v1040 = (__int64)(v1039 + v1034);
-        if (v1040 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1040) + 24) != (__int64)0) {
-                v1041 = (__int64)((__int64)(*(__int64*)BSPreCulledObjects_IDtoCallbackMap_pTerminator));
-                LocalL:;
+        if (v1040 != (__int64)0 && (__int64)*(__int64*)((char*)(v1040) + 24) != (__int64)0) {
+            v1041 = (__int64)((__int64)(*(__int64*)BSPreCulledObjects_IDtoCallbackMap_pTerminator));
+            for (;;) {
                 if ((int)*(int*)((char*)(v1040)) != (int)(v1002)) {
                     v1040 = (__int64)(*(__int64*)((char*)(v1040) + 24));
-                    if (v1040 == (__int64)0) goto LCopy;
-                    if (v1040 != v1041) goto LocalL;
-                    goto LCopy;
+                    if (v1040 != (__int64)0 && v1040 != v1041) continue;
+                } else {
+                    v1042 = (__int64)((__int64)&v_lh3);
+                    v1043 = (unsigned int)((unsigned int)0);
+                    v1044 = (unsigned int)(v1002);
+                    BSCRC32_GenerateCRC_2((__int64)(v1042), (int)((int)(v1044)), (int)((int)(v1043)));
+                    v1058 = (unsigned int)(v_lh3);
+                    v1059 = (__int64)((__int64)(*(__int64*)BSPreCulledObjects_VisibleTrackedIDSet_pTable));
+                    v1060 = (__int64)((__int64)&v_lh1);
+                    v1061 = (__int64)((__int64)&auiID);
+                    v1062 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedIDSet_at_8);
+                    v1063 = (__int64)((__int64)&auiID);
+                    v1064 = (unsigned int)(v1058);
+                    noOpPreviousValueFunctor = (__int64)BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor((__int64)(v1062), (__int64)(v1059), (int)((int)(v1064)), (__int64)(v1061), (__int64)(v1063), (__int64)(v1060));
+                    if ((unsigned char)(noOpPreviousValueFunctor) == (unsigned char)0) {
+                        do {
+                            v1078 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedIDSet_at_8);
+                            BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy((__int64)(v1078));
+                            v1092 = (__int64)((__int64)(*(__int64*)BSPreCulledObjects_VisibleTrackedIDSet_pTable));
+                            v1093 = (__int64)((__int64)&v_lh1);
+                            v1094 = (__int64)((__int64)&auiID);
+                            v1095 = (__int64)((__int64)&auiID);
+                            v1096 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedIDSet_at_8);
+                            v1097 = (unsigned int)(v1058);
+                            noOpPreviousValueFunctor2 = (unsigned char)BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor((__int64)(v1096), (__int64)(v1092), (int)((int)(v1097)), (__int64)(v1095), (__int64)(v1094), (__int64)(v1093));
+                        } while (noOpPreviousValueFunctor2 == (unsigned char)0);
+                    }
                 }
-                v1042 = (__int64)((__int64)&v_lh3);
-                v1043 = (unsigned int)((unsigned int)0);
-                v1044 = (unsigned int)(v1002);
-                BSCRC32_GenerateCRC_2((__int64)(v1042), (int)((int)(v1044)), (int)((int)(v1043)));
-                v1058 = (unsigned int)(v_lh3);
-                v1059 = (__int64)((__int64)(*(__int64*)BSPreCulledObjects_VisibleTrackedIDSet_pTable));
-                v1060 = (__int64)((__int64)&v_lh1);
-                v1061 = (__int64)((__int64)&auiID);
-                v1062 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedIDSet_at_8);
-                v1063 = (__int64)((__int64)&auiID);
-                v1064 = (unsigned int)(v1058);
-                noOpPreviousValueFunctor = (__int64)BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor((__int64)(v1062), (__int64)(v1059), (int)((int)(v1064)), (__int64)(v1061), (__int64)(v1063), (__int64)(v1060));
-                if ((unsigned char)(noOpPreviousValueFunctor) == (unsigned char)0) {
-                    do {
-                        v1078 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedIDSet_at_8);
-                        BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy((__int64)(v1078));
-                        v1092 = (__int64)((__int64)(*(__int64*)BSPreCulledObjects_VisibleTrackedIDSet_pTable));
-                        v1093 = (__int64)((__int64)&v_lh1);
-                        v1094 = (__int64)((__int64)&auiID);
-                        v1095 = (__int64)((__int64)&auiID);
-                        v1096 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedIDSet_at_8);
-                        v1097 = (unsigned int)(v1058);
-                        noOpPreviousValueFunctor2 = (unsigned char)BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor((__int64)(v1096), (__int64)(v1092), (int)((int)(v1097)), (__int64)(v1095), (__int64)(v1094), (__int64)(v1093));
-                    } while (noOpPreviousValueFunctor2 == (unsigned char)0);
-                }
+                break;
             }
         }
     }
-    LCopy:;
     v1111 = (unsigned int)((int)(*(int*)BSPreCulledObjects_CallbackMapsLock_uiLockCount));
     v1112 = (unsigned int)(v1111 + (unsigned int)(-1));
     if (v1112 == (unsigned int)0) {

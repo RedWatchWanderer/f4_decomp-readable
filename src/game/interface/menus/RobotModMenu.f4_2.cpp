@@ -590,13 +590,13 @@ void RobotModMenu::BaseBotBuildConfirmed()
     const unsigned int* pHandle = BuildABot::BuildABot_QBuildRobot().GetBits();
     NiPointer<TESObjectREFR> sprobot;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(pHandle, sprobot);
-    TESObjectREFR* obj = sprobot;
-    BSExtraData* pInstanceData = obj->spExtraList->GetByType(0x35);
+    TESObjectREFR* pRobotRef = sprobot;
+    BSExtraData* pInstanceData = pRobotRef->spExtraList->GetByType(0x35);
 
     HeapArray<WorkbenchMenuBase::ModChoiceData> Mods;
-    bool tmp = false;
+    bool visitorFlag = false;
     ModsCollector collector = { &Mods };
-    ModsVisitor visitor = { &tmp, &collector };
+    ModsVisitor visitor = { &visitorFlag, &collector };
     ModsVisitorRef visitorRef = { &visitor };
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_3a1663c6(pInstanceData, &visitorRef);
 
@@ -614,17 +614,17 @@ void RobotModMenu::BaseBotBuildConfirmed()
             QueueCraftingComponent(component.pForm);
     }
 
-    Actor* pActor = obj->cFormType == 0x41 ? (Actor*)obj : 0;
-    char name[260] = { 0, 0 };
+    Actor* pActor = pRobotRef->cFormType == 0x41 ? (Actor*)pRobotRef : 0;
+    char tmp[260] = { 0, 0 };
     unsigned int suffix = BSRandom::UnsignedInt(0, 999);
-    FormatTextBuffer(name, 260, "%s-%u", (pActor)->GetDisplayFullName(), suffix);
-    SetName(name);
+    FormatTextBuffer(tmp, 260, "%s-%u", (pActor)->GetDisplayFullName(), suffix);
+    SetName(tmp);
     bBaseBotBuilt = true;
     MenuObj.SetMember("alternateTextEnabled", Scaleform::GFx::Value(false));
     MenuObj.Invoke("UpdateButtons");
-    NiPointer<TESObjectREFR> spRobot(obj);
-    spRobot.m_pObject = sprobot.m_pObject;
-    TESObjectREFR_Events::SendOnPlayerCreateRobot(spRobot);
+    NiPointer<TESObjectREFR> obj(pRobotRef);
+    obj.m_pObject = sprobot.m_pObject;
+    TESObjectREFR_Events::SendOnPlayerCreateRobot(obj);
     UIUtils::PlayMenuSound("DLC01UIWorkshopRobotBuilderBuildTorso");
 }
 }   // namespace ns_RobotModMenu_BaseBotBuildConfirmed

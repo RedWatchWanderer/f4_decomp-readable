@@ -4341,7 +4341,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void vf3();
-    virtual void* vf4();
+    virtual void* IsNode();
 };
 
 struct Node {
@@ -4362,7 +4362,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_ba6f0b0c(NiAVObject* apAVObject, 
         if (result == 2) {
             result = 0;
         } else {
-            Node* node = (Node*)apAVObject->vf4();
+            Node* node = (Node*)apAVObject->IsNode();
             if (node) {
                 uint32_t count = node->count;
                 if (count != 0) {

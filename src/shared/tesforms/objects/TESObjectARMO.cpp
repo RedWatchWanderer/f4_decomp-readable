@@ -351,7 +351,7 @@ struct BGSKeywordForm
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void vf5();
-    virtual void* vf6(void*);
+    virtual void* CopyComponent(void*);
 };
 
 struct BSTArray_EnchantmentItem_ptr
@@ -394,7 +394,7 @@ struct BGSBlockBashData
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void vf5();
-    virtual void* vf6(void*);
+    virtual void* CopyComponent(void*);
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -444,7 +444,7 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             }
             apArg1->pKeywords = (BGSKeywordForm*)value4;
         }
-        apArg1->pKeywords->vf6(arData->pKeywords);
+        apArg1->pKeywords->CopyComponent(arData->pKeywords);
     }
     else
     {
@@ -569,7 +569,7 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             apArg1->pBlockBashData = (BGSBlockBashData*)value40;
             value41 = value40;
         }
-        apArg1->pBlockBashData->vf6(arData->pBlockBashData);
+        apArg1->pBlockBashData->CopyComponent(arData->pBlockBashData);
     }
     else
     {

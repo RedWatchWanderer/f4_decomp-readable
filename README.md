@@ -14,12 +14,14 @@ history under their own names.
 - Original names for many local variables and parameters.
 - Original names for class members, in place of raw offsets such as `*(int*)(p + 0x40)`.
 - Named enumerators in place of bare numbers.
-- Virtual functions called by name, in place of calls through a table (reading and writing files is now `stream->Read(...)`).
+- Virtual functions called by name, in place of calls through a table (reading and writing files is now `stream->Read(...)`),
+  and about 15,000 declarations of virtual functions with their original names.
+- Simpler flow without `goto` in about 260 functions. In a blind comparison of 56 of them, the new version read better 53 times.
 - All original parameters for 2,430 more functions, with their original types.
 - A first trial of shared classes: about 1,100 local copies of `NiPoint3`, `NiPointer`, `hkArray` and `TESObjectREFR` replaced by one definition each.
 - Text and number constants written out, in place of compiler labels.
 - Exception handling written the way the game has it, for 21 more functions.
-- Original small functions called again, in place of their written-out code: about 690 calls so far, such as `NiPoint3::Dot` and
+- Original small functions called again, in place of their written-out code: about 850 calls so far, such as `NiPoint3::Dot` and
   `MemoryManager::Instance`.
 - The game's global variables under their original names (`pPlayer`, not `pPlayer_2`), and over 1,100 pointers to them with the original class.
 

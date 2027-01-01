@@ -323,10 +323,7 @@ void MemoryManager_Deallocate(void* destination, void* source, void* unused);
 void BGSSceneActionDialogue_KillSDM()
 {
     TrackedSlot* slot = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTable;
-    if (slot == 0)
-        goto finish;
-
-    {
+    if (slot != 0) {
         unsigned int remaining = (unsigned int)BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiSize;
         if (remaining != 0) {
             do {
@@ -344,8 +341,6 @@ void BGSSceneActionDialogue_KillSDM()
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, slot, 0);
         BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTable = 0;
     }
-
-finish:
     BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiSize = 0;
     BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiLastFree = 0;
 }

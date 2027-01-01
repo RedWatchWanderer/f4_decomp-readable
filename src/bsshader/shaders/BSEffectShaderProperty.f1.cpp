@@ -82,8 +82,7 @@ void BSEffectShaderProperty::ClearUnusedMaterialValues()
     unsigned __int64 uiFlags = m_uiFlags;
     (void)pAligned;
 
-    if ((uiFlags & 0x80) > 0)
-        goto skip_main;
+    if (!((uiFlags & 0x80) > 0))
     {
         pMaterial->m_B0 = 0;
 
@@ -119,24 +118,21 @@ void BSEffectShaderProperty::ClearUnusedMaterialValues()
         }
         pMaterial->m_strA0 = BSFixedString_QEmptyString_empty;
     }
-skip_main:
 
-    if ((m_uiFlags & 0x10) > 0 || (m_uiFlags & 0x20) > 0)
-        goto skip_str90;
-    pMaterial->m_str90 = BSFixedString::QEmptyString();
-skip_str90:
+    if (!((m_uiFlags & 0x10) > 0) && !((m_uiFlags & 0x20) > 0))
+    {
+        pMaterial->m_str90 = BSFixedString::QEmptyString();
+    }
 
-    if ((m_uiFlags & 0x40) > 0 || (m_uiFlags & 0x100) > 0)
-        goto skip_colors;
-    pMaterial->m_38 = NiColorA_WHITE;
-    pMaterial->m_3c = NiColorA_WHITE_g;
-    pMaterial->m_40 = NiColorA_WHITE_b;
-    pMaterial->m_44 = NiColorA_WHITE_a;
-skip_colors:
+    if (!((m_uiFlags & 0x40) > 0) && !((m_uiFlags & 0x100) > 0))
+    {
+        pMaterial->m_38 = NiColorA_WHITE;
+        pMaterial->m_3c = NiColorA_WHITE_g;
+        pMaterial->m_40 = NiColorA_WHITE_b;
+        pMaterial->m_44 = NiColorA_WHITE_a;
+    }
 
     if ((m_uiFlags & 0x40000000) > 0)
-        goto done;
+        return;
     pMaterial->m_80 = 0;
-done:
-    ;
 }

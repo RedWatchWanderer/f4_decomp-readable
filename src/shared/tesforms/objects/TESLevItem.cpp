@@ -447,10 +447,10 @@ bool TESLevItem::Load(TESFile *apFile) throw() {
     switch (TESFile_GetTESChunk(apFile)) {
     case 'DIDE': {
       MemoryContext context(0x62);
-      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
-      char *buffer = static_cast<char *>(scrap.pPtr);
-      TESFile_GetChunkData_uint(apFile, buffer, apFile->m_actualChunkSize);
-      SetFormEditorID(buffer);
+      MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
+      char *pMessage = static_cast<char *>(buffer.pPtr);
+      TESFile_GetChunkData_uint(apFile, pMessage, apFile->m_actualChunkSize);
+      SetFormEditorID(pMessage);
       break;
     }
     case 'DAMV':

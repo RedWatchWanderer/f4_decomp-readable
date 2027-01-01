@@ -1287,24 +1287,23 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
         value2 = apWorld;
         value3 = 1;
         if (bhkAutoWorldMark_UseEmptyMarks == 0) {
-            if (apWorld == 0) goto done;
-            hknpBSWorld_markForWrite(apWorld);
-            goto done;
+            if (apWorld != 0) {
+                hknpBSWorld_markForWrite(apWorld);
+            }
+        } else {
+            value2 = 0;
+            value3 = (unsigned int)value2 + 2;
         }
-        value2 = 0;
-        value3 = (unsigned int)value2 + 2;
-        done:
         hknpActionManager_addAction(hknpBSWorld_getActionManager(apWorld), (__int64)&value4, obj);
         *(unsigned char*)(obj + 0x31) = 1;
         if (value2 != 0) {
             value5 = value2;
             if (value3 == 0) {
                 hknpBSWorld_unmarkForRead(value5);
-                goto done2;
+            } else {
+                hknpBSWorld_unmarkForWrite(value5);
             }
-            hknpBSWorld_unmarkForWrite(value5);
         }
-        done2:;
     }
     return (unsigned int)bres;
 }

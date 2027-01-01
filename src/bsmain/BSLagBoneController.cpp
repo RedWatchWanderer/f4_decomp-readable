@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #include "shared/NiQuaternion.h"
 #include "fields/BSLagBoneController.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141cfe9e0  bsmain/BSLagBoneController.cpp:84
 namespace ns_BSLagBoneController_LoadBinary {
@@ -33,9 +34,15 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size);
+    virtual uint64_t DoRead(void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStreamLocal
@@ -66,16 +73,16 @@ void BSLagBoneController::LoadBinary(NiStream& arStream)
     NiTimeController::LoadBinary(arStream);
 
     NiBinaryStream* stream = ((NiStreamLocal*)&arStream)->stream;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&fLinVelocity, 4);
+    stream->Read(&fLinVelocity, 4);
 
     stream = ((NiStreamLocal*)&arStream)->stream;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&fRotVelocity, 4);
+    stream->Read(&fRotVelocity, 4);
 
     float minimum = 1.57f;
     fRotVelocity = fRotVelocity > minimum ? minimum : fRotVelocity;
 
     stream = ((NiStreamLocal*)&arStream)->stream;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&fMaxDistance, 4);
+    stream->Read(&fMaxDistance, 4);
 
     etMemContextS = saved.previousState;
 }
@@ -136,7 +143,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSLagBoneController@@); the fields this function streams

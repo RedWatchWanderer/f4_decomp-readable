@@ -12560,27 +12560,25 @@ Object* BSTCachedCalculation_lambda_511d3e05_operator_call(Object* apArg1)
         result = (void*)0;
         if (apArg1->m8 != 0)
         {
-            if (apArg1->m0 == (void*)tmp)
+            if (apArg1->m0 != (void*)tmp)
             {
-                goto L_94;
-            }
-            value4 = apArg1->m0;
-            if (tmp != 0)
-            {
-                value3 = apArg1->m0;
-                _InterlockedIncrement((long*)&tmp->m28);
-                value4 = (Object3*)value3;
-            }
-            apArg1->m0 = (Object3*)tmp;
-            if (value4 == 0)
-            {
-                goto L_94;
-            }
-            sub = (NiRefObject*)&value4->m20;
-            result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-            if (((result2 - 1) & 0x3ff) == 0)
-            {
-                result3 = sub->DeleteThis();
+                value4 = apArg1->m0;
+                if (tmp != 0)
+                {
+                    value3 = apArg1->m0;
+                    _InterlockedIncrement((long*)&tmp->m28);
+                    value4 = (Object3*)value3;
+                }
+                apArg1->m0 = (Object3*)tmp;
+                if (value4 != 0)
+                {
+                    sub = (NiRefObject*)&value4->m20;
+                    result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                    if (((result2 - 1) & 0x3ff) == 0)
+                    {
+                        result3 = sub->DeleteThis();
+                    }
+                }
             }
         }
         else
@@ -12593,7 +12591,6 @@ Object* BSTCachedCalculation_lambda_511d3e05_operator_call(Object* apArg1)
             apArg1->m0 = (Object3*)tmp;
             apArg1->m8 = 1;
         }
-L_94:
         if (tmp != 0)
         {
             sub2 = (Object5*)&tmp->m20;

@@ -59,6 +59,12 @@ struct NiBinaryStream
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -72,7 +78,7 @@ struct NiStream
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
 	NiBinaryStream* s = stream->m_pkIstr;
-	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
+	s->Read(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -131,7 +137,7 @@ public:
     virtual uint64_t Tell() const;
     virtual void Flush();
     virtual uint64_t Read(void* data, uint32_t size);
-    virtual uint64_t Write(const void* data, uint32_t size);
+    virtual uint64_t DoWrite(const void* data, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -185,7 +191,7 @@ struct NiStream
     void Write(const Field& field)
     {
         NiBinaryStream* output = m_pkOstr;
-        output->m_uiAbsoluteCurrentPos += output->Write(&field, sizeof(Field));
+        output->m_uiAbsoluteCurrentPos += output->DoWrite(&field, sizeof(Field));
     }
 };
 

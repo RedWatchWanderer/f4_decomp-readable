@@ -1859,7 +1859,7 @@ public:
     virtual void Dummy1();
     virtual void Dummy2();
     virtual void Dummy3();
-    virtual void ReadUInt(uint32_t& arValue);           // 0x20
+    virtual void DoRead(uint32_t& arValue);           // 0x20
     virtual void Dummy5();
     virtual void Dummy6();
     virtual void Dummy7();
@@ -1867,7 +1867,7 @@ public:
     virtual void Dummy9();
     virtual void Dummy10();
     virtual void Dummy11();
-    virtual void ReadForm(uint32_t& arValue);           // 0x60
+    virtual void DoReadNumericID(uint32_t& arValue);           // 0x60
 };
 
 struct BSPathingStream
@@ -1885,13 +1885,13 @@ struct BSPathingStream::Trait<BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocat
 bool BSPathingStream::Trait<BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator> >::Read(BSPathingStreamRead& arStream, BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>& arRetVal)
 {
     uint32_t isize;
-    arStream.ReadUInt(isize);
+    arStream.DoRead(isize);
     arRetVal.SetSize(isize);
     for (uint32_t i = 0; i < isize; i++)
     {
         const BSNavmeshInfo** slot = &arRetVal.GetData()[i];
         uint32_t id = 0;
-        arStream.ReadForm(id);
+        arStream.DoReadNumericID(id);
         if (id)
             *slot = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetInfo(id);
         else
@@ -1945,11 +1945,11 @@ template <class T> struct NavInfoTable {
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void ReadByte();
   virtual void ReadShort();
   virtual void ReadInt();
-  virtual void ReadUnsigned(unsigned &);
+  virtual void DoRead(unsigned &);
   virtual void ReadFloat();
   virtual void ReadVector();
   virtual void ReadString();
@@ -1957,7 +1957,7 @@ public:
   virtual void ReadValue9();
   virtual void ReadValue10();
   virtual void ReadValue11();
-  virtual void ReadFormID(unsigned &);
+  virtual void DoReadNumericID(unsigned &);
 };
 class BSNavmeshInfoMap {
 public:
@@ -2003,13 +2003,13 @@ bool BSPathingStream::Trait<NavInfoMap>::Read(BSPathingStreamRead &arStream,
   }
   map.freeIndex = map.freeCount = map.capacity;
   unsigned isize;
-  arStream.ReadUnsigned(isize);
+  arStream.DoRead(isize);
   for (unsigned i = 0; i < isize; ++i) {
     unsigned id = 0;
-    arStream.ReadFormID(id);
+    arStream.DoReadNumericID(id);
     const BSNavmeshInfo *key = id ? BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->Get(id) : 0;
     unsigned val;
-    arStream.ReadUnsigned(val);
+    arStream.DoRead(val);
     unsigned firstHash;
     BSCRC32_GenerateCRC_uint64(&firstHash, key, 0);
     const unsigned hash = firstHash;
@@ -2333,14 +2333,14 @@ public:
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void Reserve(uint32_t count);
+    virtual void DoWrite(uint32_t count);
     virtual void v5();
     virtual void v6();
     virtual void v7();
     virtual void v8();
     virtual void v9();
     virtual void v10();
-    virtual void Add(uint32_t id);
+    virtual void DoWriteNumericID(uint32_t id);
 };
 
 void BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(BSPathingStreamWrite* self, void* source) throw();
@@ -2358,13 +2358,13 @@ bool BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BS
     BSTArrayHeapAllocator_ctor(&dummy);
     BSTArrayBase_ctor(&dummy.base);
     uint32_t count = dummy.base.size;
-    arStream->Reserve(count);
+    arStream->DoWrite(count);
     for (uint32_t i = 0; i < count; ++i) {
         Item* item = ((Item**)dummy.data)[i];
         uint32_t id = 0;
         if (item)
             id = item->id;
-        arStream->Add(id);
+        arStream->DoWriteNumericID(id);
     }
     if (dummy.data) {
         dummy.Deallocate();

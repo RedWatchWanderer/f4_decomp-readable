@@ -103,9 +103,15 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Write(const void* buffer, uint32_t size);
+    virtual uint64_t DoWrite(const void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class Stream {
@@ -145,7 +151,7 @@ public:
 static inline void WriteBytes(Stream* stream, const void* buffer, uint32_t size)
 {
     NiBinaryStream* writer = stream->m_pkOstr;
-    writer->m_uiAbsoluteCurrentPos += writer->Write(buffer, size);
+    writer->Write(buffer, size);
 }
 
 struct Record {

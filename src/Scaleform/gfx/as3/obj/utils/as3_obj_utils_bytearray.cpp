@@ -7949,12 +7949,11 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_GetDynamicProperty(Dictiona
         {
             if ((unsigned __int64)cur2->m0 != -2)
             {
-                goto L_32;
+                break;
             }
             cur = cur + 1;
             cur2 = (Object4*)((uint8_t*)cur2 + 0x50);
         } while (((unsigned __int64)(cur)) <= (unsigned __int64)value3);
-        L_32: ;
         value7 = sub;
     }
     Scaleform_GFx_AS3_Value_Assign_AS3_All(value, (uint8_t*)value7->m0 + (((((unsigned __int64)(unsigned int)ind) * 5) << 4) + 0x40), value3, sub);
@@ -10436,7 +10435,7 @@ struct MemoryHeap {
     virtual void unk58();
     virtual void Free(void* object);
     virtual void unk68();
-    virtual void* unk70(void* owner, uint64_t size, uint32_t flags);
+    virtual void* AllocAutoHeap(void* owner, uint64_t size, uint32_t flags);
 };
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -10450,7 +10449,7 @@ void ByteArray::compress()
         return;
 
     uint64_t zlen = (uint32_t)(((count * 3) >> 1) + 0x20);
-    void* result = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk70(this, zlen, 0);
+    void* result = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->AllocAutoHeap(this, zlen, 0);
 
     compress2_2(result, &zlen, buffer, count, 9);
 
@@ -12835,9 +12834,9 @@ struct Scaleform_GFx_AS3_Traits
 struct IntervalTimer
 {
     virtual void unk00() = 0;
-    virtual void unk08(void* arg) = 0;
+    virtual void Start(void* arg) = 0;
     virtual void unk10() = 0;
-    virtual bool unk18() = 0;
+    virtual bool IsActive() = 0;
 
     void* field08;
     void* field10;
@@ -12880,7 +12879,7 @@ void Timer::start()
     void* captured = pTraits->pVM->unk2d0->unk10;
 
     if (pCoreTimer != 0) {
-        if (pCoreTimer->unk18())
+        if (pCoreTimer->IsActive())
             return;
         CurrentCount = pCoreTimer->CurrentCount;
         if (pCoreTimer != 0)
@@ -12902,7 +12901,7 @@ void Timer::start()
         Scaleform_RefCountImpl_Release(pCoreTimer);
     pCoreTimer = replacement;
     Scaleform_GFx_MovieImpl_AddIntervalTimer(captured, replacement);
-    pCoreTimer->unk08(captured);
+    pCoreTimer->Start(captured);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Timer_start
 

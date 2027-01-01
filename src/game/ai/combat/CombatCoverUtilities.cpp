@@ -6694,9 +6694,7 @@ void FindCoverSegments_BetweenFunctor_GreaterOrEqualFunctor(const CombatCoverSea
     unsigned int valid = 1u;
     if ((mode & 1) != 0) {
         valid = (unsigned int)((int)aeCoverType >= COVER_HIGH);
-    } else if ((Flags & 5) == 0) {
-        if ((int)aeCoverType < COVER_VERY_LOW) return;
-    }
+    } else if ((Flags & 5) == 0 && (int)aeCoverType < COVER_VERY_LOW) return;
     if (valid == 0) return;
 
     if (arHeightArray->ucMinHeight > arCheckHeightFunctor->MaxValue || arHeightArray->ucMaxHeight < arCheckHeightFunctor->MinValue)
@@ -6709,20 +6707,16 @@ void FindCoverSegments_BetweenFunctor_GreaterOrEqualFunctor(const CombatCoverSea
 
     for (; i < arHeightArray->iSize + 1u; ++i)
     {
-        if (i >= arHeightArray->iSize)
-            goto flush;
-
-        uint8_t cover = ((arHeightArray->flags >> 31) ? arHeightArray->inlineEntries : arHeightArray->entries)[i].cover;
-        if (cover == 0 || cover < arCheckHeightFunctor->MinValue || cover > arCheckHeightFunctor->MaxValue)
-            goto flush;
-
-        first = first < i ? first : i;
-        ucminHeight = ucminHeight < cover ? ucminHeight : cover;
-        ucmaxHeight = ucmaxHeight > cover ? ucmaxHeight : cover;
-        total += ((arHeightArray->flags >> 31) ? arHeightArray->inlineEntries : arHeightArray->entries)[i].weight;
-        goto next;
-
-    flush:
+        if (i < arHeightArray->iSize) {
+            uint8_t cover = ((arHeightArray->flags >> 31) ? arHeightArray->inlineEntries : arHeightArray->entries)[i].cover;
+            if (cover != 0 && cover >= arCheckHeightFunctor->MinValue && cover <= arCheckHeightFunctor->MaxValue) {
+                first = first < i ? first : i;
+                ucminHeight = ucminHeight < cover ? ucminHeight : cover;
+                ucmaxHeight = ucmaxHeight > cover ? ucmaxHeight : cover;
+                total += ((arHeightArray->flags >> 31) ? arHeightArray->inlineEntries : arHeightArray->entries)[i].weight;
+                continue;
+            }
+        }
         if (first != 0xffffu) {
             if (total >= arCheckSegmentFunctor->Value) {
                 BSTArray_Add_CoverSegment(arSegmentArray, ausStartIndex + first,
@@ -6734,7 +6728,6 @@ void FindCoverSegments_BetweenFunctor_GreaterOrEqualFunctor(const CombatCoverSea
             ucmaxHeight = 0u;
             total = 0.0f;
         }
-    next: ;
     }
 }
 }   // namespace ns_FindCoverSegments_BetweenFunctor_GreaterOrEqualFunctor

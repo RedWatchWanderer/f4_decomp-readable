@@ -84,6 +84,12 @@ public:
     virtual uint64_t DoRead(void* buffer, uint64_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream
@@ -121,7 +127,7 @@ struct ArrayItem
 static inline void ReadBytes(NiStream* stream, void* buffer, uint64_t size)
 {
     NiBinaryStream* r = stream->m_pkIstr;
-    r->m_uiAbsoluteCurrentPos += r->DoRead(buffer, size);
+    r->Read(buffer, size);
 }
 
 void BSTableCurve::LoadBinary(NiStream& stream)
@@ -146,6 +152,12 @@ public:
     virtual unsigned __int64 DoWrite(const void* pSrc, unsigned __int64 uiSize) = 0;
 
     unsigned __int64 m_uiAbsoluteCurrentPos;
+    unsigned __int64 Write(const void* apBuffer, unsigned __int64 auiBytes)
+    {
+        const unsigned __int64 uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream
@@ -159,7 +171,7 @@ template <typename T>
 inline void NiStreamSaveBinary(NiStream& stream, const T* pData, unsigned int uiCount)
 {
     NiBinaryStream* pWriter = stream.m_pkOstr;
-    pWriter->m_uiAbsoluteCurrentPos += pWriter->DoWrite(pData, static_cast<unsigned int>(uiCount * sizeof(T)));
+    pWriter->Write(pData, static_cast<unsigned int>(uiCount * sizeof(T)));
 }
 
 class BSTableCurve : public NiRefObject

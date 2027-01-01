@@ -1925,8 +1925,8 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
     {
         _InterlockedIncrement(&apTriShape->refCount);
         NiNode* pparentNode = apTriShape->m_pkParent;
-        ((void (*)(NiNode*, BSGeometry*))VCall(pparentNode, 0x1e8))(pparentNode, apTriShape);
-        ((void (*)(NiNode*, BSGeometry*, bool))VCall(pparentNode, 0x1d0))(pparentNode, shape, true);
+        pparentNode->DetachChild(reinterpret_cast<NiAVObject *>(apTriShape));
+        pparentNode->AttachChild(reinterpret_cast<NiAVObject *>(shape), true);
         NiAVObject_CopyTransforms(shape, apTriShape);
         NiObjectNET_SetName(shape, srcName);
         NiProperty* prop = apTriShape->property;

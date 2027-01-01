@@ -175,23 +175,15 @@ extern "C" void BGSProcedureKeepAnEyeOn_Process(void* self, BGSProcessContext* a
 {
     Cls* rexecState = arContext->rExecState;
     void* p = rexecState->unk08;
-    if (p != nullptr) {
-        if (reinterpret_cast<Vtbl*>(*reinterpret_cast<void**>(p))->fn98(p)) {
-            goto label_74;
+    if (p == nullptr || !reinterpret_cast<Vtbl*>(*reinterpret_cast<void**>(p))->fn98(p)) {
+        BGSProcedureBase_AllocateLocation(self, arContext, 1, &rexecState->unk08);
+        BGSProcedureBase_AllocateLocation(self, arContext, 2, &rexecState->unk10);
+        p = rexecState->unk08;
+        if (p == nullptr || !reinterpret_cast<Vtbl*>(*reinterpret_cast<void**>(p))->fn98(p)) {
+            BGSProcessContext_SetNodeFailed(arContext);
+            return;
         }
     }
-    BGSProcedureBase_AllocateLocation(self, arContext, 1, &rexecState->unk08);
-    BGSProcedureBase_AllocateLocation(self, arContext, 2, &rexecState->unk10);
-    p = rexecState->unk08;
-    if (p != nullptr) {
-        if (reinterpret_cast<Vtbl*>(*reinterpret_cast<void**>(p))->fn98(p)) {
-            goto label_74;
-        }
-    }
-    BGSProcessContext_SetNodeFailed(arContext);
-    return;
-
-label_74:
     if (reinterpret_cast<Inner*>(*reinterpret_cast<void**>(arContext))->unk2c > 1) {
         return;
     }
@@ -358,61 +350,58 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
     __int64 ptr9;
     ptr = reinterpret_cast<layout::BGSProcessParams*>(obj->rParams);
     ptr2 = ptr->rProcessingActor;
-    if (((unsigned char)((unsigned int)ptr2->iFormFlags >> 11) & 1) == 0) {
-        if (ptr->eProcessLevel == 0) {
-            ptr3 = nullcast_down8(BGSProcedureBase_ParameterArray_GetParam_2(value + 8, 0, ptr->PackageData));
-            value2 = (reinterpret_cast<layout::BGSProcessParams*>(obj->rParams))->pQuest;
-            spref.fourth = reinterpret_cast<__int64>(ptr2);
-            spref.fifth = reinterpret_cast<__int64>(value2);
-            if (ptr3 != 0) {
-                value3 = ((Callback)*(__int64*)((char*)*(__int64*)ptr3 + 0x58))(ptr3);
-                value4 = value3;
-                if (value3 != 0) {
-                    ptr4 = ObjectListIterInterface_Begin(value3, (__int64)&spref.third);
-                    value5 = (__int64)&end;
-                    value7 = value4;
-                    cursor = *(__int64*)ptr4;
-                    ObjectListIterInterface_End(value7, value5);
-                    if (cursor == end) goto done;
-                    do {
-                        ptr5 = *(__int64*)(cursor + 0x30);
-                        cursor += 48;
-                        fourth2 = ((Callback2)*(__int64*)(ptr5 + 0x20))(cursor, (__int64)&value8, (__int64)&spref.fourth);
-                        value10 = (__int64)&spref;
-                        spref.first = 0;
-                        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(fourth2, value10);
-                        ptr6 = spref.first;
-                        if (ptr6 != 0) {
-                            value11 = *(unsigned char*)(ptr6 + 0x1a) == 65 ? ptr6 : 0;
-                            if (value11 != 0) {
-                                cursor = BGSProcedureKeepAnEyeOn_ConsiderPursuingActor(value, value11, obj) != 0 ? end : cursor;
-                            }
-                            ptr7 = ptr6 + 32;
-                            if (((unsigned int)(int)_InterlockedDecrement((long*)(ptr7 + 8)) & 1023) == 0) {
-                                *(__int64*)ptr7;
-                                ((NiRefObject*)ptr7)->DeleteThis();
-                            }
+    if (((unsigned char)((unsigned int)ptr2->iFormFlags >> 11) & 1) == 0 && ptr->eProcessLevel == 0) {
+        ptr3 = nullcast_down8(BGSProcedureBase_ParameterArray_GetParam_2(value + 8, 0, ptr->PackageData));
+        value2 = (reinterpret_cast<layout::BGSProcessParams*>(obj->rParams))->pQuest;
+        spref.fourth = reinterpret_cast<__int64>(ptr2);
+        spref.fifth = reinterpret_cast<__int64>(value2);
+        if (ptr3 != 0) {
+            value3 = ((Callback)*(__int64*)((char*)*(__int64*)ptr3 + 0x58))(ptr3);
+            value4 = value3;
+            if (value3 != 0) {
+                ptr4 = ObjectListIterInterface_Begin(value3, (__int64)&spref.third);
+                value5 = (__int64)&end;
+                value7 = value4;
+                cursor = *(__int64*)ptr4;
+                ObjectListIterInterface_End(value7, value5);
+                if (cursor == end) return;
+                do {
+                    ptr5 = *(__int64*)(cursor + 0x30);
+                    cursor += 48;
+                    fourth2 = ((Callback2)*(__int64*)(ptr5 + 0x20))(cursor, (__int64)&value8, (__int64)&spref.fourth);
+                    value10 = (__int64)&spref;
+                    spref.first = 0;
+                    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(fourth2, value10);
+                    ptr6 = spref.first;
+                    if (ptr6 != 0) {
+                        value11 = *(unsigned char*)(ptr6 + 0x1a) == 65 ? ptr6 : 0;
+                        if (value11 != 0) {
+                            cursor = BGSProcedureKeepAnEyeOn_ConsiderPursuingActor(value, value11, obj) != 0 ? end : cursor;
                         }
-                    } while (cursor != end);
-                    goto done;
-                }
-                fourth3 = ((Callback2)*(__int64*)((char*)*(__int64*)ptr3 + 0x20))(ptr3, (__int64)&value12, (__int64)&spref.fourth);
-                second2 = (__int64)&spref.second;
-                spref.second = 0;
-                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(fourth3, second2);
-                ptr8 = spref.second;
-                if (ptr8 != 0) {
-                    value15 = *(unsigned char*)(ptr8 + 0x1a) == 65 ? ptr8 : 0;
-                    if (value15 != 0) {
-                        BGSProcedureKeepAnEyeOn_ConsiderPursuingActor(value, value15, obj);
+                        ptr7 = ptr6 + 32;
+                        if (((unsigned int)(int)_InterlockedDecrement((long*)(ptr7 + 8)) & 1023) == 0) {
+                            *(__int64*)ptr7;
+                            ((NiRefObject*)ptr7)->DeleteThis();
+                        }
                     }
-                    ptr9 = ptr8 + 32;
-                    if (((unsigned int)(int)_InterlockedDecrement((long*)(ptr9 + 8)) & 1023) == 0) {
-                        *(__int64*)ptr9;
-                        ((VObject2*)ptr9)->DeleteThis();
-                    }
+                } while (cursor != end);
+                return;
+            }
+            fourth3 = ((Callback2)*(__int64*)((char*)*(__int64*)ptr3 + 0x20))(ptr3, (__int64)&value12, (__int64)&spref.fourth);
+            second2 = (__int64)&spref.second;
+            spref.second = 0;
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(fourth3, second2);
+            ptr8 = spref.second;
+            if (ptr8 != 0) {
+                value15 = *(unsigned char*)(ptr8 + 0x1a) == 65 ? ptr8 : 0;
+                if (value15 != 0) {
+                    BGSProcedureKeepAnEyeOn_ConsiderPursuingActor(value, value15, obj);
                 }
-                done:;
+                ptr9 = ptr8 + 32;
+                if (((unsigned int)(int)_InterlockedDecrement((long*)(ptr9 + 8)) & 1023) == 0) {
+                    *(__int64*)ptr9;
+                    ((VObject2*)ptr9)->DeleteThis();
+                }
             }
         }
     }
@@ -752,7 +741,7 @@ void BGSProcedureKeepAnEyeOnExecState_RecycleChildren(int64_t self)
 
     if (iAIWorldLocation2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback2*>((*iAIWorldLocation2 + 0x10)))((uint64_t)(iAIWorldLocation2), (uint64_t)(value1));
+      reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
 
     }
 
@@ -770,7 +759,7 @@ void BGSProcedureKeepAnEyeOnExecState_RecycleChildren(int64_t self)
 
     if (iAIWorldLocation2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback4*>((*iAIWorldLocation2 + 0x10)))((uint64_t)(iAIWorldLocation2), (uint64_t)(value1));
+      reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
 
     }
 

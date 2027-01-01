@@ -284,7 +284,7 @@ struct Object
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -313,7 +313,7 @@ void CELLJobs_Clear(bool abFreeMemory)
                     long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x18);
@@ -11163,7 +11163,7 @@ public:
 	virtual void V38();
 	virtual void V39();
 	virtual void V40();
-	virtual unsigned int V41(unsigned char);
+	virtual unsigned int SetAltered(unsigned char);
 };
 
 void TESForm_SetAltered();
@@ -11181,7 +11181,7 @@ unsigned int TESObjectCELL_SetAltered(TESObjectCELL* apThis)
 	TESWorldSpace* pWorld = apThis->pWorldSpace;
 	if (pWorld)
 	{
-	return pWorld->V41(1);
+	return pWorld->SetAltered(1);
 
 	}
 	}
@@ -14993,7 +14993,7 @@ struct Object
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -15023,7 +15023,7 @@ void TESObjectCELL_KillSDM()
                     long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x18);

@@ -7091,7 +7091,7 @@ struct MemoryHeap
     virtual void AddRef();
     virtual void Release();
     virtual void vf9();
-    virtual void* vf10(int, int);
+    virtual void* Alloc(int, int);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -7105,7 +7105,7 @@ void* Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_ctor(BevelFilter* apArg
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1);
     apArg1->m40 = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_vftable;
-    void* result2 = Scaleform_Memory_pGlobalHeap->vf10(0 + 0x48, 0);
+    void* result2 = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x48, 0);
     void* value4 = 0;
     if (result2 != 0)
     {
@@ -7644,7 +7644,7 @@ struct MemoryHeap
     virtual void AddRef();
     virtual void Release();
     virtual void vf9();
-    virtual void* vf10(int, int);
+    virtual void* Alloc(int, int);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -7658,7 +7658,7 @@ void* Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor(ColorMatrixF
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1);
     apArg1->m40 = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_vftable;
-    void* result2 = Scaleform_Memory_pGlobalHeap->vf10(0 + 0x68, 0);
+    void* result2 = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x68, 0);
     void* value4 = 0;
     if (result2 != 0)
     {
@@ -15423,14 +15423,11 @@ void DisplacementMapFilter::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementM
     if (old) {
         if ((uintptr_t)old & 1) {
             *result = (BitmapData*)((uintptr_t)old - 1);
-            goto assign;
-        }
-        if (old->RefCount & 0x3FFFFF) {
+        } else if (old->RefCount & 0x3FFFFF) {
             old->RefCount = old->RefCount - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(old);
         }
     }
-assign:
     *result = MapBitmap;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapGet_SPtr

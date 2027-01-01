@@ -342,7 +342,7 @@ namespace ns_BSPSysArrayEmitter_SetupArray {
 struct NiRefObject
 {
     virtual void unk00() = 0;
-    virtual void Release() = 0;
+    virtual void DeleteThis() = 0;
 
     long m_uiRefCount;
 };
@@ -399,7 +399,7 @@ void BSPSysArrayEmitter::SetupArray()
             aObjects_m_pBase[i] = 0;
             long count0 = _InterlockedDecrement(&ref->m_uiRefCount);
             if (count0 == 0)
-                ref->Release();
+                ref->DeleteThis();
         }
         ++i;
     }

@@ -1934,7 +1934,7 @@ struct BSPathingStreamRead {
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(uint32_t& type);
+    virtual void DoRead(uint32_t& type);
 };
 
 struct BSPathingSolution {
@@ -1993,7 +1993,7 @@ void MemoryManager_Deallocate(uint64_t* allocator, BSPathingSolution* object, in
 bool BSTPathingFactoryManager_Read_BSPathingSolution(BSPathingStreamRead* arStream, BSTSmartPointer_BSPathingSolution* aspRetObject)
 {
     uint32_t itype;
-    arStream->unk20(itype);
+    arStream->DoRead(itype);
 
     if (itype != 0)
     {
@@ -2309,7 +2309,7 @@ struct BSPathingStreamWrite
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void Write(uint32_t value);
+    virtual void DoWrite(uint32_t value);
     bool BSTPathingFactoryManager_Write_BSPathingSolution(Obj** pp);
 };
 
@@ -2321,12 +2321,12 @@ bool BSPathingStreamWrite::BSTPathingFactoryManager_Write_BSPathingSolution(Obj*
     if (*aspObject)
     {
         uint32_t id = BSPathingSolution_GetType(*aspObject);
-        Write(id);
+        DoWrite(id);
         BSPathingSolution_Write(*aspObject, this);
     }
     else
     {
-        Write(0);
+        DoWrite(0);
     }
     return true;
 }

@@ -1068,18 +1068,16 @@ void TESObjectCELL_KillRefVelocities(TESObjectCELL* apThis, TESObjectREFR& arRef
         writeMark.eMark = 1;
         if (bhkAutoWorldMark_UseEmptyMarks == 0)
         {
-            if (pphysicsWorld == 0)
+            if (pphysicsWorld != 0)
             {
-                goto L_83;
+                result3 = hknpBSWorld_markForWrite(pphysicsWorld);
             }
-            result3 = hknpBSWorld_markForWrite(pphysicsWorld);
         }
         else
         {
             writeMark.pWorld = 0;
             writeMark.eMark = 2;
         }
-        L_83: ;
         tmp2.pphysicsWorld = pphysicsWorld;
         tmp2.writeMark = &writeMark;
         result4 = arRef.Get3D();
@@ -5730,7 +5728,7 @@ class NiRefObject
 {
 public:
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long m_uiRefCount;     // 0x08
 };
 
@@ -5752,7 +5750,7 @@ void std_unique_ptr_dtor_QueuedNodeAttaches(Node** holder)
         BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor((Member*)node->member);
         NiRefObject* o = node->spParentNode;
         if (o && _InterlockedDecrement(&o->m_uiRefCount) == 0)
-            o->Destroy();
+            o->DeleteThis();
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);

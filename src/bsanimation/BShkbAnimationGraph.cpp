@@ -3823,7 +3823,7 @@ public:
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
-    virtual void* Slot04(const Block* block);
+    virtual void* WriteImpl(const Block* block);
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 4. Name unknown.
@@ -3831,7 +3831,7 @@ void* WriteSavedHavokVectorData(IAnimationStreamWrite* arWriteTo, const void* ar
 {
     Block tempVector;
     memcpy_s(&tempVector, 16, arSavedHavokVectorDataC, 16);
-    return arWriteTo->Slot04(&tempVector);
+    return arWriteTo->WriteImpl(&tempVector);
 }
 }   // namespace ns_WriteSavedHavokVectorData
 
@@ -3877,7 +3877,7 @@ public:
     virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02();
-    virtual void* Slot03(const Block* block);
+    virtual void* WriteImpl(const Block* block);
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 3. Name unknown.
@@ -3885,7 +3885,7 @@ void* WriteSavedHavokQuaternionData(IAnimationStreamWrite* arWriteTo, const void
 {
     Block tempQuaternion;
     memcpy_s(&tempQuaternion, 16, arSavedHavokQuaternionDataC, 16);
-    return arWriteTo->Slot03(&tempQuaternion);
+    return arWriteTo->WriteImpl(&tempQuaternion);
 }
 }   // namespace ns_WriteSavedHavokQuaternionData
 
@@ -3929,7 +3929,7 @@ class IAnimationStreamWrite {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void* Slot02(const Block* block);
+    virtual void* WriteImpl(const Block* block);
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 2. Name unknown.
@@ -3937,7 +3937,7 @@ void* WriteSavedHavokQsTransformData(IAnimationStreamWrite* arWriteTo, const voi
 {
     Block tempTransf;
     memcpy_s(&tempTransf, 48, arSavedHavokQsTransformDataC, 48);
-    return arWriteTo->Slot02(&tempTransf);
+    return arWriteTo->WriteImpl(&tempTransf);
 }
 }   // namespace ns_WriteSavedHavokQsTransformData
 
@@ -4073,7 +4073,7 @@ public:
     virtual void ReadVector4(void *out);
     virtual void ReadQuaternion(void *out);
     virtual void Unk_06();
-    virtual void ReadImpl(void *out);
+    virtual void ReadImpl(float &arValue);
 };
 
 struct Quad_ReadSavedLookAtModifierBoneData { uint8_t bytes[16]; };
@@ -4104,17 +4104,17 @@ void ReadSavedLookAtModifierBoneData(IAnimationStreamRead *arReadFrom, uint8_t *
 {
     ReadQuat(arReadFrom, arBoneData);
     ReadVec(arReadFrom, arBoneData + 0x10);
-    arReadFrom->ReadImpl(arBoneData + 0x20);
-    arReadFrom->ReadImpl(arBoneData + 0x24);
-    arReadFrom->ReadImpl(arBoneData + 0x28);
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0x20));
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0x24));
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0x28));
     ReadMat(arReadFrom, arBoneData + 0x2c);
     ReadMat(arReadFrom, arBoneData + 0x5c);
-    arReadFrom->ReadImpl(arBoneData + 0x8c);
-    arReadFrom->ReadImpl(arBoneData + 0x90);
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0x8c));
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0x90));
     ReadMat(arReadFrom, arBoneData + 0x94);
     ReadMat(arReadFrom, arBoneData + 0xc4);
-    arReadFrom->ReadImpl(arBoneData + 0xf4);
-    arReadFrom->ReadImpl(arBoneData + 0xf8);
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0xf4));
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0xf8));
 }
 }   // namespace ns_ReadSavedLookAtModifierBoneData
 

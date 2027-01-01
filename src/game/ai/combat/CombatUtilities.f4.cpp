@@ -555,18 +555,18 @@ public:
 // src: PC_PDB_2019 0x1410b4720
 bool CombatUtilities::CheckNavmeshLineOfSight(BSPathingLocation& arStartLocation, const NiPoint3& arEndLocation)
 {
-    BSPathingLocation location;
+    BSPathingLocation intersection;
     bool result = false;
     if (arStartLocation.ResolveNavMeshInfo() && arStartLocation.HasNavMeshData())
     {
-        BSFastNavmeshEdgeLocation intersection;
+        BSFastNavmeshEdgeLocation edgeLocation;
         CombatNavmeshUtilities::CheckNavmeshLineOfSightFilter filter;
-        result = CombatNavmeshUtilities::CheckNavmeshLineOfSight(arStartLocation, arEndLocation, intersection, filter);
-        location = BSPathingLocation(intersection.Location, BSNavmesh_QNavmeshInfo(intersection.pNavMesh), intersection.usTriangle);
+        result = CombatNavmeshUtilities::CheckNavmeshLineOfSight(arStartLocation, arEndLocation, edgeLocation, filter);
+        intersection = BSPathingLocation(edgeLocation.Location, BSNavmesh_QNavmeshInfo(edgeLocation.pNavMesh), edgeLocation.usTriangle);
     }
     else
     {
-        location = arStartLocation;
+        intersection = arStartLocation;
     }
     return result;
 }

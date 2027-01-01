@@ -402,7 +402,7 @@ public:
     virtual void SetStatus() = 0;
     virtual void GetMode() = 0;
     virtual void SetMode() = 0;
-    virtual size_t Read(void* buffer, uint32_t byteCount) = 0;
+    virtual size_t DoRead(void* buffer, uint32_t byteCount) = 0;
 
     uint64_t position;
 };
@@ -419,7 +419,7 @@ void NiStream::LoadFixedString(BSFixedString& kString)
 {
     uint32_t uiStringID;
     NiBinaryStream* stream = GetStream();
-    size_t bytesRead = stream->Read(&uiStringID, 4);
+    size_t bytesRead = stream->DoRead(&uiStringID, 4);
     stream->position += bytesRead;
     if (uiStringID == (uint32_t)-1) {
         kString = BSFixedString(nullptr);
@@ -1464,19 +1464,19 @@ class NiBinaryStream
 public:
     virtual ~NiBinaryStream();
     virtual void P1(); virtual void P2(); virtual void P3(); virtual void P4(); virtual void P5();
-    virtual size_t Write(const void* pvBuffer, size_t uiBytes);
+    virtual size_t DoWrite(const void* pvBuffer, size_t uiBytes);
     size_t m_uiAbsoluteCurrentPos;
 };
 
 template <class T>
 static inline void NiStreamSaveBinary(NiBinaryStream& kStream, const T& v)
 {
-    kStream.m_uiAbsoluteCurrentPos += kStream.Write(&v, sizeof(T));
+    kStream.m_uiAbsoluteCurrentPos += kStream.DoWrite(&v, sizeof(T));
 }
 
 static inline void NiStreamSaveBinary(NiBinaryStream& kStream, const char* pcBuffer, size_t uiCount)
 {
-    kStream.m_uiAbsoluteCurrentPos += kStream.Write(pcBuffer, uiCount);
+    kStream.m_uiAbsoluteCurrentPos += kStream.DoWrite(pcBuffer, uiCount);
 }
 
 class NiStream

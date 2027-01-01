@@ -60,18 +60,18 @@ struct IHandleReaderWriter;
 class IVirtualMachine {
 public:
     virtual ~IVirtualMachine();
-    virtual void V008(); virtual void V010(); virtual void V018(); virtual void V020(); virtual void V028();
-    virtual void V030(); virtual void V038(); virtual void V040(); virtual void V048(); virtual void V050();
-    virtual void V058(); virtual void V060(); virtual void V068(); virtual void V070(); virtual void V078();
-    virtual void V080(); virtual void V088(); virtual void V090(); virtual void V098(); virtual void V0A0();
-    virtual void V0A8(); virtual void V0B0(); virtual void V0B8(); virtual void V0C0(); virtual void V0C8();
-    virtual void V0D0(); virtual void V0D8(); virtual void V0E0(); virtual void V0E8(); virtual void V0F0();
-    virtual void V0F8(); virtual void V100(); virtual void V108(); virtual void V110(); virtual void V118();
-    virtual void V120(); virtual void V128(); virtual void V130(); virtual void V138(); virtual void V140();
-    virtual void V148(); virtual void V150(); virtual void V158(); virtual void V160(); virtual void V168();
-    virtual void V170(); virtual void V178(); virtual void V180(); virtual void V188(); virtual void V190();
-    virtual void V198(); virtual void V1A0(); virtual void V1A8(); virtual void V1B0(); virtual void V1B8();
-    virtual void V1C0(); virtual void V1C8(); virtual void V1D0(); virtual void V1D8(); virtual void V1E0();
+    virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update(); virtual void UpdateTasklets(); virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen(); virtual void RegisterObjectType(); virtual void V040(); virtual void V048(); virtual void V050();
+    virtual void V058(); virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID(); virtual void GetParentNativeType(); virtual void TypeIsValid();
+    virtual void ReloadType(); virtual void TasksToJobs(); virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes(); virtual void V0B0(); virtual void V0B8(); virtual void CreateStruct(); virtual void V0C8();
+    virtual void V0D0(); virtual void BindNativeMethod(); virtual void V0E0(); virtual void V0E8(); virtual void ForEachBoundObject();
+    virtual void FindBoundObject(); virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue();
+    virtual void GetPropertyValue(); virtual void V128(); virtual void V130(); virtual void HandleImplementsEvent(); virtual void AddEventRelay();
+    virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent(); virtual void DispatchStaticCall(); virtual void V168();
+    virtual void V170(); virtual void DispatchUnboundMethodCall(); virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger();
+    virtual void V198(); virtual void V1A0(); virtual void V1A8(); virtual void V1B0(); virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent(); virtual void UnregisterForLogEvent(); virtual void RegisterForStatsEvent(); virtual void UnregisterForStatsEvent(); virtual void V1E0();
     virtual void PostCachedErrorToLogger(const ICachedErrorMessage& akMsg, int aeSeverity) const;   // +0x1e8
     unsigned int uiRefCount;
 };

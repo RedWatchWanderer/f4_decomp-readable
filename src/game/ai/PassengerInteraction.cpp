@@ -585,7 +585,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void unk458();
-    virtual void* unk460();
+    virtual void* Get3D();
 };
 
 struct SubObject {
@@ -615,7 +615,7 @@ bool PassengerInteraction_SeatIsAvailable(void* arPotentialRider, TESObjectREFR*
     bool bseatAvailable = false;
     if (!apSeatKeyword) {
         void* resolved = apSeatKeyword;
-        void* found = arMount->unk460();
+        void* found = arMount->Get3D();
         if (found) {
             void* sub = NiObjectNET_GetExtraData(found, &BSConnectPoint_Parents_TagS);
             if (sub) {

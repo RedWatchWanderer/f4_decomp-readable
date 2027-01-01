@@ -4952,9 +4952,9 @@ struct lambda_2aeb1de86f17743bd64d1ff2035c6686
 // src: PC_PDB_2019 0x140bf9040
 BSContainer::ForEachResult lambda_2aeb1de86f17743bd64d1ff2035c6686::operator()(BGSPerk* apPerk) const
 {
-    Scaleform::GFx::Value tmpVal;
-    Scaleform_GFx_Movie_CreateObject(__this->pUIMovie.GetPtr(), &tmpVal, 0, 0, 0);
     Scaleform::GFx::Value perkInfo;
+    Scaleform_GFx_Movie_CreateObject(__this->pUIMovie.GetPtr(), &perkInfo, 0, 0, 0);
+    Scaleform::GFx::Value tmpVal;
 
     BGSPerk* pFirstRank = 0;
     for (BGSPerk* pcurrentPerk = apPerk; pcurrentPerk && pcurrentPerk->pNextPerk && !pFirstRank; ) {
@@ -4968,17 +4968,17 @@ BSContainer::ForEachResult lambda_2aeb1de86f17743bd64d1ff2035c6686::operator()(B
         pFirstRank = apPerk;
 
     if (pFirstRank) {
-        perkInfo.SetString(pFirstRank->GetFullName());
-        tmpVal.SetMember("perkName", perkInfo);
-        tmpVal.SetMember("perkLocked", Scaleform::GFx::Value(pPlayer->GetPerkRank(apPerk) == 0));
-        tmpVal.SetMember("perkID", Scaleform::GFx::Value(static_cast<int>(pFirstRank->iFormID)));
-        tmpVal.SetMember("swfName", Scaleform::GFx::Value(apPerk->SWFFile.QString()));
+        tmpVal.SetString(pFirstRank->GetFullName());
+        perkInfo.SetMember("perkName", tmpVal);
+        perkInfo.SetMember("perkLocked", Scaleform::GFx::Value(pPlayer->GetPerkRank(apPerk) == 0));
+        perkInfo.SetMember("perkID", Scaleform::GFx::Value(static_cast<int>(pFirstRank->iFormID)));
+        perkInfo.SetMember("swfName", Scaleform::GFx::Value(apPerk->SWFFile.QString()));
 
         int iRank = 1;
         for (BGSPerk* pPerk = pFirstRank; pPerk && pPerk->pNextPerk && pPerk != apPerk; pPerk = pPerk->pNextPerk)
             ++iRank;
-        tmpVal.SetMember("perkRank", Scaleform::GFx::Value(iRank));
-        tmpArray->PushBack(tmpVal);
+        perkInfo.SetMember("perkRank", Scaleform::GFx::Value(iRank));
+        tmpArray->PushBack(perkInfo);
     }
     return BSContainer::Continue;
 }

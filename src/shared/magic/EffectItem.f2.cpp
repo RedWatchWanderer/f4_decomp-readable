@@ -59,24 +59,21 @@ bool EffectItem_Compare(EffectItemFields* thisItem, const EffectItemFields* apCo
 		float otherMagnitude = otherSetting->ignoresMagnitude() ? 0.0f : apCompare->data.fMagnitude;
 		float thisMagnitude = thisSetting->ignoresMagnitude() ? 0.0f : thisItem->data.fMagnitude;
 		if (otherMagnitude != thisMagnitude)
-			goto different;
+			return true;
 
 		int otherArea = otherSetting->ignoresArea() ? 0 : apCompare->data.iArea;
 		int thisArea = thisSetting->ignoresArea() ? 0 : thisItem->data.iArea;
 		if (otherArea != thisArea)
-			goto different;
+			return true;
 
 		int otherDuration = otherSetting->ignoresDuration() ? 0 : apCompare->data.iDuration;
 		int thisDuration = thisSetting->ignoresDuration() ? 0 : thisItem->data.iDuration;
 		if (otherDuration != thisDuration)
-			goto different;
+			return true;
 
 		bool result = TESCondition_Compare(&thisItem->Conditions, &apCompare->Conditions);
-		if (result)
-			goto different;
-		return result;
+		if (!result) return result;
 	}
-different:
 	return true;
 }
 

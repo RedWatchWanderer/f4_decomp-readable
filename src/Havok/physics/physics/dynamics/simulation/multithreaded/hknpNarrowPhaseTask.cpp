@@ -250,26 +250,28 @@ template <>
 void hkAlgorithm::quickSortRecursive<hknpNarrowPhaseTask::ExistingPairsSubTask, hkAlgorithm::less<hknpNarrowPhaseTask::ExistingPairsSubTask>>(hknpNarrowPhaseTask::ExistingPairsSubTask* pArr, int d, int h, CmpFn_t cmpLess) {
     int i, j;
     __declspec(align(16)) hknpNarrowPhaseTask::ExistingPairsSubTask str;
-begin:
-    i = h;
-    j = d;
-    str = pArr[(d + h) >> 1];
-    do {
-        while (cmpLess(pArr[j], str)) { j++; }
-        while (cmpLess(str, pArr[i])) { i--; }
-        if (i >= j) {
-            if (i != j) {
-                hknpNarrowPhaseTask::ExistingPairsSubTask* pi = pArr + i;
-                hknpNarrowPhaseTask::ExistingPairsSubTask* pj = pArr + j;
-                __declspec(align(16)) hknpNarrowPhaseTask::ExistingPairsSubTask zal;
-                zal = *pi; *pi = *pj; *pj = zal;
+    for (;;) {
+        i = h;
+        j = d;
+        str = pArr[(d + h) >> 1];
+        do {
+            while (cmpLess(pArr[j], str)) { j++; }
+            while (cmpLess(str, pArr[i])) { i--; }
+            if (i >= j) {
+                if (i != j) {
+                    hknpNarrowPhaseTask::ExistingPairsSubTask* pi = pArr + i;
+                    hknpNarrowPhaseTask::ExistingPairsSubTask* pj = pArr + j;
+                    __declspec(align(16)) hknpNarrowPhaseTask::ExistingPairsSubTask zal;
+                    zal = *pi; *pi = *pj; *pj = zal;
+                }
+                i--;
+                j++;
             }
-            i--;
-            j++;
-        }
-    } while (j <= i);
-    if (d < i) { quickSortRecursive(pArr, d, i, cmpLess); }
-    if (j < h) { d = j; goto begin; }
+        } while (j <= i);
+        if (d < i) { quickSortRecursive(pArr, d, i, cmpLess); }
+        if (j >= h) break;
+        d = j;
+    }
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hknpNarrowPhaseTask
 

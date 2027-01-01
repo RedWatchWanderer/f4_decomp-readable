@@ -497,9 +497,15 @@ struct NiBinaryStream {
     virtual void Unused3();
     virtual void Unused4();
     virtual void Unused5();
-    virtual uint64_t Write(const void* pvData, uint32_t uiSize);  // +0x30
+    virtual uint64_t DoWrite(const void* pvData, uint32_t uiSize);  // +0x30
 
     uint64_t m_uiAbsoluteCurrentPos;  // +0x8
+    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream {
@@ -550,34 +556,34 @@ void BSGeometrySegmentData::SaveBinary(NiStream& kStream) {
 
     {
         NiBinaryStream* pWriter = kStream.m_pkOstr;
-        pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&uiTotalNumPrimitives, 4);
+        pWriter->Write(&uiTotalNumPrimitives, 4);
     }
     {
         NiBinaryStream* pWriter = kStream.m_pkOstr;
-        pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&uiNumSegments, 4);
+        pWriter->Write(&uiNumSegments, 4);
     }
     {
         NiBinaryStream* pWriter = kStream.m_pkOstr;
-        pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&uiTotalNumSegments, 4);
+        pWriter->Write(&uiTotalNumSegments, 4);
     }
 
     for (uint32_t uiarrayIndex = 0; uiarrayIndex < uiTotalNumSegments; ++uiarrayIndex) {
         Segment* rsegment = &pSegments[uiarrayIndex];
         {
             NiBinaryStream* pWriter = kStream.m_pkOstr;
-            pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&rsegment->uiStartIndex, 4);
+            pWriter->Write(&rsegment->uiStartIndex, 4);
         }
         {
             NiBinaryStream* pWriter = kStream.m_pkOstr;
-            pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&rsegment->uiNumPrimitives, 4);
+            pWriter->Write(&rsegment->uiNumPrimitives, 4);
         }
         {
             NiBinaryStream* pWriter = kStream.m_pkOstr;
-            pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&rsegment->uiParentArrayIndex, 4);
+            pWriter->Write(&rsegment->uiParentArrayIndex, 4);
         }
         {
             NiBinaryStream* pWriter = kStream.m_pkOstr;
-            pWriter->m_uiAbsoluteCurrentPos += pWriter->Write(&rsegment->uiChildCount, 4);
+            pWriter->Write(&rsegment->uiChildCount, 4);
         }
     }
 
@@ -4225,11 +4231,17 @@ struct NiBinaryStream
     virtual void GetBufferInfo();
     virtual uint64_t DoRead(uint64_t source, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(uint64_t apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiBinaryStreamLoad_unsigned_short(NiBinaryStream* is, uint64_t apValue, uint32_t auiNumEls)
 {
-    is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, (uint64_t)auiNumEls * 2);
+    is->Read(apValue, (uint64_t)auiNumEls * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_unsigned_short
 
@@ -4248,8 +4260,7 @@ struct CharStream
 };
 void NiBinaryStreamSave_unsigned_short(CharStream* os, const unsigned short* pValue, unsigned int uiNumEls)
 {
-    unsigned long long written = os->DoWrite(pValue, uiNumEls * 2u);
-    os->m_uiAbsoluteCurrentPos += written;
+    reinterpret_cast<NiBinaryStream*>(os)->Write(pValue, uiNumEls * 2u);
 }
 
 // @f4 0x141b9f890  gamebryo/corelibs/nimain/NiStream.inl:28
@@ -4319,6 +4330,12 @@ struct NiBinaryStream
     virtual void GetBufferInfo();
     virtual uint64_t DoRead(uint64_t value, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(uint64_t apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -4330,8 +4347,7 @@ struct NiStream
 void NiStreamLoadBinary_unsigned_short(NiStream* kStream, uint64_t value)
 {
     NiBinaryStream* subObject = kStream->m_pkIstr;
-    uint64_t result = subObject->DoRead(value, 2);
-    subObject->m_uiAbsoluteCurrentPos += result;
+    subObject->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_short_BSGeometrySegmentData
 
@@ -5088,14 +5104,7 @@ struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32
 extern "C" void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32* self)
 {
     void* node = self->pCurr;
-    if (node != nullptr)
-    {
-        if (self->pCurrAddPos != (uint8_t*)node + 0x80)
-        {
-            goto have_node;
-        }
-    }
-
+    if (node == nullptr || self->pCurrAddPos == (uint8_t*)node + 0x80)
     {
         void* next = self->pAvail;
         if (next != nullptr)
@@ -5123,8 +5132,6 @@ extern "C" void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32
             self->pCurrHeadPos = node;
         }
     }
-
-have_node:
     void* presult = self->pCurrAddPos;
     ++self->Size;
     self->pCurrAddPos = (uint8_t*)presult + 4;

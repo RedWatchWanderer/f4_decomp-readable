@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include "types/NiRTTI.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141bd7ea0  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:62
 namespace ns_NiVectorExtraData_CopyMembers {
@@ -53,7 +54,7 @@ struct NiBinaryStream
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size); // slot 5
+    virtual uint64_t DoRead(void* buffer, uint32_t size); // slot 5
 
     uint64_t m_uiAbsoluteCurrentPos; // 0x08
 };
@@ -66,7 +67,7 @@ public:
     void ReadBytes(void* buffer, uint32_t size)
     {
         NiBinaryStream* in = m_pkIstr;
-        in->m_uiAbsoluteCurrentPos += in->Read(buffer, size);
+        in->m_uiAbsoluteCurrentPos += in->DoRead(buffer, size);
     }
 
     uint8_t                unk000[0x398];
@@ -149,7 +150,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiVectorExtraData@@); the fields this function streams

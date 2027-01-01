@@ -171,7 +171,7 @@ class BSShaderMaterial
 {
 public:
     virtual void unknown000(int32_t flags);
-    virtual BSShaderMaterial* unknownVirtual008();
+    virtual BSShaderMaterial* Create();
     virtual void CopyMembers(BSShaderMaterial* other);
     virtual void ComputeCRC32();
     virtual void GetDefault();
@@ -740,7 +740,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
     delete[] psshapeDatas;
 
     if (useAlpha) {
-        BSShaderMaterial* material = psp->pMaterial->unknownVirtual008();
+        BSShaderMaterial* material = psp->pMaterial->Create();
         material->CopyMembers(psp->pMaterial);
         material->fAlpha = 1.0f;
         psp->SetMaterial(material, false);

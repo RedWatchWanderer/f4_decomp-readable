@@ -198,14 +198,14 @@ void Interface3D::Renderer::UpdateLights(BSTArray<LightParams, BSTArrayHeapAlloc
             const NiPoint3 target =
                 params.spLookAtObject ? params.spLookAtObject->m_kWorldBound.m_kCenter : NiPoint3::ZERO;
             const NiPoint3 position = light->m_kWorld.m_Translate;
-            const NiPoint3 up = NiPoint3_UNIT_Y;
+            const NiPoint3 world_up = NiPoint3_UNIT_Y;
             NiPoint3 dir = position - target;
             dir.Unitize();
-            NiPoint3 right = up.UnitCross(dir);
-            NiPoint3 side = dir.UnitCross(right);
+            NiPoint3 right = world_up.UnitCross(dir);
+            NiPoint3 up = dir.UnitCross(right);
             NiMatrix3 rot;
             SetRow(rot.m_pEntry[0], -dir);
-            SetRow(rot.m_pEntry[1], side);
+            SetRow(rot.m_pEntry[1], up);
             SetRow(rot.m_pEntry[2], right);
             light->SetRotate(rot);
             if (arNeedsSetup) {

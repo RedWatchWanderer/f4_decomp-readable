@@ -13130,11 +13130,11 @@ unsigned int ASRefCountCollector::CheckGenerations(bool* upgradeGen)
     unsigned int result = 0;
     *upgradeGen = false;
     unsigned int generation = this->RunsCnt;
-    if (generation == 0) goto done;
-    if (generation % RunsToCollectOld == 0) result = 2;
-    else if (generation % RunsToCollectYoung == 0) result = 1;
-    if (generation % RunsToUpgradeGen == 0) *upgradeGen = true;
-done:
+    if (generation != 0) {
+        if (generation % RunsToCollectOld == 0) result = 2;
+        else if (generation % RunsToCollectYoung == 0) result = 1;
+        if (generation % RunsToUpgradeGen == 0) *upgradeGen = true;
+    }
     return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ASRefCountCollector_CheckGenerations
@@ -17612,7 +17612,7 @@ struct Class
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void Finalize_GC();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();

@@ -4383,7 +4383,7 @@ namespace ns_BSTArray_DestructItems_MultiCellVisibilityData {
 struct NiRefObject  // src: PDB 1.10.155
 {
     virtual void firstVirtual();
-    virtual void ReleaseRef();
+    virtual void DeleteThis();
     volatile long m_uiRefCount;  // src: PDB 1.10.155
 };
 
@@ -4398,7 +4398,7 @@ void BSTArray_DestructItems_MultiCellVisibilityData(BSTArrayHeapAllocator* pArra
         {
             NiRefObject* pObject = *pUpdate;
             if (pObject != nullptr && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-                pObject->ReleaseRef();
+                pObject->DeleteThis();
             pUpdate += 2;
         } while (--remaining != 0);
     }

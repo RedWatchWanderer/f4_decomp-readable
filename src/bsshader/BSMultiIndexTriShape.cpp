@@ -220,7 +220,7 @@ struct BSLightingShaderProperty
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
-    virtual void* vf42(void*);
+    virtual void* SetupGeometry(void*);
     int m8; // +0x8
     uint8_t padc[0x4c];
     Object6* m58; // +0x58
@@ -323,7 +323,7 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg
                 }
                 value12 = value11;
             }
-            pcloneprop->vf42(this);
+            pcloneprop->SetupGeometry(this);
             if (spAdditionalShaderProperty != (void*)pcloneprop)
             {
                 Object9* value14 = spAdditionalShaderProperty;

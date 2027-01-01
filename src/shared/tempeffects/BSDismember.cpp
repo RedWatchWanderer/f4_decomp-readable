@@ -10105,7 +10105,7 @@ class NiRefObject
 {
 public:
     virtual void Unused();
-    virtual void Destroy();         // vtable slot 1
+    virtual void DeleteThis();         // vtable slot 1
     long m_uiRefCount;                  // 0x08
 };
 
@@ -10118,7 +10118,7 @@ struct Element
     {
         NiRefObject* obj = object;
         if (obj && AtomicDecrement(&obj->m_uiRefCount) == 0)
-            obj->Destroy();
+            obj->DeleteThis();
     }
 };
 
@@ -12252,7 +12252,7 @@ class NiRefObject
 {
 public:
     virtual void Unused();
-    virtual void Destroy();         // vtable slot 1
+    virtual void DeleteThis();         // vtable slot 1
     long m_uiRefCount;                  // 0x08
 };
 
@@ -12282,7 +12282,7 @@ void BSTArray::BSTArray_Clear_BSDismember(bool abFreeMemory)
             for (uint64_t n = count; n; --n, ++it) {
                 NiRefObject* obj = it->spLimb;
                 if (obj && AtomicDecrement(&obj->m_uiRefCount) == 0)
-                    obj->Destroy();
+                    obj->DeleteThis();
             }
         }
         if (abFreeMemory)
@@ -14567,14 +14567,7 @@ struct BSTObjectArena
 extern "C" void* BSTObjectArena_Reserve_BGSBodyPartDefs(BSTObjectArena* self)
 {
     void* node = self->pCurr;
-    if (node != nullptr)
-    {
-        if (self->pCurrAddPos != (uint8_t*)node + 0x80)
-        {
-            goto have_node;
-        }
-    }
-
+    if (node == nullptr || self->pCurrAddPos == (uint8_t*)node + 0x80)
     {
         void* next = self->pAvail;
         if (next != nullptr)
@@ -14602,8 +14595,6 @@ extern "C" void* BSTObjectArena_Reserve_BGSBodyPartDefs(BSTObjectArena* self)
             self->pCurrHeadPos = node;
         }
     }
-
-have_node:
     void* presult = self->pCurrAddPos;
     ++self->Size;
     self->pCurrAddPos = (uint8_t*)presult + 4;

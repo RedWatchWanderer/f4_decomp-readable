@@ -290,11 +290,11 @@ namespace GameScript {
 class HandlePolicy {
 public:
     virtual ~HandlePolicy();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual uint64_t EmptyHandle() const; // +0x30 (6)
 
     bool GetHandleType(uint64_t aHandle, uint32_t& arTypeOut) const;
@@ -568,11 +568,11 @@ namespace ns_GameScript_HandlePolicy_GetHandleScriptsMovedFrom {
 class HandlePolicy {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
     virtual uint64_t EmptyHandle() = 0;
 };
 TESObjectREFR* GameScript_GetInventoryObjectRefr(uint64_t, uint32_t);
@@ -896,11 +896,11 @@ class IObjectHandlePolicy {
 public:
     virtual void V00();
     virtual bool HandleIsType(uint32_t auiType, uint64_t auiHandle) const;
-    virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void V05();
+    virtual void GetHandleType(); virtual void IsHandleLoaded(); virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle();
     virtual uint64_t EmptyHandle() const;
-    virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
+    virtual void GetHandleForObject(); virtual void HasParent(); virtual void GetParentHandle(); virtual void GetHandleScriptsMovedFrom(); virtual void GetSaveRemappedHandle();
     virtual void* GetObjectForHandle(uint32_t auiType, uint64_t auiHandle) const;
-    virtual void AddChange(); virtual void RemoveChange();
+    virtual void PersistHandle(); virtual void ReleaseHandle();
 };
 }
 
@@ -3844,27 +3844,27 @@ public:
         do
         {
             if (pEntry->kKey == kKey)
-                goto found;
+            {
+                entry_type* pNext = pEntry->pNext;
+                if (pNext == pSentinel)
+                {
+                    if (pPrev)
+                        pPrev->pNext = pSentinel;
+                    pEntry->pNext = 0;
+                }
+                else
+                {
+                    pEntry->pNext = 0;
+                    memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
+                    pNext->pNext = 0;
+                }
+                ++uiFree;
+                return true;
+            }
             pPrev = pEntry;
             pEntry = pEntry->pNext;
         } while (pEntry != pSentinel);
         return false;
-    found:
-        entry_type* pNext = pEntry->pNext;
-        if (pNext == pSentinel)
-        {
-            if (pPrev)
-                pPrev->pNext = pSentinel;
-            pEntry->pNext = 0;
-        }
-        else
-        {
-            pEntry->pNext = 0;
-            memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
-            pNext->pNext = 0;
-        }
-        ++uiFree;
-        return true;
     }
 
 protected:
@@ -5088,7 +5088,6 @@ BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_bool(BSTScatterTa
                 pprev->pNext = table->pTerminator;
             }
             pfree = pCurr;
-            goto advance;
         }
         else
         {
@@ -5098,7 +5097,6 @@ BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_bool(BSTScatterTa
             if (pfree >= pCurr)
                 goto label11;
         }
-    advance:
         ++pCurr;
     label11:
         pfree->pNext = nullptr;

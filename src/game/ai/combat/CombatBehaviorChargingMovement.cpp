@@ -297,7 +297,7 @@ class NiRefObject
 {
 public:
     virtual void Dummy0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -329,7 +329,7 @@ static void Process(Target* self, void* arg)
     {
         NiRefObject* r = &obj->inner;
         if ((_InterlockedDecrement(&r->refCount) & 0x3ff) == 0)
-            r->Destroy();
+            r->DeleteThis();
     }
 }
 
@@ -2410,12 +2410,12 @@ class BGSLoadFormBuffer;
 class NiRefObject {
 public:
     virtual void Unknown();
-    virtual void Destroy();
+    virtual void DeleteThis();
     void DecRefCount()
     {
         uint32_t count = _InterlockedDecrement(&m_uiRefCount);
         if (count == 0) {
-            Destroy();
+            DeleteThis();
         }
     }
 
@@ -10709,7 +10709,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -10729,7 +10729,7 @@ void CombatBehaviorStack::Deallocate()
         long count0 = _InterlockedDecrement((long*)&sub->m8->m8);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m0 != 0)
@@ -13218,7 +13218,7 @@ namespace ns_CombatObjectT_LoadPointer_CombatMovementRequest {
 struct NiRefObject
 {
     virtual void retain() = 0;
-    virtual void dispose() = 0;
+    virtual void DeleteThis() = 0;
 
     volatile long m_uiRefCount;
 };
@@ -13241,7 +13241,7 @@ void CombatObjectT_LoadPointer_CombatMovementRequest(void* apLoadGameBuffer, NiR
         if (oldPtr)
         {
             if (_InterlockedDecrement(&oldPtr->m_uiRefCount) == 0)
-                oldPtr->dispose();
+                oldPtr->DeleteThis();
         }
     }
 }

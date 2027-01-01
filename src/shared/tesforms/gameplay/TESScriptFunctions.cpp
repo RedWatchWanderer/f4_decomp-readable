@@ -743,16 +743,16 @@ bool Script_DropItemFunction(void* apParameters, void* apCompiledParams, TESObje
                    void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue, void* auiOffset)
 {
     void* pItem = 0;
-    CallResult iCount;
+    CallResult locals;
 
-    iCount.code = 0;
+    locals.code = 0;
 
-    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pItem, &iCount))
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pItem, &locals))
         return false;
 
     if (apRefObject != 0) {
         void* owner = pItem;
-        uint32_t code = iCount.code;
+        uint32_t code = locals.code;
         DataArray data;
         BSTSmallArrayHeapAllocatorCore* bits = &data.flags;
         bits->capacity = 0;
@@ -767,7 +767,7 @@ bool Script_DropItemFunction(void* apParameters, void* apCompiledParams, TESObje
         data.type = 3;
         data.unk40 = 0;
 
-        apRefObject->invoke(&iCount.subcode, &data.flags);
+        apRefObject->invoke(&locals.subcode, &data.flags);
 
         if (data.flags.local || data.cleanup != 0) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(&data.flags);
@@ -4428,7 +4428,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf458();
-    virtual void vf460();
+    virtual void Get3D();
     virtual void GetFullyLoaded3D();
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
@@ -6734,7 +6734,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void vf018();
-    virtual void vf020();               // 20
+    virtual void IsNode();               // 20
 };
 
 
@@ -6924,7 +6924,7 @@ bool Cmd_SexChange_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
         SEX newSex = SEX_MALE;
         NiObject* loaded = pactor->Get3D();
         if (loaded)
-            loaded->vf020();
+            loaded->IsNode();
         if (isex == -1) {
             if (pactor->GetSex() == SEX_MALE)
                 newSex = SEX_FEMALE;
@@ -13095,7 +13095,7 @@ public:
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void vf18();
-    virtual NiAVObject* vf20();         // 20
+    virtual NiAVObject* IsNode();         // 20
 };
 
 bool TESObjectREFR_RemoveAddonNodes(NiAVObject* object);             // removes the flames attached to a 3D object
@@ -13262,7 +13262,7 @@ bool Cmd_RemoveFlames_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
     if (apRefObject && apRefObject->Get3D()) {
         NiAVObject* pav = apRefObject->Get3D();
         if (pav)
-            afReturnValue = (float)TESObjectREFR_RemoveAddonNodes(pav->vf20());
+            afReturnValue = (float)TESObjectREFR_RemoveAddonNodes(pav->IsNode());
         if (Script_m_bSystemOutput)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("RemoveFlames >> %0.2f", afReturnValue);
     }
@@ -17592,7 +17592,7 @@ public:
     virtual void nameVf028();
     virtual void nameVf030();
     virtual void nameVf038();
-    virtual const char* nameVf040();        // 40: the full name
+    virtual const char* GetFullName();        // 40: the full name
 
     void SetFullName(const char* name);   // sets the full name
 
@@ -17613,7 +17613,7 @@ bool Cmd_SetCellFullName_Execute(const SCRIPT_PARAMETER* apParameters, const cha
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pcell, &pmessage))
         return false;
     if (pcell && pmessage) {
-        pcell->SetFullName(pmessage->nameVf040());
+        pcell->SetFullName(pmessage->GetFullName());
         pcell->AddChange(4);
     }
     return true;
@@ -17833,15 +17833,15 @@ void Script_IsInCombatConditionFunction(void*, unsigned __int64, unsigned int, u
 
 unsigned char Script_IsInCombatFunction(unsigned __int64 apParameters, unsigned __int64 apCompiledParams, unsigned __int64 apRefObject, unsigned __int64 apContainer, unsigned __int64 apScript, unsigned __int64 apScriptLocals, unsigned __int64 afReturnValue, unsigned __int64 auiOffset)
 {
-	Localm88 iflag;
-	iflag.u0 = 0;
-	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iflag);
+	Localm88 locals;
+	locals.u0 = 0;
+	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &locals);
 	if (!(unsigned char)parseParameters)
 	{
 	return (unsigned char)parseParameters;
 	}
-	ConditionCheckParams_ctor_TESObjectREFR(&iflag.k10, apRefObject);
-	Script_IsInCombatConditionFunction(&iflag.k10, iflag.u0, 0, afReturnValue);
+	ConditionCheckParams_ctor_TESObjectREFR(&locals.k10, apRefObject);
+	Script_IsInCombatConditionFunction(&locals.k10, locals.u0, 0, afReturnValue);
 	return 1;
 }
 }   // namespace ns_Script_IsInCombatFunction

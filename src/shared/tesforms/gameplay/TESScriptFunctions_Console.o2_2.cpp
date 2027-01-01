@@ -4729,7 +4729,7 @@ void NiCamera::BSTArray_Clear_BSTTuple_float(bool abFreeMemory)
 namespace ns_BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager {
 struct NiRefObject {
     virtual void vslot_0();
-    virtual void vslot_1();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -4757,7 +4757,7 @@ void BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_
                     NiRefObject* ref = &contained->ref;
                     uint32_t remainingReferences = static_cast<uint32_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&ref->m_uiRefCount), -1)) - 1;
                     if ((remainingReferences & 0x3ff) == 0) {
-                        ref->vslot_1();
+                        ref->DeleteThis();
                     }
                 }
             }
@@ -5338,7 +5338,7 @@ void BSTArray<HkxHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItems(ui
 namespace ns_BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor {
 struct NiRefObject {
     virtual void Vfn0();
-    virtual void Vfn8();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 struct Elem {
@@ -5358,7 +5358,7 @@ void BSTArray::BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandl
         if (obj) {
             NiRefObject* r = &obj->ref;
             if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3FF) == 0) {
-                r->Vfn8();
+                r->DeleteThis();
             }
         }
     }
@@ -8266,48 +8266,45 @@ void BSResource::EntryDBBase<TextureEntryDBTraits>::ReleaseEntry(EntryType* apEn
     const BSTAtomicValue<long> lockValue(writeLock);
     const BSTAtomicValue<long> unlocked(0);
     unsigned int result = static_cast<unsigned int>(ECache.Ctrl.CompareExchange(lockValue, unlocked));
-    if (result != 0)
-        goto deferRelease;
-
-    _mm_mfence();
-    {
-        result += kStillInUse;
-        if (BSTextureDB::DBTraits::IsReleasable(apEntry->id, apEntry->Data)) {
-            const BSTAtomicValue<long> releaseValue(releasing);
-            const BSTAtomicValue<long> expected(releasePending);
-            if (apEntry->state.CompareExchange(releaseValue, expected) == releasePending) {
-                EntryType** entries = ECache.ppTable;
-                const unsigned int mask = ECache.TableSize - 1;
-                unsigned int remaining = ECache.TableSize;
-                unsigned int slot = apEntry->id.file;
-                result = kAlreadyUncached;
-                slot &= mask;
-                do {
-                    EntryType* current = entries[slot];
-                    if (current == apEntry) {
-                        entries[slot] = static_cast<EntryType*>(&BSResource_REntryCache_deadbeef_NiTexture);
-                        ++ECache.TombstoneCount;
-                        --ECache.Active;
-                        result = kReleased;
-                        break;
-                    }
-                    if (!current)
-                        remaining = 1;
-                    else
-                        slot = (slot * 5 + 1) & mask;
-                } while (--remaining != 0);
+    if (result == 0) {
+        _mm_mfence();
+        {
+            result += kStillInUse;
+            if (BSTextureDB::DBTraits::IsReleasable(apEntry->id, apEntry->Data)) {
+                const BSTAtomicValue<long> releaseValue(releasing);
+                const BSTAtomicValue<long> expected(releasePending);
+                if (apEntry->state.CompareExchange(releaseValue, expected) == releasePending) {
+                    EntryType** entries = ECache.ppTable;
+                    const unsigned int mask = ECache.TableSize - 1;
+                    unsigned int remaining = ECache.TableSize;
+                    unsigned int slot = apEntry->id.file;
+                    result = kAlreadyUncached;
+                    slot &= mask;
+                    do {
+                        EntryType* current = entries[slot];
+                        if (current == apEntry) {
+                            entries[slot] = static_cast<EntryType*>(&BSResource_REntryCache_deadbeef_NiTexture);
+                            ++ECache.TombstoneCount;
+                            --ECache.Active;
+                            result = kReleased;
+                            break;
+                        }
+                        if (!current)
+                            remaining = 1;
+                        else
+                            slot = (slot * 5 + 1) & mask;
+                    } while (--remaining != 0);
+                }
             }
         }
+        _mm_mfence();
+        ECache.Ctrl.Exchange(0);
+        if (result == kReleased || result == kAlreadyUncached) {
+            BSTextureDB::DBTraits::Destroy(apEntry->Data);
+            delete apEntry;
+            return;
+        }
     }
-    _mm_mfence();
-    ECache.Ctrl.Exchange(0);
-    if (result == kReleased || result == kAlreadyUncached) {
-        BSTextureDB::DBTraits::Destroy(apEntry->Data);
-        delete apEntry;
-        return;
-    }
-
-deferRelease:
     ReleaseQueue.buckets[(auiStep - 1) & 63].Push(apEntry);
 }
 }   // namespace ns_BSResource_EntryDBBase_ReleaseEntry_BSTextureDB

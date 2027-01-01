@@ -2334,9 +2334,7 @@ uint8_t CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex(uint64
 
   calculateFireLocationOffset = CombatProjectileAimController_CalculateFireLocationOffset(apActor, aEquipIndex, arStance, arAimAngles, (uint64_t)arFireLocation);
   ActorUtils_ApplyActorRotation(arActorRotation, (uint64_t)arFireLocation);
-  arFireLocation->x = arActorLocation->x + arFireLocation->x;
-  arFireLocation->y = arActorLocation->y + arFireLocation->y;
-  arFireLocation->z = arActorLocation->z + arFireLocation->z;
+  *arFireLocation += *arActorLocation;
   return calculateFireLocationOffset;
 }
 
@@ -2550,7 +2548,7 @@ apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fProjectileSpeed,4,4);apLoad
 namespace ns_CombatProjectileAimController_FinishLoadGame {
 struct NiRefObject {
     virtual void s0();
-    virtual __int64 s1();
+    virtual __int64 DeleteThis();
 };
 
 struct HandleManager {
@@ -2705,7 +2703,7 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 self)
             t33 = (unsigned int)((unsigned int)(v1039) & 1023);
             if (t33 == (unsigned int)0) {
                 v1163 = (__int64)(*(__int64*)((char*)(v1160)));
-                v1039 = (__int64)((NiRefObject*)(v1160))->s1();
+                v1039 = (__int64)((NiRefObject*)(v1160))->DeleteThis();
             }
         }
     }
@@ -3398,7 +3396,7 @@ ProjectileData::~ProjectileData() throw()
 // @f4 0x140ff5a60  game/ai/combat/CombatAimController.cpp:1800
 namespace ns_CombatProjectileDebugData_LoadGame {
 struct Reader;
-struct NiRefObject { virtual ~NiRefObject(); virtual void Delete() = 0; long count; };
+struct NiRefObject { virtual ~NiRefObject(); virtual void DeleteThis() = 0; long count; };
 static NiRefObject* GetReference(Projectile* projectile)
 {
     return reinterpret_cast<NiRefObject*>(reinterpret_cast<char*>(projectile) + 0x20);
@@ -3478,7 +3476,7 @@ static inline void AssignProjectile(Projectile*& slot, Projectile* projectile)
         slot = projectile;
         if (previous) {
             NiRefObject* ref = GetReference(previous);
-            if (!(_InterlockedDecrement(&ref->count) & 0x3ff)) ref->Delete();
+            if (!(_InterlockedDecrement(&ref->count) & 0x3ff)) ref->DeleteThis();
         }
     }
 }

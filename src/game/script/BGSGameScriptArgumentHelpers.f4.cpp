@@ -31,7 +31,7 @@ struct Variable {
 struct IObjectHandlePolicy {
     virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
     virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
-    virtual void* GetHandle(uint32_t kind, void* obj);
+    virtual void* GetHandleForObject(uint32_t kind, void* obj);
 };
 
 struct IVirtualMachine {
@@ -127,7 +127,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x41, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x41, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
@@ -172,7 +172,7 @@ struct IVirtualMachine {
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
+    virtual bool GetScriptObjectType(uint32_t kind, ObjectTypeInfo** out);
 };
 
 
@@ -185,7 +185,7 @@ VarType* ResolveScriptVarType(VarType* out, IVirtualMachine* vm) {
     VarType tmp;
     VarType def;
     VarType* p;
-    if (vm->ResolveType(0x41, &tp.pPtr)) {
+    if (vm->GetScriptObjectType(0x41, &tp.pPtr)) {
         p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
     } else {
         *(uint64_t*)&def = 0;
@@ -225,7 +225,7 @@ struct IVirtualMachine {
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
+    virtual bool GetScriptObjectType(uint32_t kind, ObjectTypeInfo** out);
 };
 
 
@@ -238,7 +238,7 @@ VarType* ResolveScriptVarType(VarType* out, IVirtualMachine* vm) {
     VarType tmp;
     VarType def;
     VarType* p;
-    if (vm->ResolveType(0x40, &tp.pPtr)) {
+    if (vm->GetScriptObjectType(0x40, &tp.pPtr)) {
         p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
     } else {
         *(uint64_t*)&def = 0;

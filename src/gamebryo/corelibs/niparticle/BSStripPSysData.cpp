@@ -13,6 +13,7 @@
 #include "NiPoint2.h"
 #include "NiPointer.h"
 #include "fields/BSStripPSysData.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c7d160  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:152
 namespace ns_BSStripPSysData_CopyMembers {
@@ -288,7 +289,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSStripPSysData@@); the fields this function streams

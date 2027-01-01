@@ -2252,13 +2252,12 @@ int TheBestFunctor::InventoryUserUIUtils_TheBestFunctor_operator_call(InventoryU
             {
                 BGSBipedObjectForm* bipedModel = reinterpret_cast<BGSBipedObjectForm*>(&pobj->bipedModel);
                 if (bipedModel->FillsBipedSlot(n) != 0)
-                    goto foundSlot;
+                {
+                    InventoryUserUIUtils_TheBestFunctor_StoreBest(this, (uint8_t*)this + (static_cast<int64_t>(n) + 0x16) * 8, &arEntry);
+                    break;
+                }
                 ++n;
             } while (n < 0x20);
-            break;
-
-        foundSlot:
-            InventoryUserUIUtils_TheBestFunctor_StoreBest(this, (uint8_t*)this + (static_cast<int64_t>(n) + 0x16) * 8, &arEntry);
             break;
         }
         }

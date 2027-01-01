@@ -7616,7 +7616,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -7636,7 +7636,7 @@ void CombatBehaviorStack::Deallocate()
         long count0 = _InterlockedDecrement((long*)&sub->m8->m8);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m0 != 0)
@@ -7764,7 +7764,7 @@ inline long AtomicDecrement(volatile long* value)
 struct NiRefObject
 {
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -7786,7 +7786,7 @@ struct CombatBehaviorStack
 static inline void Release(NiRefObject* o)
 {
     if (o && AtomicDecrement((long*)&o->m_uiRefCount) == 0)
-        o->Destroy();
+        o->DeleteThis();
 }
 
 void CombatBehaviorStack::CombatBehaviorStack_Deallocate_CombatBehaviorCoverRush()

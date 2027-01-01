@@ -5114,15 +5114,14 @@ void ClearMarkerDataArray(BSTArray_InteractionUtils_MarkerData_BSScrapArrayAlloc
         if (count) {
             uint64_t remaining = count;
             uint32_t* innerSize = &element->size;
-        loop_top:
-            if (*(uint64_t*)((char*)innerSize - 0x10) != 0) {
-                BSScrapArrayAllocator_Deallocate((char*)innerSize - 0x18);
-                *innerSize = 0;
-            }
-            BSTArrayBase_dtor(innerSize);
-            innerSize += 10;
-            if (--remaining)
-                goto loop_top;
+            do {
+                if (*(uint64_t*)((char*)innerSize - 0x10) != 0) {
+                    BSScrapArrayAllocator_Deallocate((char*)innerSize - 0x18);
+                    *innerSize = 0;
+                }
+                BSTArrayBase_dtor(innerSize);
+                innerSize += 10;
+            } while (--remaining);
         }
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(array);

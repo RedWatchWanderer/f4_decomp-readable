@@ -2286,14 +2286,14 @@ namespace ns_BSShaderData_CopyTemplateData {
 
 struct NiRefObject {
     virtual void Destroy();
-    virtual void Release();
+    virtual void DeleteThis();
 
     void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount()
     {
         uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
         if (newRefCount == 0)
-            Release();
+            DeleteThis();
     }
 
     long m_uiRefCount;

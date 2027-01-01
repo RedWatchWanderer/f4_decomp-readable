@@ -3050,16 +3050,10 @@ bool Context::HasChanges()
 
     Scaleform_Render_PagedItemBuffer_Page* item = sub->Changes_pPages;
     if (Cond_1(item))
-        goto isTrue;
+        return true;
 
     ListNode* node = &sub->list;
-    if (node->next != node)
-        goto isTrue;
-
-    if (DIChangesRequired == 0)
-        return false;
-
-isTrue:
+    if (node->next == node && DIChangesRequired == 0) return false;
     return true;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_HasChanges
@@ -5639,7 +5633,7 @@ struct EntryData
     virtual void unk08() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
-    virtual void unk20() = 0;
+    virtual void Destroy() = 0;
 };
 
 struct MemoryHeap
@@ -5700,7 +5694,7 @@ void Context::destroyNativeNodes(Node* destroyList)
         node->prev->next = node->next;
         node->next->prev = node->prev;
 
-        ((EntryData*)(node->taggedObject & ~(uintptr_t)1))->unk20();
+        ((EntryData*)(node->taggedObject & ~(uintptr_t)1))->Destroy();
         (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free((EntryData*)(node->taggedObject & ~(uintptr_t)1));
         node->taggedObject = 0;
 

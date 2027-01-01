@@ -886,7 +886,7 @@ void BGSProcedureUseMagicExecState_RecycleChildren(int64_t self)
 
     if (value4 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback2*>((*value4 + 0x10)))((uint64_t)(value4), (uint64_t)(value1));
+      reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(value4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
 
     }
 
@@ -906,7 +906,7 @@ void BGSProcedureUseMagicExecState_RecycleChildren(int64_t self)
 
     if (value4 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback4*>((*value4 + 0x10)))((uint64_t)(value4), (uint64_t)(value1));
+      reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(value4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
 
     }
 
@@ -926,7 +926,7 @@ void BGSProcedureUseMagicExecState_RecycleChildren(int64_t self)
 
     if (value4 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback6*>((*value4 + 0x10)))((uint64_t)(value4), (uint64_t)(value1));
+      reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(value4)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(value1));
 
     }
 

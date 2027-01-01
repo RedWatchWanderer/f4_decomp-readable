@@ -6202,7 +6202,7 @@ unsigned char AIProcess_QBlockPackageEvalForCompanionCommand(__int64 obj, __int6
             if ((int)value2 > 9) {
                 if (value2 != 10) {
                     if (value2 == 11) goto done;
-                    if (value2 != 12) goto done2;
+                    if (value2 != 12) return 0;
                 }
                 return AIProcess_IsPackageDone(obj, value, value2) == 0;
             }
@@ -6210,7 +6210,6 @@ unsigned char AIProcess_QBlockPackageEvalForCompanionCommand(__int64 obj, __int6
             return 1;
         }
     }
-    done2:
     return 0;
 }
 
@@ -12168,7 +12167,7 @@ struct MiddleHighProcessData {
 struct NiRefObject {
     long m_uiRefCount;
     virtual void first();
-    virtual void release();
+    virtual void DeleteThis();
 };
 
 class MiddleLowProcessData;
@@ -12213,7 +12212,7 @@ void AIProcess::StartNewPackage(Actor* apActor, TESPackage* apPack)
         NiRefObject* block = (NiRefObject*)((char*)refr + 0x20);
         long oldValue = _InterlockedExchangeAdd(&block->m_uiRefCount, -1) - 1;
         if ((oldValue & 0x3ff) == 0)
-            block->release();
+            block->DeleteThis();
     }
 
     bool bqueue = false;

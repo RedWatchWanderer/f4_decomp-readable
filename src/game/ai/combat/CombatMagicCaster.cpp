@@ -3244,7 +3244,7 @@ extern void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_
 struct NiRefObject
 {
     virtual void slot00() {}
-    virtual void release() {}
+    virtual void DeleteThis() {}
     volatile long refCount; // +0x08
 };
 
@@ -3327,7 +3327,7 @@ bool CombatMagicCasterStagger_IsStaggered(MagicCaster* self, void* apCombatContr
         NiRefObject* header = &sptarget.spObject->header;
         long remaining = _InterlockedDecrement(&header->refCount);
         if ((remaining & 0x3ff) == 0)
-            header->release();
+            header->DeleteThis();
     }
     return result;
 }

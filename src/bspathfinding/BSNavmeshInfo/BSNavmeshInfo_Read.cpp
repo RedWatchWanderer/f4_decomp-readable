@@ -33,7 +33,7 @@ public:
   virtual void v9();
   virtual void ReadBool(bool& arValue);
   virtual void v11();
-  virtual void ReadNavmeshID(uint32_t& arID);
+  virtual void DoReadNumericID(uint32_t& arID);
 };
 
 class BSIntrusiveRefCountedObject {
@@ -197,7 +197,7 @@ public:
 
 // src: PC_PDB_2019 0x14250e3a0
 void BSNavmeshInfo::Read(BSPathingStreamRead& arStream) {
-  arStream.ReadNavmeshID(NavMeshID);
+  arStream.DoReadNumericID(NavMeshID);
 
   uint32_t uiflags = 0;
   arStream.ReadUInt32(uiflags);
@@ -217,7 +217,7 @@ void BSNavmeshInfo::Read(BSPathingStreamRead& arStream) {
     arStream.ReadUInt32(uiCount);
     adjacents.SetSize(uiCount);
     for (uint32_t i = 0; i < uiCount; ++i)
-      arStream.ReadNavmeshID(adjacents[i]);
+      arStream.DoReadNumericID(adjacents[i]);
   }
 
   BSScrapArray<uint32_t> preferreds;
@@ -226,7 +226,7 @@ void BSNavmeshInfo::Read(BSPathingStreamRead& arStream) {
     arStream.ReadUInt32(uiCount);
     preferreds.SetSize(uiCount);
     for (uint32_t i = 0; i < uiCount; ++i)
-      arStream.ReadNavmeshID(preferreds[i]);
+      arStream.DoReadNumericID(preferreds[i]);
   }
 
   // Q14: the total is assigned before the start index, which puts the sum's operands in the original's order

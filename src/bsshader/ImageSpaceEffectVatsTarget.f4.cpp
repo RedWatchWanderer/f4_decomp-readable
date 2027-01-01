@@ -150,24 +150,24 @@ void ImageSpaceEffectVatsTarget::Setup(ImageSpaceManager *apManager,
   SetEffectCount(1);
   NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&pTextures, 5);
   ImageSpaceEffect_SetTexture(this, 2, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-  ImageSpaceTexture *ptex = pTextures.data[2];
-  ImageSpaceTexture_SetTextureRenderTarget(ptex, 15);
-  ImageSpaceTexture_SetClampMode(ptex, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+  ImageSpaceTexture *pmask = pTextures.data[2];
+  ImageSpaceTexture_SetTextureRenderTarget(pmask, 15);
+  ImageSpaceTexture_SetClampMode(pmask, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
   ImageSpaceEffect_SetTexture(this, 3, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-  ptex = pTextures.data[3];
-  NiPointer<NiTexture> texture;
-  BSShaderManager_GetTexture("Textures\\VatsFX\\VatsFX.dds", true, texture, false, false,
+  ImageSpaceTexture *pfx = pTextures.data[3];
+  NiPointer<NiTexture> ptex;
+  BSShaderManager_GetTexture("Textures\\VatsFX\\VatsFX.dds", true, ptex, false, false,
                 false);
-  spEffectsTexture = texture;
-  ImageSpaceTexture_SetTexture(ptex, spEffectsTexture.m_pObject);
-  ImageSpaceTexture_SetClampMode(ptex, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
+  spEffectsTexture = ptex;
+  ImageSpaceTexture_SetTexture(pfx, spEffectsTexture.m_pObject);
+  ImageSpaceTexture_SetClampMode(pfx, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
   ImageSpaceEffect_SetTexture(this, 4, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-  ptex = pTextures.data[4];
-  BSShaderManager_GetTexture("Textures\\AnimObjects\\Pipboy\\PipboyVScan.dds", true, texture,
+  ImageSpaceTexture *pvscan = pTextures.data[4];
+  BSShaderManager_GetTexture("Textures\\AnimObjects\\Pipboy\\PipboyVScan.dds", true, ptex,
                 false, false, false);
-  spVScanTexture = texture;
-  ImageSpaceTexture_SetTexture(ptex, spVScanTexture.m_pObject);
-  ImageSpaceTexture_SetClampMode(ptex, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+  spVScanTexture = ptex;
+  ImageSpaceTexture_SetTexture(pvscan, spVScanTexture.m_pObject);
+  ImageSpaceTexture_SetClampMode(pvscan, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
 
   ImageSpaceShaderParam *pparam = new ImageSpaceShaderParam;
   ImageSpaceShader *pshader =

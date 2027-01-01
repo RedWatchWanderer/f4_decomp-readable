@@ -2681,7 +2681,15 @@ unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 
             if (uiright < v1006) {
                 v1014 = (unsigned int)(uiright);
                 v1015 = (__int64)(v1014 + v1014);
-                if ((int)*(int*)((char*)(v1005) + (v1015)*8) == (int)(v1009)) goto LocalL;
+                if ((int)*(int*)((char*)(v1005) + (v1015)*8) == (int)(v1009)) {
+                    v1019 = (__int64)(*(__int64*)((char*)((__int64)(arFunctor))));
+                    v1022 = (unsigned int)(uiright);
+                    v1023 = (__int64)(v1022 + v1022);
+                    v1024 = (__int64)(*(__int64*)((char*)(v1005) + (v1023)*8 + 8));
+                    *(__int64*)((char*)(v1019)) = (__int64)(v1024);
+                    v1025 = (unsigned char)((unsigned char)1);
+                    return (unsigned char)(v1025);
+                }
             }
         }
         v1001 = (unsigned int)(uiright);
@@ -2689,14 +2697,6 @@ unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 
     } while (v1005 != (__int64)0);
     v1016 = (unsigned char)((unsigned char)0);
     return (unsigned char)(v1016);
-    LocalL:;
-    v1019 = (__int64)(*(__int64*)((char*)((__int64)(arFunctor))));
-    v1022 = (unsigned int)(uiright);
-    v1023 = (__int64)(v1022 + v1022);
-    v1024 = (__int64)(*(__int64*)((char*)(v1005) + (v1023)*8 + 8));
-    *(__int64*)((char*)(v1019)) = (__int64)(v1024);
-    v1025 = (unsigned char)((unsigned char)1);
-    return (unsigned char)(v1025);
 }
 }   // namespace ns_BSTBTreePolicy_Search_CollectedObjectData
 
@@ -5579,7 +5579,7 @@ struct PadBase {
 
 struct NiRefObject {
     virtual void Unused() = 0;
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     volatile long refCount;
 };
 
@@ -5588,7 +5588,7 @@ struct RefObj : PadBase, NiRefObject {
         NiRefObject* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
-            b->ReleaseThis();
+            b->DeleteThis();
         }
         return r;
     }
@@ -5671,11 +5671,11 @@ extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
 
 struct NiRefObject {
     virtual void Unused() {}
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
     uint32_t DecRef() {
         uint32_t r = (uint32_t)_InterlockedDecrement(&m_uiRefCount);
-        if (r == 0) ReleaseThis();
+        if (r == 0) DeleteThis();
         return r;
     }
 };
@@ -5814,7 +5814,7 @@ struct PadBase {
 
 struct NiRefObject {
     virtual void Unused() = 0;
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     volatile long refCount;
 };
 
@@ -5823,7 +5823,7 @@ struct RefObj : PadBase, NiRefObject {
         NiRefObject* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
-            b->ReleaseThis();
+            b->DeleteThis();
         }
         return r;
     }
@@ -9824,7 +9824,7 @@ struct PadBase {
 
 struct NiRefObject {
     virtual void Unused() = 0;
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     volatile long refCount;
 };
 
@@ -9833,7 +9833,7 @@ struct RefObj : PadBase, NiRefObject {
         NiRefObject* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
-            b->ReleaseThis();
+            b->DeleteThis();
         }
         return r;
     }
@@ -9921,11 +9921,11 @@ extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
 struct NiRefObject {
     virtual void Unused() {}
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
     uint32_t DecRef() {
         uint32_t r = (uint32_t)_InterlockedDecrement(&m_uiRefCount);
-        if (r == 0) ReleaseThis();
+        if (r == 0) DeleteThis();
         return r;
     }
 };
@@ -9968,13 +9968,13 @@ extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
 struct NiRefObject {
     virtual void Unused() = 0;
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     volatile long refCount;
 
     uint32_t DecRef() {
         uint32_t r = (uint32_t)_InterlockedDecrement(&refCount);
         if (r == 0) {
-            ReleaseThis();
+            DeleteThis();
         }
         return r;
     }
@@ -10164,7 +10164,7 @@ struct PadBase {
 
 struct NiRefObject {
     virtual void Unused() = 0;
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     volatile long refCount;
 };
 
@@ -10173,7 +10173,7 @@ struct RefObj : PadBase, NiRefObject {
         NiRefObject* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
-            b->ReleaseThis();
+            b->DeleteThis();
         }
         return r;
     }
@@ -10462,7 +10462,7 @@ namespace ns_BSTObjectArena_ClearFront_BSLeafAnimNode {
 // A reference-counted object; the second virtual slot is its release.  src: reasoned name
 struct NiRefObject {
     virtual void Destroy();
-    virtual void Release();
+    virtual void DeleteThis();
     int32_t m_uiRefCount;  // +0x08
 };
 
@@ -10492,7 +10492,7 @@ void PopEntry(BSTObjectArena* self, bool abFreeMemory)
     if (object != NULL) {
         long count = _InterlockedDecrement((long*)&object->m_uiRefCount);
         if (count == 0)
-            object->Release();
+            object->DeleteThis();
     }
 
     ++self->pCurrHeadPos;
@@ -11008,7 +11008,7 @@ extern "C" long _InterlockedDecrement(volatile long* addend);
 // Refcounted target: vtable pointer at +0, refcount at +8.
 struct NiRefObject {
     virtual void vfn0() = 0;
-    virtual void vfn1() = 0;
+    virtual void DeleteThis() = 0;
     volatile long m_uiRefCount;   // +8
 };
 
@@ -11030,7 +11030,7 @@ void BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_DestructItems(BS
         NiRefObject* p = ploc->sp3D;
         if (p) {
             if (_InterlockedDecrement(&p->m_uiRefCount) == 0)
-                p->vfn1();
+                p->DeleteThis();
         }
         ++ploc;
     }

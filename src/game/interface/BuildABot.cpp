@@ -3273,76 +3273,72 @@ int BuildABot_lambda_c21c5f34_operator_call(void* context, TESForm* object)
     for (;;)
     {
         Entry* table = BuildABot_EquipWeapFirstKeywords_pTable;
-        if (table == 0)
-            goto grow;
-
-        uint32_t mask = BuildABot_EquipWeapFirstKeywords_uiSize - 1;
-        uint32_t index = h & mask;
-        Entry* head = &table[index];
-
-        if (head->next == 0)
+        if (table != 0)
         {
-            Entry* sentinel = BuildABot_EquipWeapFirstKeywords_pTerminator;
-            head->key = object;
-            head->next = sentinel;
-            --BuildABot_EquipWeapFirstKeywords_uiFree;
-            return true;
-        }
+            uint32_t mask = BuildABot_EquipWeapFirstKeywords_uiSize - 1;
+            uint32_t index = h & mask;
+            Entry* head = &table[index];
 
-        Entry* current = head;
-        do
-        {
-            if (current->key == object)
-                return true;
-            current = current->next;
-        } while (current != BuildABot_EquipWeapFirstKeywords_pTerminator);
-
-        if (BuildABot_EquipWeapFirstKeywords_uiFree != 0)
-            goto insert;
-
-    grow:
-        BSTScatterTableBase_Rehash_BSTScatterTableTraits_BuildABot(&BuildABot_EquipWeapFirstKeywords_at_8);
-        continue;
-
-    insert:
-        uint32_t hint = BuildABot_EquipWeapFirstKeywords_uiLastFree;
-        do
-        {
-            hint = (hint - 1) & mask;
-            BuildABot_EquipWeapFirstKeywords_uiLastFree = hint;
-            Entry* slot = &table[hint];
-            if (slot->next == 0)
-                freeSlot = slot;
-        } while (freeSlot == 0);
-
-        --BuildABot_EquipWeapFirstKeywords_uiFree;
-
-        uint32_t rehash;
-        BSCRC32_GenerateCRC_uint64(&rehash, head->key, 0);
-        uint32_t newIndex = rehash & (BuildABot_EquipWeapFirstKeywords_uiSize - 1);
-        Entry* target = &table[newIndex];
-
-        if (head == target)
-        {
-            Entry* next = head->next;
-            freeSlot->key = object;
-            freeSlot->next = next;
-            head->next = freeSlot;
-        }
-        else
-        {
-            Entry* previous = target;
-            while (previous->next != head)
+            if (head->next == 0)
             {
-                Entry** field = &previous->next;
-                previous = *field;
+                Entry* sentinel = BuildABot_EquipWeapFirstKeywords_pTerminator;
+                head->key = object;
+                head->next = sentinel;
+                --BuildABot_EquipWeapFirstKeywords_uiFree;
+                return true;
             }
-            memcpy_s(freeSlot, sizeof(Entry), head, sizeof(Entry));
-            previous->next = freeSlot;
-            head->next = BuildABot_EquipWeapFirstKeywords_pTerminator;
-            head->key = object;
+
+            Entry* current = head;
+            do
+            {
+                if (current->key == object)
+                    return true;
+                current = current->next;
+            } while (current != BuildABot_EquipWeapFirstKeywords_pTerminator);
+
+            if (BuildABot_EquipWeapFirstKeywords_uiFree != 0)
+            {
+                uint32_t hint = BuildABot_EquipWeapFirstKeywords_uiLastFree;
+                do
+                {
+                    hint = (hint - 1) & mask;
+                    BuildABot_EquipWeapFirstKeywords_uiLastFree = hint;
+                    Entry* slot = &table[hint];
+                    if (slot->next == 0)
+                        freeSlot = slot;
+                } while (freeSlot == 0);
+
+                --BuildABot_EquipWeapFirstKeywords_uiFree;
+
+                uint32_t rehash;
+                BSCRC32_GenerateCRC_uint64(&rehash, head->key, 0);
+                uint32_t newIndex = rehash & (BuildABot_EquipWeapFirstKeywords_uiSize - 1);
+                Entry* target = &table[newIndex];
+
+                if (head == target)
+                {
+                    Entry* next = head->next;
+                    freeSlot->key = object;
+                    freeSlot->next = next;
+                    head->next = freeSlot;
+                }
+                else
+                {
+                    Entry* previous = target;
+                    while (previous->next != head)
+                    {
+                        Entry** field = &previous->next;
+                        previous = *field;
+                    }
+                    memcpy_s(freeSlot, sizeof(Entry), head, sizeof(Entry));
+                    previous->next = freeSlot;
+                    head->next = BuildABot_EquipWeapFirstKeywords_pTerminator;
+                    head->key = object;
+                }
+                return true;
+            }
         }
-        return true;
+        BSTScatterTableBase_Rehash_BSTScatterTableTraits_BuildABot(&BuildABot_EquipWeapFirstKeywords_at_8);
     }
 }
 }   // namespace ns_BuildABot_lambda_c21c5f34_operator_call

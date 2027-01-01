@@ -1851,7 +1851,7 @@ public:
     virtual void UnknownVirtual01() = 0;
     virtual void UnknownVirtual02() = 0;
     virtual void UnknownVirtual03() = 0;
-    virtual TypeInfo UnknownVirtual04() const = 0;
+    virtual TypeInfo GetReturnType() const = 0;
     virtual uint32_t GetParamCount() const = 0;
     virtual void GetParam(uint32_t auiIndex, BSFixedString& arName, TypeInfo& arType) const = 0;
     virtual void UnknownVirtual07() = 0;
@@ -1934,7 +1934,7 @@ bool AreFunctionsIdenticalForStack(
     {
         bool bidentical;
         // Q14: Operand order preserves the call and compare order.
-        if (apFunction2.pPtr->UnknownVirtual04().uData == pFirst->UnknownVirtual04().uData
+        if (apFunction2.pPtr->GetReturnType().uData == pFirst->GetReturnType().uData
             && apFunction1.pPtr->GetParamCount() == apFunction2.pPtr->GetParamCount())
         {
             const IFunction* pNative1 = apFunction1.pPtr;  // Cache before the other virtual call.

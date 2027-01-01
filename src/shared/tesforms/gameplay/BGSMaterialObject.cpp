@@ -178,7 +178,7 @@ struct FileData
 struct NiRefObject
 {
     virtual void Unused() throw();
-    virtual void Release() throw();
+    virtual void DeleteThis() throw();
 
     long m_uiRefCount;
 };
@@ -242,7 +242,7 @@ void BGSMaterialObject::BGSMaterialObject_ClearData() throw()
                     {
                         uint32_t count = _InterlockedDecrement(&shader->m_uiRefCount);
                         if (count == 0)
-                            shader->Release();
+                            shader->DeleteThis();
                     }
                     ++pShaders;
                 } while (--left);

@@ -11,6 +11,7 @@
 #include "shared/ObjectSlot.h"
 #include "types/Scaleform_MemoryHeap.h"
 #include "enums/Scaleform_Render_RenderQueueItem_QIPrepareResult.h"
+#include "types/Scaleform_Render_HAL.h"
 
 // @f4 0x142477900  Scaleform/kernel/sf_allocator.h:80
 namespace ns_Scaleform_ConstructAlt_Ptr {
@@ -871,11 +872,11 @@ void Scaleform_Render_TextEmitBuffer_EmitPrimitive(TextEmitBuffer* state, TextPr
             if (kind >= 11) {
                 if (kind == 11) {
                     if (state->MaskStatus == 0 && container->pMaskPrimitive != 0) {
-                        ((CallbackStartMethod)hal->vtbl[0x24])(hal, container->pMaskPrimitive);
+                        reinterpret_cast<Scaleform::Render::HAL*>(hal)->PushMask_BeginSubmit(reinterpret_cast<Scaleform::Render::MaskPrimitive *>(container->pMaskPrimitive));
                         state->MaskStatus = 1;
                     }
                 } else if (state->MaskStatus == 1) {
-                    ((CallbackMethod)hal->vtbl[0x25])(hal);
+                    reinterpret_cast<Scaleform::Render::HAL*>(hal)->EndMaskSubmit();
                     state->MaskStatus = 2;
                 }
             }
@@ -886,7 +887,7 @@ void Scaleform_Render_TextEmitBuffer_EmitPrimitive(TextEmitBuffer* state, TextPr
 
     if (finished) {
         if (state->MaskStatus != 0) {
-            ((CallbackMethod)hal->vtbl[0x26])(hal);
+            reinterpret_cast<Scaleform::Render::HAL*>(hal)->PopMask();
             state->MaskStatus = 0;
         }
         state->pItem = 0;

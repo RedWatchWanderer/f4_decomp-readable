@@ -3407,7 +3407,7 @@ struct BSShaderProperty
     virtual void* unk178();
     virtual void* unk180();
     virtual void* unk188();
-    virtual void* unk190(float amount);
+    virtual void* SetMaterialAlpha(float amount);
 };
 
 void Actor_FadeSkins(Actor* target, NiAVObject* apObj, float afAlpha)
@@ -3419,7 +3419,7 @@ void Actor_FadeSkins(Actor* target, NiAVObject* apObj, float afAlpha)
         {
             BSShaderProperty* pnlp = *(BSShaderProperty**)((uint8_t*)node + 0x138);
             if (pnlp != nullptr)
-                pnlp->unk190(afAlpha);
+                pnlp->SetMaterialAlpha(afAlpha);
         }
     }
 
@@ -4756,7 +4756,7 @@ TESTopicInfo * Actor::GetForceGreetTopic()
         if (v2 != (uint8_t *)0x0) {
             v7 = v2;
         }
-        if (((v7 != (uint8_t *)0x0) && (v3 = (int64_t *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)v7 + 0x10)))(v7), v3 != (int64_t *)0x0)) && (this_00 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*v3 + 0x18)))(v3), this_00 != (uint8_t *)0x0)) {
+        if (((v7 != (uint8_t *)0x0) && (v3 = (int64_t *)reinterpret_cast<ActorPackageData*>(v7)->GetProcedureExecState(), v3 != (int64_t *)0x0)) && (this_00 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*v3 + 0x18)))(v3), this_00 != (uint8_t *)0x0)) {
             home_8 = false;
             v4 = ((uint8_t *)(((BGSTopicSubtypeUnion *)(this_00))->GetTopicInfo((TESObjectREFR *)((uint8_t *)self), (TESObjectREFR *)(pPlayer), *(bool *)(&home_8))));
             if (v4 != (uint8_t *)0x0) {
@@ -13117,6 +13117,7 @@ struct TESObjectCELL
     uint8_t  flags40; // 0x40, bit 0: detached
     uint8_t  unk41[0x87];
     void*    pWorldSpace;   // 0xC8
+    void* GetWorldSpace() const { return (flags40 & 1) ? 0 : pWorldSpace; }
 };
 
 bool TESObjectCELL_IsPointInCellExterior(TESObjectCELL* target, const NiPoint3* position);
@@ -13156,7 +13157,7 @@ void Actor::Actor_CheckForCellChange()
         }
         if (!TESObjectCELL_IsPointInCellExterior(pcurrentcell, &point))
         {
-            TaskQueueInterface_QueueMoveRefToNewSpace(TaskQueueInterface_pInstance, this, NULL, (pcurrentcell->flags40 & 1) ? NULL : pcurrentcell->pWorldSpace);
+            TaskQueueInterface_QueueMoveRefToNewSpace(TaskQueueInterface_pInstance, this, NULL, pcurrentcell->GetWorldSpace());
         }
     }
 }
@@ -18229,7 +18230,7 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *a
     uint8_t loc[40];
 
     home_10 = apTarget;
-    v2 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x7f0)))(self));
+    v2 = (char)(reinterpret_cast<Actor*>(self)->IsInCombat());
     if (v2 == '\0') {
         ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->SetRunOncePackage((TESPackage *)((uint8_t *)0x0), (Actor *)(self));
         ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->ClearActionHeadTrackTarget((Actor *)(self), false);
@@ -20569,21 +20570,12 @@ unsigned char Actor_ShouldBeRagdolled(__int64 actor)
         }
         unsigned int stateFlags = *(unsigned int*)((char*)self + 0x130);
         unsigned int ragdollState = (stateFlags >> 0x15) & 0xf;
-        if (ragdollState == 0)
-            goto doCall;
-        if (IsRagdollState(ragdollState))
-            goto doCall;
-        return 1;
-    doCall:
+        if (ragdollState != 0 && !IsRagdollState(ragdollState)) return 1;
         __int64 graphThis = self + 0x48;
         __int64 outParam = (__int64)&bgraphWantsRagdoll;
         unsigned int request = 10;
         unsigned char graphResult = ((IAnimationGraphManagerHolder *)graphThis)->GetGraphVariableImpl((int)request, *(bool *)outParam);
-        if (graphResult != 0)
-        {
-            if (bgraphWantsRagdoll != 0)
-                return 1;
-        }
+        if (graphResult != 0 && bgraphWantsRagdoll != 0) return 1;
         return 0;
     }
     return 1;

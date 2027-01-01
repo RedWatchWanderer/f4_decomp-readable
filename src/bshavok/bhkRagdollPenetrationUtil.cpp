@@ -2743,43 +2743,38 @@ void* BSTObjectArena_Reserve_bhkRagdollPenetrationUtil(BSTObjectArena* apArg1)
     Object5* sub;
     void* value6;
     Object7* value8;
-    if (apArg1->pCurr != 0)
+    if (apArg1->pCurr == 0 || !(apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext))
     {
-        if (apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext)
+        Object4* value3;
+        void* value4;
+        if (apArg1->pAvail != 0)
         {
-            goto L_72;
+            value = apArg1->pAvail;
+            apArg1->pAvail = (BSTObjectArena_Page*)apArg1->pAvail->pNext;
+            value3 = (Object4*)value;
+            value4 = apArg1->pAvail->pNext;
+        }
+        else
+        {
+            result = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x108, apArg1->pAvail);
+            value3 = (Object4*)result;
+            value4 = result;
+        }
+        if (value3 != 0)
+        {
+            sub = (Object5*)&value3->m100;
+            sub->m0 = 0;
+            value6 = apArg1->ppTail;
+            apArg1->ppTail->m0 = value3;
+            apArg1->ppTail = (Object6*)sub;
+        }
+        apArg1->pCurr = (Object2*)value3;
+        apArg1->pCurrAddPos = (Object7*)value3;
+        if (apArg1->pCurrHeadPos == 0)
+        {
+            apArg1->pCurrHeadPos = value3;
         }
     }
-    Object4* value3;
-    void* value4;
-    if (apArg1->pAvail != 0)
-    {
-        value = apArg1->pAvail;
-        apArg1->pAvail = (BSTObjectArena_Page*)apArg1->pAvail->pNext;
-        value3 = (Object4*)value;
-        value4 = apArg1->pAvail->pNext;
-    }
-    else
-    {
-        result = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x108, apArg1->pAvail);
-        value3 = (Object4*)result;
-        value4 = result;
-    }
-    if (value3 != 0)
-    {
-        sub = (Object5*)&value3->m100;
-        sub->m0 = 0;
-        value6 = apArg1->ppTail;
-        apArg1->ppTail->m0 = value3;
-        apArg1->ppTail = (Object6*)sub;
-    }
-    apArg1->pCurr = (Object2*)value3;
-    apArg1->pCurrAddPos = (Object7*)value3;
-    if (apArg1->pCurrHeadPos == 0)
-    {
-        apArg1->pCurrHeadPos = value3;
-    }
-    L_72: ;
     value8 = apArg1->pCurrAddPos;
     ++apArg1->Size;
     apArg1->pCurrAddPos = (Object7*)&value8->m8;
@@ -2851,43 +2846,38 @@ void* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve(BSTObj
     Object5* sub;
     void* value6;
     Object7* value8;
-    if (apArg1->pCurr != 0)
+    if (apArg1->pCurr == 0 || !(apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext))
     {
-        if (apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext)
+        Object4* value3;
+        void* value4;
+        if (apArg1->pAvail != 0)
         {
-            goto L_72;
+            value = apArg1->pAvail;
+            apArg1->pAvail = (BSTObjectArena_Page*)apArg1->pAvail->pNext;
+            value3 = (Object4*)value;
+            value4 = apArg1->pAvail->pNext;
+        }
+        else
+        {
+            result = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x108, apArg1->pAvail);
+            value3 = (Object4*)result;
+            value4 = result;
+        }
+        if (value3 != 0)
+        {
+            sub = (Object5*)&value3->m100;
+            sub->m0 = 0;
+            value6 = apArg1->ppTail;
+            apArg1->ppTail->m0 = value3;
+            apArg1->ppTail = (Object6*)sub;
+        }
+        apArg1->pCurr = (Object2*)value3;
+        apArg1->pCurrAddPos = (Object7*)value3;
+        if (apArg1->pCurrHeadPos == 0)
+        {
+            apArg1->pCurrHeadPos = value3;
         }
     }
-    Object4* value3;
-    void* value4;
-    if (apArg1->pAvail != 0)
-    {
-        value = apArg1->pAvail;
-        apArg1->pAvail = (BSTObjectArena_Page*)apArg1->pAvail->pNext;
-        value3 = (Object4*)value;
-        value4 = apArg1->pAvail->pNext;
-    }
-    else
-    {
-        result = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x108, apArg1->pAvail);
-        value3 = (Object4*)result;
-        value4 = result;
-    }
-    if (value3 != 0)
-    {
-        sub = (Object5*)&value3->m100;
-        sub->m0 = 0;
-        value6 = apArg1->ppTail;
-        apArg1->ppTail->m0 = value3;
-        apArg1->ppTail = (Object6*)sub;
-    }
-    apArg1->pCurr = (Object2*)value3;
-    apArg1->pCurrAddPos = (Object7*)value3;
-    if (apArg1->pCurrHeadPos == 0)
-    {
-        apArg1->pCurrHeadPos = value3;
-    }
-    L_72: ;
     value8 = apArg1->pCurrAddPos;
     ++apArg1->Size;
     apArg1->pCurrAddPos = (Object7*)&value8->m8;

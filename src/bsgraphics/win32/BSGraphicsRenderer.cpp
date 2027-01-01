@@ -6193,7 +6193,7 @@ class ID3D11DeviceContext
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2();
+	virtual void Release();
 	virtual void V3();
 	virtual void V4();
 	virtual void V5();
@@ -6215,7 +6215,7 @@ class ID3D11Buffer
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2();
+	virtual void Release();
 };
 
 extern ID3D11DeviceContext* BSGraphics_pImmediateContext;
@@ -6238,7 +6238,7 @@ void Renderer::ReleaseTriShapeDataAccess(TriShapeDataAccess* apTSDA)
 	v0->Release();
 	}
 	BSGraphics_pImmediateContext->Unmap(apTSDA->pBuffer, 0);
-	apTSDA->pBuffer->V2();
+	apTSDA->pBuffer->Release();
 	LeaveCriticalSection(&k2590);
 	}
 	BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_56_BSGraphics(BSGraphics_TriShapeDataAccessCache_pAlloc, apTSDA);
@@ -7020,7 +7020,7 @@ class ID3D11DeviceContext
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2();
+	virtual void Release();
 	virtual void V3();
 	virtual void V4();
 	virtual void V5();
@@ -7065,7 +7065,7 @@ public:
 	virtual void V44();
 	virtual void V45();
 	virtual void V46();
-	virtual void V47(IUnknown*, unsigned __int64);
+	virtual void CopyResource(IUnknown*, unsigned __int64);
 };
 
 class IUnknown
@@ -7103,7 +7103,7 @@ void BSGraphics_Renderer_WriteToStructuredBuffer(void*, BSGraphics_StructuredBuf
 	memcpy_s((void*)kmappedResource.u0, uielementCount * (unsigned int)auiElementSize, (const void*)apSource, uielementCount * (unsigned int)auiElementSize);
 	BSGraphics_pImmediateContext->Unmap(apArg1->pReadBackBuffer, 0);
 	apArg1->pShaderResource->GetResource(&kLocal10);
-	BSGraphics_pContext->V47(kLocal10.p0, apArg1->pReadBackBuffer);
+	BSGraphics_pContext->CopyResource(kLocal10.p0, apArg1->pReadBackBuffer);
 	kLocal10.p0->Release();
 }
 }   // namespace ns_BSGraphics_Renderer_WriteToStructuredBuffer
@@ -8156,7 +8156,7 @@ BSGraphics::Texture* BSGraphics::Renderer::CreateTextureFromFile(char const* apF
     }
 
     ID3D11ShaderResourceView* pview = 0;
-    BSGraphics::Texture* presource = 0;
+    BSGraphics::Texture* pbsgtex = 0;
     ID3D11Device* dev = *(ID3D11Device**)((char*)this + 0x58);
     if (DirectX::CreateShaderResourceView(dev, (const DirectX::Image*)image.data[9], image.data[0], data, &pview) >= 0)
     {
@@ -8174,21 +8174,21 @@ BSGraphics::Texture* BSGraphics::Renderer::CreateTextureFromFile(char const* apF
             Texture* tex = (Texture*)raw;
             tex->uiCreationFrame = BSGraphics_gState_uiFrameCount;
             tex->uiMinLOD = 0; tex->uiDegradeLevel = 0; tex->usDesiredDegradeLevel = 0; tex->usFlags = 0;
-            presource = (BSGraphics::Texture*)raw;
+            pbsgtex = (BSGraphics::Texture*)raw;
         }
-        *(unsigned int*)((char*)presource + 0x34) = 1;
-        *(void**)presource = pview;
+        *(unsigned int*)((char*)pbsgtex + 0x34) = 1;
+        *(void**)pbsgtex = pview;
         if (abSupportUnorderedAccess)
         {
-            void* deviceChild;
+            void* presource;
             void** manager;
-            ((::ID3D11ShaderResourceView *)pview)->GetResource((ID3D11Resource **)&deviceChild);
+            ((::ID3D11ShaderResourceView *)pview)->GetResource((ID3D11Resource **)&presource);
             manager = (void**)BSGraphics_pDevice;
-            ((::ID3D11Device *)manager)->CreateUnorderedAccessView((ID3D11Resource *)deviceChild, nullptr, (::ID3D11UnorderedAccessView **)((char*)presource + 0x10));
-            ((ID3D11Resource *)deviceChild)->Release();
+            ((::ID3D11Device *)manager)->CreateUnorderedAccessView((ID3D11Resource *)presource, nullptr, (::ID3D11UnorderedAccessView **)((char*)pbsgtex + 0x10));
+            ((ID3D11Resource *)presource)->Release();
         }
     }
-    return presource;
+    return pbsgtex;
 }
 }   // namespace ns_BSGraphics_Renderer_CreateTextureFromFile
 
@@ -8278,7 +8278,7 @@ class ID3D11DeviceContext
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2();
+	virtual void Release();
 	virtual void V3();
 	virtual void V4();
 	virtual void V5();
@@ -8290,7 +8290,7 @@ public:
 	virtual void V11();
 	virtual void V12();
 	virtual void V13();
-	virtual unsigned int V14(unsigned __int64, unsigned int, unsigned int, unsigned int, unsigned __int64);
+	virtual unsigned int Map(unsigned __int64, unsigned int, unsigned int, unsigned int, unsigned __int64);
 };
 
 extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
@@ -8299,7 +8299,7 @@ unsigned char BSGraphics_Renderer_MapTexture(void*, Arg1* apTexture, unsigned in
 {
 	if (apTexture)
 	{
-	unsigned int r0 = BSGraphics_pContext->V14(apTexture->pTexture2D, 0, (unsigned int)aeMap, 0, arTextureAccess);
+	unsigned int r0 = BSGraphics_pContext->Map(apTexture->pTexture2D, 0, (unsigned int)aeMap, 0, arTextureAccess);
 	return !(unsigned int)r0;
 	}
 	return 0;
@@ -8325,7 +8325,7 @@ public:
     virtual void ReservedSlot12() = 0;
     virtual void ReservedSlot13() = 0;
     virtual void ReservedSlot14() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t Unmap(uint64_t, uint32_t) = 0;
 };
 
 extern __declspec(thread) uint64_t BSGraphics_pContext;
@@ -8336,7 +8336,7 @@ void BSGraphics_Renderer_UnmapTexture(uint64_t self, layout::BSGraphics_Texture*
         ID3D11Texture2D* value201 = apTexture->pTexture2D;
         const uint64_t value341 = BSGraphics_pContext;
         const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value341);
-        reinterpret_cast<ID3D11DeviceContext*>(value341)->Invoke(reinterpret_cast<uint64_t>(value201), 0);
+        reinterpret_cast<ID3D11DeviceContext*>(value341)->Unmap(reinterpret_cast<uint64_t>(value201), 0);
     }
 }
 }   // namespace ns_BSGraphics_Renderer_UnmapTexture
@@ -10558,7 +10558,7 @@ public:
 	virtual void CSSetUnorderedAccessViews();
 	virtual void CSSetShader(unsigned __int64, unsigned int, unsigned int);
 	virtual void V70();
-	virtual void V71(unsigned int, unsigned int, void*);
+	virtual void CSSetConstantBuffers(unsigned int, unsigned int, void*);
 };
 
 struct Member1b40_Type
@@ -10580,7 +10580,7 @@ void BSGraphics_Renderer_RunComputeShader(void*, Arg1* apShader, unsigned int au
 {
 	BSGraphics_SetDirtyStates(0, 1);
 	BSGraphics_pContext->CSSetShader(apShader->pShader, 0, 0);
-	BSGraphics_pContext->V71(0, 1, &BSGraphics_pCurContext->k1b40);
+	BSGraphics_pContext->CSSetConstantBuffers(0, 1, &BSGraphics_pCurContext->k1b40);
 	BSGraphics_pContext->Dispatch((unsigned int)auiThreadGroupsX, (unsigned int)auiThreadGroupsY, (unsigned int)auiThreadGroupsZ);
 }
 }   // namespace ns_BSGraphics_Renderer_RunComputeShader
@@ -11478,14 +11478,14 @@ public:
 	virtual void V66();
 	virtual void V67();
 	virtual void V68();
-	virtual void V69(unsigned int, unsigned int, unsigned int);
+	virtual void CSSetShader(unsigned int, unsigned int, unsigned int);
 };
 
 extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
 
 void BSGraphics_Renderer_ClearComputeShader()
 {
-	BSGraphics_pContext->V69(0, 0, 0);
+	BSGraphics_pContext->CSSetShader(0, 0, 0);
 }
 }   // namespace ns_BSGraphics_Renderer_ClearComputeShader
 
@@ -11695,7 +11695,7 @@ class ID3D11DeviceContext
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2();
+	virtual void Release();
 	virtual void V3();
 	virtual void V4();
 	virtual void V5();
@@ -11738,7 +11738,7 @@ public:
 	virtual void V42();
 	virtual void V43();
 	virtual void V44();
-	virtual void V45(unsigned int, void*);
+	virtual void RSSetScissorRects(unsigned int, void*);
 };
 
 extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
@@ -11750,7 +11750,7 @@ void BSGraphics_Renderer_RasterStateSetScissorRect_uint(void*, unsigned int auiL
 	rect.right = (unsigned int)auiLeft + (unsigned int)auiWidth;
 	rect.bottom = (unsigned int)auiHeight + (unsigned int)auiTop;
 	rect.top = (unsigned int)auiTop;
-	BSGraphics_pContext->V45(1, &rect);
+	BSGraphics_pContext->RSSetScissorRects(1, &rect);
 }
 }   // namespace ns_BSGraphics_Renderer_RasterStateSetScissorRect_uint
 
@@ -18257,19 +18257,19 @@ void SaveD3D11TextureToFile(ID3D11Texture2D *apTexture, const char *apFilename,
                             TextureFileFormat eFormat, bool abSaveAlphaChannel,
                             bool abNoConversion) {
   using namespace DirectX;
-  ScratchImage captured;
+  ScratchImage image;
   CaptureTexture(BSGraphics_pData->device, BSGraphics_pData->context, apTexture,
-                 captured);
+                 image);
   wchar_t pfilenameW[260];
   mbstowcs(pfilenameW, apFilename, 260);
-  const Image *image = captured.GetImage(0, 0, 0);
-  if (abSaveAlphaChannel && image->format == DXGI_FORMAT_R8G8B8A8_UNORM) {
+  const Image *pimage = image.GetImage(0, 0, 0);
+  if (abSaveAlphaChannel && pimage->format == DXGI_FORMAT_R8G8B8A8_UNORM) {
     abSaveAlphaChannel = false;
-    const unsigned char *p = image->pixels;
-    for (size_t y = 0; y < image->height && !abSaveAlphaChannel;
-         p += image->rowPitch, ++y) {
+    const unsigned char *p = pimage->pixels;
+    for (size_t y = 0; y < pimage->height && !abSaveAlphaChannel;
+         p += pimage->rowPitch, ++y) {
       const unsigned char *alpha = p + 3;
-      const unsigned char *end = alpha + 4 * image->width;
+      const unsigned char *end = alpha + 4 * pimage->width;
       for (; alpha < end && !abSaveAlphaChannel; alpha += 4)
         if (*alpha != 255)
           abSaveAlphaChannel = true;
@@ -18277,33 +18277,33 @@ void SaveD3D11TextureToFile(ID3D11Texture2D *apTexture, const char *apFilename,
   }
   ScratchImage converted;
   if (!abNoConversion || eFormat != TEXTURE_FILE_FORMAT_DDS) {
-    Convert(*image, abSaveAlphaChannel ? DXGI_FORMAT_B8G8R8A8_UNORM : DXGI_FORMAT_B8G8R8X8_UNORM, 0, 0.0f, converted);
-    image = converted.GetImage(0, 0, 0);
+    Convert(*pimage, abSaveAlphaChannel ? DXGI_FORMAT_B8G8R8A8_UNORM : DXGI_FORMAT_B8G8R8X8_UNORM, 0, 0.0f, converted);
+    pimage = converted.GetImage(0, 0, 0);
   }
   switch (eFormat) {
   case TEXTURE_FILE_FORMAT_BMP:
-    SaveToWICFile(*image, 0, GetWICCodec(BMP), pfilenameW);
+    SaveToWICFile(*pimage, 0, GetWICCodec(BMP), pfilenameW);
     break;
   case TEXTURE_FILE_FORMAT_JPG:
-    SaveToWICFile(*image, 0, GetWICCodec(JPEG), pfilenameW);
+    SaveToWICFile(*pimage, 0, GetWICCodec(JPEG), pfilenameW);
     break;
   case TEXTURE_FILE_FORMAT_TGA:
-    SaveToTGAFile(*image, pfilenameW);
+    SaveToTGAFile(*pimage, pfilenameW);
     break;
   case TEXTURE_FILE_FORMAT_PNG:
-    SaveToWICFile(*image, 0, GetWICCodec(PNG), pfilenameW);
+    SaveToWICFile(*pimage, 0, GetWICCodec(PNG), pfilenameW);
     break;
   case TEXTURE_FILE_FORMAT_DDS: {
     TexMetadata meta;
     memset(&meta, 0, sizeof(meta));
-    meta.width = image->width;
-    meta.height = image->height;
+    meta.width = pimage->width;
+    meta.height = pimage->height;
     meta.depth = 1;
     meta.arraySize = 1;
     meta.mipLevels = 1;
-    meta.format = image->format;
+    meta.format = pimage->format;
     meta.dimension = ::DirectX::TEX_DIMENSION_TEXTURE2D;
-    SaveToDDSFile(image, 1, meta, 0, pfilenameW);
+    SaveToDDSFile(pimage, 1, meta, 0, pfilenameW);
     break;
   }
   }
@@ -23900,12 +23900,9 @@ extern "C" void* BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSG
     void* pallocPage;
     if (arPool->TotalFreeBlocks != 0) {
         pallocPage = arPool->pCurrAlloc;
-        if (pallocPage != nullptr) {
-            if (static_cast<Node*>(pallocPage)->unk1a != 0) {
-                goto done;
-            }
+        if (pallocPage == nullptr || static_cast<Node*>(pallocPage)->unk1a == 0) {
+            pallocPage = arPool->pPageList;
         }
-        pallocPage = arPool->pPageList;
     } else {
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -23914,7 +23911,6 @@ extern "C" void* BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSG
         pallocPage = static_cast<uint8_t*>(mem) + 0x1fe0;
         BSSmallBlockAllocatorUtil_Pool_AddPageExternal(arPool, pallocPage);
     }
-done:
     if (pallocPage != nullptr) {
         return BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(arPool, pallocPage);
     }

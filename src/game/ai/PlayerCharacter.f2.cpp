@@ -2562,6 +2562,7 @@ bool PerkUtilities_CheckComponentRadarDistance(TESObjectREFR& arRef, float afRad
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_PlayerCharacter_lambda_09d1b657_operator_call {
+inline float CellToWorldCoord(int aiCell) { return static_cast<float>(aiCell << 12); }
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
@@ -2594,10 +2595,10 @@ int lambda_09d1b6570448e4977e391e4cdb580d88::operator()(TESObjectCELL* arCell) c
 {
     const BSTPoint2_int_BSTPointDefaultOps_int cellCoord(arCell->GetDataX(), arCell->GetDataY());
     const NiPoint3 cellClosestPoint(
-        (cellCoord.x > locationCoord->x) ? static_cast<float>(cellCoord.x << 12)
-            : ((cellCoord.x < locationCoord->x) ? static_cast<float>((cellCoord.x + 1) << 12) : arLocation->x),
-        (cellCoord.y > locationCoord->y) ? static_cast<float>(cellCoord.y << 12)
-            : ((cellCoord.y < locationCoord->y) ? static_cast<float>((cellCoord.y + 1) << 12) : arLocation->y),
+        (cellCoord.x > locationCoord->x) ? CellToWorldCoord(cellCoord.x)
+            : ((cellCoord.x < locationCoord->x) ? CellToWorldCoord(cellCoord.x + 1) : arLocation->x),
+        (cellCoord.y > locationCoord->y) ? CellToWorldCoord(cellCoord.y)
+            : ((cellCoord.y < locationCoord->y) ? CellToWorldCoord(cellCoord.y + 1) : arLocation->y),
         arLocation->z);
 
     if ((cellClosestPoint - *arLocation).SqrXYLength() <= *afDistance * *afDistance)

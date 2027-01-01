@@ -2778,11 +2778,10 @@ void* MovementControllerNPC_GetActionForPathingIdleType(const MovementController
         if (0 != aeType)
         {
             if (aeType != IMovementSelectIdle::MOVEMENT_IDLE_PATH_END) {
-                if (aeType != IMovementSelectIdle::MOVEMENT_IDLE_LARGE_DELTA)
+                if (aeType == IMovementSelectIdle::MOVEMENT_IDLE_LARGE_DELTA)
                 {
-                    goto L_2f;
+                    value7 = 0x4a + aeType;
                 }
-                value7 = 0x4a + aeType;
             } else {
                 value7 = 0x4b;
             }
@@ -2792,7 +2791,6 @@ void* MovementControllerNPC_GetActionForPathingIdleType(const MovementController
             value7 = 0x4a;
         }
     }
-L_2f: ;
     void* value9 = 0;
     if ((int)value7 < 0x18a)
     {
@@ -9358,7 +9356,7 @@ public:
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
-    virtual void WriteUInt32(uint32_t value);  // 0x20
+    virtual void DoWrite(uint32_t value);  // 0x20
 };
 
 // A saveable item that writes a type id followed by its own data.
@@ -9382,19 +9380,19 @@ struct ItemArray : public BSTArrayHeapAllocator
 bool BSPathingStream_Trait_Write_BSTArray(BSPathingStreamWrite* arStream, ItemArray& arVal)
 {
     uint32_t isize = arVal.base.size;
-    arStream->WriteUInt32(isize);
+    arStream->DoWrite(isize);
     for (uint32_t i = 0; i < isize; ++i)
     {
         MovementMessage*& item = arVal.Items()[i];
         if (item)
         {
             uint32_t type = item->GetType();
-            arStream->WriteUInt32(type);
+            arStream->DoWrite(type);
             item->Save(arStream);
         }
         else
         {
-            arStream->WriteUInt32(0);
+            arStream->DoWrite(0);
         }
     }
     return true;
