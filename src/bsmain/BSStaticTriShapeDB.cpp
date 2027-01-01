@@ -8514,10 +8514,10 @@ uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, ui
 void* BSResource_EntryBucketQueue_Process_BSStaticTriShapeDB(void* part, void** object);
 
 // src: reasoned; BSResource_EntryBucketQueue_Process_BSStaticTriShapeDB on the +0x240600 part with the address of a copy of the object pointer. Name unknown.
-void* BSResource_EntryDBBase_FlushReleaseQueue_BSStaticTriShapeDB(char* object)
+void BSResource_EntryDBBase_FlushReleaseQueue_BSStaticTriShapeDB(char* object)
 {
     void* self = object;
-    return BSResource_EntryBucketQueue_Process_BSStaticTriShapeDB(object + 0x240600, &self);
+    BSResource_EntryBucketQueue_Process_BSStaticTriShapeDB(object + 0x240600, &self);
 }
 
 // @f4 0x141c8a8c0  bsresource/BSResourceEntryDB.h:1700

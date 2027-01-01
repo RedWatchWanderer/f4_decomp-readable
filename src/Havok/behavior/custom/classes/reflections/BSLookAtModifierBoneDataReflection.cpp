@@ -46,9 +46,8 @@ extern hkClassEnum* BSLookAtModifierBoneDataAXIS_COLOREnum;
 extern void* BSLookAtModifierBoneDataClass_Members_4_m_enum;
 extern void* BSLookAtModifierBoneDataClass_Members_5_m_enum;
 
-void* init_BSLookAtModifierBoneDataClass_Members()
+void init_BSLookAtModifierBoneDataClass_Members()
 {
     BSLookAtModifierBoneDataClass_Members_4_m_enum = BSLookAtModifierBoneDataAXIS_COLOREnum;
     BSLookAtModifierBoneDataClass_Members_5_m_enum = BSLookAtModifierBoneDataAXIS_COLOREnum;
-    return BSLookAtModifierBoneDataAXIS_COLOREnum;
 }

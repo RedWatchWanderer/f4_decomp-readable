@@ -1397,14 +1397,13 @@ extern BSGraphics::PixelShader* BSShader_pCurrentPixelShader;
 namespace BSGraphics { class ComputeShader; }
 extern BSGraphics::ComputeShader* BSShader_pCurrentComputeShader;
 
-int BSShader_EndTechnique()
+void BSShader_EndTechnique()
 {
     BSShader_pCurrentVertexShader = 0;
     BSShader_pCurrentHullShader = 0;
     BSShader_pCurrentDomainShader = 0;
     BSShader_pCurrentPixelShader = 0;
     BSShader_pCurrentComputeShader = 0;
-    return 0;
 }
 }   // namespace ns_BSShader_EndTechnique
 

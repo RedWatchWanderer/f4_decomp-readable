@@ -7687,7 +7687,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSConstructFormsInAllFilesMap() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSConstructFormsInAllFilesMap() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -7696,7 +7696,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCon
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSConstructFormsInAllFilesMap);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSConstructFormsInAllFilesMap);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSConstructFormsInAllFilesMap
 
@@ -7705,8 +7705,8 @@ namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManag
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSConstructFormsInAllFilesMap(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSConstructFormsInAllFilesMap(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSConstructFormsInAllFilesMap
 
@@ -7715,8 +7715,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConstructFormsInAllFilesMap;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConstructFormsInAllFilesMap(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConstructFormsInAllFilesMap);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConstructFormsInAllFilesMap(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConstructFormsInAllFilesMap);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConstructFormsInAllFilesMap
 
@@ -7725,8 +7725,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSConstructFormsInAllFilesMap;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSConstructFormsInAllFilesMap(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSConstructFormsInAllFilesMap);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSConstructFormsInAllFilesMap(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSConstructFormsInAllFilesMap);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSConstructFormsInAllFilesMap
 
@@ -7735,8 +7735,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCon
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConstructFormsInAllFilesMap;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConstructFormsInAllFilesMap(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConstructFormsInAllFilesMap);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConstructFormsInAllFilesMap(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConstructFormsInAllFilesMap);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConstructFormsInAllFilesMap
 
@@ -7745,8 +7745,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSConstruc
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSConstructFormsInAllFilesMap;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSConstructFormsInAllFilesMap(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSConstructFormsInAllFilesMap);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSConstructFormsInAllFilesMap(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSConstructFormsInAllFilesMap);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSConstructFormsInAllFilesMap
 
@@ -7755,8 +7755,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSConst
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSConstructFormsInAllFilesMap;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSConstructFormsInAllFilesMap(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSConstructFormsInAllFilesMap);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSConstructFormsInAllFilesMap(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSConstructFormsInAllFilesMap);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSConstructFormsInAllFilesMap
 
@@ -7765,8 +7765,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSConstructFo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSConstructFormsInAllFilesMap;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSConstructFormsInAllFilesMap(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSConstructFormsInAllFilesMap);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSConstructFormsInAllFilesMap(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSConstructFormsInAllFilesMap);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSConstructFormsInAllFilesMap
 

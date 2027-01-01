@@ -2180,7 +2180,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t CombatPathRequestCovered_LoadGame(uint64_t self, uint64_t apLoadGameBuffer, uint64_t arg3, uint64_t arg4)
+void CombatPathRequestCovered_LoadGame(uint64_t self, uint64_t apLoadGameBuffer, uint64_t arg3, uint64_t arg4)
 {
     uint64_t stream;
     CombatPathRequest_CombatPathingRequestCovered_LoadGame(self, apLoadGameBuffer, arg3, arg4);
@@ -2203,8 +2203,7 @@ uint64_t CombatPathRequestCovered_LoadGame(uint64_t self, uint64_t apLoadGameBuf
     PathingStreamLoadGame_ctor(reinterpret_cast<uintptr_t>(&stream), apLoadGameBuffer);
     const uint64_t value931 = stream;
     (*reinterpret_cast<const MemberCallback_6b*>(value931 + 0x70))(reinterpret_cast<uintptr_t>(&stream), self + 0x10);
-    const uint64_t callResult1151 = PathingStreamLoadGame_dtor(reinterpret_cast<uintptr_t>(&stream));
-    return callResult1151;
+    PathingStreamLoadGame_dtor(reinterpret_cast<uintptr_t>(&stream));
 }
 }   // namespace ns_CombatPathRequestCovered_LoadGame
 
@@ -2331,7 +2330,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint32_t CombatPathingRequestCovered_SetData(CombatPathingRequestCovered* self, uint64_t apCoverSearch, uint64_t arspPath, CombatCoveredPathParameters* arParameters)
+void CombatPathingRequestCovered_SetData(CombatPathingRequestCovered* self, uint64_t apCoverSearch, uint64_t arspPath, CombatCoveredPathParameters* arParameters)
 {
     CombatCoverSearch* value181 = self->spCoverSearch.m_pObject;
     if (!(reinterpret_cast<uint64_t>(value181) == apCoverSearch)) {
@@ -2356,7 +2355,6 @@ uint32_t CombatPathingRequestCovered_SetData(CombatPathingRequestCovered* self, 
     *reinterpret_cast<uint32_t*>(&self->Parameters.fActorHeading) = value1061;
     const uint32_t value1151 = arParameters->uiCoverKey;
     self->Parameters.uiCoverKey = value1151;
-    return value1151;
 }
 }   // namespace ns_CombatPathingRequestCovered_SetData
 
@@ -8995,14 +8993,14 @@ struct HashMap {
 struct CombatCoverSearch {
     uint8_t pad[0xd8];
     HashMap map;
-    bool AddCoverKey(uint32_t key);
+    void AddCoverKey(uint32_t key);
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, int flag);
 bool BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* m, void* buckets, uint32_t hash, uint32_t* a, uint32_t* b, uint8_t* c);
 void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(HashMap* m);
 
-bool CombatCoverSearch::AddCoverKey(uint32_t auiCoverKey)
+void CombatCoverSearch::AddCoverKey(uint32_t auiCoverKey)
 {
     uint32_t hash;
     uint8_t found;
@@ -9014,7 +9012,6 @@ bool CombatCoverSearch::AddCoverKey(uint32_t auiCoverKey)
         BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(m);
         ok = BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(m, m->pTable, h, &auiCoverKey, &auiCoverKey, &found);
     }
-    return ok;
 }
 }   // namespace ns_CombatCoverSearch_AddCoverKey
 
@@ -11044,9 +11041,9 @@ struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320 {
 };
 
 // src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320* owner)
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320* owner)
 {
-    return BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
+    BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_Deallocate
 
@@ -15287,7 +15284,7 @@ namespace ns_CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyStandard_S
 uint64_t CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch();
 float CombatTunnelPathController_CalculateTunnelCost(uint64_t);
 
-float CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyStandard_Setup(uint64_t self)
+void CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyStandard_Setup(uint64_t self)
 {
     CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
@@ -15295,7 +15292,6 @@ float CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyStandard_Setup(ui
     const float callResult2 = CombatTunnelPathController_CalculateTunnelCost(value3);
     *reinterpret_cast<uint8_t*>(self + 0x1c) = 0;
     *reinterpret_cast<float*>(self + 0x18) = callResult2;
-    return callResult2;
 }
 }   // namespace ns_CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyStandard_Setup
 
@@ -15305,9 +15301,9 @@ namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_Co
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered(char* rcx)
+void CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 248, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 248, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered
 
@@ -15317,9 +15313,9 @@ namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPat
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestCovered(char* rcx)
+void CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestCovered(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 192, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 192, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestCovered
 
@@ -15329,9 +15325,9 @@ namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestCov
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestCovered_CombatPathDestinationNone(char* rcx)
+void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestCovered_CombatPathDestinationNone(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 160, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 160, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestCovered_CombatPathDestinationNone
 
@@ -15455,12 +15451,12 @@ namespace ns_CombatPathT_SetupRequest_CombatPath_CombatPathRequestCovered_Combat
 class RequestTarget;
 class RequestKey;
 
-void* CombatPathingRequestCovered_SetData(RequestTarget* target, RequestKey* key, void* result, void* extra);  // runs the request
+void CombatPathingRequestCovered_SetData(RequestTarget* target, RequestKey* key, void* result, void* extra);  // runs the request
 
 // src: reasoned name. A stored request: target at +0x40, key at +0x48, result storage at +0x50, extra at +0x58.
 class CombatPathT {
 public:
-    void* CombatPathT_SetupRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone();
+    void CombatPathT_SetupRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone();
 
     char unk00[0x40];
     RequestTarget* spRequest;  // 40
@@ -15470,9 +15466,9 @@ public:
 };
 
 // Runs the stored request.
-void* CombatPathT::CombatPathT_SetupRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone()
+void CombatPathT::CombatPathT_SetupRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone()
 {
-    return CombatPathingRequestCovered_SetData(spRequest, spCoverSearch, spPath, extra);
+    CombatPathingRequestCovered_SetData(spRequest, spCoverSearch, spPath, extra);
 }
 }   // namespace ns_CombatPathT_SetupRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone
 
@@ -16012,7 +16008,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoveredPath() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoveredPath() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -16021,7 +16017,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoveredPath);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoveredPath);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoveredPath
 
@@ -16175,10 +16171,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatCoveredPath {
 extern float fHk2BSScaleSC_CombatCoveredPath;
 extern float fBS2HkScaleSC_CombatCoveredPath;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatCoveredPath()
+void init_bhkConvert_fBS2HkScaleSC_CombatCoveredPath()
 {
     fBS2HkScaleSC_CombatCoveredPath = 1.0f / fHk2BSScaleSC_CombatCoveredPath;
-    return 1.0f / fHk2BSScaleSC_CombatCoveredPath;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatCoveredPath
 

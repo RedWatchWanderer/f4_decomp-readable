@@ -131,7 +131,7 @@ public:
 uint64_t AITimeStamp_LoadGame(uint64_t, uint64_t);
 uint64_t BGSWorldLocation_LoadGame(uint64_t, uint64_t);
 
-uint64_t CombatUnreachableTarget_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatUnreachableTarget_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self);
     const uint64_t callResult2 = reinterpret_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->GetVersion();
@@ -140,19 +140,18 @@ uint64_t CombatUnreachableTarget_LoadGame(uint64_t self, uint64_t apLoadGameBuff
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apLoadGameBuffer);
         const uint64_t callResult4 = reinterpret_cast<DispatchInterface_4f*>(apLoadGameBuffer)->GetVersion();
         if (static_cast<uint8_t>(callResult4) < 8) {
-            return callResult4;
+            return;
         }
         const uint64_t callResult5 = AITimeStamp_LoadGame(self + 0x24, apLoadGameBuffer);
-        return callResult5;
+        return;
     }
     const uint64_t callResult3 = BGSWorldLocation_LoadGame(self + 0x8, apLoadGameBuffer);
     const uint64_t callResult4 = BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x20, 4, 4);
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_4f*>(apLoadGameBuffer)->GetVersion();
     if (static_cast<uint8_t>(callResult5) < 8) {
-        return callResult5;
+        return;
     }
-    const uint64_t callResult6 = AITimeStamp_LoadGame(self + 0x24, apLoadGameBuffer);
-    return callResult6;
+    AITimeStamp_LoadGame(self + 0x24, apLoadGameBuffer);
 }
 }   // namespace ns_CombatUnreachableTarget_LoadGame
 

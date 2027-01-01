@@ -71,7 +71,7 @@ public:
 
 extern uint64_t IRendererResourceManager_pInstance;
 
-uint32_t BSLines_CopyMembers(BSLines* self, BSLines* pkDest)
+void BSLines_CopyMembers(BSLines* self, BSLines* pkDest)
 {
     BSGeometry_CopyMembers();
     const uint64_t value211 = reinterpret_cast<uint64_t>(pkDest->pRendererData);
@@ -92,7 +92,6 @@ uint32_t BSLines_CopyMembers(BSLines* self, BSLines* pkDest)
     pkDest->usLineCount = static_cast<uint16_t>(static_cast<uint32_t>(value921));
     const uint16_t value1061 = self->usVertexCount;
     pkDest->usVertexCount = static_cast<uint16_t>(static_cast<uint32_t>(value1061));
-    return static_cast<uint32_t>(value1061);
 }
 }   // namespace ns_BSLines_CopyMembers
 

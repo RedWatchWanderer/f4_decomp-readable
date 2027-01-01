@@ -21,14 +21,14 @@ void DestroyINISetting_fBookLight2DiffuseColorB_Interface();  // src: symbol nam
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_UI3DSceneManager_fBookLight2DiffuseColorB()
+void init_UI3DSceneManager_fBookLight2DiffuseColorB()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&UI3DSceneManager_fBookLight2DiffuseColorB);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fBookLight2DiffuseColorB_Interface);
+	atexit_atonexit(DestroyINISetting_fBookLight2DiffuseColorB_Interface);
 }
 }   // namespace ns_init_UI3DSceneManager_fBookLight2DiffuseColorB
 
@@ -93,14 +93,14 @@ void DestroyINISetting_fBookLight2DimmerValue_Interface();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_UI3DSceneManager_fBookLight2DimmerValue()
+void init_UI3DSceneManager_fBookLight2DimmerValue()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&UI3DSceneManager_fBookLight2DimmerValue);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fBookLight2DimmerValue_Interface);
+	atexit_atonexit(DestroyINISetting_fBookLight2DimmerValue_Interface);
 }
 }   // namespace ns_init_UI3DSceneManager_fBookLight2DimmerValue
 
@@ -144,14 +144,14 @@ void DestroyINISetting_fBookLight2X_Interface();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_UI3DSceneManager_fBookLight2X()
+void init_UI3DSceneManager_fBookLight2X()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&UI3DSceneManager_fBookLight2X);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fBookLight2X_Interface);
+	atexit_atonexit(DestroyINISetting_fBookLight2X_Interface);
 }
 }   // namespace ns_init_UI3DSceneManager_fBookLight2X
 
@@ -193,14 +193,14 @@ void DestroyINISetting_fBookLight2Z_Interface();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_UI3DSceneManager_fBookLight2Z()
+void init_UI3DSceneManager_fBookLight2Z()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&UI3DSceneManager_fBookLight2Z);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fBookLight2Z_Interface);
+	atexit_atonexit(DestroyINISetting_fBookLight2Z_Interface);
 }
 }   // namespace ns_init_UI3DSceneManager_fBookLight2Z
 

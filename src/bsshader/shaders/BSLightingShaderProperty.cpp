@@ -846,7 +846,7 @@ extern uint32_t NiColor_WHITE;
 extern uint32_t NiColor_WHITE_g;
 extern uint32_t NiColor_WHITE_b;
 
-uint64_t BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
+void BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
 {
     const uint64_t plightMat = *reinterpret_cast<const uint64_t*>(self + 0x58);
     const uint8_t value211 = *reinterpret_cast<const uint8_t*>(self + 0x30);
@@ -879,7 +879,6 @@ uint64_t BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
     if (!((value1161 & 16) > 0)) {
         *reinterpret_cast<uint32_t*>(plightMat + 0xb8) = 0;
     }
-    return value941;
 }
 
 // @f4 0x1427cd200  bsshader/shaders/BSLightingShaderProperty.cpp:2748
@@ -1612,12 +1611,12 @@ uint64_t BSShaderProperty_RenderPassArray_Clear(uint64_t);
 uint64_t BSRenderPass_dtor(uint64_t);
 uint64_t BSRenderPass_operator_delete(uint64_t, uint32_t);
 
-uint64_t BSLightingShaderProperty_DoClearRenderPasses(BSLightingShaderProperty* self)
+void BSLightingShaderProperty_DoClearRenderPasses(BSLightingShaderProperty* self)
 {
     uint64_t loopValue1 = reinterpret_cast<uint64_t>(&self->kDepthMapRenderPassListA);
     uint64_t loopValue2 = static_cast<uint64_t>(2);
     for (;;) {
-        const uint64_t callResult351 = BSShaderProperty_RenderPassArray_Clear(loopValue1);
+        BSShaderProperty_RenderPassArray_Clear(loopValue1);
         loopValue1 = (loopValue1 + 8);
         loopValue2 = (loopValue2 - 1);
         if (loopValue2 != 0) {
@@ -1626,12 +1625,12 @@ uint64_t BSLightingShaderProperty_DoClearRenderPasses(BSLightingShaderProperty* 
             BSRenderPass* value491 = self->pDepthRenderPass;
             loopValue1 = reinterpret_cast<uint64_t>(value491);
             if (loopValue1 == 0) {
-                return callResult351;
+                return;
             } else {
                 BSRenderPass_dtor(loopValue1);
-                const uint64_t callResult751 = BSRenderPass_operator_delete(loopValue1, static_cast<uint32_t>(loopValue2 + 0x58));
+                BSRenderPass_operator_delete(loopValue1, static_cast<uint32_t>(loopValue2 + 0x58));
                 self->pDepthRenderPass = reinterpret_cast<BSRenderPass*>(loopValue2);
-                return callResult751;
+                return;
             }
         }
     }

@@ -1,268 +1,118 @@
-#define _VARIADIC_MAX 10
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSFIXEDSTRING_SPECIAL_MEMBERS
-#include "BSFixedString.h"
-#include "BSTArray_inst.h"
-#include "MemoryManager.h"
-#include "f4_common.h"
-#include <chrono>
-#include <functional>
-#include <new>
+#include "shared/bnet_callback.h"
+#include "shared/bnet_ugc_info.h"
+#include "shared/bs_operator_new.h"
+#include "shared/bs_platform_requests.h"
 
+// The original was built with precompiled headers: only then the compiler calls std::_Container_base0::_Orphan_all in the DLL.
+#pragma hdrstop("engine_headers.pch")
 
-struct CreationString {
-  char *pString;
-  unsigned short sLen, sMaxLen;
-  const char *c_str() const { return pString ? pString : ""; }
-};
-
-struct CategoryIterator {
-  CreationString *pCurrent;
-  ~CategoryIterator() {}
-  CategoryIterator(const CategoryIterator &other) : pCurrent(other.pCurrent) {}
-};
-class Categories : public BSTArray<CreationString, BSTArrayHeapAllocator> {
-public:
-  // The category array uses the same one-pointer iterator return as the other
-  // array instantiations.
-  CategoryIterator BSTArray_begin_MainMenu_ModManager();
-  CategoryIterator BSTArray_end_MainMenu_ModManager();
-  __forceinline ~Categories() {
-    if (data) {
-      unsigned count = size;
-      CreationString *s = static_cast<CreationString *>(data);
-      if (count) {
-        size_t left = count;
-        do {
-          char *text = s->pString;
-          if (text) {
-            MemoryManager::Instance().Deallocate(text, false);
-            s->pString = 0;
-          }
-        } while (++s, --left);
-      }
-      Deallocate();
-      size = 0;
-    }
-  }
-};
-
-// This build imports the container iterator invalidation routine.
-extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void *);
 namespace bnet {
-enum BNetError : __int64 {};
-class HttpResponseInfo;
-template <size_t N> struct EditString : std::_Container_base0 {
-  char *first, *last, *end;
-  size_t length;
-  char buffer[N];
-  void clear() {
-    length = 0;
-    buffer[0] = 0;
-    imp_Orphan_all_Container_base0_std_QEAAXXZ(this);
-    last = first;
-  }
-};
-enum Platform : int;
-template <class T> class UniquePtr;
 class UgcCreationResult;
-struct OptionalBool {
-  bool m_data, m_hasData;
-};
-class UgcCreationInfo {
-public:
-  UgcCreationInfo(const char *, const char *, Platform);
-  ~UgcCreationInfo();
-  void AddCategory(const char *);
-  char descriptiveFields[0x1368];
-  bool m_productNameSet;
-  EditString<128> m_productName;
-  char requirements[0x1b9a - 0x1410];
-  OptionalBool m_cc_isCreationClubContent, m_isBundle;
-  EditString<96> m_cc_authorEmail;
-};
-} // namespace bnet
-extern void bnet_impl_detail_FixedString_Append_char_128(void *, const char *);
-extern void bnet_impl_detail_FixedString_Append_char_96(void *, const char *);
-extern bool &bnet_detail_Optional_bool_GetRefData_BSModsManager(bnet::OptionalBool *);
-extern const char *BSPlatform_GetProductName();
-extern int BSPlatform_GetBDKPlatform(int);
+class User;
 
-struct CreationCallback;
+namespace Ugc {
+typedef Callback<UniquePtr<UgcCreationResult>, HttpResponseInfo> CreationCallback;    // name guessed
+
+AsyncOperationProxy Create(const User& arUser, const UgcCreationInfo& arInfo, const CreationCallback& arCallback);
+}
+}
+
 namespace BSPlatform {
-enum BNetResult {};
-typedef std::function<void(BNetResult, uint64_t, const char *)> Completion;
-class BSCreation {
-public:
-  char header[2];
-  bool bIsBundle;
-  CreationString sTitle, sDescription;
-  char sAuthorName[0x10];
-  CreationString sAuthorEmail;
-  char contentMetadata[0x30];
-  int Platform;
+enum BNetPlatform : int;
+
+bnet::Platform GetBDKPlatform(BNetPlatform aePlatform);
+const char* GetProductName();
+
+struct BNetImage
+{
+    BSString sImageURL;              // 0x00
+    unsigned __int64 uiImageSize;    // 0x10
 };
-class BSBNetAccountManager {
+
+class BSCreation
+{
 public:
-  char accountData[16];
-  void *upUser_m_ptr;
-  void *GetService() const { return upUser_m_ptr; }
-  bool IsLoggedIn(bool) const;
-};
-class BSBethesdaPlatform {
-public:
-  char initializationData[10];
-  bool bInitialized;
-};
-struct Operation;
-extern void bnet_impl_Observer_Release(Operation *);
-extern void bnet_AsyncOperationProxy_ctor(Operation *, const Operation *);
-struct Operation {
-  void *observer[3];
-  uint64_t id;
-  Operation(const Operation &o) { bnet_AsyncOperationProxy_ctor(this, &o); }
-  ~Operation() { bnet_impl_Observer_Release(this); }
-};
-class BSAsyncRequestBase {
-public:
-  __forceinline static void *operator new(size_t bytes) {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
-  virtual ~BSAsyncRequestBase();
-  Operation operation;
-  int64_t startTime;
-  BSFixedString name;
-  unsigned state;
-  BSAsyncRequestBase(const Operation &op)
-      : operation(op), startTime(0), state(0) {
-    startTime = std::chrono::duration_cast<std::chrono::milliseconds>(
-                    std::chrono::system_clock::now().time_since_epoch())
-                    .count();
-  }
-};
-template <class Callback> class BSAsyncRequest : public BSAsyncRequestBase {
-public:
-  Callback callback;
-  BSAsyncRequest(const Operation &op, Callback &&fn)
-      : BSAsyncRequestBase(op), callback(std::move(fn)) {}
-};
-class BSCreationClubManager {
-public:
-  BSBethesdaPlatform *pParent;
-  BSBNetAccountManager *pAccountManager;
-  uint64_t CreateCreationAsync(const BSCreation &, Completion);
+    bool IsBundle() const { return bIsBundle; }
+    const char* QTitle() const { return sTitle.QString(); }
+    const char* QDescription() const { return sDescription.QString(); }
+    const char* QAuthorEmail() const { return sAuthorEmail.QString(); }
+    BNetPlatform QPlatform() const { return Platform; }
+    void GetCategories(BSTArray<BSString>& arCategories) const;
 
 private:
-  friend struct ::CreationCallback;
-  void OnCreateCreation(uint64_t, bnet::UniquePtr<bnet::UgcCreationResult> &&,
-                        bnet::BNetError, const bnet::HttpResponseInfo &);
+    bool bIsBrief;                         // 0x00
+    bool bIsOwned;                         // 0x01
+    bool bIsBundle;                        // 0x02
+    BSString sTitle;                       // 0x08
+    BSString sDescription;                 // 0x18
+    BSString sAuthorName;                  // 0x28
+    BSString sAuthorEmail;                 // 0x38
+    BNetImage PreviewImage;                // 0x48
+    BSTArray<BNetImage> DetailedImages;    // 0x60
+    BNetPlatform Platform;                 // 0x78
+    // more members follow: not used here
 };
-} // namespace BSPlatform
-using namespace BSPlatform;
-extern void BSPlatform_BSCreation_GetCategories(const BSCreation *, Categories *);
-extern bool BSPlatform_BSBethesdaPlatform_AddRequest(BSBethesdaPlatform *, uint64_t, BSAsyncRequestBase *);
-extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t, const char *);
-extern void *bnet_CallbackBind_vftable_UgcCreationResult_BSCreationClubManager[];
-extern void *bnet_BaseCallback_vftable[];
-extern void *bnet_Callback_vftable_UgcCreationResult[];
-struct FixedMessage {
-  size_t length;
-  char text[0x208];
-  FixedMessage() : length(0) { text[0] = 0; }
-};
-struct FixedDetail {
-  size_t length;
-  char text[0x200];
-  FixedDetail() : length(0) { text[0] = 0; }
-};
-struct CallbackBase {
-  void **vtable;
-  uint64_t id;
-  bool active;
-  void *response;
-  void (*release)(void *);
-  void *userData;
-  int result, status;
-  void *responseMetadata;
-  FixedMessage message;
-  FixedDetail detail;
-  CallbackBase()
-      : id(-1), active(false), response(0), release(0), userData(0), result(-1),
-        status(-1) {}
-  ~CallbackBase() {
-    vtable = bnet_Callback_vftable_UgcCreationResult;
-    if (release)
-      release(response);
-    response = 0;
-    vtable = bnet_BaseCallback_vftable;
-  }
-};
-struct CreationCallback : CallbackBase {
-  BSCreationClubManager *manager;
-  void (BSCreationClubManager::*onCreate)(
-      uint64_t, bnet::UniquePtr<bnet::UgcCreationResult> &&, bnet::BNetError,
-      const bnet::HttpResponseInfo &);
-  CreationCallback(BSCreationClubManager *self) {
-    vtable = bnet_CallbackBind_vftable_UgcCreationResult_BSCreationClubManager;
-    manager = self;
-    onCreate = &BSCreationClubManager::OnCreateCreation;
-  }
-};
-extern Operation bnet_Ugc_Create(void *, const bnet::UgcCreationInfo &,
-                               const CreationCallback &);
 
-// src: SYMBOL_MAP 0x1425c7680
-uint64_t BSCreationClubManager::CreateCreationAsync(const BSCreation &arCreation,
-                                                    Completion aCallback) {
-  uint64_t uirequestId = uint64_t(-1);
-  if (pParent && pParent->bInitialized && pAccountManager &&
-      pAccountManager->IsLoggedIn(true)) {
-    bnet::UgcCreationInfo ugcCreationInfo(
-        arCreation.sTitle.c_str(), arCreation.sDescription.c_str(),
-        bnet::Platform(BSPlatform_GetBDKPlatform(arCreation.Platform)));
-    const char *currency = BSPlatform_GetProductName();
-    ugcCreationInfo.m_productNameSet = true;
-    ugcCreationInfo.m_productName.clear();
-    bnet_impl_detail_FixedString_Append_char_128(&ugcCreationInfo.m_productName, currency);
-    if (ugcCreationInfo.m_cc_isCreationClubContent.m_hasData)
-      bnet_detail_Optional_bool_GetRefData_BSModsManager(&ugcCreationInfo.m_cc_isCreationClubContent) = true;
-    else {
-      ugcCreationInfo.m_cc_isCreationClubContent.m_data = true;
-      ugcCreationInfo.m_cc_isCreationClubContent.m_hasData = true;
-    }
-    const char *email = arCreation.sAuthorEmail.c_str();
-    ugcCreationInfo.m_cc_authorEmail.clear();
-    bnet_impl_detail_FixedString_Append_char_96(&ugcCreationInfo.m_cc_authorEmail, email);
-    Categories categories;
-    BSPlatform_BSCreation_GetCategories(&arCreation, &categories);
+class BSBNetAccountManager
+{
+public:
+    bool IsLoggedIn(bool abCheckExpiration) const;    // name of the parameter guessed
+    const bnet::User& GetBNetUser() const { return *upUser; }
+
+private:
+    BSBethesdaPlatform* pParent;           // 0x00
+    int iEntitlementsProductId;            // 0x08
+    bnet::UniquePtr<bnet::User> upUser;    // 0x10
+};
+
+class BSCreationClubManager
+{
+public:
+    unsigned __int64 CreateCreationAsync(const BSCreation& arCreation, std::function<void(BNetResult, unsigned __int64, const char*)> aCallback);
+
+private:
+    bool IsPlatformInitialized() const { return pParent && pParent->IsInitialized(); }
+    bool IsLoggedIn() const { return IsPlatformInitialized() && pAccountManager && pAccountManager->IsLoggedIn(true); }
+    void OnCreateCreation(unsigned __int64 aOperationId, bnet::UniquePtr<bnet::UgcCreationResult>&& aupResult, bnet::BNetError aeErrorCode,
+        const bnet::HttpResponseInfo& arHttpResponseInfo);
+
+    BSBethesdaPlatform* pParent;              // 0x00
+    BSBNetAccountManager* pAccountManager;    // 0x08
+    BSTArray<BSString> CachedCategories;      // 0x10
+};
+}
+
+// Creates arCreation on the server for the user who is logged in; aCallback gets the id of the new content.
+// Returns the number of the request, or -1.
+// src: PC_PDB_2019 0x1425c7680
+unsigned __int64 BSPlatform::BSCreationClubManager::CreateCreationAsync(
+    const BSCreation& arCreation, std::function<void(BNetResult, unsigned __int64, const char*)> aCallback)
+{
+    typedef BSAsyncRequest<std::function<void(BNetResult, unsigned __int64, const char*)> > Request;
+    typedef bnet::CallbackBind<bnet::Ugc::CreationCallback, BSCreationClubManager> Callback;
+
+    unsigned __int64 uirequestId = static_cast<unsigned __int64>(-1);
+    if (IsLoggedIn())
     {
-      CategoryIterator it = categories.BSTArray_begin_MainMenu_ModManager();
-      if (it.pCurrent != categories.BSTArray_end_MainMenu_ModManager().pCurrent) {
-        CreationString *cursor = it.pCurrent;
-        do {
-          ugcCreationInfo.AddCategory(cursor->c_str());
-          ++cursor;
-        } while (cursor != categories.BSTArray_end_MainMenu_ModManager().pCurrent);
-      }
+        bnet::UgcCreationInfo ugcCreationInfo(arCreation.QTitle(), arCreation.QDescription(), GetBDKPlatform(arCreation.QPlatform()));
+        ugcCreationInfo.SetProductName(GetProductName());
+        ugcCreationInfo.SetCreationClubContent(true);
+        ugcCreationInfo.SetCreationClubAuthorEmail(arCreation.QAuthorEmail());
+
+        BSTArray<BSString> categories;
+        arCreation.GetCategories(categories);
+        for (BSTArrayIterator<BSString> it = categories.begin(); it != categories.end(); ++it)
+            ugcCreationInfo.AddCategory(it->QString());
+        ugcCreationInfo.SetIsBundle(arCreation.IsBundle());
+
+        bnet::AsyncOperationProxy asyncProxy =
+            bnet::Ugc::Create(pAccountManager->GetBNetUser(), ugcCreationInfo, Callback(*this, &BSCreationClubManager::OnCreateCreation));
+        uirequestId = asyncProxy.GetOperationId();
+        if (uirequestId != static_cast<unsigned __int64>(-1))
+        {
+            pParent->AddRequest(uirequestId, new Request(std::move(asyncProxy), std::move(aCallback)));
+            BSBNetLogger::SubmitRequestForLogging(uirequestId, "bnet::Ugc::Create");
+        }
     }
-    if (ugcCreationInfo.m_isBundle.m_hasData) {
-      ugcCreationInfo.m_isBundle.m_data = arCreation.bIsBundle;
-    } else {
-      ugcCreationInfo.m_isBundle.m_data = arCreation.bIsBundle;
-      ugcCreationInfo.m_isBundle.m_hasData = true;
-    }
-    Operation asyncProxy = bnet_Ugc_Create(pAccountManager->GetService(), ugcCreationInfo,
-                                 CreationCallback(this));
-    uirequestId = asyncProxy.id;
-    if (uirequestId != uint64_t(-1)) {
-      typedef BSAsyncRequest<Completion> Request;
-      Request *request = new Request(asyncProxy, std::move(aCallback));
-      BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uirequestId, request);
-      BSPlatform_BSBNetLogger_SubmitRequestForLogging(uirequestId, "bnet::Ugc::Create");
-    }
-  }
-  return uirequestId;
+    return uirequestId;
 }

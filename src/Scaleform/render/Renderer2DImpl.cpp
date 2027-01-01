@@ -1334,7 +1334,7 @@ void Scaleform_Render_Renderer2DImpl_AddComplexMeshToUpdateList(uint64_t self, u
 }
 
 // @f4 0x142324670  Scaleform/render/Render_HAL.h:642
-uint64_t Scaleform_Render_HAL_AddNotify(uint64_t self, uint64_t notify)
+void Scaleform_Render_HAL_AddNotify(uint64_t self, uint64_t notify)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(notify + 0x8) = value1;
@@ -1342,7 +1342,6 @@ uint64_t Scaleform_Render_HAL_AddNotify(uint64_t self, uint64_t notify)
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(value4 + 0x10) = notify;
     *reinterpret_cast<uint64_t*>(self + 0x18) = notify;
-    return value4;
 }
 
 // @f4 0x142324690  Scaleform/render/render_containers.h:235
@@ -2148,7 +2147,7 @@ public:
 };
 uint64_t Scaleform_Render_GlyphCache_Initialize(uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_Render_Renderer2DImpl_SetGlyphCacheParam(uint64_t self, uint64_t param)
+void Scaleform_Render_Renderer2DImpl_SetGlyphCacheParam(uint64_t self, uint64_t param)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(param);
     *reinterpret_cast<uint32_t*>(self + 0xde0) = value1;
@@ -2181,11 +2180,11 @@ uint64_t Scaleform_Render_Renderer2DImpl_SetGlyphCacheParam(uint64_t self, uint6
     const uint64_t value29 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     const uint64_t callResult1 = reinterpret_cast<HAL*>(value29)->IsInitialized();
     if (static_cast<uint8_t>(callResult1) == 0) {
-        return callResult1;
+        return;
     }
     const uint64_t value32 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     const uint64_t value33 = *reinterpret_cast<const uint64_t*>(self + 0xdd8);
-    return Scaleform_Render_GlyphCache_Initialize(value33, value32, self + 0xd20);
+    Scaleform_Render_GlyphCache_Initialize(value33, value32, self + 0xd20);
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_SetGlyphCacheParam
 

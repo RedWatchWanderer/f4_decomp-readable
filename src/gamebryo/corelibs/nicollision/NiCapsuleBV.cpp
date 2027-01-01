@@ -79,7 +79,7 @@ public:
 };
 uint64_t NiCapsuleBV_CalculateCapsule(uint64_t);
 
-uint64_t NiCapsuleBV_LoadBinary(uint64_t self, uint64_t stream)
+void NiCapsuleBV_LoadBinary(uint64_t self, uint64_t stream)
 {
     NiBoundingVolume_LoadBinary();
     NiPoint3_LoadBinary(self + 0x8, stream);
@@ -90,7 +90,7 @@ uint64_t NiCapsuleBV_LoadBinary(uint64_t self, uint64_t stream)
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_67*>(value8)->DoRead(self + 0x3c, 4);
     *reinterpret_cast<uint64_t*>(value8 + 0x8) = (*reinterpret_cast<const uint64_t*>(value8 + 0x8) + callResult5);
-    return NiCapsuleBV_CalculateCapsule(self);
+    NiCapsuleBV_CalculateCapsule(self);
 }
 }   // namespace ns_NiCapsuleBV_LoadBinary
 

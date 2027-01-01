@@ -1381,7 +1381,7 @@ struct hkDataWorldNative
     uint8_t m_accessSerializeIgnored;
 };
 
-void* hkDataClassNative_fillMemberInfo_hkDataClassImpl(void* clsIn, hkDataWorldNative* world, hkClassMember* mem, hkDataClass_MemberInfo* info)
+void hkDataClassNative_fillMemberInfo_hkDataClassImpl(void* clsIn, hkDataWorldNative* world, hkClassMember* mem, hkDataClass_MemberInfo* info)
 {
     Motion* motion = world->getMotion();
 
@@ -1427,7 +1427,6 @@ void* hkDataClassNative_fillMemberInfo_hkDataClassImpl(void* clsIn, hkDataWorldN
     }
 
     info->m_type = result;
-    return result;
 }
 }   // namespace ns_hkDataClassNative_fillMemberInfo_hkDataClassImpl
 
@@ -2242,7 +2241,7 @@ void* hkClassMemberAccessor_getAddress(Local* local);
 void* hkClassMember_getClass(Item* item);
 void* hkVariantDataUtil_setPointer(void* first, void* second, void* value, bool flag);
 
-void* hkDataObjectNative_assign_hkDataObjectImpl(hkDataObjectNative* context, Item* handle, Holder* val)
+void hkDataObjectNative_assign_hkDataObjectImpl(hkDataObjectNative* context, Item* handle, Holder* val)
 {
     bool flag = ((handle->m_flags >> 9) & 1) == 0;
     Local mem;
@@ -2252,16 +2251,17 @@ void* hkDataObjectNative_assign_hkDataObjectImpl(hkDataObjectNative* context, It
         void* first = val->first;
         void* second = val->second;
         void* value = hkClassMemberAccessor_getAddress(&mem);
-        return hkVariantDataUtil_setPointer(second, first, value, flag);
+        hkVariantDataUtil_setPointer(second, first, value, flag);
+        return;
     }
 
     void* found = hkClassMember_getClass(handle);
     if (found == 0)
-        return 0;
+        return;
 
     void* value = hkClassMemberAccessor_getAddress(&mem);
     void* owner = hkClassMember_getClass(handle);
-    return hkVariantDataUtil_setPointer(owner, 0, value, flag);
+    hkVariantDataUtil_setPointer(owner, 0, value, flag);
 }
 }   // namespace ns_hkDataObjectNative_assign_hkDataObjectImpl
 

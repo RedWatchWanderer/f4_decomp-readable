@@ -3229,10 +3229,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDActionPointMeter {
 extern float fHk2BSScaleSC_HUDActionPointMeter;
 extern float fBS2HkScaleSC_HUDActionPointMeter;
 
-float init_bhkConvert_fBS2HkScaleSC_HUDActionPointMeter()
+void init_bhkConvert_fBS2HkScaleSC_HUDActionPointMeter()
 {
     fBS2HkScaleSC_HUDActionPointMeter = 1.0f / fHk2BSScaleSC_HUDActionPointMeter;
-    return 1.0f / fHk2BSScaleSC_HUDActionPointMeter;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDActionPointMeter
 

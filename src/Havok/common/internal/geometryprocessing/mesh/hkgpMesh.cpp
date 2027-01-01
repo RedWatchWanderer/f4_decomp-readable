@@ -19825,7 +19825,7 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object gIConvexOverlapImpl is statically initialised with the IConvexOverlapImpl vtable)
 // Registers the exit-time destructor of that IConvexOverlapImpl object.
-int RegisterExitDestructor_IConvexOverlapImpl()
+void RegisterExitDestructor_IConvexOverlapImpl()
 {
-    return atexit_atonexit(atexit_gIConvexOverlapImpl);
+    atexit_atonexit(atexit_gIConvexOverlapImpl);
 }

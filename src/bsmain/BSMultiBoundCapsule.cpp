@@ -148,13 +148,12 @@ bool BSMultiBoundCapsule_RegisterStreamables()
 uint64_t BSMultiBoundShape_SaveBinary();
 uint64_t NiPoint3_SaveBinary(uint64_t, NiStream*);
 
-uint64_t BSMultiBoundCapsule_SaveBinary(uint64_t self, NiStream* arStream)
+void BSMultiBoundCapsule_SaveBinary(uint64_t self, NiStream* arStream)
 {
     BSMultiBoundShape_SaveBinary();
     NiPoint3_SaveBinary(self + 0x18, arStream);
     NiPoint3_SaveBinary(self + 0x24, arStream);
-    const uint64_t callResult4 = arStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x30), 4);
-    return callResult4;
+    arStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x30), 4);
 }
 
 // @f4 0x141cfd2f0  bsmain/BSMultiBoundCapsule.cpp:143

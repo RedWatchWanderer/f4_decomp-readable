@@ -1654,7 +1654,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mov
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1663,7 +1663,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp
 
@@ -1771,7 +1771,7 @@ __int64 atexit_atonexit(__int64);       // register an atexit callback
 void atexit_bWarpOnConsecutiveFailuresSC();                 // atexit destructor for the setting
 
 
-__int64 init_bWarpOnConsecutiveFailuresSC()
+void init_bWarpOnConsecutiveFailuresSC()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 99;
@@ -1782,7 +1782,7 @@ __int64 init_bWarpOnConsecutiveFailuresSC()
 
     __int64 destructor = (__int64)&atexit_bWarpOnConsecutiveFailuresSC;
     etMemContextS = savedGuard;
-    return atexit_atonexit(destructor);
+    atexit_atonexit(destructor);
 }
 }   // namespace ns_init_bWarpOnConsecutiveFailuresSC
 

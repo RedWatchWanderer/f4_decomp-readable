@@ -591,7 +591,7 @@ bool Cmd_TriggerHitShader_Execute(const SCRIPT_PARAMETER* apParameters, const ch
 namespace ns_Script_Reset3DStateFunction {
 extern "C" void TESObjectREFR_ResetAnimation(void* self);
 extern "C" bool ExtraDataList_RemoveSavedAnimation(void* extraDataList);
-extern "C" bool ExtraDataList_RemoveSavedHavokData(void* extraDataList);
+extern "C" void ExtraDataList_RemoveSavedHavokData(void* extraDataList);
 
 struct TESObjectREFR {
     uint8_t unk00[0x100];

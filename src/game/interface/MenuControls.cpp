@@ -258,7 +258,7 @@ __int64 InterfaceStrings_QFaderMenu();
 __int64 InterfaceStrings_QPauseMenu();
 void UIMessageQueue_AddMessage(__int64, __int64, int);
 
-__int64 MenuControls_ForcePauseGame(__int64 self)
+void MenuControls_ForcePauseGame(__int64 self)
 {
     struct { __int64 q[8]; } pauseEvent;
     __int64 v1003;
@@ -394,7 +394,6 @@ __int64 MenuControls_ForcePauseGame(__int64 self)
     v1248 = (__int64)((__int64)&appPausedEvent);
     v1003 = (__int64)BSTEventSource_BGSAppPausedEvent_Notify((__int64)(v1247), (__int64)(v1248));
     LCopy:;
-    return (__int64)(v1003);
 }
 }   // namespace ns_MenuControls_ForcePauseGame
 
@@ -3993,7 +3992,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Men
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuControls() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuControls() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4002,7 +4001,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuCo
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuControls);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuControls);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuControls
 
@@ -4134,10 +4133,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MenuControls()
 extern float fHk2BSScaleSC_MenuControls;
 extern float fBS2HkScaleSC_MenuControls;
 
-float init_bhkConvert_fBS2HkScaleSC_MenuControls()
+void init_bhkConvert_fBS2HkScaleSC_MenuControls()
 {
     fBS2HkScaleSC_MenuControls = 1.0f / fHk2BSScaleSC_MenuControls;
-    return 1.0f / fHk2BSScaleSC_MenuControls;
 }
 
 // @f4 0x142ace6c0  bspathfinding/MovementDefines.h:247

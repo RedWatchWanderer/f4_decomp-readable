@@ -1073,13 +1073,13 @@ struct PrefCollection {
 // collection ensures its singleton and takes the setting, then the destructor is handed to
 // atexit so the registration survives until the module unloads.
 // src: STRING "bLensFlare:ImageSpace" (the setting's key, read from the object this registers)
-int InitINIPrefSetting_bLensFlare_ImageSpace() {
+void InitINIPrefSetting_bLensFlare_ImageSpace() {
     unsigned int uiSaved = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
     ((PrefCollection*)SettingT_INIPrefSettingCollection_pCollection)->Add(bLensFlare);
     etMemContextS = uiSaved;
-    return atexit_atonexit(atexit_bLensFlare);
+    atexit_atonexit(atexit_bLensFlare);
 }
 }   // namespace ns_init_bLensFlare
 

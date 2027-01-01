@@ -4925,6 +4925,7 @@ unsigned __int64 Scaleform::GFx::AS3::Tracer::GetNextSwitchStmt(unsigned __int64
     using Scaleform::GFx::AS3::Abc::ReadU30;
     using Scaleform::GFx::AS3::Abc::ReadS24;
 
+    unsigned __int64 result;
     if (bcp < CodeEnd)
     {
         const SwitchOpInfo* table = Scaleform_GFx_AS3_Abc_Code_opcode_info;
@@ -4962,7 +4963,8 @@ unsigned __int64 Scaleform::GFx::AS3::Tracer::GetNextSwitchStmt(unsigned __int64
                             ReadS24(pCode, bcp);
                         } while (--cases);
                     }
-                    return start;
+                    result = start;
+                    goto done;   // out of the switch and the loop
                 }
 
                 case 36:
@@ -4989,9 +4991,12 @@ unsigned __int64 Scaleform::GFx::AS3::Tracer::GetNextSwitchStmt(unsigned __int64
                 }
             }
         }
-        return 0;
+        result = 0;
     }
-    return 0;
+    else
+        result = 0;
+done:
+    return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_GetNextSwitchStmt
 

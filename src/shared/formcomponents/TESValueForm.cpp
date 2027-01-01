@@ -503,8 +503,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESVa
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm
 
@@ -513,8 +513,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm
 

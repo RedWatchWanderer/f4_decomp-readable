@@ -728,10 +728,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSInstanceNamingRulesBinding
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_BGSBGSInstanceNamingRulesBindings()
+void init_BSScript_Constants_sBaseObjectNameC_BGSBGSInstanceNamingRulesBindings()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSBGSInstanceNamingRulesBindings, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSInstanceNamingRulesBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSInstanceNamingRulesBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSInstanceNamingRulesBindings
 
@@ -758,10 +758,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSInstanceNamingRulesBindings()
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_BGSBGSInstanceNamingRulesBindings()
+void init_BSScript_Constants_sSelfVarNameC_BGSBGSInstanceNamingRulesBindings()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_BGSBGSInstanceNamingRulesBindings, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSBGSInstanceNamingRulesBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSBGSInstanceNamingRulesBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSInstanceNamingRulesBindings
 
@@ -773,10 +773,10 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings(
 int atexit_atonexit(void (*function)());
 
 // Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int init_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings()
+void init_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings()
 {
     BSFixedString_ctor_char(&sStateVarNameC_BGSBGSInstanceNamingRulesBindings, "::State");
-    return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings);
 }
 
 // @f4 0x142ad2210  bsscript/bsscriptconstants.h:43

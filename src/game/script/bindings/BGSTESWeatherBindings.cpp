@@ -47,9 +47,9 @@ void* Sky_GetInstance(void* object);
 void* Sky_SetWeatherExternal(void* resolved, void* value, bool a, bool b);
 
 // src: reasoned; Sky_SetWeatherExternal on what Sky_GetInstance resolves, with the value and both flags. Name unknown.
-void* GameScript_mem_Weather_SetActive(void* apVM, void* auiStackID, void* apSelf, bool arg1, bool arg2)
+void GameScript_mem_Weather_SetActive(void* apVM, void* auiStackID, void* apSelf, bool arg1, bool arg2)
 {
-    return Sky_SetWeatherExternal(Sky_GetInstance(apVM), apSelf, arg1, arg2);
+    Sky_SetWeatherExternal(Sky_GetInstance(apVM), apSelf, arg1, arg2);
 }
 }   // namespace ns_GameScript_mem_Weather_SetActive
 

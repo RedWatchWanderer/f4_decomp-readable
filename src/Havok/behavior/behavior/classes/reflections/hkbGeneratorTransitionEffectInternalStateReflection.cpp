@@ -95,12 +95,11 @@ extern void* hkbGeneratorTransitionEffectInternalStateClass_Members_4_m_enum;
 extern void* hkbGeneratorTransitionEffectInternalStateClass_Members_6_m_enum;
 extern void* hkbGeneratorTransitionEffectInternalStateClass_Members_9_m_enum;
 
-void* init_hkbGeneratorTransitionEffectInternalStateClass_Members()
+void init_hkbGeneratorTransitionEffectInternalStateClass_Members()
 {
     hkbGeneratorTransitionEffectInternalStateClass_Members_4_m_enum = hkbGeneratorTransitionEffectToGeneratorStateEnum;
     hkbGeneratorTransitionEffectInternalStateClass_Members_6_m_enum = hkbTransitionEffectSelfTransitionModeEnum;
     hkbGeneratorTransitionEffectInternalStateClass_Members_9_m_enum = hkbGeneratorTransitionEffectStageEnum;
-    return hkbGeneratorTransitionEffectStageEnum;
 }
 
 // @f4 0x142afc9a0  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectInternalStateReflection.cpp:112

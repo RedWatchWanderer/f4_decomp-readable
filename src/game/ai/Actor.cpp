@@ -569,9 +569,9 @@ namespace ns_AttachReference_RegisterSink {
 extern unsigned char AttachReference_BGSAttachReferenceEventSource[];
 void* BSTEventSource_AttachReference_Event_RegisterSink(void*, void*);
 
-void* AttachReference_RegisterSink(char* apSink)
+void AttachReference_RegisterSink(char* apSink)
 {
-    return BSTEventSource_AttachReference_Event_RegisterSink(AttachReference_BGSAttachReferenceEventSource, apSink);
+    BSTEventSource_AttachReference_Event_RegisterSink(AttachReference_BGSAttachReferenceEventSource, apSink);
 }
 }   // namespace ns_AttachReference_RegisterSink
 
@@ -591,9 +591,9 @@ namespace ns_AttachReference_SendEvent {
 extern unsigned char AttachReference_BGSAttachReferenceEventSource[];
 void* BSTEventSource_AttachReference_Event_Notify(void*, void*);
 
-void* AttachReference_SendEvent(char* arEvt)
+void AttachReference_SendEvent(char* arEvt)
 {
-    return BSTEventSource_AttachReference_Event_Notify(AttachReference_BGSAttachReferenceEventSource, arEvt);
+    BSTEventSource_AttachReference_Event_Notify(AttachReference_BGSAttachReferenceEventSource, arEvt);
 }
 }   // namespace ns_AttachReference_SendEvent
 
@@ -3870,7 +3870,7 @@ void NiMatrix3_FromEulerAnglesZXY(char*, float, float, float);
 float TESObjectREFR_GetScale(char*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-float Actor_GetActorTransform(char* self, NiTransform* arOutTransform)
+void Actor_GetActorTransform(char* self, NiTransform* arOutTransform)
 {
     struct Local20 {
         float f0;
@@ -3891,7 +3891,6 @@ float Actor_GetActorTransform(char* self, NiTransform* arOutTransform)
     *reinterpret_cast<uint32_t*>(&arOutTransform->m_Translate.z) = value8;
     float result9 = TESObjectREFR_GetScale(self);
     arOutTransform->m_fScale = result9;
-    return result9;
 }
 
 // @f4 0x140d70650  game/ai/Actor.cpp:20112
@@ -10347,7 +10346,7 @@ void* TESWorldSpace_GetLocationForWorldCoord(void* p, void* slot);
 
 // Stores the argument, then, when it is non-null, resolves it through one of two
 // helpers chosen by the tag byte at offset 0x1a, and keeps the result at offset 0x2f8.
-void* Actor_SetEditorLocationForm(Actor* self, TESForm* apSpace)
+void Actor_SetEditorLocationForm(Actor* self, TESForm* apSpace)
 {
     uint8_t* obj = (uint8_t*)self;
     *(void**)(obj + 0x2f0) = apSpace;
@@ -10361,7 +10360,6 @@ void* Actor_SetEditorLocationForm(Actor* self, TESForm* apSpace)
         }
         *(void**)(obj + 0x2f8) = result;
     }
-    return result;
 }
 }   // namespace ns_Actor_SetEditorLocationForm
 
@@ -18309,7 +18307,7 @@ void BipedAnim_Revert(ControlState* state);
 void DeferredDeleter_Add_BipedAnim(BSTSmartPointer_BipedAnim* state);
 BSTSmartPointer_BipedAnim* BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(BSTSmartPointer_BipedAnim* target, const BSTSmartPointer_BipedAnim* source);
 
-BSTSmartPointer_BipedAnim* Actor_SetBiped(Actor* controller, const BSTSmartPointer_BipedAnim* aspBiped)
+void Actor_SetBiped(Actor* controller, const BSTSmartPointer_BipedAnim* aspBiped)
 {
     BSTSmartPointer_BipedAnim& active = controller->spBiped;
     ControlState* previous = active.pPtr;
@@ -18318,7 +18316,7 @@ BSTSmartPointer_BipedAnim* Actor_SetBiped(Actor* controller, const BSTSmartPoint
         BipedAnim_Revert(previous);
         DeferredDeleter_Add_BipedAnim(&active);
     }
-    return BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(&active, aspBiped);
+    BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(&active, aspBiped);
 }
 }   // namespace ns_Actor_SetBiped
 
@@ -21969,7 +21967,7 @@ struct Actor {
     uint32_t iLastSeenTime;
     float fArmorRating;
     float fArmorBaseFactorSum;
-    void* ResetArmorRating();
+    void ResetArmorRating();
 };
 
 struct ItemModel {
@@ -22000,12 +21998,12 @@ struct ItemModel {
 ItemModel* BSTSingletonImplicit_ActorValue_QInstance(Actor* object);
 void* ActorValueStorage_RemoveBaseActorValue(void* target, void* value);
 
-void* Actor::ResetArmorRating()
+void Actor::ResetArmorRating()
 {
     fArmorRating = -1.0f;
     fArmorBaseFactorSum = -1.0f;
     ItemModel* model = BSTSingletonImplicit_ActorValue_QInstance(this);
-    return ActorValueStorage_RemoveBaseActorValue(&AVStorage_BaseValuesA_pBuffer, model->field_00a8);
+    ActorValueStorage_RemoveBaseActorValue(&AVStorage_BaseValuesA_pBuffer, model->field_00a8);
 }
 }   // namespace ns_Actor_ResetArmorRating
 

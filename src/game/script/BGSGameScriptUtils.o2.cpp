@@ -1572,10 +1572,10 @@ extern void BSFixedString_ctor_char(FixedString*, const char*);
 extern void atexit_GameScript_sOnStoryActivateActorEventNameC();
 extern int atexit_atonexit(void (*)());
 
-int init_GameScript_sOnStoryActivateActorEventNameC()
+void init_GameScript_sOnStoryActivateActorEventNameC()
 {
     BSFixedString_ctor_char(&sOnStoryActivateActorEventNameC, "OnStoryActivateActor");
-    return atexit_atonexit(&atexit_GameScript_sOnStoryActivateActorEventNameC);
+    atexit_atonexit(&atexit_GameScript_sOnStoryActivateActorEventNameC);
 }
 }   // namespace ns_init_GameScript_sOnStoryActivateActorEventNameC
 

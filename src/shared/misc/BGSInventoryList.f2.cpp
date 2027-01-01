@@ -156,7 +156,7 @@ extern uint32_t hPlayer;
 extern float real_bf800000;
 extern float BGSInventoryList_fPreviousPlayerInventoryWeight;
 
-uint32_t BGSInventoryList_SetCachedWeightDirty(uint64_t self)
+void BGSInventoryList_SetCachedWeightDirty(uint64_t self)
 {
     const uint32_t value1 = hPlayer;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x74);
@@ -168,5 +168,4 @@ uint32_t BGSInventoryList_SetCachedWeightDirty(uint64_t self)
         }
     }
     *reinterpret_cast<uint32_t*>(self + 0x70) = 0xbf800000u;
-    return value1;
 }

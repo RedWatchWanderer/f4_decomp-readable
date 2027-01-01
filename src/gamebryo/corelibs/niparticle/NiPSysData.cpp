@@ -248,12 +248,11 @@ void NiPSysData::Replace(unsigned __int64 pkParticleInfo)
 // @f4 0x141c64390  gamebryo/corelibs/niparticle/NiPSysData.cpp:69
 uint64_t NiFree_NiMemoryDefines(uint64_t);
 
-uint64_t NiPSysData_ReplaceRotationSpeeds(uint64_t self, uint64_t pfRotationSpeeds)
+void NiPSysData_ReplaceRotationSpeeds(uint64_t self, uint64_t pfRotationSpeeds)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-    const uint64_t callResult1 = NiFree_NiMemoryDefines(value1);
+    NiFree_NiMemoryDefines(value1);
     *reinterpret_cast<uint64_t*>(self + 0x98) = pfRotationSpeeds;
-    return callResult1;
 }
 
 // @f4 0x141c643d0  gamebryo/corelibs/niparticle/NiPSysData.cpp:75

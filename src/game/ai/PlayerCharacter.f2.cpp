@@ -450,17 +450,17 @@ void PlayerCharacter_ModStealWarning(layout::PlayerCharacter* object) {
 // @f4 0x140eb1d00  game/ai/PlayerCharacter.cpp:10898
 extern float fWarningTimer_uValue_str;
 
-float PlayerCharacter_ModPickPocketWarning(layout::PlayerCharacter* self)
+void PlayerCharacter_ModPickPocketWarning(layout::PlayerCharacter* self)
 {
     const float value1 = -1.0f;
     self->iNumberofPickpocketWarnings = (self->iNumberofPickpocketWarnings + 1);
     const float value141 = self->fPickPocketWarningTimer;
     if (value1 != value141) {
-        return value1;
+        return;
     } else {
         const float value231 = fWarningTimer_uValue_str;
         self->fPickPocketWarningTimer = value231;
-        return value231;
+        return;
     }
 }
 
@@ -738,7 +738,7 @@ extern float fPlayerHealthHeartbeatSlow_uValue_str;
 extern bool bshouldPlayLowHealthIMod;
 extern float fLowHealthIModTimer;
 
-bool PlayerCharacter_UpdateLowHealthIMod(PlayerCharacter* object, float afHealthPct)
+void PlayerCharacter_UpdateLowHealthIMod(PlayerCharacter* object, float afHealthPct)
 {
     bool btemp = bLowHealthIModEnabled_uValue_str != 0 && afHealthPct <= fPlayerHealthHeartbeatSlow_uValue_str;
     if (btemp != bshouldPlayLowHealthIMod)
@@ -747,7 +747,6 @@ bool PlayerCharacter_UpdateLowHealthIMod(PlayerCharacter* object, float afHealth
         if (btemp)
             fLowHealthIModTimer = -1.0f;
     }
-    return btemp;
 }
 }   // namespace ns_PlayerCharacter_UpdateLowHealthIMod
 

@@ -4494,7 +4494,7 @@ void SettingT_INISettingCollection_InitCollection();
 void atexit_bForceToPPU();
 int atexit_atonexit(void (*cleanup)());
 
-int init_bForceToPPU()
+void init_bForceToPPU()
 {
     int32_t* context = &etMemContextS;
     int32_t previous = etMemContextS;
@@ -4503,7 +4503,7 @@ int init_bForceToPPU()
     SettingT_INISettingCollection_pCollection->Add(&bForceToPPU);
     *context = previous;
 
-    return atexit_atonexit(atexit_bForceToPPU);
+    atexit_atonexit(atexit_bForceToPPU);
 }
 }   // namespace ns_init_bForceToPPU
 

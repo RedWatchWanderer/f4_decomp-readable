@@ -4597,7 +4597,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActorBaseData() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActorBaseData() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4606,7 +4606,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAct
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActorBaseData);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActorBaseData);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActorBaseData
 
@@ -4614,8 +4614,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAct
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESActorBaseData(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESActorBaseData(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429ab2a0  bsresource/bsresourcestreamer.h:162
@@ -4623,8 +4623,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAc
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESActorBaseData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESActorBaseData(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESActorBaseData);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESActorBaseData(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESActorBaseData);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESActorBaseData
 
@@ -4633,8 +4633,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAct
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESActorBaseData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESActorBaseData(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESActorBaseData);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESActorBaseData(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESActorBaseData);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESActorBaseData
 
@@ -4643,8 +4643,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESActorBas
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESActorBaseData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESActorBaseData(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESActorBaseData);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESActorBaseData(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESActorBaseData);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESActorBaseData
 
@@ -4653,8 +4653,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActorBaseDa
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActorBaseData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActorBaseData(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActorBaseData);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActorBaseData(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActorBaseData);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActorBaseData
 
@@ -4785,13 +4785,13 @@ void atexit_TESActorBaseData_iBaseDisposition();
 int atexit_atonexit(void (*callback)());
 
 // src: string iBaseDisposition; registers the game setting and its exit handler.
-int RegisterIBaseDisposition() {
+void RegisterIBaseDisposition() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESActorBaseData_iBaseDisposition);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESActorBaseData_iBaseDisposition);
+    atexit_atonexit(atexit_TESActorBaseData_iBaseDisposition);
 }
 }   // namespace ns_init_TESActorBaseData_iBaseDisposition
 

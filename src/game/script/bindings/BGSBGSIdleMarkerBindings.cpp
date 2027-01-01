@@ -24,10 +24,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSIdleMarkerBindings();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_BGSBGSIdleMarkerBindings()
+void init_BSScript_Constants_sBaseObjectNameC_BGSBGSIdleMarkerBindings()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSBGSIdleMarkerBindings, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSIdleMarkerBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSIdleMarkerBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSIdleMarkerBindings
 
@@ -54,10 +54,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSIdleMarkerBindings();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_BGSBGSIdleMarkerBindings()
+void init_BSScript_Constants_sSelfVarNameC_BGSBGSIdleMarkerBindings()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_BGSBGSIdleMarkerBindings, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSBGSIdleMarkerBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSBGSIdleMarkerBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSIdleMarkerBindings
 
@@ -69,10 +69,10 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSIdleMarkerBindings();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int init_BSScript_Constants_sStateVarNameC_BGSBGSIdleMarkerBindings()
+void init_BSScript_Constants_sStateVarNameC_BGSBGSIdleMarkerBindings()
 {
     BSFixedString_ctor_char(&sStateVarNameC_BGSBGSIdleMarkerBindings, "::State");
-    return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSIdleMarkerBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSIdleMarkerBindings);
 }
 
 // @f4 0x142ad2120  bsscript/bsscriptconstants.h:43

@@ -6436,10 +6436,10 @@ void atexit_s_stepListener();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_s_stepListener()
+void init_s_stepListener()
 {
     GraphPhysicsStepListener_ctor(&s_stepListener);
-    return atexit_atonexit(atexit_s_stepListener);
+    atexit_atonexit(atexit_s_stepListener);
 }
 }   // namespace ns_init_s_stepListener
 

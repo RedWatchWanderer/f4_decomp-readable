@@ -1956,10 +1956,10 @@ void atexit_BSDelayEffect_XAPOCache();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BSDelayEffect_XAPOCache()
+void init_BSDelayEffect_XAPOCache()
 {
     BSCXAPOCache_BSDelayEffect_XAPO_8_ctor(&BSDelayEffect_XAPOCache);
-    return atexit_atonexit(atexit_BSDelayEffect_XAPOCache);
+    atexit_atonexit(atexit_BSDelayEffect_XAPOCache);
 }
 }   // namespace ns_init_BSDelayEffect_XAPOCache
 
@@ -2093,10 +2093,10 @@ void BSCXAPOCache_BSOverdrive_XAPO_16_ctor(void* object);   // the object's cons
 void atexit_BSOverdrive_XAPOCache();               // its exit-time destructor
 int atexit_atonexit(void (*function)());   // atexit
 
-int init_BSOverdrive_XAPOCache()
+void init_BSOverdrive_XAPOCache()
 {
     BSCXAPOCache_BSOverdrive_XAPO_16_ctor(BSOverdrive_XAPOCache);
-    return atexit_atonexit(atexit_BSOverdrive_XAPOCache);
+    atexit_atonexit(atexit_BSOverdrive_XAPOCache);
 }
 }   // namespace ns_init_BSOverdrive_XAPOCache
 
@@ -2117,7 +2117,7 @@ typedef void* (*XapoFactory)();
 bool BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(void* table, unsigned __int64 entries, unsigned crc,
                    unsigned* key, XapoFactory* value, XapoFactory* previous); // SetAt
 
-bool init_BSOverdrive_XAPOCreator()
+void init_BSOverdrive_XAPOCreator()
 {
     unsigned int aKey;
     unsigned int aiCRC;
@@ -2138,7 +2138,6 @@ bool init_BSOverdrive_XAPOCreator()
         BSTScatterTableBase_Rehash_BSCXAPOWrapper(BSCXAPOFactory_at_8);
         result = BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(BSCXAPOFactory_at_8, BSCXAPOFactory_pTable, crc, &aKey, &value, &previousValueHandler);
     }
-    return result;
 }
 }   // namespace ns_init_BSOverdrive_XAPOCreator
 
@@ -2178,10 +2177,10 @@ void atexit_BSStateVariableFilter_XAPOCache();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BSStateVariableFilter_XAPOCache()
+void init_BSStateVariableFilter_XAPOCache()
 {
     BSCXAPOCache_BSStateVariableFilter_XAPO_16_ctor(&BSStateVariableFilter_XAPOCache);
-    return atexit_atonexit(atexit_BSStateVariableFilter_XAPOCache);
+    atexit_atonexit(atexit_BSStateVariableFilter_XAPOCache);
 }
 }   // namespace ns_init_BSStateVariableFilter_XAPOCache
 

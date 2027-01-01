@@ -18941,7 +18941,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_net_NetConnection_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_net_NetConnection_MakeObject(void* object, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -18953,7 +18953,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_NetConnection_MakeObject(void* obj
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_NetConnection_MakeObject
 
@@ -19056,12 +19056,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequest_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequest_MakeObject(void* object, void* result, void* t)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor(found, t);
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, found);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequest_MakeObject
 
@@ -19151,7 +19151,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLVariables_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_net_URLVariables_MakeObject(void* object, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -19163,7 +19163,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLVariables_MakeObject(void* obje
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_URLVariables_MakeObject
 

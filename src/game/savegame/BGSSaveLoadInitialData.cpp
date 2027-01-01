@@ -1430,10 +1430,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadInitialData()
 extern float fHk2BSScaleSC_BGSSaveLoadInitialData;
 extern float fBS2HkScaleSC_BGSSaveLoadInitialData;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadInitialData()
+void init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadInitialData()
 {
     fBS2HkScaleSC_BGSSaveLoadInitialData = 1.0f / fHk2BSScaleSC_BGSSaveLoadInitialData;
-    return 1.0f / fHk2BSScaleSC_BGSSaveLoadInitialData;
 }
 
 // @f4 0x142a9cda0  bspathfinding/MovementDefines.h:247

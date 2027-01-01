@@ -313,12 +313,12 @@ struct hknpCompositeCompositeCollisionCache
     uint8_t pad28[0x4];
     int m_childCacheRange_m_numElements; // +0x2c
     unsigned char m30; // +0x30
-    int resetCollisionCacheImpl();
+    void resetCollisionCacheImpl();
 };
 
 void hknpQueryAabbNmpUtil_clearNmp(void*);
 
-int hknpCompositeCompositeCollisionCache::resetCollisionCacheImpl()
+void hknpCompositeCompositeCollisionCache::resetCollisionCacheImpl()
 {
     hknpQueryAabbNmpUtil_clearNmp(&m30);
     m_nmpTimeToLive = 0;
@@ -326,5 +326,4 @@ int hknpCompositeCompositeCollisionCache::resetCollisionCacheImpl()
     m_childCacheRange_m_startBlock = 0;
     m_childCacheRange_m_numElements = 0;
     m_levelOfDetail = 0;
-    return 0;
 }

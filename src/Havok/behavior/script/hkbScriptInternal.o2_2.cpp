@@ -5735,13 +5735,12 @@ struct Object
 };
 
 
-int hkbInternal_hks_bitmap_clear(Object* m)
+void hkbInternal_hks_bitmap_clear(Object* m)
 {
     m->m0 = 0;
     m->m8 = 0;
     m->m10 = 0;
     m->m18 = 0;
-    return 0;
 }
 }   // namespace ns_hkbInternal_hks_bitmap_clear
 
@@ -23456,7 +23455,7 @@ struct lua_State {
     HksObject* m_apistack_top;
 };
 
-HksObject* hkbInternal_hks_S_API_STACK_PUSH3(lua_State* s, HksObject* obj1, HksObject* obj2, HksObject* obj3)
+void hkbInternal_hks_S_API_STACK_PUSH3(lua_State* s, HksObject* obj1, HksObject* obj2, HksObject* obj3)
 {
     HksObject* out = s->m_apistack_top;
 
@@ -23469,7 +23468,6 @@ HksObject* hkbInternal_hks_S_API_STACK_PUSH3(lua_State* s, HksObject* obj1, HksO
     out[2] = vc;
 
     s->m_apistack_top = out + 3;
-    return out + 3;
 }
 }   // namespace ns_hkbInternal_hks_S_API_STACK_PUSH3
 
@@ -23485,7 +23483,7 @@ struct lua_State {
     HksObject* m_apistack_top;
 };
 
-HksObject* hkbInternal_hks_S_API_STACK_PUSH(lua_State* s, HksObject* obj1, HksObject* obj2, HksObject* obj3)
+void hkbInternal_hks_S_API_STACK_PUSH(lua_State* s, HksObject* obj1, HksObject* obj2, HksObject* obj3)
 {
     HksObject* out = s->m_apistack_top;
 
@@ -23498,7 +23496,6 @@ HksObject* hkbInternal_hks_S_API_STACK_PUSH(lua_State* s, HksObject* obj1, HksOb
     out[2] = vc;
 
     s->m_apistack_top = out + 3;
-    return out + 3;
 }
 }   // namespace ns_hkbInternal_hks_S_API_STACK_PUSH
 

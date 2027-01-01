@@ -10485,7 +10485,7 @@ void MemoryManager_Deallocate(__int64, __int64, int);
 void MemoryManager_UpdateInitState(__int64, __int64);
 __int64 BSFixedStringCS_QString(__int64);
 
-__int64 ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, __int64 apBaseObject)
+void ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, __int64 apBaseObject)
 {
     struct Locals {
         __int64 first;
@@ -10577,7 +10577,6 @@ __int64 ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, 
         value12 = result;
         result = ReplaceTagsWithText_TextPairParserFunc(arOutString, value11);
     }
-    return result;
 }
 }   // namespace ns_ExtraTextDisplayData_BuildDisplayName
 
@@ -12618,7 +12617,7 @@ uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t
 uint64_t BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(uint64_t, uint64_t);
 uint64_t BGSLoadGameBuffer_LoadStringA_BSFixedString(uint64_t, uint64_t);
 
-uint64_t ExtraGroupConstraint_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void ExtraGroupConstraint_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x18, 4, 4);
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self + 0x1c);
@@ -12627,7 +12626,7 @@ uint64_t ExtraGroupConstraint_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x30, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x3c, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x48, 4, 4);
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x4c, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x4c, 4, 4);
 }
 }   // namespace ns_ExtraGroupConstraint_LoadGame
 

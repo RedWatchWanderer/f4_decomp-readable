@@ -1351,10 +1351,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_MemoryLevelManager {
 extern float fHk2BSScaleSC_MemoryLevelManager;
 extern float fBS2HkScaleSC_MemoryLevelManager;
 
-float init_bhkConvert_fBS2HkScaleSC_MemoryLevelManager()
+void init_bhkConvert_fBS2HkScaleSC_MemoryLevelManager()
 {
     fBS2HkScaleSC_MemoryLevelManager = 1.0f / fHk2BSScaleSC_MemoryLevelManager;
-    return 1.0f / fHk2BSScaleSC_MemoryLevelManager;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MemoryLevelManager
 

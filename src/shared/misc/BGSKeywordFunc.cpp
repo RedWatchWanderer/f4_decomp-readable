@@ -1807,8 +1807,8 @@ void BSConnectPoint_ChildOrigin_SetOrigin(uint64_t self, uint64_t apOrigin, uint
 extern uint8_t atexit_BGSKeywordFunc_Process3DFunctionsM;
 void* atexit_atonexit(void*);
 
-void* init_BGSKeywordFunc_Process3DFunctionsM(void) {
-    return atexit_atonexit(&atexit_BGSKeywordFunc_Process3DFunctionsM);
+void init_BGSKeywordFunc_Process3DFunctionsM(void) {
+    atexit_atonexit(&atexit_BGSKeywordFunc_Process3DFunctionsM);
 }
 
 // @f4 0x142b59800

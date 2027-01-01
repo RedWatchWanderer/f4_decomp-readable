@@ -1974,13 +1974,13 @@ struct ImageUpdateQueue {
     void** Queue_Data_Data;
     uint64_t Queue_Data_Size;
     uint64_t Queue_Data_Policy;
-    void* Add(void* item);
+    void Add(void* item);
 };
 
 void Scaleform_ArrayDataBase_Reserve_72_4(ImageUpdateQueue* array, ImageUpdateQueue* context, uint64_t newCapacity);
 void* Scaleform_RefCountImpl_AddRef(void* item);
 
-void* ImageUpdateQueue::Add(void* pupdate)
+void ImageUpdateQueue::Add(void* pupdate)
 {
     uint64_t size = this->Queue_Data_Size;
     uint64_t newSize = size + 1;
@@ -1998,7 +1998,7 @@ void* ImageUpdateQueue::Add(void* pupdate)
     if (slot)
         *slot = pupdate;
 
-    return Scaleform_RefCountImpl_AddRef(pupdate);
+    Scaleform_RefCountImpl_AddRef(pupdate);
 }
 }   // namespace ns_Scaleform_Render_ImageUpdateQueue_Add_ImageUpdate
 
@@ -7587,13 +7587,11 @@ struct Texture
 };
 
 
-void* Scaleform_Render_MappedTextureBase_Unmap(MappedTextureBase* apArg1)
+void Scaleform_Render_MappedTextureBase_Unmap(MappedTextureBase* apArg1)
 {
-    void* value = apArg1->pTexture;
     apArg1->pTexture->m48 = 0;
     apArg1->pTexture = 0;
     apArg1->m10 = 0;
-    return value;
 }
 }   // namespace ns_Scaleform_Render_MappedTextureBase_Unmap
 

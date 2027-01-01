@@ -3162,13 +3162,13 @@ struct Stream
     void* pInput; // +0x20
     uint8_t pad28[0x8];
     unsigned char m30; // +0x30
-    int ShutDown();
+    void ShutDown();
 };
 
 void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_String_Clear(void*);
 
-int Stream::ShutDown()
+void Stream::ShutDown()
 {
     Scaleform_String_Clear(&m30);
     if (pInput != 0)
@@ -3178,7 +3178,6 @@ int Stream::ShutDown()
     pInput = 0;
     pLog = 0;
     pParseControl = 0;
-    return 0;
 }
 }   // namespace ns_Scaleform_GFx_Stream_ShutDown
 

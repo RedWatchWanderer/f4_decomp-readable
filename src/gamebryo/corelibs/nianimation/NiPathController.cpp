@@ -545,7 +545,7 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t NiPathController_SaveBinary(NiPathController* self, NiStream* kStream)
+void NiPathController_SaveBinary(NiPathController* self, NiStream* kStream)
 {
     NiTimeController_SaveBinary();
     kStream->m_pkOstr->Write(&self->m_uFlags, 2);
@@ -556,7 +556,7 @@ uint64_t NiPathController_SaveBinary(NiPathController* self, NiStream* kStream)
     NiPosData* value23 = self->m_spPathData.m_pObject;
     reinterpret_cast<DispatchInterface141c407e0_bd*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value23));
     NiFloatData* value26 = self->m_spPctData.m_pObject;
-    return reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->Invoke(reinterpret_cast<uint64_t>(value26));
+    reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->Invoke(reinterpret_cast<uint64_t>(value26));
 }
 }   // namespace ns_NiPathController_SaveBinary
 

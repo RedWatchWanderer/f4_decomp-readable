@@ -81,8 +81,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorValueOwner {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_ActorValueOwner;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_ActorValueOwner(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ActorValueOwner);
+void init_BSResource_StreamerTraits_MaxKeyValue_ActorValueOwner(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ActorValueOwner);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorValueOwner
 

@@ -1142,7 +1142,7 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSVoiceType_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t ExtraVoiceType_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void ExtraVoiceType_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     uint32_t outputValue1;
     outputValue1 = 0;
@@ -1151,7 +1151,6 @@ uint64_t ExtraVoiceType_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
     const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSVoiceType_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x18) = callResult3;
-    return callResult3;
 }
 }   // namespace ns_ExtraVoiceType_LoadGame
 

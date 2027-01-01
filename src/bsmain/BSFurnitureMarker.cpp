@@ -73,7 +73,7 @@ public:
     virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSFurnitureMarker_LoadBinary(uint64_t self, NiStream* aStream)
+void BSFurnitureMarker_LoadBinary(uint64_t self, NiStream* aStream)
 {
     uint32_t uiunused;
     NiPoint3_LoadBinary();
@@ -84,7 +84,6 @@ uint64_t BSFurnitureMarker_LoadBinary(uint64_t self, NiStream* aStream)
     uiunused = 0;
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cc6750_58*>(value6)->DoRead(reinterpret_cast<uintptr_t>(&uiunused), 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
-    return callResult3;
 }
 }   // namespace ns_BSFurnitureMarker_LoadBinary
 
@@ -112,7 +111,7 @@ public:
     virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSFurnitureMarker_SaveBinary(uint64_t self, NiStream* aStream)
+void BSFurnitureMarker_SaveBinary(uint64_t self, NiStream* aStream)
 {
     uint32_t outputValue1;
     NiPoint3_SaveBinary();
@@ -123,7 +122,6 @@ uint64_t BSFurnitureMarker_SaveBinary(uint64_t self, NiStream* aStream)
     const uint64_t value7 = reinterpret_cast<uint64_t>(aStream->m_pkOstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cc67d0_58*>(value7)->DoWrite(reinterpret_cast<uintptr_t>(&outputValue1), 4);
     *reinterpret_cast<uint64_t*>(value7 + 0x8) = (*reinterpret_cast<const uint64_t*>(value7 + 0x8) + callResult3);
-    return callResult3;
 }
 }   // namespace ns_BSFurnitureMarker_SaveBinary
 

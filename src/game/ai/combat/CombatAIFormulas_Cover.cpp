@@ -546,10 +546,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Cover {
 extern float fHk2BSScaleSC_CombatAIFormulas_Cover;
 extern float fBS2HkScaleSC_CombatAIFormulas_Cover;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Cover()
+void init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Cover()
 {
     fBS2HkScaleSC_CombatAIFormulas_Cover = 1.0f / fHk2BSScaleSC_CombatAIFormulas_Cover;
-    return 1.0f / fHk2BSScaleSC_CombatAIFormulas_Cover;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Cover
 

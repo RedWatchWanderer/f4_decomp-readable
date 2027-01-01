@@ -2933,14 +2933,14 @@ float LoginFunctions_PopulateEULA(float);
 extern char LoginFunctions_LegalDocsA[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-float std_Callable_obj_ApplyX_lambda_c917cf2a(char* self, char* _V0, char* _V1, char* _V2)
+void std_Callable_obj_ApplyX_lambda_c917cf2a(char* self, char* _V0, char* _V1, char* _V2)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>(_V0);
     float result2 = BSTArray_CopyTo_BSLegalDocument(_V2, LoginFunctions_LegalDocsA);
     if (value1 == 0) {
-        return LoginFunctions_PopulateEULA(result2);
+        LoginFunctions_PopulateEULA(result2);
+        return;
     }
-    return result2;
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_c917cf2a
 
@@ -4219,14 +4219,14 @@ float LoginFunctions_PopulateEULA(float);
 extern char LoginFunctions_LegalDocsA[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-float std_Func_impl_Do_call_lambda_c917cf2a(char* self, char* _V0, char* _V1, char* _V2)
+void std_Func_impl_Do_call_lambda_c917cf2a(char* self, char* _V0, char* _V1, char* _V2)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>(_V0);
     float result2 = BSTArray_CopyTo_BSLegalDocument(_V2, LoginFunctions_LegalDocsA);
     if (value1 == 0) {
-        return LoginFunctions_PopulateEULA(result2);
+        LoginFunctions_PopulateEULA(result2);
+        return;
     }
-    return result2;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_c917cf2a
 
@@ -4990,10 +4990,10 @@ BSFixedString* BSFixedString_ctor_char(BSFixedString* a_string, const char* a_te
 void atexit_MainMenu_LoadSaveListFinishedFS();
 int atexit_atonexit(void (*a_function)());
 
-int init_MainMenu_LoadSaveListFinishedFS()
+void init_MainMenu_LoadSaveListFinishedFS()
 {
     BSFixedString_ctor_char(&MainMenu_LoadSaveListFinishedFS, "LoadSaveListFinishedFS");
-    return atexit_atonexit(atexit_MainMenu_LoadSaveListFinishedFS);
+    atexit_atonexit(atexit_MainMenu_LoadSaveListFinishedFS);
 }
 }   // namespace ns_init_MainMenu_LoadSaveListFinishedFS
 
@@ -5137,10 +5137,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_MainMenu {
 extern float fHk2BSScaleSC_MainMenu;
 extern float fBS2HkScaleSC_MainMenu;
 
-float init_bhkConvert_fBS2HkScaleSC_MainMenu()
+void init_bhkConvert_fBS2HkScaleSC_MainMenu()
 {
     fBS2HkScaleSC_MainMenu = 1.0f / fHk2BSScaleSC_MainMenu;
-    return 1.0f / fHk2BSScaleSC_MainMenu;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MainMenu
 
@@ -5185,14 +5184,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_MainMenu_g_pMainMenuNameA_CreateMenu();
 
-uint64_t init_g_MainMenuFactory()
+void init_g_MainMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "MainMenu", (void*)&TMenuFactory_MainMenu_g_pMainMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "MainMenu", (void*)&TMenuFactory_MainMenu_g_pMainMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_MainMenuFactory
 

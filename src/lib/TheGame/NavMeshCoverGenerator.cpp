@@ -143,7 +143,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Nav
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshCoverGenerator() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshCoverGenerator() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -152,7 +152,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMes
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshCoverGenerator);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshCoverGenerator);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshCoverGenerator
 
@@ -160,8 +160,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMes
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NavMeshCoverGenerator(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NavMeshCoverGenerator(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429bf270  bsresource/bsresourcestreamer.h:162
@@ -169,8 +169,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMe
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshCoverGenerator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshCoverGenerator(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshCoverGenerator);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshCoverGenerator(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshCoverGenerator);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshCoverGenerator
 
@@ -179,8 +179,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshCoverGenerator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshCoverGenerator(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshCoverGenerator);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshCoverGenerator(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshCoverGenerator);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshCoverGenerator
 
@@ -189,8 +189,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMes
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshCoverGenerator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshCoverGenerator(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshCoverGenerator);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshCoverGenerator(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshCoverGenerator);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshCoverGenerator
 
@@ -199,8 +199,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshCove
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshCoverGenerator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshCoverGenerator(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshCoverGenerator);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshCoverGenerator(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshCoverGenerator);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshCoverGenerator
 
@@ -209,8 +209,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshC
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshCoverGenerator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshCoverGenerator(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshCoverGenerator);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshCoverGenerator(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshCoverGenerator);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshCoverGenerator
 
@@ -218,8 +218,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshCoverGen
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NavMeshCoverGenerator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NavMeshCoverGenerator(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NavMeshCoverGenerator);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NavMeshCoverGenerator(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NavMeshCoverGenerator);
 }
 
 // @f4 0x1429bf2d0  bscore/bscoremath.h:47
@@ -258,10 +258,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_NavMeshCoverGenerator {
 extern float fHk2BSScaleSC_NavMeshCoverGenerator;
 extern float fBS2HkScaleSC_NavMeshCoverGenerator;
 
-float init_bhkConvert_fBS2HkScaleSC_NavMeshCoverGenerator()
+void init_bhkConvert_fBS2HkScaleSC_NavMeshCoverGenerator()
 {
     fBS2HkScaleSC_NavMeshCoverGenerator = 1.0f / fHk2BSScaleSC_NavMeshCoverGenerator;
-    return 1.0f / fHk2BSScaleSC_NavMeshCoverGenerator;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_NavMeshCoverGenerator
 

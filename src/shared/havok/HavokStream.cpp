@@ -968,12 +968,12 @@ uint64_t hkMemoryRouter_easyFree(uint64_t, uint64_t);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-uint64_t hkDeallocate_char(uint64_t ptr)
+void hkDeallocate_char(uint64_t ptr)
 {
     const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
     const uint64_t a = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(a + 0x58);
-    return hkMemoryRouter_easyFree(value3, ptr);
+    hkMemoryRouter_easyFree(value3, ptr);
 }
 }   // namespace ns_hkDeallocate_char
 
@@ -2984,8 +2984,8 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Havok
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HavokStream(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HavokStream(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429d9430  bsresource/bsresourcestreamer.h:162
@@ -2993,8 +2993,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Havok
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream
 
@@ -3003,8 +3003,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HavokStream;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HavokStream(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HavokStream);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HavokStream(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HavokStream);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HavokStream
 
@@ -3013,8 +3013,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokS
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream
 
@@ -3023,8 +3023,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream
 
@@ -3033,8 +3033,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStr
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream
 
@@ -3042,8 +3042,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream(voi
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream);
 }
 
 // @f4 0x1429d9490  bscore/bscoremath.h:47
@@ -3082,10 +3082,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_HavokStream {
 extern float fHk2BSScaleSC_HavokStream;
 extern float fBS2HkScaleSC_HavokStream;
 
-float init_bhkConvert_fBS2HkScaleSC_HavokStream()
+void init_bhkConvert_fBS2HkScaleSC_HavokStream()
 {
     fBS2HkScaleSC_HavokStream = 1.0f / fHk2BSScaleSC_HavokStream;
-    return 1.0f / fHk2BSScaleSC_HavokStream;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HavokStream
 

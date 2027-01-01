@@ -670,9 +670,9 @@ namespace ns_BShkbUtils_LinkBehaviorReferences {
 void* LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(void* a, void* b, void* c, void* d, bool e);
 
 // src: reasoned; LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8 with null third and fourth arguments and false fifth. Name unknown.
-void* BShkbUtils_LinkBehaviorReferences(void* arRoot, void* arLoadedSubBehaviorA)
+void BShkbUtils_LinkBehaviorReferences(void* arRoot, void* arLoadedSubBehaviorA)
 {
-    return LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(arRoot, arLoadedSubBehaviorA, 0, 0, false);
+    LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(arRoot, arLoadedSubBehaviorA, 0, 0, false);
 }
 }   // namespace ns_BShkbUtils_LinkBehaviorReferences
 

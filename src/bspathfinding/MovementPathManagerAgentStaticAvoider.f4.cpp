@@ -231,7 +231,7 @@ static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key,
 
 // Dynamic initializer for AutoRegisterMovementAgentCreator<MovementPathManagerAgentStaticAvoider>.
 // src: PC_PDB_2019 0x142b3bcb0
-int InitMovementPathManagerAgentStaticAvoiderCreator() {
+void InitMovementPathManagerAgentStaticAvoiderCreator() {
     {
         if ((S4_MovementPathManagerAgentStaticAvoider & 1) == 0) {
             S4_MovementPathManagerAgentStaticAvoider |= 1;
@@ -245,5 +245,5 @@ int InitMovementPathManagerAgentStaticAvoiderCreator() {
         autoRegisterMovementPathManagerAgentStaticAvoider = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_vftable_MovementPathManagerAgentStaticAvoider));
         MovementAgent::RegisterSaveType(18, typeString_MovementPathManagerAgentStaticAvoider);
     }
-    return atexit(atexit_autoRegisterMovementPathManagerAgentStaticAvoider);
+    atexit(atexit_autoRegisterMovementPathManagerAgentStaticAvoider);
 }

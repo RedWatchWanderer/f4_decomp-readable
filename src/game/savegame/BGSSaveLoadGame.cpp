@@ -1233,7 +1233,7 @@ uint64_t Calendar_SetRawDaysPassed(uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_Calendar;
 
-uint64_t BGSSaveLoadGame_RevertAllChanges(BGSSaveLoadGame* self)
+void BGSSaveLoadGame_RevertAllChanges(BGSSaveLoadGame* self)
 {
     self->iGlobalFlags = (self->iGlobalFlags | 2);
     BGSSaveLoadReferencesMap_Clear((reinterpret_cast<uint64_t>(&self->ReferencesMap)));
@@ -1241,9 +1241,8 @@ uint64_t BGSSaveLoadGame_RevertAllChanges(BGSSaveLoadGame* self)
     BGSSaveLoadGame_RevertCurrentChanges(self, 0, 0);
     BGSSaveLoadGame_PerformQueuedInitPackageLocations(self);
     const uint64_t value6 = BSTSingletonSDMBase_pinstanceS_Calendar;
-    const uint64_t callResult5 = Calendar_SetRawDaysPassed(value6);
+    Calendar_SetRawDaysPassed(value6);
     self->iGlobalFlags = (self->iGlobalFlags & 0xfffffffdu);
-    return callResult5;
 }
 
 // @f4 0x140cddf50  game/savegame/BGSSaveLoadGame.cpp:1734
@@ -1350,7 +1349,7 @@ struct TESObjectREFR {
     void* pParentCell;
 };
 
-void* BGSSaveLoadGame_DeleteForm(BGSSaveLoadGame* unused, TESForm* arg)
+void BGSSaveLoadGame_DeleteForm(BGSSaveLoadGame* unused, TESForm* arg)
 {
     TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
 
@@ -1364,10 +1363,11 @@ void* BGSSaveLoadGame_DeleteForm(BGSSaveLoadGame* unused, TESForm* arg)
             TESObjectCELL_RemoveReference(pref->pParentCell, pref);
 
         uint32_t result;
-        return DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(pref, &result));
+        DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(pref, &result));
+        return;
     }
 
-    return arg->unk00(1);
+    arg->unk00(1);
 }
 }   // namespace ns_BGSSaveLoadGame_DeleteForm
 
@@ -6174,7 +6174,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadGame() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadGame() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -6183,7 +6183,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSav
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadGame);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadGame);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadGame
 
@@ -6318,10 +6318,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadGame {
 extern float fHk2BSScaleSC_BGSSaveLoadGame;
 extern float fBS2HkScaleSC_BGSSaveLoadGame;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadGame()
+void init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadGame()
 {
     fBS2HkScaleSC_BGSSaveLoadGame = 1.0f / fHk2BSScaleSC_BGSSaveLoadGame;
-    return 1.0f / fHk2BSScaleSC_BGSSaveLoadGame;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadGame
 

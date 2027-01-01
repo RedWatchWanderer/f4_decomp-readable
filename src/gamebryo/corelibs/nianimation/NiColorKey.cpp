@@ -199,13 +199,12 @@ extern int NiColorKey_ms_kDefault_g;
 extern int NiColorKey_ms_kDefault_b;
 extern int NiColorKey_ms_kDefault_a;
 
-int init_NiColorKey_ms_kDefault()
+void init_NiColorKey_ms_kDefault()
 {
     NiColorKey_ms_kDefault = NiColorA_BLACK;
     NiColorKey_ms_kDefault_g = NiColorA_BLACK_g;
     NiColorKey_ms_kDefault_b = NiColorA_BLACK_b;
     NiColorKey_ms_kDefault_a = NiColorA_BLACK_a;
-    return NiColorA_BLACK_a;
 }
 
 // @f4 0x142af1270  gamebryo/corelibs/nianimation/NiColorKey.cpp:22

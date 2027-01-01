@@ -1458,14 +1458,14 @@ struct AllocationContextScope
     void Leave() { etMemContextS = previous; }
 };
 
-int init_bAttemptMovementTransitionAnimationsS()
+void init_bAttemptMovementTransitionAnimationsS()
 {
     AllocationContextScope context;
     context.Enter(0x63);
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&bAttemptMovementTransitionAnimationsS);
     context.Leave();
-    return atexit_atonexit(atexit_bAttemptMovementTransitionAnimationsS);
+    atexit_atonexit(atexit_bAttemptMovementTransitionAnimationsS);
 }
 }   // namespace ns_init_bAttemptMovementTransitionAnimationsS
 
@@ -1515,7 +1515,7 @@ __int64 atexit_atonexit(__int64);          // register an atexit callback
 void atexit_bTweenToFullRotationSpeedS();                    // atexit destructor for the setting
 
 
-__int64 init_bTweenToFullRotationSpeedS()
+void init_bTweenToFullRotationSpeedS()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 99;
@@ -1527,7 +1527,7 @@ __int64 init_bTweenToFullRotationSpeedS()
 
     etMemContextS = savedGuard;
 
-    return atexit_atonexit((__int64)atexit_bTweenToFullRotationSpeedS);
+    atexit_atonexit((__int64)atexit_bTweenToFullRotationSpeedS);
 }
 }   // namespace ns_init_bTweenToFullRotationSpeedS
 

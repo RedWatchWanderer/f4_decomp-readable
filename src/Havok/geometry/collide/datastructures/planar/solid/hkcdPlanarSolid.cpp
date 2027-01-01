@@ -699,7 +699,7 @@ struct hkcdPlanarSolid
     NodeStorage* m_nodes_m_pntr; // +0x18
     uint8_t pad20[0x8];
     unsigned int m_rootNodeId; // +0x28
-    void* clear();
+    void clear();
 };
 
 struct NodeStorage
@@ -711,13 +711,12 @@ struct NodeStorage
 };
 
 
-void* hkcdPlanarSolid::clear()
+void hkcdPlanarSolid::clear()
 {
     NodeStorage* value = m_nodes_m_pntr;
     m_nodes_m_pntr->m_storage_m_size = 0;
     value->m_firstFreeNodeId = 0xffffffff;
     m_rootNodeId = 0xffffffff;
-    return value;
 }
 }   // namespace ns_hkcdPlanarSolid_clear
 

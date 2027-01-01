@@ -1620,7 +1620,7 @@ static inline void InitializeControl(FacialControl& control, const char* name, b
 }
 
 // src: facial animation channel names and the registered array cleanup.
-int init_BSFaceGenMorphData_Morphs()
+void init_BSFaceGenMorphData_Morphs()
 {
     InitializeControl(BSFaceGenMorphData_Morphs[0], "BrowSqueeze", true);
     InitializeControl(BSFaceGenMorphData_Morphs[1], "JawFwd", false);
@@ -1676,7 +1676,7 @@ int init_BSFaceGenMorphData_Morphs()
     InitializeControl(BSFaceGenMorphData_Morphs[51], "LookDown", false);
     InitializeControl(BSFaceGenMorphData_Morphs[52], "LookLeft", false);
     InitializeControl(BSFaceGenMorphData_Morphs[53], "LookRight", false);
-    return atexit_atonexit(atexit_BSFaceGenMorphData_Morphs);
+    atexit_atonexit(atexit_BSFaceGenMorphData_Morphs);
 }
 }   // namespace ns_init_BSFaceGenMorphData_Morphs
 

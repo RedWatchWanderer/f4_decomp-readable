@@ -1268,10 +1268,10 @@ extern char BSShaderManager_IMap[];
 void* BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(void* object, void** value);
 
 // Calls BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap with the address of the global at 0x1438c50c8.
-void* BSShaderManager_AddToMapForInstancing(NiNode* apSceneRoot)
+void BSShaderManager_AddToMapForInstancing(NiNode* apSceneRoot)
 {
     void* addToInstanceMap = BSShaderManager_IMap;
-    return BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(apSceneRoot, &addToInstanceMap);
+    BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(apSceneRoot, &addToInstanceMap);
 }
 }   // namespace ns_BSShaderManager_AddToMapForInstancing
 
@@ -3612,12 +3612,11 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSGeometry_BSTScatterTableHea
 namespace ns_BSEffectShaderProperty_SetExternalEmitColor {
 uint64_t BSShaderProperty_SetFlag(uint64_t, uint32_t, bool);
 
-uint64_t BSEffectShaderProperty_SetExternalEmitColor(BSEffectShaderProperty* self, uint64_t apColor)
+void BSEffectShaderProperty_SetExternalEmitColor(BSEffectShaderProperty* self, uint64_t apColor)
 {
     self->pExternalEmitColor = reinterpret_cast<const NiColor*>(apColor);
-    const uint64_t callResult1 = BSShaderProperty_SetFlag(reinterpret_cast<uint64_t>(self), 0x3e, apColor == 0);
+    BSShaderProperty_SetFlag(reinterpret_cast<uint64_t>(self), 0x3e, apColor == 0);
     self->iLastRenderPassState = 0x7fffffff;
-    return callResult1;
 }
 }   // namespace ns_BSEffectShaderProperty_SetExternalEmitColor
 
@@ -3734,10 +3733,10 @@ void atexit_BSShaderManager_St();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BSShaderManager_St()
+void init_BSShaderManager_St()
 {
     BSShaderManager_State_ctor(&BSShaderManager_St);
-    return atexit_atonexit(atexit_BSShaderManager_St);
+    atexit_atonexit(atexit_BSShaderManager_St);
 }
 }   // namespace ns_init_BSShaderManager_St
 
@@ -3752,13 +3751,12 @@ extern int BSShaderManager_fpInterfaceTint_g;
 extern int BSShaderManager_fpInterfaceTint_b;
 extern int BSShaderManager_fpInterfaceTint_a;
 
-int init_BSShaderManager_fpInterfaceTint()
+void init_BSShaderManager_fpInterfaceTint()
 {
     BSShaderManager_fpInterfaceTint = NiColorA_BLACK;
     BSShaderManager_fpInterfaceTint_g = NiColorA_BLACK_g;
     BSShaderManager_fpInterfaceTint_b = NiColorA_BLACK_b;
     BSShaderManager_fpInterfaceTint_a = NiColorA_BLACK_a;
-    return NiColorA_BLACK_a;
 }
 }   // namespace ns_init_BSShaderManager_fpInterfaceTint
 
@@ -3771,12 +3769,11 @@ extern int BSShaderManager_kBackgroundColor;
 extern int BSShaderManager_kBackgroundColor_g;
 extern int BSShaderManager_kBackgroundColor_b;
 
-int init_BSShaderManager_kBackgroundColor()
+void init_BSShaderManager_kBackgroundColor()
 {
     BSShaderManager_kBackgroundColor = NiColor_BLACK;
     BSShaderManager_kBackgroundColor_g = NiColor_BLACK_g;
     BSShaderManager_kBackgroundColor_b = NiColor_BLACK_b;
-    return NiColor_BLACK_b;
 }
 }   // namespace ns_init_BSShaderManager_kBackgroundColor
 

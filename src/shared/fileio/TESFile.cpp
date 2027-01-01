@@ -7308,11 +7308,12 @@ extern "C" {
     };
 }
 
-void NiBinaryStream_Read(void* self) {
+unsigned __int64 NiBinaryStream_Read(void* self) {
     VTable* vtable = *(VTable**)self;
     uint64_t read = vtable->func_0x28(self);
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)self + 8);
     *field_ptr += read;
+    return read;
 }
 
 // @f4 0x140135ee0  bscore/MemoryManager.h:171
@@ -8470,11 +8471,12 @@ extern "C" {
     };
 }
 
-void NiBinaryStream_Write(void* self) {
+unsigned __int64 NiBinaryStream_Write(void* self) {
     VTable* vtable = *(VTable**)self;
     uint64_t written = vtable->func_0x30(self);
     uint64_t* field_ptr = (uint64_t*)((uint8_t*)self + 8);
     *field_ptr += written;
+    return written;
 }
 }   // namespace ns_NiBinaryStream_Write
 
@@ -8500,8 +8502,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFi
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile
 
@@ -8510,8 +8512,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile
 
@@ -8520,8 +8522,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile 
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile
 
@@ -8530,8 +8532,8 @@ namespace ns_init_TESFile_TransientFormTypeMap {
 extern uint8_t atexit_TESFile_TransientFormTypeMap;
 void* atexit_atonexit(void*);
 
-void* init_TESFile_TransientFormTypeMap(void) {
-    return atexit_atonexit(&atexit_TESFile_TransientFormTypeMap);
+void init_TESFile_TransientFormTypeMap(void) {
+    atexit_atonexit(&atexit_TESFile_TransientFormTypeMap);
 }
 }   // namespace ns_init_TESFile_TransientFormTypeMap
 

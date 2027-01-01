@@ -1260,8 +1260,8 @@ struct BSAutoLockWriteLockPolicy
 };
 
 BSExtraData* GetDismemberedLimbsExtraData(const ExtraDataList* apList);
-bool RemoveDismemberedLimbsExtraData(ExtraDataList* apList);
-bool RemoveBadPositionExtraData(ExtraDataList* apList);
+void RemoveDismemberedLimbsExtraData(ExtraDataList* apList);
+void RemoveBadPositionExtraData(ExtraDataList* apList);
 
 // src: PDB 1.10.155 (the functor that reverts the selected spell of each casting source)
 class RevertSelectedSpellFunctor

@@ -280,7 +280,7 @@ void NiPathInterpolator::CopyMembers(NiPathInterpolator* pkDest, NiCloningProces
 uint64_t NiKeyBasedInterpolator_LoadBinary();
 uint64_t NiStream_ReadLinkID(NiStream*);
 
-uint64_t NiPathInterpolator_LoadBinary(uint64_t self, NiStream* kStream)
+void NiPathInterpolator_LoadBinary(uint64_t self, NiStream* kStream)
 {
     NiKeyBasedInterpolator_LoadBinary();
     kStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x18), 2);
@@ -289,7 +289,7 @@ uint64_t NiPathInterpolator_LoadBinary(uint64_t self, NiStream* kStream)
     kStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x48), 4);
     kStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x4c), 2);
     NiStream_ReadLinkID(kStream);
-    return NiStream_ReadLinkID(kStream);
+    NiStream_ReadLinkID(kStream);
 }
 
 // @f4 0x141c214a0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:849
@@ -483,7 +483,7 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t NiPathInterpolator_SaveBinary(NiPathInterpolator* self, NiStream* kStream)
+void NiPathInterpolator_SaveBinary(NiPathInterpolator* self, NiStream* kStream)
 {
     NiKeyBasedInterpolator_SaveBinary();
     kStream->m_pkOstr->Write(&self->m_uFlags, 2);
@@ -494,7 +494,7 @@ uint64_t NiPathInterpolator_SaveBinary(NiPathInterpolator* self, NiStream* kStre
     NiPosData* value23 = self->m_spPathData.m_pObject;
     reinterpret_cast<DispatchInterface141c21600_ba*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value23));
     NiFloatData* value26 = self->m_spPctData.m_pObject;
-    return reinterpret_cast<DispatchInterface141c21600_d6*>(kStream)->Invoke(reinterpret_cast<uint64_t>(value26));
+    reinterpret_cast<DispatchInterface141c21600_d6*>(kStream)->Invoke(reinterpret_cast<uint64_t>(value26));
 }
 }   // namespace ns_NiPathInterpolator_SaveBinary
 
@@ -1395,7 +1395,7 @@ void NiPathInterpolator::SetConstantVelocityData()
 
 // @f4 0x141c23490  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:974
 void* NiKeyBasedInterpolator_GetChannelTimeRange(void* a, uint16_t b, float* c, float* d);
-void* NiPathInterpolator_GetActiveTimeRangeImpl(void* a, float* arBegin, float* arEnd) { return NiKeyBasedInterpolator_GetChannelTimeRange(a, 1, arBegin, arEnd); }
+void NiPathInterpolator_GetActiveTimeRangeImpl(void* a, float* arBegin, float* arEnd) { NiKeyBasedInterpolator_GetChannelTimeRange(a, 1, arBegin, arEnd); }
 
 // @f4 0x141c234b0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:832
 void NiPathInterpolator_CreateObject();

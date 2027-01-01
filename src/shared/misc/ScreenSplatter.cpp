@@ -353,15 +353,14 @@ extern uint64_t sBloodSplatterAlpha01OPTFilename_uValue_str;
 extern uint64_t sBloodSplatterColor01OPTFilename_uValue_str;
 extern uint64_t sBloodSplatterFlare01Filename_uValue_str;
 
-uint64_t ScreenSplatterTextureManager_Begin(uint64_t self)
+void ScreenSplatterTextureManager_Begin(uint64_t self)
 {
     const uint64_t value1 = sBloodSplatterAlpha01OPTFilename_uValue_str;
     BSTextureDB_Request_char(value1, self + 0x8, 1, 0, 0, 0, 0, 0, 1);
     const uint64_t value3 = sBloodSplatterColor01OPTFilename_uValue_str;
     BSTextureDB_Request_char(value3, self, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
     const uint64_t value5 = sBloodSplatterFlare01Filename_uValue_str;
-    const uint64_t callResult3 = BSTextureDB_Request_char(value5, self + 0x10, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
-    return callResult3;
+    BSTextureDB_Request_char(value5, self + 0x10, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
 }
 
 // @f4 0x1401e65e0  bscore/BSRandom.h:56
@@ -653,8 +652,8 @@ namespace ns_init_ScreenSplatter_spCamera {
 extern uint8_t atexit_ScreenSplatter_spCamera;
 void* atexit_atonexit(void*);
 
-void* init_ScreenSplatter_spCamera(void) {
-    return atexit_atonexit(&atexit_ScreenSplatter_spCamera);
+void init_ScreenSplatter_spCamera(void) {
+    atexit_atonexit(&atexit_ScreenSplatter_spCamera);
 }
 }   // namespace ns_init_ScreenSplatter_spCamera
 
@@ -663,8 +662,8 @@ namespace ns_init_ScreenSplatter_spRoot {
 extern uint8_t atexit_ScreenSplatter_spRoot;
 void* atexit_atonexit(void*);
 
-void* init_ScreenSplatter_spRoot(void) {
-    return atexit_atonexit(&atexit_ScreenSplatter_spRoot);
+void init_ScreenSplatter_spRoot(void) {
+    atexit_atonexit(&atexit_ScreenSplatter_spRoot);
 }
 }   // namespace ns_init_ScreenSplatter_spRoot
 

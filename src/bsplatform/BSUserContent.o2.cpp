@@ -352,46 +352,45 @@ template bool BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::SetAllocSi
 
 // @f4 0x142571520  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSPlatform {
-// src: PC_PDB_2019 0x142571520 (BSPlatform/BSUserContent.cpp)
-// BSTArray<BSPlatform::BSUserContent::ReleaseNote, BSTArrayHeapAllocator>::SetAllocSize(unsigned int)
-
+// the game's functor, with its destructor
+struct IAllocatorFunctor {
+    virtual bool Allocate(uint32_t count, uint32_t itemSize) const = 0;
+    virtual bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) const = 0;
+    virtual void Deallocate() const = 0;
+    virtual ~IAllocatorFunctor() {}
+};
+template <class Allocator> struct Functor : IAllocatorFunctor {
+    Functor(Allocator* allocator) : allocator(allocator) {}
+    bool Allocate(uint32_t count, uint32_t itemSize) const;
+    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) const;
+    void Deallocate() const;
+    Allocator* allocator;
+};
 
 namespace BSPlatform
 {
-	namespace BSUserContent
-	{
-		class ReleaseNote
-		{
-			unsigned char m_storage[88];
-		};
-	}
-}
-
-// BSTArrayBase::SetAllocSize, 0x141b10f40: not declared in the shared header.
-bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& functor,
-				   unsigned int capacity, unsigned int allocSize, unsigned int itemSize);
-
-template <class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+class BSUserContent
 {
 public:
-	bool SetAllocSize(unsigned int aiAllocSize)
-	{
-		BSTArrayAllocatorFunctor<A> functor(this);
-		try
-		{
-			// the BSTArrayBase subobject follows the allocator base
-			return BSTArrayBase_SetAllocSize(reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this) + sizeof(BSTArrayHeapAllocator)),
-								 functor, capacity, aiAllocSize, sizeof(T));
-		}
-		catch (...)
-		{
-			throw;
-		}
-	}
+    class ReleaseNote { unsigned char unk00[0x58]; };
+};
+}
+
+
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    bool SetAllocSize(unsigned int aiAllocSize)
+    {
+        Functor<Allocator> functor(this);
+        return BSTArrayBase::SetAllocSize(reinterpret_cast<const BSTArrayBase::IAllocatorFunctor&>(functor), capacity, aiAllocSize, sizeof(T));
+    }
 };
 
-template bool BSTArray<BSPlatform::BSUserContent::ReleaseNote, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
+// src: PC_PDB_2019 0x142571520
+template bool BSTArray<BSPlatform::BSUserContent::ReleaseNote>::SetAllocSize(unsigned int);
 }   // namespace ns_BSTArray_SetAllocSize_BSPlatform
 
 // @f4 0x1425715c0  bscore/BSTArray.inl:451

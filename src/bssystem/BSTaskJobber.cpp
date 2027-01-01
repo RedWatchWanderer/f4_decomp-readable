@@ -52,13 +52,13 @@ struct Task {
     void* unk00;   // 00
     void* pNext;   // 08
     void* pOwner;   // 10
-    void* TaskYield();
+    void TaskYield();
 };
 
 // src: reasoned; BSTaskJobber_YieldTask on the task owner with the task. Name unknown.
-void* Task::TaskYield()
+void Task::TaskYield()
 {
-    return BSTaskJobber_YieldTask(pOwner, this);
+    BSTaskJobber_YieldTask(pOwner, this);
 }
 }   // namespace ns_BSTaskJobber_Task_TaskYield
 

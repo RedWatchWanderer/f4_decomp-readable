@@ -736,10 +736,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj()
+void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSGameScriptInventoryObj, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj);
 }
 
 // @f4 0x142ad1d60  bsscript/bsscriptconstants.h:42
@@ -765,10 +765,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryObj();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryObj()
+void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryObj()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_BGSGameScriptInventoryObj, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryObj);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryObj);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryObj
 
@@ -781,10 +781,10 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int init_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj()
+void init_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj()
 {
     BSFixedString_ctor_char(&sStateVarNameC_BGSGameScriptInventoryObj, "::State");
-    return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj);
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj);
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj
 
@@ -797,10 +797,10 @@ extern void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScript
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 int atexit_atonexit(void (*cleanup)());
 
-int init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj()
+void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj()
 {
     BSFixedString_ctor_char(&sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj, "");
-    return atexit_atonexit(&atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj);
+    atexit_atonexit(&atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj
 

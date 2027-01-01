@@ -179,7 +179,7 @@ public:
     virtual bool DoRead(uint64_t) = 0;
 };
 
-uint32_t MovementLargeDelta_IdleSelectionData_LoadGame(layout::MovementLargeDelta_IdleSelectionData* self, uint64_t arStream)
+void MovementLargeDelta_IdleSelectionData_LoadGame(layout::MovementLargeDelta_IdleSelectionData* self, uint64_t arStream)
 {
     uint32_t outputValue1;
     reinterpret_cast<DispatchInterface_1b*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
@@ -194,7 +194,6 @@ uint32_t MovementLargeDelta_IdleSelectionData_LoadGame(layout::MovementLargeDelt
     reinterpret_cast<DispatchInterface_59*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value15 = outputValue1;
     self->ToState.eToDirection = value15;
-    return value15;
 }
 
 // @f4 0x1424f3490  bspathfinding/MovementLargeDelta.cpp:299

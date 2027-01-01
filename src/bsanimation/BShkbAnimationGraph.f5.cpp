@@ -20,14 +20,14 @@ void DestroyINISetting_fAnimInterpFarDist_Animation();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fAnimInterpFarDistS()
+void init_fAnimInterpFarDistS()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fAnimInterpFarDistS);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fAnimInterpFarDist_Animation);
+	atexit_atonexit(DestroyINISetting_fAnimInterpFarDist_Animation);
 }
 }   // namespace ns_init_fAnimInterpFarDistS
 
@@ -111,14 +111,14 @@ void DestroyINISetting_fAnimInterpSlop_Animation();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fAnimInterpSlopS()
+void init_fAnimInterpSlopS()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fAnimInterpSlopS);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fAnimInterpSlop_Animation);
+	atexit_atonexit(DestroyINISetting_fAnimInterpSlop_Animation);
 }
 }   // namespace ns_init_fAnimInterpSlopS
 
@@ -141,13 +141,13 @@ void atexit_fBoneLODDistanceScaleS();
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fBoneLODDistanceScaleS()
+void init_fBoneLODDistanceScaleS()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fBoneLODDistanceScaleS);
 	etMemContextS = saved;
-	return atexit_atonexit(atexit_fBoneLODDistanceScaleS);
+	atexit_atonexit(atexit_fBoneLODDistanceScaleS);
 }
 }   // namespace ns_init_fBoneLODDistanceScaleS

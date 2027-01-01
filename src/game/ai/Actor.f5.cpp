@@ -68,14 +68,14 @@ void DestroyINISetting_fFollowerTeleportOffsetFudge_Pathfinding();  // src: symb
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fFollowerTeleportOffsetFudgeSC()
+void init_fFollowerTeleportOffsetFudgeSC()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fFollowerTeleportOffsetFudgeSC);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fFollowerTeleportOffsetFudge_Pathfinding);
+	atexit_atonexit(DestroyINISetting_fFollowerTeleportOffsetFudge_Pathfinding);
 }
 }   // namespace ns_init_fFollowerTeleportOffsetFudgeSC
 
@@ -158,14 +158,14 @@ void DestroyINISetting_fNotVisibleNavmeshMoveDist_Actor();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_NavMeshMovement_fNotVisibleNavmeshMoveDist()
+void init_NavMeshMovement_fNotVisibleNavmeshMoveDist()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&NavMeshMovement_fNotVisibleNavmeshMoveDist);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fNotVisibleNavmeshMoveDist_Actor);
+	atexit_atonexit(DestroyINISetting_fNotVisibleNavmeshMoveDist_Actor);
 }
 }   // namespace ns_init_NavMeshMovement_fNotVisibleNavmeshMoveDist
 

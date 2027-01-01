@@ -1377,7 +1377,7 @@ struct BSTSetBase {
 };
 
 extern int BSScriptInternalEventRelay_lambda_42d55911_operator_call(void* context, Slot* slot);
-int BSTSetBase_ForEach_lambda_42d55911(BSTSetBase* table, void* arFunctor) {
+void BSTSetBase_ForEach_lambda_42d55911(BSTSetBase* table, void* arFunctor) {
     Slot* begin = table->pTable;
     Slot* current = nullptr;
     Slot* end = nullptr;
@@ -1398,7 +1398,6 @@ int BSTSetBase_ForEach_lambda_42d55911(BSTSetBase* table, void* arFunctor) {
             ++current;
         } while (current < end && current->key == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_42d55911
 
@@ -1466,7 +1465,7 @@ struct BSTSetBase {
 };
 
 extern int BSScript_Internal_SaveTargetFunctor_operator_call(void* context, Slot* slot);
-int BSTSetBase_ForEach_Internal(BSTSetBase* table, void* arFunctor) {
+void BSTSetBase_ForEach_Internal(BSTSetBase* table, void* arFunctor) {
     Slot* begin = table->pTable;
     Slot* current = nullptr;
     Slot* end = nullptr;
@@ -1487,7 +1486,6 @@ int BSTSetBase_ForEach_Internal(BSTSetBase* table, void* arFunctor) {
             ++current;
         } while (current < end && current->key == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTSetBase_ForEach_SaveTargetFunctor
 
@@ -2695,7 +2693,7 @@ void BSScriptInternalEventRelay_lambda_3a5d9d4f_operator_call(void* owner, Strin
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -2705,7 +2703,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BSScriptInternalEventRelay_lambda_3a5d9d4f_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_GetErrorMsg
 

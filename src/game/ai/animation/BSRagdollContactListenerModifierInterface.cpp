@@ -5143,10 +5143,10 @@ void atexit_ContactListenerDataA();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_ContactListenerDataA()
+void init_ContactListenerDataA()
 {
     BSTArrayBase_ctor(&ContactListenerDataA_iSize);
-    return atexit_atonexit(atexit_ContactListenerDataA);
+    atexit_atonexit(atexit_ContactListenerDataA);
 }
 }   // namespace ns_init_ContactListenerDataA
 

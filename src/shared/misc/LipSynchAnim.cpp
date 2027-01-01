@@ -5387,9 +5387,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object LipSynchAnimDB_AudioInterface is statically initialised with the LipSynchAnimDB::LipAudioInterface vtable)
 // Registers the exit-time destructor of that LipSynchAnimDB::LipAudioInterface object.
-int RegisterExitDestructor_LipSynchAnimDB_LipAudioInterface()
+void RegisterExitDestructor_LipSynchAnimDB_LipAudioInterface()
 {
-    return atexit_atonexit(atexit_LipSynchAnimDB_AudioInterface);
+    atexit_atonexit(atexit_LipSynchAnimDB_AudioInterface);
 }
 }   // namespace ns_init_LipSynchAnimDB_AudioInterface
 

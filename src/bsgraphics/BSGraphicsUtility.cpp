@@ -845,12 +845,11 @@ void BSGraphics_Utility_ConvertHALFToNiPoint3Stream(int64_t apSrc,int64_t apDest
 // @f4 0x141d279c0  bsgraphics/BSGraphicsUtility.cpp:1015
 uint64_t DirectX_PackedVector_XMConvertFloatToHalfStream(uint64_t, uint32_t, uint64_t, uint32_t, uint64_t);
 
-uint64_t BSGraphics_Utility_ConvertNiPoint3ToHALFStream(uint64_t apSrc, uint64_t apDest, uint64_t auiCount)
+void BSGraphics_Utility_ConvertNiPoint3ToHALFStream(uint64_t apSrc, uint64_t apDest, uint64_t auiCount)
 {
     DirectX_PackedVector_XMConvertFloatToHalfStream(apDest, static_cast<uint32_t>(static_cast<uint64_t>(12) - 0x4), apSrc, 12, static_cast<uint64_t>(static_cast<uint32_t>(auiCount)));
     DirectX_PackedVector_XMConvertFloatToHalfStream(apDest + 0x2, 8, apSrc + 0x4, static_cast<uint32_t>(static_cast<uint64_t>(8) + 0x4), static_cast<uint64_t>(static_cast<uint32_t>(auiCount)));
-    const uint64_t callResult3 = DirectX_PackedVector_XMConvertFloatToHalfStream(apDest + 0x4, 8, apSrc + 0x8, static_cast<uint32_t>(static_cast<uint64_t>(8) + 0x4), static_cast<uint64_t>(static_cast<uint32_t>(auiCount)));
-    return callResult3;
+    DirectX_PackedVector_XMConvertFloatToHalfStream(apDest + 0x4, 8, apSrc + 0x8, static_cast<uint32_t>(static_cast<uint64_t>(8) + 0x4), static_cast<uint64_t>(static_cast<uint32_t>(auiCount)));
 }
 
 // @f4 0x141d27a40  bsgraphics/BSGraphicsUtility.cpp:307
@@ -2162,7 +2161,7 @@ struct BSTAlignedHeapArrayAllocator
 template <>
 struct BSTAlignedHeapArrayAllocator<16>
 {
-    class Allocator;
+    class Allocator : public BSTAlignedHeapArrayAllocatorBase {};
 };
 
 // src: PDB 1.10.155 (bases; the constructor that reserves and constructs, the item access, the appending and the
@@ -2183,7 +2182,7 @@ public:
     }
 
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
 
     unsigned int Add(T aItem)
     {
@@ -2522,29 +2521,6 @@ namespace BSSkin
     };
 
 }
-
-// src: PDB 1.10.155 (the aligned instance: bases, the constructor that reserves and constructs, the item access,
-// the destructor and InitialSetup; the reserve parameter names are ours)
-template <>
-class BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocator> : public BSTAlignedHeapArrayAllocatorBase, public BSTArrayBase
-{
-public:
-    BSTArray(unsigned int aiReserveSize, unsigned int aiInitialSize) { InitialSetup(aiReserveSize, aiInitialSize); }
-    ~BSTArray()
-    {
-        if (QBuffer())
-        {
-            Deallocate();
-            size = 0;
-        }
-    }
-
-    BSSkin::BoundTransform& operator[](unsigned int auiIndex) { return static_cast<BSSkin::BoundTransform*>(QBuffer())[auiIndex]; }
-    const BSSkin::BoundTransform& operator[](unsigned int auiIndex) const { return static_cast<const BSSkin::BoundTransform*>(QBuffer())[auiIndex]; }
-
-private:
-    bool InitialSetup(unsigned int aiReserveSize, unsigned int aiInitialSize);
-};
 
 namespace BSSkin
 {

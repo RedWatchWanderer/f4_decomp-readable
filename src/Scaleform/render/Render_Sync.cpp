@@ -1004,13 +1004,12 @@ bool Scaleform::Render::RenderSync::EndFrame()
 // @f4 0x142326f00  Scaleform/kernel/sf_listalloc.h:144
 uint64_t Scaleform_Render_FenceFrame_dtor(uint64_t);
 
-uint64_t Scaleform_ListAllocBase_Free(uint64_t self, uint64_t element)
+void Scaleform_ListAllocBase_Free(uint64_t self, uint64_t element)
 {
     Scaleform_Render_FenceFrame_dtor(element);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(element) = value2;
     *reinterpret_cast<uint64_t*>(self + 0x18) = element;
-    return value2;
 }
 
 // @f4 0x1423270f0  Scaleform/render/Render_Sync.cpp:34

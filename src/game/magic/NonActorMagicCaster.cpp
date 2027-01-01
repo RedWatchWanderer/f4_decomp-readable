@@ -1007,10 +1007,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_NonActorMagicCaster {
 extern float fHk2BSScaleSC_NonActorMagicCaster;
 extern float fBS2HkScaleSC_NonActorMagicCaster;
 
-float init_bhkConvert_fBS2HkScaleSC_NonActorMagicCaster()
+void init_bhkConvert_fBS2HkScaleSC_NonActorMagicCaster()
 {
     fBS2HkScaleSC_NonActorMagicCaster = 1.0f / fHk2BSScaleSC_NonActorMagicCaster;
-    return 1.0f / fHk2BSScaleSC_NonActorMagicCaster;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_NonActorMagicCaster
 

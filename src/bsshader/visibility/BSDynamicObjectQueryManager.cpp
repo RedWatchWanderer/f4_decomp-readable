@@ -196,7 +196,7 @@ uint64_t BSTObjectArena_Reserve_AddFadeNodeToLightTask(uint64_t);
 
 extern __declspec(thread) uint64_t BSDynamicObjectQueryManager_pJobDataTLS;
 
-uint64_t BSDynamicObjectQueryManager_AddFadeNodeToLight(uint64_t apLight, uint64_t apFadeNode)
+void BSDynamicObjectQueryManager_AddFadeNodeToLight(uint64_t apLight, uint64_t apFadeNode)
 {
     const uint64_t value411 = BSDynamicObjectQueryManager_pJobDataTLS;
     const uint64_t callResult451 = BSTObjectArena_Reserve_AddFadeNodeToLightTask(value411);
@@ -204,7 +204,6 @@ uint64_t BSDynamicObjectQueryManager_AddFadeNodeToLight(uint64_t apLight, uint64
         *reinterpret_cast<uint64_t*>(callResult451) = apLight;
         *reinterpret_cast<uint64_t*>(callResult451 + 0x8) = apFadeNode;
     }
-    return callResult451;
 }
 }   // namespace ns_BSDynamicObjectQueryManager_AddFadeNodeToLight
 
@@ -3134,13 +3133,13 @@ struct GlobalArrayPair
 
 extern GlobalArrayPair BSDynamicObjectQueryManager_Data_DynamicObjectA_pBuffer;
 
-int init_BSDynamicObjectQueryManager_Data()
+void init_BSDynamicObjectQueryManager_Data()
 {
     BSTArrayHeapAllocator_ctor(&BSDynamicObjectQueryManager_Data_DynamicObjectA_pBuffer.first.allocator);
     BSTArrayBase_ctor(&BSDynamicObjectQueryManager_Data_DynamicObjectA_pBuffer.first.base);
     BSTArrayHeapAllocator_ctor(&BSDynamicObjectQueryManager_Data_DynamicObjectA_pBuffer.second.allocator);
     BSTArrayBase_ctor(&BSDynamicObjectQueryManager_Data_DynamicObjectA_pBuffer.second.base);
-    return atexit_atonexit(atexit_BSDynamicObjectQueryManager_Data);
+    atexit_atonexit(atexit_BSDynamicObjectQueryManager_Data);
 }
 }   // namespace ns_init_BSDynamicObjectQueryManager_Data
 
@@ -3153,10 +3152,10 @@ extern void* BSDynamicObjectQueryManager_FinishedEvent;
 void atexit_BSDynamicObjectQueryManager_FinishedEvent();
 int atexit_atonexit(void (*cleanup)());
 
-int init_BSDynamicObjectQueryManager_FinishedEvent()
+void init_BSDynamicObjectQueryManager_FinishedEvent()
 {
     BSDynamicObjectQueryManager_FinishedEvent = CreateEventA(0, 0, 0, 0);
-    return atexit_atonexit(atexit_BSDynamicObjectQueryManager_FinishedEvent);
+    atexit_atonexit(atexit_BSDynamicObjectQueryManager_FinishedEvent);
 }
 }   // namespace ns_init_BSDynamicObjectQueryManager_FinishedEvent
 
@@ -3221,7 +3220,7 @@ struct JobData
 
 extern JobData BSDynamicObjectQueryManager_JobDataA[3];
 
-int init_BSDynamicObjectQueryManager_JobDataA()
+void init_BSDynamicObjectQueryManager_JobDataA()
 {
     JobData* pJob = BSDynamicObjectQueryManager_JobDataA;
     for (int i = 2; i >= 0; --i)
@@ -3229,7 +3228,7 @@ int init_BSDynamicObjectQueryManager_JobDataA()
         pJob->Init();
         ++pJob;
     }
-    return atexit_atonexit(&atexit_BSDynamicObjectQueryManager_JobDataA);
+    atexit_atonexit(&atexit_BSDynamicObjectQueryManager_JobDataA);
 }
 }   // namespace ns_init_BSDynamicObjectQueryManager_JobDataA
 
@@ -3257,10 +3256,10 @@ void atexit_BSDynamicObjectQueryManager_QueriesA();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BSDynamicObjectQueryManager_QueriesA()
+void init_BSDynamicObjectQueryManager_QueriesA()
 {
     BSTArrayBase_ctor(&BSDynamicObjectQueryManager_QueriesA_iSize);
-    return atexit_atonexit(atexit_BSDynamicObjectQueryManager_QueriesA);
+    atexit_atonexit(atexit_BSDynamicObjectQueryManager_QueriesA);
 }
 }   // namespace ns_init_BSDynamicObjectQueryManager_QueriesA
 

@@ -8252,7 +8252,7 @@ struct Table {
     Entry* pTable;
 };
 
-uint32_t BSTScatterTableBase_KillTable_TESAudio_RepeaterData(Table* t, EntryCallback aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_TESAudio_RepeaterData(Table* t, EntryCallback aFunctor, bool abFreeMemory)
 {
     Entry* pentry = t->pTable;
     if (pentry) {
@@ -8288,7 +8288,6 @@ uint32_t BSTScatterTableBase_KillTable_TESAudio_RepeaterData(Table* t, EntryCall
     uint32_t c = t->uiSize;
     t->uiFree = c;
     t->uiLastFree = c;
-    return c;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TESAudio_RepeaterData
 
@@ -8439,7 +8438,7 @@ void BSTScatterTableBase_dtor_PipboyMapData(void*);
 void MemoryManager_UpdateInitState(uint64_t*, int*);
 void MemoryManager_Deallocate(uint64_t*, void*, int);
 
-int BSTScatterTableBase_KillTable_lambda_f0a1b286(RefTable* self, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_lambda_f0a1b286(RefTable* self, void* aFunctor, bool abFreeMemory)
 {
     RefTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
@@ -8482,7 +8481,6 @@ int BSTScatterTableBase_KillTable_lambda_f0a1b286(RefTable* self, void* aFunctor
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_f0a1b286
 

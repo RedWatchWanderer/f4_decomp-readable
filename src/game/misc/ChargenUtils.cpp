@@ -6273,11 +6273,10 @@ void BGSChargenUtils::DoUpdate() {
 // @f4 0x140cb0e20  game/misc/ChargenUtils.cpp:2482
 uint64_t Actor_Reset3D(Actor*, uint32_t, uint32_t, uint8_t, uint32_t);
 
-uint64_t BGSChargenUtils_ForceFullUpdate(layout::BGSChargenUtils* self)
+void BGSChargenUtils_ForceFullUpdate(layout::BGSChargenUtils* self)
 {
     Actor* value1 = self->rTargetActor;
-    const uint64_t callResult1 = Actor_Reset3D(value1, 0, 0, 1, 0);
-    return callResult1;
+    Actor_Reset3D(value1, 0, 0, 1, 0);
 }
 
 // @f4 0x140cb0e80  game/misc/ChargenUtils.cpp:1763
@@ -6735,7 +6734,7 @@ char* BGSCharacterTint_Entries_CopyFrom(char*, char*);
 extern char* pPlayer;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-char* CopyNPCFaceData(char* arCopyTo)
+void CopyNPCFaceData(char* arCopyTo)
 {
     TESNPC_CopyMorphAndHeadDataFromNPC();
     char* value2 = pPlayer;
@@ -6745,11 +6744,12 @@ char* CopyNPCFaceData(char* arCopyTo)
         char* value5 = pPlayer;
         if (value4 != 0) {
             char* value6 = *reinterpret_cast<char**>((value5 + 0xD00));
-            return BGSCharacterTint_Entries_CopyFrom(value6, value4);
+            BGSCharacterTint_Entries_CopyFrom(value6, value4);
+            return;
         }
-        return PlayerCharacter_FreeTintingData(value5, value4);
+        PlayerCharacter_FreeTintingData(value5, value4);
+        return;
     }
-    return result3;
 }
 }   // namespace ns_CopyNPCFaceData
 
@@ -16412,7 +16412,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Cha
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ChargenUtils() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ChargenUtils() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -16421,7 +16421,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Charge
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ChargenUtils);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ChargenUtils);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ChargenUtils
 
@@ -16518,10 +16518,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ChargenUtils {
 extern float fHk2BSScaleSC_ChargenUtils;
 extern float fBS2HkScaleSC_ChargenUtils;
 
-float init_bhkConvert_fBS2HkScaleSC_ChargenUtils()
+void init_bhkConvert_fBS2HkScaleSC_ChargenUtils()
 {
     fBS2HkScaleSC_ChargenUtils = 1.0f / fHk2BSScaleSC_ChargenUtils;
-    return 1.0f / fHk2BSScaleSC_ChargenUtils;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ChargenUtils
 

@@ -191,11 +191,10 @@ bool NiPSysBoundUpdateModifier::RegisterStreamables(NiStream& kStream)
 // @f4 0x141c6b720  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:410
 uint64_t NiPSysModifier_SaveBinary();
 
-uint64_t NiPSysBoundUpdateModifier_SaveBinary(uint64_t self, NiStream* kStream)
+void NiPSysBoundUpdateModifier_SaveBinary(uint64_t self, NiStream* kStream)
 {
     NiPSysModifier_SaveBinary();
-    const uint64_t callResult2 = kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x30), 2);
-    return callResult2;
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x30), 2);
 }
 
 // @f4 0x141c6b770  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:417

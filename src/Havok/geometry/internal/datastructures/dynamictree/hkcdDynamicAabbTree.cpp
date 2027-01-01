@@ -7505,7 +7505,7 @@ struct hkcdRay {
     __m128 m_direction;
 };
 
-uint32_t WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf(WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage* state, hkcdDynamicTree_Tree_NodeContext* leaf, hkcdRay* ray)
+void WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf(WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage* state, hkcdDynamicTree_Tree_NodeContext* leaf, hkcdRay* ray)
 {
     __m128 original = ray->m_direction;
     __m128 broadcast = _mm_shuffle_ps(original, original, 0xff);
@@ -7520,8 +7520,6 @@ uint32_t WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf(Wr
     __m128 unpacked = _mm_unpackhi_ps(current, hitFraction);
     current = _mm_shuffle_ps(current, unpacked, 0xc4);
     ray->m_direction = current;
-
-    return didHit;
 }
 }   // namespace ns_WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf_hkcdDynamicAabbTree
 

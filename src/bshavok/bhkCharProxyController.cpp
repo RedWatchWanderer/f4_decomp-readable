@@ -1793,14 +1793,14 @@ typedef uint64_t (*MemberCallback_5d)(uint64_t, uint64_t);
 uint64_t hknpBSCharacterProxy_clearOverlappingTriggers(uint64_t);
 typedef uint64_t (*MemberCallback_49)(uint64_t);
 
-uint64_t bhkCharProxyController_SetWorldImpl(uint64_t self, uint64_t apNewWorld)
+void bhkCharProxyController_SetWorldImpl(uint64_t self, uint64_t apNewWorld)
 {
     bhkCharacterController_GetShape();
     const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x470);
     const uint64_t callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value261 + 0x200))(self);
     if (callResult391 == apNewWorld) {
-        return callResult391;
+        return;
     } else {
         if (!(callResult391 == 0)) {
             const uint64_t value551 = *reinterpret_cast<const uint64_t*>(self + 0x470);
@@ -1813,8 +1813,8 @@ uint64_t bhkCharProxyController_SetWorldImpl(uint64_t self, uint64_t apNewWorld)
             (*reinterpret_cast<const MemberCallback_5d*>(value841 + 0x170))(self, apNewWorld);
         }
         *reinterpret_cast<uint32_t*>(value291 + 0x18) = 0;
-        const uint64_t callResult1131 = bhkCharacterProxy_SyncCharCollectorBodyId(self + 0x460);
-        return callResult1131;
+        bhkCharacterProxy_SyncCharCollectorBodyId(self + 0x460);
+        return;
     }
 }
 }   // namespace ns_bhkCharProxyController_SetWorldImpl
@@ -5662,10 +5662,10 @@ void atexit_ProxyControllerA();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_ProxyControllerA()
+void init_ProxyControllerA()
 {
     BSTArrayBase_ctor(&ProxyControllerA_iSize);
-    return atexit_atonexit(atexit_ProxyControllerA);
+    atexit_atonexit(atexit_ProxyControllerA);
 }
 }   // namespace ns_init_ProxyControllerA
 

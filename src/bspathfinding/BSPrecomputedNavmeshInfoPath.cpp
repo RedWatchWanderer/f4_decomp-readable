@@ -384,7 +384,7 @@ struct NavmeshInfoIndexMap {
 struct BSPrecomputedNavmeshInfoPathMap {
     NavmeshInfoPathList AllPaths;        // 0x00
     NavmeshInfoIndexMap InfoToIndexMap;  // 0x18
-    bool Read(BSPathingStreamRead& arStream);
+    void Read(BSPathingStreamRead& arStream);
 };
 
 // BSTArrayHeapAllocator::Deallocate  src: PDB 1.10.155
@@ -398,7 +398,7 @@ extern "C" void BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocat
 // BSPathingStream::Trait<BSTHashMap<BSNavmeshInfo const*, unsigned int, BSTDefaultScatterTable>>::Read  src: PDB 1.10.155
 extern "C" bool BSPathingStream_Trait_Read_BSNavmeshInfo(BSPathingStreamRead* apStream, NavmeshInfoIndexMap* apMap);
 
-bool BSPrecomputedNavmeshInfoPathMap::Read(BSPathingStreamRead& arStream)
+void BSPrecomputedNavmeshInfoPathMap::Read(BSPathingStreamRead& arStream)
 {
     {
         unsigned int uiCount;
@@ -419,7 +419,7 @@ bool BSPrecomputedNavmeshInfoPathMap::Read(BSPathingStreamRead& arStream)
         }
     }
 
-    return BSPathingStream_Trait_Read_BSNavmeshInfo(&arStream, &InfoToIndexMap);
+    BSPathingStream_Trait_Read_BSNavmeshInfo(&arStream, &InfoToIndexMap);
 }
 }   // namespace ns_BSPrecomputedNavmeshInfoPathMap_Read
 

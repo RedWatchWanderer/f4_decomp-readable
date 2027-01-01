@@ -957,7 +957,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptArgumentHelpers() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptArgumentHelpers() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -966,7 +966,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGam
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptArgumentHelpers);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptArgumentHelpers);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptArgumentHelpers
 
@@ -1094,10 +1094,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptArgumentHelpers();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptArgumentHelpers()
+void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptArgumentHelpers()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSGameScriptArgumentHelpers, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptArgumentHelpers);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptArgumentHelpers);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptArgumentHelpers
 
@@ -1124,10 +1124,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptArgumentHelpers();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_BGSGameScriptArgumentHelpers()
+void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptArgumentHelpers()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_BGSGameScriptArgumentHelpers, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptArgumentHelpers);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptArgumentHelpers);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptArgumentHelpers
 
@@ -1140,10 +1140,10 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptArgumentHelpers();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int init_BSScript_Constants_sStateVarNameC_BGSGameScriptArgumentHelpers()
+void init_BSScript_Constants_sStateVarNameC_BGSGameScriptArgumentHelpers()
 {
     BSFixedString_ctor_char(&sStateVarNameC_BGSGameScriptArgumentHelpers, "::State");
-    return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptArgumentHelpers);
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptArgumentHelpers);
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptArgumentHelpers
 

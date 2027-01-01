@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/character/TESQuest in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "shared/loaded_cells.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -18209,76 +18210,10 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
 
 // @f4 0x1405ea4d0  shared/fileio/TES.h:728
 namespace ns_TES_ForEachLoadedReference_CheckRefAgainstConditionsFunc {
-struct GridDistantArray;
-struct NiDirectionalLight;
-class CheckRefAgainstConditionsFunc;
-typedef CheckRefAgainstConditionsFunc LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-using BSContainer::ForEachResult;
-class TESObjectCELL;
-class GridCellArray {
-public:
-    ForEachResult GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(const ForEachReferenceFunc<LoadedRefFunc>& func);
-};
-
-
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    ForEachResult TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(const CheckRefAgainstConditionsFunc& func);
-};
-
-namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-
-class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
-public:
-    GridDistantArray* pGridDistantA;
-    GridCellArray* pGridCellA;
-    NiNode* pObjRoot;
-    NiNode* pLODLandRoot;
-    NiNode* pObjLODWaterRoot;
-    NiDirectionalLight* pObjLight;
-    NiFogProperty* pObjFog;
-    int iCurrentGridX;
-    int iCurrentGridY;
-    int iCurrentQueuedX;
-    int iCurrentQueuedY;
-    TESObjectCELL* pInteriorCell;
-
-    TESObjectCELL* GetSkyCell() const;
-    template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
-};
-
-extern TES* tes;
-
 // src: PC_PDB_2019 0x1405ea4d0
-template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
-{
-    ForEachResult result;
-    TESObjectCELL* interior = tes->pInteriorCell;
-    {
-        ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
-        if (interior)
-            goto visitInterior;
-        result = pGridCellA->GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(func);
-    }
-    if (result == BSContainer::Continue) {
-        TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
-            result = sky->TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(arFunc);
-    }
-    goto done;
-
-visitInterior:
-    result = interior->TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(arFunc);
-done:
-    return result;
-}
+class CheckRefAgainstConditionsFunc;
 }   // namespace ns_TES_ForEachLoadedReference_CheckRefAgainstConditionsFunc
+template BSContainer::ForEachResult loaded_cells::TES::ForEachLoadedReference(const ns_TES_ForEachLoadedReference_CheckRefAgainstConditionsFunc::CheckRefAgainstConditionsFunc& arFunc, loaded_cells::TESObjectCELL* apStartCell) const;
 
 // @f4 0x1405ea560  shared/tesforms/world/TESWorldSpace.h:462
 namespace ns_TESWorldSpace_ForEachMobilePersistentRef_CheckRefAgainstConditionsFunc {

@@ -4372,7 +4372,7 @@ struct TextField
 {
     uint8_t pad0[0xe0];
     DocView* pDocument; // +0xe0
-    void* ClearRestrict();
+    void ClearRestrict();
 };
 
 struct DocView
@@ -4383,13 +4383,13 @@ struct DocView
 
 void* Scaleform_GFx_Text_EditorKit_ClearRestrict(void*);
 
-void* TextField::ClearRestrict()
+void TextField::ClearRestrict()
 {
     if (pDocument->pEditorKit != 0)
     {
-        return Scaleform_GFx_Text_EditorKit_ClearRestrict(pDocument->pEditorKit);
+        Scaleform_GFx_Text_EditorKit_ClearRestrict(pDocument->pEditorKit);
+        return;
     }
-    return pDocument;
 }
 }   // namespace ns_Scaleform_GFx_TextField_ClearRestrict
 
@@ -10746,16 +10746,16 @@ struct DocView {
 struct TextField {
     uint8_t unk00[0xe0];
     DocView* pDocument;
-    void* SetBackgroundColor(unsigned long value);
+    void SetBackgroundColor(unsigned long value);
 };
 
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(TextField* outer);
 void* Scaleform_Render_TreeText_NotifyLayoutChanged(void* value);
 
-void* TextField::SetBackgroundColor(unsigned long rgb)
+void TextField::SetBackgroundColor(unsigned long rgb)
 {
     pDocument->flags = rgb;
-    return Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode(this));
+    Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode(this));
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetBackgroundColor_ulong
 
@@ -10781,12 +10781,12 @@ struct DocView {
 struct TextField {
     uint8_t unk00_pad[0xe0];
     DocView* pDocument;
-    void* SetBorder(bool enable);
+    void SetBorder(bool enable);
 };
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(LocalOuter*);
 void* Scaleform_Render_TreeText_NotifyLayoutChanged(void* value);
 
-void* TextField::SetBorder(bool enable)
+void TextField::SetBorder(bool enable)
 {
     DocView* state = this->pDocument;
     Flags flags = state->flags;
@@ -10795,7 +10795,7 @@ void* TextField::SetBorder(bool enable)
     void* first = Scaleform_GFx_DisplayObjectBase_GetRenderNode((LocalOuter*)this);
     Scaleform_Render_TreeText_NotifyLayoutChanged(first);
     void* second = Scaleform_GFx_DisplayObjectBase_GetRenderNode((LocalOuter*)this);
-    return Scaleform_Render_TreeText_NotifyLayoutChanged(second);
+    Scaleform_Render_TreeText_NotifyLayoutChanged(second);
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetBorder
 

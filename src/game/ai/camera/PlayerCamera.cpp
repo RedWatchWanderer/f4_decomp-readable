@@ -896,20 +896,22 @@ uint32_t TESCamera_SetState(char*, TESCameraState*);
 uint32_t BSTArray_Add_PlayerCamera(char*, TESCameraState*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-uint32_t PlayerCamera_StartTempForced3rdPerson(layout::PlayerCamera* self)
+void PlayerCamera_StartTempForced3rdPerson(layout::PlayerCamera* self)
 {
     TESCameraState* value1 = self->spCurrentState.pPtr;
     TESCameraState* value2 = self->CameraStatesA[8].pPtr;
     if (value1 != 0) {
         TESCameraState* value3 = self->CameraStatesA[6].pPtr;
         if (value1 == value3) {
-            return BSTArray_Add_PlayerCamera((reinterpret_cast<char*>(&self->TempReturnStatesA)), value2);
+            BSTArray_Add_PlayerCamera((reinterpret_cast<char*>(&self->TempReturnStatesA)), value2);
+            return;
         }
         BSTArray_Add_PlayerCamera_2((reinterpret_cast<char*>(&self->TempReturnStatesA)), (reinterpret_cast<char*>(&self->spCurrentState)));
-        return TESCamera_SetState(reinterpret_cast<char*>(self), value2);
+        TESCamera_SetState(reinterpret_cast<char*>(self), value2);
+        return;
     }
     BSTArray_Add_PlayerCamera_2((reinterpret_cast<char*>(&self->TempReturnStatesA)), (reinterpret_cast<char*>(&self->spCurrentState)));
-    return TESCamera_SetState(reinterpret_cast<char*>(self), value2);
+    TESCamera_SetState(reinterpret_cast<char*>(self), value2);
 }
 }   // namespace ns_PlayerCamera_StartTempForced3rdPerson
 
@@ -926,18 +928,17 @@ struct PlayerCamera
     char pad[0x28];
     TESCameraState* spCurrentState;
 
-    void* PlayerCamera_StopTempForced3rdPerson();
+    void PlayerCamera_StopTempForced3rdPerson();
 };
 
 void* PlayerCamera_PopState(PlayerCamera* self);
 void* TESCamera_SetState(PlayerCamera* self, void* arg);
 
-void* PlayerCamera::PlayerCamera_StopTempForced3rdPerson()
+void PlayerCamera::PlayerCamera_StopTempForced3rdPerson()
 {
     void* r = PlayerCamera_PopState(this);
     if (spCurrentState && spCurrentState->uiID == 8)
-        return TESCamera_SetState(this, r);
-    return r;
+        { TESCamera_SetState(this, r); return; }
 }
 }   // namespace ns_PlayerCamera_StopTempForced3rdPerson
 
@@ -1718,11 +1719,11 @@ extern uint8_t bDisableAutoVanityMode_G_uValue_str;
 extern unsigned char bForceAutoVanityMode_G[];
 extern uint8_t bForceAutoVanityMode_G_uValue_str;
 
-uint64_t PlayerCamera_ForceAutoVanityMode(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void PlayerCamera_ForceAutoVanityMode(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint8_t value1 = bDisableAutoVanityMode_G_uValue_str;
     bForceAutoVanityMode_G_uValue_str = static_cast<uint8_t>(value1 == 0);
-    return SettingHandlerMap_SettingUpdated(reinterpret_cast<uintptr_t>(bForceAutoVanityMode_G), arg2, arg3, arg4);
+    SettingHandlerMap_SettingUpdated(reinterpret_cast<uintptr_t>(bForceAutoVanityMode_G), arg2, arg3, arg4);
 }
 }   // namespace ns_PlayerCamera_ForceAutoVanityMode
 
@@ -2121,19 +2122,21 @@ uint32_t VATSCameraState_SetCameraTranslation(char*, char*, char*);
 uint32_t DialogueCameraState_SetCameraTranslation(char*, char*, char*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-uint32_t PlayerCamera_SetSpecialCameraPosition(char* self, char* arNewPosition)
+void PlayerCamera_SetSpecialCameraPosition(char* self, char* arNewPosition)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x28));
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>((self + 0x140));
         if (value1 == value2) {
-            return DialogueCameraState_SetCameraTranslation(value2, arNewPosition, value1);
+            DialogueCameraState_SetCameraTranslation(value2, arNewPosition, value1);
+            return;
         }
         char* value3 = *reinterpret_cast<char**>((self + 0xF0));
-        return VATSCameraState_SetCameraTranslation(value3, arNewPosition, value1);
+        VATSCameraState_SetCameraTranslation(value3, arNewPosition, value1);
+        return;
     }
     char* value4 = *reinterpret_cast<char**>((self + 0xF0));
-    return VATSCameraState_SetCameraTranslation(value4, arNewPosition, value1);
+    VATSCameraState_SetCameraTranslation(value4, arNewPosition, value1);
 }
 }   // namespace ns_PlayerCamera_SetSpecialCameraPosition
 
@@ -2142,19 +2145,21 @@ uint32_t VATSCameraState_SetCameraRotation(char*, char*);
 uint32_t DialogueCameraState_SetCameraRotation(char*, char*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-uint32_t PlayerCamera_SetSpecialCameraRotation(char* self)
+void PlayerCamera_SetSpecialCameraRotation(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x28));
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>((self + 0x140));
         if (value1 == value2) {
-            return DialogueCameraState_SetCameraRotation(value2, value1);
+            DialogueCameraState_SetCameraRotation(value2, value1);
+            return;
         }
         char* value3 = *reinterpret_cast<char**>((self + 0xF0));
-        return VATSCameraState_SetCameraRotation(value3, value1);
+        VATSCameraState_SetCameraRotation(value3, value1);
+        return;
     }
     char* value4 = *reinterpret_cast<char**>((self + 0xF0));
-    return VATSCameraState_SetCameraRotation(value4, value1);
+    VATSCameraState_SetCameraRotation(value4, value1);
 }
 
 // @f4 0x14124ac10  game/ai/camera/PlayerCamera.cpp:664
@@ -6434,10 +6439,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_PlayerCamera {
 extern float fHk2BSScaleSC_PlayerCamera;
 extern float fBS2HkScaleSC_PlayerCamera;
 
-float init_bhkConvert_fBS2HkScaleSC_PlayerCamera()
+void init_bhkConvert_fBS2HkScaleSC_PlayerCamera()
 {
     fBS2HkScaleSC_PlayerCamera = 1.0f / fHk2BSScaleSC_PlayerCamera;
-    return 1.0f / fHk2BSScaleSC_PlayerCamera;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PlayerCamera
 

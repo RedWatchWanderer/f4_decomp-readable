@@ -1425,11 +1425,10 @@ struct Object2
 
 extern unsigned char serverDebugDisplayHandler_cmds[];
 
-void* hkServerDebugDisplayHandler_getConsumableCommands(hkServerDebugDisplayHandler* apArg1, Object* commands, Object2* numCommands)
+void hkServerDebugDisplayHandler_getConsumableCommands(hkServerDebugDisplayHandler* apArg1, Object* commands, Object2* numCommands)
 {
     commands->m0 = serverDebugDisplayHandler_cmds;
     numCommands->m0 = 3;
-    return serverDebugDisplayHandler_cmds;
 }
 }   // namespace ns_hkServerDebugDisplayHandler_getConsumableCommands
 

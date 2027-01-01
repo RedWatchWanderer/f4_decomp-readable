@@ -2255,7 +2255,7 @@ void NiStream::SetSelectiveUpdateFlagsTTTFRecursive(NiAVObject* pkAVObject)
 
 // @f4 0x141bbb960  gamebryo/corelibs/nimain/NiStream.cpp:1517
 
-uint32_t NiStream_LoadRTTIString(layout::NiStream* self, uint64_t pcString)
+void NiStream_LoadRTTIString(layout::NiStream* self, uint64_t pcString)
 {
     uint32_t uiLength;
     self->m_pkIstr->Read(&uiLength, 4);
@@ -2263,7 +2263,6 @@ uint32_t NiStream_LoadRTTIString(layout::NiStream* self, uint64_t pcString)
     self->m_pkIstr->Read(reinterpret_cast<void*>(pcString), value6);
     const uint32_t value10 = uiLength;
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value10) + pcString) = 0;
-    return value10;
 }
 
 // @f4 0x141bbc240  gamebryo/corelibs/nimain/NiStream.cpp:707

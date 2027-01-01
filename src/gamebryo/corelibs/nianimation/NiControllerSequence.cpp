@@ -1072,13 +1072,13 @@ public:
     virtual uint64_t RegisterFixedString(uint64_t) = 0;
 };
 
-uint64_t NiControllerSequence_IDTag_RegisterStreamables(uint64_t self, uint64_t kStream)
+void NiControllerSequence_IDTag_RegisterStreamables(uint64_t self, uint64_t kStream)
 {
     reinterpret_cast<NiStream*>(kStream)->RegisterFixedString(self);
     reinterpret_cast<DispatchInterface_26*>(kStream)->RegisterFixedString(self + 0x8);
     reinterpret_cast<DispatchInterface_33*>(kStream)->RegisterFixedString(self + 0x10);
     reinterpret_cast<DispatchInterface_40*>(kStream)->RegisterFixedString(self + 0x18);
-    return reinterpret_cast<DispatchInterface_57*>(kStream)->RegisterFixedString(self + 0x20);
+    reinterpret_cast<DispatchInterface_57*>(kStream)->RegisterFixedString(self + 0x20);
 }
 }   // namespace ns_NiControllerSequence_IDTag_RegisterStreamables
 
@@ -1110,13 +1110,13 @@ void IDTag::SaveBinary(void* kStream)
 // @f4 0x141c14910  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2320
 uint64_t NiStream_LoadFixedString(uint64_t, uint64_t);
 
-uint64_t NiControllerSequence_IDTag_LoadBinary(uint64_t self, uint64_t kStream, void*&)
+void NiControllerSequence_IDTag_LoadBinary(uint64_t self, uint64_t kStream, void*&)
 {
     NiStream_LoadFixedString(kStream, self);
     NiStream_LoadFixedString(kStream, self + 0x8);
     NiStream_LoadFixedString(kStream, self + 0x10);
     NiStream_LoadFixedString(kStream, self + 0x18);
-    return NiStream_LoadFixedString(kStream, self + 0x20);
+    NiStream_LoadFixedString(kStream, self + 0x20);
 }
 
 // @f4 0x141c14970  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2335
@@ -2712,7 +2712,7 @@ public:
     virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiControllerSequence_InterpArrayItem_SaveBinary(uint64_t self, uint64_t kStream)
+void NiControllerSequence_InterpArrayItem_SaveBinary(uint64_t self, uint64_t kStream)
 {
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     reinterpret_cast<NiStream*>(kStream)->SaveLinkID(value2);
@@ -2721,7 +2721,6 @@ uint64_t NiControllerSequence_InterpArrayItem_SaveBinary(uint64_t self, uint64_t
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
     const uint64_t callResult3 = reinterpret_cast<NiBinaryStream*>(value7)->DoWrite(self + 0x19, 1);
     *reinterpret_cast<uint64_t*>(value7 + 0x8) = (*reinterpret_cast<const uint64_t*>(value7 + 0x8) + callResult3);
-    return callResult3;
 }
 }   // namespace ns_NiControllerSequence_InterpArrayItem_SaveBinary
 
@@ -4426,7 +4425,7 @@ public:
 
 extern uint8_t NiBlendInterpolator_INVALID_INDEX;
 
-uint32_t NiControllerSequence_InterpArrayItem_ClearValues(uint64_t self)
+void NiControllerSequence_InterpArrayItem_ClearValues(uint64_t self)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value131 == 0)) {
@@ -4450,7 +4449,6 @@ uint32_t NiControllerSequence_InterpArrayItem_ClearValues(uint64_t self)
     const uint8_t value771 = NiBlendInterpolator_INVALID_INDEX;
     *reinterpret_cast<uint8_t*>(self + 0x19) = 0xff;
     *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(value771));
-    return static_cast<uint32_t>(value771);
 }
 }   // namespace ns_NiControllerSequence_InterpArrayItem_ClearValues
 

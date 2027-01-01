@@ -232,13 +232,13 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(v
 struct BSTaskThread {
     char unk00[0x88];
     void* TaskEvent;  // 88
-    unsigned long WaitTask(unsigned int milliseconds) const;
+    void WaitTask(unsigned int milliseconds) const;
 };
 
 // src: Windows import (WaitForSingleObjectEx); waits on the thread handle, not alertable. Name unknown.
-unsigned long BSTaskThread::WaitTask(unsigned int aTimeoutMS) const
+void BSTaskThread::WaitTask(unsigned int aTimeoutMS) const
 {
-    return WaitForSingleObjectEx(TaskEvent, aTimeoutMS, 0);
+    WaitForSingleObjectEx(TaskEvent, aTimeoutMS, 0);
 }
 }   // namespace ns_BSTaskThread_WaitTask
 
@@ -4841,12 +4841,12 @@ struct PointerArray {
     uint32_t growth;
     uint32_t count;
 
-    int BSTArray_MoveItems_BSTaskManagerWaitAction(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount);
+    void BSTArray_MoveItems_BSTaskManagerWaitAction(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount);
 };
 
-int PointerArray::BSTArray_MoveItems_BSTaskManagerWaitAction(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
+void PointerArray::BSTArray_MoveItems_BSTaskManagerWaitAction(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    return BSTArrayBase_MoveItems(&count, entries, aiDestIndex, aiSrcIndex, aiCount, sizeof(*entries));
+    BSTArrayBase_MoveItems(&count, entries, aiDestIndex, aiSrcIndex, aiCount, sizeof(*entries));
 }
 
 // @f4 0x141ca6970  bscore/bstlocklessqueue.h:289

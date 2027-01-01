@@ -3156,7 +3156,7 @@ void BGSBodyPartData_ForEachPart_lambda_057807cb(BGSBodyPartData* owner, CountSt
 
 // @f4 0x140663110  shared/tesforms/character/BGSBodyPartData.h:75
 namespace ns_BGSBodyPartData_ForEachPart_lambda_ccbd8470 {
-unsigned char BGSBodyPartData_ForEachPart_lambda_ccbd8470(__int64 obj, __int64 arFunctor)
+void BGSBodyPartData_ForEachPart_lambda_ccbd8470(__int64 obj, __int64 arFunctor)
 {
     unsigned char result;
     unsigned int index;
@@ -3186,7 +3186,6 @@ unsigned char BGSBodyPartData_ForEachPart_lambda_ccbd8470(__int64 obj, __int64 a
         cursor += 8;
         if (index < 26) goto again;
     }
-    return result;
 }
 }   // namespace ns_BGSBodyPartData_ForEachPart_lambda_ccbd8470
 
@@ -4890,11 +4889,11 @@ void BGSDefaultObject_ctor(DefaultObjectDefinition* definition, const char* key,
 void atexit_ActionLegsCritical();
 int atexit_atonexit(void (*cleanup)());
 
-int init_ActionLegsCritical()
+void init_ActionLegsCritical()
 {
     BGSDefaultObject_ctor(&ActionLegsCritical, "ActionLegsCritical_DO", 6,
                    "Action performed when an actor's legs hit critical condition");
-    return atexit_atonexit(atexit_ActionLegsCritical);
+    atexit_atonexit(atexit_ActionLegsCritical);
 }
 }   // namespace ns_init_ActionLegsCritical
 
@@ -4949,10 +4948,10 @@ void BGSDefaultObject_ctor(StringSetting* setting, const char* key, uint8_t type
 void atexit_AttackInjuredAlt1();
 int atexit_atonexit(void (*cleanup)());
 
-int init_AttackInjuredAlt1()
+void init_AttackInjuredAlt1()
 {
     BGSDefaultObject_ctor(&AttackInjuredAlt1, "AttackInjuredAlt1", 4, "Keyword applied to indicate actor's Alt1 attack condition has been injured");
-    return atexit_atonexit(atexit_AttackInjuredAlt1);
+    atexit_atonexit(atexit_AttackInjuredAlt1);
 }
 }   // namespace ns_init_AttackInjuredAlt1
 
@@ -5361,10 +5360,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatFormulas {
 extern float fHk2BSScaleSC_CombatFormulas;
 extern float fBS2HkScaleSC_CombatFormulas;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatFormulas()
+void init_bhkConvert_fBS2HkScaleSC_CombatFormulas()
 {
     fBS2HkScaleSC_CombatFormulas = 1.0f / fHk2BSScaleSC_CombatFormulas;
-    return 1.0f / fHk2BSScaleSC_CombatFormulas;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatFormulas
 

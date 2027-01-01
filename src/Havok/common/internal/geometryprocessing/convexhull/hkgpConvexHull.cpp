@@ -12109,7 +12109,7 @@ struct hkgpAbstractMeshDefinitions_List
     Object2* m_allocator; // +0x0
     void* m_used; // +0x8
     int m_numUsed; // +0x10
-    unsigned int hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl_Triangle_hkgpConvexHull();
+    void hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl_Triangle_hkgpConvexHull();
 };
 
 struct Object2
@@ -12147,7 +12147,7 @@ struct hkMemoryAllocator
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-unsigned int hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl_Triangle_hkgpConvexHull()
+void hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl_Triangle_hkgpConvexHull()
 {
     if ((&this->m_allocator)[0] != 0)
     {
@@ -12174,11 +12174,10 @@ unsigned int hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_
         } while (this->m_allocator);
         this->m_used = 0;
         this->m_numUsed = 0;
-        return 0;
+        return;
     }
     this->m_used = 0;
     this->m_numUsed = 0;
-    return 0;
 }
 }   // namespace ns_hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl_Triangle_hkgpConvexHull
 
@@ -12196,7 +12195,7 @@ struct hkgpAbstractMeshDefinitions_List
     Object2* m_allocator;
     void* m_used;
     int m_numUsed;
-    int hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl();
+    void hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl();
 };
 
 struct Object2
@@ -12234,7 +12233,7 @@ struct hkMemoryAllocator
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-int hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl()
+void hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl()
 {
     if (this->m_allocator)
     {
@@ -12259,11 +12258,10 @@ int hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hkg
         } while ((&this->m_allocator)[0]);
         (&this->m_used)[0] = 0;
         this->m_numUsed = 0;
-        return 0;
+        return;
     }
     this->m_used = 0;
     this->m_numUsed = 0;
-    return 0;
 }
 }   // namespace ns_hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl
 

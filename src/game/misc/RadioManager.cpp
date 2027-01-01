@@ -233,7 +233,7 @@ void MemoryManager_UpdateInitState(__int64, __int64);
 void BSReadWriteLock_LockForRead(__int64);
 __int64 BSReadWriteLock_UnlockRead(__int64);
 
-__int64 RadioManager_EnumeratePlayerDiscoveredStations(__int64 arStationsA)
+void RadioManager_EnumeratePlayerDiscoveredStations(__int64 arStationsA)
 {
     __int64 value;
     __int64 cursor = *(__int64*)(arStationsA + 0x28);
@@ -259,7 +259,7 @@ __int64 RadioManager_EnumeratePlayerDiscoveredStations(__int64 arStationsA)
     *(int*)(arStationsA + 0x14) = 0;
     BSReadWriteLock_LockForRead((__int64)RadioStateLock);
     BSTSetBase_CopyTo_float((__int64)DiscoveredFreqs, arStationsA);
-    return BSReadWriteLock_UnlockRead((__int64)RadioStateLock);
+    BSReadWriteLock_UnlockRead((__int64)RadioStateLock);
 }
 }   // namespace ns_RadioManager_EnumeratePlayerDiscoveredStations
 
@@ -1117,9 +1117,9 @@ namespace ns_RadioManager_RegisterPipboyFrequencyDetectionSink {
 extern unsigned char PipboyFrequencyDetectionEventSource[];
 void* BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_RegisterSink(void*, void*);
 
-void* RadioManager_RegisterPipboyFrequencyDetectionSink(char* aSink)
+void RadioManager_RegisterPipboyFrequencyDetectionSink(char* aSink)
 {
-    return BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_RegisterSink(PipboyFrequencyDetectionEventSource, aSink);
+    BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_RegisterSink(PipboyFrequencyDetectionEventSource, aSink);
 }
 }   // namespace ns_RadioManager_RegisterPipboyFrequencyDetectionSink
 
@@ -1130,9 +1130,9 @@ namespace ns_RadioManager_UnregisterPipboyFrequencyDetectionSink {
 extern unsigned char PipboyFrequencyDetectionEventSource[];
 void* BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_UnregisterSink(void*, void*);
 
-void* RadioManager_UnregisterPipboyFrequencyDetectionSink(char* aSink)
+void RadioManager_UnregisterPipboyFrequencyDetectionSink(char* aSink)
 {
-    return BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_UnregisterSink(PipboyFrequencyDetectionEventSource, aSink);
+    BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_UnregisterSink(PipboyFrequencyDetectionEventSource, aSink);
 }
 }   // namespace ns_RadioManager_UnregisterPipboyFrequencyDetectionSink
 
@@ -1143,9 +1143,9 @@ namespace ns_RadioManager_RegisterPipboyTransmitterDetectionSink {
 extern unsigned char PipboyTransmitterDetectionEventSource[];
 void* BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_RegisterSink(void*, void*);
 
-void* RadioManager_RegisterPipboyTransmitterDetectionSink(char* apSink)
+void RadioManager_RegisterPipboyTransmitterDetectionSink(char* apSink)
 {
-    return BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_RegisterSink(PipboyTransmitterDetectionEventSource, apSink);
+    BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_RegisterSink(PipboyTransmitterDetectionEventSource, apSink);
 }
 }   // namespace ns_RadioManager_RegisterPipboyTransmitterDetectionSink
 
@@ -1164,9 +1164,9 @@ namespace ns_RadioManager_RegisterPipboyRadioTuningSink {
 extern unsigned char PipboyRadioTuningEventSource[];
 void* BSTEventSource_RadioManager_PipboyRadioTuningEvent_RegisterSink(void*, void*);
 
-void* RadioManager_RegisterPipboyRadioTuningSink(char* aSink)
+void RadioManager_RegisterPipboyRadioTuningSink(char* aSink)
 {
-    return BSTEventSource_RadioManager_PipboyRadioTuningEvent_RegisterSink(PipboyRadioTuningEventSource, aSink);
+    BSTEventSource_RadioManager_PipboyRadioTuningEvent_RegisterSink(PipboyRadioTuningEventSource, aSink);
 }
 }   // namespace ns_RadioManager_RegisterPipboyRadioTuningSink
 
@@ -1177,9 +1177,9 @@ namespace ns_RadioManager_UnregisterPipboyRadioTuningSink {
 extern unsigned char PipboyRadioTuningEventSource[];
 void* BSTEventSource_RadioManager_PipboyRadioTuningEvent_UnregisterSink(void*, void*);
 
-void* RadioManager_UnregisterPipboyRadioTuningSink(char* aSink)
+void RadioManager_UnregisterPipboyRadioTuningSink(char* aSink)
 {
-    return BSTEventSource_RadioManager_PipboyRadioTuningEvent_UnregisterSink(PipboyRadioTuningEventSource, aSink);
+    BSTEventSource_RadioManager_PipboyRadioTuningEvent_UnregisterSink(PipboyRadioTuningEventSource, aSink);
 }
 }   // namespace ns_RadioManager_UnregisterPipboyRadioTuningSink
 
@@ -5908,7 +5908,7 @@ static bool IsEmpty(const VisitEntry* cur, const VisitEntry* end)
     return cur < end && cur->pNext == 0;
 }
 
-int BSTScatterTableBase_ForEachImpl_lambda_5df70e84(VisitArray* list, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_5df70e84(VisitArray* list, void* aFunctor)
 {
     VisitEntry* it = 0;
     VisitEntry* last = 0;
@@ -5935,8 +5935,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_5df70e84(VisitArray* list, void* aFun
             ++it;
         } while (it < last && it->pNext == 0);
     }
-
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5df70e84
 
@@ -6036,7 +6034,7 @@ static bool IsEmpty(const VisitEntry* cur, const VisitEntry* end)
     return cur < end && cur->pNext == 0;
 }
 
-int BSTScatterTableBase_ForEachImpl_lambda_cfe156ac(VisitArray* list, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_cfe156ac(VisitArray* list, void* aFunctor)
 {
     VisitEntry* it = 0;
     VisitEntry* last = 0;
@@ -6063,8 +6061,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_cfe156ac(VisitArray* list, void* aFun
             ++it;
         } while (it < last && it->pNext == 0);
     }
-
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_cfe156ac
 
@@ -6526,7 +6522,7 @@ static bool IsEmpty(const VisitEntry* cur, const VisitEntry* end)
     return cur < end && cur->pNext == 0;
 }
 
-int BSTScatterTableBase_ForEachImpl_lambda_d5b93287(VisitArray* list, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_d5b93287(VisitArray* list, void* aFunctor)
 {
     VisitEntry* it = 0;
     VisitEntry* last = 0;
@@ -6553,8 +6549,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_d5b93287(VisitArray* list, void* aFun
             ++it;
         } while (it < last && it->pNext == 0);
     }
-
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d5b93287
 
@@ -8063,7 +8057,7 @@ extern "C" void BSSoundHandle_Release(void*, unsigned char);
 extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void MemoryManager_Deallocate(void*, void*, int);
 
-int BSTScatterTableBase_KillTable_lambda_90003d2a(__int64 self, __int64 aFunctor, unsigned char abFreeMemory)
+void BSTScatterTableBase_KillTable_lambda_90003d2a(__int64 self, __int64 aFunctor, unsigned char abFreeMemory)
 {
     __m128 lframe;
     __int64 v1007;
@@ -8140,7 +8134,6 @@ int BSTScatterTableBase_KillTable_lambda_90003d2a(__int64 self, __int64 aFunctor
     v1105 = (unsigned int)(*(int*)((char*)(v1010) + 4));
     *(int*)((char*)(v1010) + 8) = (int)(v1105);
     *(int*)((char*)(v1010) + 12) = (int)(v1105);
-    return (int)((int)(v1105));
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_90003d2a
 
@@ -8304,7 +8297,7 @@ void StaticObjectCache_ReceiverData_64_Release(void* global, ReceiverData* objec
 void MemoryManager_UpdateInitState(uint64_t* allocator, int* lockState);
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
-int BSTScatterTableBase_KillTable_lambda_7cda01f4(PoolTable* self, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_lambda_7cda01f4(PoolTable* self, void* aFunctor, bool abFreeMemory)
 {
     PoolEntry* entry = self->pTable;
     if (entry != nullptr)
@@ -8338,7 +8331,6 @@ int BSTScatterTableBase_KillTable_lambda_7cda01f4(PoolTable* self, void* aFuncto
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_7cda01f4
 
@@ -11862,7 +11854,7 @@ struct SceneChannel
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* BSTScatterTableBase_KillTable_lambda_90003d2a(void*, void*, unsigned char);
+void BSTScatterTableBase_KillTable_lambda_90003d2a(void*, void*, unsigned char);
 void* BSTScatterTableBase_dtor_Handles(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);

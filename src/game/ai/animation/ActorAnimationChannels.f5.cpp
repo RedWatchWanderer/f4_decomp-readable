@@ -21,14 +21,14 @@ void atexit_fControllerIronSightMultSC();
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fControllerIronSightMultSC()
+void init_fControllerIronSightMultSC()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fControllerIronSightMultSC);
 	etMemContextS = saved;
-	return atexit_atonexit(atexit_fControllerIronSightMultSC);
+	atexit_atonexit(atexit_fControllerIronSightMultSC);
 }
 }   // namespace ns_init_fControllerIronSightMultSC
 
@@ -72,14 +72,14 @@ void DestroyINISetting_fControllerXOffset_Animation();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fControllerXOffsetSC()
+void init_fControllerXOffsetSC()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fControllerXOffsetSC);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fControllerXOffset_Animation);
+	atexit_atonexit(DestroyINISetting_fControllerXOffset_Animation);
 }
 }   // namespace ns_init_fControllerXOffsetSC
 
@@ -144,14 +144,14 @@ void DestroyINISetting_fControllerYOffset_Animation();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fControllerYOffsetSC()
+void init_fControllerYOffsetSC()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fControllerYOffsetSC);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fControllerYOffset_Animation);
+	atexit_atonexit(DestroyINISetting_fControllerYOffset_Animation);
 }
 }   // namespace ns_init_fControllerYOffsetSC
 
@@ -195,14 +195,14 @@ void DestroyINISetting_fDirectionDeadZone();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fDirectionDeadZoneS()
+void init_fDirectionDeadZoneS()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fDirectionDeadZoneS);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fDirectionDeadZone);
+	atexit_atonexit(DestroyINISetting_fDirectionDeadZone);
 }
 }   // namespace ns_init_fDirectionDeadZoneS
 
@@ -225,14 +225,14 @@ void DestroyINISetting_fDirectionSmoothedAcceleration_Animation();  // src: symb
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fDirectionSmoothedAccelerationSC()
+void init_fDirectionSmoothedAccelerationSC()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fDirectionSmoothedAccelerationSC);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fDirectionSmoothedAcceleration_Animation);
+	atexit_atonexit(DestroyINISetting_fDirectionSmoothedAcceleration_Animation);
 }
 }   // namespace ns_init_fDirectionSmoothedAccelerationSC
 
@@ -337,13 +337,13 @@ void DestroyINISetting_fRotationSpeedDeltaSmoothedMaxSpeed_Animation();  // src:
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fRotationSpeedDeltaSmoothedMaxSpeedSC()
+void init_fRotationSpeedDeltaSmoothedMaxSpeedSC()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fRotationSpeedDeltaSmoothedMaxSpeedSC);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fRotationSpeedDeltaSmoothedMaxSpeed_Animation);
+	atexit_atonexit(DestroyINISetting_fRotationSpeedDeltaSmoothedMaxSpeed_Animation);
 }
 }   // namespace ns_init_fRotationSpeedDeltaSmoothedMaxSpeedSC

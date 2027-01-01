@@ -298,7 +298,7 @@ struct FragmentEventHandler {
     char m28[8];
     char m30[8];
     char m38[8];
-    void* RegisterForAllGameEvents();
+    void RegisterForAllGameEvents();
 };
 
 void TESObjectREFR_Events_RegisterForPackage(void* p) throw();
@@ -310,7 +310,7 @@ void TESObjectREFR_Events_RegisterForScenePhase(void* p) throw();
 void TESObjectREFR_Events_RegisterForTerminalMenuItemRun(void* p) throw();
 void* TESObjectREFR_Events_RegisterForTopicInfo(void* p) throw();
 
-void* FragmentEventHandler::RegisterForAllGameEvents() {
+void FragmentEventHandler::RegisterForAllGameEvents() {
     TESObjectREFR_Events_RegisterForPackage(this ? m8 : 0);
     TESObjectREFR_Events_RegisterForPerkEntryRun(this ? m10 : 0);
     TESObjectREFR_Events_RegisterForQuestStage(this ? m18 : 0);
@@ -318,7 +318,7 @@ void* FragmentEventHandler::RegisterForAllGameEvents() {
     TESObjectREFR_Events_RegisterForSceneAction(this ? m20 : 0);
     TESObjectREFR_Events_RegisterForScenePhase(this ? m30 : 0);
     TESObjectREFR_Events_RegisterForTerminalMenuItemRun(this);
-    return TESObjectREFR_Events_RegisterForTopicInfo(this ? m38 : 0);
+    TESObjectREFR_Events_RegisterForTopicInfo(this ? m38 : 0);
 }
 }   // namespace ns_GameScript_FragmentEventHandler_RegisterForAllGameEvents
 
@@ -9661,7 +9661,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptFragmentEventHandler() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptFragmentEventHandler() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -9670,7 +9670,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGam
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptFragmentEventHandler);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptFragmentEventHandler);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptFragmentEventHandler
 

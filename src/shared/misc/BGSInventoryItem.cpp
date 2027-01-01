@@ -6506,9 +6506,9 @@ struct BGSInventoryItem_Stack
 };
 
 // src: reasoned - removes favorite extra data from the record's data list.
-bool RemoveFavoriteFromRecord(const void*, const void*, const BGSInventoryItem_Stack* arStack)
+void RemoveFavoriteFromRecord(const void*, const void*, const BGSInventoryItem_Stack* arStack)
 {
-    return RemoveFavoriteExtraData(arStack->spExtra);
+    RemoveFavoriteExtraData(arStack->spExtra);
 }
 }   // namespace ns_RemoveFavoriteFunctor_WriteDataImpl
 

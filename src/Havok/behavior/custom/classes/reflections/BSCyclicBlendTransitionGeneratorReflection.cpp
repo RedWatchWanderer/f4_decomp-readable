@@ -55,10 +55,9 @@ class hkClassEnum;
 extern hkClassEnum* hkbBlendCurveUtilsBlendCurveEnum;
 extern void* BSCyclicBlendTransitionGenerator_Members_7_m_enum;
 
-void* init_BSCyclicBlendTransitionGenerator_Members()
+void init_BSCyclicBlendTransitionGenerator_Members()
 {
     BSCyclicBlendTransitionGenerator_Members_7_m_enum = hkbBlendCurveUtilsBlendCurveEnum;
-    return hkbBlendCurveUtilsBlendCurveEnum;
 }
 
 // @f4 0x142b069d0  Havok/behavior/custom/classes/reflections/BSCyclicBlendTransitionGeneratorReflection.cpp:206

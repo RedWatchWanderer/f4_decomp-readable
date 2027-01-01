@@ -218,16 +218,15 @@ uint64_t * QueuedModel_ctor(uint64_t *self,uint64_t aePriority)
 namespace ns_QueuedModel_RequestBaseModel {
 uint64_t TESModelDB_TESQueuedHandles_AddRequest();
 
-uint64_t QueuedModel_RequestBaseModel(uint64_t self)
+void QueuedModel_RequestBaseModel(uint64_t self)
 {
     const uint32_t uioldSize = *reinterpret_cast<const uint32_t*>(self + 0xc0);
-    const uint64_t callResult1 = TESModelDB_TESQueuedHandles_AddRequest();
+    TESModelDB_TESQueuedHandles_AddRequest();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0xc0);
     if (uioldSize >= value3) {
-        return callResult1;
+        return;
     }
     *reinterpret_cast<uint32_t*>(self + 0xd0) = uioldSize;
-    return callResult1;
 }
 }   // namespace ns_QueuedModel_RequestBaseModel
 
@@ -1818,18 +1817,17 @@ struct ModelLoader { char pad00[0x1300]; layout::BackgroundProcessThread* pBackg
 
 uint64_t BSTaskThread_SignalTask(uint64_t);
 
-uint32_t ModelLoader_ResumeBackgroundProcessing(ModelLoader* self)
+void ModelLoader_ResumeBackgroundProcessing(ModelLoader* self)
 {
     layout::BackgroundProcessThread* value1 = self->pBackgroundProcessThread;
     const uint32_t value2 = value1->m_ThreadID;
     const uint32_t callResult1 = static_cast<uint32_t>(GetCurrentThreadId());
     if (value2 == callResult1) {
-        return callResult1;
+        return;
     }
     BSTaskThread_SignalTask(reinterpret_cast<uint64_t>(value1));
     const uint64_t value5 = reinterpret_cast<uint64_t>(value1->PauseEvent.hEvent);
-    const uint32_t callResult3 = static_cast<uint32_t>(SetEvent(reinterpret_cast<void*>(value5)));
-    return callResult3;
+    SetEvent(reinterpret_cast<void*>(value5));
 }
 }   // namespace ns_ModelLoader_ResumeBackgroundProcessing
 
@@ -11331,12 +11329,11 @@ void AttachDistant3DTask_Finish()
 namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BSModelDB {
 uint64_t BSResource_EntryBucketQueue_Process_lambda_73303f84(uint64_t, uint64_t);
 
-uint64_t BSResource_EntryDBBase_FlushReleaseQueue_BSModelDB(uint64_t self)
+void BSResource_EntryDBBase_FlushReleaseQueue_BSModelDB(uint64_t self)
 {
     uint64_t outputValue1;
     outputValue1 = self;
-    const uint64_t callResult1 = BSResource_EntryBucketQueue_Process_lambda_73303f84((self + 0x88600), reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult1;
+    BSResource_EntryBucketQueue_Process_lambda_73303f84((self + 0x88600), reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BSModelDB
 
@@ -16739,8 +16736,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Model
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelLoader;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelLoader(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelLoader);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelLoader(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelLoader);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelLoader
 
@@ -16749,8 +16746,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelLoader;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelLoader(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelLoader);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelLoader(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelLoader);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelLoader
 
@@ -16759,8 +16756,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelL
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelLoader;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelLoader(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelLoader);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelLoader(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelLoader);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelLoader
 
@@ -16769,8 +16766,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryD
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ModelLoader;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ModelLoader(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ModelLoader);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ModelLoader(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ModelLoader);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ModelLoader
 
@@ -16779,8 +16776,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ModelLoader
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ModelLoader;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ModelLoader(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ModelLoader);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ModelLoader(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ModelLoader);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ModelLoader
 
@@ -16789,8 +16786,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryD
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ModelLoader;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ModelLoader(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ModelLoader);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ModelLoader(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ModelLoader);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ModelLoader
 
@@ -16799,8 +16796,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecom
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_ModelLoader;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_ModelLoader(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_ModelLoader);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_ModelLoader(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_ModelLoader);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_ModelLoader
 
@@ -16809,8 +16806,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGe
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_ModelLoader;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_ModelLoader(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_ModelLoader);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_ModelLoader(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_ModelLoader);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_ModelLoader
 
@@ -16819,8 +16816,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGe
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_ModelLoader;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_ModelLoader(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_ModelLoader);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_ModelLoader(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_ModelLoader);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_ModelLoader
 
@@ -16829,8 +16826,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ModelLo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ModelLoader;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ModelLoader(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ModelLoader);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ModelLoader(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ModelLoader);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ModelLoader
 
@@ -16839,8 +16836,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Mode
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ModelLoader;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ModelLoader(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ModelLoader);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ModelLoader(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ModelLoader);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ModelLoader
 

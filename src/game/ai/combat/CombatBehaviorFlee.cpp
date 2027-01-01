@@ -475,7 +475,7 @@ float CombatState_GetUnreachableTargetDistance(uint64_t, uint32_t);
 
 extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
-float CombatBehaviorContextHide_Enter(CombatBehaviorContextHide* self)
+void CombatBehaviorContextHide_Enter(CombatBehaviorContextHide* self)
 {
     const uint64_t value331 = CombatBehaviorController_pCurrentThread;
     const uint64_t value371 = *reinterpret_cast<const uint64_t*>(value331 + 0x158);
@@ -483,7 +483,6 @@ float CombatBehaviorContextHide_Enter(CombatBehaviorContextHide* self)
     const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value441 + 0x48);
     const float callResult541 = CombatState_GetUnreachableTargetDistance(value481, 0);
     self->fUnreachableTargetDistance = callResult541;
-    return callResult541;
 }
 }   // namespace ns_CombatBehaviorContextHide_Enter
 
@@ -5003,7 +5002,7 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char TESObjectREFR_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t CombatBlackboardUtilities_LoadObject_TESObjectREFR(uint64_t apLoadGameBuffer, uint64_t arObject)
+void CombatBlackboardUtilities_LoadObject_TESObjectREFR(uint64_t apLoadGameBuffer, uint64_t arObject)
 {
     uint32_t outputValue1;
     outputValue1 = 0;
@@ -5012,7 +5011,6 @@ uint64_t CombatBlackboardUtilities_LoadObject_TESObjectREFR(uint64_t apLoadGameB
     const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
     const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(arObject) = callResult3;
-    return callResult3;
 }
 }   // namespace ns_CombatBlackboardUtilities_LoadObject_TESObjectREFR
 
@@ -13735,11 +13733,11 @@ uint64_t CombatBehaviorThread_Ascend(uint64_t);
 
 extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
-uint64_t CombatBehaviorForceSuccess_Enter()
+void CombatBehaviorForceSuccess_Enter()
 {
     const uint64_t value321 = CombatBehaviorController_pCurrentThread;
     CombatBehaviorThread_SetFailed(value321, 0);
-    return CombatBehaviorThread_Ascend(value321);
+    CombatBehaviorThread_Ascend(value321);
 }
 }   // namespace ns_CombatBehaviorForceSuccess_Enter
 

@@ -2392,7 +2392,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t CombatPath_LoadGame(layout::CombatPath* self, uint64_t apLoadGameBuffer)
+void CombatPath_LoadGame(layout::CombatPath* self, uint64_t apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject();
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, reinterpret_cast<uint64_t>(&self->hActor));
@@ -2413,16 +2413,16 @@ uint64_t CombatPath_LoadGame(layout::CombatPath* self, uint64_t apLoadGameBuffer
             const uint32_t atomicValue1671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1401)->value));
             if (!(atomicValue1671 != 0)) {
                 const uint64_t value1731 = *reinterpret_cast<const uint64_t*>(value1401);
-                const uint64_t callResult1761 = reinterpret_cast<NiRefObject*>(value1401)->DeleteThis();
-                return callResult1761;
+                reinterpret_cast<NiRefObject*>(value1401)->DeleteThis();
+                return;
             } else {
-                return callResult1351;
+                return;
             }
         } else {
-            return callResult1351;
+            return;
         }
     } else {
-        return callResult1351;
+        return;
     }
 }
 }   // namespace ns_CombatPath_LoadGame
@@ -3950,16 +3950,16 @@ struct CombatPathRequestFlyingAttack
 {
     ReferencePtr spRequest;
     uint32_t hTarget;
-    bool LoadGame(ReferenceSource* source);
+    void LoadGame(ReferenceSource* source);
 };
 
 void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(ReferencePtr* reference);
 bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(ReferenceSource* source, uint32_t* handle);
 
-bool CombatPathRequestFlyingAttack::LoadGame(ReferenceSource* apLoadGameBuffer)
+void CombatPathRequestFlyingAttack::LoadGame(ReferenceSource* apLoadGameBuffer)
 {
     CombatPathRequest_CombatPathingRequestAdapter_LoadGame(&spRequest);
-    return BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hTarget);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hTarget);
 }
 }   // namespace ns_CombatPathRequestFlyingAttack_LoadGame
 
@@ -6285,7 +6285,7 @@ __int64 Actor_IsMovementAnimationDriven(__int64);
 __int64 CombatPath_StopMoving(__int64, float);
 void CombatEventSource_NotifyInternal_CombatPathStateChangeEvent(__int64, __int64);
 
-__int64 CombatAnimatedPath_Update(__int64 self)
+void CombatAnimatedPath_Update(__int64 self)
 {
     struct { __int64 q[12]; } spactor;
     unsigned int v1008;
@@ -6435,7 +6435,6 @@ __int64 CombatAnimatedPath_Update(__int64 self)
         }
     }
     L1411df53a:;
-    return (__int64)(v1016);
 }
 }   // namespace ns_CombatAnimatedPath_Update
 
@@ -9734,7 +9733,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPath() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPath() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -9743,7 +9742,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPath);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPath);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPath
 
@@ -9856,10 +9855,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatPath {
 extern float fHk2BSScaleSC_CombatPath;
 extern float fBS2HkScaleSC_CombatPath;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatPath()
+void init_bhkConvert_fBS2HkScaleSC_CombatPath()
 {
     fBS2HkScaleSC_CombatPath = 1.0f / fHk2BSScaleSC_CombatPath;
-    return 1.0f / fHk2BSScaleSC_CombatPath;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatPath
 
@@ -9905,9 +9903,9 @@ extern void AutoRegisterCombatObject_CombatAnimatedPath_ctor(RuntimeRegistry* re
 extern void atexit_registerCombatAnimatedPath();
 extern int atexit_atonexit(void (*cleanup)());
 
-int init_registerCombatAnimatedPath() {
+void init_registerCombatAnimatedPath() {
     AutoRegisterCombatObject_CombatAnimatedPath_ctor(&registerCombatAnimatedPath);
-    return atexit_atonexit(atexit_registerCombatAnimatedPath);
+    atexit_atonexit(atexit_registerCombatAnimatedPath);
 }
 }   // namespace ns_init_registerCombatAnimatedPath
 

@@ -311,7 +311,7 @@ class ActiveEffect
 public:
     virtual ~ActiveEffect();
     virtual void* AdjustForPerks();
-    virtual void* OnAdd();
+    virtual void OnAdd();
     virtual void* OnRemove();
     virtual void* GetVisualsTarget();
     virtual void* Update();
@@ -661,7 +661,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dua
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualValueModifierEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualValueModifierEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -670,7 +670,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualVa
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualValueModifierEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualValueModifierEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualValueModifierEffect
 
@@ -765,10 +765,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_DualValueModifierEffect {
 extern float fHk2BSScaleSC_DualValueModifierEffect;
 extern float fBS2HkScaleSC_DualValueModifierEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_DualValueModifierEffect()
+void init_bhkConvert_fBS2HkScaleSC_DualValueModifierEffect()
 {
     fBS2HkScaleSC_DualValueModifierEffect = 1.0f / fHk2BSScaleSC_DualValueModifierEffect;
-    return 1.0f / fHk2BSScaleSC_DualValueModifierEffect;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DualValueModifierEffect
 

@@ -1566,14 +1566,13 @@ void BSTScatterTableBase::Grow()
 
 // @f4 0x141b95e10  gamebryo/corelibs/nimain/NiObject.cpp:189
 
-uint64_t DeepCopyStream_SaveHeader(uint64_t self)
+void DeepCopyStream_SaveHeader(uint64_t self)
 {
     uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x32c);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x3a0);
     outputValue1 = value1;
-    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value2)->Write(&outputValue1, 4);
-    return callResult1;
+    reinterpret_cast<NiBinaryStream*>(value2)->Write(&outputValue1, 4);
 }
 
 // @f4 0x141b95e70  bscore/BSTScatterTable.h:370

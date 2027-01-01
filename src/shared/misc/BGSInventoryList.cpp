@@ -1286,167 +1286,6 @@ int BGSInventoryList_lambda_43104165_helper_func_cdecl(Closable221* apAlias)
     return 1;
 }
 
-// @f4 0x1401ad9c0  shared/misc/BGSInventoryList.cpp:48
-namespace ns_BGSInventoryList_lambda_3e19872c_operator_call {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned char MemoryManager_Instance_uiinitFence[];
-extern "C" void BGSMod_Template_Items_CreateInstanceDataForObjectAndExtra(__int64, __int64, int, int);
-extern "C" __int64 ExtraDataList_ctor(__int64);
-extern "C" void ExtraDataList_CreateInstanceData(__int64, __int64, unsigned char);
-extern "C" __int64 TESForm_GetFormComponent_2(__int64, int);
-extern "C" void BGSInventoryList_AddItem_ExtraDataList(__int64, __int64, int, __int64, unsigned short);
-extern "C" void BSTArray_Add_ExtraDataList(__int64, __int64, __int64, int);
-extern "C" __int64 MemoryManager_Allocate(__int64, int, int, int);
-extern "C" void MemoryManager_UpdateInitState(__int64, __int64);
-
-int BGSInventoryList_lambda_3e19872c_operator_call(__int64 self, __int64 apObject)
-{
-    int ret_p2;
-    __int64 v1007;
-    __int64 v1008;
-    __int64 v1009;
-    unsigned int v1010;
-    __int64 formComponent;
-    __int64 v1024;
-    int i;
-    unsigned int v1026;
-    __int64 v1027;
-    __int64 v1028;
-    unsigned int v1042;
-    __int64 v1043;
-    unsigned int v1044;
-    unsigned int v1045;
-    __int64 allocate;
-    __int64 v1059;
-    __int64 v1064;
-    __int64 v1073;
-    __int64 v1074;
-    unsigned int v1075;
-    unsigned int v1076;
-    __int64 v1077;
-    __int64 v1091;
-    unsigned char v1092;
-    __int64 v1093;
-    __int64 v1108;
-    __int64 v1107;
-    __int64 v1109;
-    unsigned int v1110;
-    unsigned int v1125;
-    __int64 v1131;
-    __int64 v1132;
-    __int64 v1133;
-    unsigned int v1147;
-    __int64 v1148;
-    unsigned int v1149;
-    unsigned int v1150;
-    __int64 allocate2;
-    __int64 v1164;
-    __int64 v1169;
-    __int64 v1178;
-    unsigned int v1179;
-    __int64 v1180;
-    __int64 v1181;
-    unsigned int v1182;
-    __int64 v1183;
-    unsigned int v1184;
-    __int64 v1185;
-    unsigned int v1200;
-    unsigned int v1204;
-    unsigned int v1209;
-    v1007 = (__int64)((__int64)(apObject));
-    v1008 = (__int64)((__int64)(self));
-    if ((__int64)(apObject) != (__int64)0) {
-        v1009 = (__int64)(*(__int64*)((char*)(v1007) + 8));
-        v1010 = (unsigned int)((int)1414152783);
-        formComponent = (__int64)TESForm_GetFormComponent_2((__int64)(v1009), (int)((int)(v1010)));
-        if (formComponent != (__int64)0) {
-            if ((int)*(int*)((char*)(formComponent) + 24) != (int)0) {
-                v1024 = (unsigned int)((unsigned int)0);
-                i = ((unsigned int)(v1024));
-                if ((int)*(int*)((char*)(v1007)) <= (int)((unsigned int)(v1024))) goto LCopy;
-                v1026 = (unsigned int)((unsigned int)(v1024) + (unsigned int)1);
-                do {
-                    if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                        v1027 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                        v1028 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                        MemoryManager_UpdateInitState((__int64)(v1028), (__int64)(v1027));
-                    }
-                    v1042 = (unsigned int)((unsigned int)0);
-                    v1043 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                    v1044 = (unsigned int)((unsigned int)0);
-                    v1045 = (unsigned int)(v1042 + (unsigned int)40);
-                    allocate = (__int64)MemoryManager_Allocate((__int64)(v1043), (int)((int)(v1045)), (int)((int)(v1044)), (int)((int)(v1042)));
-                    if (allocate != (__int64)0) {
-                        v1059 = (__int64)(allocate);
-                        v1064 = (__int64)ExtraDataList_ctor((__int64)(v1059));
-                        v1073 = (__int64)(v1064);
-                    } else {
-                        v1073 = (__int64)(v1024);
-                    }
-                    v1074 = (__int64)(*(__int64*)((char*)(v1007) + 8));
-                    v1075 = (unsigned int)((unsigned int)0);
-                    v1076 = (unsigned int)((unsigned int)0);
-                    v1077 = (__int64)(v1073);
-                    BGSMod_Template_Items_CreateInstanceDataForObjectAndExtra((__int64)(v1074), (__int64)(v1077), (int)((int)(v1076)), (int)((int)(v1075)));
-                    v1091 = (__int64)(*(__int64*)((char*)(v1007) + 8));
-                    v1092 = (unsigned char)(v1026);
-                    v1093 = (__int64)(v1073);
-                    ExtraDataList_CreateInstanceData((__int64)(v1093), (__int64)(v1091), (unsigned char)(v1092));
-                    v1107 = (__int64)(*(__int64*)((char*)(v1007) + 8));
-                    v1108 = (__int64)(*(__int64*)((char*)(v1008)));
-                    v1109 = (__int64)(v1073);
-                    v1110 = (unsigned int)(v1026);
-                    BGSInventoryList_AddItem_ExtraDataList((__int64)(v1108), (__int64)(v1107), (int)((int)(v1110)), (__int64)(v1109), (unsigned short)((unsigned short)(v1024)));
-                    i = (i + (unsigned int)1);
-                } while ((int)(i) < (int)*(int*)((char*)(v1007)));
-                v1125 = (unsigned int)(v1026);
-                LocalL:;
-                { ret_p2 = (int)((int)(v1125)); goto exit_p2; }
-                LCopy:;
-                v1125 = (unsigned int)((int)1);
-                goto LocalL;
-            }
-        }
-        v1131 = (__int64)(*(__int64*)((char*)(v1007) + 8));
-        if ((unsigned char)*(unsigned char*)((char*)(v1131) + 26) != (unsigned char)56) {
-            if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                v1132 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                v1133 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                MemoryManager_UpdateInitState((__int64)(v1133), (__int64)(v1132));
-            }
-            v1147 = (unsigned int)((unsigned int)0);
-            v1148 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            v1149 = (unsigned int)((unsigned int)0);
-            v1150 = (int)(v1147 + (unsigned int)40);
-            allocate2 = (__int64)MemoryManager_Allocate((__int64)(v1148), (int)((int)(v1150)), (int)((int)(v1149)), (int)((int)(v1147)));
-            if (allocate2 != (__int64)0) {
-                v1164 = (__int64)(allocate2);
-                v1169 = (__int64)ExtraDataList_ctor((__int64)(v1164));
-                v1178 = (__int64)(v1169);
-            } else {
-                v1178 = (unsigned int)((unsigned int)0);
-            }
-            v1179 = (unsigned int)(*(int*)((char*)(v1007)));
-            v1180 = (__int64)(*(__int64*)((char*)(v1008)));
-            v1181 = (__int64)(*(__int64*)((char*)(v1007) + 8));
-            v1182 = (unsigned int)((int)1);
-            v1183 = (__int64)(v1178);
-            v1184 = (unsigned int)((v1179 < v1182) ? v1182 : v1179);
-            v1185 = (__int64)(v1180 + (__int64)88);
-            BSTArray_Add_ExtraDataList((__int64)(v1185), (__int64)(v1181), (__int64)(v1183), (int)((int)(v1184)));
-            v1200 = (unsigned int)(v1182);
-            { ret_p2 = (int)((int)(v1200)); goto exit_p2; }
-        }
-        v1204 = (unsigned int)((int)1);
-        { ret_p2 = (int)((int)(v1204)); goto exit_p2; }
-    }
-    v1209 = (unsigned int)((int)1);
-    ret_p2 = (int)((int)(v1209));
-    exit_p2:
-    return ret_p2;
-}
-}   // namespace ns_BGSInventoryList_lambda_3e19872c_operator_call
-
 // @f4 0x1401adbc0  shared/misc/BGSInventoryList.cpp:122
 extern "C" bool ExtraDataList_HasQuestObjectAlias(void* self);
 
@@ -5733,7 +5572,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSInventoryList() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSInventoryList() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5742,15 +5581,15 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSInv
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSInventoryList);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSInventoryList);
 }
 
 // @f4 0x1429af110  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSInventoryList(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSInventoryList(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429af120  bsresource/bsresourcestreamer.h:162
@@ -5758,8 +5597,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIn
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryList;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryList(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryList);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryList(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryList);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryList
 
@@ -5768,8 +5607,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSInv
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSInventoryList;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSInventoryList(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSInventoryList);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSInventoryList(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSInventoryList);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSInventoryList
 
@@ -5777,8 +5616,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSInventoryL
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSInventoryList;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSInventoryList(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSInventoryList);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSInventoryList(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSInventoryList);
 }
 
 // @f4 0x1429af150  bsresource/bsresourcestreamer.h:162
@@ -5786,8 +5625,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSInventoryLi
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSInventoryList;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSInventoryList(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSInventoryList);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSInventoryList(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSInventoryList);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSInventoryList
 

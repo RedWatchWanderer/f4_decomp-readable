@@ -277,12 +277,13 @@ void PipboyLogData::DoClearData() {
 uint32_t TESObjectREFR_Events_UnregisterForTrackedStatsEvent(char*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-uint32_t PipboyLogData_DoClearSink(char* self)
+void PipboyLogData_DoClearSink(char* self)
 {
     if (self != 0) {
-        return TESObjectREFR_Events_UnregisterForTrackedStatsEvent((self + 0x98));
+        TESObjectREFR_Events_UnregisterForTrackedStatsEvent((self + 0x98));
+        return;
     }
-    return TESObjectREFR_Events_UnregisterForTrackedStatsEvent(self);
+    TESObjectREFR_Events_UnregisterForTrackedStatsEvent(self);
 }
 
 // @f4 0x140c1de50  game/interface/PipboyLogData.cpp:163
@@ -1067,10 +1068,10 @@ void atexit_PipboyLogData_StatNameKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "text" string and schedules its release.  src: STRING "text"
-int init_PipboyLogData_StatNameKeySC()
+void init_PipboyLogData_StatNameKeySC()
 {
     BSFixedString_ctor_char(&PipboyLogData_StatNameKeySC, "text");
-    return atexit_atonexit(atexit_PipboyLogData_StatNameKeySC);
+    atexit_atonexit(atexit_PipboyLogData_StatNameKeySC);
 }
 
 // @f4 0x142a8fbf0  game/interface/PipboyLogData.cpp:43
@@ -1099,10 +1100,10 @@ void atexit_PipboyLogData_StatTypeNameKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "text" string and schedules its release.  src: STRING "text"
-int init_PipboyLogData_StatTypeNameKeySC()
+void init_PipboyLogData_StatTypeNameKeySC()
 {
     BSFixedString_ctor_char(&PipboyLogData_StatTypeNameKeySC, "text");
-    return atexit_atonexit(atexit_PipboyLogData_StatTypeNameKeySC);
+    atexit_atonexit(atexit_PipboyLogData_StatTypeNameKeySC);
 }
 }   // namespace ns_init_PipboyLogData_StatTypeNameKeySC
 
@@ -1115,10 +1116,10 @@ void atexit_PipboyLogData_StatValueKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "value" string and schedules its release.  src: STRING "value"
-int init_PipboyLogData_StatValueKeySC()
+void init_PipboyLogData_StatValueKeySC()
 {
     BSFixedString_ctor_char(&PipboyLogData_StatValueKeySC, "value");
-    return atexit_atonexit(atexit_PipboyLogData_StatValueKeySC);
+    atexit_atonexit(atexit_PipboyLogData_StatValueKeySC);
 }
 }   // namespace ns_init_PipboyLogData_StatValueKeySC
 

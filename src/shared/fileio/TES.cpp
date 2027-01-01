@@ -1,5 +1,7 @@
 // Functions of shared/fileio/TES in the original source (src: PDB 1.10.155).
 #include <float.h>
+#include "layout/TESWorldSpace.h"
+#include "shared/loaded_cells.h"
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "NiPoint3.h"
@@ -7862,13 +7864,12 @@ namespace ns_LoadingStatusChanged_RaiseLoadingStatusChangedEvent {
 uint64_t LoadingStatusChanged_QEventSource();
 uint64_t BSTEventSource_LoadingStatusChanged_Event_Notify(uint64_t, uint64_t);
 
-uint64_t LoadingStatusChanged_RaiseLoadingStatusChangedEvent(uint64_t abisLoading)
+void LoadingStatusChanged_RaiseLoadingStatusChangedEvent(uint64_t abisLoading)
 {
     uint8_t outputValue1;
     outputValue1 = static_cast<uint8_t>(abisLoading);
     const uint64_t callResult1 = LoadingStatusChanged_QEventSource();
-    const uint64_t callResult2 = BSTEventSource_LoadingStatusChanged_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult2;
+    BSTEventSource_LoadingStatusChanged_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_LoadingStatusChanged_RaiseLoadingStatusChangedEvent
 
@@ -9575,9 +9576,10 @@ struct NiFogProperty;
 class GatherQueuedRefFunctor;
 typedef GatherQueuedRefFunctor LoadedRefFunc;
 
+class TESObjectCELL;
 class TESWorldSpace {
 public:
-    class TESObjectCELL* GetSkyCell();
+    TESObjectCELL* GetSkyCell();
 };
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 using BSContainer::ForEachResult;
@@ -9750,102 +9752,23 @@ BSContainer::ForEachResult TES::ForEachLoadedCell(
 }   // namespace ns_TES_ForEachLoadedCell_lambda_1476e22c
 
 // @f4 0x140103b20  shared/fileio/TES.h:728
-namespace ns_TES_ForEachLoadedReference_GatherQueuedRefFunctor {
-struct GridDistantArray;
-struct NiNode;
-struct NiDirectionalLight;
-struct NiFogProperty;
-class GatherQueuedRefFunctor;
-typedef GatherQueuedRefFunctor LoadedRefFunc;
-
-class TESWorldSpace {
-public:
-    class TESObjectCELL* GetSkyCell();
-};
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-using BSContainer::ForEachResult;
-class TESObjectCELL;
-class GridCellArray {
-public:
-    ForEachResult ForEachAttachedCell(const ForEachReferenceFunc<LoadedRefFunc>& func);
-};
-
-class TESFileArray;
-struct TESForm {
-    virtual ~TESForm();
-    TESFileArray* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-};
-
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
-
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    ForEachResult ForEachReference(const GatherQueuedRefFunctor& func);
-};
-
-namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-class PositionPlayerEvent;
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
-
-class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
-public:
-    GridDistantArray* pGridDistantA;
-    GridCellArray* pGridCellA;
-    NiNode* pObjRoot;
-    NiNode* pLODLandRoot;
-    NiNode* pObjLODWaterRoot;
-    NiDirectionalLight* pObjLight;
-    NiFogProperty* pObjFog;
-    int iCurrentGridX;
-    int iCurrentGridY;
-    int iCurrentQueuedX;
-    int iCurrentQueuedY;
-    TESObjectCELL* pInteriorCell;
-    char pad60[0xd8 - 0x60];
-    TESWorldSpace* pWorldSpace;
-
-    template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
-    template<class F> ForEachResult ForEachLoadedCell(const F& arFunc, TESObjectCELL* apStartCell) const;
-};
-
-extern TES* tes;
-
-// src: PC_PDB_2019 0x140103b20
-template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
+namespace loaded_cells {
+// Defined in this file, so the function below has it inline.
+class TESWorldSpace : public layout::TESWorldSpace
 {
-    ForEachResult result;
-    TESObjectCELL* interior = tes->pInteriorCell;
-    {
-        ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
-        if (interior)
-            goto visitInterior;
-        GridCellArray* pGrid = pGridCellA;
-        result = pGrid->ForEachAttachedCell(func);
-    }
-    if (result == BSContainer::Continue) {
-        TESObjectCELL* sky = pWorldSpace ? pWorldSpace->GetSkyCell() : 0;
-        if (sky && sky->cCellState == 8)
-            result = sky->ForEachReference(arFunc);
-    }
-    goto done;
-
-visitInterior:
-    result = interior->ForEachReference(arFunc);
-done:
-    return result;
+public:
+    TESObjectCELL* GetSkyCell();
+};
+inline TESObjectCELL* TES::GetSkyCell() const
+{
+    return pWorldSpace ? static_cast<TESWorldSpace*>(pWorldSpace)->GetSkyCell() : nullptr;
 }
+}   // namespace loaded_cells
+namespace ns_TES_ForEachLoadedReference_GatherQueuedRefFunctor {
+// src: PC_PDB_2019 0x140103b20
+class GatherQueuedRefFunctor;
 }   // namespace ns_TES_ForEachLoadedReference_GatherQueuedRefFunctor
+template BSContainer::ForEachResult loaded_cells::TES::ForEachLoadedReference(const ns_TES_ForEachLoadedReference_GatherQueuedRefFunctor::GatherQueuedRefFunctor& arFunc, loaded_cells::TESObjectCELL* apStartCell) const;
 
 // @f4 0x140103bc0  shared/fileio/TES.h:833
 namespace ns_TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_CollectReferences {

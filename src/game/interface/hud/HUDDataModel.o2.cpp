@@ -6983,10 +6983,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDDataModel {
 extern float fHk2BSScaleSC_HUDDataModel;
 extern float fBS2HkScaleSC_HUDDataModel;
 
-float init_bhkConvert_fBS2HkScaleSC_HUDDataModel()
+void init_bhkConvert_fBS2HkScaleSC_HUDDataModel()
 {
     fBS2HkScaleSC_HUDDataModel = 1.0f / fHk2BSScaleSC_HUDDataModel;
-    return 1.0f / fHk2BSScaleSC_HUDDataModel;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDDataModel
 

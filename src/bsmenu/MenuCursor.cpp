@@ -229,7 +229,7 @@ struct MenuCursor
 	unsigned int fRightConstraintPct;
 	unsigned int fTopConstraintPct;
 	unsigned int fBottomConstraintPct;
-    Arg4* GetCursorConstraints(Arg1* apArg1, Arg2* apArg2, Arg3* apArg3, Arg4* apArg4);
+    void GetCursorConstraints(Arg1* apArg1, Arg2* apArg2, Arg3* apArg3, Arg4* apArg4);
 };
 
 struct Arg1
@@ -252,20 +252,19 @@ struct Arg4
 	unsigned int u0;
 };
 
-Arg4* MenuCursor::GetCursorConstraints(Arg1* arLeftPct, Arg2* arRightPct, Arg3* arTopPct, Arg4* arBottomPct)
+void MenuCursor::GetCursorConstraints(Arg1* arLeftPct, Arg2* arRightPct, Arg3* arTopPct, Arg4* arBottomPct)
 {
 	arLeftPct->u0 = fLeftConstraintPct;
 	arRightPct->u0 = fRightConstraintPct;
 	arTopPct->u0 = fTopConstraintPct;
 	arBottomPct->u0 = fBottomConstraintPct;
-	return arBottomPct;
 }
 }   // namespace ns_MenuCursor_GetCursorConstraints
 
 // @f4 0x142113d40  bsmenu/MenuCursor.cpp:103
 uint64_t MenuCursor_SetCursorPos(float, uint32_t, uint32_t);
 
-uint64_t MenuCursor_SetCursorConstraints(MenuCursor* self, float afLeftPct, float afRightPct, float afTopPct, float afBottomPct)
+void MenuCursor_SetCursorConstraints(MenuCursor* self, float afLeftPct, float afRightPct, float afTopPct, float afBottomPct)
 {
     const uint32_t value1 = self->iCursorPosY;
     const uint32_t value2 = self->iCursorPosX;
@@ -273,7 +272,7 @@ uint64_t MenuCursor_SetCursorConstraints(MenuCursor* self, float afLeftPct, floa
     self->fRightConstraintPct = afRightPct;
     self->fTopConstraintPct = afTopPct;
     self->fBottomConstraintPct = afBottomPct;
-    return MenuCursor_SetCursorPos(afBottomPct, value2, value1);
+    MenuCursor_SetCursorPos(afBottomPct, value2, value1);
 }
 
 // @f4 0x142113d70  bsmenu/MenuCursor.cpp:119

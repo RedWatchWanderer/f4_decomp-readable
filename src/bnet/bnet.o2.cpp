@@ -1,5 +1,6 @@
 // Functions of bnet/bnet in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/bnet_callback.h"
 #include <vector>
 #include <new>
 #include <stdint.h>
@@ -5268,51 +5269,46 @@ bnet::Optional<bnet::SessionAuthType, 1> bnet::SessionAuthTypeStringToEnum(const
 
 // @f4 0x14264ca30
 namespace ns_bnet_HttpRequest_scalar_deleting_dtor_bool {
-// HttpRequest vftable installed while the base subobjects are destroyed.  // src: PDB 1.10.155
-extern const unsigned char bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_vftable[];
+namespace bnet
+{
+class HttpResponseInfo;
 
-extern "C" {
-// MemoryManager deallocation used by the deleting destructor path.
-void operator_delete_BGSAIWorldLocation(void* block);
-// bnet::BaseHttpRequest::~BaseHttpRequest  // src: PDB 1.10.155
-void bnet_BaseHttpRequest_dtor(void* self);
-// bnet::_impl::JsonBuilder::~JsonBuilder  // src: PDB 1.10.155
-void bnet_impl_JsonBuilder_dtor(void* self);
+namespace _impl
+{
+class JsonBuilder
+{
+public:
+    ~JsonBuilder();
+
+private:
+    unsigned char unk0000[0x1070];
+};
 }
 
-// bnet::HttpRequest<bnet::Callback<bool,bnet::HttpResponseInfo>> layout.  // src: PDB 1.10.155
-struct HttpRequest {
-    const unsigned char* vftable;                       // 0x0000
-    char pad0[0x215d8 - 0x08];                          // 0x0008
-    char jsonBuilder[0x22648 - 0x215d8];                // 0x215d8
-    void* callbackArgument;                             // 0x22648
-    void* callbackFunction;                             // 0x22650
+class BaseHttpRequest
+{
+public:
+    virtual ~BaseHttpRequest();
+
+private:
+    unsigned char unk00008[0x215d0];
 };
 
-// bnet::HttpRequest<bnet::Callback<bool,bnet::HttpResponseInfo>>::`scalar deleting destructor'  // src: PDB 1.10.155
-HttpRequest* bnet_HttpRequest_scalar_deleting_dtor_bool(HttpRequest* self, int flags)
+// A request that hands its answer to a callback.
+template <class CallbackType> class HttpRequest : public BaseHttpRequest
 {
-    try {
-        self->vftable = bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_vftable;
+public:
+    virtual ~HttpRequest() {}
 
-        void (*callback)(void*) = (void (*)(void*))self->callbackFunction;
-        if (callback != nullptr)
-            callback(self->callbackArgument);
-        self->callbackArgument = nullptr;
-
-        bnet_impl_JsonBuilder_dtor(&self->jsonBuilder);
-        __nop();
-        bnet_BaseHttpRequest_dtor(self);
-
-        if ((flags & 1) != 0)
-            operator_delete_BGSAIWorldLocation(self);
-
-        return self;
-    } catch (...) {
-        operator_delete_BGSAIWorldLocation(self);
-        throw;
-    }
+private:
+    _impl::JsonBuilder m_jsonBuilder;              // 0x215d8, name guessed
+    ::bnet::UniquePtr<CallbackType> m_callback;    // 0x22648, name guessed
+};
 }
+
+// The deleting destructor.
+// src: PC_PDB_2019 0x14264ca30
+template class bnet::HttpRequest<::bnet::Callback<bool, bnet::HttpResponseInfo> >;
 }   // namespace ns_bnet_HttpRequest_scalar_deleting_dtor_bool
 
 // @f4 0x14264cab0

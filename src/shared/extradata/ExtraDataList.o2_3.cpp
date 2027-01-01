@@ -377,9 +377,9 @@ void BSTBTreePolicy_Node_SetLeftEntryNode_BSPointerHandle(unsigned __int64* valu
 
 void* BSCurrent_Velocities_SetVel(void*, void*);
 
-void* BSCurrent_Velocities_SetLinear3(char* rcx, char* arVel)
+void BSCurrent_Velocities_SetLinear3(char* rcx, char* arVel)
 {
-    return BSCurrent_Velocities_SetVel(arVel, rcx);
+    BSCurrent_Velocities_SetVel(arVel, rcx);
 }
 
 // @f4 0x1400b5f00  bsmain/BSOcclusionPlane.h:115
@@ -1455,7 +1455,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Ext
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExtraDataList() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExtraDataList() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1464,15 +1464,15 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExtraD
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExtraDataList);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExtraDataList);
 }
 
 // @f4 0x1429a5f00  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ExtraDataList(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ExtraDataList(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429a5f10  shared/extradata/ExtraDataList.cpp:16246
@@ -1488,9 +1488,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataLi
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList);
 }
 
 // @f4 0x1429a5f30  bsresource/bsresourcestreamer.h:162
@@ -1498,9 +1498,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Extra
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataList()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataList()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataList);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataList);
 }
 
 // @f4 0x1429a5f40  bsresource/bsresourcestreamer.h:162
@@ -1508,9 +1508,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataLis
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList);
 }
 
 // @f4 0x1429a5f50  bsresource/bsresourcestreamer.h:162
@@ -1518,9 +1518,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList);
 }
 
 // @f4 0x1429a5f60  bsresource/bsresourcestreamer.h:162
@@ -1528,9 +1528,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList(
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList);
 }
 
 // @f4 0x1429a5f70  bsresource/bsresourcestreamer.h:162
@@ -1538,9 +1538,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList);
 }
 
 // @f4 0x1429a5f80  bscore/bscoremath.h:47

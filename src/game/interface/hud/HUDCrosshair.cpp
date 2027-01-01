@@ -2269,7 +2269,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCrosshair() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCrosshair() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2278,7 +2278,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCrosshair);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCrosshair);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCrosshair
 
@@ -2372,10 +2372,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDCrosshair {
 extern float fHk2BSScaleSC_HUDCrosshair;
 extern float fBS2HkScaleSC_HUDCrosshair;
 
-float init_bhkConvert_fBS2HkScaleSC_HUDCrosshair()
+void init_bhkConvert_fBS2HkScaleSC_HUDCrosshair()
 {
     fBS2HkScaleSC_HUDCrosshair = 1.0f / fHk2BSScaleSC_HUDCrosshair;
-    return 1.0f / fHk2BSScaleSC_HUDCrosshair;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDCrosshair
 

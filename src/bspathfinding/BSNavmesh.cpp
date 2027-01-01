@@ -6896,7 +6896,7 @@ struct BSTScatterTableEntry_unsigned_short_unsigned_short { uint16_t Key; uint16
 struct BSTScatterTableBase { uint32_t field_0; uint32_t uiSize; uint64_t field_8; uint64_t pTerminator; uint64_t field_18; BSTScatterTableEntry_unsigned_short_unsigned_short* pTable; };
 extern "C" { int BSNavmesh_lambda_aaba3fac_operator_call(void* context, uint16_t keyA, uint16_t keyB); }
 // src: reasoned name (iterates occupied slots and calls back).
-int VisitOccupiedSlots(BSTScatterTableBase* owner, void* aFunctor)
+void VisitOccupiedSlots(BSTScatterTableBase* owner, void* aFunctor)
 {
     BSTScatterTableEntry_unsigned_short_unsigned_short* slots = owner->pTable;
     BSTScatterTableEntry_unsigned_short_unsigned_short* end2 = nullptr;
@@ -6924,7 +6924,6 @@ int VisitOccupiedSlots(BSTScatterTableBase* owner, void* aFunctor)
             do { ++it; } while (it < end1 && it->pNext == nullptr);
         } while (it != end2);
     }
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_aaba3fac
 

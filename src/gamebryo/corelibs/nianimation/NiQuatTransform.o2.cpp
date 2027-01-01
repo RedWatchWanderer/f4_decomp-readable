@@ -23,14 +23,13 @@ public:
     virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiQuatTransform_LoadBinary(uint64_t self, NiStream* kStream)
+void NiQuatTransform_LoadBinary(uint64_t self, NiStream* kStream)
 {
     NiPoint3_LoadBinary();
     NiQuaternion_LoadBinary(self + 0xc, kStream);
     layout::NiBinaryStream* value3 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141c1c000_38*>(value3)->DoRead(self + 0x1c, 4);
     value3->m_uiAbsoluteCurrentPos = (value3->m_uiAbsoluteCurrentPos + callResult3);
-    return callResult3;
 }
 
 // @f4 0x141c1c050  gamebryo/corelibs/nianimation/NiQuatTransform.cpp:180

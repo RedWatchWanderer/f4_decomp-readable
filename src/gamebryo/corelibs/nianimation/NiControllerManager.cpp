@@ -269,7 +269,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
+void NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
 {
     uint8_t bCumulative;
     NiTimeController_LoadBinary();
@@ -289,16 +289,16 @@ uint64_t NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
             const uint32_t atomicValue1201 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value871)->value));
             if (!(atomicValue1201 != 0)) {
                 const uint64_t value1261 = *reinterpret_cast<const uint64_t*>(value871);
-                const uint64_t callResult1291 = reinterpret_cast<DispatchInterface_81*>(value871)->DeleteThis();
-                return callResult1291;
+                reinterpret_cast<DispatchInterface_81*>(value871)->DeleteThis();
+                return;
             } else {
-                return callResult821;
+                return;
             }
         } else {
-            return callResult821;
+            return;
         }
     } else {
-        return callResult821;
+        return;
     }
 }
 

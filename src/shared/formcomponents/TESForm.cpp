@@ -6583,17 +6583,16 @@ uint32_t BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::Add(const BSTTuple
 uint64_t TESFileArray_AddNew(uint64_t);
 uint64_t TESFileArray_Add(uint64_t);
 
-uint64_t TESFileContainer_Add(uint64_t self, uint64_t apFile)
+void TESFileContainer_Add(uint64_t self, uint64_t apFile)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value1 == 0)) {
         const uint64_t callResult1 = TESFileArray_Add(value1);
         *reinterpret_cast<uint64_t*>(self) = callResult1;
-        return callResult1;
+        return;
     }
     const uint64_t callResult1 = TESFileArray_AddNew(apFile);
     *reinterpret_cast<uint64_t*>(self) = callResult1;
-    return callResult1;
 }
 
 // @f4 0x140157f40  bscore/BSTArray.inl:731
@@ -8047,8 +8046,8 @@ namespace ns_init_TESForm_AllFormsEditorIDMapLock {
 extern uint8_t TESForm_AllFormsEditorIDMapLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_TESForm_AllFormsEditorIDMapLock(void) {
-    return BSReadWriteLock_ctor(&TESForm_AllFormsEditorIDMapLock);
+void init_TESForm_AllFormsEditorIDMapLock(void) {
+    BSReadWriteLock_ctor(&TESForm_AllFormsEditorIDMapLock);
 }
 }   // namespace ns_init_TESForm_AllFormsEditorIDMapLock
 
@@ -8057,8 +8056,8 @@ namespace ns_init_TESForm_AllFormsMapLock {
 extern uint8_t TESForm_AllFormsMapLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_TESForm_AllFormsMapLock(void) {
-    return BSReadWriteLock_ctor(&TESForm_AllFormsMapLock);
+void init_TESForm_AllFormsMapLock(void) {
+    BSReadWriteLock_ctor(&TESForm_AllFormsMapLock);
 }
 }   // namespace ns_init_TESForm_AllFormsMapLock
 
@@ -8069,7 +8068,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESForm() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESForm() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8078,7 +8077,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESFor
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESForm);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESForm);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESForm
 
@@ -8087,8 +8086,8 @@ namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManag
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESForm(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESForm(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESForm
 
@@ -8097,8 +8096,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESForm
 
@@ -8107,8 +8106,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESForm
 
@@ -8117,8 +8116,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESFor
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESForm
 
@@ -8127,8 +8126,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESForm 
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESForm
 
@@ -8137,8 +8136,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESForm
 
@@ -8179,8 +8178,8 @@ namespace ns_init_ReservedUnloadedFormSet {
 extern uint8_t atexit_ReservedUnloadedFormSet;
 void* atexit_atonexit(void*);
 
-void* init_ReservedUnloadedFormSet(void) {
-    return atexit_atonexit(&atexit_ReservedUnloadedFormSet);
+void init_ReservedUnloadedFormSet(void) {
+    atexit_atonexit(&atexit_ReservedUnloadedFormSet);
 }
 }   // namespace ns_init_ReservedUnloadedFormSet
 
@@ -8189,8 +8188,8 @@ namespace ns_init_ReservedUnloadedFormSetLock {
 extern uint8_t ReservedUnloadedFormSetLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_ReservedUnloadedFormSetLock(void) {
-    return BSReadWriteLock_ctor(&ReservedUnloadedFormSetLock);
+void init_ReservedUnloadedFormSetLock(void) {
+    BSReadWriteLock_ctor(&ReservedUnloadedFormSetLock);
 }
 }   // namespace ns_init_ReservedUnloadedFormSetLock
 
@@ -8246,10 +8245,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_TESForm();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_TESForm()
+void init_BSScript_Constants_sBaseObjectNameC_TESForm()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_TESForm, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_TESForm);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_TESForm);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_TESForm
 
@@ -8276,10 +8275,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_TESForm();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_TESForm()
+void init_BSScript_Constants_sSelfVarNameC_TESForm()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_TESForm, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_TESForm);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_TESForm);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_TESForm
 
@@ -8292,10 +8291,10 @@ void atexit_BSScript_Constants_sStateVarNameC_TESForm();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int init_BSScript_Constants_sStateVarNameC_TESForm()
+void init_BSScript_Constants_sStateVarNameC_TESForm()
 {
     BSFixedString_ctor_char(&sStateVarNameC_TESForm, "::State");
-    return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_TESForm);
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_TESForm);
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_TESForm
 

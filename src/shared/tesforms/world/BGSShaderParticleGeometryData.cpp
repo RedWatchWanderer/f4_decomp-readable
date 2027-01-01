@@ -582,7 +582,7 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-float BGSShaderParticleGeometryData_GetWindVector(float afWindMagnitude, float afWindAngle, NiPoint3* arWindVectorOut)
+void BGSShaderParticleGeometryData_GetWindVector(float afWindMagnitude, float afWindAngle, NiPoint3* arWindVectorOut)
 {
     const float value61 = NiPoint3_ZERO;
     arWindVectorOut->x = value61;
@@ -596,7 +596,6 @@ float BGSShaderParticleGeometryData_GetWindVector(float afWindMagnitude, float a
     const float value991 = arWindVectorOut->z;
     arWindVectorOut->y = (callResult851 * afWindMagnitude);
     arWindVectorOut->z = (afWindMagnitude * value991);
-    return (callResult851 * afWindMagnitude);
 }
 }   // namespace ns_BGSShaderParticleGeometryData_GetWindVector
 

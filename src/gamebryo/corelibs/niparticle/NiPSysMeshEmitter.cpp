@@ -109,7 +109,7 @@ namespace ns_NiPSysMeshEmitter_CopyMembers {
 uint64_t NiPSysEmitter_CopyMembers();
 uint64_t NiTArray_SetSize_BSTriShape(uint64_t, uint32_t);
 
-uint32_t NiPSysMeshEmitter_CopyMembers(uint64_t self, uint64_t pkDest)
+void NiPSysMeshEmitter_CopyMembers(uint64_t self, uint64_t pkDest)
 {
     NiPSysEmitter_CopyMembers();
     const uint16_t value2 = *reinterpret_cast<const uint16_t*>(self + 0xc2);
@@ -121,7 +121,6 @@ uint32_t NiPSysMeshEmitter_CopyMembers(uint64_t self, uint64_t pkDest)
     const __m128 value8 = _mm_load_ps(reinterpret_cast<const float*>(self + 0xf0));
     _mm_store_ps(reinterpret_cast<float*>(pkDest + 0xf0), value8);
     *reinterpret_cast<uint8_t*>(pkDest + 0xa0) = 1;
-    return value6;
 }
 }   // namespace ns_NiPSysMeshEmitter_CopyMembers
 
@@ -1697,7 +1696,7 @@ void BSTArray_BSTArray_float_BSTArrayHeapAllocator::ConstructRange(uint32_t aiSt
 // @f4 0x141c5bd80  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:73
 float DirectX_PackedVector_XMConvertHalfToFloat(uint32_t);
 
-float ConvertHALFToNiPoint3(NiPoint3* aPoint, uint64_t apHalfs)
+void ConvertHALFToNiPoint3(NiPoint3* aPoint, uint64_t apHalfs)
 {
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(apHalfs);
     const float callResult1 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value1));
@@ -1708,7 +1707,6 @@ float ConvertHALFToNiPoint3(NiPoint3* aPoint, uint64_t apHalfs)
     const uint16_t value7 = *reinterpret_cast<const uint16_t*>(apHalfs + 0x4);
     const float callResult3 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value7));
     aPoint->z = callResult3;
-    return callResult3;
 }
 
 // @f4 0x141c5bdd0  gamebryo/corelibs/nimain/NiTCollection.h:42

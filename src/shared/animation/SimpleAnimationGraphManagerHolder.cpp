@@ -764,8 +764,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphMana
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHolder;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHolder(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHolder);
+void init_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHolder(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHolder);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHolder
 

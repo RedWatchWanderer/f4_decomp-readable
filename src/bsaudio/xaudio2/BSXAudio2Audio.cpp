@@ -227,14 +227,14 @@ extern void* spMainGraph;
 extern void* spProtectedGraph;
 void* BSXAudio2Graph_SetMonitorSendOnVoice(void* a, void* b, void* c, void* d);
 
-void* BSXAudio2Audio_SetMonitorSendOnVoice(BSXAudio2Audio* a, IXAudio2SourceVoice* apVoice, void* auiInChannels, void* auiMonitorID, void* afSendLevel, bool aProtected)
+void BSXAudio2Audio_SetMonitorSendOnVoice(BSXAudio2Audio* a, IXAudio2SourceVoice* apVoice, void* auiInChannels, void* auiMonitorID, void* afSendLevel, bool aProtected)
 {
     void** slot;
     if (aProtected && spProtectedGraph != 0)
         slot = &spProtectedGraph;
     else
         slot = &spMainGraph;
-    return BSXAudio2Graph_SetMonitorSendOnVoice(*slot, apVoice, auiInChannels, auiMonitorID);
+    BSXAudio2Graph_SetMonitorSendOnVoice(*slot, apVoice, auiInChannels, auiMonitorID);
 }
 }   // namespace ns_BSXAudio2Audio_SetMonitorSendOnVoice
 
@@ -352,9 +352,9 @@ struct BSXAudio2Audio {
 };
 
 // src: XAudio2 import (X3DAudioInitialize); initializes the 3D audio handle for the global channel mask. Name unknown.
-long BSXAudio2Audio_SetSpeedOfSound(BSXAudio2Audio* listener, float afSpeedUnitsPerSec)
+void BSXAudio2Audio_SetSpeedOfSound(BSXAudio2Audio* listener, float afSpeedUnitsPerSec)
 {
-    return X3DAudioInitialize(spMainGraph->channelMask, afSpeedUnitsPerSec, listener->X3DInstance);
+    X3DAudioInitialize(spMainGraph->channelMask, afSpeedUnitsPerSec, listener->X3DInstance);
 }
 }   // namespace ns_BSXAudio2Audio_SetSpeedOfSound
 
@@ -3114,10 +3114,10 @@ void atexit_ActiveMonitorsA();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_ActiveMonitorsA()
+void init_ActiveMonitorsA()
 {
     BSTArrayBase_ctor(&ActiveMonitorsA_iSize);
-    return atexit_atonexit(atexit_ActiveMonitorsA);
+    atexit_atonexit(atexit_ActiveMonitorsA);
 }
 }   // namespace ns_init_ActiveMonitorsA
 
@@ -3130,10 +3130,10 @@ void atexit_InactiveMonitorsA();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_InactiveMonitorsA()
+void init_InactiveMonitorsA()
 {
     BSTArrayBase_ctor(&InactiveMonitorsA_iSize);
-    return atexit_atonexit(atexit_InactiveMonitorsA);
+    atexit_atonexit(atexit_InactiveMonitorsA);
 }
 }   // namespace ns_init_InactiveMonitorsA
 

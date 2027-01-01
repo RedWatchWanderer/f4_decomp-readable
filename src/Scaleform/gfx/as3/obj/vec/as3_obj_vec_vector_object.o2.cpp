@@ -13359,7 +13359,7 @@ extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_ti_20_Namespa
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_ti_21_NamespaceName;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_ti_22_NamespaceName;
 
-void* init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_ti()
+void init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_ti()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_ti_4_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_ti_5_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
@@ -13380,7 +13380,6 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_ti()
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_ti_20_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_ti_21_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_ti_22_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-    return Scaleform_GFx_AS3_NS_AS3;
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_ti
 
@@ -13407,7 +13406,7 @@ extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_ti_20_Namespa
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_ti_21_NamespaceName;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_ti_22_NamespaceName;
 
-void* init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_ti()
+void init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_ti()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_ti_4_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_ti_5_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
@@ -13428,7 +13427,6 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_ti()
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_ti_20_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_ti_21_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_ti_22_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-    return Scaleform_GFx_AS3_NS_AS3;
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_ti
 
@@ -13454,7 +13452,7 @@ extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_ti_20_NamespaceN
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_ti_21_NamespaceName;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_ti_22_NamespaceName;
 
-void* init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_ti()
+void init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_ti()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_ti_4_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_ti_5_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
@@ -13475,7 +13473,6 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_ti()
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_ti_20_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_ti_21_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_ti_22_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-    return Scaleform_GFx_AS3_NS_AS3;
 }
 
 // @f4 0x142b24010  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:449
@@ -13501,7 +13498,7 @@ extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ti_20_Namespa
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ti_21_NamespaceName;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ti_22_NamespaceName;
 
-void* init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ti()
+void init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ti()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ti_4_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ti_5_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
@@ -13522,7 +13519,6 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ti()
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ti_20_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ti_21_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ti_22_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-    return Scaleform_GFx_AS3_NS_AS3;
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ti
 
@@ -13549,7 +13545,7 @@ extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_ti_20_Namespace
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_ti_21_NamespaceName;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_ti_22_NamespaceName;
 
-void* init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_ti()
+void init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_ti()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_ti_4_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_ti_5_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
@@ -13570,6 +13566,5 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_ti()
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_ti_20_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_ti_21_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
     Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_ti_22_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
-    return Scaleform_GFx_AS3_NS_AS3;
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_ti

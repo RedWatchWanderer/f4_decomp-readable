@@ -932,10 +932,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_bEnableLocalLogging()
+void init_bEnableLocalLogging()
 {
     reinterpret_cast<SettingInit &>(bEnableLocalLogging).SettingInit::SettingInit();
-    return atexit(atexit_bEnableLocalLogging);
+    atexit(atexit_bEnableLocalLogging);
 }
 }   // namespace ns_init_bEnableLocalLogging
 

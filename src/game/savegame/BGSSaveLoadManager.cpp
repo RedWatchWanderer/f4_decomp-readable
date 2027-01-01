@@ -1,5 +1,6 @@
 // Functions of game/savegame/BGSSaveLoadManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/loaded_cells.h"
 #include "NiRefObject.h"
 #include <windows.h>
 #include <string.h>
@@ -1151,13 +1152,12 @@ namespace ns_BGSSaveLoadManager_CalculateSaveGameNumbers {
 uint64_t BGSSaveLoadManager_BuildSaveGameList();
 uint64_t ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(uint64_t, uint8_t);
 
-uint64_t BGSSaveLoadManager_CalculateSaveGameNumbers(uint64_t self)
+void BGSSaveLoadManager_CalculateSaveGameNumbers(uint64_t self)
 {
     BGSSaveLoadManager_BuildSaveGameList();
-    const uint64_t callResult2 = ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(self + 0x8, 1);
+    ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(self + 0x8, 1);
     *reinterpret_cast<uint8_t*>(self + 0x20) = 0;
     *reinterpret_cast<uint32_t*>(self + 0x24) = 0;
-    return callResult2;
 }
 }   // namespace ns_BGSSaveLoadManager_CalculateSaveGameNumbers
 
@@ -1207,12 +1207,11 @@ bool HasSaveFile()
 namespace ns_BGSSaveLoadManager_DeleteSaveGameList {
 uint64_t ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(uint64_t, uint8_t);
 
-uint64_t BGSSaveLoadManager_DeleteSaveGameList(layout::BGSSaveLoadManager* self)
+void BGSSaveLoadManager_DeleteSaveGameList(layout::BGSSaveLoadManager* self)
 {
-    const uint64_t callResult1 = ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator((reinterpret_cast<uint64_t>(&self->SaveGameListA)), 1);
+    ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator((reinterpret_cast<uint64_t>(&self->SaveGameListA)), 1);
     self->bIsSaveListBuilt = false;
     self->iSaveGameCount = 0;
-    return callResult1;
 }
 }   // namespace ns_BGSSaveLoadManager_DeleteSaveGameList
 
@@ -3839,11 +3838,10 @@ struct Object {
     uint8_t unknown01a;
 };
 
-uint8_t LoadGameJob_JobFn(Object* apData)
+void LoadGameJob_JobFn(Object* apData)
 {
     uint8_t result = BGSSaveLoadManager_DoLoadGame(apData->unknown000, apData->unknown008, apData->unknown010, apData->unknown014, apData->unknown018, apData->unknown019);
     apData->unknown01a = result;
-    return result;
 }
 }   // namespace ns_LoadGameJob_JobFn
 
@@ -5045,76 +5043,10 @@ BSContainer::ForEachResult TES::TES_ForEachLoadedCell_lambda_79152dff(const Load
 
 // @f4 0x140cf57f0  shared/fileio/TES.h:728
 namespace ns_TES_ForEachLoadedReference_lambda_50a8b7ee {
-struct GridDistantArray;
-struct NiDirectionalLight;
-class lambda_50a8b7ee28d5089266454c6919cbed2f;
-typedef lambda_50a8b7ee28d5089266454c6919cbed2f LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-using BSContainer::ForEachResult;
-class TESObjectCELL;
-class GridCellArray {
-public:
-    ForEachResult GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_50a8b7ee(const ForEachReferenceFunc<LoadedRefFunc>& func);
-};
-
-
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    ForEachResult TESObjectCELL_ForEachReference_lambda_50a8b7ee(const lambda_50a8b7ee28d5089266454c6919cbed2f& func);
-};
-
-namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-
-class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
-public:
-    GridDistantArray* pGridDistantA;
-    GridCellArray* pGridCellA;
-    NiNode* pObjRoot;
-    NiNode* pLODLandRoot;
-    NiNode* pObjLODWaterRoot;
-    NiDirectionalLight* pObjLight;
-    NiFogProperty* pObjFog;
-    int iCurrentGridX;
-    int iCurrentGridY;
-    int iCurrentQueuedX;
-    int iCurrentQueuedY;
-    TESObjectCELL* pInteriorCell;
-
-    TESObjectCELL* GetSkyCell() const;
-    template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
-};
-
-extern TES* tes;
-
 // src: PC_PDB_2019 0x140cf57f0
-template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
-{
-    ForEachResult result;
-    TESObjectCELL* interior = tes->pInteriorCell;
-    {
-        ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
-        if (interior)
-            goto visitInterior;
-        result = pGridCellA->GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_50a8b7ee(func);
-    }
-    if (result == BSContainer::Continue) {
-        TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == 8)
-            result = sky->TESObjectCELL_ForEachReference_lambda_50a8b7ee(arFunc);
-    }
-    goto done;
-
-visitInterior:
-    result = interior->TESObjectCELL_ForEachReference_lambda_50a8b7ee(arFunc);
-done:
-    return result;
-}
+class lambda_50a8b7ee28d5089266454c6919cbed2f;
 }   // namespace ns_TES_ForEachLoadedReference_lambda_50a8b7ee
+template BSContainer::ForEachResult loaded_cells::TES::ForEachLoadedReference(const ns_TES_ForEachLoadedReference_lambda_50a8b7ee::lambda_50a8b7ee28d5089266454c6919cbed2f& arFunc, loaded_cells::TESObjectCELL* apStartCell) const;
 
 // @f4 0x140cf5970  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_uint64_NoOpPreviousValueFunctor {
@@ -5482,7 +5414,7 @@ struct BSTScatterTableBase {
 
 // Clears every entry, calling the caller's function for each live one, and
 // optionally releases the entry block.  src: reasoned name (table clear)
-uint32_t ScriptTable_Clear(BSTScatterTableBase* self,
+void ScriptTable_Clear(BSTScatterTableBase* self,
                            void (*aFunctor)(BSTScatterTableEntry_unsigned___int64_BSFixedString*, BSFixedString*),
                            bool abFreeMemory)
 {
@@ -5512,7 +5444,6 @@ uint32_t ScriptTable_Clear(BSTScatterTableBase* self,
 
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_uint64_BSFixedString
 
@@ -8868,14 +8799,13 @@ struct Data {
     uint8_t _CheckForMods;
     uint8_t bIgnoreMissingContent;
     uint8_t bResult;
-    uint8_t LoadGame();
+    void LoadGame();
 };
 
-uint8_t Data::LoadGame()
+void Data::LoadGame()
 {
     uint8_t result = BGSSaveLoadManager_DoLoadGame(rManager, pFileName, DeviceID, OutputStats, _CheckForMods, bIgnoreMissingContent);
     bResult = result;
-    return result;
 }
 }   // namespace ns_LoadGameJob_Data_LoadGame
 
@@ -10201,7 +10131,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -10210,7 +10140,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSav
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadManager
 
@@ -10369,9 +10299,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object IDUpdater is statically initialised with the `anonymous namespace'::PlayerIDUpdater vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::PlayerIDUpdater object.
-int RegisterExitDestructor_PlayerIDUpdater()
+void RegisterExitDestructor_PlayerIDUpdater()
 {
-    return atexit_atonexit(atexit_IDUpdater);
+    atexit_atonexit(atexit_IDUpdater);
 }
 }   // namespace ns_init_IDUpdater
 
@@ -10404,10 +10334,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadManager {
 extern float fHk2BSScaleSC_BGSSaveLoadManager;
 extern float fBS2HkScaleSC_BGSSaveLoadManager;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadManager()
+void init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadManager()
 {
     fBS2HkScaleSC_BGSSaveLoadManager = 1.0f / fHk2BSScaleSC_BGSSaveLoadManager;
-    return 1.0f / fHk2BSScaleSC_BGSSaveLoadManager;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadManager
 

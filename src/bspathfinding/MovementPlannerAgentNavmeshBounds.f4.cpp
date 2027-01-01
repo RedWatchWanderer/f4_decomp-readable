@@ -322,7 +322,7 @@ static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key,
 
 // Dynamic initializer for AutoRegisterMovementAgentCreator<MovementPlannerAgentNavmeshBounds>.
 // src: PC_PDB_2019 0x142b3e880
-int InitMovementPlannerAgentNavmeshBoundsCreator() {
+void InitMovementPlannerAgentNavmeshBoundsCreator() {
     {
         if ((S4_MovementPlannerAgentNavmeshBounds & 1) == 0) {
             S4_MovementPlannerAgentNavmeshBounds |= 1;
@@ -336,7 +336,7 @@ int InitMovementPlannerAgentNavmeshBoundsCreator() {
         autoRegisterMovementPlannerAgentNavmeshBounds = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentNavmeshBounds));
         MovementAgent::RegisterSaveType(15, typeString_MovementPlannerAgentNavmeshBounds);
     }
-    return atexit(atexit_autoRegisterMovementPlannerAgentNavmeshBounds);
+    atexit(atexit_autoRegisterMovementPlannerAgentNavmeshBounds);
 }
 }   // namespace ns_init_autoRegisterMovementPlannerAgentNavmeshBounds
 

@@ -72,9 +72,9 @@ struct ByVal
 
 uint64_t Scaleform_Alg_QuickSortSliced_Hairliner(Object* obj, int a, void* b, void* c);
 
-uint64_t Scaleform_Alg_QuickSort_Hairliner(Object* arr, void* less, ByVal v)
+void Scaleform_Alg_QuickSort_Hairliner(Object* arr, void* less, ByVal v)
 {
-    return Scaleform_Alg_QuickSortSliced_Hairliner(arr, 0, arr->ptr, less);
+    Scaleform_Alg_QuickSortSliced_Hairliner(arr, 0, arr->ptr, less);
 }
 }   // namespace ns_Scaleform_Alg_QuickSort_Hairliner
 

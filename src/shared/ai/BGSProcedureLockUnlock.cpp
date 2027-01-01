@@ -503,13 +503,12 @@ uint32_t BGSProcedureUnlock::GetNumParamsExpected()
 namespace ns_BGSProcedureUnlock_InitExecState {
 uint64_t BGSProcedureBase_AllocateLocation(uint64_t, uint64_t, uint32_t, uint64_t);
 
-uint64_t BGSProcedureUnlock_InitExecState(uint64_t self, uint64_t arContext)
+void BGSProcedureUnlock_InitExecState(uint64_t self, uint64_t arContext)
 {
     const uint64_t rexecState = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
-    const uint64_t callResult1 = BGSProcedureBase_AllocateLocation(self, arContext, 0, rexecState + 0x8);
+    BGSProcedureBase_AllocateLocation(self, arContext, 0, rexecState + 0x8);
     *reinterpret_cast<uint8_t*>(rexecState + 0x10) = 0;
     *reinterpret_cast<uint8_t*>(rexecState + 0x12) = 0;
-    return callResult1;
 }
 }   // namespace ns_BGSProcedureUnlock_InitExecState
 
@@ -2550,7 +2549,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureLockUnlock() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureLockUnlock() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2559,7 +2558,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureLockUnlock);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureLockUnlock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureLockUnlock
 
@@ -2811,10 +2810,10 @@ void BSFixedString_ctor(void* self);                        // BSFixedString::BS
 __int64 atexit_atonexit(__int64 callback);               // register an atexit callback
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureLockUnlock();                                  // atexit destructor for TypeName  // src: PDB 1.10.155
 
-__int64 init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureLockUnlock()
+void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureLockUnlock()
 {
     BSFixedString_ctor(BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous);
-    return atexit_atonexit((__int64)&atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureLockUnlock);
+    atexit_atonexit((__int64)&atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureLockUnlock);
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureLockUnlock
 
@@ -2896,10 +2895,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureLockUnlock {
 extern float fHk2BSScaleSC_BGSProcedureLockUnlock;
 extern float fBS2HkScaleSC_BGSProcedureLockUnlock;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSProcedureLockUnlock()
+void init_bhkConvert_fBS2HkScaleSC_BGSProcedureLockUnlock()
 {
     fBS2HkScaleSC_BGSProcedureLockUnlock = 1.0f / fHk2BSScaleSC_BGSProcedureLockUnlock;
-    return 1.0f / fHk2BSScaleSC_BGSProcedureLockUnlock;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureLockUnlock
 
@@ -2962,7 +2960,7 @@ void* atexit_atonexit(void (*)());
 void atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool();
 void atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation();
 
-void* init_kProcedureLockParamTypes()
+void init_kProcedureLockParamTypes()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation & 1) == 0)
     {
@@ -2981,7 +2979,6 @@ void* init_kProcedureLockParamTypes()
     }
     kProcedureLockParamTypes_1_bRequired = 0;
     kProcedureLockParamTypes_1_pTypeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    return &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
 }
 }   // namespace ns_init_kProcedureLockParamTypes
 

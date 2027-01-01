@@ -953,8 +953,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscS
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats
 
@@ -963,8 +963,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscSt
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats
 
@@ -999,10 +999,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_MiscStats {
 extern float fHk2BSScaleSC_MiscStats;
 extern float fBS2HkScaleSC_MiscStats;
 
-float init_bhkConvert_fBS2HkScaleSC_MiscStats()
+void init_bhkConvert_fBS2HkScaleSC_MiscStats()
 {
     fBS2HkScaleSC_MiscStats = 1.0f / fHk2BSScaleSC_MiscStats;
-    return 1.0f / fHk2BSScaleSC_MiscStats;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MiscStats
 

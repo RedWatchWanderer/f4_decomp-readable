@@ -564,14 +564,14 @@ class Owner
 {
 public:
     float DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_ushort(Target* target, int a, uint16_t id, void* extra);
-    float DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(Target* apNavmesh, int aOpenEdgeArrayIndex, const Vec3* arNewVertLoc, void* arOpenEdgesA);
+    void DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(Target* apNavmesh, int aOpenEdgeArrayIndex, const Vec3* arNewVertLoc, void* arOpenEdgesA);
 };
 
-float Owner::DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(Target* apNavmesh, int aOpenEdgeArrayIndex, const Vec3* arNewVertLoc, void* arOpenEdgesA)
+void Owner::DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(Target* apNavmesh, int aOpenEdgeArrayIndex, const Vec3* arNewVertLoc, void* arOpenEdgesA)
 {
     Vec3 newVert(*arNewVertLoc);
     uint16_t newVertIndex = BSNavmesh_AddVertex(apNavmesh, newVert);
-    return DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_ushort(apNavmesh, aOpenEdgeArrayIndex, newVertIndex, arOpenEdgesA);
+    DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_ushort(apNavmesh, aOpenEdgeArrayIndex, newVertIndex, arOpenEdgesA);
 }
 
 // @f4 0x1424deee0  bspathfinding/BSDynamicNavmesh.cpp:206
@@ -4555,9 +4555,9 @@ extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDy
 int atexit_atonexit(void* entry);
 
 // Static initialiser: passes one static entry to its handler.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNavmesh()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNavmesh()
 {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNavmesh);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNavmesh);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNavmesh
 

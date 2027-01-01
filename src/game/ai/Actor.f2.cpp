@@ -3258,7 +3258,7 @@ struct Actor
 {
     char pad000[0x418];
     TESRace* pRace;   // 0x418
-    float SetBanking(float x);
+    void SetBanking(float x);
 };
 
 // Applies the value.  src: reasoned name
@@ -3266,7 +3266,7 @@ extern "C" float TESObjectREFR_SetAngleOnReferenceY(Actor* self, float a2);
 
 // Clamps the input to the scaled range and applies it.
 // src: reasoned name
-float Actor::SetBanking(float afAngle)
+void Actor::SetBanking(float afAngle)
 {
     float v;
     if (pRace != NULL)
@@ -3281,7 +3281,7 @@ float Actor::SetBanking(float afAngle)
     else if (afAngle < lo)
         afAngle = lo;
 
-    return TESObjectREFR_SetAngleOnReferenceY(this, afAngle);
+    TESObjectREFR_SetAngleOnReferenceY(this, afAngle);
 }
 }   // namespace ns_Actor_SetBanking
 
@@ -6999,7 +6999,7 @@ void Actor::UpdateSprinting() {
 
 // @f4 0x140dc30e0  game/ai/Actor.cpp:6958
 
-uint32_t Actor_DoGetEulerAngles(uint64_t self, NiPoint3* arRetAngles)
+void Actor_DoGetEulerAngles(uint64_t self, NiPoint3* arRetAngles)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self - 0x68);
     const float value31 = FLT_MAX;
@@ -7012,7 +7012,6 @@ uint32_t Actor_DoGetEulerAngles(uint64_t self, NiPoint3* arRetAngles)
     if (!(value31 != value161)) {
         arRetAngles->x = 0.0f;
     }
-    return value221;
 }
 
 // @f4 0x140dc31d0  game/ai/Actor.cpp:6985

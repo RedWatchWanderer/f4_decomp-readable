@@ -24,10 +24,10 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSHeadPartBindings();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int init_BSScript_Constants_sBaseObjectNameC_BGSBGSHeadPartBindings()
+void init_BSScript_Constants_sBaseObjectNameC_BGSBGSHeadPartBindings()
 {
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSBGSHeadPartBindings, "ScriptObject");
-    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSHeadPartBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSHeadPartBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSHeadPartBindings
 
@@ -42,10 +42,10 @@ BSFixedString* BSFixedString_ctor_char(BSFixedString* a_string, const char* a_te
 void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSHeadPartBindings();
 int atexit_atonexit(void (*a_function)());
 
-int init_BSScript_Constants_sEmptyStateNameC_BGSBGSHeadPartBindings()
+void init_BSScript_Constants_sEmptyStateNameC_BGSBGSHeadPartBindings()
 {
     BSFixedString_ctor_char(&sEmptyStateNameC_BGSBGSHeadPartBindings, "");
-    return atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSHeadPartBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSHeadPartBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSHeadPartBindings
 
@@ -58,10 +58,10 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSHeadPartBindings();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "self" string and schedules its release.  src: STRING "self"
-int init_BSScript_Constants_sSelfVarNameC_BGSBGSHeadPartBindings()
+void init_BSScript_Constants_sSelfVarNameC_BGSBGSHeadPartBindings()
 {
     BSFixedString_ctor_char(&sSelfVarNameC_BGSBGSHeadPartBindings, "self");
-    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSBGSHeadPartBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSBGSHeadPartBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSHeadPartBindings
 
@@ -73,10 +73,10 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSHeadPartBindings();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int init_BSScript_Constants_sStateVarNameC_BGSBGSHeadPartBindings()
+void init_BSScript_Constants_sStateVarNameC_BGSBGSHeadPartBindings()
 {
     BSFixedString_ctor_char(&sStateVarNameC_BGSBGSHeadPartBindings, "::State");
-    return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSHeadPartBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSHeadPartBindings);
 }
 
 // @f4 0x142ad2030  bsscript/bsscriptconstants.h:43

@@ -74,13 +74,13 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 struct BSNavmeshTriHandle {
     const uint32_t* pNavMeshInfo;
     uint16_t usTriangle;
-    int Print(char* buffer, uint32_t size) const;
+    void Print(char* buffer, uint32_t size) const;
 };
 
 // Prints a navmesh triangle location as "(Nav <id>, Tri <index>)" into the buffer.
-int BSNavmeshTriHandle::Print(char* apBuffer, uint32_t aiSize) const
+void BSNavmeshTriHandle::Print(char* apBuffer, uint32_t aiSize) const
 {
-    return FormatTextBuffer(apBuffer, aiSize, "(Nav 0x%08x, Tri %u)", pNavMeshInfo ? *pNavMeshInfo : 0, usTriangle);
+    FormatTextBuffer(apBuffer, aiSize, "(Nav 0x%08x, Tri %u)", pNavMeshInfo ? *pNavMeshInfo : 0, usTriangle);
 }
 }   // namespace ns_BSNavmeshTriHandle_Print
 

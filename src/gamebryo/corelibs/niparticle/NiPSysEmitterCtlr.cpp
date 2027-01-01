@@ -622,15 +622,14 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t NiPSysEmitterCtlr_ProcessClone(uint64_t self, uint64_t kCloning)
+void NiPSysEmitterCtlr_ProcessClone(uint64_t self, uint64_t kCloning)
 {
-    const uint64_t callResult1 = NiPSysModifierCtlr_ProcessClone();
+    NiPSysModifierCtlr_ProcessClone();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x60);
     if (value2 == 0) {
-        return callResult1;
+        return;
     }
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value2)->Invoke(kCloning);
-    return callResult2;
+    reinterpret_cast<DispatchInterface_24*>(value2)->Invoke(kCloning);
 }
 
 // @f4 0x141c5e270  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:55

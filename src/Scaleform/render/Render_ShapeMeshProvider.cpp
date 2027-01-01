@@ -7136,7 +7136,7 @@ struct MorphInterpolator
 };
 
 
-int Scaleform_Render_MorphInterpolator_Rewind(MorphInterpolator* apArg1)
+void Scaleform_Render_MorphInterpolator_Rewind(MorphInterpolator* apArg1)
 {
     apArg1->Pos2_Pos = apArg1->Pos2s_Pos;
     apArg1->Pos2_StartX = apArg1->Pos2s_StartX;
@@ -7152,7 +7152,6 @@ int Scaleform_Render_MorphInterpolator_Rewind(MorphInterpolator* apArg1)
     apArg1->Pos2_Stroke = apArg1->Pos2s_Stroke;
     apArg1->Pos2_Sfactor = apArg1->Pos2s_Sfactor;
     apArg1->m58 = apArg1->m90;
-    return apArg1->m90;
 }
 }   // namespace ns_Scaleform_Render_MorphInterpolator_Rewind
 

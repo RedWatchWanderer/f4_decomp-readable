@@ -688,7 +688,7 @@ __forceinline void Help_2(__int64& v1005, __int64& v1003, __int64& v1015, __int6
     }
 }
 
-__int64 hkcdGsk_Vector4Shape_getSupportingVertex(__int64 self, __int64 direction, __int64 vertexOut)
+void hkcdGsk_Vector4Shape_getSupportingVertex(__int64 self, __int64 direction, __int64 vertexOut)
 {
     __m128 v1001;
     __int64 v1002;
@@ -740,7 +740,6 @@ __int64 hkcdGsk_Vector4Shape_getSupportingVertex(__int64 self, __int64 direction
       v1028 = (__m128)(*(__m128*)((char*)(v1002) + (v1027)*8));
       *(__m128*)((char*)((__int64)(vertexOut))) = (__m128)(v1028);
     }
-    return (__int64)(v1027);
 }
 
 // @f4 0x14151a980  Havok/geometry/internal/algorithms/gsk/hkcdGskImpl.inl:1130

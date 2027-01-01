@@ -188,9 +188,9 @@ extern "C" void* hkClass_ctor(const void* cls, const char* name, const void* par
                                const void* members, int memberCount, const void* a11,
                                const void* a12, int a13, unsigned int a14);
 
-void* init_hclBufferDefinitionClass() // src: PDB 1.10.155 dynamic initializer for 'hclBufferDefinitionClass'
+void init_hclBufferDefinitionClass() // src: PDB 1.10.155 dynamic initializer for 'hclBufferDefinitionClass'
 {
-    return hkClass_ctor(hclBufferDefinitionClass, "hclBufferDefinition", hkReferencedObjectClass_2, 72,
+    hkClass_ctor(hclBufferDefinitionClass, "hclBufferDefinition", hkReferencedObjectClass_2, 72,
                          nullptr, 0, nullptr, 0, hclBufferDefinitionClass_Members, 6,
                          nullptr, nullptr, 0, 1u);
 }

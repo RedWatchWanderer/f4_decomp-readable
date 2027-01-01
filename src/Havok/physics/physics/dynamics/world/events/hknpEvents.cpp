@@ -14,13 +14,13 @@ struct hknpBodyActivationEvent {
     uint64_t unk00;
     uint32_t m_bodyId;
     uint8_t m_activated;
-    void* printCommand(hknpWorld* unused, void* stream);
+    void printCommand(hknpWorld* unused, void* stream);
 };
 
 void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 
-void* hknpBodyActivationEvent::printCommand(hknpWorld* world, void* out)
+void hknpBodyActivationEvent::printCommand(hknpWorld* world, void* out)
 {
     hkOstream_operator_shl_char_2(out, "BodyActivationEvent ");
     if (m_activated != 0)
@@ -29,7 +29,7 @@ void* hknpBodyActivationEvent::printCommand(hknpWorld* world, void* out)
         hkOstream_operator_shl_char_2(out, " Deactivated");
     uint32_t id = m_bodyId;
     void* result = hkOstream_operator_shl_char_2(out, " Id=");
-    return hkOstream_operator_shl_uint(result, id);
+    hkOstream_operator_shl_uint(result, id);
 }
 }   // namespace ns_hknpBodyActivationEvent_printCommand
 

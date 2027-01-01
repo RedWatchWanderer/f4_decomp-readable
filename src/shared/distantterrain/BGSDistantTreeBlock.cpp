@@ -583,7 +583,7 @@ void BGSDistantTreeBlock_CompressInstance(StoredInstanceData* aSourceInstance, I
 namespace ns_BGSDistantTreeBlock_ExpandInstance {
 float BSUtilities_ConvertHalfToFloat(uint32_t);
 
-uint32_t BGSDistantTreeBlock_ExpandInstance(uint64_t aSourceInstance, uint64_t aDestInstance)
+void BGSDistantTreeBlock_ExpandInstance(uint64_t aSourceInstance, uint64_t aDestInstance)
 {
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(aSourceInstance + 0x4);
     const float callResult1 = BSUtilities_ConvertHalfToFloat(static_cast<uint32_t>(value1));
@@ -604,7 +604,6 @@ uint32_t BGSDistantTreeBlock_ExpandInstance(uint64_t aSourceInstance, uint64_t a
     *reinterpret_cast<uint32_t*>(aDestInstance + 0x14) = value16;
     const uint8_t value18 = *reinterpret_cast<const uint8_t*>(aSourceInstance + 0xe);
     *reinterpret_cast<uint8_t*>(aDestInstance + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value18));
-    return static_cast<uint32_t>(value18);
 }
 }   // namespace ns_BGSDistantTreeBlock_ExpandInstance
 
@@ -7588,8 +7587,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDis
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDistantTreeBlock;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDistantTreeBlock(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDistantTreeBlock);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDistantTreeBlock(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDistantTreeBlock);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDistantTreeBlock
 

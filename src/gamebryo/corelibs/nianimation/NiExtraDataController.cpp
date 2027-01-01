@@ -242,7 +242,7 @@ struct NiExtraDataController {
     uint64_t m_spExtraData;
 };
 
-uint64_t NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t pkTarget)
+void NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t pkTarget)
 {
     const uint64_t value181 = typed1->m_spExtraData;
     if (!(value181 == 0)) {
@@ -253,30 +253,30 @@ uint64_t NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t
             reinterpret_cast<NiRefObject*>(value181)->DeleteThis();
         }
     }
-    const uint64_t callResult561 = NiTimeController_SetTarget(reinterpret_cast<uintptr_t>(typed1), pkTarget);
+    NiTimeController_SetTarget(reinterpret_cast<uintptr_t>(typed1), pkTarget);
     const uint64_t value611 = typed1->m_pkTarget;
     if (value611 == 0) {
-        return callResult561;
+        return;
     } else {
         const uint64_t callResult741 = NiObjectNET_GetExtraData(value611, reinterpret_cast<uintptr_t>(typed1) + 0x50);
         const uint64_t value791 = typed1->m_spExtraData;
         if (value791 == callResult741) {
-            return callResult741;
+            return;
         } else {
             if (!(callResult741 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult741)->value);
             }
             typed1->m_spExtraData = callResult741;
             if (value791 == 0) {
-                return callResult741;
+                return;
             } else {
                 const uint32_t atomicValue1061 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value791)->value));
                 if (atomicValue1061 != 0) {
-                    return callResult741;
+                    return;
                 } else {
                     const uint64_t value1121 = *reinterpret_cast<const uint64_t*>(value791);
-                    const uint64_t callResult1151 = reinterpret_cast<DispatchInterface_73*>(value791)->DeleteThis();
-                    return callResult1151;
+                    reinterpret_cast<DispatchInterface_73*>(value791)->DeleteThis();
+                    return;
                 }
             }
         }
