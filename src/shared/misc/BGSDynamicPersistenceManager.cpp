@@ -32,6 +32,7 @@
 #include "enums/BS_TASK_STATE.h"
 #include "BSTArray.inl"
 #include "NiPointer.h"
+#include "MemoryManager.h"
 
 // @f4 0x14018b5e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDynamicPersistenceManager_lambda_3917b636_operator_call {
@@ -402,15 +403,11 @@ void BGSDynamicPersistenceManager::Create()
 
 // @f4 0x14018b960  shared/misc/BGSDynamicPersistenceManager.cpp:111
 namespace ns_BGSDynamicPersistenceManager_Destroy {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 class BGSDynamicPersistenceManager;
 extern BGSDynamicPersistenceManager* pDynamicPersistenceManager;
 
 void BSTArray_dtor_QueuedPromoteReferencesTask(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BGSDynamicPersistenceManager_Destroy()
 {
@@ -418,10 +415,7 @@ void BGSDynamicPersistenceManager_Destroy()
     if (value != 0) {
         BSTArray_dtor_QueuedPromoteReferencesTask(value);
         BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager = 0;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        MemoryManager::Instance().Deallocate(value, false);
     }
     pDynamicPersistenceManager = 0;
 }
@@ -2070,12 +2064,6 @@ namespace ns_NiPointer_QueuedPromoteReferencesTask_scalar_deleting_dtor {
 // Drops the reference, deleting the object with the last one, then returns the holder to its
 // pool when bit 0 of a_flags asks for it.
 
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
-
 class QueuedPromoteReferencesTask
 {
 public:
@@ -2099,10 +2087,7 @@ NiPointer_QueuedPromoteReferencesTask* NiPointer_QueuedPromoteReferencesTask::Ni
         delete counted;
     }
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2110,12 +2095,8 @@ NiPointer_QueuedPromoteReferencesTask* NiPointer_QueuedPromoteReferencesTask::Ni
 
 // @f4 0x14018e570
 namespace ns_BGSDynamicPersistenceManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 void BSTArray_dtor_QueuedPromoteReferencesTask(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSDynamicPersistenceManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
@@ -2123,11 +2104,7 @@ void* BGSDynamicPersistenceManager_scalar_deleting_dtor(void* apArg1, int apArg2
     BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2135,20 +2112,11 @@ void* BGSDynamicPersistenceManager_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x14018e5d0
 namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_BGSDynamicPersistenceManager {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScrapSet_Entry_scalar_deleting_dtor_BGSDynamicPersistenceManager(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2160,8 +2128,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
 void QueuedPromoteReferencesTask_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* QueuedPromoteReferencesTask_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2169,9 +2135,7 @@ void* QueuedPromoteReferencesTask_scalar_deleting_dtor(void* object, uint32_t fl
     QueuedPromoteReferencesTask_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

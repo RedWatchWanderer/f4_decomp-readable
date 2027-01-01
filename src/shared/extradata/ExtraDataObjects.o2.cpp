@@ -793,41 +793,17 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112::BSTArrayAllocatorF
 
 // @f4 0x1400d9420  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSMagicShaderParticles {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 void BSTScatterTableHeapAllocator_Deallocate_BSMagicShaderParticles(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSMagicShaderParticles
 
 // @f4 0x1400d9460  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSActionData {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 void BSTScatterTableHeapAllocator_Deallocate_BGSActionData(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSActionData
 
@@ -839,18 +815,10 @@ struct BGSLoadGameSubBuffer
     void DeleteBuffer();
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(unsigned char* manager, int* counter);
-void MemoryManager_Deallocate(unsigned char* manager, void* link, void* context);
-
 void BGSLoadGameSubBuffer::DeleteBuffer()
 {
     void* link = Buffer;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, link, NULL);
+    MemoryManager::Instance().Deallocate(link, false);
     Buffer = NULL;
 }
 }   // namespace ns_BGSLoadGameSubBuffer_DeleteBuffer
@@ -858,19 +826,11 @@ void BGSLoadGameSubBuffer::DeleteBuffer()
 // @f4 0x1400d9500  game/savegame/buffers/BGSSaveLoadBuffer.h:44
 namespace ns_BGSSaveLoadBuffer_DeleteBuffer {
 class BGSSaveLoadBuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BGSSaveLoadBuffer_DeleteBuffer(BGSSaveLoadBuffer* apArg1)
 {
     void* lValue = *(void**)apArg1;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
+    MemoryManager::Instance().Deallocate(lValue, false);
     *(void**)apArg1 = 0;
 }
 }   // namespace ns_BGSSaveLoadBuffer_DeleteBuffer
@@ -2557,11 +2517,6 @@ bool BSFixedStringCS_QEmpty() { return BSFixedStringCS_QLength() == 0; }
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_BSMagicShaderParticles {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_SetAt_ExtraDataObjects_3(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
@@ -2581,10 +2536,7 @@ void BSTScatterTableBase_Rehash_BSMagicShaderParticles(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -2604,10 +2556,7 @@ void BSTScatterTableBase_Rehash_BSMagicShaderParticles(unsigned char* table)
                 BSTScatterTableKernel_SetAt_ExtraDataObjects_3(table, entries, hash, slot->item);
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSMagicShaderParticles
@@ -2618,11 +2567,6 @@ void BSTScatterTableBase_Rehash_BSMagicShaderParticles(unsigned char* table)
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_ExtraAnimSounds {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_SetAt_ExtraDataObjects_4(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
@@ -2642,10 +2586,7 @@ void BSTScatterTableBase_Rehash_ExtraAnimSounds(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -2665,10 +2606,7 @@ void BSTScatterTableBase_Rehash_ExtraAnimSounds(unsigned char* table)
                 BSTScatterTableKernel_SetAt_ExtraDataObjects_4(table, entries, hash, slot->item);
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_ExtraAnimSounds
@@ -3428,11 +3366,6 @@ struct NodePool;
 typedef void (*NodeCallback)(BSSimpleList_ExtraFollowerSwimBreadcrumb_ptr* node, void* context);
 
 void BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveAll(BSSimpleList_ExtraFollowerSwimBreadcrumb_ptr* node, int arg1, int arg2);
-void MemoryManager_UpdateInitState(NodePool* pool, int* initState);
-void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
-
-extern NodePool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
@@ -3450,9 +3383,7 @@ void BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveHead(ItemList* list, NodeCal
         else
         {
             BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveAll(pkNext, 0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
+            MemoryManager::Instance().Deallocate(pkNext, false);
         }
     }
     else
@@ -3468,17 +3399,6 @@ namespace ns_BSSimpleList_SayOnceTopicInfos_RemoveHead {
 // link move into the head, and that node is handed to the given deleter (with its context) or, without one, destroyed
 // (BSSimpleList_SayOnceTopicInfos_dtor) and its memory returned to the heap. An empty list just clears the head's item. The list and its
 // nodes are private stand-ins in own words; MemoryManager::Deallocate is bound by name.
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 struct BSSimpleList_SayOnceTopicInfos_ptr
 {
@@ -3512,7 +3432,7 @@ void SimpleList::BSSimpleList_SayOnceTopicInfos_RemoveHead(NodeDeleter apDealloc
         else
         {
             BSSimpleList_SayOnceTopicInfos_dtor(pkNext);
-            GetMemoryManager().Deallocate(pkNext, false);
+            MemoryManager::Instance().Deallocate(pkNext, false);
         }
     }
     else
@@ -4903,10 +4823,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ExtraDataObjects()
 
 // @f4 0x1429a62f0  shared/extradata/ExtraDataObjects.cpp:6477
 namespace ns_init_BreakableFXManager_LoadedBreakableFXMap {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* heap, int32_t* state);
-
 // Registers the table's teardown routine.  src: traced callee
 extern "C" void atexit_atonexit(void* routine);
 extern "C" char atexit_BreakableFXManager_LoadedBreakableFXMap[];
@@ -4947,11 +4863,8 @@ void init_BreakableFXManager_LoadedBreakableFXMap()
     BreakableFXManager_LoadedBreakableFXMap_uiFree = count;
     BreakableFXManager_LoadedBreakableFXMap_uiLastFree = count;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     Bucket* buckets = static_cast<Bucket*>(
-        reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(count * sizeof(Bucket), 0, false));
+        MemoryManager::Instance().Allocate(count * sizeof(Bucket), 0, false));
     BreakableFXManager_LoadedBreakableFXMap_pTable = buckets;
 
     if (buckets != NULL) {

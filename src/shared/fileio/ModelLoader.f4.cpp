@@ -1935,25 +1935,6 @@ bool QueuedReference::PopulateProjectToLoadArray(const TESObjectREFR &arRefr, co
 
 // @f4 0x1400e30a0  shared/fileio/ModelLoader.cpp:998
 namespace ns_QueuedReference_CreateAnimationGraph {
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
 {
@@ -2018,7 +1999,7 @@ public:
     {
         if (_InterlockedDecrement(&uiRefCount) == 0) {
             this->~BipedAnim();
-            MemoryManager::GetSingleton().Deallocate(this, false);
+            MemoryManager::Instance().Deallocate(this, false);
         }
     }
 };
@@ -2396,11 +2377,6 @@ namespace ns_ModelLoader_ctor {
 class BSThread;
 class ModelLoader;
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned auiAlignment, bool abAlignmentRequired);
-
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
@@ -2458,9 +2434,7 @@ public:
 class BackgroundProcessThread : public BSThread {
 public:
     static void *operator new(size_t aSize) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), aSize, 0x40, true);
+        return MemoryManager::Instance().Allocate(aSize, 0x40, true);
     }
     BackgroundProcessThread();
     char threadData[0x1400];

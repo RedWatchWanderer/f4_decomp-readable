@@ -35,6 +35,7 @@
 #include "layout/BSTArray_BSFixedString_BSScrapArrayAllocator.h"
 #include "layout/BSTScatterTableBase_unsigned_int_unsigned_int.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x1400301a0  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:108
 namespace ns_BGSAnimationSubGraphDataSingleton_dtor {
@@ -2817,11 +2818,6 @@ void VisitRecordBuckets(RecordBucket* buckets, RecordVisitor** visitor)
 // @f4 0x140034460  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
@@ -2841,10 +2837,7 @@ void BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(layout::BST
         }
         if (abFreeMemory) {
             unsigned char* storage = entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, storage, false);
+            MemoryManager::Instance().Deallocate(storage, false);
             counts.capacity = 0;
             entries = nullptr;
         }
@@ -3473,13 +3466,6 @@ void RaceSubGraphDataArray::BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140034fd0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 struct Key {
     uint32_t value;
 };
@@ -3521,9 +3507,7 @@ void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(BSTScatterTableB
             ++entry;
         }
         void* memory = table->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+        MemoryManager::Instance().Deallocate(memory, false);
         table->counts.uiSize = 0;
         table->counts.uiFree = 0;
         table->pTable = 0;
@@ -3859,26 +3843,6 @@ void IRaceSubGraphDataFunctor_operator_call(__int64 a0)
 
 // @f4 0x140035510
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSAnimationSubGraphDataSingleton {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, uint>: one slot of the hash table.
 struct BSTScatterTableEntry_unsigned_int_unsigned_int {
     uint32_t Key;
@@ -3894,7 +3858,7 @@ BSTScatterTableEntry_unsigned_int_unsigned_int* BSTScatterTableEntry_unsigned_in
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3902,20 +3866,13 @@ BSTScatterTableEntry_unsigned_int_unsigned_int* BSTScatterTableEntry_unsigned_in
 
 // @f4 0x140035560
 namespace ns_RaceSubGraphData_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void RaceSubGraphData_dtor(void* object);
 
 void* RaceSubGraphData_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     RaceSubGraphData_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3923,20 +3880,13 @@ void* RaceSubGraphData_scalar_deleting_dtor(void* object, unsigned int flags)
 
 // @f4 0x1400355c0
 namespace ns_SubGraphData_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void SubGraphData_dtor(void* object);
 
 void* SubGraphData_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     SubGraphData_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4103,17 +4053,9 @@ template unsigned int BSTArray<ns_BSTArray_RaceSubGraphData_BSTArrayHeapAllocato
 
 // @f4 0x1400359d0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSAnimationSubGraphDataSingleton {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-
 void* BSTScatterTableHeapAllocator_Allocate_BGSAnimationSubGraphDataSingleton(void*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(auiCount) * 16, 0, false);
+    return MemoryManager::Instance().Allocate(static_cast<uint64_t>(auiCount) * 16, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSAnimationSubGraphDataSingleton
 
@@ -4279,19 +4221,10 @@ void BSTArray_RaceSubGraphData_BSTArrayHeapAllocator_Clear(BSTArray_RaceSubGraph
 
 // @f4 0x140035c50  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSAnimationSubGraphDataSingleton {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 // src: uses the global memory manager's deallocator with the aligned flag clear.
 void FreeAllocatorEntry(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSAnimationSubGraphDataSingleton
 
@@ -4731,11 +4664,6 @@ void* BSTScatterTableEntry_QValue_BGSAnimationSubGraphDataSingleton(UnkObject* s
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton_2(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
@@ -4755,10 +4683,7 @@ void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(unsigned char*
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -4778,10 +4703,7 @@ void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(unsigned char*
                 BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton_2(table, entries, hash, slot->item);
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton

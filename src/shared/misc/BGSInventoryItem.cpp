@@ -212,11 +212,7 @@ BGSInventoryItem::Stack::Stack(const Stack& arSourceStack)
 // @f4 0x1401a56d0  shared/misc/BGSInventoryItem.cpp:531
 namespace ns_BGSInventoryItem_Stack_dtor {
 extern "C" void ExtraDataList_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
 extern "C" void* BGSInventoryItem_Stack_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct ExtraDataList {
     volatile long uiRefCount;
@@ -241,10 +237,7 @@ extern "C" void BGSInventoryItem_Stack_dtor(Stack* self)
     if (rdi != nullptr) {
         if (_InterlockedDecrement(&rdi->uiRefCount) == 0) {
             ExtraDataList_dtor(rdi);
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rdi, false);
+            MemoryManager::Instance().Deallocate(rdi, false);
         }
     }
     RefCounted2_1401a56d0* rcx = self->spNextStack;
@@ -341,20 +334,12 @@ struct Object10_1401a5760
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSInventoryItem_Stack_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-Object_1401a5760* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 // src: PC_PDB_2019 0x1401a5760
 void Stack::MakeDeepCopy(BSTSmartPointer_BGSInventoryItem_Stack* arspOutCopy) const
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Object_1401a5760* result2 = (Object_1401a5760*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+    Object_1401a5760* result2 = (Object_1401a5760*)(MemoryManager::Instance().Allocate(0 + 0x28, 0, false));
     Object_1401a5760* value5;
     if (result2 != 0)
     {
@@ -397,11 +382,7 @@ void Stack::MakeDeepCopy(BSTSmartPointer_BGSInventoryItem_Stack* arspOutCopy) co
     Object6_1401a5760* psourceStack = sub;
     while (psourceStack->m0 != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        Object_1401a5760* result5 = (Object_1401a5760*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+        Object_1401a5760* result5 = (Object_1401a5760*)(MemoryManager::Instance().Allocate(0 + 0x28, 0, false));
         Object_1401a5760* value17;
         if (result5 != 0)
         {
@@ -563,16 +544,11 @@ class BGSLoadFormBuffer;
 class BSExtraData;
 class ExtraDataList;
 
-extern uint8_t MemoryManager_Instance_cbuffer[];        // the memory manager instance
-extern unsigned int MemoryManager_Instance_uiinitFence;     // its init fence
-
 extern "C" void BaseExtraList_RemoveExtra_BSExtraData(void* apBaseExtraList, void* apExtra, bool abArg);
 extern "C" void* ExtraDataList_GetOutfitItem(void* apExtraList);
 extern "C" void ExtraDataList_LoadGame(void* apExtraList, BGSLoadFormBuffer* apLoadGameBuffer);
 extern "C" void* TESForm_GetFormByNumericID(unsigned int auiFormID);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* apLoadGameBuffer, void* apData, unsigned int auiSize, unsigned int auiCount);
-extern "C" void* MemoryManager_Allocate(void* apManager, unsigned __int64 auiSize, unsigned int auiAlignment, bool abZero);
-extern "C" void MemoryManager_UpdateInitState(void* apManager, unsigned int* apuiInitFence);
 extern "C" void BSReadWriteLock_LockForWrite(void* apLock);
 extern "C" void BSReadWriteLock_UnlockWrite(void* apLock);
 
@@ -610,9 +586,7 @@ public:
 
     static void* operator new(size_t auiSize)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, auiSize, 0, false);
+        return MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
 
     virtual void Unk_00();
@@ -697,19 +671,9 @@ void BGSInventoryItem::Stack::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x1401a5ca0  shared/misc/BGSInventoryItem.cpp:535
 namespace ns_BGSInventoryItem_Stack_operator_assign {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 inline void* Allocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // Extra data shared between stacks; the reference count is its first member.
@@ -1704,14 +1668,10 @@ extern "C" {
 extern const unsigned char BGSInventoryItem_Stack_vftable[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 extern unsigned char TESBoundObject_RTTI_Type_Descriptor[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 __int64 RTDynamicCast(__int64, int, __int64, __int64, int);
 void BGSLoadGameBuffer_LoadFormID(void*, unsigned int*);
 void* TESForm_GetFormByNumericID(unsigned int);
 void BGSLoadGameBuffer_LoadDataEndian(void*, unsigned int*, unsigned int, unsigned int);
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, unsigned int, int, int);
 ExtraDataList* ExtraDataList_ctor(ExtraDataList*);
 void BGSInventoryItem_Stack_LoadGame(void*, void*);
 }
@@ -1757,13 +1717,9 @@ void BGSInventoryItem::LoadGame(BGSLoadFormBuffer* loadBuffer) {
     BGSLoadGameBuffer_LoadDataEndian(loadBuffer, &istackCount, 4, 4);
     loadBuffer->pForm = pObject;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Stack* firstStack = (Stack*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    Stack* firstStack = (Stack*)MemoryManager::Instance().Allocate(0x28, 0, false);
     if (firstStack != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ExtraDataList* extraMem = (ExtraDataList*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+        ExtraDataList* extraMem = (ExtraDataList*)MemoryManager::Instance().Allocate(0x28, 0, false);
         ExtraDataList* extra = extraMem != nullptr ? ExtraDataList_ctor(extraMem) : nullptr;
         firstStack->uiRefCount = 0;
         firstStack->vtable = (void**)BGSInventoryItem_Stack_vftable;
@@ -1789,13 +1745,9 @@ void BGSInventoryItem::LoadGame(BGSLoadFormBuffer* loadBuffer) {
     for (Stack* pcurStack = spStackData; pcurStack != nullptr; pcurStack = pcurStack->spNextStack) {
         BGSInventoryItem_Stack_LoadGame(pcurStack, loadBuffer);
         if (--istackCount != 0) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            Stack* newStack = (Stack*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+            Stack* newStack = (Stack*)MemoryManager::Instance().Allocate(0x28, 0, false);
             if (newStack != nullptr) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                ExtraDataList* extraMem = (ExtraDataList*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+                ExtraDataList* extraMem = (ExtraDataList*)MemoryManager::Instance().Allocate(0x28, 0, false);
                 ExtraDataList* extra = extraMem != nullptr ? ExtraDataList_ctor(extraMem) : nullptr;
                 newStack->uiRefCount = 0;
                 newStack->vtable = (void**)BGSInventoryItem_Stack_vftable;
@@ -1890,11 +1842,7 @@ struct Record;
 void ClearEmbeddedList(Record* aList);
 
 extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
     extern unsigned int BSUntypedPointerHandle_21_5_hNull;
-    void MemoryManager_UpdateInitState(char* buffer, unsigned int* fence);
-    void MemoryManager_Deallocate(void* manager, void* object, bool freeIt);
 }
 
 struct BSHandleRefObject {
@@ -1965,9 +1913,7 @@ void BGSInventoryItem::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 if (oldExtra) {
                     if (_InterlockedDecrement(&oldExtra->refCount) == 0) {
                         ClearEmbeddedList((Record*)oldExtra);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldExtra, false);
+                        MemoryManager::Instance().Deallocate(oldExtra, false);
                     }
                 }
             }
@@ -5008,26 +4954,7 @@ template BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<FindExtra
 
 // @f4 0x1401a94c0  shared/misc/BGSInventoryItem.h:274
 namespace ns_BGSInventoryItem_ForEachExtraList_GetItemOwnershipFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -5220,26 +5147,7 @@ int BGSInventoryItem::BGSInventoryItem_ForEachStack_GetStealValueFunctor(GetStea
 
 // @f4 0x1401a9830  shared/misc/BGSInventoryItem.h:256
 namespace ns_BGSInventoryItem_ForEachStack_GetValueFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -5763,8 +5671,6 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 
 // BGSInventoryItem::Stack::~Stack  // src: PDB 1.10.155
 void BGSInventoryItem_Stack_dtor(void* stack);
-// MemoryManager::Deallocate  // src: PDB 1.10.155
-void MemoryManager_Deallocate(void* cbuffer, void* memory, bool aligned);
 // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);
 
@@ -5774,9 +5680,7 @@ void* BGSInventoryItem_Stack_scalar_deleting_dtor(void* thisPtr, unsigned int fl
     BGSInventoryItem_Stack_dtor(thisPtr);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisPtr, false);
+        MemoryManager::Instance().Deallocate(thisPtr, false);
     }
     return thisPtr;
 }

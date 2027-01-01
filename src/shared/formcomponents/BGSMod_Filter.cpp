@@ -48,17 +48,6 @@ bool BGSMod_Filter_lambda_4b841932_operator_call(void* context, ManagedObject* c
 
 // @f4 0x14004ecf0  shared/formcomponents/BGSMod_Filter.cpp:38
 namespace ns_BGSMod_Filter_Data_CreateAndLoad {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // A buffer prefixed with its size.
 struct Data {
     explicit Data(uint32_t size) : uiLen(size) {}
@@ -77,7 +66,7 @@ void TESFile_GetChunkData_char(TESFile* source, void* data);
 // Allocates a size-prefixed copy buffer for the source and fills it.
 Data* BGSMod_Filter_Data_CreateAndLoad(TESFile* apFile) {
     uint32_t uisize = apFile->m_actualChunkSize;
-    void* memory = GetMemoryManager().Allocate(static_cast<size_t>(uisize) + 4, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(static_cast<size_t>(uisize) + 4, 0, false);
     Data* buffer = memory ? new (memory) Data(uisize) : 0;
     TESFile_GetChunkData_char(apFile, buffer->data);
     return buffer;
@@ -124,11 +113,6 @@ void BGSMod_Filter_Test(void* arData)
 
 // @f4 0x14004f010  bscore/bststaticprimitivearray.h:45
 namespace ns_BSTStaticPrimitiveArray_char_Create {
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // A byte buffer prefixed with its length.
 struct BSTStaticPrimitiveArray_char {
     BSTStaticPrimitiveArray_char(uint32_t size) : uiLen(size) {}
@@ -140,9 +124,7 @@ struct BSTStaticPrimitiveArray_char {
 // src: reasoned name (allocates a length-prefixed buffer and copies the source bytes into it)
 BSTStaticPrimitiveArray_char* CreateSizedBuffer(uint32_t auiSize, const void* apSource)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, auiSize + sizeof(uint32_t), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(auiSize + sizeof(uint32_t), 0, false);
     BSTStaticPrimitiveArray_char* parray = new (memory) BSTStaticPrimitiveArray_char(auiSize);
     if (apSource)
         memcpy_s(parray->BufferA, parray->uiLen, apSource, parray->uiLen);

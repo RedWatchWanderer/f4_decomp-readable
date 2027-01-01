@@ -7,6 +7,7 @@
 #include <new>
 #include "TESForm.h"
 #include "shared/TableEntry.h"
+#include "MemoryManager.h"
 
 // @f4 0x140044970  shared/extradata/ExtraInitActions.cpp:45
 namespace ns_InitActionI_Append {
@@ -66,22 +67,6 @@ void InitActionI::Append(std::unique_ptr<InitActionI>& arHead, std::unique_ptr<I
 
 // @f4 0x140044d90  shared/extradata/ExtraInitActions.cpp:240
 namespace ns_ExtraInitActions_GetOrCreate {
-extern char MemoryManager_Instance_cbuffer[];       // MemoryManager cbuffer
-extern uint32_t MemoryManager_Instance_uiinitFence;     // MemoryManager uiinitFence
-
-class MemoryManager {
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAlignmentRequired);
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apInitFence);
-};
-
-
 class BSAutoReadLock {
 public:
     explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
@@ -100,7 +85,7 @@ class BSExtraData {
 public:
     BSExtraData(uint8_t aeType) : pNext(0), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
-    static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory);
 
     BSExtraData* pNext;   // 08

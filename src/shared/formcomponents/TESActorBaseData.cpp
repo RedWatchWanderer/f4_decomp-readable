@@ -393,7 +393,6 @@ void TESActorBaseData_InitializeDataComponent(TESActorBaseData* apThis)
 // @f4 0x140148210  shared/formcomponents/TESActorBaseData.cpp:163
 namespace ns_TESActorBaseData_ClearDataComponent {
 struct FactionRank;
-struct MemoryManager;
 
 struct BSTArrayHeapAllocator
 {
@@ -435,17 +434,11 @@ struct TESActorBaseData
     void TESActorBaseData_ClearDataComponent();
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* storage);
 
 inline void FreeTemplateForms(void* forms)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, forms, false);
+    MemoryManager::Instance().Deallocate(forms, false);
 }
 
 inline void BSTArray_FACTION_RANK::Clear()
@@ -2935,13 +2928,7 @@ void* BSTHashMapBase_ctor_TESLevCharacter(void* apArg1)
 
 // @f4 0x14014b180  bscore/BSTScatterTable.h:1012
 namespace ns_BSTScatterTableBase_ctor_TESLevCharacter {
-struct MemoryManager {
-    ScrapHeap* GetThreadScrapHeap();
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t BSTScatterTableKernel_deadbeef_TESLevCharacter;
-extern void MemoryManager_UpdateInitState(MemoryManager* mgr, int32_t* initFlag);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t align);
 
 struct BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr {
@@ -2954,10 +2941,7 @@ struct ScrapStorage {
     BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pTable;
 
     ScrapStorage() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        pThreadScrapHeap = MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
+        pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     }
 };
 
@@ -3350,13 +3334,7 @@ TESGlobal* LookupGlobalForm(void* context, const uint32_t* auiID)
 
 // @f4 0x14014b710
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1024 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTArrayBase_IAllocatorFunctor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1024(PolymorphicObject* object, uint32_t flags)
@@ -3365,12 +3343,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3379,26 +3352,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1
 
 // @f4 0x14014b760
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESLevCharacter {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<TESLevCharacter*, TESForm*>: one slot of the hash table.
 struct BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr {
     void* Key;
@@ -3414,7 +3367,7 @@ BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* BSTScatterTableEntry_TESLe
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3426,10 +3379,6 @@ void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(void* map);
 void NiFree_NiMemoryDefines(void* storage);
 extern const void* const NiTMap_TESForm_bool_vftable[];
 extern const void* const NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiTMapTESFormBool; REASONED destroys the object and conditionally releases its storage.
 void* DeleteNiTMapTESFormBool(void* object, uint32_t flags) {
@@ -3439,10 +3388,7 @@ void* DeleteNiTMapTESFormBool(void* object, uint32_t flags) {
     NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3450,7 +3396,6 @@ void* DeleteNiTMapTESFormBool(void* object, uint32_t flags) {
 
 // @f4 0x14014b830
 namespace ns_NiTMapBase_scalar_deleting_dtor_TESForm {
-struct MemoryManager;
 struct FormMapEntry;
 
 struct NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool
@@ -3462,19 +3407,13 @@ struct NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool
 };
 
 extern const void* const NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool* map);
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 inline void FreeMap(NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool* map)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, map, false);
+    MemoryManager::Instance().Deallocate(map, false);
 }
 
 NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool* NiTMapBase_scalar_deleting_dtor_TESForm(NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool* map, uint32_t deletionFlags)
@@ -3492,12 +3431,8 @@ NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool* NiTMapBase_scalar_del
 namespace ns_TESActorBaseData_scalar_deleting_dtor {
 extern const unsigned char BaseFormComponent_vftable[];
 extern const unsigned char TESActorBaseData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 void TESActorBaseData_ClearDataComponent(void* component);
-void MemoryManager_Deallocate(void* manager, void* memory, bool noFree);
-void MemoryManager_UpdateInitState(void* buffer, unsigned* fence);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -3521,9 +3456,7 @@ TESActorBaseData* TESActorBaseData_scalar_deleting_dtor(TESActorBaseData* self, 
     BSTArrayHeapAllocator_dtor(&self->FactionsA);
     self->vftable = (void*)BaseFormComponent_vftable;
     if ((flag & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -3639,20 +3572,9 @@ void BSTSmallArrayHeapAllocator_1024_Allocate(void* apArg1, void* auiMinNewSize,
 
 // @f4 0x14014bad0  gamebryo/corelibs/nimain/nitdefaultallocator.h:30
 namespace ns_DFALL_NiTMapItem_TESForm_bool_Allocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* DFALL_NiTMapItem_TESForm_bool_Allocate()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 24, 0, false);
+    return MemoryManager::Instance().Allocate(24, 0, false);
 }
 }   // namespace ns_DFALL_NiTMapItem_TESForm_bool_Allocate
 
@@ -3801,21 +3723,9 @@ void BSTScatterTableScrapAllocator_Deallocate_TESLevCharacter(void* apArg1)
 
 // @f4 0x14014bc10  gamebryo/corelibs/nimain/nitdefaultallocator.h:34
 namespace ns_DFALL_NiTMapItem_TESForm_bool_Deallocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 void DFALL_NiTMapItem_TESForm_bool_Deallocate(void*, void* p)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 }   // namespace ns_DFALL_NiTMapItem_TESForm_bool_Deallocate
 
@@ -3837,25 +3747,16 @@ public:
     void DeleteItem(NiTMapItem<TESForm*, bool>* item);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initializationState);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 // RTTI: NiTMap<TESForm*, bool>, slot 6 (free_value).
 void NiTMap<TESForm*, bool>::DeleteItem(NiTMapItem<TESForm*, bool>* pkItem)
 {
     pkItem->m_val = false;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkItem, false);
+    MemoryManager::Instance().Deallocate(pkItem, false);
 }
 }   // namespace ns_NiTMap_TESForm_bool_DeleteItem
 
 // @f4 0x14014bcb0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_DestructItems {
-class ScrapHeap;
-
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator*) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase*) throw();
 
@@ -4208,12 +4109,6 @@ extern "C" void BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_MoveItems(Ar
 // @f4 0x14014c100  gamebryo/corelibs/nimain/nitmap.inl:26
 namespace ns_NiTMap_TESForm_bool_NewItem {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 template <class Key, class Value>
 class NiTMap;
 
@@ -4221,10 +4116,7 @@ class NiTMap;
 // src: RTTI and modding community, map item allocation.
 NiTMapItem<TESForm*, bool>* NiTMap_TESForm_bool_NewItem(NiTMap<TESForm*, bool>*)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return static_cast<NiTMapItem<TESForm*, bool>*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiTMapItem<TESForm*, bool>), 0, false));
+    return static_cast<NiTMapItem<TESForm*, bool>*>(MemoryManager::Instance().Allocate(sizeof(NiTMapItem<TESForm*, bool>), 0, false));
 }
 }   // namespace ns_NiTMap_TESForm_bool_NewItem
 

@@ -3678,26 +3678,7 @@ void BipedAnim::ForEachBipedObject<BuildObjectArrayFunctor>(const BuildObjectArr
 
 // @f4 0x1401c63b0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_61e0ec46 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -5419,8 +5400,6 @@ extern "C" void Unculler_operator_call(List* self, Node* apParent)
 
 // @f4 0x1401c7e90
 namespace ns_BSModelDB_HandleListHead_HandleList_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 struct HandleBucket
@@ -5445,8 +5424,6 @@ struct HandleList
 
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* entry);
 void BSResource_EntryQueue_Push_NiNode(HandleBucket* bucket, void* entry);
-void MemoryManager_UpdateInitState(void* cbuffer, unsigned* fence);
-void MemoryManager_Deallocate(void* cbuffer, void* object, bool freeMemory);
 
 // BSModelDB::HandleListHead::HandleList::`scalar deleting destructor'  // src: PC_PDB_2019 0x1401c7e90
 void* BSModelDB_HandleListHead_HandleList_scalar_deleting_dtor(HandleList* object, unsigned int flags)
@@ -5467,9 +5444,7 @@ void* BSModelDB_HandleListHead_HandleList_scalar_deleting_dtor(HandleList* objec
     }
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5480,18 +5455,11 @@ namespace ns_OwnedController_scalar_deleting_dtor {
 struct OwnedController { char pad00[0x18]; layout::NiPointer_NiAVObject spAttachRootOverride; };   // the members used here
 
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void ReferenceEffectController_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* OwnedController_scalar_deleting_dtor(OwnedController* self, uint32_t flags) {
@@ -5513,8 +5481,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
 void ReferenceEffectController_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* ReferenceEffectController_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -5522,9 +5488,7 @@ void* ReferenceEffectController_scalar_deleting_dtor(void* object, uint32_t flag
     ReferenceEffectController_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5732,17 +5696,9 @@ void BSConnectPoint::Parents::Add(const Parents& arAddParents)
 
 // @f4 0x1401c8340  bsmain/BSModelDB.h:299
 namespace ns_BSModelDB_HandleListHead_HandleList_AddTo {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 inline void* Allocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct Item;
@@ -6044,11 +6000,6 @@ struct ArrayHeader {
     int field_04;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-
 // Releases every reference held in a counted array of objects and frees the array block.
 void NiTNewInterface_NiPointer_NiAVObject_Deallocate(NiRefObject** items)
 {
@@ -6064,9 +6015,7 @@ void NiTNewInterface_NiPointer_NiAVObject_Deallocate(NiRefObject** items)
                     object->DeleteThis();
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, header, false);
+        MemoryManager::Instance().Deallocate(header, false);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiAVObject_Deallocate

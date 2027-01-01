@@ -5008,10 +5008,6 @@ int BSFaceGenUtils_lambda_6c626738_operator_call(TypeMatcher* matcher, Form** ar
 namespace ns_BSResource_REntryCache_Acquire_lambda_c1bff3f2 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-
 template <class T>
 class BSTAtomicValue {
 public:
@@ -7519,10 +7515,6 @@ namespace ns_std_Allocate_float {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint32_t unk00;  // 00
 };
@@ -7530,10 +7522,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 Item* std_Allocate_float(size_t _Count)
@@ -8587,9 +8576,6 @@ namespace ns_std_vector_float_std_allocator_float_Reallocate {
 // std::vector<float, std::allocator<float> >::_Reallocate: move the elements into a fresh
 // array of exactly _Count elements and release the old array.
 
-extern uint32_t MemoryManager_Instance_uiinitFence;   // MemoryManager's init fence
-extern uint8_t MemoryManager_Instance_cbuffer[];  // MemoryManager's buffer
-
 namespace std
 {
 struct __declspec(dllimport) _Container_base0 {
@@ -8599,23 +8585,15 @@ struct __declspec(dllimport) _Container_base0 {
 __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc();
 }
 
-extern "C" void MemoryManager_UpdateInitState(void* cbuffer, uint32_t* fence);                            // MemoryManager::UpdateInitState
-extern "C" void* MemoryManager_Allocate(void* cbuffer, uint64_t size, uint32_t align, bool zero);  // MemoryManager::Allocate
-extern "C" void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool aligned);                    // MemoryManager::Deallocate
-
 // The engine's operator new and operator delete: every allocation goes through MemoryManager.
 inline void* operator new(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 inline void operator delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, false);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 class FloatVector : public std::_Container_base0
@@ -8707,10 +8685,6 @@ namespace ns_std_Wrap_alloc_std_allocator_float_allocate {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint32_t unk00;  // 00
 };
@@ -8718,10 +8692,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 // The allocator object; this function does not use it.
@@ -8747,22 +8718,13 @@ namespace std {
 __declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
 }
 
-void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, int flags);
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 // Allocates storage for the given number of 4-byte elements; throws std::bad_alloc when too large or out of memory.
 void* std_allocator_float_allocate(void* unused, size_t _Count)
 {
     void* result = 0;
     if (_Count) {
         if (_Count <= 0x3fffffffffffffff) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            result = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * 4, 0, 0);
+            result = MemoryManager::Instance().Allocate(_Count * 4, 0, false);
         }
         if (!result) {
             std::_Xbad_alloc();

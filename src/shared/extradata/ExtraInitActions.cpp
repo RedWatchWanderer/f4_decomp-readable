@@ -1124,26 +1124,6 @@ S* std_unique_ptr_operator_assign_InitActionI_nullptr_t(S* self)
 
 // @f4 0x140045c60
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_InitActionI {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, IBSTCreator<InitActionI>*>: one slot of the hash table.
 struct BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr {
     uint32_t Key;
@@ -1159,7 +1139,7 @@ BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* BSTScatterTableE
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1167,19 +1147,9 @@ BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* BSTScatterTableE
 
 // @f4 0x140045cb0
 namespace ns_ExtraInitActions_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
-
 inline void ReleaseMemory(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 
 class BSExtraData

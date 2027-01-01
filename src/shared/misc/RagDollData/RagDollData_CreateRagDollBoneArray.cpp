@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "types/RagDollBone.h"
+#include "MemoryManager.h"
 
 struct NiNode;
 struct NiAVObject;
@@ -7,11 +8,6 @@ struct TESObjectREFR;
 class RagDollData;
 
 extern "C" {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned* fence);
-void MemoryManager_Deallocate(unsigned char* buffer, void* block, bool bForce);
 unsigned char RagDollData_CountRagDollBones(NiNode* node);
 void RagDollData_UpdateRagDollDataFromNode(RagDollData* data, NiNode* node, unsigned int* boneIndex, bool bInitial);
 void* operator_new_array(size_t size);
@@ -62,10 +58,7 @@ void RagDollData::CreateRagDollBoneArray(TESObjectREFR* apRef) // src: PC_PDB_20
     RagDollBone* pBoneArray = this->pBoneArray;
     this->iBoneCount = 0;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pBoneArray, false);
+    MemoryManager::Instance().Deallocate(pBoneArray, false);
 
     if (apRef == nullptr || apRef->vtable->Get3D(apRef) == nullptr)
         return;

@@ -126,18 +126,11 @@ struct CameraCollisionRig
     void Init();
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 CameraCollisionRigImpl_ctor(unsigned __int64);
 
 void CameraCollisionRig::Init()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x220, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x220, 0, false);
 	if (r1)
 	{
 	unsigned __int64 r2 = CameraCollisionRigImpl_ctor(r1);
@@ -5764,18 +5757,6 @@ void bhkCollisionQueryRequest_dtor(HalfCountedHolder38* holder)
 
 // @f4 0x14082bd70
 namespace ns_CameraCollisionRigImpl_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-// Returns the memory manager, initialising it on first use.
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct BSTextureSlot;
 void bhkCollisionQuery_CancelQuery(BSTextureSlot* slot);
 
@@ -5801,7 +5782,7 @@ struct CameraCollisionRigImpl {
 CameraCollisionRigImpl* CameraCollisionRigImpl_scalar_deleting_dtor(CameraCollisionRigImpl* set, uint32_t flags) {
     set->Clear();
     if (flags & 1) {
-        GetMemoryManager()->Deallocate(set, false);
+        MemoryManager::Instance().Deallocate(set, false);
     }
     return set;
 }

@@ -13,6 +13,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x1407fe8c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationSystemFileLoadUtils_lambda_3917b636_operator_call {
@@ -541,12 +542,6 @@ int BSQueuedResourceCollection_ProcessBusyHandles_lambda_c9ed5910(SlotTable* tab
 
 // @f4 0x1407ff650
 namespace ns_AnimationSystemUtils_QueuedReferenceAnimationTask_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 namespace AnimationSystemUtils {
 
 struct AnimationTargetHandle {
@@ -585,10 +580,7 @@ struct QueuedReferenceAnimationTask : IAnimationGraphManagerLoadingTask_dtor_ {
 
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     void* AnimationSystemUtils_QueuedReferenceAnimationTask_scalar_deleting_dtor(uint32_t flags);

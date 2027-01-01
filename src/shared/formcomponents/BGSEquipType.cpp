@@ -15,6 +15,7 @@
 #include "types/BGSEquipType.h"
 #include "layout/BGSObjectInstance.h"
 #include "layout/BSTSmartPointer_TBO_InstanceData.h"
+#include "MemoryManager.h"
 
 // @f4 0x14013f3b0  shared/formcomponents/BGSEquipType.cpp:36
 extern void* BGSEquipType_vftable[];
@@ -530,11 +531,6 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f024e4b1_lambda_0c1b314e(BGSEquipSl
 // @f4 0x14013fcd0
 #pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 namespace ns_BGSEquipType_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BaseFormComponent_DESTRUCTOR_DECLARED
 #define BaseFormComponent_DESTRUCTOR_DECLARED
 class BaseFormComponent {
@@ -547,10 +543,7 @@ BaseFormComponent* BGSEquipType_scalar_deleting_dtor(BaseFormComponent* object, 
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -45,6 +45,7 @@
 #include "layout/BSTBTree_TESObjectREFR.h"
 #include "layout/BSTScrapSet_TESObjectREFR.h"
 #include "NiPointer.h"
+#include "MemoryManager.h"
 
 // @f4 0x140060f10  shared/havok/HeightFieldCaster.cpp:539
 class HeightField {
@@ -2445,14 +2446,6 @@ struct BSTScatterTableTraits
     typedef BSTScatterTableEntry<Key, Value, KeyValuePolicy> EntryType;
 };
 
-extern "C"
-{
-    void MemoryManager_UpdateInitState(char* cbuffer, unsigned int* fence);
-    void MemoryManager_Deallocate(char* cbuffer, void* ptr, bool unk);
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
-}
-
 template <class Traits>
 class BSTScatterTableBase
 {
@@ -2478,9 +2471,7 @@ public:
             if (abFreeMemory)
             {
                 Entry* pTable = m_pTable;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pTable, false);
+                MemoryManager::Instance().Deallocate(pTable, false);
                 m_uiCapacity = 0;
                 m_pTable = 0;
             }
@@ -3836,21 +3827,12 @@ struct BSTScatterTableEntry
     void* pNext; // +0x8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESObjectCELL_BSTSetKeyValuePolicy(BSTScatterTableEntry* apArg1, unsigned char apArg2)
 {
     apArg1->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3858,20 +3840,11 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESObjectCELL_BSTSetKeyValuePoli
 
 // @f4 0x140066200
 namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_TESObjectREFR {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScrapSet_Entry_scalar_deleting_dtor_TESObjectREFR(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4159,35 +4132,17 @@ void BSTBTreePolicy_ClearImpl_TESObjectREFR_BSTScrapSet(BSTBTreePolicy* self, bo
 
 // @f4 0x140066600  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESObjectREFR_NiPointer {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BSTScatterTableHeapAllocator_Deallocate_TESObjectREFR_NiPointer(void* apArg1, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apBlock, 0);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESObjectREFR_NiPointer
 
 // @f4 0x140066640  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESObjectCELL_BSTSetKeyValuePolicy {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BSTScatterTableHeapAllocator_Deallocate_TESObjectCELL_BSTSetKeyValuePolicy(void* apArg1, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apBlock, 0);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESObjectCELL_BSTSetKeyValuePolicy
 
@@ -4838,33 +4793,6 @@ bool BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(const layout::BSTBTreePolicy_
 namespace ns_BSTScatterTableBase_Rehash_TESObjectREFR_NiPointer {
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
 
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PC_PDB_2019
 namespace BSCRC32 {
     // src: PC_PDB_2019 0x141b10830
@@ -4990,33 +4918,6 @@ template void BSTScatterTableBase<RefrTraits>::Rehash();
 // @f4 0x1400670b0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_TESObjectCELL_BSTSetKeyValuePolicy {
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
-
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // src: PC_PDB_2019
 namespace BSCRC32 {

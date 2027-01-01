@@ -582,11 +582,7 @@ void BSFaceGenNiNode::BSFaceGenNiNode_UpdateDownwardPass(NiUpdateData& UpdateDat
 // @f4 0x140685870  shared/facegen/BSFaceGenNiNode.cpp:569
 namespace ns_BSFaceGenNiNode_FixSkinInstances_BSTriShape {
 extern unsigned char BSTScatterTableKernel_deadbeef_NiAVObject_BSTScatterTableScrapAllocator[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
-extern void MemoryManager_UpdateInitState(unsigned char* a, unsigned int* b);
-extern void* MemoryManager_GetThreadScrapHeap(unsigned char* a);
 extern void* ScrapHeap_Allocate(void* heap, size_t size, unsigned int alignment);
 extern void BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap(void* self, void* root, void* tri, void* map, bool warn);
 extern void BSTScatterTableBase_dtor_NiAVObject_BSTScatterTableScrapAllocator(void* base);
@@ -626,9 +622,7 @@ struct BoneMap
         base.uiFree = size;
         base.uiLastFree = size;
         base.pTerminator = BSTScatterTableKernel_deadbeef_NiAVObject_BSTScatterTableScrapAllocator;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        base.pThreadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+        base.pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
         void* table = ScrapHeap_Allocate(base.pThreadScrapHeap, (size_t)base.uiSize * sizeof(BSTScatterTableEntry_BSFixedString_NiAVObject_ptr), 16);
         base.pTable = (BSTScatterTableEntry_BSFixedString_NiAVObject_ptr*)table;
         if (table)
@@ -1660,13 +1654,7 @@ void* BSTHashMapBase_ctor_BSFixedString_NiAVObject(void* apArg1)
 
 // @f4 0x140686ad0  bscore/BSTScatterTable.h:1012
 namespace ns_BSTScatterTableBase_ctor_BSFixedString_NiAVObject {
-struct MemoryManager {
-    ScrapHeap* GetThreadScrapHeap();
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t BSTScatterTableKernel_deadbeef_NiAVObject_BSTScatterTableScrapAllocator;
-extern void MemoryManager_UpdateInitState(MemoryManager* mgr, int32_t* initFlag);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t align);
 
 struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr {
@@ -1679,10 +1667,7 @@ struct ScrapStorage {
     BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pTable;
 
     ScrapStorage() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        pThreadScrapHeap = MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
+        pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     }
 };
 
@@ -1927,10 +1912,6 @@ int DoClearMorphingData_operator_call(void* apArg1, void* apGeometry)
 }   // namespace ns_DoClearMorphingData_operator_call
 
 // @f4 0x140686f50
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_NiAVObject(void* apArg1, int apArg2)
@@ -1939,33 +1920,21 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_NiAVObject(void* a
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x140686fb0
 namespace ns_BSFaceGenNiNode_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSFaceGenNiNode_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSFaceGenNiNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSFaceGenNiNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

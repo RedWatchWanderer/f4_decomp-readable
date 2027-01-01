@@ -390,9 +390,7 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* apInputFilenameAndPath
     inStream.vptr = vtable;
     if (tableA != 0) {
         BSTScatterTableBase_dtor_NiObjectNET(tableA + 8);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, tableA, 0);
+        MemoryManager::Instance().Deallocate(tableA, false);
     }
     rootA = inStream.spNodeReferences;
     inStream.pObjectRefMap = 0;
@@ -576,10 +574,7 @@ struct HavokFileStreambufWriter
 	unsigned char bOwned;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* HavokFileStreambufWriter_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BSFile_ctor_char(unsigned __int64, unsigned __int64, unsigned int, unsigned int, unsigned char);
 
 HavokFileStreambufWriter* HavokFileStreambufWriter_ctor(HavokFileStreambufWriter* apThis, unsigned __int64 apName)
@@ -587,11 +582,7 @@ HavokFileStreambufWriter* HavokFileStreambufWriter_ctor(HavokFileStreambufWriter
 	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->bOwned = 1;
 	apThis->pVtable = HavokFileStreambufWriter_vftable;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x1b0, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x1b0, 0, false);
 	if (r1)
 	{
 	unsigned __int64 r2 = BSFile_ctor_char(r1, apName, NiFile::WRITE_ONLY, 0x2800, 0);

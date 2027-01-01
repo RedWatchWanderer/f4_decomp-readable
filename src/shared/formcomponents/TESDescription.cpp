@@ -16,6 +16,7 @@
 #include "shared/BGSLocalizedStringDL.h"
 #include "types/ScrapHeap.h"
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
+#include "MemoryManager.h"
 
 // @f4 0x14014fa00  shared/formcomponents/TESDescription.cpp:67
 extern void BGSLocalizedStringDL_ctor(BGSLocalizedStringDL *string);
@@ -206,21 +207,6 @@ bool TESDescription_lambda_3e6a09c2_helper_func_cdecl(void* const& aHandle)
 
 // @f4 0x14014ff40  shared/misc/GlobalFunc.h:166
 namespace ns_ReplaceTagsWithText_DescriptionReplaceTagsFunc {
-class MemoryManager {
-public:
-  static void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-  ScrapHeap *GetThreadScrapHeap();
-};
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager &GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager::MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
-
-
 class BSString {
 public:
   char *pString;
@@ -264,7 +250,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
   if (!strchr(aInOutText.c_str(), '<'))
     return;
   unsigned uibuffsize = aInOutText.length() + 1;
-  char *pbuffer = (char *)GetMemoryManager().GetThreadScrapHeap()->Allocate(uibuffsize, 8);
+  char *pbuffer = (char *)MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uibuffsize, 8);
   strcpy_s(pbuffer, uibuffsize, aInOutText.c_str());
   aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_Set("", 0);
   char *cursor = pbuffer;
@@ -312,7 +298,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
     open = strchr(cursor, '<');
   }
   aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(cursor);
-  GetMemoryManager().GetThreadScrapHeap()->Deallocate(pbuffer);
+  MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pbuffer);
 }
 
 template void ReplaceTagsWithText<DescriptionReplaceTagsFunc>(BSString &, DescriptionReplaceTagsFunc &);
@@ -322,21 +308,12 @@ template void ReplaceTagsWithText<DescriptionReplaceTagsFunc>(BSString &, Descri
 namespace ns_DescriptionReplaceTagsFunc_dtor {
 struct DescriptionReplaceTagsFunc { layout::BSStringT_char_DynamicMemoryManagementPol cBuffer; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void DescriptionReplaceTagsFunc_dtor(DescriptionReplaceTagsFunc* apArg1)
 {
     void* obj = apArg1->cBuffer.pString;
     if (obj != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
         apArg1->cBuffer.pString = nullptr;
     }
 }
@@ -371,11 +348,6 @@ const char* DescriptionReplaceTagsFunc_operator_call(BSString* self, const char*
 // @f4 0x140150370
 #pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 namespace ns_TESDescription_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BaseFormComponent_DESTRUCTOR_DECLARED
 #define BaseFormComponent_DESTRUCTOR_DECLARED
 class BaseFormComponent {
@@ -388,10 +360,7 @@ BaseFormComponent* TESDescription_scalar_deleting_dtor(BaseFormComponent* object
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

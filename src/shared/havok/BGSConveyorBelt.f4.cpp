@@ -15,6 +15,7 @@
 #include "enums/BGSConveyorBelt.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "TESObjectREFR.h"
+#include "MemoryManager.h"
 
 // @f4 0x140057080  shared/havok/BGSConveyorBelt.cpp:510
 namespace ns_BGSConveyorBelt_Remove {
@@ -408,27 +409,7 @@ BGSConveyorBelt::ConveyorBelt::ConveyorBelt(BSFixedString const& arTarget, hkVec
 
 // @f4 0x140058b30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSConveyorBelt_ConveyorBelt_InitActionI_Create {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -479,7 +460,7 @@ public:
 template <>
 InitActionI* BSTDerivedCreator<BGSConveyorBelt::ConveyorBelt, InitActionI>::Create()
 {
-    void* memory = GetMemoryManager().Allocate(0x40, 16, true);  // sizeof(BGSConveyorBelt::ConveyorBelt)
+    void* memory = MemoryManager::Instance().Allocate(0x40, 16, true);  // sizeof(BGSConveyorBelt::ConveyorBelt)
     return memory ? new (memory) BGSConveyorBelt::ConveyorBelt : 0;
 }
 }   // namespace ns_BSTDerivedCreator_BGSConveyorBelt_ConveyorBelt_InitActionI_Create

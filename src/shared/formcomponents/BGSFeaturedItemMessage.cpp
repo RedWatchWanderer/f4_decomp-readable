@@ -6,6 +6,7 @@
 #include <typeinfo>
 #include "types/BGSMessage.h"
 #include "types/BGSFeaturedItemMessage.h"
+#include "MemoryManager.h"
 
 // @f4 0x140049b10  shared/formcomponents/BGSFeaturedItemMessage.cpp:25
 namespace ns_BGSFeaturedItemMessage_ctor {
@@ -169,11 +170,7 @@ struct Object
     void* pFeaturedItemMessage; // +0x8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BaseFormComponent_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSFeaturedItemMessage_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
@@ -181,11 +178,7 @@ void* BGSFeaturedItemMessage_scalar_deleting_dtor(Object* apArg1, unsigned char 
     apArg1->m0 = BaseFormComponent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

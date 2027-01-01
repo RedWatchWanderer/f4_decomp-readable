@@ -477,22 +477,13 @@ struct BaseFormComponent
 
 
 extern const void* BaseFormComponent_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 BaseFormComponent* TESValueForm_scalar_deleting_dtor(BaseFormComponent* component, uint8_t deletionFlags)
 {
     component->vtable = BaseFormComponent_vftable;
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, component, false);
+        MemoryManager::Instance().Deallocate(component, false);
     }
     return component;
 }

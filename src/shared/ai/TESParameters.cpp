@@ -200,17 +200,6 @@ class TESFile;
 class MagicItem : public TESForm {
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                                   // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                        // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: modding community
 class BSFixedString {
 public:
@@ -292,7 +281,7 @@ void TESParameters::Copy(const FUNCTION_DATA& arFuncData, FUNCTION_DATA& arCopyT
             BSFixedString* pstring = (BSFixedString*)arCopyToFuncData.pParam[i];
             if (pstring) {
                 pstring->BSFixedString_dtor();
-                GetMemoryManager().Deallocate(pstring, false);
+                MemoryManager::Instance().Deallocate(pstring, false);
             }
             arCopyToFuncData.pParam[i] = 0;
         }
@@ -305,7 +294,7 @@ void TESParameters::Copy(const FUNCTION_DATA& arFuncData, FUNCTION_DATA& arCopyT
         if (GetParamIsString(arFuncData, i)) {
             const BSFixedString* pstring = (const BSFixedString*)arFuncData.pParam[i];
             if (pstring) {
-                void* pMemory = GetMemoryManager().Allocate(sizeof(BSFixedString), 0, false);
+                void* pMemory = MemoryManager::Instance().Allocate(sizeof(BSFixedString), 0, false);
                 arCopyToFuncData.pParam[i] = pMemory ? ((BSFixedString*)pMemory)->BSFixedString_ctor_2(*pstring) : 0;
             } else {
                 arCopyToFuncData.pParam[i] = 0;

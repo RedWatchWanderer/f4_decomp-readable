@@ -2807,19 +2807,9 @@ namespace std
     };
 }
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 inline void FreeContainerProxy(void* proxy)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, proxy, false);
+    MemoryManager::Instance().Deallocate(proxy, false);
 }
 
 void std_Deque_alloc_dtor_Value(std::_Container_base12* container)
@@ -2841,12 +2831,6 @@ struct __declspec(dllimport) _Container_base12
 };
 }
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
-
 struct std__Deque_alloc : std::_Container_base12
 {
     void* _Myproxy;
@@ -2856,9 +2840,7 @@ void std_Deque_alloc_dtor_Reader(std__Deque_alloc* collection)
 {
     collection->_Orphan_all();
     void* buffer = collection->_Myproxy;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, false);
+    MemoryManager::Instance().Deallocate(buffer, false);
     collection->_Myproxy = 0;
     collection->_Container_base12::~_Container_base12();
 }
@@ -2866,10 +2848,6 @@ void std_Deque_alloc_dtor_Reader(std__Deque_alloc* collection)
 
 // @f4 0x1401d13a0  VC/xstring:963
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
 struct std_basic_string_char {
     union {
         char buf[16];
@@ -2885,9 +2863,7 @@ void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_alloc
 {
     if (_Myres >= 16) {
         char* p = ptr;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
     _Myres = 15;
     _Mysize = 0;
@@ -2897,12 +2873,7 @@ void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_alloc
 
 // @f4 0x1401d1410  VC/deque:1221
 namespace ns_std_deque_Json_Value_std_allocator_Json_Value_dtor {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void std_deque_Json_Value_std_allocator_Json_Value_Tidy(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* proxy, bool aligned);
 
 namespace std {
 struct _Container_base12 {
@@ -2917,9 +2888,7 @@ void std_deque_Json_Value_std_allocator_Json_Value_dtor(std::_Container_base12* 
     std_deque_Json_Value_std_allocator_Json_Value_Tidy(container);
     container->_Orphan_all();
     void* proxy = container->_Myproxy;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, proxy, false);
+    MemoryManager::Instance().Deallocate(proxy, false);
     container->_Myproxy = 0;
     container->~_Container_base12();
 }
@@ -3016,12 +2985,6 @@ void EditorMarkerRemover::EditorMarkerRemover_dtor()
 
 // @f4 0x1401d15b0
 namespace ns_Json_Reader_ErrorInfo_dtor {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
-
 struct ErrorInfo
 {
     uint64_t unk00;
@@ -3039,10 +3002,7 @@ void Json_Reader_ErrorInfo_dtor(ErrorInfo* holder)
     {
         void* buffer = holder->message___Bx__Ptr;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, false);
+        MemoryManager::Instance().Deallocate(buffer, false);
     }
 
     holder->message___Myres = 0xf;
@@ -3053,13 +3013,8 @@ void Json_Reader_ErrorInfo_dtor(ErrorInfo* holder)
 
 // @f4 0x1401d1640
 namespace ns_Json_Reader_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* manager, BSSpinLock* lock);
 extern "C" void std_deque_Json_Value_std_allocator_Json_Value_dtor(void* self);
 extern "C" void std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_dtor(void* self);
-
-extern BSSpinLock MemoryManager_Instance_uiinitFence;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
 
 // Small-string storage shared by the two text members.
 union StringData {
@@ -3086,18 +3041,14 @@ void Json_Reader_dtor(Reader* self)
 {
     if (self->commentsBefore_._Myres >= 0x10) {
         void* block = self->commentsBefore_._Bx.block;
-        if (MemoryManager_Instance_uiinitFence.owningThread != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
     self->commentsBefore_._Myres = 0xf;
     self->commentsBefore_._Mysize = 0;
     self->commentsBefore_._Bx.buf[0] = 0;
     if (self->document_._Myres >= 0x10) {
         void* block = self->document_._Bx.block;
-        if (MemoryManager_Instance_uiinitFence.owningThread != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
     self->document_._Myres = 0xf;
     self->document_._Mysize = 0;
@@ -3449,11 +3400,6 @@ struct Object4
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSEffectShaderData_scalar_deleting_dtor(BSEffectShaderData* apArg1, int apArg2)
 {
     if (apArg1->spBlockOutTexture != 0)
@@ -3483,11 +3429,7 @@ void* BSEffectShaderData_scalar_deleting_dtor(BSEffectShaderData* apArg1, int ap
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3495,13 +3437,7 @@ void* BSEffectShaderData_scalar_deleting_dtor(BSEffectShaderData* apArg1, int ap
 
 // @f4 0x1401d19e0
 namespace ns_Json_Reader_ErrorInfo_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void Json_Reader_ErrorInfo_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* Json_Reader_ErrorInfo_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3509,9 +3445,7 @@ void* Json_Reader_ErrorInfo_scalar_deleting_dtor(void* object, uint32_t flags)
     Json_Reader_ErrorInfo_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3519,13 +3453,7 @@ void* Json_Reader_ErrorInfo_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1401d1a40
 namespace ns_NiAlphaProperty_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void NiObjectNET_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* NiAlphaProperty_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3533,9 +3461,7 @@ void* NiAlphaProperty_scalar_deleting_dtor(void* object, uint32_t flags)
     NiObjectNET_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3543,13 +3469,7 @@ void* NiAlphaProperty_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1401d1aa0
 namespace ns_NiProperty_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void NiObjectNET_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* NiProperty_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3557,9 +3477,7 @@ void* NiProperty_scalar_deleting_dtor(void* object, uint32_t flags)
     NiObjectNET_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3962,12 +3880,6 @@ struct _Container_base12 {
 };
 }
 
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock) throw();  // MemoryManager::Deallocate
-
 // The iterator-debugging proxy holder of a std container whose allocator frees through the MemoryManager.
 struct MemoryManagerContainerProxyBase : std::_Container_base12 {
     void _Free_proxy();
@@ -3979,9 +3891,7 @@ void MemoryManagerContainerProxyBase::_Free_proxy()
 {
     _Orphan_all();
     void* proxy = _Myproxy;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, proxy, false);
+    MemoryManager::Instance().Deallocate(proxy, false);
     _Myproxy = 0;
 }
 }   // namespace ns_std_Deque_alloc_Free_proxy_Value
@@ -4005,10 +3915,6 @@ namespace std
 // The game's build declares this static member with a name Visual C++ 2012 cannot emit
 // (it mangles static members as S, the shared symbols bind K), so it is called by its
 // placeholder, as the shared header convention allows.
-extern "C" void MemoryManager_UpdateInitState(char* pManager, unsigned int* pInitState);
-
-extern char         MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 class _Deque_alloc : public std::_Container_base12
 {
@@ -4023,10 +3929,7 @@ void _Deque_alloc::_Free_proxy()
 	_Orphan_all();
 
 	void* pMap = _Myproxy;
-	if (MemoryManager_Instance_uiinitFence != 2) {
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(pMap, false);
+	MemoryManager::Instance().Deallocate(pMap, false);
 	_Myproxy = 0;
 }
 }   // namespace ns_std_Deque_alloc_Free_proxy_Reader
@@ -4042,11 +3945,7 @@ struct std_basic_string_char {
     void std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy(bool _Built, uint64_t _Newsize);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void memcpy_2(void*, void*, uint64_t);
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 
 void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy(bool _Built, uint64_t _Newsize)
 {
@@ -4055,9 +3954,7 @@ void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_alloc
         uint8_t* ptr = data;
         if (1 <= _Newsize)
             memcpy_2(this, ptr, _Newsize);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+        MemoryManager::Instance().Deallocate(ptr, false);
     }
     _Myres = 0xf;
     _Mysize = _Newsize;
@@ -4067,15 +3964,9 @@ void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_alloc
 
 // @f4 0x1401d2200  VC/deque:1857
 namespace ns_std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_Tidy {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
-
 static inline void Free_1401d2200(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct String_1401d2200
@@ -4167,227 +4058,96 @@ uint64_t std_char_traits_char_copy(uint64_t _First1, uint64_t _First2, uint64_t 
 
 // @f4 0x1401d2380  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc
 
 // @f4 0x1401d23c0  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc
 
 // @f4 0x1401d2400  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc
 
 // @f4 0x1401d2440  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2
 
 // @f4 0x1401d2480  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate
 
 // @f4 0x1401d24c0  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2
 
 // @f4 0x1401d2500  VC/xmemory0:585
 namespace ns_std_allocator_char_deallocate_GlobalFunc {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_char_deallocate_GlobalFunc
 
 // @f4 0x1401d2540  VC/xmemory0:585
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* block, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // @f4 0x1401d2580  VC/xmemory0:585
 namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc
 
 // @f4 0x1401d25c0  VC/xmemory0:585
 namespace ns_std_allocator_Json_Value_deallocate_GlobalFunc_2 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_Json_Value_deallocate_GlobalFunc_2
 
 // @f4 0x1401d2600  VC/xmemory0:585
 namespace ns_std_allocator_std_Container_proxy_deallocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_allocator_std_Container_proxy_deallocate(void*, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_std_Container_proxy_deallocate
 
 // @f4 0x1401d2640  VC/xmemory0:585
 namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2
 

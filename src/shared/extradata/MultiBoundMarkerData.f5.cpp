@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "shared/HandleManager.h"
+#include "MemoryManager.h"
 
 // @f4 0x1400df190  shared/extradata/MultiBoundMarkerData.cpp:203
 struct __declspec(align(16)) NiPoint4 {
@@ -74,18 +75,6 @@ template <class T> struct ShapePointer {
     return *this;
   }
 };
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-struct MemoryManager {
-  void *Allocate(size_t size, unsigned alignment, bool aligned);
-  static MemoryManager *GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
-  }
-};
 extern __declspec(thread) unsigned etMemContextS;
 struct AutoMemContext {
   unsigned previous;
@@ -113,7 +102,7 @@ struct BSMultiBoundAABB : NiRefObject {
 struct BSMultiBoundOBB : BSMultiBoundAABB {
   NiMatrix3 rotation;
   static void *operator new(size_t s) {
-    return MemoryManager::GetSingleton()->Allocate(s, 16, true);
+    return MemoryManager::Instance().Allocate(s, 16, true);
   }
   BSMultiBoundOBB();
   void setTransform(const NiTransform &t) {
@@ -129,7 +118,7 @@ struct BSMultiBound : NiRefObject {
   ShapePointer<BSMultiBoundAABB> shape;
   BSMultiBound();
   static void *operator new(size_t s) {
-    return MemoryManager::GetSingleton()->Allocate(s, 0, false);
+    return MemoryManager::Instance().Allocate(s, 0, false);
   }
 };
 class BSMultiBoundRoom : public NiRefObject {
@@ -139,7 +128,7 @@ public:
   char room[0x68];
   BSMultiBoundRoom();
   static void *operator new(size_t s) {
-    return MemoryManager::GetSingleton()->Allocate(s, 16, true);
+    return MemoryManager::Instance().Allocate(s, 16, true);
   }
 };
 class BSHandleRefObject {

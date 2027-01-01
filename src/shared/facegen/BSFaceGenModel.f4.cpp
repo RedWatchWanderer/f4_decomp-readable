@@ -125,26 +125,7 @@ namespace ns_BSFaceGenModel_dtor {
 // src: PC_PDB_2019 0x14067e9b0 (Shared/FaceGen/BSFaceGenModel.cpp)
 // BSFaceGenModel::~BSFaceGenModel: drops the mesh data, then the NiRefObject base.
 
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage (cbuffer)
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence (uiinitFence)
 extern volatile long NiRefObject_ms_uiObjects;   // NiRefObject::ms_uiObjects
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
 
 // src: PC_PDB_2019 (NiRefObject)
 class NiRefObject
@@ -192,7 +173,7 @@ class BSFaceGenModelMeshData
 public:
     ~BSFaceGenModelMeshData();
 
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     volatile long uiRefCount;   // 00
 };
@@ -216,18 +197,8 @@ BSFaceGenModel::~BSFaceGenModel()
 
 // @f4 0x14067ecc0  shared/facegen/BSFaceGenModel.cpp:258
 namespace ns_BSFaceGenModel_CreateNewMesh {
-class MemoryManager;
 bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *a1);
-class MemoryManager {
-    friend bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *a1);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 uint64_t BSFaceGenModelExtraData_ctor(uint8_t *, uint8_t *);
 uint64_t BSFaceGenBaseMorphExtraData_ctor_FffTriFileDataS(uint8_t *, uint8_t *, uint8_t *);
@@ -292,10 +263,7 @@ bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *aspReturnMesh)
         ((BSShaderProperty *)(this_00))->SetMaterial((BSShaderMaterial *)(*(uint8_t **)(this_00 + 0x58)), true);
     }
     if (*(int64_t *)(*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr + 0x18) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        v7 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
+        v7 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x28, 0, false)));
         if (v7 != (uint8_t *)0x0) {
             v8 = (uint8_t *) BSFaceGenBaseMorphExtraData_ctor_FffTriFileDataS (v7,*(uint8_t **)aspReturnMesh, (uint8_t *)(*(int64_t *)(*(int64_t *)(*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr + 0x18) + 0x20) + 0x10));
 LAB:
@@ -305,19 +273,13 @@ LAB:
         }
     }
     else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        v7 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
+        v7 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x28, 0, false)));
         if (v7 != (uint8_t *)0x0) {
             v8 = (uint8_t *)BSFaceGenBaseMorphExtraData_ctor_BSFaceGenMorphData(v7,*(uint8_t **)aspReturnMesh);
             goto LAB;
         }
     }
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-    }
-    this_01 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x420, 0, false)));
+    this_01 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x420, 0, false)));
     if (this_01 != (uint8_t *)0x0) {
         v9 = (uint8_t *)BSFaceGenModelExtraData_ctor(this_01,self);
     }

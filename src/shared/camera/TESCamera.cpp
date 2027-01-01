@@ -5,6 +5,7 @@
 #include "shared/RefCounted.h"
 #include "shared/InputEvent.h"
 #include "NiRefObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x14082e640  shared/camera/TESCamera.cpp:17
 namespace ns_TESCamera_ctor {
@@ -293,11 +294,7 @@ struct NiNode
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESCamera_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* TESCamera_scalar_deleting_dtor(TESCamera* apArg1, int apArg2)
 {
@@ -321,11 +318,7 @@ void* TESCamera_scalar_deleting_dtor(TESCamera* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

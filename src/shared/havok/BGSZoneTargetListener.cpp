@@ -927,51 +927,23 @@ TrapTargetEntry::TrapTargetEntry(REFRHandle ahRef, hknpBodyId aBodyId) throw()
 
 // @f4 0x140630450  shared/havok/BGSZoneTargetListener.h:51
 namespace ns_TargetEntry_operator_new {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* TargetEntry_operator_new(size_t blocksize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
+    return MemoryManager::Instance().Allocate(blocksize, 16, true);
 }
 }   // namespace ns_TargetEntry_operator_new
 
 // @f4 0x1406304a0  shared/havok/BGSZoneTargetListener.h:51
 namespace ns_TargetEntry_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void TargetEntry_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_TargetEntry_operator_delete
 
 // @f4 0x1406304f0
 namespace ns_bhkTTNode_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char bhkTTNode_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* bhkTTNode_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -980,12 +952,7 @@ void* bhkTTNode_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -994,13 +961,6 @@ void* bhkTTNode_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 
 // @f4 0x140630540
 namespace ns_BGSZoneTargetListener_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 struct ZoneTarget;
 
 struct ZoneEntry
@@ -1037,9 +997,7 @@ BGSZoneTargetListener* BGSZoneTargetListener::BGSZoneTargetListener_scalar_delet
     this->BGSZoneTargetListener::~BGSZoneTargetListener();
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1054,22 +1012,14 @@ struct TargetEntry
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char bhkTTNode_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* TargetEntry_scalar_deleting_dtor(TargetEntry* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = bhkTTNode_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -1084,22 +1034,14 @@ struct TrapTargetEntry
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char bhkTTNode_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* TrapTargetEntry_scalar_deleting_dtor(TrapTargetEntry* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = bhkTTNode_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -1125,12 +1067,8 @@ struct TargetEntry
     void* pNext; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char bhkTTNode_vftable[];
 extern unsigned char ZoneEntry_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* ZoneEntry_scalar_deleting_dtor(ZoneEntry* apArg1, int apArg2)
 {
@@ -1151,11 +1089,7 @@ void* ZoneEntry_scalar_deleting_dtor(ZoneEntry* apArg1, int apArg2)
     apArg1->pTargets = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1163,24 +1097,6 @@ void* ZoneEntry_scalar_deleting_dtor(ZoneEntry* apArg1, int apArg2)
 
 // @f4 0x140630720  shared/havok/BGSZoneTargetListener.h:208
 namespace ns_BGSZoneTargetListener_CreateTargetEntry {
-class MemoryManager
-{
-public:
-	void* Allocate(size_t size, uint32_t alignment, bool aligned);
-	static MemoryManager& GetSingleton();
-protected:
-	static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return *(MemoryManager*)&MemoryManager_Instance_cbuffer;
-}
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 
 
@@ -1240,18 +1156,13 @@ public:
 // src: PC_PDB_2019 0x140630720
 TargetEntry* BGSZoneTargetListener::CreateTargetEntry(REFRHandle ahZone, hknpBodyId aBodyId)
 {
-	void* memory = MemoryManager::GetSingleton().Allocate(0x50, 0x10, true);
+	void* memory = MemoryManager::Instance().Allocate(0x50, 0x10, true);
 	return memory ? new (memory) TargetEntry(ahZone, aBodyId) : 0;
 }
 }   // namespace ns_BGSZoneTargetListener_CreateTargetEntry
 
 // @f4 0x1406307c0  shared/havok/BGSZoneTargetListener.h:205
 namespace ns_BGSZoneTargetListener_CreateZoneEntry {
-extern char MemoryManager_Instance_cbuffer;   // cbuffer
-extern int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-void MemoryManager_UpdateInitState(void* manager, int* state);   // MemoryManager::UpdateInitState
-
 class TargetEntry;
 
 struct hknpBodyId
@@ -1306,9 +1217,7 @@ public:
 // src: PC_PDB_2019 0x1406307c0
 ZoneEntry* BGSZoneTargetListener::CreateZoneEntry(REFRHandle ahZone, hknpBodyId aBodyId)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x28, 0, false);
+	void* memory = MemoryManager::Instance().Allocate(0x28, 0, false);
 	return memory ? new (memory) ZoneEntry(ahZone, aBodyId) : 0;
 }
 }   // namespace ns_BGSZoneTargetListener_CreateZoneEntry

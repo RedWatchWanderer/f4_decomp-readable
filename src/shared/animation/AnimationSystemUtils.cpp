@@ -3909,13 +3909,7 @@ NiQuaternion& NiQuaternion::operator*=(NiQuaternion const& q)
 
 // @f4 0x1408060a0
 namespace ns_BGSAnimationSubGraphDataSingleton_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSAnimationSubGraphDataSingleton_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSAnimationSubGraphDataSingleton_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3923,9 +3917,7 @@ void* BGSAnimationSubGraphDataSingleton_scalar_deleting_dtor(void* object, uint3
     BGSAnimationSubGraphDataSingleton_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3933,11 +3925,6 @@ void* BGSAnimationSubGraphDataSingleton_scalar_deleting_dtor(void* object, uint3
 
 // @f4 0x140806100
 namespace ns_AnimationGraphData_WeightedClipData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: reasoned name. An object seen only as the parts its destructor destroys.
 struct WeightedClipData {
     char unk000[0x8];
@@ -3954,10 +3941,7 @@ void* AnimationGraphData_WeightedClipData_scalar_deleting_dtor(WeightedClipData*
     BSFixedString_dtor(object->AnimationFilename);
     BSFixedString_dtor(object->ClipGeneratorName);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

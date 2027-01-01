@@ -6,11 +6,7 @@
 // @f4 0x140072d40  shared/magic/EffectSettingCollection.cpp:249
 class ActorValueInfo;
 namespace MagicSystem { enum CastingType { CONSTANT_EFFECT }; enum Delivery { SELF }; }
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, unsigned __int64, unsigned, bool);
 
 class TESForm {
 public:
@@ -39,9 +35,7 @@ public:
     char remaining[0xb0];
     EffectSetting();
     static void *operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 extern TESForm *TESForm_GetFormByNumericID(unsigned);

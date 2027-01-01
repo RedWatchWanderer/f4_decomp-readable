@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <stdio.h>
 #include <new>
+#include "MemoryManager.h"
 
 // @f4 0x140046f80  shared/formcomponents/BGSAttachParentArray.cpp:124
 class BGSKeyword;
@@ -38,11 +39,9 @@ struct ParentGroups : Allocation, Count {
     return index;
   }
 };
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 
 struct Entry {
@@ -112,9 +111,7 @@ void BGSAttachParentArray::SetParentGroupNumber(BGSKeyword *apParent,
   table.Get(this, pgroupA);
   if (auiGroupID) {
     if (!pgroupA) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-      void *mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ParentGroups), 0, false);
+      void *mem = MemoryManager::Instance().Allocate(sizeof(ParentGroups), 0, false);
       pgroupA = mem ? new (mem) ParentGroups : 0;
       ParentGroups *value = pgroupA;
       const BGSAttachParentArray *key = this;

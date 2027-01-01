@@ -28,6 +28,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "enums/BGSMotorAction.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "MemoryManager.h"
 
 // @f4 0x1400599c0  shared/havok/BGSMotorAction.cpp:418
 namespace ns_BGSMotorAction_Add {
@@ -63,15 +64,11 @@ struct std_unique_ptr_InitActionI
     void* action;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BGSMotorAction_FanMotor_vftable[];
 
 ExtraInitActions* ExtraInitActions_GetOrCreate(TESObjectREFR&);
 InitActionI* ExtraInitActions_Find(ExtraInitActions*, unsigned int);
 void ExtraInitActions_Append(ExtraInitActions*, std_unique_ptr_InitActionI&);
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
 void BSFixedString_ctor_2(void*, void*);
 void BSFixedString_operator_assign(void*, void*);
 
@@ -101,9 +98,7 @@ int BGSMotorAction_Add(TESObjectREFR& arReference, const BSFixedString& arTarget
 
     if (!found)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        action = (FanMotor*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x40, 0, 0);
+        action = (FanMotor*)MemoryManager::Instance().Allocate(0x40, 0, false);
         if (action)
         {
             action->m8 = 0;
@@ -945,11 +940,6 @@ void hkRefPtr_BGSMotorAction_Action_operator_assign(SharedObject** slot, SharedO
 // @f4 0x14005a700
 #pragma push_macro("IBST_CREATOR_DECLARED")
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSMotorAction {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 class InitActionI;
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
@@ -964,10 +954,7 @@ IBSTCreator<InitActionI>* AutoRegisterCreator_scalar_deleting_dtor_BGSMotorActio
 {
     object->IBSTCreator<InitActionI>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -976,10 +963,6 @@ IBSTCreator<InitActionI>* AutoRegisterCreator_scalar_deleting_dtor_BGSMotorActio
 
 // @f4 0x14005a750
 #pragma push_macro("IBST_CREATOR_DECLARED")
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
@@ -994,10 +977,7 @@ IBSTCreator<InitActionI>* AutoRegisterFactory_scalar_deleting_dtor_BGSMotorActio
 {
     object->IBSTCreator<InitActionI>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1006,11 +986,6 @@ IBSTCreator<InitActionI>* AutoRegisterFactory_scalar_deleting_dtor_BGSMotorActio
 // @f4 0x14005a7a0
 #pragma push_macro("IBST_CREATOR_DECLARED")
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSMotorAction {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 class InitActionI;
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
@@ -1025,10 +1000,7 @@ IBSTCreator<InitActionI>* BSTDerivedCreator_scalar_deleting_dtor_BGSMotorAction(
 {
     object->IBSTCreator<InitActionI>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1062,20 +1034,13 @@ Action* BGSMotorAction_Action_scalar_deleting_dtor(Action* self, uint32_t flag)
 
 // @f4 0x14005a850
 namespace ns_BGSMotorAction_FanMotor_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BGSMotorAction_FanMotor_dtor(void* object);
 
 void* BGSMotorAction_FanMotor_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     BGSMotorAction_FanMotor_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
