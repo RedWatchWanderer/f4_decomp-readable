@@ -20,6 +20,7 @@
 #include "BSTArray.inl"
 
 // @f4 0x140c04260  game/interface/PipboyArray.cpp:35
+// src: PDB 1.10.155 name PipboyArray::GetSize.
 struct ObjectWithValue28 {
   void *unk00;
   void *unk08;
@@ -29,8 +30,8 @@ struct ObjectWithValue28 {
   uint32_t Elements_iSize;
 };
 
-// src: reasoned name: reads the 32-bit value at offset 0x28.
-uint32_t ReadValue28(const ObjectWithValue28 *object) {
+// description (ours): reads the 32-bit value at offset 0x28.
+uint32_t PipboyArray_GetSize(const ObjectWithValue28 *object) {
   return object->Elements_iSize;
 }
 
@@ -138,7 +139,7 @@ struct Source {
 struct Unknown {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(void* out);
+    virtual void Serialize(void* out);
 };
 
 void Json_Value_ctor_ValueType(void* out, uint32_t index);
@@ -157,7 +158,7 @@ void PipboyArray_Serialize(Source* source, void* output)
         Json_Value_ctor_ValueType(parsed, Json::nullValue);
 
         Unknown* item = (Unknown*)source->Elements_pBuffer[i];
-        item->unk10(parsed);
+        item->Serialize(parsed);
 
         void* value = Json_Value_ctor_jsoncpp(other, parsed);
         Json_Value_operator_assign(Json_Value_operator_index_uint_jsoncpp(output, i), value);

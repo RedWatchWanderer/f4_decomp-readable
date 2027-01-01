@@ -87,7 +87,7 @@ extern SettingT<GameSettingCollection> fCombatFlankingGoalAngleFarMinDistance;
 extern SettingT<GameSettingCollection> fCombatFlankingGoalAngleFarMaxDistance;
 extern SettingT<GameSettingCollection> fCombatFlankingGoalAngleFarMin;
 extern SettingT<GameSettingCollection> fCombatFlankingGoalAngleFarMax;
-float MapRangeClamped(float value, float fromLow, float fromHigh, float toLow, float toHigh);
+float CombatAIFormulas_Interpolate(float value, float fromLow, float fromHigh, float toLow, float toHigh);
 
 // src: PC_PDB_2019 0x14111a9d0
 void CombatFlankingSearchData::Setup(const NiPoint3& arStartLocation, const NiPoint3& arGoalLocation)
@@ -101,7 +101,7 @@ void CombatFlankingSearchData::Setup(const NiPoint3& arStartLocation, const NiPo
     fCurrentAngle = 0.0f;
     if (fStartDistance > fCombatFlankingNearDistance.uValue.f + fRange) {
         fFlankDistance = fFlankDistance >= fStartDistance ? fStartDistance : fFlankDistance;
-        fGoalAngle = MapRangeClamped(fStartDistance, fCombatFlankingGoalAngleFarMinDistance.uValue.f,
+        fGoalAngle = CombatAIFormulas_Interpolate(fStartDistance, fCombatFlankingGoalAngleFarMinDistance.uValue.f,
             fCombatFlankingGoalAngleFarMaxDistance.uValue.f, fCombatFlankingGoalAngleFarMin.uValue.f,
             fCombatFlankingGoalAngleFarMax.uValue.f);
     }

@@ -13,7 +13,7 @@ struct Holder {
 // Reports entry 8 as "Component".  src: STRING "Component"
 void GameScript_BindBGSComponentTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(8, "Component");
+    holder->pPtr->RegisterObjectType(8, "Component");
 }
 
 // @f4 0x142add750  bsscript/bsscriptconstants.h:46

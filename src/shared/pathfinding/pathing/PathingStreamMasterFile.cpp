@@ -225,14 +225,14 @@ struct vc0 {
     virtual void s9();
     virtual void s10();
     virtual void s11();
-    virtual void s12();
+    virtual void DoReadNumericID();
 };
 
 
 void PathingStreamMasterFileRead_DoReadNumericID_bool(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s12();
+    ((vc0*)((__int64)(self)))->DoReadNumericID();
     return;
 }
 

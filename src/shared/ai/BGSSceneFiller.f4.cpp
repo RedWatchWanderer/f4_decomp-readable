@@ -411,7 +411,7 @@ public:
     virtual void VUnk173();
     virtual void VUnk174();
     virtual void VUnk175();
-    virtual void StartSceneFiller();
+    virtual void Disable();
 
     uint64_t unk30;
     uint64_t unk38;
@@ -670,7 +670,7 @@ void BGSSceneFillerSingleton::UpdateSceneFillers() {
                     rData.fTimer = fNow;
                 } else if (flastSeenTimeElapsed > fSceneFillerSecondsOffscreenBeforeReposition_uValue_str) {
                     rData.bStarted = true;
-                    spactor->StartSceneFiller();
+                    spactor->Disable();
                 }
             }
         }

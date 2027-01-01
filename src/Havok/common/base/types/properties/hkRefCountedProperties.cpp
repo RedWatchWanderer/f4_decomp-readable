@@ -404,6 +404,7 @@ void hkRefCountedProperties::addPropertyInternal(PropertyKey propertyKey, hkRefe
 }   // namespace ns_hkRefCountedProperties_addPropertyInternal
 
 // @f4 0x1414d79a0  Havok/common/base/container/array/hkArrayUtil.inl:52
+// src: PDB 1.10.155 name hkArrayUtil::constructWithArray.
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -426,8 +427,8 @@ struct hkRefPtrWithValues {
     uint16_t second;
 };
 
-// src: reasoned name (copy-constructs count elements in place, as hkArrayUtil does)
-void CopyConstructHavokReferences(hkRefPtrWithValues* destination, int count, const hkRefPtrWithValues* source)
+// description (ours): (copy-constructs count elements in place, as hkArrayUtil does)
+void hkArrayUtil_constructWithArray_Entry(hkRefPtrWithValues* destination, int count, const hkRefPtrWithValues* source)
 {
     for (int i = 0; i < count; i++)
         new (&destination[i]) hkRefPtrWithValues(source[i]);

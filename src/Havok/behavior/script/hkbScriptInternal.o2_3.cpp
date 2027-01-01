@@ -19199,7 +19199,7 @@ struct CompilerParseAcceptor;
 struct TargetVTable
 {
     void* unk000[0x87];
-    uint32_t (*unk438)(CompilerParseAcceptor* self, void* arg2, void* arg3);
+    uint32_t (*onForNumericIteratorTyped)(CompilerParseAcceptor* self, void* arg2, void* arg3);
 };
 
 struct CompilerParseAcceptor
@@ -19228,7 +19228,7 @@ void hkbInternal_hks_Preprocessor_onForNumericIteratorTyped(Preprocessor* contex
     if (status != 0)
     {
         CompilerParseAcceptor* target = context->m_nextAcceptor;
-        status = target->vtable->unk438(target, arg1, arg2);
+        status = target->vtable->onForNumericIteratorTyped(target, arg1, arg2);
     }
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericIteratorTyped
@@ -21966,7 +21966,7 @@ struct AcceptorSlots
     struct VTable
     {
         void* slots[137];
-        void (*Callback)(AcceptorSlots* self, InternString* arg1, InternString* arg2); // +0x448
+        void (*onFunctionParamTyped)(AcceptorSlots* self, InternString* arg1, InternString* arg2); // +0x448
     };
     VTable* vtbl;
 };
@@ -22002,7 +22002,7 @@ void Preprocessor::onFunctionParamTyped(InternString* arg1, InternString* arg2)
     t.m_token = 0x400024;
     t.initStringString(ACTION_onFunctionParamTyped, m_state, arg1, arg2);
     if (onIncomingAction(t))
-        m_acceptor->vtbl->Callback(m_acceptor, arg1, arg2);
+        m_acceptor->vtbl->onFunctionParamTyped(m_acceptor, arg1, arg2);
 }
 
 } }
@@ -23848,7 +23848,7 @@ struct AcceptorSlots
     struct VTable
     {
         void* slots[138];
-        void (*Callback)(AcceptorSlots* self, InternString* arg1, InternString* arg2); // +0x450
+        void (*onLocalDefinedTyped)(AcceptorSlots* self, InternString* arg1, InternString* arg2); // +0x450
     };
     VTable* vtbl;
 };
@@ -23884,7 +23884,7 @@ void Preprocessor::onLocalDefinedTyped(InternString* arg1, InternString* arg2)
     t.m_token = 0x400024;
     t.initStringString(ACTION_onLocalDefinedTyped, m_state, arg1, arg2);
     if (onIncomingAction(t))
-        m_acceptor->vtbl->Callback(m_acceptor, arg1, arg2);
+        m_acceptor->vtbl->onLocalDefinedTyped(m_acceptor, arg1, arg2);
 }
 
 } }

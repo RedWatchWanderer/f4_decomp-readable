@@ -9,7 +9,7 @@ namespace ns_bnet_VCCS_Wallet_Converter_ConvertBalance {
 // src: string "VCCS::Wallet::ConvertBalance"
 
 struct JsonValue;
-struct Logger;
+struct bnet_impl_FixedString_StdAllocator_char;
 
 // Result code written back to the caller: the error number in the low half and its category in the high half; 0 on success.
 typedef uint64_t ErrorCode;
@@ -35,16 +35,16 @@ struct JsonFieldReader {
     const char* functionName;
     const JsonValue* json;
     ErrorCode* result;
-    Logger* log;
+    bnet_impl_FixedString_StdAllocator_char* log;
 };
 
 bool bnet_ConversionUtil_ConvertIntegerT_operator_call(JsonFieldReader* reader, const char* key, void* value, bool optional);
 int bnet_ElementNode_GetString(const JsonValue* json, const char* key, JsonString* value);
 void bnet_JsonSubString_CopyTo_80_1(JsonString* value, void* destination);
-void bnet_impl_detail_FixedString_format_512_0(Logger* log, const char* format, ...);
+void bnet_impl_detail_FixedString_format_512_0(bnet_impl_FixedString_StdAllocator_char* log, const char* format, ...);
 
 // Reads a wallet entry (currency id, external id, balance) from its JSON object.
-void bnet_VCCS_Wallet_Converter_ConvertBalance(const JsonValue* json, Wallet* wallet, ErrorCode* result, Logger* log)
+void bnet_VCCS_Wallet_Converter_ConvertBalance(const JsonValue* json, Wallet* wallet, ErrorCode* result, bnet_impl_FixedString_StdAllocator_char* log)
 {
     const char* functionName = "VCCS::Wallet::ConvertBalance";
     JsonFieldReader reader = { functionName, json, result, log };

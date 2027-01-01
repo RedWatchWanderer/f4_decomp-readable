@@ -20,6 +20,7 @@ void bnet_Network_NetworkLoopArrayAllocator_dtor(void* apArg1)
 }
 
 // @f4 0x1425f3e70
+// src: PDB 1.10.155 name bnet::Network::NetworkLoopArrayAllocator::DeleteArray.
 class LargeArrayElement
 {
 public:
@@ -29,8 +30,8 @@ public:
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* block);
 
-// src: reasoned name (destroys each element in place, then frees the block)
-void LargeArray_DestroyAndFree(void* owner, LargeArrayElement* elements, size_t count)
+// description (ours): (destroys each element in place, then frees the block)
+void bnet_Network_NetworkLoopArrayAllocator_DeleteArray(void* owner, LargeArrayElement* elements, size_t count)
 {
     if (count) {
         LargeArrayElement* element = elements;

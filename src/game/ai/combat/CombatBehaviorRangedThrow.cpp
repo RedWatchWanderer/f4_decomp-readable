@@ -1411,7 +1411,7 @@ void CombatBehaviorContext_CombatBehaviorContextThrow_dtor(void* object) {
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -1432,7 +1432,7 @@ void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextThrow(void* object
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -1453,7 +1453,7 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextThrow(void* object) {
     if (children->base.size != 0) {
         for (uint32_t i = 0; i < children->base.size; ++i) {
             ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[i];
-            pmember->Slot4(static_cast<char*>(object) + pmember->offset);
+            pmember->DestroyObject(static_cast<char*>(object) + pmember->offset);
         }
     }
 }
@@ -2522,7 +2522,7 @@ struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
+    void (*SaveObject)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -2557,7 +2557,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextThrow(Owner* owner, BG
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&pmember->field_08), 0);
         uint32_t isizePosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
         uint32_t iposition1 = apSaveGameBuffer->iBufferPosition;
-        pmember->vtable->write(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
+        pmember->vtable->SaveObject(pmember, apSaveGameBuffer, pmember->offset + reinterpret_cast<uintptr_t>(owner));
         BGSSaveGameBuffer_SaveVariableSizedValue_2(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition - iposition1, isizePosition);
     }
 }
@@ -2582,8 +2582,9 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Upda
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Update
 
 // @f4 0x14089c4c0  game/ai/combat/CombatBehaviorTreeNode.inl:271
+// src: PDB 1.10.155 name CombatBehaviorTreeCreateContextNode::UpdateContext.
 extern __declspec(thread) void* volatile CombatBehaviorController_pCurrentThread;
-void CreateContextNode_Throw_SyncThreadSlot() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
+void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_UpdateContext() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
 
 // @f4 0x14089c4f0  game/ai/combat/CombatBehaviorTreeNode.inl:231
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextThrow {

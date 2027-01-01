@@ -24442,7 +24442,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace_2()
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace_2
 
 // @f4 0x1409815f0  game/ai/combat/CombatMathUtilities.cpp:2111
-// Installs six function pointers into two dispatch tables. // src: reasoned name
+// Installs six function pointers into two dispatch tables. // src: PDB 1.10.155 name CombatMathUtilities::InitDispatchTable.
 
 extern "C" {
     extern void*** CombatMathUtilities_pCheckIntersectionFunctionArray;
@@ -24459,7 +24459,7 @@ extern "C" {
     extern char CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Point_4[];
 }
 
-void InstallHandlers()
+void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Point_2()
 {
     CombatMathUtilities_pCheckIntersectionFunctionArray[CombatMathUtilities_ShapeT_uiShapeType_AABB][CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType] = CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_6;
     CombatMathUtilities_pCheckIntersectionFunctionArray[CombatMathUtilities_ShapeT_uiShapeType_AABB][CombatMathUtilities_ShapeT_uiShapeType_Point] = CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Point_5;
@@ -27595,7 +27595,7 @@ void CombatMathUtilities_InitializeShape_Sphere(void* apName)
 namespace ns_CombatMathUtilities_InitializeShape_AABB_2 {
 // src: reasoned name unknown; kept as the placeholder.
 
-void InstallHandlers();
+void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Point_2();
 void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Sphere_2();
 void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Capsule_2();
 void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Cone_2();
@@ -27631,7 +27631,7 @@ extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
 // Registers all handler groups, then initialises the current entry and fills its callbacks.
 void CombatMathUtilities_InitializeShape_AABB_2(void* apName)
 {
-    InstallHandlers();
+    CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Point_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Sphere_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Capsule_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Cone_2();

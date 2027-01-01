@@ -1565,7 +1565,7 @@ extern "C" char hkContainerTempAllocator_s_alloc[];
 struct AllocVTable
 {
     void* m_entries[4];
-    void (*m_deallocate)(void* self, void* block, int size);
+    void (*bufFree)(void* self, void* block, int size);
 };
 
 struct AllocHeader
@@ -1648,7 +1648,7 @@ void hkVariantDataUtil::convertArray(hkStridedBasicArray const& src, hkStridedBa
     if (capacity >= 0)
     {
         AllocHeader* alloc = reinterpret_cast<AllocHeader*>(hkContainerTempAllocator_s_alloc);
-        alloc->m_vtable->m_deallocate(alloc, buffer.m_data, capacity & 0x3fffffff);
+        alloc->m_vtable->bufFree(alloc, buffer.m_data, capacity & 0x3fffffff);
     }
 }
 }   // namespace ns_hkVariantDataUtil_convertArray

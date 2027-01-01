@@ -216,14 +216,14 @@ struct FutBinaryFileC {
     virtual void s2();
     virtual void s3();
     virtual void s4();
-    virtual void s5();
+    virtual void writeHeader();
 };
 
 
 void FutBinaryFileC_write(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((FutBinaryFileC*)((__int64)(self)))->s5();
+    ((FutBinaryFileC*)((__int64)(self)))->writeHeader();
     return;
 }
 }   // namespace ns_FutBinaryFileC_write
@@ -237,14 +237,14 @@ struct FutBinaryFileC {
     virtual void s3();
     virtual void s4();
     virtual void s5();
-    virtual void s6();
+    virtual void readHeader();
 };
 
 
 void FutBinaryFileC_read(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((FutBinaryFileC*)((__int64)(self)))->s6();
+    ((FutBinaryFileC*)((__int64)(self)))->readHeader();
     return;
 }
 }   // namespace ns_FutBinaryFileC_read

@@ -975,7 +975,7 @@ OwnedRef** NiPointer_ActorKnowledge_operator_assign_DetectionManager(OwnedRef** 
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -992,7 +992,7 @@ OwnedRef** NiPointer_DetectionState_operator_assign_DetectionManager(OwnedRef** 
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

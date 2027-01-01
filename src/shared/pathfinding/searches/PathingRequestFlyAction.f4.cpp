@@ -13,7 +13,7 @@ public:
     virtual void WriteFloat(float) = 0;
     virtual void WriteDouble(double) = 0;
     virtual void WriteInt(int) = 0;
-    virtual void WriteUInt(unsigned int) = 0;
+    virtual void DoWrite(unsigned int) = 0;
     virtual void WriteShort(short) = 0;
     virtual void WriteUShort(unsigned short) = 0;
     virtual void WriteChar(char) = 0;
@@ -140,7 +140,7 @@ public:
 // src: PC_PDB_2019 0x1407932e0
 void PathingRequestFlyAction::Write(BSPathingStreamWrite &arStream) const {
     PathingRequestFly::Write(arStream);
-    arStream.WriteUInt(eActionType);
+    arStream.DoWrite(eActionType);
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
     WriteForm<TESObjectREFR>(arStream, sptarget);
@@ -151,5 +151,5 @@ void PathingRequestFlyAction::Write(BSPathingStreamWrite &arStream) const {
     WriteForm(arStream, pFormAction);
     WriteForm(arStream, pFormActionFailed);
     arStream.WriteBool(bDisableCollisionChecks);
-    arStream.WriteUInt(uiTargetCollisionGroup);
+    arStream.DoWrite(uiTargetCollisionGroup);
 }

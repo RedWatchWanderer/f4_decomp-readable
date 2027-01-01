@@ -46,8 +46,8 @@ void* NiBinaryStream_GetPosition(UnkObject* self) {
 }
 
 // @f4 0x141b3f1d0  gamebryo/corelibs/nisystem/NiBinaryStream.cpp:39
-// src: REASONED clears the selected fields in the output object.
-void ClearOutputFieldsAt0And8And10And18And20And28(const void*, uint8_t* aInfo) {
+// src: PDB 1.10.155 name NiBinaryStream::GetBufferInfo; description (ours): clears the selected fields in the output object.
+void NiBinaryStream_GetBufferInfo(const void*, uint8_t* aInfo) {
     *reinterpret_cast<uint64_t*>(aInfo + 0) = 0;
     *reinterpret_cast<uint64_t*>(aInfo + 8) = 0;
     *reinterpret_cast<uint64_t*>(aInfo + 16) = 0;

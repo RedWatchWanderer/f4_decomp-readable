@@ -327,7 +327,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void unresolved_vfunc_1();
     virtual void unresolved_vfunc_2();
-    virtual IMovementSetGoal* unresolved_vfunc_3(const void* apInterfaceID);
+    virtual IMovementSetGoal* GetInterface(const void* apInterfaceID);
 };
 
 extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;     // BSPathing::pInstance
@@ -358,7 +358,7 @@ bool ActorMover::SetStaticPath(const BSTSmartPointer<BSPathingSolution>& aspPath
     BSTSmartPointer<MovementControllerNPC> spController(pActor->QMovementControllerNPC());
     if (spController)
     {
-        IMovementSetGoal* psetGoal = spController->unresolved_vfunc_3(IMovementSetGoal_TypeString);
+        IMovementSetGoal* psetGoal = spController->GetInterface(IMovementSetGoal_TypeString);
         if (psetGoal)
         {
             BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->MakeSimpleRequestFromPath(aspPath, aspRequest);

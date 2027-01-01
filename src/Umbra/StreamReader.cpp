@@ -27,6 +27,7 @@ void Umbra_StreamReader_get_char(Reader* reader, uint8_t* out)
 }
 
 // @f4 0x1428f6f90
+// src: PDB 1.10.155 name Umbra::StreamReader::readLineAppend.
 namespace Umbra {
 // Growable array (reasoned name; size field at +0x14).
 template <class T>
@@ -53,7 +54,7 @@ struct UmbraLineReader {
 
 // Reads one line (including the newline) into the array and terminates it
 // with a zero byte; returns the number of bytes read, or -1 when none.
-int ReadLine(UmbraLineReader* reader, Umbra::Array<char>* out)  // src: reasoned name
+int Umbra_StreamReader_readLineAppend(UmbraLineReader* reader, Umbra::Array<char>* out)  // src: PDB 1.10.155 name Umbra::StreamReader::readLineAppend
 {
 	int start = out->size;
 	char item;

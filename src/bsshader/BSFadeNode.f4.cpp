@@ -679,13 +679,13 @@ class BSShaderProperty;
 struct ObjectMethods {
   void *destroy;
   void (*deleteThis)(NiAVObject *);
-  const void *(*getRTTI)(NiAVObject *);
+  const void *(*GetRTTI)(NiAVObject *);
   void *typeTest;
   NiNode *(*asNode)(NiAVObject *);
   NiSwitchNode *(*asSwitch)(NiAVObject *);
   BSFadeNode *(*asFade)(NiAVObject *);
   void *moreTypeTests;
-  BSGeometry *(*asGeometry)(NiAVObject *);
+  BSGeometry *(*IsGeometry)(NiAVObject *);
   void *geometryOperations[55];
   BSMultiIndexTriShape *(*asMultiIndex)(NiAVObject *);
 };
@@ -792,7 +792,7 @@ public:
 void DoBuildGeomArray::Recurse(NiAVObject *apAVObject, unsigned aStates) {
 
   MemoryContext context(24);
-  if (BSGeometry *pgeom = apAVObject->methods->asGeometry(apAVObject)) {
+  if (BSGeometry *pgeom = apAVObject->methods->IsGeometry(apAVObject)) {
     pgeom->m_uFlags &= ~(1ull << 29);
     BSShaderProperty *pprop = pgeom->spProperties[1];
     if (pprop && pprop->fadeNode != pTopFadeNode) {
@@ -824,7 +824,7 @@ void DoBuildGeomArray::Recurse(NiAVObject *apAVObject, unsigned aStates) {
     if (NiSwitchNode *pswitch = apAVObject->methods->asSwitch(apAVObject))
       Recurse(NiSwitchNode_GetActiveChild(pswitch), newStates);
     else {
-      if (apAVObject->methods->getRTTI(apAVObject) == &BSOrderedNode_ms_RTTI) {
+      if (apAVObject->methods->GetRTTI(apAVObject) == &BSOrderedNode_ms_RTTI) {
         newStates |= 1;
         bOpenGroupedAlpha = true;
         bFirstGroupedAlpha = true;

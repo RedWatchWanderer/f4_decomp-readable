@@ -371,7 +371,7 @@ void hkxVertexAnimation_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkxVertexAnimation_operator_delete
 
@@ -399,7 +399,7 @@ struct AllocatorVtable
 {
     void* unk00;
     void* unk08;
-    void (*allocate)(void* object, void* data, uint32_t size);
+    void (*blockFree)(void* object, void* data, uint32_t size);
 };
 
 void hkStringPtr_dtor(void* object);
@@ -413,7 +413,7 @@ void* hkxVertexDescription_ElementDecl_scalar_deleting_dtor(void* object, int fl
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = ((ThreadData*)tls)->allocator;
         AllocatorVtable* vtable = *(AllocatorVtable**)allocator;
-        vtable->allocate(allocator, object, 0x18);
+        vtable->blockFree(allocator, object, 0x18);
     }
 
     return object;

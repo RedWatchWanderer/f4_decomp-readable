@@ -878,7 +878,7 @@ struct MemoryHeap
     virtual void unknown038();
     virtual void unknown040();
     virtual void unknown048();
-    virtual void* unknown050(uint64_t size, uint32_t flags);
+    virtual void* Alloc(uint64_t size, uint32_t flags);
     virtual void* Realloc(void* oldPointer, uint64_t size);
 };
 
@@ -902,7 +902,7 @@ void Scaleform_Render_Text_SGMLParser_wchar_t_AppendCharToBuf(Scaleform_Render_T
         uint64_t newCapacity = capacity + 6;
         buffer->BufSize = newCapacity;
         if (!data)
-            buffer->pBuffer = static_cast<uint16_t*>(buffer->pHeap->unknown050(newCapacity * 2, 0));
+            buffer->pBuffer = static_cast<uint16_t*>(buffer->pHeap->Alloc(newCapacity * 2, 0));
         else
             buffer->pBuffer = static_cast<uint16_t*>(Scaleform_Memory_pGlobalHeap->Realloc(data, newCapacity * 2));
     }

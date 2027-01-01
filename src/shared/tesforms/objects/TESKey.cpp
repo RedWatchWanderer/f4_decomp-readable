@@ -561,11 +561,12 @@ TESKey* ConcreteFormFactory<TESKey, static_cast<ENUM_FORM_ID>(47)>::DoCreate()
 }   // namespace ns_ConcreteFormFactory_TESKey_47_Create
 
 // @f4 0x14031b630  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: TESKey factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetTESKeyFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_TESKey_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x2f);
 }
@@ -607,11 +608,12 @@ void* ConcreteObjectFormFactory_TESKey_47_19_1_GetObjectName(ConcreteObjectFormF
 }   // namespace ns_ConcreteObjectFormFactory_TESKey_47_19_1_GetObjectName
 
 // @f4 0x14031b670  shared/formcomponents/TESForm.h:234
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectType.
 class IFormFactory;
 enum class OBJECT_TYPE;
 
 // src: TESKey factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetTESKeyFactoryObjectType(const IFormFactory*)
+OBJECT_TYPE ConcreteObjectFormFactory_TESKey_GetObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x13);
 }

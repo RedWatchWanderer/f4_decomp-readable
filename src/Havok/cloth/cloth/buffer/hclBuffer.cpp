@@ -97,8 +97,8 @@ void hclBuffer_dtor(void* self)
 }
 
 // @f4 0x141e18b60  Havok/cloth/cloth/buffer/hclTriangleBuffer.inl:11
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8AndC(uint8_t* fields) {
+// src: PDB 1.10.155 name hclTriangleBuffer::hclTriangleBuffer; description (ours): initializes the selected object fields to their observed default values.
+uint8_t* hclTriangleBuffer_ctor(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint32_t*>(fields + 8) = 0;
     *reinterpret_cast<uint16_t*>(fields + 12) = 0;

@@ -394,13 +394,13 @@ public:
     virtual void ReservedSlot6() = 0;
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t Load() = 0;
 };
 
 uint64_t BGSLocation_LoadPartial(uint64_t self)
 {
     const uint32_t uiflags = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(self)->Load();
     *reinterpret_cast<uint32_t*>(self + 0x10) = uiflags;
     return callResult1;
 }
@@ -790,15 +790,15 @@ unsigned int BGSLocation_GetBossCount(void* a_key)
 }   // namespace ns_BGSLocation_GetBossCount
 
 // @f4 0x14037f3b0  shared/tesforms/world/BGSLocation.cpp:932
-// src: reasoned — resolves the first available data pointer in an object's
+// src: PDB 1.10.155 name BGSLocation::GetMusicType; description (ours): — resolves the first available data pointer in an object's
 // parent chain.
-void *FindInheritedObjectData(const void *object) {
+void *BGSLocation_GetMusicType(const void *object) {
   const uint8_t *data = static_cast<const uint8_t *>(object);
   void *value = *reinterpret_cast<void *const *>(data + 0x60);
   if (value)
     return value;
   const void *parent = *reinterpret_cast<void *const *>(data + 0x50);
-  return parent ? FindInheritedObjectData(parent) : 0;
+  return parent ? BGSLocation_GetMusicType(parent) : 0;
 }
 
 // @f4 0x14037f750  shared/tesforms/world/BGSLocation.cpp:1084
@@ -1399,7 +1399,7 @@ public:
     virtual void LoadPartial() = 0;
     virtual void LoadEdit() = 0;
     virtual void CreateDuplicateForm() = 0;
-    virtual void SetModified(uint32_t flags) = 0;
+    virtual void AddChange(uint32_t flags) = 0;
 
     bool IsCreated() const;
 
@@ -1454,17 +1454,17 @@ void BGSLocation::AddNewSpecialRef(TESObjectREFR* apRef, BGSLocationRefType* apL
         Ctx ctx = {apRef, &bremoved};
         poldloc->NewSpecialRefsA.ForEachRemovable(ctx, true);
         if (bremoved && (poldloc != this || !apLRT))
-            poldloc->SetModified(0x10000000);
+            poldloc->AddChange(0x10000000);
     }
 
     if (apLRT)
     {
         SpecialRefData newdata = {apLRT, apRef->uiFileOffset};
         AddUnique<SpecialRefData>(NewSpecialRefsA, newdata);
-        SetModified(0x10000000);
+        AddChange(0x10000000);
         apRef->spExtraList->AddLocationRefType(apLRT);
         apRef->spExtraList->SetLocation(this);
-        apRef->SetModified(0x40000000);
+        apRef->AddChange(0x40000000);
     }
 }
 }   // namespace ns_BGSLocation_AddNewSpecialRef
@@ -10821,6 +10821,7 @@ void BSTScatterTableKernel::BSTScatterTableKernel_InitializeTable_SpecialRefMeta
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_SpecialRefMetaData
 
 // @f4 0x14038a570  bscore/BSTScatterTable.h:701
+// src: PDB 1.10.155 name BSTScatterTableKernel::InitializeTable.
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
 struct ScatterTableSlot16
 {
@@ -10834,8 +10835,8 @@ struct ScatterTableHeader
     unsigned int uiSize;
 };
 
-// src: reasoned name (marks every slot of a scatter table's entry block free)
-void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTable)
+// description (ours): (marks every slot of a scatter table's entry block free)
+void BSTScatterTableKernel_BSPointerHandle_TESObjectREFR_unsigned_int_InitializeTable(ScatterTableHeader* table, ScatterTableSlot16* apTable)
 {
     if (apTable)
     {

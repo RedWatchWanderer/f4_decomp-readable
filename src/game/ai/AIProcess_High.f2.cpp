@@ -273,9 +273,9 @@ extern SettingT<GameSettingCollection> fActorTeleportFadeSeconds;
 extern SettingT<GameSettingCollection> fPlayerTeleportFadeSeconds;
 extern SettingT<GameSettingCollection> fSummonedCreatureFadeOutSeconds;
 
-bool HasOptionalByteAt8Offset4A1(const unsigned char* const* process);
+bool AIProcess_GetIsSummonedCreature(const unsigned char* const* process);
 bool TESObjectREFR_GetRefPersists(const TESObjectREFR* reference);  // Tests whether the reference is persistent.
-void SetReferenceWantsDelete(TESObjectREFR* reference, bool wantsDelete);
+void TESObjectREFR_SetWantsDelete(TESObjectREFR* reference, bool wantsDelete);
 
 class AIProcess {
 public:
@@ -344,7 +344,7 @@ bool AIProcess::FadeUpdate(Actor* apActor, float afFadeDuration)
             alphaStep = appTimer_fDelta / afFadeDuration;
         } else if (apActor == pPlayer) {
             alphaStep = appTimer_fDelta / fPlayerTeleportFadeSeconds.uValue.f;
-        } else if (HasOptionalByteAt8Offset4A1(reinterpret_cast<const unsigned char* const*>(this)) &&
+        } else if (AIProcess_GetIsSummonedCreature(reinterpret_cast<const unsigned char* const*>(this)) &&
                    pHigh->fadeState == kFadeAndDelete) {
             alphaStep = appTimer_fDelta / fSummonedCreatureFadeOutSeconds.uValue.f;
         } else {
@@ -409,7 +409,7 @@ bool AIProcess::FadeUpdate(Actor* apActor, float afFadeDuration)
                 apActor->virtualFunctions->Set3D(apActor, nullptr, true);
                 apActor->virtualFunctions->SetDelete(apActor, true);
                 if (TESObjectREFR_GetRefPersists(apActor)) {
-                    SetReferenceWantsDelete(apActor, true);
+                    TESObjectREFR_SetWantsDelete(apActor, true);
                 }
             }
         } else if (fadeState == kFadeAndDisable) {

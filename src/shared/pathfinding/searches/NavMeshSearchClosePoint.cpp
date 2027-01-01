@@ -3907,13 +3907,13 @@ bool BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(c
 class DispatchInterface_f {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t QNavmeshID() = 0;
 };
 
 uint32_t BSNavmesh_GetKey(uint64_t arhTriangle)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arhTriangle);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(value1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(value1)->QNavmeshID();
     const uint16_t value4 = *reinterpret_cast<const uint16_t*>(arhTriangle + 0x8);
     return ((static_cast<uint32_t>(callResult1) << 16) | static_cast<uint32_t>(value4));
 }

@@ -1407,7 +1407,7 @@ void BSTEventSource_BSXAudio2StreamEvent_Notify(BSSpinLock *, const BufferEvent 
 struct AsyncStream {
   struct Methods {
     void *base[11];
-    int (*poll)(AsyncStream *, unsigned *, bool);
+    int (*DoWait)(AsyncStream *, unsigned *, bool);
   } *methods;
 };
 struct BSXAudio2DataSrc {
@@ -1443,7 +1443,7 @@ void UpdateAudioStreamBuffers(BSXAudio2StreamState *pump) {
     unsigned saved = etMemContextS;
     etMemContextS = 0x30;
     unsigned read;
-    int status = stream->spAsyncStream->methods->poll(stream->spAsyncStream, &read, false);
+    int status = stream->spAsyncStream->methods->DoWait(stream->spAsyncStream, &read, false);
     etMemContextS = saved;
     if (status == 0) {
       StreamPacket *b = pump->pStreamPacketA[pump->cActivePacketIndex];

@@ -12,7 +12,7 @@
 struct ValueSink
 {
     virtual void m_vfunc00();
-    virtual void m_vfunc08(float value);
+    virtual void DoWrite(float value);
     virtual void m_vfunc10();
     virtual void m_vfunc18();
     virtual void m_vfunc20(int32_t value);
@@ -28,14 +28,14 @@ struct ValueSource
 // src: reasoned name — sends the eight values and the trailing count.
 void BSPathingAvoidNode_Write(ValueSource* self, ValueSink* arStream)
 {
-    arStream->m_vfunc08(self->m_afValues[0]);
-    arStream->m_vfunc08(self->m_afValues[1]);
-    arStream->m_vfunc08(self->m_afValues[2]);
-    arStream->m_vfunc08(self->m_afValues[3]);
-    arStream->m_vfunc08(self->m_afValues[4]);
-    arStream->m_vfunc08(self->m_afValues[5]);
-    arStream->m_vfunc08(self->m_afValues[6]);
-    arStream->m_vfunc08(self->m_afValues[7]);
+    arStream->DoWrite(self->m_afValues[0]);
+    arStream->DoWrite(self->m_afValues[1]);
+    arStream->DoWrite(self->m_afValues[2]);
+    arStream->DoWrite(self->m_afValues[3]);
+    arStream->DoWrite(self->m_afValues[4]);
+    arStream->DoWrite(self->m_afValues[5]);
+    arStream->DoWrite(self->m_afValues[6]);
+    arStream->DoWrite(self->m_afValues[7]);
     arStream->m_vfunc20(self->eType);
 }
 

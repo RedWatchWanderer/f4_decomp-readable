@@ -920,7 +920,7 @@ struct PlayerVTable {
     void *pad2[(0x600 - 0x500) / 8];
     bool (*IsDead)(PlayerCharacter *, bool);
     void *pad3[(0x678 - 0x608) / 8];
-    void (*UpdateCamera)(PlayerCharacter *, float);
+    void (*Update)(PlayerCharacter *, float);
 };
 
 class PlayerCharacter {
@@ -995,7 +995,7 @@ void Main::OnIdle_UpdatePlayer() {
         if (pPlayer_2->vtable->Get3D(pPlayer_2) && !bFreezeTime) {
             PlayerCharacter *pPlayer = pPlayer_2;
             float fDelta = appTimer_fDelta;
-            pPlayer->vtable->UpdateCamera(pPlayer, VATS_GetPlayerUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS) * fDelta);
+            pPlayer->vtable->Update(pPlayer, VATS_GetPlayerUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS) * fDelta);
         }
         PlayerCharacter_Update3rdPSceneGraph(pPlayer_2);
     }
@@ -3864,7 +3864,7 @@ struct Entry {
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_ModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, Entry* entry);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
 bool Main_lambda_4f38cc69_operator_call(void* context, Entry** aHandle)
@@ -3874,7 +3874,7 @@ bool Main_lambda_4f38cc69_operator_call(void* context, Entry** aHandle)
     uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager->pending, entry);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager->pending, entry);
         entry->Ctrl;
     }
     return true;
@@ -3885,7 +3885,7 @@ bool Main_lambda_4f38cc69_operator_call(void* context, Entry** aHandle)
 namespace ns_Main_lambda_4f38cc69_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool Main_lambda_4f38cc69_helper_func_cdecl(ManagedObject* const& aHandle)
@@ -3894,7 +3894,7 @@ bool Main_lambda_4f38cc69_helper_func_cdecl(ManagedObject* const& aHandle)
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -8900,7 +8900,7 @@ struct BSPackedTaskQueue
     virtual void Push();
     virtual void TryPush();
     virtual void Pop();
-    virtual bool ReadLine(char* buffer); // slot 4
+    virtual bool Umbra_StreamReader_readLineAppend(char* buffer); // slot 4
 
     void BSPackedTaskQueue_dtor(); // skip to the end
 };
@@ -8910,7 +8910,7 @@ void BSPackedTaskQueue::BSPackedTaskQueue_dtor()
     {
         char buffer[0x80];
         memset_2(buffer, 0, sizeof(buffer));
-        while (ReadLine(buffer))
+        while (Umbra_StreamReader_readLineAppend(buffer))
         {
         }
     }
@@ -9558,7 +9558,7 @@ namespace ns_NiPointer_BSParticleSystemManager_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -9579,7 +9579,7 @@ NiPointer_BSParticleSystemManager* NiPointer_BSParticleSystemManager_operator_as
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -9595,7 +9595,7 @@ namespace ns_NiPointer_SceneGraph_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -9616,7 +9616,7 @@ NiPointer_SceneGraph* NiPointer_SceneGraph_operator_assign(NiPointer_SceneGraph*
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

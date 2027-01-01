@@ -1060,7 +1060,7 @@ void* MagicItem_GetMagicItemByNumericID()
 namespace ns_MagicItem_GetAVEffect {
 struct EffectSetting { char pad0[0x73]; uint8_t flags; char pad1[0x6c]; void* data_pProjectileBase; };
 struct EffectItem { char pad[0x10]; EffectSetting* pEffectSetting; };
-float EffectItem_GetCost(const void* entry, void* context);   // GetAdjustedNonnegativeAmount
+float EffectItem_GetCost(const void* entry, void* context);   // EffectItem_GetCost
 
 class MagicItem {
 public:
@@ -1470,9 +1470,9 @@ struct EffectItem {
 struct MagicItem;
 struct MagicMethods {
   void (*formMethods[0x67])();
-  unsigned (*getSpellType)(MagicItem *);
+  unsigned (*GetSpellType)(MagicItem *);
   void (*castingMethods[3])();
-  unsigned (*getDelivery)(MagicItem *);
+  unsigned (*GetDelivery)(MagicItem *);
 };
 struct MagicItem {
   MagicMethods *methods;
@@ -1491,10 +1491,10 @@ extern unsigned BSFixedString_QLength(const BSFixedString *);
 extern int EffectArchetypes_GetAssociatedFormType(int);
 void MagicItem_ForAllPreloadables(MagicItem *magic, PreloadableVisitor *arVisitor) {
   EffectSetting *pavEffectSetting = MagicItem_GetAVEffect(magic);
-  unsigned type = magic->methods->getSpellType(magic);
+  unsigned type = magic->methods->GetSpellType(magic);
   bool bpermanent = type == 1 || type == 4 || type == 10;
   bool bhasArea = MagicItem_HasAreaEffect(magic);
-  bool baimed = magic->methods->getDelivery(magic) == 2;
+  bool baimed = magic->methods->GetDelivery(magic) == 2;
   if (pavEffectSetting) {
     if (pavEffectSetting->visual() && BSFixedString_QLength(&pavEffectSetting->visual()->path))
       arVisitor->VisitModel(pavEffectSetting->visual());
@@ -2166,7 +2166,7 @@ public:
     static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apActor, ...);
 };
 
-float GetAdjustedNonnegativeAmount(const void* apEffect, void* apActor);
+float EffectItem_GetCost(const void* apEffect, void* apActor);
 
 class MagicItem : public TESForm
 {
@@ -2214,7 +2214,7 @@ float MagicItem::GetCost(Actor* apActor) const
         for (uint32_t i = 0; i < listOfEffects.size; ++i)
         {
             if (!listOfEffects[i]->pEffectSetting->flags.noCost)
-                resultcost += GetAdjustedNonnegativeAmount(listOfEffects[i], pskillActor);
+                resultcost += EffectItem_GetCost(listOfEffects[i], pskillActor);
         }
     }
 
@@ -2239,10 +2239,11 @@ void MagicItem_AdjustCost()
 }
 
 // @f4 0x140079000  shared/magic/MagicItem.cpp:722
+// src: PDB 1.10.155 name MagicItem::GetUsageMonitorEffect.
 extern "C" void* EffectSettingCollection_GetUsageMonitorEffectSetting();
 
-// src: reasoned name from the lookup by entry identity.
-void* FindEntryForCurrentIdentity(void* owner)
+// description (ours): from the lookup by entry identity.
+void* MagicItem_GetUsageMonitorEffect(void* owner)
 {
     unsigned char* bytes = static_cast<unsigned char*>(owner);
     BSTArrayHeapAllocator& allocator =
@@ -2466,7 +2467,7 @@ struct MagicItemDispatch
     void* formMethods[103];
     SpellType (*getSpellType)(const MagicItem* item);
     void* castingTypeMethod;
-    uint32_t (*getDelivery)(const MagicItem* item);
+    uint32_t (*GetCastingType)(const MagicItem* item);
     void* effectMethods[5];
     bool (*hasRestrictedCasting)(const MagicItem* item);
 };
@@ -2490,7 +2491,7 @@ bool MagicItem::ShouldAdjustEffects() const
     case Addiction:
         return false;
     case Enchantment:
-        return dispatch->getDelivery(this) != 0;
+        return dispatch->GetCastingType(this) != 0;
     default:
         return true;
     }
@@ -4302,7 +4303,7 @@ struct VirtualObject;
 // Virtual table of the object: slot 128 (+0x400) returns a pointer to a dword value.
 struct VirtualObjectVtbl {
     void* slots[128];
-    uint32_t* (*GetValuePtr)(VirtualObject* self);   // 400
+    uint32_t* (*GetData)(VirtualObject* self);   // 400
 };
 
 struct VirtualObject {
@@ -4312,7 +4313,7 @@ struct VirtualObject {
 // Reads the dword the object's slot-128 virtual returns a pointer to.
 uint32_t MagicItem_GetCostOverride(VirtualObject* object)
 {
-    return *object->vtbl->GetValuePtr(object);
+    return *object->vtbl->GetData(object);
 }
 
 // @f4 0x14007b3e0  shared/magic/EffectSetting.h:246
@@ -4532,8 +4533,8 @@ void* MagicItem::MagicItem_QEffect(uint32_t ai)
 }   // namespace ns_MagicItem_QEffect
 
 // @f4 0x14007b550  shared/magic/MagicItemFindFunctor.h:48
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool DwordAt8BelowWithFFFFFFFF(const uint32_t* fields) {
+// src: PDB 1.10.155 name MagicItemFindFunctor::QFound; description (ours): compares an unsigned field with the requested or fixed value.
+bool MagicItemFindFunctor_QFound(const uint32_t* fields) {
     return fields[2] < 0xffffffff;
 }
 

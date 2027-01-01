@@ -1005,23 +1005,6 @@ void Stream::NiBinaryStreamSave_NiTFlags_unsigned_short_NiTimeController(wchar_t
 
 // @f4 0x141ba6ff0  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiTimeController {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The reader's stream sits at +0x398.  src: reasoned name
 struct NiStream {
     char unknown000[0x398];
@@ -1040,24 +1023,6 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiTimeController(void*
 
 // @f4 0x141ba7020  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiTimeController {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The reader's stream sits at +0x3a0.  src: reasoned name
 struct NiStream {
     char unknown000[0x3a0];

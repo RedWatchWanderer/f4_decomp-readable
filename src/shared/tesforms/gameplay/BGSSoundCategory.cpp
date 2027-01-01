@@ -814,8 +814,9 @@ struct C { unsigned char pad[0x40]; unsigned short flags; };
 void SetCategoryMute(C* self, bool abMute, bool abExclusive) { unsigned short bit = abExclusive ? 2 : 1; C* q=self; q->flags = (unsigned short)(abMute ? (q->flags | bit) : (q->flags & ~bit)); }
 
 // @f4 0x1404bd860  shared/tesforms/gameplay/BGSSoundCategory.cpp:275
+// src: PDB 1.10.155 name BGSSoundCategory::GetMinFrequencyMult.
 // src: RTTI for BGSSoundCategory, reasoned maximum along the category chain.
-float GetMaximumSoundCategoryValue(const void *category) {
+float BGSSoundCategory_GetMinFrequencyMult(const void *category) {
   const uint8_t *object = static_cast<const uint8_t *>(category);
   const uint8_t *node = *reinterpret_cast<const uint8_t *const *>(object + 8);
   float value = *reinterpret_cast<const float *>(object + 0x2C);
@@ -1381,11 +1382,12 @@ void* ConcreteFormFactory_BGSSoundCategory_134_GetFormName(ConcreteFormFactory_B
 }   // namespace ns_ConcreteFormFactory_BGSSoundCategory_134_GetFormName
 
 // @f4 0x1404be130  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSSoundCategory factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSSoundCategoryFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSSoundCategory_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }

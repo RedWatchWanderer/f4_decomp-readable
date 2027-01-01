@@ -270,9 +270,10 @@ void Scaleform_Render_StateData_InitDefaultStates_ForceLink()
 }
 
 // @f4 0x142326520  Scaleform/render/Render_States.cpp:36
-// True for the values 2, 7, 13 and 14.  src: reasoned name
+// src: PDB 1.10.155 name Scaleform::Render::BlendState::IsTargetAllocationNeededForBlendMode.
+// True for the values 2, 7, 13 and 14.
 // What the values stand for is not known yet.
-bool IsInValueSet2_7_13_14(unsigned int value)
+bool Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(unsigned int value)
 {
     switch (value) {
     case 2:

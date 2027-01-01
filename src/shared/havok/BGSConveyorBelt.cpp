@@ -930,9 +930,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -954,13 +954,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = BGSConveyorBelt_lambda_35216c8d_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -981,9 +981,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -1005,13 +1005,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_9ecf11c3(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = BGSConveyorBelt_lambda_9ecf11c3_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -1032,9 +1032,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -1056,13 +1056,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = BGSConveyorBelt_lambda_fc2cdbda_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -2766,7 +2766,7 @@ uint64_t hknpWorld_getMaterialLibrary(int64_t self)
 
 // @f4 0x140059890  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount {
-struct LocalVT { char pad[0x18]; void (*dtor)(void*); };
+struct LocalVT { char pad[0x18]; void (*deleteThisReferencedObject)(void*); };
 struct hknpLinearSurfaceVelocity { LocalVT* vt; uint32_t m_memSizeAndRefCount; };
 
 void hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount(hknpLinearSurfaceVelocity** self, hknpLinearSurfaceVelocity* e)
@@ -2779,7 +2779,7 @@ void hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount(hknpLinearSu
             n = (o & 0xffff0000u) | ((o - 1) & 0xffffu);
         } while (_InterlockedCompareExchange((long*)&old->m_memSizeAndRefCount, n, o) != o);
         if ((uint16_t)n == 0)
-            old->vt->dtor(old);
+            old->vt->deleteThisReferencedObject(old);
     }
     *self = e;
 }

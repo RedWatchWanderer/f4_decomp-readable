@@ -76,6 +76,7 @@ void hkbCharacterControllerModifier_getInternalState(SourceRecord const* source,
 }
 
 // @f4 0x141fc9e80  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifierInternalState.cpp:30
+// src: PDB 1.10.155 name hkbCharacterControllerModifier::setInternalState.
 // src: PC_PDB_2019 0x141fc9e80
 // No name is bound to this address in the shared symbol map, so the entry keeps
 // its placeholder name.
@@ -99,7 +100,7 @@ struct SourceState
 class TargetState
 {
 public:
-    void CopyFrom(SourceState const& src);
+    void setInternalState(SourceState const& src);
 
 private:
     unsigned char unknown_00[0x85]; // 0x00
@@ -110,7 +111,7 @@ private:
 };
 
 // Copies the block and the two flags out of another state object.
-void TargetState::CopyFrom(SourceState const& src)
+void TargetState::setInternalState(SourceState const& src)
 {
     _mm_store_ps(reinterpret_cast<float*>(&m_gravity), _mm_load_ps(reinterpret_cast<const float*>(&src.m_block)));
     m_isInitialVelocityAdded = src.m_flagA;

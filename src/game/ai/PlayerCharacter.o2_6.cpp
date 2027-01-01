@@ -1115,7 +1115,7 @@ struct NiPointer_Projectile
     Projectile* m_pObject;
 };
 
-bool ResolveHandle(const uint32_t* handle, NiPointer_Projectile& out);
+bool BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(const uint32_t* handle, NiPointer_Projectile& out);
 
 class FindReplacementSlotFunctor
 {
@@ -1124,7 +1124,7 @@ public:
     {
         NiPointer_Projectile sprune;
         sprune.m_pObject = 0;
-        ResolveHandle(&arhRune, sprune);
+        BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(&arhRune, sprune);
         if (!sprune.m_pObject)
         {
             uiReplacementIndex = auiArrayIndex;

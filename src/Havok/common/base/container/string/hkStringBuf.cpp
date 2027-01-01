@@ -143,7 +143,7 @@ struct AllocatorVtbl
     void* unk00;
     void* unk08;
     void* unk10;
-    void* (*unk18)(void* self, int* requested);
+    void* (*bufAlloc)(void* self, int* requested);
 };
 
 extern uint8_t hkContainerTempAllocator_s_alloc;
@@ -158,7 +158,7 @@ hkStringBuf* hkStringBuf_ctor(hkStringBuf* dest, StringSource* s)
     if (length > 0x80)
     {
         int requested = length;
-        dest->m_string_m_data = (char*)(*reinterpret_cast<AllocatorVtbl**>(&hkContainerTempAllocator_s_alloc))->unk18(&hkContainerTempAllocator_s_alloc, &requested);
+        dest->m_string_m_data = (char*)(*reinterpret_cast<AllocatorVtbl**>(&hkContainerTempAllocator_s_alloc))->bufAlloc(&hkContainerTempAllocator_s_alloc, &requested);
         dest->m_string_m_capacityAndFlags = requested;
     }
 

@@ -948,6 +948,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData
 
 // @f4 0x1416af590  bscore/BSTScatterTable.h:1058
+// src: PDB 1.10.155 name BSTScatterTableBase::SetAtImpl.
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -960,8 +961,7 @@ struct EntryOwner
     void* pTable;
 };
 
-// src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
+unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_IAnimationStanceData_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
     unsigned int index;
@@ -3602,13 +3602,14 @@ template class AnimationStanceFireLocationData<NiPoint3>;
 }   // namespace ns_AnimationStanceFireLocationData_NiPoint3_LoadBinary
 
 // @f4 0x1416b23a0  bsanimation/AnimationStanceData.cpp:148
+// src: PDB 1.10.155 name AnimationStanceNodeLocationData::LoadBinary.
 struct CountingRecordStream {
   void **vtable;
   uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // src: reasoned transfer of three consecutive 28-byte records.
-void TransferThreeRecords(void *records, CountingRecordStream *arStream) {
+void AnimationStanceNodeLocationData_AnimationBoneTransform_LoadBinary(void *records, CountingRecordStream *arStream) {
   uint8_t *record = static_cast<uint8_t *>(records);
   for (uint64_t remaining = 3; remaining != 0; --remaining) {
     typedef uint64_t (*Transfer)(CountingRecordStream *, void *, uint64_t);
@@ -3624,7 +3625,7 @@ namespace ns_AnimationStanceNodeLocationData_NiPoint3_LoadBinary {
 // The stream's vtable, addressed by the read slot.  src: reasoned name
 struct StreamVtable {
     void* pad00[5];
-    size_t (*read)(void* self, void* dest, size_t size);   // +0x28
+    size_t (*DoRead)(void* self, void* dest, size_t size);   // +0x28
 };
 
 // The stream being read.  src: reasoned name
@@ -3637,7 +3638,7 @@ struct NiBinaryStream {
 void AnimationStanceNodeLocationData_NiPoint3_LoadBinary(char* dest, NiBinaryStream* arStream)
 {
     for (int64_t count = 3; count != 0; --count) {
-        size_t size = arStream->vtable->read(arStream, dest, 12);
+        size_t size = arStream->vtable->DoRead(arStream, dest, 12);
         dest += 12;
         arStream->m_uiAbsoluteCurrentPos += size;
     }

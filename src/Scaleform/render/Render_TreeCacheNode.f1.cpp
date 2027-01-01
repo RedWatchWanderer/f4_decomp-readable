@@ -3519,7 +3519,7 @@ namespace ns_Scaleform_Render_TreeCacheNode_updateCulling {
 // src: PC_PDB_2019 0x142364fc0
 
 extern "C" double fabs(double);
-bool IsInValueSet2_7_13_14(unsigned v);
+bool Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(unsigned v);
 
 namespace Scaleform { namespace Render {
 
@@ -3678,7 +3678,7 @@ class BlendState : public State
 public:
     static StateType GetType_Static() { return State_BlendMode; }
     unsigned GetBlendMode() const { return *(const unsigned*)((const char*)this + 8); }
-    static bool IsTargetAllocationNeededForBlendMode(unsigned mode) { return IsInValueSet2_7_13_14(mode); }
+    static bool IsTargetAllocationNeededForBlendMode(unsigned mode) { return Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(mode); }
 };
 
 class StateBag

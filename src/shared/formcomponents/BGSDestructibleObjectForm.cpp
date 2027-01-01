@@ -801,9 +801,10 @@ uint32_t BGSDestructibleObjectForm_GetObjectHealth()
 }   // namespace ns_BGSDestructibleObjectForm_GetObjectHealth
 
 // @f4 0x14013a360  shared/formcomponents/BGSDestructibleObjectForm.cpp:229
+// src: PDB 1.10.155 name BGSDestructibleObjectForm::GetDestructionForm.
 
 // src: PC_PDB_2019 0x14013a360
-void* LocalFn(Form* f) {
+void* BGSDestructibleObjectForm_GetDestructionForm(Form* f) {
     void* pdestruct = 0;
     if (f) {
         switch (f->formType) {
@@ -1107,9 +1108,9 @@ struct NiAVObject;
 struct NiNode;
 struct ObjectMethods {
   void *lifetime[2];
-  const NiType *(*type)(NiAVObject *);
+  const NiType *(*GetRTTI)(NiAVObject *);
   void *asObject;
-  NiNode *(*asNode)(NiAVObject *);
+  NiNode *(*IsNode)(NiAVObject *);
 };
 struct NiTransform {
   float row[3][4];
@@ -1137,7 +1138,7 @@ struct NiNode : NiAVObject {
 struct TESObjectREFR;
 struct ReferenceMethods {
   void *baseMethods[182];
-  void *(*getWorldSpace)(TESObjectREFR *);
+  void *(*IsProjectile)(TESObjectREFR *);
 };
 class TESObjectCELL;
 struct TESObjectREFR {
@@ -1164,7 +1165,7 @@ unsigned BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(BGSDestructibleOb
   if (!apRoot)
     return 0;
   unsigned uinumExplosions = 0;
-  const NiType *type = apRoot->methods->type(apRoot);
+  const NiType *type = apRoot->methods->GetRTTI(apRoot);
   bool matched = false;
   for (; type; type = type->base)
     if (type == &BSBlastNode_ms_RTTI) {
@@ -1174,7 +1175,7 @@ unsigned BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(BGSDestructibleOb
   if (matched && apRoot->BSRangeNode_SetCurrent(static_cast<unsigned char>(aiStageIndex))) {
     ExplosionPlacement data(apExplosion, apRef);
     data.source = apRef;
-    data.world = apRef->methods->getWorldSpace(apRef);
+    data.world = apRef->methods->IsProjectile(apRef);
     data.cell = apRef->pParentCell;
     data.owner = apRef;
     data.position = apRoot->m_kWorld_m_Translate;
@@ -1182,7 +1183,7 @@ unsigned BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(BGSDestructibleOb
     Explosion_SpawnExplosion(&data);
     uinumExplosions = 1;
   }
-  NiNode *pnode = apRoot->methods->asNode(apRoot);
+  NiNode *pnode = apRoot->methods->IsNode(apRoot);
   if (pnode && pnode->m_kName != FixedStrings_strRefAttachNode) {
     for (unsigned i = 0; i < pnode->m_kChildren_m_usSize; ++i)
       uinumExplosions += BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(visitor, pnode->child(i), apExplosion, aiStageIndex, apRef);
@@ -2241,9 +2242,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -2265,13 +2266,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {

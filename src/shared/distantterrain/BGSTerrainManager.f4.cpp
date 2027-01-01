@@ -546,7 +546,7 @@ public:
 };
 
 struct ElementArray;
-void ReleaseAll(ElementArray *apArray) throw();
+void BGSTerrainUpdateManager_CancelAllUpdates(ElementArray *apArray) throw();
 extern ElementArray *BGSTerrainManager_pUpdateManager;
 
 template <unsigned int SIZE> struct LODBlock {
@@ -594,7 +594,7 @@ void BGSTerrainManager::UnloadAll(bool abUnloadStaticData, bool abShutdown) {
         eDataToUnload = (BGSTerrainNode::CONTENT_TYPE)0x6f;
     if (pRootNode)
         pRootNode->UnloadDataRecurse(eDataToUnload);
-    ReleaseAll(BGSTerrainManager_pUpdateManager);
+    BGSTerrainUpdateManager_CancelAllUpdates(BGSTerrainManager_pUpdateManager);
     BSTSingletonSDMBase_pinstanceS_BGSBtrDB->Reset();
     BSTSingletonSDMBase_pinstanceS_BGSBtoDB->Reset();
     BSTSingletonSDMBase_pinstanceS_BGSBttDB->Reset();

@@ -8840,7 +8840,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -8928,7 +8928,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -8971,7 +8971,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -9061,7 +9061,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -9104,7 +9104,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -9185,7 +9185,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -9228,7 +9228,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -9311,7 +9311,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -9354,7 +9354,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -9431,7 +9431,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -9474,7 +9474,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -9553,7 +9553,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -9596,7 +9596,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -9666,7 +9666,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -9709,7 +9709,7 @@ struct BSPathingRequest {
 struct PathingStreamLoadGame {
     struct Vtbl {
         void* pad[14];
-        void (*fn70)(PathingStreamLoadGame*, long**);
+        void (*DoReadPathingSolution)(PathingStreamLoadGame*, long**);
     };
     Vtbl* vtbl;
     uint64_t apLoadGameBuffer;
@@ -9781,7 +9781,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         PathingStreamLoadGame stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
-        stream.vtbl->fn70(&stream, &sppath);
+        stream.vtbl->DoReadPathingSolution(&stream, &sppath);
         BSPathingRequest* sp = fn90();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);

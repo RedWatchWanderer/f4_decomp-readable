@@ -1456,7 +1456,7 @@ struct MemoryHeap {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60();
+    virtual void Free();
 };
 
 extern void* Scaleform_GFx_AS3_Instances_fl_RegExp_vftable;
@@ -1474,7 +1474,7 @@ void Scaleform_GFx_AS3_Instances_fl_RegExp_dtor(RegExp* owner)
     RefCounted* ref = (RefCounted*)(owner->Pattern & 0xfffffffffffffffc);
     if (_InterlockedDecrement(&ref->refCount) == 0) {
         MemoryHeap* manager = Scaleform_Memory_pGlobalHeap;
-        manager->unk60();
+        manager->Free();
     }
 
     Scaleform_GFx_AS3_Instance_dtor(owner);
@@ -12852,14 +12852,14 @@ struct XML
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
-    virtual void vf22(void*);
+    virtual void AppendChild(void*);
 };
 
 
 void Scaleform_GFx_AS3_Instances_fl_XML_AS3appendChild(XML* apArg1)
 {
     __int64 tmp;
-    apArg1->vf22(&tmp);
+    apArg1->AppendChild(&tmp);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3appendChild
 
@@ -14177,7 +14177,7 @@ struct XML
     virtual void vf32();
     virtual void vf33();
     virtual void vf34();
-    virtual Object3* vf35(void*, uint32_t);
+    virtual Object3* DeepCopy(void*, uint32_t);
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3copy(Object2* __restrict apArg2);
 };
 
@@ -14207,7 +14207,7 @@ void XML::Scaleform_GFx_AS3_Instances_fl_XML_AS3copy(Object2* apArg2)
 {
     __int64 tmp;
     Object3* result;
-    result = (Object3*)(this->vf35(&tmp, 0));
+    result = (Object3*)(this->DeepCopy(&tmp, 0));
     void* value10;
     value10 = (&result->m0)[0];
     if (result->m0 != apArg2->m0)
@@ -25645,7 +25645,7 @@ struct Math {
     Traits* pTraits;
 };
 
-struct Target {
+struct ASStringNode {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -25655,7 +25655,7 @@ struct Target {
 
 struct Snapshot {
     uint64_t pVoidPrev;
-    Target* target;
+    ASStringNode* target;
 };
 void* Scaleform_GFx_AS3_VM_Error_ctor(Local*,int,void*);
 void Scaleform_GFx_AS3_VM_ThrowTypeError(void* payload, void* value);
@@ -25667,7 +25667,7 @@ void Scaleform_GFx_AS3_Classes_fl_Math_Call(Math* self)
     Snapshot snapshot;
     void* value = Scaleform_GFx_AS3_VM_Error_ctor((Local*)&snapshot, Scaleform::GFx::AS3::VM_ErrorID::eMathNotFunctionError, payload);
     Scaleform_GFx_AS3_VM_ThrowTypeError(payload, value);
-    Target* target = snapshot.target;
+    ASStringNode* target = snapshot.target;
     if (--target->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefObj*)target);
 }

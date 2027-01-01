@@ -145,7 +145,7 @@ class IVirtualMachine {
 public:
   struct Methods {
     void *preceding[61];
-    void (*PostError)(const IVirtualMachine *, const CachedError &, unsigned);
+    void (*PostCachedErrorToLogger)(const IVirtualMachine *, const CachedError &, unsigned);
   } *methods;
 };
 } // namespace BSScript
@@ -214,7 +214,7 @@ bool BroadcastEventManager::LoadGame(
         arDataValid = false;
         BSScript::ErrorContext message = {objectID, aEventType};
         BSScript::CachedError error(message);
-        aVM.methods->PostError(&aVM, error, 2);
+        aVM.methods->PostCachedErrorToLogger(&aVM, error, 2);
       }
     }
   }

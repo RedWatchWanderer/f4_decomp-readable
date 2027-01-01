@@ -3790,7 +3790,7 @@ void hkgpAbstractMesh_operator_delete_hkgpIndexedMeshDefinitions(GameObject* p, 
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkgpAbstractMesh_operator_delete_hkgpIndexedMeshDefinitions
 
@@ -8178,7 +8178,7 @@ struct hkgpVertexItem {
 struct hkPoolAllocatorVtbl {
     void (*slot0)();
     void (*slot1)();
-    void (*deallocate)(void* self, void* p, unsigned int size);
+    void (*blockFree)(void* self, void* p, unsigned int size);
 };
 
 struct hkPoolAllocator {
@@ -8204,7 +8204,7 @@ void hkgpAbstractMeshDefinitions_List_reset_hkgpIndexedMeshDefinitions_VertexBas
             list->m_allocator = p->pNext;
         if (p->pNext != 0)
             p->pNext->pPrev = p->pPrev;
-        hkContainerHeapAllocator_s_alloc.vtbl->deallocate(&hkContainerHeapAllocator_s_alloc, p, 0x620);
+        hkContainerHeapAllocator_s_alloc.vtbl->blockFree(&hkContainerHeapAllocator_s_alloc, p, 0x620);
     }
     list->m_used = 0;
     list->m_numUsed = 0;

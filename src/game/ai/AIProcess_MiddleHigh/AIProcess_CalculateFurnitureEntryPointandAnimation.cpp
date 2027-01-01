@@ -124,13 +124,13 @@ struct MarkerData {
 
 struct ReferenceMethods {
     void* baseMethods[140];
-    void* (*GetFurniture)(TESObjectREFR*);
+    void* (*Get3D)(TESObjectREFR*);
     void* otherMethods[4];
     const TESRace* (*GetRace)(Actor*);
 };
 struct PlayerMethods {
     void* baseMethods[225];
-    bool (*AllowOverride)(Actor*);
+    bool (*GetVampireFeed)(Actor*);
 };
 struct MovementMethods {
     void* baseMethods[3];
@@ -192,10 +192,10 @@ bool CalculateFurnitureEntryPointandAnimation(AIProcess* self, Actor& arActor, b
                 self->pMiddleHigh->pFurnitureIdle = 0;
                 self->pMiddleHigh->FurniturePathPoint = NiPoint3::ZERO;
                 self->pMiddleHigh->fFurnitureAngle = 0.0f;
-            } else if (ReferenceTable(*spfurniture).GetFurniture(spfurniture)) {
+            } else if (ReferenceTable(*spfurniture).Get3D(spfurniture)) {
                 BSScrapArray<InteractionUtils::MarkerData> markersA;
                 bool bplayerOverride = &arActor == TESObjectREFR_pPlayerRefr &&
-                    (*reinterpret_cast<PlayerMethods**>(pPlayer))->AllowOverride(pPlayer);
+                    (*reinterpret_cast<PlayerMethods**>(pPlayer))->GetVampireFeed(pPlayer);
                 BSAutoReadLock locker(spfurniture->spExtraList.pPtr->ExtraRWLock);
                 const TESRace* prace = ReferenceTable(arActor).GetRace(&arActor);
                 if (prace)

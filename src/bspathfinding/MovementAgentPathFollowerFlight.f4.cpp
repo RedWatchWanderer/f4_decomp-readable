@@ -499,7 +499,7 @@ public:
     virtual void ReadValue(uint32_t* value);
     virtual void Unk10();
     virtual void Unk18();
-    virtual void ReadCount(uint32_t* count);
+    virtual void DoRead(uint32_t* count);
 };
 
 // One saved record of three values.
@@ -517,7 +517,7 @@ void BSBezierCurve_GenerateCurve_BSScrapArray(Unknown_Target* target, BSTArray<U
 void ReadBezierCurve(BSPathingStreamRead* reader, Unknown_Target* arCurve)
 {
     uint32_t count = 0;
-    reader->ReadCount(&count);
+    reader->DoRead(&count);
     BSTArray<Unknown_Record, BSScrapArrayAllocator> points(count, count);
     for (uint32_t i = 0; i < count; ++i) {
         Unknown_Record& record = points[i];
@@ -526,7 +526,7 @@ void ReadBezierCurve(BSPathingStreamRead* reader, Unknown_Target* arCurve)
         reader->ReadValue(&record.third);
     }
     uint32_t isampleCount = 0;
-    reader->ReadCount(&isampleCount);
+    reader->DoRead(&isampleCount);
     if (count > 0) {
         BSBezierCurve_GenerateCurve_BSScrapArray(arCurve, points, isampleCount);
     }

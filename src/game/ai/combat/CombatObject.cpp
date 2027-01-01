@@ -338,7 +338,7 @@ OwnedRef** NiPointer_CombatObjectBase_operator_assign(OwnedRef** destination, Ow
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

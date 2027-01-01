@@ -35,7 +35,7 @@ struct hknpBallBody
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5(int, hknpWorld*);
+    virtual void bulletDeletedCallback(int, hknpWorld*);
 };
 
 struct hknpBallGun
@@ -68,7 +68,7 @@ void hknpBallGun::reset(hknpWorld* world)
         for (int64_t bodyIndex = lastBody; bodyIndex >= 0; --bodyIndex)
         {
             hknpBallBody* body = m_listeners_m_data[bodyIndex];
-            body->vf5(bodyId, world);
+            body->bulletDeletedCallback(bodyId, world);
         }
 
         hknpWorld_removeBodies(world, &bodyId, 1, hknpActivationMode::ACTIVATE);
@@ -179,7 +179,7 @@ struct Vtable
 {
     void* pad00;
     void* pad08;
-    void (*unk10)(void* self, void* data, uint32_t bytes);
+    void (*blockFree)(void* self, void* data, uint32_t bytes);
 };
 
 extern DWORD hkMemoryRouter_s_memoryRouter;
@@ -194,7 +194,7 @@ void hkQueue_hknpBodyId_dtor(hkQueue_hknpBodyId* array)
     TlsHolder* holder = (TlsHolder*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* target = holder->unk58;
     Vtable* vt = *(Vtable**)target;
-    vt->unk10(target, data, count * 4);
+    vt->blockFree(target, data, count * 4);
 }
 }   // namespace ns_hkQueue_hknpBodyId_dtor
 
@@ -244,7 +244,7 @@ void hknpBallGun_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f8b590

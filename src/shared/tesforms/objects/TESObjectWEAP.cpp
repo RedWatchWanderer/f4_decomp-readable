@@ -2996,13 +2996,14 @@ float TESObjectWEAP_QDefaultFOVMult()
 }   // namespace ns_TESObjectWEAP_QDefaultFOVMult
 
 // @f4 0x14034cab0  shared/tesforms/objects/TESObjectWEAP.cpp:3682
+// src: PDB 1.10.155 name TESObjectWEAP::CollectSoundKeywords.
 struct FoundPointerArgument {
   void *arOutArray;
 };
 extern void *BGSKeywordForm_GetInstanceKeywordData(void *collection, const void *key);
 extern void BGSKeywordForm_ForEachKeyword_lambda_dcb01f63(void *object, const FoundPointerArgument *argument);
 // src: reasoned — finds a collection entry and forwards a captured pointer.
-void UpdateFoundCollectionEntry(void *owner, void *value, const void *key) {
+void TESObjectWEAP_CollectSoundKeywords(void *owner, void *value, const void *key) {
   void *pkeyworddata = BGSKeywordForm_GetInstanceKeywordData(static_cast<uint8_t *>(owner) + 0x150, key);
   if (pkeyworddata) {
     FoundPointerArgument argument = {value};
@@ -3220,10 +3221,11 @@ int TESObjectWEAP::GetDamagePerSecond(InstanceData* apData) {
 }   // namespace ns_TESObjectWEAP_GetDamagePerSecond
 
 // @f4 0x14034cdd0  shared/tesforms/objects/TESObjectWEAP.cpp:2634
+// src: PDB 1.10.155 name TESObjectWEAP::GetSoundLevelValue.
 extern int AiFormulas_GetSoundLevelValue(uint32_t mode, float value);
 // src: reasoned — evaluates mode and scalar parameters from instance or base
 // data.
-int EvaluateInstanceOrBaseScalar(const void *owner, const void *instance) {
+int TESObjectWEAP_GetSoundLevelValue(const void *owner, const void *instance) {
   if (instance) {
     const uint8_t *data = static_cast<const uint8_t *>(instance);
     return AiFormulas_GetSoundLevelValue(*reinterpret_cast<const uint32_t *>(data + 0x114),
@@ -3590,13 +3592,14 @@ NiAVObject* TESObjectWEAP::GetFireNode(NiAVObject* pObject, NiAVObject* apWeapon
 }   // namespace ns_TESObjectWEAP_GetFireNode
 
 // @f4 0x14034d040  shared/tesforms/objects/TESObjectWEAP.cpp:2718
+// src: PDB 1.10.155 name TESObjectWEAP::GetSneakAttackMultiplier.
 struct ScalarSetting {
   const char *name;
   float value;
 };
 extern const ScalarSetting *CombatSneakAttackMultipliersA[];
 // src: reasoned — resolves one of twelve category settings with a unit default.
-float GetObjectCategoryFactor(const layout::TESObjectWEAP* object) {
+float TESObjectWEAP_GetSneakAttackMultiplier(const layout::TESObjectWEAP* object) {
   int8_t category = object->WeaponData.eType;
   if (static_cast<uint8_t>(category) <= 11)
     return CombatSneakAttackMultipliersA[category]->value;
@@ -5579,7 +5582,7 @@ struct Cls {
 
 struct Vtbl {
     uint8_t unk00[0x2b8];
-    void* (__fastcall* fn2b8)(void*);
+    void* (__fastcall* GetBaseInstanceData)(void*);
 };
 
 struct Obj {
@@ -5596,7 +5599,7 @@ extern "C" void WeaponProperties_GetOriginalRangedData(Cls* arData, Obj* apObj)
     if (apObj == nullptr) {
         return;
     }
-    Res* res = static_cast<Res*>(apObj->vtable->fn2b8(apObj));
+    Res* res = static_cast<Res*>(apObj->vtable->GetBaseInstanceData(apObj));
     Cls* porigranged = res->ptr98;
     if (porigranged != nullptr) {
         arData->unk00 = porigranged->unk00;
@@ -7488,7 +7491,7 @@ struct WeaponProperties_ModfDamageToWeaponMult_Sub {
 
 struct WeaponProperties_ModfDamageToWeaponMult_Vtbl {
     uint8_t unk00[0x2b8];
-    WeaponProperties_ModfDamageToWeaponMult_Sub* (__fastcall* func2b8)(void*);
+    WeaponProperties_ModfDamageToWeaponMult_Sub* (__fastcall* GetBaseInstanceData)(void*);
 };
 
 struct TESBoundObject {
@@ -7499,9 +7502,9 @@ extern "C" void WeaponProperties_ModfDamageToWeaponMult(InstanceData* arData, vo
 {
     float basedata;
     if (apObj != nullptr) {
-        WeaponProperties_ModfDamageToWeaponMult_Sub* result = apObj->vtable->func2b8(apObj);
+        WeaponProperties_ModfDamageToWeaponMult_Sub* result = apObj->vtable->GetBaseInstanceData(apObj);
         if (result != nullptr) {
-            WeaponProperties_ModfDamageToWeaponMult_Sub* result2 = apObj->vtable->func2b8(apObj);
+            WeaponProperties_ModfDamageToWeaponMult_Sub* result2 = apObj->vtable->GetBaseInstanceData(apObj);
             basedata = result2->unkdc;
         } else {
             basedata = 0.0f;
@@ -17375,7 +17378,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_d3dcc050(NiAVObject* ap3D, Visit
 
 // @f4 0x140357d50  bsmain/bspointerhandlesmartpointer.h:79
 extern "C" {
-    void BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_TESObjectWEAP(void* param1, void* param2);
+    void BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(void* param1, void* param2);
 }
 
 struct TargetObject {
@@ -17384,7 +17387,7 @@ struct TargetObject {
 
 TargetObject* BSPointerHandleSmartPointer_ctor_TESObjectWEAP(TargetObject* self, void* unk_arg1) {
     self->m_pObject = nullptr;
-    BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_TESObjectWEAP(unk_arg1, self);
+    BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(unk_arg1, self);
     return self;
 }
 

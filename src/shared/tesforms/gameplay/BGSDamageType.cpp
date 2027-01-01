@@ -743,11 +743,12 @@ void* ConcreteFormFactory_BGSDamageType_12_GetFormName(ConcreteFormFactory_BGSDa
 }   // namespace ns_ConcreteFormFactory_BGSDamageType_12_GetFormName
 
 // @f4 0x1402d1aa0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSDamageType factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSDamageTypeFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSDamageType_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }

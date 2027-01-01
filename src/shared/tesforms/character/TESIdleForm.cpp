@@ -2143,8 +2143,8 @@ void TESIdleForm_SetFlag_Object::TESIdleForm_SetFlag(uint8_t mask, bool on)
 }
 
 // @f4 0x1405a9e70  shared/tesforms/character/TESIdleForm.h:137
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt2AMask1(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESIdleForm::SetLooseIdle; description (ours): sets or clears one field bit according to the requested state.
+void TESIdleForm_SetLooseIdle(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[42] |= 0x1;
     } else {

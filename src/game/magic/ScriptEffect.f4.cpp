@@ -378,7 +378,7 @@ struct ContextSave {
     uint32_t old;
 };
 
-void* GetLightBaseForm(const void* form);
+void* EffectItem_GetScript(const void* form);
 
 class ActiveEffectBase_ActiveEffect_ctor {
 public:
@@ -407,7 +407,7 @@ public:
 class ScriptEffect : public ActiveEffectBase_ActiveEffect_ctor {
 public:
     ScriptEffect(void* caster, void* target, void* effect)
-        : ActiveEffectBase_ActiveEffect_ctor(caster, target, effect), pScript(GetLightBaseForm(effect)), pEffectLocals(0) {}
+        : ActiveEffectBase_ActiveEffect_ctor(caster, target, effect), pScript(EffectItem_GetScript(effect)), pEffectLocals(0) {}
     virtual ~ScriptEffect() {}
     void* pScript; // 98
     void* pEffectLocals;

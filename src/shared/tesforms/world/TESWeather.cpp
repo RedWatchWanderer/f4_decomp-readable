@@ -861,8 +861,9 @@ void TESWeather::MakeDefault()
 }   // namespace ns_TESWeather_MakeDefault
 
 // @f4 0x14048dde0  shared/tesforms/world/TESWeather.cpp:395
+// src: PDB 1.10.155 name AverageDataColors.
 // src: the weather loader interpolates two time-of-day color slots in each row.
-void BlendWeatherColorRows(uint32_t* apData, uint32_t auiNumRows, uint32_t auiNumColumns,
+void AverageDataColors(uint32_t* apData, uint32_t auiNumRows, uint32_t auiNumColumns,
                            uint32_t auiDstCol, uint32_t auiSrcCol1, uint32_t auiSrcCol2) {
     for (uint32_t i = 0; i < auiNumRows; ++i, apData += auiNumColumns) {
         apData[auiDstCol] = 0;
@@ -997,8 +998,9 @@ bool TESWeather_lambda_217fefff_helper_func_cdecl(Record* const& aHandle)
 }   // namespace ns_TESWeather_lambda_217fefff_helper_func_cdecl
 
 // @f4 0x14048e170  shared/tesforms/world/TESWeather.cpp:386
+// src: PDB 1.10.155 name AverageData.
 // src: the weather loader fills intermediate time-of-day slots in cloud alpha rows.
-void BlendWeatherAlphaRows(float* apData, uint32_t auiNumRows, uint32_t auiNumColumns,
+void AverageData_float(float* apData, uint32_t auiNumRows, uint32_t auiNumColumns,
                            uint32_t auiDstCol, uint32_t auiSrcCol1, uint32_t auiSrcCol2) {
     for (uint32_t i = 0; i < auiNumRows; ++i, apData += auiNumColumns)
         apData[auiDstCol] = (apData[auiSrcCol1] + apData[auiSrcCol2]) * 0.5f;
@@ -1289,8 +1291,9 @@ void ShuffleData_unsigned_int(const uint32_t* apSrc, uint32_t auiCount, uint32_t
 }
 
 // @f4 0x14048e6e0  shared/tesforms/world/TESWeather.cpp:370
+// src: PDB 1.10.155 name ShuffleData.
 // src: the weather loader expands compact cloud alpha rows to their in-memory stride.
-void ExpandWeatherAlphaRows(const float* apSrc, uint32_t auiCount, float* apDest,
+void ShuffleData_float(const float* apSrc, uint32_t auiCount, float* apDest,
                             uint32_t auiOldWidth, uint32_t auiNewWidth) {
     const float* pend = apSrc + auiCount;
     while (apSrc != pend) {
@@ -1481,7 +1484,7 @@ extern uint8_t TESObjectSTAT_RTTI_Type_Descriptor[];
 
 struct FormVtbl {
     uint8_t unk00[0x1c8];
-    void (*slot1c8)(void* self);
+    void (*GetFormEditorIDLength)(void* self);
 };
 
 struct FormObj {
@@ -1512,7 +1515,7 @@ int SkyStaticFunctors_InitSkyStaticFunctor_operator_call(SkyStaticFunctors_InitS
         void* rec = TESForm_GetFormByNumericID(tempint);
         apSkyStatic->object = __RTDynamicCast(rec, 0, TESForm_RTTI_Type_Descriptor, TESObjectSTAT_RTTI_Type_Descriptor, 0);
         if (apSkyStatic->object == 0) {
-            holder->pOwner->vtbl->slot1c8(holder->pOwner);
+            holder->pOwner->vtbl->GetFormEditorIDLength(holder->pOwner);
             return BSContainer::Continue;
         }
     }

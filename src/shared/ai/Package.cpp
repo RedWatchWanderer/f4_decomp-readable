@@ -1137,6 +1137,7 @@ bool TESPackage::GetDialogueSpeakerWalkTalk()
 }   // namespace ns_TESPackage_GetDialogueSpeakerWalkTalk
 
 // @f4 0x1407180f0  shared/ai/Package.cpp:1339
+// src: PDB 1.10.155 name TESPackage::GetDialogueSpeakerDistanceTalk.
 // name: form types 0xf/0x1c
 
 struct TESFormRef {
@@ -1146,8 +1147,8 @@ struct TESFormRef {
     void* pPackData;
 };
 
-// src: reasoned name (returns the referenced form's value at +0x24, or 0 for other type codes)
-float GetReferencedFormFloat(TESFormRef* ref)
+// description (ours): (returns the referenced form's value at +0x24, or 0 for other type codes)
+float TESPackage_GetDialogueSpeakerDistanceTalk(TESFormRef* ref)
 {
     uint8_t typeCode = ref->PackData_cPackType;
     if (typeCode == 0xf || typeCode == 0x1c) {
@@ -7554,8 +7555,8 @@ int PackageSchedule::GetStartDayOfWeek() {
 }   // namespace ns_PackageSchedule_GetStartDayOfWeek
 
 // @f4 0x14071f580  shared/ai/PackageSchedule.h:106
-// src: reasoned name: reads a signed byte and widens it to int.
-int ReadSignedByte(const PackageSchedule* value) { return static_cast<signed char>(value->PSData.eMonth); }
+// src: PDB 1.10.155 name PackageSchedule::GetStartMonth; description (ours): reads a signed byte and widens it to int.
+int PackageSchedule_GetStartMonth(const PackageSchedule* value) { return static_cast<signed char>(value->PSData.eMonth); }
 
 // @f4 0x14071f590  shared/ai/Package.h:522
 namespace ns_TESPackage_GetUsePrefSpeed {

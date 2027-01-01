@@ -291,21 +291,21 @@ void TESQuestStage::TESQuestStage_RemoveStageItem(Node* apItem){RemoveFirstEqual
 }   // namespace ns_TESQuestStage_RemoveStageItem
 
 // @f4 0x1405f9070  shared/tesforms/character/TESQuestStage.cpp:216
-// The checked object: its flag byte sits at 0x16.  src: reasoned name
+// src: PDB 1.10.155 name TESQuestStage::HasJournalEntry.
+// The checked object: its flag byte sits at 0x16.
 struct FlaggedObject {
     uint8_t pad00[0x16];
     uint8_t flag;  // 0x16
 };
 
-// The heap-backed array of object pointers.  src: reasoned name
+// The heap-backed array of object pointers.
 struct ObjectArray {
     BSTArrayHeapAllocator allocator;  // 0x00
     BSTArrayBase base;                // 0x10
 };
 
 // Tells whether any stored object has the flag set.
-// src: reasoned name
-bool ObjectArray_AnyFlagged(ObjectArray* self)
+bool TESQuestStage_HasJournalEntry(ObjectArray* self)
 {
     FlaggedObject** end = NULL;
     FlaggedObject** begin = NULL;
@@ -1960,7 +1960,7 @@ struct StateNode;
 struct StateNodeDispatch
 {
     void (*stateMethods[4])();
-    void (*InheritState)(StateNode* replacement, StateNode* previous);
+    void (*SetNext)(StateNode* replacement, StateNode* previous);
 };
 
 struct StateNode
@@ -1980,7 +1980,7 @@ void StateOwner::REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_StageIt
 {
     StateNode* previous = pNext;
     if (previous)
-        apFactory->dispatch->InheritState(apFactory, previous);
+        apFactory->dispatch->SetNext(apFactory, previous);
     pNext = apFactory;
 }
 

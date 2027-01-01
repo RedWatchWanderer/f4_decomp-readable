@@ -2061,14 +2061,14 @@ void BSResource_LooseFileAsyncBase_FunctorType_operator_call(void* self, void* a
 // @f4 0x141b85960  bsresource/bsresourcelocation.h:522
 struct vc0 {
     virtual void s0();
-    virtual void s1();
+    virtual void ProcessName();
 };
 
 
 void BSResource_LocationTraverser_operator_call(__int64 a0)
 {
     (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s1();
+    ((vc0*)((__int64)(a0)))->ProcessName();
     return;
 }
 

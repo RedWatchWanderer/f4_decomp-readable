@@ -87,8 +87,9 @@ const void* BGSProcedureRangeExecState::AnimationStanceDataSingleton_GetStanceDa
 }   // namespace ns_AnimationStanceDataSingleton_GetStanceDataTypeName
 
 // @f4 0x1416ab5c0  bsanimation/AnimationStanceDataSingleton.cpp:211
+// src: PDB 1.10.155 name AnimationStanceDataSingleton::GetAnimationStanceDataRelativePath.
 // Returns the string "Meshes\\AnimTextData\\AnimationStanceData".  src: STRING "Meshes\\AnimTextData\\AnimationStanceData"
-const char* GetMeshesAnimTextDataAnimationStanceDataPath()
+const char* AnimationStanceDataSingleton_GetAnimationStanceDataRelativePath()
 {
     return "Meshes\\AnimTextData\\AnimationStanceData";
 }
@@ -118,7 +119,7 @@ struct BSStaticStringT_260 {
 };
 
 extern uint8_t AnimationStanceDBDataNameSC;
-extern int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260*, const char*, ...);
+extern int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260*, const char*, ...);
 extern void FilePathUtilities_Join(const char*, const char*, BSStaticStringT_260*);
 extern void* BShkbHkxDB_QueuedHandles_AddRequest(void*, const char*, uint32_t, void*);
 
@@ -131,7 +132,7 @@ void* AnimationStanceDataSingleton_QueueStanceDataForSubgraph(SubgraphIdentifier
     filePath.pString = nullptr;
     filePath.m_o110 = 0;
 
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&identifierFilename, "%llu.txt", arIdentifierC->ulIdentifier);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&identifierFilename, "%llu.txt", arIdentifierC->ulIdentifier);
     const char* s1 = identifierFilename.pString ? identifierFilename.pString : "";
     FilePathUtilities_Join("Meshes\\AnimTextData\\AnimationStanceData", s1, &filePath);
     const char* s2 = filePath.pString ? filePath.pString : "";

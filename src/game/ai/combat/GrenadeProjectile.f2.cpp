@@ -87,7 +87,7 @@ struct GrenadeVTable {
     void (*formMethods[140])();
     NiAVObject* (*Get3D)(GrenadeProjectile*);
     void (*projectileMethods[69])();
-    bool (*IsPersistent)(GrenadeProjectile*);
+    bool (*IsMine)(GrenadeProjectile*);
 };
 
 class TESFileArray;
@@ -213,7 +213,7 @@ void GrenadeProjectile::UpdateImpl(float afDelta)
 
     float lifetime = Projectile_GetProjectileBase(this)->Data_fLifetime != 0.0f
         ? Projectile_GetProjectileBase(this)->Data_fLifetime
-        : dispatch->IsPersistent(this) ? fMineAgeMax_uValue_str : fGrenadeAgeMax_uValue_str;
+        : dispatch->IsMine(this) ? fMineAgeMax_uValue_str : fGrenadeAgeMax_uValue_str;
     if (lifetime != 0.0f && lifetime < fAge && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID))
         Projectile_Kill(this);
 

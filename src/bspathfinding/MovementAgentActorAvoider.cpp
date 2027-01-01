@@ -1542,7 +1542,7 @@ uint32_t Coll::BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentAc
 }
 
 // @f4 0x142546680  bscore/BSTObjectArena.h:176
-extern "C" void* BSTObjectArena_Reserve_ObstacleMovingSphere(void* self);
+extern "C" void* BSTObjectArena_ObstacleMovingSphere_BSTObjectArenaScrapAlloc_Reserve(void* self);
 
 struct Cls {
     uint8_t unk00[0x38];
@@ -1561,7 +1561,7 @@ struct Data {
 
 extern "C" uint32_t BSTObjectArena_Add_ObstacleMovingSphere(Cls* self, Data* arElem)
 {
-    uint32_t* dst = static_cast<uint32_t*>(BSTObjectArena_Reserve_ObstacleMovingSphere(self));
+    uint32_t* dst = static_cast<uint32_t*>(BSTObjectArena_ObstacleMovingSphere_BSTObjectArenaScrapAlloc_Reserve(self));
     if (dst != nullptr) {
         dst[0] = arElem->SphereData_Center_x;
         dst[1] = arElem->SphereData_Center_y;
@@ -1789,7 +1789,7 @@ public:
     virtual void unresolved_vfunc_7();
     virtual void unresolved_vfunc_8();
     virtual void unresolved_vfunc_9();
-    virtual void ReadBool(bool& abValue);           // slot 10 (+0x50)
+    virtual void DoRead(bool& abValue);           // slot 10 (+0x50)
     virtual void unresolved_vfunc_11();
     virtual void DoReadNumericID(unsigned int& auiID);       // slot 12 (+0x60)
 };
@@ -1840,11 +1840,12 @@ void AvoidActorInfo::Read(BSPathingStreamRead& arStream)
     ReadPoint(arStream, MovementDirection);
     arStream.ReadFloat(fMovementSpeed);
     Priority.Read(arStream);
-    arStream.ReadBool(bTriggerRepath);
+    arStream.DoRead(bTriggerRepath);
 }
 }   // namespace ns_AvoidActorInfo_Read
 
 // @f4 0x142546b90  bscore/BSTObjectArena.h:72
+// src: PDB 1.10.155 name BSTObjectArena::Reserve.
 struct Pool;
 
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, unsigned int size);
@@ -1866,8 +1867,7 @@ struct Pool
     unsigned int Size;
 };
 
-// src: reasoned name
-void* PoolAlloc(Pool* pool)
+void* BSTObjectArena_ObstacleMovingSphere_BSTObjectArenaScrapAlloc_Reserve(Pool* pool)
 {
     Block* block = pool->pCurr;
     if (block == 0 || pool->pCurrAddPos == block->data + 0x380)
@@ -2177,7 +2177,7 @@ class BSPathingStreamWrite
 
 public:
 	virtual void V0();
-	virtual void V1(float);
+	virtual void DoWrite(float);
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();
@@ -2216,18 +2216,18 @@ void MovementAvoidancePriority_Write(void*, BSPathingStreamWrite*);
 void AvoidActorInfo::Write(BSPathingStreamWrite* arStream)
 {
 	arStream->DoWriteNumericID(iActorID);
-	arStream->V1(CurrentLocation_x);
-	arStream->V1(CurrentLocation_y);
-	arStream->V1(CurrentLocation_z);
-	arStream->V1(AvoidNodeLocation_x);
-	arStream->V1(AvoidNodeLocation_y);
-	arStream->V1(AvoidNodeLocation_z);
-	arStream->V1(fActorRadius);
-	arStream->V1(fTimeSinceLastCheck);
-	arStream->V1(MovementDirection_x);
-	arStream->V1(MovementDirection_y);
-	arStream->V1(MovementDirection_z);
-	arStream->V1(fMovementSpeed);
+	arStream->DoWrite(CurrentLocation_x);
+	arStream->DoWrite(CurrentLocation_y);
+	arStream->DoWrite(CurrentLocation_z);
+	arStream->DoWrite(AvoidNodeLocation_x);
+	arStream->DoWrite(AvoidNodeLocation_y);
+	arStream->DoWrite(AvoidNodeLocation_z);
+	arStream->DoWrite(fActorRadius);
+	arStream->DoWrite(fTimeSinceLastCheck);
+	arStream->DoWrite(MovementDirection_x);
+	arStream->DoWrite(MovementDirection_y);
+	arStream->DoWrite(MovementDirection_z);
+	arStream->DoWrite(fMovementSpeed);
 	MovementAvoidancePriority_Write(&Priority, arStream);
 	arStream->V10(bTriggerRepath);
 }

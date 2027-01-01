@@ -1080,10 +1080,11 @@ void TESEffectShader_AnimateEdgeEffectAlpha(ObjectState* state, float f1, float 
 }
 
 // @f4 0x140312450  shared/tesforms/objects/TESEffectShader.cpp:667
+// src: PDB 1.10.155 name TESEffectShader::CalculateEdgeEffectPulse.
 extern float NI_TWO_PI_TESEffectShader;
 // src: reasoned — evaluates a sine wave from frequency and amplitude
 // parameters.
-float EvaluateObjectSineWave(const layout::TESEffectShader* object, float phase) {
+float TESEffectShader_CalculateEdgeEffectPulse(const layout::TESEffectShader* object, float phase) {
   const layout::TESEffectShader* data = object;
   return sinf(NI_TWO_PI_TESEffectShader * phase *
               data->Data.fEdgeAlphaPulseFrequency) *
@@ -1189,8 +1190,9 @@ NiColorA CreateNiColorA(unsigned int auiPackedRGB)
 }
 
 // @f4 0x1403125c0  shared/tesforms/objects/TESEffectShader.cpp:184
+// src: PDB 1.10.155 name OldEffectShaderFlags::MapShaderFlag.
 // src: PC_PDB_2019 0x1403125c0
-unsigned int LocalFn(int flag) {
+unsigned int OldEffectShaderFlags_MapShaderFlag(int flag) {
     unsigned int eresult = 1;
     switch (flag) {
     case 1:
@@ -1562,11 +1564,12 @@ TESEffectShader* ConcreteFormFactory<TESEffectShader, static_cast<ENUM_FORM_ID>(
 }   // namespace ns_ConcreteFormFactory_TESEffectShader_88_Create
 
 // @f4 0x140313200  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: TESEffectShader factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetTESEffectShaderFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_TESEffectShader_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x58);
 }
@@ -2164,8 +2167,8 @@ void BSEffectShaderData::SetRimAlpha(float afAlpha) { RimColor_a = afAlpha; }
 }   // namespace ns_BSEffectShaderData_SetRimAlpha
 
 // @f4 0x140313480  bsshader/shaders/BSEffectShaderData.h:160
-// src: REASONED copies the observed fields in order.
-void CopyDword0To3CAnd4To40And8To44AndCTo48(uint32_t* dest, const uint32_t* aColor) {
+// src: PDB 1.10.155 name BSEffectShaderData::SetRimColor; description (ours): copies the observed fields in order.
+void BSEffectShaderData_SetRimColor(uint32_t* dest, const uint32_t* aColor) {
     dest[15] = aColor[0];
     dest[16] = aColor[1];
     dest[17] = aColor[2];

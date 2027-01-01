@@ -466,7 +466,7 @@ extern const __m128 DirectX_g_XMInfinity, DirectX_g_XMNegateX, DirectX_g_XMIdent
 struct MotionMethods
 {
     void* methods[5];
-    float (*speed)(const IMovementState*);
+    float (*DoGetMovementSpeed)(const IMovementState*);
     void* directionMethods[2];
     void (*angularVelocity)(const IMovementState*, NiPoint3&);
 };
@@ -510,7 +510,7 @@ void CalculateAnticipatedTargetLocation(const Actor& arTarget, float aTimeDelta,
     {
         const IMovementState& motion = arTarget;
         const MotionMethods* const& methods = *reinterpret_cast<const MotionMethods* const*>(&motion);
-        float speedC = methods->speed(&motion);
+        float speedC = methods->DoGetMovementSpeed(&motion);
         float required = aMinDistance / aTimeDelta;
         speedC = speedC > required ? speedC : required;
         if (speedC >= 5.0f)

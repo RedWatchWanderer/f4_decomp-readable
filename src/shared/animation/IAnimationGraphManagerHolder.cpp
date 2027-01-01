@@ -3562,7 +3562,7 @@ public:
     virtual void V05();
     virtual void V06();
     virtual void V07();
-    virtual bool Ask();  // 40
+    virtual bool InitializeAnimationGraphVariables();  // 40
 };
 
 // src: reasoned name. A visitor: the object asked and a running "all" answer.
@@ -3575,7 +3575,7 @@ struct AllAnswersVisitor {
 // always asks for the next one.
 uint32_t ResetVariableFunctor_operator_call(AllAnswersVisitor* visitor)
 {
-    visitor->all = visitor->object->Ask() && visitor->all;
+    visitor->all = visitor->object->InitializeAnimationGraphVariables() && visitor->all;
     return BSContainer::Continue;
 }
 

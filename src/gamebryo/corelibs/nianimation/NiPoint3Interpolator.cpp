@@ -536,6 +536,7 @@ bool NiPoint3Interpolator::GetPoint3Valid() const {
 }   // namespace ns_NiPoint3Interpolator_GetKeyStride
 
 // @f4 0x141c43150  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:166
+// src: PDB 1.10.155 name NiPoint3Interpolator::GuaranteeTimeRange.
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20;
@@ -544,7 +545,7 @@ struct Record
 extern void NiPosData_GuaranteeKeysAtStartAndEnd(void* data, float first, float second);
 
 // src: reasoned - forwards two float values to the optional data object.
-void UpdateOptionalData(Record* record, float fStartTime, float fEndTime)
+void NiPoint3Interpolator_GuaranteeTimeRange(Record* record, float fStartTime, float fEndTime)
 {
     if (record->m_spPoint3Data)
         NiPosData_GuaranteeKeysAtStartAndEnd(record->m_spPoint3Data, fStartTime, fEndTime);

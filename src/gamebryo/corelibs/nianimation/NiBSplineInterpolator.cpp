@@ -703,7 +703,7 @@ void NiPointer_NiBSplineData_dtor(NiRefObject** apObject)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -724,7 +724,7 @@ RefCell42a* NiPointer_NiBSplineBasisData_operator_assign(RefCell42a* self, RefCo
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -743,7 +743,7 @@ OwnedRef** NiPointer_NiBSplineData_operator_assign_NiBSplineInterpolator(OwnedRe
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

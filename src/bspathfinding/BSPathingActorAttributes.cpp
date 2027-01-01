@@ -17,7 +17,7 @@ public:
     virtual void v05();
     virtual void v06();
     virtual void v07();
-    virtual void WriteBool(bool value);
+    virtual void DoWrite(bool value);
     virtual void v09();
     virtual void v0a();
     virtual void DoWriteNumericID(uint32_t flags);
@@ -51,7 +51,7 @@ void BSPathingActorAttributes::BSPathingActorAttributes_Write(BSPathingStreamWri
     arStream.WriteFloat(fHeight);
     arStream.WriteFloat(fFloatHeight);
     arStream.WriteUInt32(uiData);
-    arStream.WriteBool(ucTraversalFlags);
+    arStream.DoWrite(ucTraversalFlags);
     if (spLockData) {
         uint32_t type = spLockData->GetType();
         arStream.WriteUInt32(type);

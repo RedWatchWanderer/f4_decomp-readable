@@ -39,7 +39,7 @@ struct BSPointerHandle_TESObjectREFR {
 };
 struct ReferenceOps {
     void (*formOperations[0x52])();
-    bool (*SetDialogueWithPlayer)(TESObjectREFR*, bool, bool, TESTopicInfo*);
+    bool (*SetDialoguewithPlayer)(TESObjectREFR*, bool, bool, TESTopicInfo*);
     void (*dialogueOperations[14])();
     void (*StopCurrentDialogue)(TESObjectREFR*, bool);
 };
@@ -115,7 +115,7 @@ bool BGSTalkingActivator::Activate(TESObjectREFR* apItemActivated, TESObjectREFR
         AIProcess_SetGreetingTimer(pPlayer->GetCurrentProcess(), 2.0f);
         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->b3rdPersonCameraReady = true;
         if (apActionRef && apActionRef == TESObjectREFR_pPlayerRefr && !AIProcess_ProcessGreet_DIALOGUE_TYPE(pPlayer->GetCurrentProcess(), pPlayer, DT_MISCELLANEOUS, subtype, apItemActivated, 0, false, false, false, false)) {
-            apItemActivated->ops->SetDialogueWithPlayer(apItemActivated, true, false, 0);
+            apItemActivated->ops->SetDialoguewithPlayer(apItemActivated, true, false, 0);
             activated = true;
         } else {
             PlayerCharacter* speaker = pPlayer;

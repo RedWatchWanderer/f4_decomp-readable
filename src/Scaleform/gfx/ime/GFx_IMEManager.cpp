@@ -1127,7 +1127,7 @@ struct IMEState
     virtual void unknown010();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
+    virtual void BroadcastSwitchLanguage();
 };
 
 struct IMEManagerBase
@@ -1143,7 +1143,7 @@ void Scaleform_GFx_IMEManagerBase_BroadcastSwitchLanguage(Scaleform::GFx::IMEMan
 {
     Scaleform::GFx::IMEState* imeManager = object->pASIMEManager;
     if (imeManager != NULL)
-        imeManager->unknown028();
+        imeManager->BroadcastSwitchLanguage();
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastSwitchLanguage
 
@@ -1301,6 +1301,15 @@ struct IMEManagerBase
 void Scaleform_HashSetBase_RemoveAlt_Movie(void* owner, void* list);
 void Scaleform_RefCountNTSImpl_Release(void* object);
 
+namespace Scaleform {
+namespace GFx {
+struct ASIMEManager {
+    virtual void Unk00();
+    virtual void ShutDown();
+};
+}
+}
+
 void Scaleform_GFx_IMEManagerBase_ClearActiveMovie(IMEManagerBase* holder)
 {
     if (holder->pMovie != 0)
@@ -1311,7 +1320,7 @@ void Scaleform_GFx_IMEManagerBase_ClearActiveMovie(IMEManagerBase* holder)
         if (callback != 0)
         {
             void** vtable = *(void***)callback;
-            ((void (*)(void*))vtable[1])(callback);
+            reinterpret_cast<Scaleform::GFx::ASIMEManager*>(callback)->ShutDown();
         }
 
         void* allocated = holder->pTextField;
@@ -1580,7 +1589,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12(void*);
+    virtual void Free(void*);
 };
 
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1636,7 +1645,7 @@ void IMEManagerBase::FinalizeComposition(const wchar_t* pstr, uint64_t len)
             {
                 if (--hoist0->m0 == 0)
                 {
-                    Scaleform_Memory_pGlobalHeap->vf12(hoist0);
+                    Scaleform_Memory_pGlobalHeap->Free(hoist0);
                 }
                 sub->m0 = 0;
             }
@@ -1941,7 +1950,7 @@ struct MemoryHeap
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void* vf12(void*);
+    virtual void* Free(void*);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1980,7 +1989,7 @@ void* Scaleform_GFx_IMEManagerBase_GetCompositionString(IMEManagerBase* apArg1)
             void* value11 = sub->m2978;
             if (--sub->m2978->m0 == 0)
             {
-                Scaleform_Memory_pGlobalHeap->vf12(value11);
+                Scaleform_Memory_pGlobalHeap->Free(value11);
             }
             sub->m2978 = 0;
         }

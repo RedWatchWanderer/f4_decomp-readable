@@ -33,7 +33,7 @@ public:
     virtual void spuElfsSupported();
     virtual void notifyPreExecution();
     virtual void getBufferUsage();
-    virtual void fillUsage(hclTransformSetUsageTracker& tracker) const;
+    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;
 };
 
 struct hclTransformSetUsage
@@ -137,7 +137,7 @@ void hclTransformSetUsageTracker::trackClothDataTransformSetUsage(hclClothData* 
         hclTransformSetUsageTracker tracker(clothData);
         for (int i = 0; i < state->m_operators.getSize(); ++i)
         {
-            clothData->m_operators[state->m_operators[i]]->fillUsage(tracker);
+            clothData->m_operators[state->m_operators[i]]->getTransformSetUsage(tracker);
         }
         for (int i = 0; i < state->m_usedTransformSets.getSize(); ++i)
         {

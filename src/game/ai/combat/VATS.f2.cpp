@@ -216,7 +216,7 @@ struct NiPointLight;
 struct LightDispatch
 {
     void* sceneMethods[0x168 / 8];
-    void (*update)(NiPointLight*, unsigned);
+    void (*SetAppCulled)(NiPointLight*, unsigned);
 };
 
 struct NiPointLight
@@ -326,7 +326,7 @@ void VATS::UpdateVATSLight(const NiPoint3& arAttackerPos, const NiPointer<TESObj
     light->radius = NiPoint3(fradius, fradius, fradius);
     pointLight()->diffuse = color;
     light = pointLight();
-    light->dispatch->update(light, 0);
+    light->dispatch->SetAppCulled(light, 0);
 }
 }   // namespace ns_VATS_UpdateVATSLight
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1507,7 +1507,7 @@ public:
     virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void vf458();
     virtual void vf460(); virtual void GetFullyLoaded3D(); virtual void Is3rdPersonVisible(); virtual void PopulateGraphProjectsToLoad();
     virtual void GetTESModel(); virtual void GetVisualsRace(); virtual void GetPhysicsTransform(); virtual void GetBoundMin();
-    virtual NiPoint3 GetBoundHalfExtents() const;
+    virtual NiPoint3 GetBoundMax() const;
     virtual void GetBehaviorRootNameOverrides(); virtual void GetBehaviorRootNameReplacement(); virtual void GetBehaviorRootData();
     virtual void OnHeadInitialized(); virtual void InitNonNPCAnimation(); virtual void CheckAndFixSkinAndBoneOrder(); virtual void ModifyAnimationUpdateData();
     virtual void ShouldSaveAnimationOnUnloading(); virtual void ShouldSaveAnimationOnSaving(); virtual void ShouldPerformRevert(); virtual void UpdateAnimation();
@@ -1730,12 +1730,12 @@ void VATSCameraContext::UpdateCurrentCameraAction(
         } else if (spref.m_pObject) {
             int32_t hitDist1 = iVATSCameraHitDist_uValue_str;
             float dist1 = (spref.m_pObject->data_Location - aspFirstProjectile.m_pObject->data_Location).Length();
-            if (dist1 < static_cast<float>(hitDist1) + spref.m_pObject->GetBoundHalfExtents().y) {
+            if (dist1 < static_cast<float>(hitDist1) + spref.m_pObject->GetBoundMax().y) {
                 eCameraAction = BGSCameraShot::kAction_Hit;
             } else if (aspLastProjectile.m_pObject) {
                 int32_t hitDist2 = iVATSCameraHitDist_uValue_str;
                 float dist2 = (spref.m_pObject->data_Location - aspLastProjectile.m_pObject->data_Location).Length();
-                if (dist2 < static_cast<float>(hitDist2) + spref.m_pObject->GetBoundHalfExtents().y) {
+                if (dist2 < static_cast<float>(hitDist2) + spref.m_pObject->GetBoundMax().y) {
                     eCameraAction = BGSCameraShot::kAction_Hit;
                 }
             }

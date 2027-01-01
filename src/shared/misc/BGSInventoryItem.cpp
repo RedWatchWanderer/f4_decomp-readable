@@ -1492,7 +1492,7 @@ class ExtraDataList;
 class TESBoundObject;
 class BSFixedStringCS;
 
-BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList* list);
+BSExtraData* ExtraDataList_GetTextData(const ExtraDataList* list);
 const BSFixedStringCS& ExtraTextDisplayData_GetDisplayName(BSExtraData* extra, TESBoundObject* object);
 const char* BSFixedStringCS_QString(const BSFixedStringCS* s);
 const char* TESFullName_GetFullName_TESForm(const TESBoundObject* form);
@@ -1529,7 +1529,7 @@ const char* BGSInventoryItem::GetDisplayFullName(unsigned int auiStackID) const
         return 0;
     ExtraDataList* list = stack->spExtra;
     TESBoundObject* object = pObject;
-    BSExtraData* extra = GetTextDisplayDataExtraData(list);
+    BSExtraData* extra = ExtraDataList_GetTextData(list);
     const char* text;
     if (extra)
         text = BSFixedStringCS_QString(&ExtraTextDisplayData_GetDisplayName(extra, object));
@@ -1546,7 +1546,7 @@ namespace ns_BGSInventoryItem_GetDisplayFullName_ExtraDataList {
 class BSExtraData;
 class ExtraDataList;
 
-BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList* list);
+BSExtraData* ExtraDataList_GetTextData(const ExtraDataList* list);
 
 extern const char* sMissingName_uValue_str;
 
@@ -1557,7 +1557,7 @@ const char* TESFullName_GetFullName_TESForm(void* name);
 const char* BGSInventoryItem_GetDisplayFullName_ExtraDataList(layout::BGSInventoryItem* namePtr, const ExtraDataList& arExtra)
 {
     void* name = namePtr->pObject;
-    BSExtraData* extra = GetTextDisplayDataExtraData(&arExtra);
+    BSExtraData* extra = ExtraDataList_GetTextData(&arExtra);
     const char* text;
     if (extra)
         text = BSFixedStringCS_QString(ExtraTextDisplayData_GetDisplayName(extra, name));
@@ -2012,7 +2012,7 @@ struct SlotNode
 struct SlotObjVtbl
 {
     void* pad[7];
-    bool (*HasSlot)(void* obj, int slot);
+    bool (*FillsBipedSlot)(void* obj, int slot);
 };
 
 struct SlotObj
@@ -2026,7 +2026,7 @@ struct SlotOwner
     SlotNode* spStackData;
 };
 
-void* SelectSubObject(void* form);
+void* BGSBipedObjectForm_GetFormAsBipedObject(void* form);
 extern int weaponToBipedObject[];
 
 static inline SlotNode* GetNodeAt(SlotNode* node, unsigned int index)
@@ -2091,8 +2091,8 @@ bool BGSInventoryItem_IsEquipped_BIPED_OBJECT(SlotOwner* owner, int slot)
                 break;
             default:
                 {
-                    SlotObj* obj = (SlotObj*)SelectSubObject(form);
-                    bresult = obj && obj->vt->HasSlot(obj, slot);
+                    SlotObj* obj = (SlotObj*)BGSBipedObjectForm_GetFormAsBipedObject(form);
+                    bresult = obj && obj->vt->FillsBipedSlot(obj, slot);
                 }
                 break;
             }
@@ -2102,6 +2102,7 @@ bool BGSInventoryItem_IsEquipped_BIPED_OBJECT(SlotOwner* owner, int slot)
 }
 
 // @f4 0x1401a6c20  shared/misc/BGSInventoryItem.cpp:332
+// src: PDB 1.10.155 name BGSInventoryItem::IsEquipped.
 struct InventoryFlaggedStack {
   uint8_t unknown00[0x10];
   InventoryFlaggedStack *spNextStack;
@@ -2109,7 +2110,7 @@ struct InventoryFlaggedStack {
   uint8_t flags;
 };
 // src: reasoned active-flag predicate for an indexed inventory stack.
-bool HasIndexedStackActivity(const void *owner, uint32_t auiStackID) {
+bool BGSInventoryItem_IsEquipped(const void *owner, uint32_t auiStackID) {
   InventoryFlaggedStack *node = *reinterpret_cast<InventoryFlaggedStack *const *>(
       static_cast<const uint8_t *>(owner) + 8);
   for (; node; node = node->spNextStack) {
@@ -2311,6 +2312,7 @@ uint8_t BGSInventoryItem::BGSInventoryItem_HasExtra(uint32_t aeExtra)
 }   // namespace ns_BGSInventoryItem_HasExtra
 
 // @f4 0x1401a6e50  shared/misc/BGSInventoryItem.cpp:913
+// src: PDB 1.10.155 name BGSInventoryItem::GetExtraDataAt.
 inline const uint8_t *FindIndexedStackNode(const void *owner, uint32_t index) {
   const uint8_t *node = *reinterpret_cast<const uint8_t *const *>(
       static_cast<const uint8_t *>(owner) + 8);
@@ -2320,7 +2322,7 @@ inline const uint8_t *FindIndexedStackNode(const void *owner, uint32_t index) {
 }
 
 // src: reasoned lookup of the value stored in an indexed stack-list node.
-void *GetIndexedStackNodeValue(const void *owner, uint32_t index) {
+void *BGSInventoryItem_GetExtraDataAt(const void *owner, uint32_t index) {
   const uint8_t *node = FindIndexedStackNode(owner, index);
   return node ? *reinterpret_cast<void *const *>(node + 0x18) : 0;
 }
@@ -2565,7 +2567,7 @@ struct VisitorVtbl {
 struct BGSInventoryItem_CheckStackIDFunctor { const VisitorVtbl* vtbl; int uiTargetIndex; };
 
 struct Applier;
-struct ApplierVtbl { void (*Apply)(Applier*, __int64, Stack*); };
+struct ApplierVtbl { void (*WriteDataImpl)(Applier*, __int64, Stack*); };
 struct Applier {
     const ApplierVtbl* vtbl;
     bool bShouldSplitStacks;                  // +0x08
@@ -2598,7 +2600,7 @@ void BGSInventoryItem::SetQuickkeyIndex(unsigned int auiStackID, char arg)
         for (Stack* n = spStackData; n; n = n->spNextStack) {
             __int64 owner = this->pObject;
             imp_EnterCriticalSection(BGSInventoryItem_InventoryCS);
-            comparitor.ap.vtbl->Apply(&comparitor.ap, owner, n);
+            comparitor.ap.vtbl->WriteDataImpl(&comparitor.ap, owner, n);
             imp_LeaveCriticalSection(BGSInventoryItem_InventoryCS);
         }
         BGSInventoryItem_MergeStacks(this);

@@ -230,7 +230,7 @@ struct NiColorA {
 struct NiInterpolator;
 struct InterpolatorMethods {
   void *objectMethods[41];
-  bool (*update)(NiInterpolator *, float, NiObjectNET *, NiColorA &);
+  bool (*Update)(NiInterpolator *, float, NiObjectNET *, NiColorA &);
 };
 struct NiInterpolator {
   InterpolatorMethods *methods;
@@ -284,7 +284,7 @@ bool NiBlendColorInterpolator::BlendValues(float fTime, NiObjectNET *pkInterpTar
         fTotalNormalizedWeight -= items[uc].m_fNormalizedWeight;
         continue;
       }
-      if (pkInterpolator->methods->update(pkInterpolator, fUpdateTime, pkInterpTarget, kvalue2)) {
+      if (pkInterpolator->methods->Update(pkInterpolator, fUpdateTime, pkInterpTarget, kvalue2)) {
         value += kvalue2 * items[uc].m_fNormalizedWeight;
         valid = true;
       } else {

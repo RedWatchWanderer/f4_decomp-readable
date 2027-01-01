@@ -1065,7 +1065,7 @@ struct ControllerOperations
     void (*destroy)(Controller*, uint32_t);
     void (*retainResources)(Controller*);
     void (*releaseResources)(Controller*);
-    ControllerState* (*query)(Controller*, const InterfaceId&);
+    ControllerState* (*GetInterface)(Controller*, const InterfaceId&);
 };
 
 struct Controller
@@ -1118,7 +1118,7 @@ bool ActorMover::ActorMover_IsWaitingOnPath()
     ControllerReference retained(Actor_QMovementControllerNPC(pActor));
     if (retained.controller)
     {
-        ControllerState* pqueryPathingState = retained.controller->operations->query(retained.controller, IMovementQueryPathingState_TypeString);
+        ControllerState* pqueryPathingState = retained.controller->operations->GetInterface(retained.controller, IMovementQueryPathingState_TypeString);
         if (pqueryPathingState)
             bresult = pqueryPathingState->operations->isReady(pqueryPathingState);
         retained.ReleaseNonNull();

@@ -2876,7 +2876,7 @@ public:
     virtual void unresolved_vfunc_141();
     virtual void unresolved_vfunc_142();
     // slot 143 (+0x478): fills the animation graph project paths to load for this reference
-    virtual bool GetAnimationGraphProjects(bool abForceDefault, BSScrapArray<BSStaticStringT<260> >& arProjects);
+    virtual bool PopulateGraphProjectsToLoad(bool abForceDefault, BSScrapArray<BSStaticStringT<260> >& arProjects);
 
     BSTEventSinkBase* pAnimGraphEventSink;      // 0x38
     BSTEventSinkBase* pInventoryEventSink;      // 0x40
@@ -3037,7 +3037,7 @@ BSContainer::ForEachResult ForceReloadAnimationsSaver::operator()(BSPointerHandl
         AnimationStreamSaveGame saveStream(saveFormBuffer);
         spactor->animGraphHolder.SaveAnimationGraphManager(saveStream, true);
         BSScrapArray<BSStaticStringT<260> > projectsToLoad(2);
-        if (spactor->GetAnimationGraphProjects(false, projectsToLoad)) {
+        if (spactor->PopulateGraphProjectsToLoad(false, projectsToLoad)) {
             BGSLoadGameSubBuffer subBuffer(saveFormBuffer);
             spactor->pExtraList->SetSavedAnimation(subBuffer);
             ForceReloadLoadingTask* ptask = new ForceReloadLoadingTask(projectsToLoad, spactor);

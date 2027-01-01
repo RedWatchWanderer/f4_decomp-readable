@@ -7766,7 +7766,7 @@ struct BSResource_REntryCache {
     uint32_t MaxActive;
     uint32_t Misses;
 
-    void LockRead(SpinWait& arWait)
+    void AcquireReadCtrl(SpinWait& arWait)
     {
         long iCurrent = Ctrl.value & 0x7fffffff;
         for (;;) {
@@ -7808,7 +7808,7 @@ TextureEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_NiTexture_B
     TextureEntry* pEntry = 0;
     SpinWait kWait = { 0 };
     do {
-        LockRead(kWait);
+        AcquireReadCtrl(kWait);
         TextureEntry** ppresult = BSResource_REntryCache_Search_NiTexture(this, arID, &BSResource_REntryCache_deadbeef_NiTexture);
         uint32_t uiTombstone = 0;
         if (ppresult) {
@@ -11979,7 +11979,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -12005,7 +12005,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arID) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfExistImpl_NiTexture(this, arID);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -14148,6 +14148,7 @@ bool NiAVObject::BSTObjectArena_QEmpty_NiTexture()
 }   // namespace ns_BSTObjectArena_QEmpty_NiTexture
 
 // @f4 0x140cb9f10  shared/tesforms/character/BGSCharacterTint.h:446
+// src: PDB 1.10.155 name BGSCharacterTint::Template::Group::QEntryCount.
 struct ObjectWithValue20 {
   void *Name;
   void *unk08;
@@ -14156,8 +14157,8 @@ struct ObjectWithValue20 {
   uint32_t EntriesA_iSize;
 };
 
-// src: reasoned name: reads the 32-bit value at offset 0x20.
-uint32_t ReadValue20(const ObjectWithValue20 *object) {
+// description (ours): reads the 32-bit value at offset 0x20.
+uint32_t BGSCharacterTint_Template_Group_QEntryCount(const ObjectWithValue20 *object) {
   return object->EntriesA_iSize;
 }
 
@@ -14292,8 +14293,8 @@ void* BSTScatterTableEntry_QKey_LooksMenuEvent(void* value)
 }
 
 // @f4 0x140cba010  bscore/BSTScatterTable.h:77
-// src: reasoned name (returns the object it is called on)
-void* ReturnSelf(void* object)
+// src: PDB 1.10.155 name BSTScatterTableEntry::QKey; description (ours): (returns the object it is called on)
+void* BSTScatterTableEntry_Group_ptr_BSTArray_ptr_Preset_QKey(void* object)
 {
     return object;
 }
@@ -14360,8 +14361,8 @@ uint32_t BGSColorForm::BGSColorForm_QPlayable()
 }   // namespace ns_BGSColorForm_QPlayable
 
 // @f4 0x140cba060  shared/tesforms/character/BGSCharacterMorph.h:64
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskByteAt18By1(const uint8_t* fields) {
+// src: PDB 1.10.155 name BGSCharacterMorph::Preset::QPlayable; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t BGSCharacterMorph_Preset_QPlayable(const uint8_t* fields) {
     return static_cast<uint32_t>(fields[24]) & 0x1;
 }
 

@@ -341,8 +341,8 @@ void BGSReferenceEffect::InitializeData()
 }
 
 // @f4 0x14038d9e0  shared/tesforms/world/BGSReferenceEffect.cpp:94
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields0And8And10(uint8_t* fields) {
+// src: PDB 1.10.155 name BGSReferenceEffect::Data::Clear; description (ours): initializes the selected object fields to their observed default values.
+void BGSReferenceEffect_Data_Clear(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint32_t*>(fields + 16) = 0;

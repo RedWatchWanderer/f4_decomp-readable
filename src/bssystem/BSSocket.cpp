@@ -34,8 +34,8 @@ void BSSocket_KillSDM(void)
 }
 
 // @f4 0x141b670f0  bssystem/BSSocket.cpp:85
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool QwordAt8DiffersWithFFFFFFFFFFFFFFFF(const uint64_t* fields) {
+// src: PDB 1.10.155 name BSSocket::QValid; description (ours): compares an unsigned field with the requested or fixed value.
+bool BSSocket_QValid(const uint64_t* fields) {
     return fields[1] != 0xffffffffffffffff;
 }
 

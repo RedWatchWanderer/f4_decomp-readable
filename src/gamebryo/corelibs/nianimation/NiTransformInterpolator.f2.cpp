@@ -519,11 +519,12 @@ bool NiQuaternion_operator_ne(const Vector4* first, const Vector4* second)
 }
 
 // @f4 0x141c20fa0  gamebryo/corelibs/nianimation/NiQuatTransform.inl:140
+// src: PDB 1.10.155 name NiQuatTransform::IsTransformInvalid.
 // name: compares to -FLT_MAX
 
 
-// src: reasoned name (compares three floats of an object against a constant)
-bool IsBoundUnset(const layout::NiQuatTransform* values)
+// description (ours): (compares three floats of an object against a constant)
+bool NiQuatTransform_IsTransformInvalid(const layout::NiQuatTransform* values)
 {
     float zero = -FLT_MAX;
     if (zero == values->m_fScale && zero == values->m_kRotate.m_fX && zero == values->m_kTranslate.x)

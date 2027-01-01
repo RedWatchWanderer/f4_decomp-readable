@@ -126,6 +126,7 @@ float BSGraphics_State_Halton(float base, float index)
 }
 
 // @f4 0x141d22bd0  bsgraphics/BSGraphicsState.cpp:178
+// src: PDB 1.10.155 name BSGraphics::State::BuildCameraStateData.
 struct CameraPoint {
     float x, y, z;
     CameraPoint& operator=(const CameraPoint& other) {
@@ -188,7 +189,7 @@ extern void BSGraphics_State_CalculateCameraViewProj(GraphicsState*, Matrix&, Ma
                           const CameraPoint&, const CameraPoint&, const CameraFrustum&);
 
 // src: reasoned from the graphics camera state fields and temporal jitter update.
-void UpdateCameraState(GraphicsState* state, CameraState& arCameraStateData, const Camera& apCamera, bool aAddJitter) {
+void BSGraphics_State_BuildCameraStateData(GraphicsState* state, CameraState& arCameraStateData, const Camera& apCamera, bool aAddJitter) {
     arCameraStateData.CamViewData_kViewUp = apCamera.m_kWorld_m_Rotate[1].direction();
     arCameraStateData.CamViewData_kViewRight = apCamera.m_kWorld_m_Rotate[2].direction();
     arCameraStateData.direction = apCamera.m_kWorld_m_Rotate[0].direction();

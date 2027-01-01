@@ -1714,9 +1714,9 @@ public:
     void *dtor;
     void (*DeleteThis)(BSMultiBoundShape *);
     void *objectQueries[38];
-    int (*GetType)(BSMultiBoundShape *);
+    int (*QType)(BSMultiBoundShape *);
     void *shapeQueries[7];
-    void (*SetPosition)(BSMultiBoundShape *, const NiPoint3 &);
+    void (*SetCenter)(BSMultiBoundShape *, const NiPoint3 &);
   } *methods;
   long m_uiRefCount;
   char shapeBounds[0x40 - 12];
@@ -1764,7 +1764,7 @@ class BGSPrimitive {
 public:
   struct Methods {
     void *queries[4];
-    BSMultiBoundShape *(*GetShape)(BGSPrimitive *, const NiPoint3 &);
+    BSMultiBoundShape *(*MakeMultiBoundShape)(BGSPrimitive *, const NiPoint3 &);
   } *methods;
 };
 class ExtraDataList {
@@ -2018,13 +2018,13 @@ BSMultiBoundNode *TESObjectCELL::AddMultiBoundRef(Handle ahRef,
       akangle.x = spref.ptr->angle.x;
       akangle.y = spref.ptr->angle.y;
       akangle.z = spref.ptr->angle.z;
-      shape = pprimitive->methods->GetShape(pprimitive, akangle);
+      shape = pprimitive->methods->MakeMultiBoundShape(pprimitive, akangle);
       pmb->SetShape(shape);
     }
   }
   if (shape) {
-    shape->methods->SetPosition(shape, spref.ptr->position);
-    if (shape->methods->GetType(shape) == 2) {
+    shape->methods->SetCenter(shape, spref.ptr->position);
+    if (shape->methods->QType(shape) == 2) {
       NiMatrix3 rot;
       shape->rotation = TESObjectREFR_GetOrientation(spref.ptr, rot);
     }
@@ -3786,14 +3786,14 @@ struct Record {
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(DispatchSink* sink, Record* record);
 
 bool TESObjectCELL_Reference_lambda_ba57f66f_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_ModelDB;
     uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(&dispatcher->sink, record);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(&dispatcher->sink, record);
         record->Ctrl;
     }
     return true;
@@ -3803,7 +3803,7 @@ bool TESObjectCELL_Reference_lambda_ba57f66f_operator_call(void* unused, Record*
 // @f4 0x1403e5210  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TESObjectCELL_Reference_lambda_ba57f66f_helper_func_cdecl(ManagedObject* const& object)
@@ -3812,7 +3812,7 @@ bool TESObjectCELL_Reference_lambda_ba57f66f_helper_func_cdecl(ManagedObject* co
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -5437,9 +5437,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -5461,13 +5461,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_35d78784(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = TESObjectCELL_Reference_lambda_35d78784_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -5794,7 +5794,7 @@ OwnedRef** NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference(OwnedR
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5806,7 +5806,7 @@ OwnedRef** NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference(OwnedR
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -5827,7 +5827,7 @@ RefCell42a* NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL_Reference(R
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

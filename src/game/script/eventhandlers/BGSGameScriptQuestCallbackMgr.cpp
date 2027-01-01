@@ -747,7 +747,7 @@ struct StreamVtbl {
     void* unk10;
     void* unk18;
     void* unk20;
-    uint32_t (*write)(BSStorage* self, uint32_t size, void* data);  // +0x28
+    uint32_t (*Write)(BSStorage* self, uint32_t size, void* data);  // +0x28
 };
 
 struct BSStorage {
@@ -802,7 +802,7 @@ bool WaitingOnQuestStageScripts::Save(BSStorage* arkStorage) {
             buf->pHead += 4;
         }
     } else {
-        r = arkStorage->vtbl->write(arkStorage, 4, &value);
+        r = arkStorage->vtbl->Write(arkStorage, 4, &value);
     }
 
     bool bretVal = (r == 0);
@@ -5721,8 +5721,8 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_WaitingOnQuestStartScripts
 
 // @f4 0x141352510  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_SuspendedScript_BSTArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
 }
 

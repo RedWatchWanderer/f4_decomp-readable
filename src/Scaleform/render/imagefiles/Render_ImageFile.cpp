@@ -727,9 +727,10 @@ namespace Scaleform {
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_ImageFileHandler
 
 // @f4 0x1422fc9e0  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_ImageFileHandler(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_ImageFileHandler_ptr_AllocatorGH_ImageFileHandler_ptr_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_ImageFileHandler(self, heap, newSize);

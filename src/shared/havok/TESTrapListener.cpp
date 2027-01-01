@@ -240,13 +240,14 @@ extern "C" void* TESTrapListener_GetListener(Cell* self)
 }
 
 // @f4 0x140641050  shared/havok/TESTrapListener.cpp:899
-// The state object reached through the owner's slot at 0xe0.  src: reasoned name
+// src: PDB 1.10.155 name TESTrapListener::CheckTargetValid.
+// The state object reached through the owner's slot at 0xe0.
 struct TargetState {
     char pad00[0x1a];
     uint8_t cFormType;  // 0x1a
 };
 
-// The owner of one target state.  src: reasoned name
+// The owner of one target state.
 struct TargetOwner {
     char pad00[0xe0];
     TargetState* data_pObjectReference;  // 0xe0
@@ -254,8 +255,8 @@ struct TargetOwner {
 
 extern "C" bool TESObjectACTI_GetCanInteract(void* arg, TargetOwner* owner);
 
-// Hands the check to the target's own handler for the interactive kind, otherwise succeeds.  src: reasoned name
-bool TargetOwner_Check(TargetOwner* owner, void* arg)
+// Hands the check to the target's own handler for the interactive kind, otherwise succeeds.
+bool TESTrapListener_CheckTargetValid(TargetOwner* owner, void* arg)
 {
     if (owner->data_pObjectReference->cFormType == 0x1b)
         return TESObjectACTI_GetCanInteract(arg, owner);
@@ -1822,9 +1823,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -1846,13 +1847,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = TESTrapListener_lambda_aa2890f4_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -3401,8 +3402,8 @@ void BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_ui
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x140644480  bscore/BSTArray.inl:1146
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseInlineRangeByMovingTailOfItemSize4(uint8_t* fields, uint32_t first, uint32_t count) {
+// src: PDB 1.10.155 name BSTArray::RemoveFast; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
+void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_RemoveFast(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t oldCount = entries->size;
     uint32_t remaining = oldCount - first - count;

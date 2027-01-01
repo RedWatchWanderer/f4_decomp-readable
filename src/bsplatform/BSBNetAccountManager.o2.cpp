@@ -12,8 +12,8 @@
 #include "shared/SourceStruct.h"
 
 // @f4 0x1425c2600  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:362
-// src: REASONED returns the last byte index, or the observed default for an empty range.
-size_t LastByteIndexOr1F(const unsigned char* const* fields) {
+// src: PDB 1.10.155 name bnet::_impl::_detail::FixedString::capacity; description (ours): returns the last byte index, or the observed default for an empty range.
+size_t bnet_impl_detail_FixedString_char_StdAllocator_char_capacity(const unsigned char* const* fields) {
     const size_t size = fields[2] - fields[0];
     if (size) {
         return size - 1;
@@ -22,8 +22,8 @@ size_t LastByteIndexOr1F(const unsigned char* const* fields) {
 }
 
 // @f4 0x1425c2620  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:362
-// src: REASONED returns the last byte index, or the observed default for an empty range.
-size_t LastByteIndexOr3FF(const unsigned char* const* fields) {
+// src: PDB 1.10.155 name bnet::_impl::_detail::FixedString::capacity; description (ours): returns the last byte index, or the observed default for an empty range.
+size_t bnet_impl_detail_FixedString_char_StdAllocator_char_capacity_2(const unsigned char* const* fields) {
     const size_t size = fields[2] - fields[0];
     if (size) {
         return size - 1;
@@ -32,8 +32,8 @@ size_t LastByteIndexOr3FF(const unsigned char* const* fields) {
 }
 
 // @f4 0x1425c2640  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:362
-// src: REASONED returns the last byte index, or the observed default for an empty range.
-size_t LastByteIndexOr5F(const unsigned char* const* fields) {
+// src: PDB 1.10.155 name bnet::_impl::_detail::FixedString::capacity; description (ours): returns the last byte index, or the observed default for an empty range.
+size_t bnet_impl_detail_FixedString_char_StdAllocator_char_capacity_3(const unsigned char* const* fields) {
     const size_t size = fields[2] - fields[0];
     if (size) {
         return size - 1;

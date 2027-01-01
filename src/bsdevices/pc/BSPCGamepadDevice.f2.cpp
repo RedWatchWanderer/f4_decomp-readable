@@ -18,7 +18,7 @@ struct __declspec(align(8)) GamepadState {
 struct BSPCGamepadDeviceHandler {
     struct Methods {
         void *deviceMethods[14];
-        void (*disconnect)(BSPCGamepadDeviceHandler *);
+        void (*FindConnectedGamepadID)(BSPCGamepadDeviceHandler *);
     } *methods;
 };
 struct BSPCGamepadDevice {
@@ -76,6 +76,6 @@ void BSPCGamepadDevice::Poll(float afPollDelta)
         }
     } else if (dwresult == 1167) {
         memset(&CurrState, 0, sizeof(CurrState));
-        pGamepadDeviceHandler->methods->disconnect(pGamepadDeviceHandler);
+        pGamepadDeviceHandler->methods->FindConnectedGamepadID(pGamepadDeviceHandler);
     }
 }

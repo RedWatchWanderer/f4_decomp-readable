@@ -14285,7 +14285,7 @@ struct StackTable {
 struct VirtualMachine {
   struct Methods {
     void *preceding[61];
-    void (*PostError)(const VirtualMachine *, const ICachedErrorMessage &,
+    void (*PostCachedErrorToLogger)(const VirtualMachine *, const ICachedErrorMessage &,
                       unsigned);
   } *methods;
   char before[0xbd58];
@@ -14315,7 +14315,7 @@ bool VirtualMachine::SaveStackTable(BSStorage &akStorage) const {
   if (!bsaveSucceeded) {
     CachedErrorMessageImpl<const char *> msg(
         "Unable to write stack table to save game");
-    methods->PostError(this, msg, 2);
+    methods->PostCachedErrorToLogger(this, msg, 2);
   }
   return bsaveSucceeded;
 }
@@ -16585,10 +16585,10 @@ struct IHandleReaderWriter {
 struct IObjectHandlePolicy {
     virtual ~IObjectHandlePolicy();
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) const = 0;
+    virtual bool GetHandleType(uint64_t auiHandle, uint32_t& typeId) const = 0;
+    virtual bool IsHandleLoaded(uint64_t auiHandle) const = 0;
     virtual bool IsHandleObjectAvailable(uint64_t auiHandle) const = 0;
-    virtual bool ShouldPersistHandle(uint64_t auiHandle) const = 0;
-    virtual void PersistHandle(uint64_t auiHandle) = 0;
-    virtual void UnpersistHandle(uint64_t auiHandle) = 0;
+    virtual bool ShouldAttemptToCleanHandle(uint64_t auiHandle) const = 0;
     virtual uint64_t EmptyHandle() const = 0;
 };
 

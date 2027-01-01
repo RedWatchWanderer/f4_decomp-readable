@@ -17,6 +17,7 @@
 #include "types/BGSTopicSubtypeUnion.h"
 
 // @f4 0x1405a0e50  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:40
+// src: PDB 1.10.155 name BGSTopicSubtypeUnion::BGSTopicSubtypeUnion.
 struct Record
 {
     unsigned int eMode;
@@ -24,7 +25,7 @@ struct Record
 };
 
 // src: reasoned - clears both record fields and returns the record.
-Record* ClearRecordFields(Record* record)
+Record* BGSTopicSubtypeUnion_ctor(Record* record)
 {
     record->eMode = 0;
     record->second = 0;

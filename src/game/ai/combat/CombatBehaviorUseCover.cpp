@@ -742,7 +742,7 @@ float CombatBehaviorContextCover::CalcChangeStanceChance()
 
 // @f4 0x1411bb150  game/ai/combat/CombatBehaviorUseCover.cpp:542
 namespace ns_CombatBehaviorContextCover_CalcChangeCoverChance {
-float Lerp(float a, float b, float t);
+float CombatAIFormulas_Approach(float a, float b, float t);
 extern float fCombatCoverChangeCoverInvalidAttackFailedBonus_uValue_str;
 
 class CombatAIFormulas
@@ -772,7 +772,7 @@ float CombatBehaviorContextCover::CalcChangeCoverChance() const
     {
         float fchance = CombatAIFormulas::CalcCoverChangeCoverChance();
         if (fchance > fResult && (bAttackLocationInvalid || ucAttackFromCoverFailedCount > 0))
-            fResult = Lerp(fchance, 1.0f, fCombatCoverChangeCoverInvalidAttackFailedBonus_uValue_str);
+            fResult = CombatAIFormulas_Approach(fchance, 1.0f, fCombatCoverChangeCoverInvalidAttackFailedBonus_uValue_str);
         else
             fResult = fchance;
     }
@@ -5560,6 +5560,7 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorCover
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCoverFlank
 
 // @f4 0x1411c5f30  game/ai/combat/CombatBehaviorStack.inl:74
+// src: PDB 1.10.155 name CombatBehaviorStack::Allocate.
 // An offset into a RangeStream.
 struct RangeStreamRef {
     struct RangeStream* stream;
@@ -5578,15 +5579,15 @@ struct RangeStreamEntry {
 // A growable byte stream that hands out offsets into its storage.
 struct RangeStream {
     void CombatBehaviorStack_CheckBuffer(uint32_t newSize);
-    RangeStreamRef AppendEntry();
+    RangeStreamRef Allocate();
 
     char* pBuffer;
     uint32_t uiBufferSize;
     uint32_t size;
 };
 
-// src: reasoned name (appends a 16-byte range entry to the stream and returns a reference to it)
-RangeStreamRef RangeStream::AppendEntry()
+// description (ours): (appends a 16-byte range entry to the stream and returns a reference to it)
+RangeStreamRef RangeStream::Allocate()
 {
     uint32_t newSize = size + sizeof(RangeStreamEntry);
     CombatBehaviorStack_CheckBuffer(newSize);
@@ -6772,6 +6773,7 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorFall
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorFallbackSelector_RandomChanceChildSelector
 
 // @f4 0x1411c7000  game/ai/combat/CombatBehaviorTree.inl:100
+// src: PDB 1.10.155 name CombatBehaviorTree::CreateObject.
 // src: RTTI vtable ??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorAttackFromCover@@@@6B@
 // The node is allocated from the combat behavior tree node memory manager, then constructed
 // in place with the attack-from-cover vtable.
@@ -6792,7 +6794,7 @@ struct AttackFromCoverNode {
 };
 
 // Creates a combat behavior tree node for attacking from cover.
-AttackFromCoverNode* CreateAttackFromCoverNode()  // src: RTTI vtable of CombatBehaviorTreeNodeObject<CombatBehaviorAttackFromCover>
+AttackFromCoverNode* CombatBehaviorTree_CreateObject_CombatBehaviorAttackFromCover()  // src: RTTI vtable of CombatBehaviorTreeNodeObject<CombatBehaviorAttackFromCover>
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -12539,7 +12541,7 @@ void CombatBehaviorContext_CombatBehaviorContextCover_dtor(void* object) {
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -12656,7 +12658,7 @@ void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextCover(void* object
     if (children->base.size != 0) {
         for (uint32_t index = 0; index < children->base.size; ++index) {
             ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
-            child->Slot4(static_cast<char*>(object) + child->offset);
+            child->DestroyObject(static_cast<char*>(object) + child->offset);
         }
     }
 }
@@ -13140,7 +13142,7 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextCover(void* object) {
     if (children->base.size != 0) {
         for (uint32_t i = 0; i < children->base.size; ++i) {
             ChildLink* pmember = static_cast<ChildLink**>(children->allocator.data)[i];
-            pmember->Slot4(static_cast<char*>(object) + pmember->offset);
+            pmember->DestroyObject(static_cast<char*>(object) + pmember->offset);
         }
     }
 }

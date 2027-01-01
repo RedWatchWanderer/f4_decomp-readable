@@ -803,7 +803,7 @@ private:
     unsigned int uFlags;
 };
 
-bool EvaluateOptionalQueryCallback(CallbackQueryContext* context, CallbackQueryArgument* argument, float* result);
+bool ActorValueInfo_GetDerivedActorValue(CallbackQueryContext* context, CallbackQueryArgument* argument, float* result);
 
 class ActorValueStorage {
 public:
@@ -869,7 +869,7 @@ float Actor::GetBaseActorValue(const ActorValueInfo& info) const
             factorBaseClassRaceValue = GetActorBase()->GetActorValue(info);
         float fbaseValue = 0.0f;
         if (!info.HasImplicitBaseValue(fbaseValue) && (info.AllowsNPCBaseQuery() || this == TESObjectREFR_pPlayerRefr)) {
-            EvaluateOptionalQueryCallback(const_cast<ActorValueInfo*>(&info), const_cast<Actor*>(this), &fbaseValue);
+            ActorValueInfo_GetDerivedActorValue(const_cast<ActorValueInfo*>(&info), const_cast<Actor*>(this), &fbaseValue);
         }
         fresult = fbaseValue + factorBaseClassRaceValue;
         if (!pSaveLoadGame->IsLoading())
@@ -5769,10 +5769,11 @@ uint64_t ReadSharedQwordSlot2C0() {
 }   // namespace ns_ActorValue_QRADS_RATE_MULT
 
 // @f4 0x140dfc3a0  shared/ai/ActorValue.h:248
+// src: PDB 1.10.155 name ActorValue::QRAD_HEALTH_MAX.
 extern const uint64_t* BSTSingletonImplicit_ActorValue_QInstance();
 
 // src: REASONED reads the requested slot from the shared object.
-uint64_t ReadSharedQwordSlot1C8() {
+uint64_t ActorValue_QRAD_HEALTH_MAX() {
     return BSTSingletonImplicit_ActorValue_QInstance()[57];
 }
 

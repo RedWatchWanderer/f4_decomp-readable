@@ -392,7 +392,7 @@ public:
     BGSInventoryList* inventoryList;
 };
 
-bool HasIndexedStackActivity(const void* apItem, unsigned int auiIndex);
+bool BGSInventoryItem_IsEquipped(const void* apItem, unsigned int auiIndex);
 
 struct UnequipFormTypeFunctor
 {
@@ -425,7 +425,7 @@ void ActorEquipManager::UnequipFormType(Actor& arActor, ENUM_FORM_ID aeFormType,
         for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
         {
             const BGSInventoryItem* pItem = &*it;
-            if (HasIndexedStackActivity(pItem, 0) && unequipFormTypes(*pItem) != BSContainer::Continue)
+            if (BGSInventoryItem_IsEquipped(pItem, 0) && unequipFormTypes(*pItem) != BSContainer::Continue)
                 break;
         }
     }
@@ -935,7 +935,7 @@ class BGSEquipType : public BaseFormComponent
 {
 public:
     // slot 0x38 returns pEquipSlot; the base ignores the argument
-    virtual const BGSEquipSlot* UnknownVirtual38(const TBO_InstanceData* apInstanceData) const;
+    virtual const BGSEquipSlot* GetEquipSlot(const TBO_InstanceData* apInstanceData) const;
     static BGSEquipType* GetFormAsEquipType(TESForm* apForm);
 
     const BGSEquipSlot* pEquipSlot;
@@ -1210,7 +1210,7 @@ template <>
 void ActorEquipManager::Unequip<SpellItem*, MagicEquipParams>(Actor* apEquipper, SpellItem* apEquipItem, MagicEquipParams& arParams)
 {
     BGSEquipType* pequipType = BGSEquipType::GetFormAsEquipType(apEquipItem);
-    const BGSEquipSlot* pequipSlot = pequipType ? pequipType->UnknownVirtual38(0) : 0;
+    const BGSEquipSlot* pequipSlot = pequipType ? pequipType->GetEquipSlot(0) : 0;
     bool bRestoreOneHandItems = false;
     BGSEquipIndex equipIndex = apEquipper->GetEquipIndex(pequipSlot);
 

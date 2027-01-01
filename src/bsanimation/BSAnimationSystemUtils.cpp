@@ -877,9 +877,9 @@ const BSFixedString& BShkbHkxDBUtils_QTXTExtension();
 // src: PC_PDB_2019 0x14164aef0 - the relative path of the animation speed information data.
 const char* AnimationSpeedInformationSingleton_GetAnimationSpeedInformationDataRelativePath();
 // src: PC_PDB_2019 0x14160e020 - the relative path of the animation offset data.
-const char* GetMeshesAnimTextDataAnimationOffsetsPath();
+const char* AnimationClipDataSingletonUtils_GetAnimationOffsetDataRelativePath();
 // src: PC_PDB_2019 0x1416ab5c0 - the relative path of the animation stance data.
-const char* GetMeshesAnimTextDataAnimationStanceDataPath();
+const char* AnimationStanceDataSingleton_GetAnimationStanceDataRelativePath();
 // src: PC_PDB_2019 0x141b42020 - compares an interned string with a plain one.
 bool operator==(const BSFixedString& lhs, const char* rhs);
 
@@ -933,7 +933,7 @@ BSEventNotifyControl AnimationFileListener::ProcessEvent(const BSResource::Archi
                 const char* pFileName = paths.file.pString ? paths.file.pString : "";
                 if (FilePathUtilities_SplitPath(pFileName, paths.path, paths.file))
                 {
-                    if (_stricmp(GetMeshesAnimTextDataAnimationOffsetsPath(), paths.path.pString ? paths.path.pString : "") == 0)
+                    if (_stricmp(AnimationClipDataSingletonUtils_GetAnimationOffsetDataRelativePath(), paths.path.pString ? paths.path.pString : "") == 0)
                     {
                         SubgraphIdentifier subgraphID(_strtoui64(paths.file.pString ? paths.file.pString : "", nullptr, 10));
                         void* pSlot = BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve(&AnimationOffsetSubgraphsWithFileA);
@@ -947,7 +947,7 @@ BSEventNotifyControl AnimationFileListener::ProcessEvent(const BSResource::Archi
                         if (pSlot)
                             *(unsigned __int64*)pSlot = speedInfoID.ulIdentifier;
                     }
-                    else if (_stricmp(GetMeshesAnimTextDataAnimationStanceDataPath(), paths.path.pString ? paths.path.pString : "") == 0)
+                    else if (_stricmp(AnimationStanceDataSingleton_GetAnimationStanceDataRelativePath(), paths.path.pString ? paths.path.pString : "") == 0)
                     {
                         SubgraphIdentifier stanceID(_strtoui64(paths.file.pString ? paths.file.pString : "", nullptr, 10));
                         void* pSlot = BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve(&StanceSubgraphsWithFileA);

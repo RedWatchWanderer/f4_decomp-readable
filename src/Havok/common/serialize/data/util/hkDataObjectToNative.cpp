@@ -99,7 +99,7 @@ struct hkDataObject_Value
 struct hkDataObjectImplVtbl
 {
     uint8_t pad0[0x60];
-    int (*vf60)(const hkDataObjectImpl* impl, const _hkDataObject_MemberHandle* handle);
+    int (*asInt)(const hkDataObjectImpl* impl, const _hkDataObject_MemberHandle* handle);
 };
 
 struct hkDataObjectImpl
@@ -127,7 +127,7 @@ hkResult hkDataObjectToNative::fillNativeEnumMember(void* address, hkClassMember
     }
     if (member.m_enum != 0)
     {
-        int enumValue = value.m_impl->m_vtbl->vf60(value.m_impl, value.m_handle);
+        int enumValue = value.m_impl->m_vtbl->asInt(value.m_impl, value.m_handle);
         hkClassMember_setEnumValue(&member, address, enumValue);
     }
     hkResult result;
@@ -150,14 +150,14 @@ uint32_t canFastCopy(uint32_t type)
 // @f4 0x14193b410  Havok/common/base/memory/allocator/hkMemoryAllocator.h:217
 struct vc0 {
     virtual void s0();
-    virtual void s1();
+    virtual void blockAlloc();
 };
 
 
 void hkMemoryAllocator_blockAlloc_char(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s1();
+    ((vc0*)((__int64)(self)))->blockAlloc();
     return;
 }
 
@@ -1412,7 +1412,7 @@ void hkArrayUtil_reserveMore(void*, Object*, int);
 struct hkDataObjectImpl
 {
     virtual void vf0();
-    virtual hkDataObject_Handle getVariant();
+    virtual hkDataObject_Handle getHandle();
 };
 
 struct hkDataObject
@@ -1440,7 +1440,7 @@ struct CopyInfoOut
 void CopyInfoOut::addVariant(const hkDataObject& obj, hkVariant* addr, unsigned int isOwning)
 {
     hkDataObject_Handle v = { 0, 0 };
-    hkDataObject_Handle res = (obj.m_impl != 0) ? obj.m_impl->getVariant() : v;
+    hkDataObject_Handle res = (obj.m_impl != 0) ? obj.m_impl->getHandle() : v;
     if (res.p0 != 0 || res.p1 != 0)
     {
         if (m_size == (m_capacityAndFlags & 0x3fffffff))

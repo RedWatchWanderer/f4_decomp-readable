@@ -2470,7 +2470,7 @@ public:
     virtual void SetConditionParams();
     virtual void SetParent();
     virtual void GetID();
-    virtual void ApplyToActor(Actor* apActor);
+    virtual void ApplyPerkEntry(Actor* apActor);
     uint8_t cRank;
 };
 
@@ -2515,7 +2515,7 @@ void BGSPerk::AddPerkEntryPoints(Actor* apActor, unsigned char acRank)
     for (BSTArray<BGSPerkEntry*>::iterator it = PerkEntries.ibegin(), end = PerkEntries.iend(); it != end; ++it) {
         BGSPerkEntry* entry = *it;
         if (entry && entry->cRank + 1 == acRank && entry->GetType() == 2)
-            entry->ApplyToActor(apActor);
+            entry->ApplyPerkEntry(apActor);
     }
 }
 }   // namespace ns_BGSPerk_AddPerkEntryPoints

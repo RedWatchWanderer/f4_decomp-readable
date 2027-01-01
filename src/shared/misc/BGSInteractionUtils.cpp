@@ -863,12 +863,13 @@ float InteractionUtils_QUprightAngleCosine()
 }   // namespace ns_InteractionUtils_QUprightAngleCosine
 
 // @f4 0x14019bf90  shared/misc/BGSInteractionUtils.cpp:1458
+// src: PDB 1.10.155 name InteractionUtils::InitSDM.
 extern float fFurnitureUprightAngle_uValue_str;
 extern float UprightAngleCosine;
 void BSFurnitureMarkerUtils_InitSDM();
 
 // src: the fFurnitureUprightAngle setting supplies the angle in degrees.
-void InitializeFurnitureAngleAndNames()
+void InteractionUtils_InitSDM()
 {
     const float degreesToRadians = 0.01745329252f;
     UprightAngleCosine = cosf((fFurnitureUprightAngle_uValue_str + 0.001f) * degreesToRadians);
@@ -1848,7 +1849,7 @@ void BSFixedString_ctor_2(void* dest, const void* source); // copies a name stri
 struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32
 {
     int32_t AddUnique_BSFixedString_BSTObjectArenaScrapAlloc_32(const void* name);
-    int32_t Find_BSFixedString_BSTObjectArenaScrapAlloc_32_BSTObjectArena(const void* name, uint32_t* hint);
+    int32_t Find_BSFixedString_ArrayEqualFunctor_BSFixedString(const void* name, uint32_t* hint);
     void*   BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(); // adds an empty slot
 
     uint8_t unk00[0x38];
@@ -1859,7 +1860,7 @@ struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32
 int32_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32::AddUnique_BSFixedString_BSTObjectArenaScrapAlloc_32(const void* arValue)
 {
     uint32_t hint;
-    unsigned int uielementIndex = Find_BSFixedString_BSTObjectArenaScrapAlloc_32_BSTObjectArena(arValue, &hint);
+    unsigned int uielementIndex = Find_BSFixedString_ArrayEqualFunctor_BSFixedString(arValue, &hint);
     if (uielementIndex == 0xFFFFFFFF)
     {
         uielementIndex = Size;
@@ -2450,7 +2451,7 @@ int32_t PointerArray::Find_SubgraphIdentifier_BSScrapArrayAllocator_SubgraphIden
 
 // @f4 0x14019f1b0  bscore/bstarrayalg.h:226
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+// src: PDB 1.10.155 name Find; description (ours): layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
     void* items[32];
     PointerBlock* next;
@@ -2490,8 +2491,8 @@ struct SegmentedPointerArray {
     }
 };
 
-// src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
+// description (ours): (index of the element equal to *value in read order, -1 when absent)
+int Find_BSFixedString_ArrayEqualFunctor_BSFixedString(SegmentedPointerArray* array, void* const* value)
 {
     unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();
@@ -5163,14 +5164,14 @@ struct InteractionData {
 template bool BSTArray<ns_BSTArray_InitialReserve_InteractionData::InteractionData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1401a2270  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize30(layout::BSTArray_CollectQualifyingSubgraphsHelperData* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_MoveItems(layout::BSTArray_CollectQualifyingSubgraphsHelperData* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(array) + 0x18)->MoveItems(array->pBuffer, aiDestIndex, aiSrcIndex, aiCount, 0x30);
 }
 
 // @f4 0x1401a22a0  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize38(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_InteractionData_BSScrapArrayAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), aiDestIndex, aiSrcIndex, aiCount, 0x38);
 }
 

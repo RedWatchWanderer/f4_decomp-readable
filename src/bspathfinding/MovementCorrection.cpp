@@ -262,13 +262,13 @@ struct Vtbl_142537170 {
     uint8_t unk00[8];
     void (*fn08)(void* self, float value);
     uint8_t unk10[0x10];
-    void (*fn20)(void* self, uint32_t value);
+    void (*DoWrite)(void* self, uint32_t value);
 };
 
 extern "C" void MovementCorrection_Write(Cls_142537170* self, void* arStream)
 {
     Vtbl_142537170* vtbl = *reinterpret_cast<Vtbl_142537170**>(arStream);
-    vtbl->fn20(arStream, *reinterpret_cast<uint32_t*>(self));
+    vtbl->DoWrite(arStream, *reinterpret_cast<uint32_t*>(self));
     float* p = self->f0c;
     for (int i = 0; i < 10; ++i) {
         Vtbl_142537170* v = *reinterpret_cast<Vtbl_142537170**>(arStream);

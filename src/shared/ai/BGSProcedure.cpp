@@ -402,7 +402,7 @@ struct BGSProcedureBase {
 
 struct ProcedureVTable {
     void* slots[5];
-    bool (*accept)(void* self, BGSPackageDataValidationContext* param);
+    bool (*Validate)(void* self, BGSPackageDataValidationContext* param);
 };
 
 struct ResolvedProcedure {
@@ -433,7 +433,7 @@ bool BGSProcedureBase_Validate(BGSProcedureBase* self, ProcedureContext** arCont
         else
             ppackData = (ResolvedProcedure*)BGSPackageDataList_GetByUID(arPackageDataList, p->id);
 
-        if (ppackData && ppackData->vtable->accept(ppackData, &validateContext)) {
+        if (ppackData && ppackData->vtable->Validate(ppackData, &validateContext)) {
             ok = true;
         } else {
             ok = false;
@@ -486,7 +486,7 @@ public:
     virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
     virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
     virtual void s20(); virtual void s21(); virtual void s22();
-    virtual const unsigned long long& GetFactoryKey() const;   // 0xb8
+    virtual const unsigned long long& QType() const;   // 0xb8
 };
 
 class IAIWorldLocationCreator
@@ -559,7 +559,7 @@ IPackageDataAIWorldLocationHandle* BGSProcedureBase::AllocateLocation(BGSProcess
     const IAIWorldLocation* old = arpLocation;
     if (old)
     {
-        IAIWorldLocationCreator* creator = (IAIWorldLocationCreator*)BSTFactoryManager_GetFactory_IAIWorldLocation(&BSTSingletonImplicit_QInstance_IAIWorldLocation(), old->GetFactoryKey());
+        IAIWorldLocationCreator* creator = (IAIWorldLocationCreator*)BSTFactoryManager_GetFactory_IAIWorldLocation(&BSTSingletonImplicit_QInstance_IAIWorldLocation(), old->QType());
         if (creator)
             creator->Destroy(const_cast<IAIWorldLocation*>(old));
     }

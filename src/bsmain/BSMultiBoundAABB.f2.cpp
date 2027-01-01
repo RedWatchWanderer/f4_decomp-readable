@@ -74,11 +74,11 @@ struct NiBound {
 struct BSMultiBoundShape;
 struct ShapeMethods {
   void *objectMethods[40];
-  unsigned (*type)(const BSMultiBoundShape *);
+  unsigned (*QType)(const BSMultiBoundShape *);
   void *geometryMethods[2];
-  int (*classifySphere)(const BSMultiBoundShape *, const NiBound &);
+  int (*CheckBound)(const BSMultiBoundShape *, const NiBound &);
   void *boundMethods[2];
-  void (*getSphere)(const BSMultiBoundShape *, NiBound &);
+  void (*GetNiBound)(const BSMultiBoundShape *, NiBound &);
 };
 struct BSMultiBoundShape {
   ShapeMethods *methods;
@@ -102,7 +102,7 @@ struct BSMultiBoundAABB : BSMultiBoundShape {
   int CheckBound(const BSMultiBound &bound) const;
 };
 int BSMultiBoundAABB::CheckBound(const BSMultiBound &aTargetBound) const {
-  unsigned type = aTargetBound.spShape->methods->type(aTargetBound.spShape);
+  unsigned type = aTargetBound.spShape->methods->QType(aTargetBound.spShape);
   if (type == 2) {
     const BSMultiBoundShape *other = aTargetBound.spShape;
     NiPoint3 middle(other->center.x, other->center.y, other->center.z);
@@ -133,8 +133,8 @@ int BSMultiBoundAABB::CheckBound(const BSMultiBound &aTargetBound) const {
   if (type == 3) {
     const BSMultiBoundShape *other = aTargetBound.spShape;
     NiBound kbound;
-    other->methods->getSphere(other, kbound);
-    return methods->classifySphere(this, kbound);
+    other->methods->GetNiBound(other, kbound);
+    return methods->CheckBound(this, kbound);
   }
   return ::BSMultiBoundShape::BS_INTERSECT_NONE;
 }

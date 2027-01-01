@@ -685,7 +685,7 @@ struct TESWaterDisplacement {
 
 struct Vtbl {
     uint8_t unk00[0x40];
-    void* (__fastcall* fn40)(void*);
+    void* (__fastcall* IsGeometry)(void*);
 };
 
 struct Obj {
@@ -704,7 +704,7 @@ extern "C" int TESWaterDisplacement_SetStencilBit(TESWaterDisplacement* self)
             void* p = self->spDisplacementGeometry;
             if (p != nullptr) {
                 Vtbl* vtbl = *reinterpret_cast<Vtbl**>(p);
-                void* pdispgeom = vtbl->fn40(p);
+                void* pdispgeom = vtbl->IsGeometry(p);
                 if (pdispgeom != nullptr) {
                     uint32_t ecx = self->uiStencilBit;
                     Obj* o = *reinterpret_cast<Obj**>(static_cast<uint8_t*>(pdispgeom) + 0x138);
@@ -1554,6 +1554,14 @@ namespace ns_TESWaterSystem_GetWaterGeometry {
 typedef uint64_t (*StoredCallback2)(uint64_t);
 typedef uint64_t (*StoredCallback3)(uint64_t);
 
+struct NiAVObject {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual uint64_t IsNode();
+};
+
 uint64_t TESWaterSystem_GetWaterGeometry(int64_t self,int64_t *apWaterRef)
 
 {
@@ -1570,7 +1578,7 @@ uint64_t TESWaterSystem_GetWaterGeometry(int64_t self,int64_t *apWaterRef)
 
       ((fields::TESWaterSystem *)self)->iGlobalGetWaterGeometryCount = ((fields::TESWaterSystem *)self)->iGlobalGetWaterGeometryCount + 1;
 
-      value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x20)))((uint64_t)(value1));
+      value2 = reinterpret_cast<NiAVObject*>(value1)->IsNode();
 
       if ((value2 != 0) && (value1 = *(int64_t **)value1[0x25], value1 != (int64_t *)0x0)) {
 
@@ -1796,7 +1804,7 @@ class TreeContext;
 
 class ConditionTree {
 public:
-    bool WalkToLeaf(TreeContext* context);
+    bool ProcessMultiBound(TreeContext* context);
 
     unsigned char treeData[0xcc];
     bool includesBaseFrustum;
@@ -1941,7 +1949,7 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const
                         const uint32_t uicullingplanes = apCullingProcess->activePlaneState;
                         bool bmbvis = pcf->includesBaseFrustum || apCullingProcess->TestBaseVisibility(*shape);
                         if (bmbvis) {
-                            bmbvis = pcf->WalkToLeaf(reinterpret_cast<TreeContext*>(shape));
+                            bmbvis = pcf->ProcessMultiBound(reinterpret_cast<TreeContext*>(shape));
                         }
                         shape->kCullResult = bmbvis ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
                         visible |= bmbvis;
@@ -2432,7 +2440,7 @@ public:
     virtual void unknown150();
     virtual void unknown158();
     virtual void unknown160();
-    virtual void unknown168(uint32_t);
+    virtual void SetAppCulled(uint32_t);
 };
 
 struct TESWaterObject
@@ -2464,7 +2472,7 @@ bool TESWaterSystem::EnableWaterSystem()
         for (uint32_t index = 0; index < WaterObjects_iSize; ++index)
         {
             TESWaterObject* element = WaterObjects_pBuffer[index];
-            element->spWaterObject->unknown168(0);
+            element->spWaterObject->SetAppCulled(0);
         }
         return true;
     }
@@ -2657,14 +2665,62 @@ struct TESWaterSystem {
     uint32_t WaterDisplacements_iSize;
 };
 
+struct NiAVObject {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void SetAppCulled(uint8_t);
+};
+
 extern "C" void TESWaterSystem_HideAllDisplacementWater(TESWaterSystem* self)
 {
     for (uint32_t i = 0; i < self->WaterDisplacements_iSize; ++i) {
         void* pdisplacement = self->WaterDisplacements_pBuffer[i];
         void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pdisplacement) + 0x30);
-        void** vtbl = *reinterpret_cast<void***>(obj);
         typedef void (*Fn)(void*, uint8_t);
-        reinterpret_cast<Fn>(vtbl[0x168 / 8])(obj, 1);
+        reinterpret_cast<NiAVObject*>(obj)->SetAppCulled( 1);
         reinterpret_cast<uint8_t*>(pdisplacement)[0x28] &= 0xFE;
     }
 }
@@ -4299,14 +4355,15 @@ uint32_t DoMoveWater(BSGeometry* apGeometry)
 }   // namespace ns_DoMoveWater
 
 // @f4 0x1407e2d90  shared/water/TESWater.cpp:2526
+// src: PDB 1.10.155 name SortCubeMapSides.
 struct ReflectionFace
 {
     unsigned int face;
     float priority;   // 0x04
 };
 
-// src: reasoned name (the qsort callback for the six entries TESWaterReflections::Update sorts)
-int CompareReflectionFaces(const void* left, const void* right)
+// description (ours): (the qsort callback for the six entries TESWaterReflections::Update sorts)
+int SortCubeMapSides(const void* left, const void* right)
 {
     const float fp1 = static_cast<const ReflectionFace*>(left)->priority;
     const float rightPriority = static_cast<const ReflectionFace*>(right)->priority;
@@ -5227,7 +5284,7 @@ namespace ns_NiPointer_BSCubeMapCamera_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -5248,7 +5305,7 @@ NiPointer_BSCubeMapCamera* NiPointer_BSCubeMapCamera_operator_assign(NiPointer_B
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5268,7 +5325,7 @@ OwnedRef** NiPointer_TESWaterDisplacement_operator_assign(OwnedRef** destination
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5281,7 +5338,7 @@ namespace ns_NiPointer_TESWaterDisplacement_operator_assign_2 {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -5302,7 +5359,7 @@ NiPointer_TESWaterDisplacement* NiPointer_TESWaterDisplacement_operator_assign_2
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5322,7 +5379,7 @@ OwnedRef** NiPointer_TESWaterNormals_operator_assign(OwnedRef** destination, Own
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5339,7 +5396,7 @@ OwnedRef** NiPointer_TESWaterNormals_operator_assign_2(OwnedRef** destination, O
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5356,7 +5413,7 @@ OwnedRef** NiPointer_TESWaterReflections_operator_assign(OwnedRef** destination,
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5369,7 +5426,7 @@ namespace ns_NiPointer_TESWaterReflections_operator_assign_2 {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -5390,7 +5447,7 @@ NiPointer_TESWaterReflections* NiPointer_TESWaterReflections_operator_assign_2(N
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5420,7 +5477,7 @@ struct Vtbl {
     uint8_t unk00[0x20];
     void* (*unk20)(void*);
     uint8_t unk28[0x28];
-    void* (*unk50)(void*);
+    void* (*IsTriShape)(void*);
 };
 
 struct Obj {
@@ -5437,15 +5494,21 @@ struct Vtbl2 {
     void* (*unk10)(void*);
 };
 
+struct NiProperty {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void* GetRTTI();
+};
+
 extern "C" int DoAddWater_operator_call(DoAddWater* self, Obj* apAVObject)
 {
-    void* r = apAVObject->vtbl->unk50(apAVObject);
+    void* r = apAVObject->vtbl->IsTriShape(apAVObject);
     void* rdi = r;
     if (r != nullptr) {
         void* pprop = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x138);
         if (pprop != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(pprop);
-            void* type = reinterpret_cast<void*(*)(void*)>(vtbl[2])(pprop);
+            void* type = reinterpret_cast<NiProperty*>(pprop)->GetRTTI();
             if (type == &BSWaterShaderProperty_ms_RTTI) {
                 uint8_t b19 = self->bProceduralWater;
                 void* r8 = self->pWaterType;
@@ -6642,8 +6705,8 @@ uint32_t Main_QFrameCount()
 }
 
 // @f4 0x1407e5870  bsshader/ImageSpaceManager.h:468
-// src: reasoned - reads an indexed float after thirty-two leading elements.
-float GetIndexedFloat32(const float* values, unsigned int auiData)
+// src: PDB 1.10.155 name ImageSpaceManager::QHDRParameterDataFloat; description (ours): reads an indexed float after thirty-two leading elements.
+float ImageSpaceManager_QHDRParameterDataFloat(const float* values, unsigned int auiData)
 {
     return values[static_cast<unsigned __int64>(auiData) + 32];
 }
@@ -8163,7 +8226,7 @@ typedef void (*RegisterEntry)(Registry*, Registration*);
 struct RegistryDispatch
 {
     void* destructor;
-    RegisterEntry registerEntry;
+    RegisterEntry Add;
 };
 
 struct Registry
@@ -8186,7 +8249,7 @@ void init_TESWaterSystem_bReflectLODObjects()
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     Registry* registry = SettingT_INISettingCollection_pCollection;
-    registry->dispatchTable->registerEntry(registry, &TESWaterSystem_bReflectLODObjects);
+    registry->dispatchTable->Add(registry, &TESWaterSystem_bReflectLODObjects);
     *context = previous;
     atexit_atonexit(atexit_TESWaterSystem_bReflectLODObjects);
 }

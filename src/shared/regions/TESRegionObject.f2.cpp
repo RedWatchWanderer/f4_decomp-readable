@@ -366,7 +366,7 @@ TESRegionObject *TESRegionObject::Copy(
 }   // namespace ns_TESRegionObject_Copy
 
 // @f4 0x140295620  shared/regions/TESRegionObject.cpp:713
-// src: reasoned name. Angle between a vector and the +Z axis: unitizes a copy (Gamebryo NiPoint3::Unitize shape,
+// src: PDB 1.10.155 name TESRegionObject::ConvertNormalToAngle; description (ours): Angle between a vector and the +Z axis: unitizes a copy (Gamebryo NiPoint3::Unitize shape,
 // epsilon 1e-6) and returns acos of its z over the original length.
 
 // src: Gamebryo (NiPoint3)
@@ -393,7 +393,7 @@ struct NiPoint3
     float x, y, z;
 };
 
-float AngleFromUp(const NiPoint3& aNormal)
+float TESRegionObject_ConvertNormalToAngle(const NiPoint3& aNormal)
 {
     NiPoint3 unit = aNormal;
     float length = unit.Unitize();

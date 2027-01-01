@@ -1836,13 +1836,13 @@ struct vc0 {
     virtual void s1();
     virtual void s2();
     virtual void s3();
-    virtual void s4();
+    virtual void onCollisionDetected();
 };
 
 void hknpCharacterRigidBody_onCollisionDetectedForwarder(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s4();
+    ((vc0*)((__int64)(self)))->onCollisionDetected();
     return;
 }
 

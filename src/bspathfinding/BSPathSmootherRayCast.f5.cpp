@@ -75,7 +75,7 @@ struct BSNavmeshRaycast {
 class IPathSmootherRayCast {
   public:
     virtual ~IPathSmootherRayCast();
-    virtual bool Cast(const BSFastNavmeshEdgeLocation &arStartLocation, const NiPoint3 &arEndLocation,
+    virtual bool CheckSegmentAgainstNavMesh(const BSFastNavmeshEdgeLocation &arStartLocation, const NiPoint3 &arEndLocation,
                       BSFastNavmeshEdgeLocation &arReturnLocation, float &arfRetCost) = 0;
 };
 
@@ -107,7 +107,7 @@ bool PathSmootherActorWidthCast::TripleCheckSegmentAgainstNavMesh(
     BSFastNavmeshEdgeLocation startLoc(arStartLocation);
     startLoc.iEdge = -1;
     bool ok = false;
-    if (rCostComputingRaycast.Cast(startLoc, arEndLocation, arReturnLocation, arfRetCost)) {
+    if (rCostComputingRaycast.CheckSegmentAgainstNavMesh(startLoc, arEndLocation, arReturnLocation, arfRetCost)) {
         NiPoint3 dir = arEndLocation - startLoc.Location;
         const float length = dir.Length();
         float normalizedLength = dir.Length();

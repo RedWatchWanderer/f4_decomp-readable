@@ -191,7 +191,7 @@ public:
   virtual void refr85();
   virtual void refr86();
   virtual void refr87();
-  virtual void ResetProcess(bool, bool);
+  virtual void Set3D(bool, bool);
   virtual void refr89();
   virtual void refr8a();
   virtual void refr8b();
@@ -266,7 +266,7 @@ void BGSConstructFormsInAllFilesMap::InitConstructedForm(const ConstructFormData
       if (pactor->GetFlag(11) || pactor->GetFlag(5)) {
         ProcessLists *pLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
         pLists->RemoveReference(pactor->GetActorHandle(), pactor->GetCurrentProcessType());
-        pactor->ResetProcess(false, true);
+        pactor->Set3D(false, true);
         AIProcess *pprocess = pactor->currentProcess;
         pactor->currentProcess = 0;
         delete pprocess;

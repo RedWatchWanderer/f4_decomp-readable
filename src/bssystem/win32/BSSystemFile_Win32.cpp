@@ -766,8 +766,8 @@ int BSSystemFile::DoClose() const
 }   // namespace ns_BSSystemFile_DoClose
 
 // @f4 0x141b47d80  bssystem/win32/BSSystemFile_Win32.cpp:32
-// src: REASONED sets the field to the observed constant.
-void SetQwordAt8ToFFFFFFFFFFFFFFFF(BSSystemFile* fields) {
+// src: PDB 1.10.155 name BSSystemFile::InvalidateFile; description (ours): sets the field to the observed constant.
+void BSSystemFile_InvalidateFile(BSSystemFile* fields) {
     fields->hFile = reinterpret_cast<void*>(0xffffffffffffffff);
 }
 

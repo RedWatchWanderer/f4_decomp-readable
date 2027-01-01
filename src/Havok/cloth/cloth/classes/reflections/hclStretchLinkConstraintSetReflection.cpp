@@ -172,6 +172,7 @@ struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual voi
 }   // namespace ns_hclStretchLinkConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141e03160  Havok/common/base/container/array/hkarray.inl:169
+// src: PDB 1.10.155 name hkArrayBase::_clearAndDeallocate.
 // Allocator interface that frees a block of a known size.
 class SizedBlockAllocator {
 public:
@@ -195,8 +196,8 @@ struct Point3Array {
     uint32_t m_capacityAndFlags;
 };
 
-// src: reasoned name (empties the array and returns an owned block to the allocator)
-void Point3Array_Free(Point3Array* array, SizedBlockAllocator* allocator)
+// description (ours): (empties the array and returns an owned block to the allocator)
+void hkArrayBase_Link_clearAndDeallocate(Point3Array* array, SizedBlockAllocator* allocator)
 {
     array->m_size = 0;
     if (!(array->m_capacityAndFlags & 0x80000000)) {

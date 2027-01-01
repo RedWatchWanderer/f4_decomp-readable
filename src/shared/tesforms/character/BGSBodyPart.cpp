@@ -424,7 +424,7 @@ namespace ns_BGSBodyPart_ClearData {
 struct SubVtbl
 {
     void* m_pad00[3];
-    void (*slot3)(void* self);   // +0x18
+    void (*ClearDataComponent)(void* self);   // +0x18
 };
 
 // The polymorphic sub-object at +0x50.  src: reasoned name
@@ -447,7 +447,7 @@ struct BGSBodyPart
 // Calls the sub-object's slot and clears two pointers.  src: reasoned name
 void BGSBodyPart::ClearData()
 {
-    ExplosionSpecialDebris.m_pVtable->slot3(&ExplosionSpecialDebris);
+    ExplosionSpecialDebris.m_pVtable->ClearDataComponent(&ExplosionSpecialDebris);
     pMeatCapTextureSet = 0;
     pMeatCollarTextureSet = 0;
 }

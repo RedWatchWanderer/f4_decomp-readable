@@ -113,9 +113,9 @@ int ActionPoints_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, 
 
 // @f4 0x140699220  shared/ai/ActionPoints.cpp:80
 // Maps 0 to 0, 5-6 to 2, 7 and 9 to 4, the other values up to 11 to 1, and anything above 11 to 12.
-// src: reasoned name
+// src: PDB 1.10.155 name ActionPoints::GetAttackAction.
 // What the values stand for is not known yet.
-int MapCategoryToGroup(int aeWeaponType)
+int ActionPoints_GetAttackAction(int aeWeaponType)
 {
     if ((unsigned int)aeWeaponType <= 11) {
         switch (aeWeaponType) {

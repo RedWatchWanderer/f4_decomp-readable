@@ -65,6 +65,7 @@ void finishLoadedObjecthkbClipTrigger(void* object)
 }
 
 // @f4 0x1418e1d00  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:319
+// src: PDB 1.10.155 name cleanupLoadedObjecthkbClipTrigger.
 // src: PC_PDB_2019 0x1418e1d00
 
 struct hkbClipTrigger {
@@ -72,7 +73,7 @@ struct hkbClipTrigger {
     hkRefObj* m_pntr;
 };
 
-void target(hkbClipTrigger* self) {
+void cleanupLoadedObjecthkbClipTrigger(hkbClipTrigger* self) {
     if (self->m_pntr) {
         self->m_pntr->removeReference();
     }

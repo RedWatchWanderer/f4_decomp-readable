@@ -289,7 +289,7 @@ struct NiBinaryStream {
 struct NiStream {
     struct Methods {
         void* unknown[11];
-        void (*saveLink)(NiStream*, const void*);
+        void (*SaveLinkID)(NiStream*, const void*);
     };
 
     const Methods* methods;
@@ -328,7 +328,7 @@ void NiCamera::SaveBinary(NiStream& kStream) {
     kStream.m_pkOstr->Write(m_kPort_m_top);
     kStream.m_pkOstr->Write(m_kPort_m_bottom);
     kStream.m_pkOstr->Write(m_fLODAdjust);
-    kStream.methods->saveLink(&kStream, 0);
+    kStream.methods->SaveLinkID(&kStream, 0);
     uint32_t uiSize = 0;
     kStream.m_pkOstr->Write(uiSize);
     kStream.m_pkOstr->Write(uiSize);

@@ -62,7 +62,7 @@ struct hkRefCounted
 struct hkDataWorldVtable
 {
     void* pad00[8];
-    hkDataObject* (*getRoot)(void* world, hkRefCounted** out);
+    hkDataObject* (*getContents)(void* world, hkRefCounted** out);
 };
 
 struct hkDataWorld
@@ -100,7 +100,7 @@ static inline void hkDataWorldCloner_decRef(hkRefCounted* ref, int delta)
 hkResult hkDataWorldCloner::clone()
 {
     hkRefCounted* sourceRef;
-    hkDataObject* source = m_srcWorld->vtable->getRoot((void*)m_srcWorld, &sourceRef);
+    hkDataObject* source = m_srcWorld->vtable->getContents((void*)m_srcWorld, &sourceRef);
 
     hkRefCounted* copiedRef;
     hkDataWorldCloner_copyObject(this, &copiedRef, source);

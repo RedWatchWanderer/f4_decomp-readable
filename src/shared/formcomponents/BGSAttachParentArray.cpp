@@ -738,6 +738,7 @@ uint32_t BSCRC32_CRC_BGSAttachParentArray_BSIntToType(void** aData, uint32_t aIn
 }   // namespace ns_BSCRC32_CRC_BGSAttachParentArray_BSIntToType
 
 // @f4 0x140047c70  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -754,8 +755,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -2013,13 +2014,13 @@ public:
 
     // Removes the key from the chain of its bucket. The last argument is a one-byte out flag that this callee
     // leaves unset.
-    bool BSTScatterTableKernel_ConditionalRemoveAt_BGSAttachParentArray(Entry* table, uint32_t hash, const uint64_t& key, bool& flag);
+    bool BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(Entry* table, uint32_t hash, const uint64_t& key, bool& flag);
 
     bool Remove(const uint64_t& key)
     {
         uint32_t hash = HashKey(key);
         bool flag;
-        return BSTScatterTableKernel_ConditionalRemoveAt_BGSAttachParentArray(pTable, hash, key, flag);
+        return BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(pTable, hash, key, flag);
     }
 
     unsigned char unknown000[0x20];
@@ -2047,7 +2048,7 @@ namespace ns_BSTScatterTableKernel_Remove_BGSAttachParentArray {
 // Read it with `python3 f4check.py --disasm 0x140049620` (from your own executable),
 // write it below, then check with `python3 f4check.py starter.cpp --pack .`
 
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSAttachParentArray(void* object, void* value, void* extra, void* extra2, void* buffer);
+void BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(void* object, void* value, void* extra, void* extra2, void* buffer);
 
 struct TempBuffer
 {
@@ -2058,7 +2059,7 @@ struct TempBuffer
 void BSTScatterTableKernel_Remove_BGSAttachParentArray(void* object, void* apTable, void* auiHashValue, void* aKey)
 {
     TempBuffer functor;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSAttachParentArray(object, apTable, auiHashValue, aKey, &functor);
+    BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(object, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSAttachParentArray
 
@@ -2086,7 +2087,7 @@ public:
 
     // Removes the key from the chain of its bucket. The last argument is a one-byte out flag that this callee
     // leaves unset.
-    bool BSTScatterTableKernel_ConditionalRemoveAt_BGSAttachParentArray(Entry* table, uint32_t hash, const uint64_t& key, bool& flag);
+    bool BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(Entry* table, uint32_t hash, const uint64_t& key, bool& flag);
     bool BSTScatterTableBase_RemoveImpl_BGSAttachParentArray(const uint64_t& key);
 
     unsigned char unknown000[0x20];
@@ -2097,7 +2098,7 @@ bool BSTScatterTableBase::BSTScatterTableBase_RemoveImpl_BGSAttachParentArray(co
 {
     uint32_t hash = HashKey(aKey);
     bool flag;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSAttachParentArray(pTable, hash, aKey, flag);
+    return BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(pTable, hash, aKey, flag);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSAttachParentArray
 

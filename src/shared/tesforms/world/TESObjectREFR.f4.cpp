@@ -9435,7 +9435,7 @@ public:
 typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> BipedPtr;
 struct ReferenceMethods {
   void *baseMethods[161];
-  const BipedPtr &(*GetBipedForView)(TESObjectREFR *, bool);
+  const BipedPtr &(*GetBiped)(TESObjectREFR *, bool);
   const BipedPtr &(*GetCurrentBiped)(TESObjectREFR *);
   void *actorMethods[88];
   void (*RefreshEquipment)(Actor *);
@@ -9474,10 +9474,10 @@ void TESObjectREFR::AttachAmmo(TESAmmo *apAmmo, BGSEquipIndex aEquipIndex) {
   TESAudio::LockAcousticSpace(true);
   Actor *pactor = cFormType == 65 ? static_cast<Actor *>(this) : 0;
   if (this == TESObjectREFR_pPlayerRefr) {
-    spbiped = methods->GetBipedForView(this, true);
+    spbiped = methods->GetBiped(this, true);
     if (spbiped.pPtr)
       spbiped.pPtr->AttachBipedAmmo(apAmmo);
-    spbiped = methods->GetBipedForView(this, false);
+    spbiped = methods->GetBiped(this, false);
   } else {
     spbiped = methods->GetCurrentBiped(this);
   }

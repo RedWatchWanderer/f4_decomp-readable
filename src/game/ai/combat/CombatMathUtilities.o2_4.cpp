@@ -9961,13 +9961,13 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Half
 
 // @f4 0x1409b17f0  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Sphere {
-float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Sphere(const void* arShape1, SphereShape* arShape2)
 {
     float radius = arShape2->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape1, arShape2->center) <= radius * radius;
+    return CombatMathUtilities_CalculateDistanceSquared(arShape1, arShape2->center) <= radius * radius;
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Sphere
 
@@ -11222,13 +11222,13 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 
 // @f4 0x1409b21b0  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_AABB {
-float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
 bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_AABB(SphereShape* arShape1, const void* arShape2)
 {
     float radius = arShape1->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arShape2, arShape1->center) <= radius * radius;
+    return CombatMathUtilities_CalculateDistanceSquared(arShape2, arShape1->center) <= radius * radius;
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_AABB
 
@@ -11343,13 +11343,13 @@ bool CombatMathUtilities_CheckIntersection_Point_Capsule(PointShape* arPoint, Ca
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Point_Capsule
 
 // @f4 0x1409b2470  game/ai/combat/CombatMathUtilities.h:419
-float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
 bool CombatMathUtilities_CheckIntersection_Sphere_AABB(SphereShape* arSphere, const void* arAABB)
 {
     float radius = arSphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arAABB, arSphere->center) <= radius * radius;
+    return CombatMathUtilities_CalculateDistanceSquared(arAABB, arSphere->center) <= radius * radius;
 }
 
 // @f4 0x1409b24b0  game/ai/combat/CombatMathUtilities.h:421
@@ -11594,8 +11594,8 @@ void BSTSmallArray320ItemA0::RemoveItems(uint32_t index, uint32_t count)
 }
 
 // @f4 0x1409b3350  bscore/BSTArray.inl:1040
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseOrderedInlineRangeOfItemSizeC(uint8_t* fields, uint32_t first, uint32_t count) {
+// src: PDB 1.10.155 name BSTArray::Remove; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
+void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_Remove(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x38);
     uint32_t oldCount = entries->size;
     if (count == oldCount) {

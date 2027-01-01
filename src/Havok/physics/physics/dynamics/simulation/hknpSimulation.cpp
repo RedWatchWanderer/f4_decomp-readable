@@ -8,6 +8,7 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x1418f9610  Havok/physics/physics/dynamics/simulation/hknpSimulation.cpp:89
+// src: PDB 1.10.155 name hknpSimulation::checkConsistencyOfCacheGrids.
 class hknpWorld;
 class hknpCollisionCacheStream;
 
@@ -21,14 +22,14 @@ public:
 // src: PC_PDB_2019 (hknpSimulation), 8 bytes
 class hknpSimulation {
 public:
-    static void checkConsistencyOfCacheStream(hknpWorld* world, int checkFlags,
+    static void checkConsistencyOfCacheGrids(hknpWorld* world, int checkFlags,
                                               hkBlockStream<hknpCollisionCache>& cacheStream,
                                               hknpCollisionCacheStream& childCacheStream,
                                               bool allowUnusedData, hknpGrid<hkBlockStreamBase::Range>* ppuGrid, bool allowUnsusedData);
 };
 
 // src: PC_PDB_2019 0x1418f9610
-void hknpSimulation::checkConsistencyOfCacheStream(hknpWorld* world, int checkFlags,
+void hknpSimulation::checkConsistencyOfCacheGrids(hknpWorld* world, int checkFlags,
                                                    hkBlockStream<hknpCollisionCache>& cacheStream,
                                                    hknpCollisionCacheStream& childCacheStream,
                                                    bool grid, hknpGrid<hkBlockStreamBase::Range>* ppuGrid, bool allowUnsusedData)

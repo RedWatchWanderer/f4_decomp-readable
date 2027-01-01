@@ -9457,7 +9457,7 @@ public:
     virtual void Virtualf0(); virtual void Virtualf1(); virtual void Virtualf2(); virtual void Virtualf3();
     virtual void Virtualf4(); virtual void Virtualf5();
     // src: reasoned name (virtual slot f6; called here to end the dialogue the actor is in)
-    virtual void Virtualf6();
+    virtual void EndDialogue();
 
     // src: PC_PDB_2019 0x140da8e80
     bool IsinDialogue();
@@ -9616,7 +9616,7 @@ void ProcessLists::StopAllActorsInDialog()
         // Q14: the target is compared through the smart pointer's operator!= and the player getter; the built-in
         // comparison or the global read directly reads the player after the target lookup instead of before it.
         if (spactor && spactor->IsinDialogue() && ScopedRefLookup(spactor->GetCurrentTarget()) != GetPlayerRef())
-            spactor->Virtualf6();
+            spactor->EndDialogue();
     }
 }
 }   // namespace ns_ProcessLists_StopAllActorsInDialog
@@ -10322,7 +10322,7 @@ public:
 };
 struct ActorMethods {
   void *before[254];
-  bool (*slot254)(Actor *);
+  bool (*IsInCombat)(Actor *);
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -10393,7 +10393,7 @@ void ProcessLists::ProcessHighActorsForFastTravel() {
             (actor->parentCell || TESObjectREFR_GetWorldSpace(actor)) &&
             actor->pCurrentProcess && !IsBitSet(actor->flags, 5) &&
             !IsBitSet(actor->flags, 11) &&
-            !(*reinterpret_cast<ActorMethods **>(actor))->slot254(actor)) {
+            !(*reinterpret_cast<ActorMethods **>(actor))->IsInCombat(actor)) {
           float flastprocesstime = actor->pCurrentProcess->fHourLastProcessed;
           float fhour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
           float fdelta = fhour - flastprocesstime;

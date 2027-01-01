@@ -305,6 +305,7 @@ void EffectSettingCollection_EnableEffect(const char* name)
 }
 
 // @f4 0x140072810  shared/magic/EffectSettingCollection.cpp:198
+// src: PDB 1.10.155 name EffectSettingCollection::SortByName.
 inline const char *QueryComparableText(const void *owner) {
   const void *component = static_cast<const uint8_t *>(owner) + 0x20;
   typedef const char *(*Query)(const void *);
@@ -313,7 +314,7 @@ inline const char *QueryComparableText(const void *owner) {
 }
 
 // src: reasoned comparison of the text supplied by two embedded interfaces.
-int CompareEmbeddedInterfaceText(const void *first, const void *second) {
+int EffectSettingCollection_SortByName(const void *first, const void *second) {
   const char *right = QueryComparableText(second);
   const char *left = QueryComparableText(first);
   return strcmp(left, right);
@@ -573,29 +574,31 @@ void EffectSettingCollection_CreateDefaultEffects(void)
 }   // namespace ns_EffectSettingCollection_CreateDefaultEffects
 
 // @f4 0x140072ce0  shared/magic/EffectSettingCollection.cpp:32
+// src: PDB 1.10.155 name EffectSettingCollection::GetUsageMonitorEffectSetting.
 class EffectSetting;
 extern EffectSetting* pUsageMonitorEffectSetting;
 
-// src: reasoned name; returns the shared effect-setting reference.
-EffectSetting* GetSharedEffectSetting()
+// description (ours): returns the shared effect-setting reference.
+EffectSetting* EffectSettingCollection_GetUsageMonitorEffectSetting()
 {
     return pUsageMonitorEffectSetting;
 }
 
 // @f4 0x140072cf0  shared/magic/EffectSettingCollection.cpp:58
-// src: reasoned name; clears two adjacent eight-byte values.
-void* ClearValuePairStorage(void* storage)
+// src: PDB 1.10.155 name EffectSettingCollection::EffectSettingCollection; description (ours): clears two adjacent eight-byte values.
+void* EffectSettingCollection_ctor(void* storage)
 {
     return memset(storage, 0, 2 * sizeof(uint64_t));
 }
 
 // @f4 0x140072d10  shared/magic/EffectSettingCollection.cpp:64
+// src: PDB 1.10.155 name EffectSettingCollection::~EffectSettingCollection.
 struct EffectCollection;
 extern void EffectSettingCollection_ClearData(EffectCollection* collection);
 extern void BSSimpleList_EffectSetting_dtor(EffectCollection* collection);
 
-// src: reasoned name; performs both stages of collection cleanup.
-void CleanupEffectCollection(EffectCollection* collection)
+// description (ours): performs both stages of collection cleanup.
+void EffectSettingCollection_dtor(EffectCollection* collection)
 {
     EffectSettingCollection_ClearData(collection);
     BSSimpleList_EffectSetting_dtor(collection);

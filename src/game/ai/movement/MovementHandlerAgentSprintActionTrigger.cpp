@@ -509,7 +509,7 @@ bool MovementHandlerAgentSprintActionTrigger_CanSprint(Self* self)
 // @f4 0x140f39e00  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:251
 struct VTable {
     uint64_t unk_field_1[4];
-    void (*func20)(void* self, uint32_t value);
+    void (*DoWrite)(void* self, uint32_t value);
     uint64_t unk_field_2[5];
     void (*func50)(void* self, uint8_t value);
 };
@@ -524,7 +524,7 @@ struct Obj {
 extern "C" void MovementHandlerAgentSprintActionTrigger_SaveGame(Obj* self, void* arStream)
 {
     VTable* vtbl = *reinterpret_cast<VTable**>(arStream);
-    vtbl->func20(arStream, self->eState);
+    vtbl->DoWrite(arStream, self->eState);
     VTable* vtbl2 = *reinterpret_cast<VTable**>(arStream);
     vtbl2->func50(arStream, self->bWantSprinting);
     VTable* vtbl3 = *reinterpret_cast<VTable**>(arStream);
@@ -545,7 +545,7 @@ public:
     virtual void v07();
     virtual void v08();
     virtual void v09();
-    virtual void ReadBool(bool* value);
+    virtual void DoRead(bool* value);
     virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18();
     virtual uint32_t GetVersion();
@@ -567,12 +567,12 @@ void MovementHandlerAgentSprintActionTrigger_LoadGame(SprintActionTriggerLoadVie
         uint32_t value;
         arStream->ReadUInt32(&value);
         agent->eState = value;
-        arStream->ReadBool(&agent->bWantSprinting);
+        arStream->DoRead(&agent->bWantSprinting);
         if (arStream->GetVersion() < 0x24) {
-            arStream->ReadBool(reinterpret_cast<bool*>(&value));   // the old flag, read into the spent value and dropped
+            arStream->DoRead(reinterpret_cast<bool*>(&value));   // the old flag, read into the spent value and dropped
         }
     }
-    arStream->ReadBool(&agent->bCrippled);
+    arStream->DoRead(&agent->bCrippled);
 }
 
 // @f4 0x140f39ec0  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:319

@@ -956,9 +956,9 @@ bool BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_GetAllowPreferredSpeed
 
 // @f4 0x140705db0  shared/ai/BGSProcedureTree.cpp:339
 struct VTable {
-    void (*fn00)(void*, void*);
-    void (*fn08)(void*, void*);
-    void (*fn10)(void*, void*);
+    void (*VisitTreeNode)(void*, void*);
+    void (*EndVisitTreeNode)(void*, void*);
+    void (*VisitProcedure)(void*, void*);
 };
 
 struct Obj {
@@ -968,14 +968,14 @@ struct Obj {
 extern "C" void BGSProcedureTreeProcedure_ReceiveVisitor(Obj* self, Obj* arVisitor)
 {
     VTable* vt = arVisitor->vtable;
-    vt->fn00(arVisitor, self);
+    vt->VisitTreeNode(arVisitor, self);
     void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10);
     if (p != nullptr) {
         VTable* vt2 = arVisitor->vtable;
-        vt2->fn10(arVisitor, p);
+        vt2->VisitProcedure(arVisitor, p);
     }
     VTable* vt3 = arVisitor->vtable;
-    vt3->fn08(arVisitor, self);
+    vt3->EndVisitTreeNode(arVisitor, self);
 }
 
 // @f4 0x140705e00  shared/ai/BGSProcedureTree.cpp:288
@@ -1704,8 +1704,8 @@ struct BehaviorNode
 
 struct BehaviorVisitorDispatch
 {
-    void (*enterGroup)(BehaviorVisitor* visitor, BehaviorGroup* group);
-    void (*leaveGroup)(BehaviorVisitor* visitor, BehaviorGroup* group);
+    void (*VisitTreeNode)(BehaviorVisitor* visitor, BehaviorGroup* group);
+    void (*EndVisitTreeNode)(BehaviorVisitor* visitor, BehaviorGroup* group);
     void (*visitNode)(BehaviorVisitor* visitor, BehaviorNode* node);
     bool (*shouldStop)(BehaviorVisitor* visitor);
 };
@@ -1727,7 +1727,7 @@ struct BehaviorGroup : BehaviorNode
 
 void BehaviorGroup::BGSProcedureTreeBranch_ReceiveVisitor(BehaviorVisitor* visitor)
 {
-    visitor->dispatch->enterGroup(visitor, this);
+    visitor->dispatch->VisitTreeNode(visitor, this);
     const uint32_t ichildrenCount = ChildrenA_iSize;
     for (uint32_t i = 0; i < ichildrenCount; ++i)
     {
@@ -1737,7 +1737,7 @@ void BehaviorGroup::BGSProcedureTreeBranch_ReceiveVisitor(BehaviorVisitor* visit
         BehaviorNode* child = ChildrenA_pBuffer[i];
         child->dispatch->visit(child, visitor);
     }
-    visitor->dispatch->leaveGroup(visitor, this);
+    visitor->dispatch->EndVisitTreeNode(visitor, this);
 }
 
 // @f4 0x140706600  shared/ai/BGSProcedureTree.cpp:635
@@ -3324,7 +3324,7 @@ namespace ns_BGSProcedureTreeSimultaneousExecState_InitLoadGame {
 // The virtual interface of a running procedure.  src: reasoned name
 struct ProcedureTreeExecStateVtable {
     void* unused00[8];                          // +0x00..+0x3f
-    void (*run)(void* self, void* argument);    // +0x40 (slot 8)
+    void (*InitLoadGame)(void* self, void* argument);    // +0x40 (slot 8)
 };
 
 // A running child procedure.  src: reasoned name
@@ -3369,7 +3369,7 @@ void RunChildren(BGSProcedureTreeSimultaneousExecState* self, void* apLoadGameBu
 
     for (ChildInfo* child = first; child != last; ++child) {
         if (child->pExecState != NULL)
-            child->pExecState->vtable->run(child->pExecState, apLoadGameBuffer);
+            child->pExecState->vtable->InitLoadGame(child->pExecState, apLoadGameBuffer);
     }
 }
 }   // namespace ns_BGSProcedureTreeSimultaneousExecState_InitLoadGame

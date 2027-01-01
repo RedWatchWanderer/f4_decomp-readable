@@ -135,7 +135,7 @@ struct Actor;
 
 struct RadiusOwnerObjectVtbl {
     void* earlierSlots[0x91];
-    ScaledRadiusSource* (*GetRadiusSource)(Actor* object);
+    ScaledRadiusSource* (*GetVisualsRace)(Actor* object);
 };
 
 struct Actor {
@@ -158,8 +158,8 @@ void ActorMover_SetLookAtTarget_NiPoint3_2(ActorMover* query, void* target, floa
 void ActorMover::SetLookAtTarget(void* arPoint, float afTolerance, float afNormalizedRotationSpeed, float afNormalizedRotationAcceleration)
 {
     if (afTolerance == 1.17549435e-38f) {
-        if (pActor->vtbl->GetRadiusSource(pActor)) {
-            afTolerance = DEG_TO_RAD_ActorMover * pActor->vtbl->GetRadiusSource(pActor)->baseRadius;
+        if (pActor->vtbl->GetVisualsRace(pActor)) {
+            afTolerance = DEG_TO_RAD_ActorMover * pActor->vtbl->GetVisualsRace(pActor)->baseRadius;
         } else {
             afTolerance = fDefaultAngleTolerance_uValue_str;
         }

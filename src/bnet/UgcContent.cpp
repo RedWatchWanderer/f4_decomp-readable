@@ -953,14 +953,14 @@ void bnet_UgcContent_SetFileSize(Obj* self, void* v) { self->m_value = v; }
 
 // @f4 0x1426b0c20
 // Holder whose 32-bit value lives at byte offset 0x2314.  // src: reasoned
-struct ValueHolder
+struct UgcContent
 {
     char m_padding[0x2314];
     int m_value;
 };
 
 // Stores the supplied value into the holder.
-void bnet_UgcContent_SetFollowerCount(ValueHolder* holder, int value)
+void bnet_UgcContent_SetFollowerCount(UgcContent* holder, int value)
 {
     holder->m_value = value;
 }

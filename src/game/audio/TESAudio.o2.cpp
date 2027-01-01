@@ -82,8 +82,8 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_Release_TESAudio(SpeechEntry* a
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_TESAudio
 
 // @f4 0x140c9e140  bscore/BSTArray.inl:1040
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseOrderedInlineRangeOfItemSize8(uint8_t* fields, uint32_t first, uint32_t count) {
+// src: PDB 1.10.155 name BSTArray::Remove; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
+void BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_Remove(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
     uint32_t oldCount = entries->size;
     if (count == oldCount) {
@@ -807,13 +807,13 @@ void* BSTScatterTableBase_RemoveImpl_CategoryDuckingType(BSTScatterTableBase* ma
 
 // @f4 0x140c9ea30  bscore/bsstring.h:813
 // BSStringT_char_128_FixedLengthMemoryManagementPol_SPrintF: variadic wrapper that forwards its arguments as a va_list.
-void BSStringT_char_128_FixedLengthMemoryManagementPol_VSPrintF(void* target, const char* format, va_list args);
+void VSPrintF(void* target, const char* format, va_list args);
 
 void BSStringT_char_128_FixedLengthMemoryManagementPol_SPrintF(void* target, const char* apFormat, ...)
 {
     va_list args;
     va_start(args, apFormat);
-    BSStringT_char_128_FixedLengthMemoryManagementPol_VSPrintF(target, apFormat, args);
+    VSPrintF(target, apFormat, args);
 }
 
 // @f4 0x140c9ea80  bscore/bsstring.h:717
@@ -1958,6 +1958,7 @@ void UpdateHeartbeatSound(float afHealthRatio, BSSoundHandle& arHandle)
 } // namespace
 
 // @f4 0x140ca0490  bscore/bsstring.h:779
+// src: PDB 1.10.155 name BSStringT::VSPrintF.
 struct BSString {
     uint8_t pMemberString[0x80];
     char* pString;
@@ -1965,11 +1966,10 @@ struct BSString {
     uint16_t sMaxLen;
 
     // Formats into a stack buffer, truncating oversized format strings, and assigns into inline or heap storage.
-    // src: reasoned name
-    int Format(char* fmt, va_list args);
+    int VSPrintF(char* fmt, va_list args);
 };
 
-int BSString::Format(char* fmt, va_list args) {
+int BSString::VSPrintF(char* fmt, va_list args) {
     char buf[0x1000];
     if (strlen(fmt) > 0x1000) {
         fmt[0xfff] = '\0';
@@ -4222,7 +4222,7 @@ struct IniSettingCollection;
 struct IniSettingCollectionDispatch
 {
     void (*otherMethods[2])();
-    void (*remove)(IniSettingCollection* collection, IniSetting* setting);
+    void (*Remove)(IniSettingCollection* collection, IniSetting* setting);
 };
 
 struct IniSettingCollection
@@ -4242,7 +4242,7 @@ void atexit_uAudioThreadSleepTimeMenuMode()
     uAudioThreadSleepTimeMenuMode.dispatch = SettingT_INISettingCollection_vftable;
     SettingT_INISettingCollection_InitCollection();
     IniSettingCollection* collection = SettingT_INISettingCollection_pCollection;
-    collection->dispatch->remove(collection, &uAudioThreadSleepTimeMenuMode);
+    collection->dispatch->Remove(collection, &uAudioThreadSleepTimeMenuMode);
     Setting_dtor(&uAudioThreadSleepTimeMenuMode);
 }
 }   // namespace ns_atexit_uAudioThreadSleepTimeMenuMode

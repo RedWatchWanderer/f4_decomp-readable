@@ -253,7 +253,7 @@ class hkbTransitionEffect : public hkbGenerator
 {
 public:
     virtual bool isDone() = 0;
-    virtual float getBlendInDuration() const = 0;
+    virtual float getFromGeneratorBlendOutTime() const = 0;
 };
 
 class hkbStateMachine
@@ -267,7 +267,7 @@ bool hkbStateMachine::isTransitionInAbutmentRange(const hkbGeneratorSyncInfo& my
 {
     if (mySyncInfo.m_duration != 0.0f)
     {
-        const float blendInDuration = transitionEffect ? transitionEffect->getBlendInDuration() : 0.0f;
+        const float blendInDuration = transitionEffect ? transitionEffect->getFromGeneratorBlendOutTime() : 0.0f;
         return mySyncInfo.m_duration - blendInDuration <= mySyncInfo.m_localTime;
     }
     return true;

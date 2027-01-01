@@ -245,6 +245,7 @@ hkResult hkXmlParser::expandNode(StartElement *start, Tree &tree,
 }   // namespace ns_hkXmlParser_expandNode
 
 // @f4 0x141944d80  Havok/common/serialize/util/xml/hkXmlParser.cpp:198
+// src: PDB 1.10.155 name extractAttributes.
 const char* eatWhite(const char* s);
 
 struct AttrPair {
@@ -256,7 +257,7 @@ static inline bool isWhite(char c) {
     return (c == ' ') || (c == '\t') || (c == '\n') || (c == '\r');
 }
 
-hkResult parseAttributes(const char* s, hkArray<AttrPair>& attrs) {
+hkResult extractAttributes(const char* s, hkArray<AttrPair>& attrs) {
     for (s = eatWhite(s); *s != '\0'; s = eatWhite(s + 1)) {
         AttrPair attr;
         const char* nameStart = s;

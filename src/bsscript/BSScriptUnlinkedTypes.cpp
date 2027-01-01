@@ -6826,6 +6826,7 @@ unsigned int BSTScatterTableKernel_HashToIndex_BSTScatterTableDefaultKVStorage_B
 }
 
 // @f4 0x142793660  bscore/BSTScatterTable.h:701
+// src: PDB 1.10.155 name BSTScatterTableKernel::InitializeTable.
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
 struct ScatterTableSlot16
 {
@@ -6839,8 +6840,8 @@ struct ScatterTableHeader
     unsigned int uiSize;
 };
 
-// src: reasoned name (marks every slot of a scatter table's entry block free)
-void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTable)
+// description (ours): (marks every slot of a scatter table's entry block free)
+void BSTScatterTableKernel_unsigned_int_InitializeTable(ScatterTableHeader* table, ScatterTableSlot16* apTable)
 {
     if (apTable)
     {

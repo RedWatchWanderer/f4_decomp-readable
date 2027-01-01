@@ -613,8 +613,8 @@ void TESActorBaseData::InitComponent(TESForm *owner) {
 }   // namespace ns_TESActorBaseData_InitComponent
 
 // @f4 0x1401487f0  shared/formcomponents/TESActorBaseData.cpp:236
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t ShiftRightWordAt16ByF(const layout::TESActorBaseData* fields) {
+// src: PDB 1.10.155 name TESActorBaseData::QCopiedTemplate; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t TESActorBaseData_QCopiedTemplate(const layout::TESActorBaseData* fields) {
     return static_cast<uint32_t>(fields->actorData.sTemplateUseFlags) >> 0xf;
 }
 
@@ -1448,9 +1448,9 @@ unsigned short TESActorBaseData::GetLevel() const
 }   // namespace ns_TESActorBaseData_GetLevel
 
 // @f4 0x140149870  shared/formcomponents/TESActorBaseData.cpp:1186
-// src: reasoned — updates a component word and marks its containing form
+// src: PDB 1.10.155 name TESActorBaseData::SetLevel; description (ours): — updates a component word and marks its containing form
 // changed.
-void SetFormComponentWord7(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetLevel(layout::TESActorBaseData* component, uint16_t value) {
   layout::TESActorBaseData* data = component;
   data->actorData.sLevel = value;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
@@ -1462,9 +1462,9 @@ void SetFormComponentWord7(layout::TESActorBaseData* component, uint16_t value) 
 }
 
 // @f4 0x140149890  shared/formcomponents/TESActorBaseData.cpp:1123
-// src: reasoned — updates a component word and marks its containing form
+// src: PDB 1.10.155 name TESActorBaseData::SetCalcLevelMin; description (ours): — updates a component word and marks its containing form
 // changed.
-void SetFormComponentWord8(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetCalcLevelMin(layout::TESActorBaseData* component, uint16_t value) {
   layout::TESActorBaseData* data = component;
   data->actorData.usCalcLevelMin = value;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
@@ -1476,9 +1476,9 @@ void SetFormComponentWord8(layout::TESActorBaseData* component, uint16_t value) 
 }
 
 // @f4 0x1401498b0  shared/formcomponents/TESActorBaseData.cpp:1132
-// src: reasoned — updates a component word and marks its containing form
+// src: PDB 1.10.155 name TESActorBaseData::SetCalcLevelMax; description (ours): — updates a component word and marks its containing form
 // changed.
-void SetFormComponentWord9(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetCalcLevelMax(layout::TESActorBaseData* component, uint16_t value) {
   layout::TESActorBaseData* data = component;
   data->actorData.usCalcLevelMax = value;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
@@ -1490,9 +1490,9 @@ void SetFormComponentWord9(layout::TESActorBaseData* component, uint16_t value) 
 }
 
 // @f4 0x1401498d0  shared/formcomponents/TESActorBaseData.cpp:1141
-// src: reasoned — updates a component word and marks its containing form
+// src: PDB 1.10.155 name TESActorBaseData::SetBaseDisposition; description (ours): — updates a component word and marks its containing form
 // changed.
-void SetFormComponentWord10(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetBaseDisposition(layout::TESActorBaseData* component, uint16_t value) {
   layout::TESActorBaseData* data = component;
   data->actorData.usBaseDisposition = value;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
@@ -1504,9 +1504,9 @@ void SetFormComponentWord10(layout::TESActorBaseData* component, uint16_t value)
 }
 
 // @f4 0x1401498f0  shared/formcomponents/TESActorBaseData.cpp:1197
-// src: reasoned — updates a component word and marks its containing form
+// src: PDB 1.10.155 name TESActorBaseData::SetXPValueOffset; description (ours): — updates a component word and marks its containing form
 // changed.
-void SetFormComponentWord6(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetXPValueOffset(layout::TESActorBaseData* component, uint16_t value) {
   layout::TESActorBaseData* data = component;
   data->actorData.sXPValueOffset = value;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
@@ -4467,8 +4467,8 @@ void __thiscall NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool::NiTMa
 }   // namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll
 
 // @f4 0x14014c400  bscore/BSTArray.inl:1146
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseInlineRangeByMovingTailOfItemSize8(uint8_t* fields, uint32_t first, uint32_t count) {
+// src: PDB 1.10.155 name BSTArray::RemoveFast; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
+void BSTArray_TESFaction_ptr_BSTSmallArrayHeapAllocator_RemoveFast(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x408);
     uint32_t oldCount = entries->size;
     uint32_t remaining = oldCount - first - count;
@@ -4547,6 +4547,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESLevCharacter_TESForm
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2
 
 // @f4 0x14014c800  gamebryo/corelibs/nimain/nitmapbase.inl:189
+// src: PDB 1.10.155 name NiTMapBase::SetValue.
 // src: RTTI vtable NiTMapBase_VDFALL_VNiTMapItem_PEAVTESForm slot 3
 
 struct NiTMapItemStore
@@ -4556,7 +4557,7 @@ struct NiTMapItemStore
     uint8_t m_val;
 };
 
-void NiTMapBase_VDFALL_VNiTMapItem_PEAVTESForm_vf3(void* self, NiTMapItemStore* pkItem, void* key, bool val)
+void NiTMapBase_DFALL_NiTMapItem_TESForm_ptr_TESForm_ptr_SetValue(void* self, NiTMapItemStore* pkItem, void* key, bool val)
 {
     pkItem->m_key = key;
     pkItem->m_val = val;

@@ -6464,7 +6464,7 @@ extern "C" void BSSimpleList_ObjectstoAcquire_Remove(BSSimpleList<ObjectstoAcqui
 extern "C" void BSSimpleList_TESObjectREFR_RemoveAll(BSSimpleList<TESObjectREFR*>*,
                              void (*)(BSSimpleList<TESObjectREFR*>*, void*), void*); // BSSimpleList::RemoveAll
 Owner* ReleaseOwner(Owner*, unsigned int);
-void SetByteBitAtDEMask20(unsigned char*, bool);
+void AIProcess_SetPackageDoneOnce(unsigned char*, bool);
 
 class AIProcess {
 public:
@@ -6708,7 +6708,7 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor)
         case kDone: {
             if (!IsPackageDoneOnce() && !pPack->GetIsCreated() && pPack->IsInterruptPackage()) {
                 PackageDone(apActor, pPack);
-                SetByteBitAtDEMask20(reinterpret_cast<unsigned char*>(this), true);
+                AIProcess_SetPackageDoneOnce(reinterpret_cast<unsigned char*>(this), true);
             }
             if (pPack->ePROCEDURE_TYPE == kUseWeaponProcedureType) {
                 const PackageSchedule* psched = pPack->GetSchedule();
@@ -7016,7 +7016,7 @@ typedef BSSimpleList<TESObjectREFR*> ReferenceList;
 extern "C" void BSSimpleList_ObjectstoAcquire_Remove(AcquireList*, ObjectstoAcquire* const&, void (*)(AcquireList*, void*), void*);
 extern "C" void BSSimpleList_TESObjectREFR_RemoveAll(ReferenceList*, void (*)(ReferenceList*, void*), void*);
 Owner* ReleaseOwner(Owner*, unsigned int);
-bool HasOptionalByteAt10Offset577(const uint8_t* const*);
+bool AIProcess_ContinuingPackageforPC(const uint8_t* const*);
 
 class AIProcess {
 public:
@@ -7276,7 +7276,7 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor, float afTimeDelta)
                         apActor->SetRunOnceExtraPackage(package, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
                     if (!package->packSched_PSData_iDuration) {
                         ClearTarget();
-                        if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this) && !HasOptionalByteAt10Offset577(reinterpret_cast<const uint8_t* const*>(this))) {
+                        if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this) && !AIProcess_ContinuingPackageforPC(reinterpret_cast<const uint8_t* const*>(this))) {
                             ClearRunOncePackage(*apActor);
                         } else if (CurrentPackage_pPackage->GetIsCreated()) {
                             if (CurrentPackage_pPackage->IsInterruptPackage())

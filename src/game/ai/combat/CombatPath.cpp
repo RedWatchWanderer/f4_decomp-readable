@@ -1732,8 +1732,8 @@ public:
     virtual void GetObjectType();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual void SetCombatPath(CombatPath* apCombatPath);
-    virtual void OnStateChanged(CombatPath* apCombatPath);
+    virtual void Init(CombatPath* apCombatPath);
+    virtual void Start(CombatPath* apCombatPath);
 
     NiPointer<CombatPathController> spNextController;
 };
@@ -1767,9 +1767,9 @@ void CombatPath::AddPathController(CombatPathController* apPathController) {
                 pController = pController->spNextController;
             pController->spNextController = apPathController;
         }
-        apPathController->SetCombatPath(this);
+        apPathController->Init(this);
         if (eState >= STATE_1 && eState <= STATE_4)
-            apPathController->OnStateChanged(this);
+            apPathController->Start(this);
     }
 }
 }   // namespace ns_CombatPath_AddPathController
@@ -2140,7 +2140,7 @@ extern "C" float CombatPath_CalculateSpeed(void* aSelf, int aValue);
 struct OwnerVtbl
 {
     char pad000[0x68];
-    void (*m_pfn68)(void* aSelf, float aValue);  // 0x68
+    void (*SetSpeed)(void* aSelf, float aValue);  // 0x68
 };
 
 // The owner object.  src: reasoned name
@@ -2157,7 +2157,7 @@ struct CombatPath
 void CombatPath::ResetSpeed()
 {
     float fspeed = CombatPath_CalculateSpeed(this, eSpeed);
-    m_pVtbl->m_pfn68(this, fspeed);
+    m_pVtbl->SetSpeed(this, fspeed);
 }
 }   // namespace ns_CombatPath_ResetSpeed
 
@@ -2355,7 +2355,7 @@ struct CombatController;
 struct CombatControllerOperations
 {
     void (*reserved[17])();
-    CombatSettings* (*getSettings)(CombatController*);
+    CombatSettings* (*GetRequest)(CombatController*);
 };
 
 struct CombatSettings
@@ -2373,7 +2373,7 @@ struct CombatController
 
 void CombatController::CombatPath_SetSearchDistance(float afDistance)
 {
-    operations->getSettings(this)->responseTime = afDistance;
+    operations->GetRequest(this)->responseTime = afDistance;
 }
 }   // namespace ns_CombatPath_SetSearchDistance
 
@@ -3733,7 +3733,7 @@ struct BSTSmartPointer_CombatPathingRequest
 struct PathingStreamDispatch
 {
     void* priorSlots[12];
-    void (*writeRoot)(PathingStream* stream, BSTSmartPointer_CombatPathingRequest* root);
+    void (*DoWritePathingRequest)(PathingStream* stream, BSTSmartPointer_CombatPathingRequest* root);
 };
 
 struct PathingStream
@@ -3773,7 +3773,7 @@ void CombatPathRequestHover::SaveGame(PathBuffer* apSaveGameBuffer) const
         PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
         BSTSmartPointer_CombatPathingRequest root;
         root.Attach(this->spRequest);
-        stream.dispatchTable->writeRoot(&stream, &root);
+        stream.dispatchTable->DoWritePathingRequest(&stream, &root);
         root.Release();
         PathingStreamSaveGame_dtor(&stream);
     }
@@ -6270,7 +6270,7 @@ struct NiRefObject {
 };
 struct vc2 {
     virtual void s0();
-    virtual __int64 s1();
+    virtual __int64 DeleteThis();
 };
 
 extern unsigned char real_bf800000[];
@@ -6425,7 +6425,7 @@ void CombatAnimatedPath_Update(__int64 self)
         t37 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
         if (t37 == (unsigned int)0) {
             v1144 = (__int64)(*(__int64*)((char*)(v1141)));
-            v1016 = (__int64)((vc2*)(v1141))->s1();
+            v1016 = (__int64)((vc2*)(v1141))->DeleteThis();
         }
     }
     L1411df53a:;
@@ -7867,7 +7867,7 @@ SharedPtr& SharedPtr::BSTSmartPointer_operator_assign_CombatPath(const SharedPtr
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -7888,7 +7888,7 @@ RefCell42a* NiPointer_CombatPathController_operator_assign(RefCell42a* self, Ref
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -9228,7 +9228,7 @@ struct PathRootRef
 struct PathingStreamDispatch
 {
     void* priorSlots[12];
-    void (*writeRoot)(PathingStream* stream, PathRootRef* root);
+    void (*DoWritePathingRequest)(PathingStream* stream, PathRootRef* root);
 };
 
 struct PathingStream
@@ -9247,7 +9247,7 @@ void CombatPathRequest_CombatPathingRequestAdapter_SaveGame(const PathRootRef& s
     PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
     PathRootRef root;
     root.Attach(source);
-    stream.dispatchTable->writeRoot(&stream, &root);
+    stream.dispatchTable->DoWritePathingRequest(&stream, &root);
     root.Release();
     PathingStreamSaveGame_dtor(&stream);
 }
@@ -9264,7 +9264,7 @@ struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
+    void (*DoWritePathingRequest)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -9287,7 +9287,7 @@ void CombatPathRequest_CombatPathingRequestMultiGoal_SaveGame(Holder* holder)
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
-    stream.vtable->invoke(&stream, &reference);
+    stream.vtable->DoWritePathingRequest(&stream, &reference);
     CombatPathingRequest* object = reference;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)

@@ -92,7 +92,7 @@ struct Holder {
 // Reports entry 57 as "Weather".  src: STRING "Weather"
 void GameScript_BindTESWeatherTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(57, "Weather");
+    holder->pPtr->RegisterObjectType(57, "Weather");
 }
 
 // @f4 0x14144f9f0  game/script/bindings/BGSTESWeatherBindings.cpp:73
@@ -1407,7 +1407,7 @@ extern "C" void BSScript_Variable_Assign(struct Variable* target, const struct V
 extern "C" void BSScript_Variable_Cleanup(struct Variable* self);
 
 // Looks up the value an entry asked for; null when there is none.
-extern "C" void* BSScript_TypeTraits_TESWeather_ExtractFromVariable(void* owner, void* entry);
+extern "C" void* BSScript_TypeTraits_TESWeather_ptr_ExtractFromVariable(void* owner, void* entry);
 
 // A 16-byte script value: a tag word and an 8-byte payload holding an object, an array,
 // a number or a string.  src: reasoned name (script value)
@@ -1457,7 +1457,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESWeather_bool(void* arSelf,
                    Variable* arRetValue)
 {
     bool visited = true;
-    void* self = BSScript_TypeTraits_TESWeather_ExtractFromVariable(arSelf, apVM);
+    void* self = BSScript_TypeTraits_TESWeather_ptr_ExtractFromVariable(arSelf, apVM);
     if (self != 0)
         apStub(apVM, auiStackID, self, p1);
     else
@@ -1549,13 +1549,13 @@ static inline const Variable& EmptyVariable()
 
 typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, bool extra, bool secondExtra);
 
-Item* BSScript_TypeTraits_TESWeather_ExtractFromVariable(ItemSource* source, void* context);
+Item* BSScript_TypeTraits_TESWeather_ptr_ExtractFromVariable(ItemSource* source, void* context);
 
 bool BSScript_NativeFunction2_StubHandler_CallStub_TESWeather(ItemSource* arSelf, ItemCallback apStub, bool p1, bool p2, void* apVM, uint32_t auiStackID,
                    Variable* arRetValue)
 {
     bool found = true;
-    Item* self = BSScript_TypeTraits_TESWeather_ExtractFromVariable(arSelf, apVM);
+    Item* self = BSScript_TypeTraits_TESWeather_ptr_ExtractFromVariable(arSelf, apVM);
     if (self)
         apStub(apVM, auiStackID, self, p1, p2);
     else
@@ -1578,6 +1578,7 @@ void* BSScript_TypeTraits_TESWeather_CreateVarFromValue(void* apThis)
 }   // namespace ns_BSScript_TypeTraits_TESWeather_CreateVarFromValue
 
 // @f4 0x141451150  bsscript/bsscripttypetraitsobject.inl:318
+// src: PDB 1.10.155 name BSScript::TypeTraits::ExtractFromVariable.
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -1587,14 +1588,14 @@ static inline bool IsObjectType(const void* var) {
     return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
-// src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x39)
-void* UnpackScriptForm(const void* var) {
+// description (ours): (unpack Papyrus object variable to form pointer for form type 0x39)
+void* BSScript_TypeTraits_TESWeather_ptr_ExtractFromVariable(const void* var) {
     void* result = 0;
     bool valid = IsObjectType(var);
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(var)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x39u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x39u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -1603,7 +1604,7 @@ void* UnpackScriptForm(const void* var) {
         void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x39u, handle);
             }
         }

@@ -10364,7 +10364,7 @@ void BGSProcedureDoneExecState::CleanUp()
 // @f4 0x1406bd210  shared/ai/BGSProcedureTree.h:236
 struct VirtualObject {
   virtual void Unknown00();
-  virtual void Unknown08();
+  virtual void CleanUp();
 };
 
 struct Holder {
@@ -10375,7 +10375,7 @@ struct Holder {
 void BGSProcedureTreeOneChildExecState_CleanUp(Holder *holder) {
   VirtualObject *object = holder->object;
   if (object) {
-    object->Unknown08();
+    object->CleanUp();
   }
 }
 

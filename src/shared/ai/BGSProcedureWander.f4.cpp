@@ -205,7 +205,7 @@ class IAIWorldLocation {
 // The sitting branch calls the primary virtual slot at 0x7c8.
 struct ActorDispatch {
     void (*other[249])();
-    void (*onSitting)(Actor *);
+    void (*InitiateGetUpPackage)(Actor *);
 };
 extern bool Actor_IsInSittingSleepingState(Actor *self, bool abIncludeMount);
 // The request argument points to the converted smart pointer in the caller.
@@ -308,7 +308,7 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
         }
     }
     if (bSitting) {
-        (*reinterpret_cast<const ActorDispatch *const *>(ractor))->onSitting(ractor);
+        (*reinterpret_cast<const ActorDispatch *const *>(ractor))->InitiateGetUpPackage(ractor);
         return;
     }
     if (!bPathing) {

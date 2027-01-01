@@ -646,7 +646,7 @@ void hkaDefaultAnimationControl_operator_delete(GameObject* object, uint64_t ind
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418e05c0  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.h:221
@@ -661,7 +661,7 @@ void hkaDefaultAnimationControlMapperData_operator_delete(GameObject* object, ui
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418e0610  Havok/common/base/types/hkrefptr.inl:109

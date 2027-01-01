@@ -493,8 +493,8 @@ void GuardActorPackageData_InitLoadGame(GuardActorPackageDataView* data, GuardPa
 }
 
 // @f4 0x140f56df0  game/ai/custompackages/GuardPackage.cpp:202
-// src: REASONED stores the three arguments in the observed fields.
-void StoreQwordArgumentsAt18And20And28(GuardActorPackageData* fields, uint64_t apWarnOnlyArea, uint64_t apWarnAndAttackArea, uint64_t apAttackImmediatelyArea) {
+// src: PDB 1.10.155 name GuardActorPackageData::SetAreas; description (ours): stores the three arguments in the observed fields.
+void GuardActorPackageData_SetAreas(GuardActorPackageData* fields, uint64_t apWarnOnlyArea, uint64_t apWarnAndAttackArea, uint64_t apAttackImmediatelyArea) {
     fields->pWarnOnlyArea = reinterpret_cast<const IAIWorldLocation*>(apWarnOnlyArea);
     fields->pWarnAndAttackArea = reinterpret_cast<const IAIWorldLocation*>(apWarnAndAttackArea);
     fields->pAttackImmediatelyArea = reinterpret_cast<const IAIWorldLocation*>(apAttackImmediatelyArea);

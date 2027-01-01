@@ -714,10 +714,10 @@ const void* EffectItem::GetBaseEffectNameStorage() const
 }   // namespace ns_EffectItem_GetEffectName
 
 // @f4 0x14006d350  shared/magic/EffectItem.cpp:422
+// src: PDB 1.10.155 name EffectItem::GetScript.
 extern "C" uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t type);
 
-// src: reasoned name
-void* GetLightBaseForm(const layout::EffectItem* reference)
+void* EffectItem_GetScript(const layout::EffectItem* reference)
 {
     layout::EffectSetting* psetting =
         reference->pEffectSetting;
@@ -736,13 +736,14 @@ void* GetLightBaseForm(const layout::EffectItem* reference)
 }
 
 // @f4 0x14006d3b0  shared/magic/EffectItem.cpp:193
+// src: PDB 1.10.155 name EffectItem::GetCost.
 extern "C" {
 float ActorValueOwner_GetClampedActorValue(void* values, void* source);
 float MagicFormulas_AdjustMagicSpellCost(void* values, float amount, int32_t index);
 }
 
-// src: reasoned name; adjusts the amount for a type-2 source and clamps it to zero.
-float GetAdjustedNonnegativeAmount(const layout::EffectItem* context, void* target)
+// description (ours): adjusts the amount for a type-2 source and clamps it to zero.
+float EffectItem_GetCost(const layout::EffectItem* context, void* target)
 {
     const layout::EffectItem* contextBytes = context;
     layout::EffectSetting* owner = contextBytes->pEffectSetting;

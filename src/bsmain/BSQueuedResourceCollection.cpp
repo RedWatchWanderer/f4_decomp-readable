@@ -475,9 +475,9 @@ namespace ns_BSQueuedResourceCollectionBase_RunRequeueOrForce {
 struct BSQueuedResourceCollectionBaseVtbl
 {
     uint8_t pad00[0x90];
-    uint32_t (*fn90)(void* self, uint32_t old, uint32_t arg);
+    uint32_t (*DoOnRequeue)(void* self, uint32_t old, uint32_t arg);
     uint8_t pad98[8];
-    void (*fnA0)(void* self);
+    void (*DoForceLoad)(void* self);
 };
 
 class BSQueuedResourceCollectionBase
@@ -500,13 +500,13 @@ bool BSQueuedResourceCollectionBase::RunRequeueOrForce()
     uint32_t old = ePreviousPriority;
     if ((int)ecurrPriority < (int)old)
     {
-        uint32_t result = vtbl->fn90(this, old, ecurrPriority);
+        uint32_t result = vtbl->DoOnRequeue(this, old, ecurrPriority);
         ePreviousPriority = ecurrPriority;
         uiBusyCount = result;
     }
     else
     {
-        vtbl->fnA0(this);
+        vtbl->DoForceLoad(this);
     }
     return uiBusyCount == 0;
 }

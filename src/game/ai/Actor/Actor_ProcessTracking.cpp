@@ -48,12 +48,12 @@ struct IMovementStateVirtuals {
 };
 struct AnimationGraphVirtuals {
     void* slots00[0x15];
-    bool (*GetGraphVariableImplBool)(const IAnimationGraphManagerHolder*, const BSFixedString&,
+    bool (*GetGraphVariableImpl)(const IAnimationGraphManagerHolder*, const BSFixedString&,
                                      bool&); // slot 0x15 (+0xa8)
 };
 struct MovementControllerVirtuals {
     void* slots00[3];
-    void* (*GetInterfaceByName)(MovementControllerNPC*, const BSFixedString&); // slot 3 (+0x18)
+    void* (*GetInterface)(MovementControllerNPC*, const BSFixedString&); // slot 3 (+0x18)
 };
 struct MovementInterfaceVirtuals {
     void* slots00[1];
@@ -525,7 +525,7 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
                                 MovementControllerNPC* pMovementController = self->spMovementController.pPtr;
                                 void* pqueryState = (*reinterpret_cast<const MovementControllerVirtuals* const*>(
                                                         pMovementController))
-                                                       ->GetInterfaceByName(pMovementController, IMovementQueryState_TypeString);
+                                                       ->GetInterface(pMovementController, IMovementQueryState_TypeString);
                                 if (pqueryState) {
                                     BSPathingFaceTarget* faceTarget =
                                         (*reinterpret_cast<const MovementInterfaceVirtuals* const*>(pqueryState))
@@ -536,7 +536,7 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
                             if (!boutOfRange) {
                                 IAnimationGraphManagerHolder* pHolder = self;
                                 (*reinterpret_cast<const AnimationGraphVirtuals* const*>(pHolder))
-                                    ->GetGraphVariableImplBool(pHolder, FixedStrings_strLookAtOutOfRange, boutOfRange);
+                                    ->GetGraphVariableImpl(pHolder, FixedStrings_strLookAtOutOfRange, boutOfRange);
                             }
                         }
                         if (boutOfRange && Actor_CanRotate(self)) {

@@ -153,7 +153,7 @@ public:
 class BSPathingCell;
 struct PathingCellMethods {
   void *queries[10];
-  bool (*IsAttached)(const BSPathingCell *);
+  bool (*QLoaded)(const BSPathingCell *);
 };
 class BSPathingCell {
 public:
@@ -191,7 +191,7 @@ bool BSPathingLocation::ResolveNavMeshInfo(
       }
       resolved = true;
     } else if (pNavMeshes) {
-      if (spCell && spCell->methods->IsAttached(spCell)) {
+      if (spCell && spCell->methods->QLoaded(spCell)) {
         const unsigned count = pNavMeshes->size;
         unsigned best = ~0u;
         unsigned short bestTriangle = 0xffff;

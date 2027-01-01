@@ -54,7 +54,7 @@ struct Holder {
 // Reports entry 17 as "Race".  src: STRING "Race"
 void GameScript_BindTESRaceTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(17, "Race");
+    holder->pPtr->RegisterObjectType(17, "Race");
 }
 
 // @f4 0x14144d290  bsmain/BSQueuedResourceCollection.h:216

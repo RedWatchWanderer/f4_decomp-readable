@@ -34,6 +34,7 @@
 #include "types/BSTriShape.h"
 #include "types/NiBinaryExtraData.h"
 #include "types/NiPSysEmitter.h"
+#include "shared/NiBinaryStream.h"
 #include "BSTArray.inl"
 
 // @f4 0x141c588d0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:591
@@ -135,23 +136,6 @@ namespace ns_NiPSysMeshEmitter_LoadBinary {
 // data, the mesh link array, the initial velocity and emission types and the
 // emission axis.
 
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
 	char pad000[0x200];
@@ -212,25 +196,6 @@ bool NiPSysMeshEmitter::RegisterStreamables(NiStream& kStream)
 
 // @f4 0x141c58be0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:684
 namespace ns_NiPSysMeshEmitter_SaveBinary {
-class NiBinaryStream {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(const void* buffer, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 
 class NiStream {
 public:
@@ -822,24 +787,6 @@ void TransferStreamWord(NiBinaryStream* os, void* value)
 
 // @f4 0x141c5af40  gamebryo/corelibs/nimain/NiStream.inl:42
 namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType {
-struct NiBinaryStream
-{
-	virtual void F0();
-	virtual void F1();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
-	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
-	__int64 m_uiAbsoluteCurrentPos;
-    __int64 Read(void* apBuffer, unsigned int auiBytes)
-    {
-        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 void NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(char* kStream, void* value)
 {
 	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
@@ -849,24 +796,6 @@ void NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(char* kStream, void*
 
 // @f4 0x141c5af70  gamebryo/corelibs/nimain/NiStream.inl:42
 namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType {
-struct NiBinaryStream
-{
-	virtual void F0();
-	virtual void F1();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
-	virtual __int64 DoWrite(const void* apBuffer, unsigned int auiSize);
-	__int64 m_uiAbsoluteCurrentPos;
-    __int64 Read(void* apBuffer, unsigned int auiBytes)
-    {
-        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 void NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(char* kStream, void* value)
 {
 	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
@@ -885,7 +814,7 @@ struct NiStream
 void NiStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType
@@ -901,7 +830,7 @@ struct NiStream
 void NiStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType
@@ -1164,7 +1093,7 @@ OwnedRef** NiPointer_NiGeometry_operator_assign(OwnedRef** destination, OwnedRef
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

@@ -2898,7 +2898,7 @@ struct CheckTargetArgs
 bool CheckTargetOverride(EffectItem* item, CheckTargetArgs& args);
 }  // namespace ActiveEffectFactory
 
-float GetAdjustedNonnegativeAmount(const void* effect, void* target);
+float EffectItem_GetCost(const void* effect, void* target);
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;  // PlayerCharacter::Singleton
 
@@ -2944,7 +2944,7 @@ bool MagicTarget::AddTargetData::CheckAddEffect(ActiveEffectFactory::CheckTarget
 
     if (this->pResultsCollector)
     {
-        if (GetAdjustedNonnegativeAmount(this->pEffectItem, arArgs.pCaster) > 0.0f)
+        if (EffectItem_GetCost(this->pEffectItem, arArgs.pCaster) > 0.0f)
         {
             if (!bconditionCheck && ptargetREFR != TESObjectREFR_pPlayerRefr)
             {
@@ -6356,7 +6356,7 @@ public:
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t) = 0;
+    virtual uint64_t FinishLoadGame(uint64_t, uint64_t, uint64_t) = 0;
 };
 
 uint32_t MagicTarget_lambda_028c0d67_operator_call(uint64_t self, uint64_t arspEffect, uint64_t arbShouldDelete)
@@ -6368,7 +6368,7 @@ uint32_t MagicTarget_lambda_028c0d67_operator_call(uint64_t self, uint64_t arspE
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
-    reinterpret_cast<DispatchInterface_24*>(value1)->Invoke(value4, arbShouldDelete, self);
+    reinterpret_cast<DispatchInterface_24*>(value1)->FinishLoadGame(value4, arbShouldDelete, self);
     return 1;
 }
 
@@ -7993,7 +7993,7 @@ public:
     virtual void unknown020();
     virtual void unknown028();
     virtual void unknown030();
-    virtual void unknown038(float value, bool flag);
+    virtual void EvaluateActiveStatus(float value, bool flag);
 };
 
 class ElementArray
@@ -8014,7 +8014,7 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_7d23c849()
     {
         Element* item = *element;
         if (item)
-            item->unknown038(0.0f, true);
+            item->EvaluateActiveStatus(0.0f, true);
     }
     return BSContainer::Continue;
 }
@@ -10408,7 +10408,7 @@ struct ActiveEffectList {
 // src: reasoned name (call site)
 struct ScriptQueryVtbl {
     uint8_t pad00[0x38];                                              // 0x00
-    ActiveEffectList* (__fastcall* query)(void* self, void* argument);     // 0x38
+    ActiveEffectList* (__fastcall* GetActiveEffectList)(void* self, void* argument);     // 0x38
 };
 
 struct ScriptQuery {
@@ -10422,7 +10422,7 @@ extern "C" void BSTArray_ForEach_lambda_603a3462(ActiveEffectList* target, void*
 // BSTArray_ForEach_lambda_603a3462)
 void ScriptQuery_Invoke(ScriptQuery* self, void* arFunc)
 {
-    ActiveEffectList* plist = self->vtbl->query(self, arFunc);
+    ActiveEffectList* plist = self->vtbl->GetActiveEffectList(self, arFunc);
     if (plist) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_603a3462(plist, arFunc);
@@ -11257,6 +11257,17 @@ struct KeywordDispelFunctor {
     void* pCurrentKeyword;
 };
 
+struct MagicTarget {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void* GetActiveEffectList();
+};
+
 extern "C" void BGSKeywordForm_ForEachKeyword_KeywordDispelFunctor(BGSKeywordForm* self, KeywordDispelFunctor* arFunc)
 {
     for (uint32_t i = 0; i < self->uiNumKeywords; ++i) {
@@ -11267,7 +11278,7 @@ extern "C" void BGSKeywordForm_ForEachKeyword_KeywordDispelFunctor(BGSKeywordFor
                 arFunc->pCurrentKeyword = item;
                 void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58);
                 void** vtbl = *reinterpret_cast<void***>(q);
-                void* r = reinterpret_cast<void*(*)(void*)>(vtbl[7])(q);
+                void* r = reinterpret_cast<MagicTarget*>(q)->GetActiveEffectList();
                 if (r != nullptr) {
                     ++*(reinterpret_cast<uint8_t*>(r) + 0x18);
                     BSTArray_ForEach_KeywordDispelFunctor(r, arFunc);
@@ -11284,8 +11295,7 @@ extern "C" void BGSKeywordForm_ForEachKeyword_KeywordDispelFunctor(BGSKeywordFor
         if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58) != nullptr) {
             arFunc->pCurrentKeyword = r;
             void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58);
-            void** vtbl2 = *reinterpret_cast<void***>(q);
-            void* r2 = reinterpret_cast<void*(*)(void*)>(vtbl2[7])(q);
+            void* r2 = reinterpret_cast<MagicTarget*>(q)->GetActiveEffectList();
             if (r2 != nullptr) {
                 ++*(reinterpret_cast<uint8_t*>(r2) + 0x18);
                 BSTArray_ForEach_KeywordDispelFunctor(r2, arFunc);

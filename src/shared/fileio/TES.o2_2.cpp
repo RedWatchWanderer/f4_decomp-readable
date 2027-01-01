@@ -395,6 +395,7 @@ int Caps::BSResource_EntryDB_BSMaterialDB_DBTraits_Force(Clip* const& arHandle) 
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Force
 
 // @f4 0x140109c00  bsresource/BSResourceEntryDB.h:754
+// src: PDB 1.10.155 name BSResource::EntryDBBase::ForceLoadEntry.
 extern "C" {
 void BSFixedString_ctor(uint64_t* scope);
 void* BSResource_Streamer_PopMatchingEntry_BSShaderData(void* entries, const void* key, bool* found);
@@ -402,8 +403,7 @@ void BSResource_EntryDBBase_LoadEntryFromQueue_BSMaterialDB(void* owner, const v
 void BSFixedString_dtor(uint64_t* scope);
 }
 
-// src: reasoned name
-void RemoveRegisteredEntry(uint8_t* owner, const void* key)
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(uint8_t* owner, const void* key)
 {
     struct {
         bool found;
@@ -419,10 +419,10 @@ void RemoveRegisteredEntry(uint8_t* owner, const void* key)
 }
 
 // @f4 0x140109d10  shared/tesforms/world/TESObjectCELL.h:1272
+// src: PDB 1.10.155 name TESObjectCELL::GetChildNode.
 extern "C" layout::NiNode* TESObjectCELL_Get3D(void* owner);
 
-// src: reasoned name
-void* GetEntryAtIndex(void* owner, uint32_t aeIndex)
+void* TESObjectCELL_GetChildNode(void* owner, uint32_t aeIndex)
 {
     layout::NiNode* pn = TESObjectCELL_Get3D(owner);
     if (pn && aeIndex < pn->m_kChildren.m_usSize)

@@ -811,7 +811,7 @@ struct BGSObjectInstanceT_TESObjectWEAP
 };
 
 void Actor_GetCurrentWeapon(void* table, BGSObjectInstanceT_TESObjectWEAP* out, uint32_t key) throw();
-int MapCategoryToGroup(int category) throw();
+int ActionPoints_GetAttackAction(int category) throw();
 
 struct VATSCommand
 {
@@ -834,7 +834,7 @@ void VATSCommand::VATS_InitializeCommand(const uint32_t* ahTarget, int aeAction)
         form = lookup.pObject;
     }
     if (aeAction == ActionPoints::ACTION_COUNT)
-        aeAction = MapCategoryToGroup(form ? form->category : WEAPON_TYPE_COUNT);
+        aeAction = ActionPoints_GetAttackAction(form ? form->category : WEAPON_TYPE_COUNT);
     eAction = aeAction;
     hTarget = *ahTarget;
     uint8_t* f = &flags121;
@@ -5186,7 +5186,7 @@ int32_t Find_BSTEventSink_VATSCommand(BSTArray_BSTEventSink_VATSCommand__ptr* ar
 
 // @f4 0x140fea270  bscore/bstarrayalg.h:226
 // Segmented dword array: blocks of 32 dwords, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+// src: PDB 1.10.155 name Find; description (ours): layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct DwordBlock {
     uint32_t items[32];
     DwordBlock* next;
@@ -5226,8 +5226,8 @@ struct SegmentedDwordArray {
     }
 };
 
-// src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedDwordArray_IndexOf(SegmentedDwordArray* array, const uint32_t* value,
+// description (ours): (index of the element equal to *value in read order, -1 when absent)
+int Find_BSPointerHandle_TESObjectREFR_ArrayEqualFunctor_BSPointerHandle_TESObjectREFR(SegmentedDwordArray* array, const uint32_t* value,
     const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     unsigned int iretIndex = 0;

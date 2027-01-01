@@ -2877,7 +2877,7 @@ public:
     virtual void Set3D();
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
-    virtual void* GetHand(bool left);
+    virtual void* Get3D(bool left);
 };
 
 class NiAVObject;
@@ -2896,8 +2896,8 @@ extern PlayerCharacter* pPlayer;
 void ProcessObjects::ProcessObjects_ResetFrame()
 {
     uiWantState = 0;
-    pPlayer3d = pPlayer->GetHand(false);
-    pPlayer3d1stPerson = pPlayer->GetHand(true);
+    pPlayer3d = pPlayer->Get3D(false);
+    pPlayer3d1stPerson = pPlayer->Get3D(true);
 }
 }   // namespace ns_ProcessObjects_ResetFrame
 

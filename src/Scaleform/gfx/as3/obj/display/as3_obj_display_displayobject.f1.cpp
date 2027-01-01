@@ -709,7 +709,7 @@ struct ImageRect
 struct ImageBaseVTable
 {
     char pad00[48];
-    ImageRect* (*GetBounds)(void* image, ImageRect* bounds);
+    ImageRect* (*GetRect)(void* image, ImageRect* bounds);
 };
 
 struct ImageBase
@@ -743,7 +743,7 @@ void Scaleform::GFx::AS3::Instances::fl_display::BitmapData::heightGet(long& res
     if (image != nullptr)
     {
         ImageRect bounds;
-        ImageRect* boundsPtr = image->vtable->GetBounds(image, &bounds);
+        ImageRect* boundsPtr = image->vtable->GetRect(image, &bounds);
         result = boundsPtr->bottom - boundsPtr->top;
     }
     else

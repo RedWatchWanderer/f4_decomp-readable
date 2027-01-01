@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "types/BSTableCurve.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141d094b0  bsmain/BSTableCurve.cpp:113
 namespace ns_BSTableCurve_ctor {
@@ -73,25 +74,6 @@ void BSTableCurve_dtor(BSTableCurve* self)
 
 // @f4 0x141d09600  bsmain/BSTableCurve.cpp:162
 namespace ns_BSTableCurve_LoadBinary {
-class NiBinaryStream
-{
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint64_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint64_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream
 {
 public:
@@ -140,26 +122,6 @@ void BSTableCurve::LoadBinary(NiStream& stream)
 
 // @f4 0x141d096d0  bsmain/BSTableCurve.cpp:173
 namespace ns_BSTableCurve_SaveBinary {
-class NiBinaryStream
-{
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual unsigned __int64 DoWrite(const void* pSrc, unsigned __int64 uiSize) = 0;
-
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-    unsigned __int64 Write(const void* apBuffer, unsigned __int64 auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream
 {
 public:

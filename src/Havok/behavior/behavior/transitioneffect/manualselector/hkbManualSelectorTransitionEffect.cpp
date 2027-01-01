@@ -402,6 +402,7 @@ void hkbManualSelectorTransitionEffect::getChildren(int flags, hkbNode::Children
 }   // namespace ns_hkbManualSelectorTransitionEffect_getChildren
 
 // @f4 0x141eeea70  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:140
+// src: PDB 1.10.155 name hkbManualSelectorTransitionEffect::isValid.
 // src: PC_PDB_2019 0x141eeea70
 
 extern "C" void hkStringPtr_operator_assign_char(void* self, const char* str);
@@ -415,7 +416,7 @@ struct Validator {
     uint8_t m_selectedIndex;
 };
 
-bool Validate(Validator* self, void* dummy, void* out) {
+bool hkbManualSelectorTransitionEffect_isValid(Validator* self, void* dummy, void* out) {
     int n = self->count;
     int64_t i = 0;
     if (n > 0) {
@@ -607,7 +608,7 @@ void hkbManualSelectorTransitionEffect_setParentStateMachine(hkbManualSelectorTr
 namespace ns_hkbManualSelectorTransitionEffect_getFromGeneratorBlendOutTime {
 struct Vtable {
     void* pad0[31];
-    float (*unkf8)(void* self);
+    float (*getFromGeneratorBlendOutTime)(void* self);
 };
 
 class hkbTransitionEffect;
@@ -620,7 +621,7 @@ float hkbManualSelectorTransitionEffect_getFromGeneratorBlendOutTime(hkbManualSe
     void* inner = self->m_currentTransitionEffect;
     if (inner != 0) {
         Vtable* vt = *(Vtable**)inner;
-        return vt->unkf8(inner);
+        return vt->getFromGeneratorBlendOutTime(inner);
     }
     return 0.0f;
 }
@@ -630,7 +631,7 @@ float hkbManualSelectorTransitionEffect_getFromGeneratorBlendOutTime(hkbManualSe
 namespace ns_hkbManualSelectorTransitionEffect_getToGeneratorBlendInTime {
 struct Vtable {
     void* pad0[32];
-    float (*unk100)(void* self);
+    float (*getToGeneratorBlendInTime)(void* self);
 };
 
 class hkbTransitionEffect;
@@ -643,7 +644,7 @@ float hkbManualSelectorTransitionEffect_getToGeneratorBlendInTime(hkbManualSelec
     void* inner = self->m_currentTransitionEffect;
     if (inner != 0) {
         Vtable* vt = *(Vtable**)inner;
-        return vt->unk100(inner);
+        return vt->getToGeneratorBlendInTime(inner);
     }
     return 0.0f;
 }
@@ -775,7 +776,7 @@ void hkbManualSelectorTransitionEffect_operator_delete(GameObject* object, uint6
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141eef060  Havok/common/base/container/array/hkarray.inl:583

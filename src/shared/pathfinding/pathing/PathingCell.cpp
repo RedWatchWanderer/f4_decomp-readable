@@ -218,19 +218,24 @@ struct Cls {
     uint32_t field14;
 };
 
+struct BSPathingNumericIDVisitor {
+    virtual void Unk00();
+    virtual void FixupNumericID(uint32_t*);
+};
+
 extern "C" void PathingCell_FixupNumericID(Cls* self, void* arVisitor)
 {
     uint32_t id = self->Info_WorldSpaceID;
     if (id != 0) {
         void** vtable = *reinterpret_cast<void***>(arVisitor);
         typedef void (*Fn)(void*, uint32_t*);
-        reinterpret_cast<Fn>(vtable[1])(arVisitor, &id);
+        reinterpret_cast<BSPathingNumericIDVisitor*>(arVisitor)->FixupNumericID(&id);
         self->Info_WorldSpaceID = id;
     } else {
         id = self->field14;
         void** vtable = *reinterpret_cast<void***>(arVisitor);
         typedef void (*Fn)(void*, uint32_t*);
-        reinterpret_cast<Fn>(vtable[1])(arVisitor, &id);
+        reinterpret_cast<BSPathingNumericIDVisitor*>(arVisitor)->FixupNumericID(&id);
         self->field14 = id;
     }
 }

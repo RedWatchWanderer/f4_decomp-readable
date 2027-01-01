@@ -19,15 +19,22 @@ struct Target {
     void* m_spBoneWeight;
 };
 
+struct hkbBoneWeightArray {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void collectBindables(void*);
+};
+
 extern "C" void BSBoneSwitchGeneratorBoneData_collectBindables(Target* self, void** obj)
 {
     reinterpret_cast<hkbBindableCollector*>(obj)->collectBindable(reinterpret_cast<hkbBindable*>(self));
 
     void* sub = self->m_spBoneWeight;
     if (sub != nullptr) {
-        void** subVtable = reinterpret_cast<void**>(*reinterpret_cast<void**>(sub));
         typedef void (*Func20)(void*, void*);
-        reinterpret_cast<Func20>(subVtable[4])(sub, obj);
+        reinterpret_cast<hkbBoneWeightArray*>(sub)->collectBindables(obj);
     }
 }
 

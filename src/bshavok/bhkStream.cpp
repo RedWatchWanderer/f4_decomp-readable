@@ -487,7 +487,7 @@ struct Object
 void NiStreamSaveBinary_hkVector4f(Object* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 16);
+    uint64_t value = vo->DoWrite(context, 16);
     vo->total += value;
 }
 

@@ -899,7 +899,7 @@ struct MovementControllerNPC;
 // The exec state's virtual interface.  src: reasoned name
 struct ProcedureExecStateVtable {
     void* slot0;                                                  // +0x00
-    void (*slot1)(MovementControllerNPC*, void*, void*);             // +0x08
+    void (*RegisterInterface)(MovementControllerNPC*, void*, void*);             // +0x08
     void (*slot2)();                                              // +0x10
     void* (*slot3)(MovementControllerNPC*, void*);                   // +0x18
 };
@@ -942,7 +942,7 @@ void StartProcedure(MovementControllerNPC* self)
     void* context =
         BSTSingletonSDMBase_pinstanceS_PlayerControls != NULL ? (void*)(BSTSingletonSDMBase_pinstanceS_PlayerControls + 0x30) : NULL;
 
-    self->vtable->slot1(self, IMovementPlayerControls_TypeString, context);
+    self->vtable->RegisterInterface(self, IMovementPlayerControls_TypeString, context);
 }
 }   // namespace ns_MovementControllerNPC_OnMoveToHigh
 
@@ -3257,8 +3257,8 @@ class MovementControllerStopPart {
 public:
     virtual void Slot00();
     virtual void RegisterInterface();  // slot 1
-    virtual void Slot02();  // slot 2
-    virtual void Slot03();  // slot 3
+    virtual void SetMotionDriven();  // slot 2
+    virtual void SetAnimationDrivenAllowRotation();  // slot 3
 };
 
 // src: RTTI (.?AVMovementControllerNPC@@); fields from this function
@@ -3281,7 +3281,7 @@ void MovementControllerNPC_PostUpdateSmallDelta(MovementControllerNPC* controlle
         controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     case ::MovementControllerNPC::QMTC_MOTION_DRIVEN:
-        controller->part.Slot02();
+        controller->part.SetMotionDriven();
         controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     case ::MovementControllerNPC::QMTC_ANIMATION_DRIVEN:
@@ -3289,7 +3289,7 @@ void MovementControllerNPC_PostUpdateSmallDelta(MovementControllerNPC* controlle
         controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     case ::MovementControllerNPC::QMTC_ANIMATION_DRIVEN_ALLOW_ROTATION:
-        controller->part.Slot03();
+        controller->part.SetAnimationDrivenAllowRotation();
         controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     default:
@@ -6173,7 +6173,7 @@ struct VTable {
     void* pTraits;
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
-    uint8_t (*func18)(void*);
+    uint8_t (*GetArbiterSaveType)(void*);
     void* unk20;
     void* unk28;
     void* unk30;
@@ -6183,7 +6183,7 @@ struct VTable {
     void* unk50;
     void* unk58;
     void* unk60;
-    void (*func68)(void*, void*);
+    void (*SaveGame)(void*, void*);
 };
 
 struct Obj {
@@ -6196,10 +6196,10 @@ struct Holder {
 
 extern "C" uint32_t SaveArbiter_operator_call(Holder* self, Obj* apArbiter)
 {
-    uint8_t result = apArbiter->vtable->func18(apArbiter);
+    uint8_t result = apArbiter->vtable->GetArbiterSaveType(apArbiter);
     Obj* obj = self->rWriteBuffer;
     obj->vtable->func40(obj, result);
-    apArbiter->vtable->func68(apArbiter, self->rWriteBuffer);
+    apArbiter->vtable->SaveGame(apArbiter, self->rWriteBuffer);
     return BSContainer::Continue;
 }
 }   // namespace ns_SaveArbiter_operator_call
@@ -8296,7 +8296,7 @@ public:
 
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool ReadFloat(float& arVal);
     virtual void vfn_10();
     virtual void vfn_18();
@@ -8382,7 +8382,7 @@ namespace ns_OptWarpToMessage_Read {
 class BSPathingStreamRead
 {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void ReadFloat(float& arValue);          // 0x08
     virtual void ReadInt8(int8_t& arValue);          // 0x10
     virtual void ReadInt16(int16_t& arValue);        // 0x18
@@ -9129,7 +9129,7 @@ struct BSPathingStreamWrite
     virtual void unk08(float value);
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(uint32_t value);
+    virtual void DoWrite(uint32_t value);
 };
 
 void BSPathingLocation_Write(Object* entry, BSPathingStreamWrite* writer);
@@ -9137,7 +9137,7 @@ void BSPathingLocation_Write(Object* entry, BSPathingStreamWrite* writer);
 bool BSPathingStream_Trait_Write_OptWarpToMessage_BSScrapArrayAllocator(BSPathingStreamWrite* arStream, BSTArray_OptWarpToMessage_BSScrapArrayAllocator* arVal)
 {
     uint32_t isize = arVal->iSize;
-    arStream->unk20(isize);
+    arStream->DoWrite(isize);
 
     for (uint32_t i = 0; i < isize; i++)
     {
@@ -9146,7 +9146,7 @@ bool BSPathingStream_Trait_Write_OptWarpToMessage_BSScrapArrayAllocator(BSPathin
         arStream->unk08(entry->x);
         arStream->unk08(entry->y);
         arStream->unk08(entry->z);
-        arStream->unk20(entry->w);
+        arStream->DoWrite(entry->w);
     }
 
     return true;
@@ -9234,7 +9234,7 @@ struct SaveEntries
 
 struct BSPathingStreamWrite
 {
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void Begin();
     virtual void End();
     virtual void WriteByte(uint8_t value);

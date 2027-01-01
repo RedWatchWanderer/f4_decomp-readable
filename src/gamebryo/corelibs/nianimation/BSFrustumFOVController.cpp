@@ -16,6 +16,7 @@
 #include "layout/NiPointer_NiInterpolator.h"
 
 // @f4 0x141c4a720  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:70
+// src: PDB 1.10.155 name BSFrustumFOVController::CreateClone.
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -43,7 +44,7 @@ struct Obj {
 
 // Allocates a property under guarded TLS mode and attaches it to the target object.
 // src: RTTI
-void* CreateGuardedProperty(void* self, void* arg) {
+void* BSFrustumFOVController_CreateClone(void* self, void* arg) {
     Tls guard(0x74);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

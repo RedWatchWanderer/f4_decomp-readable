@@ -336,7 +336,7 @@ public:
     virtual void GetEquipType();
     virtual void GetCategory();
     virtual void CreateCaster();
-    virtual MagicItem* GetMagicItem() const;   // slot 22
+    virtual MagicItem* GetMagic() const;   // slot 22
 
     char cData08[0x28 - 0x08];
     BGSEquipSlot* pEquipSlot;   // 0x28
@@ -376,7 +376,7 @@ bool CombatMagicCaster::CheckCost(const CombatController* apCombatController, co
     {
         CombatHandlePtr_Actor spattacker(apCombatController->GetAttackerRef());
         const MagicSystem::CastingSource eSource = Actor_GetMagicCastingSource_BGSEquipSlot(spattacker, apMagicItem->pEquipSlot);
-        const ActorValueInfo* presource = MagicUtilities::GetAssociatedResource(apMagicItem->GetMagicItem(), eSource);
+        const ActorValueInfo* presource = MagicUtilities::GetAssociatedResource(apMagicItem->GetMagic(), eSource);
         if (presource)
         {
             const float fCost = apMagicItem->fCost;

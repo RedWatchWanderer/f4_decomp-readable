@@ -1479,8 +1479,8 @@ bool AutoWater::BGSWaterCollisionManager_AutoWater_IsEnabled() const
 }   // namespace ns_BGSWaterCollisionManager_AutoWater_IsEnabled
 
 // @f4 0x1407d9320  shared/water/BGSWaterCollisionManager.cpp:764
-// src: REASONED compares the selected object field with the supplied field.
-bool CompareDwordAt18WithArgumentField0E(const uint32_t* apObject1, const uint32_t* aHandle) {
+// src: PDB 1.10.155 name BGSWaterCollisionManager::FindByHandle; description (ours): compares the selected object field with the supplied field.
+bool BGSWaterCollisionManager_FindByHandle(const uint32_t* apObject1, const uint32_t* aHandle) {
     return apObject1[6] == aHandle[0];
 }
 
@@ -1641,6 +1641,7 @@ bool BGSWaterCollisionManager_lambda_32451c1f_helper_func_cdecl(void* const& ite
 }
 
 // @f4 0x1407d9830  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 struct ScatterTableEntry
 {
     uint32_t key;
@@ -1656,8 +1657,8 @@ struct ScatterTable
     ScatterTableEntry* sentinel;
 };
 
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint32_t* key)
+// description (ours): (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
+bool BSTScatterTableKernel_hknpBodyId_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint32_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -3032,13 +3033,13 @@ template void BSTArray<ns_BSTArray_MoveItems_BGSWaterCollisionManager::RefInWate
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
+bool BSTScatterTableKernel_hknpBodyId_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
 bool BSTScatterTableKernel_Remove_hknpBodyId(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
 {
     RemovedEntry functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(table, apTable, auiHashValue, aKey, &functor);
+    return BSTScatterTableKernel_hknpBodyId_ConditionalRemoveAt_AlwaysMatchFunctor(table, apTable, auiHashValue, aKey, &functor);
 }
 
 // @f4 0x1407dabd0  shared/water/BGSWaterCollisionManager.cpp:635
@@ -3141,7 +3142,7 @@ struct UnkOwner
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
+bool BSTScatterTableKernel_hknpBodyId_ConditionalRemoveAt_AlwaysMatchFunctor(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
 bool BSTSetBase_RemoveElement_hknpBodyId(UnkOwner* a_this, const uint32_t* arElem)
 {
@@ -3149,7 +3150,7 @@ bool BSTSetBase_RemoveElement_hknpBodyId(UnkOwner* a_this, const uint32_t* arEle
     bool result;
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *arElem, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(map, map->entries, hash, arElem, &result);
+    return BSTScatterTableKernel_hknpBodyId_ConditionalRemoveAt_AlwaysMatchFunctor(map, map->entries, hash, arElem, &result);
 }
 }   // namespace ns_BSTSetBase_RemoveElement_hknpBodyId
 
@@ -3169,14 +3170,14 @@ struct BSTScatterTableBase
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
+void* BSTScatterTableKernel_hknpBodyId_ConditionalRemoveAt_AlwaysMatchFunctor(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
 void* BSTScatterTableBase_RemoveImpl_hknpBodyId(BSTScatterTableBase* map, const uint32_t* aKey)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(map, map->pTable, hash, aKey, &found);
+    return BSTScatterTableKernel_hknpBodyId_ConditionalRemoveAt_AlwaysMatchFunctor(map, map->pTable, hash, aKey, &found);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_hknpBodyId
 

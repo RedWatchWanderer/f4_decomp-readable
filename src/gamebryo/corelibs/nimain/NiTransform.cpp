@@ -163,7 +163,7 @@ extern "C" void NiPoint3_SaveBinary(void* self, void* param);
 
 struct VTable {
     void* entries[6];
-    uint64_t (*func30)(void* self, void* dest, uint32_t size);
+    uint64_t (*DoWrite)(void* self, void* dest, uint32_t size);
 };
 
 struct Object {
@@ -193,7 +193,7 @@ extern "C" void NiTransform_SaveBinary(Target* self, Arg* arg)
     NiMatrix3_SaveBinary(self);
     NiPoint3_SaveBinary(&self->unk30, arg);
     Stream* stream = arg->m_pkOstr;
-    uint64_t written = stream->vtable->func30(stream, &self->m_fScale, 4);
+    uint64_t written = stream->vtable->DoWrite(stream, &self->m_fScale, 4);
     stream->offset += written;
 }
 

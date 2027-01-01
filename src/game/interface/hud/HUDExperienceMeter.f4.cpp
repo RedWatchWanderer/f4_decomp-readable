@@ -469,7 +469,7 @@ struct BSStaticStringT_260
     unsigned short sMaxLen;   // 112
 };
 
-int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* apString, const char* apFormat, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* apString, const char* apFormat, ...);
 
 unsigned short Actor_GetLevel(const Actor* apActor);
 extern Actor* pPlayer;
@@ -498,7 +498,7 @@ void HUDExperienceMeter::UpdateDisplayObject()
         if (xpData.OptionalValue.hasValue)
         {
             BSStaticStringT_260 numberText;
-            BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&numberText, "%04u", xpData.OptionalValue.Value().XPAmount);
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&numberText, "%04u", xpData.OptionalValue.Value().XPAmount);
             NumberText.SetText(numberText.c_str());
 
             float fPercent = xpData.OptionalValue.Value().ProgressPercent;
@@ -527,7 +527,7 @@ void HUDExperienceMeter::UpdateDisplayObject()
             if (xpData.OptionalValue.Value().ShowLevelUp)
             {
                 BSStaticStringT_260 youveReachedLevel;
-                BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&youveReachedLevel, "$$YOU'VE_REACHED_LEVEL %u.", Actor_GetLevel(pPlayer));
+                BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&youveReachedLevel, "$$YOU'VE_REACHED_LEVEL %u.", Actor_GetLevel(pPlayer));
                 SendHUDMessage_ShowHUDMessage(youveReachedLevel.c_str(), 0, true, true);
 
                 Scaleform::GFx::Value gfxLevelUpString(sHUDLevelUp_uValue_str);

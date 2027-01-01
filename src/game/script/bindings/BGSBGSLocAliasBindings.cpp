@@ -151,7 +151,7 @@ struct Holder {
 // Reports entry 162 as "LocationAlias".  src: STRING "LocationAlias"
 void GameScript_BindBGSLocAliasTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(162, "LocationAlias");
+    holder->pPtr->RegisterObjectType(162, "LocationAlias");
 }
 
 // @f4 0x1413a97c0  game/script/bindings/BGSBGSLocAliasBindings.cpp:82
@@ -164,9 +164,9 @@ extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(Na
 struct PapyrusVM;
 struct VMDispatch {
     void (*precedingMethods[27])();
-    void (*bindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
+    void (*BindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
     void (*nextMethod)();
-    void (*setCallableFromTasklets)(PapyrusVM*, const char*, const char*, bool);
+    void (*SetCallableFromTasklets)(PapyrusVM*, const char*, const char*, bool);
 };
 struct PapyrusVM {
     const VMDispatch* methods;
@@ -271,19 +271,19 @@ void GameScript_BindBGSLocAliasToScript(PapyrusVM** apVM) {
     typedef BSScript::NativeFunction0<BGSLocAlias, void> Command;
     const char* object = "LocationAlias";
     MemoryContext registration(NativeRegistration);
-    (*apVM)->methods->bindNativeMethod(*apVM, new Command("Clear", object, GameScript_mem_LocationAlias_Clear, BSScript_NativeFunction0_BGSLocAlias_void_vftable));
-    (*apVM)->methods->setCallableFromTasklets(*apVM, object, "Clear", true);
+    (*apVM)->methods->BindNativeMethod(*apVM, new Command("Clear", object, GameScript_mem_LocationAlias_Clear, BSScript_NativeFunction0_BGSLocAlias_void_vftable));
+    (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "Clear", true);
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction0_BGSLocAlias_BGSLocation_ctor(storage, "GetLocation", object, GameScript_mem_LocationAlias_GetLocation, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
-        (*apVM)->methods->setCallableFromTasklets(*apVM, object, "GetLocation", true);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
+        (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "GetLocation", true);
     }
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_ctor(storage, "ForceLocationTo", object, GameScript_mem_LocationAlias_ForceLocationTo, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
-        (*apVM)->methods->setCallableFromTasklets(*apVM, object, "ForceLocationTo", true);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
+        (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "ForceLocationTo", true);
     }
     registration.restore();
 }
@@ -499,7 +499,7 @@ class IObjectHandlePolicy {
 public:
     virtual ~IObjectHandlePolicy();
     virtual bool HandleIsType(uint32_t typeId, uint64_t handle);
-    virtual bool IsHandleObjectAvailable(uint64_t handle);
+    virtual bool GetHandleType(uint64_t handle, uint32_t& typeId);
     virtual bool Unk03();
     virtual bool Unk04();
     virtual bool Unk05();
@@ -820,7 +820,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0xa2u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0xa2u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -829,7 +829,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0xa2u, handle);
             }
         }

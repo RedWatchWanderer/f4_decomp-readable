@@ -300,6 +300,7 @@ bool PipboyRadioMenu_lambda_73831e6f_helper_func_cdecl(EventSink* aHandle)
 }   // namespace ns_PipboyRadioMenu_lambda_73831e6f_helper_func_cdecl
 
 // @f4 0x140b9bf90  game/interface/PipboyObject.h:126
+// src: PDB 1.10.155 name PipboyObject::GetPrimitiveMember.
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct ScatterEntry { uint64_t Key; void* Value; ScatterEntry* pNext; };
@@ -335,8 +336,8 @@ struct Owner {
     ScatterTable table;
 };
 
-// src: reasoned name (hash-table find returning the mapped value, or 0)
-void* ScatterTableFindValue(Owner* self, const uint64_t& key)
+// description (ours): (hash-table find returning the mapped value, or 0)
+void* PipboyObject_GetPrimitiveMember_float(Owner* self, const uint64_t& key)
 {
     void* value = 0;
     ScatterEntry* e = self->table.find(key);

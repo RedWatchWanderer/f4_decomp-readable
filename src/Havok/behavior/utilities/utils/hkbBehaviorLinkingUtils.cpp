@@ -916,7 +916,7 @@ public:
     virtual void deleteThisReferencedObject();
     virtual void getTypeInfoRegistry();
     virtual void getClassNameRegistry();
-    virtual hkVtableClassRegistry* Get();
+    virtual hkVtableClassRegistry* getVtableClassRegistry();
 };
 
 extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
@@ -947,7 +947,7 @@ void hkbBehaviorLinkingUtils_compileExpressionConditions(void* context, hkArray_
         if (e->m_condition)
         {
             char tmp[8];
-            hkVtableClassRegistry* a = hkSingleton_hkBuiltinTypeRegistry_s_instance->Get();
+            hkVtableClassRegistry* a = hkSingleton_hkBuiltinTypeRegistry_s_instance->getVtableClassRegistry();
             void* b = a->getClassFromVirtualInstance(e->m_condition);
             if (*hkClass_isSuperClass(&hkbExpressionConditionClass, tmp, b))
                 hkbExpressionCondition_compile(e->m_condition, context);
@@ -1063,6 +1063,39 @@ struct Obj {
     uint8_t unk1ae;
 };
 
+struct hkbClipGenerator {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void activate(Arg*);
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void deactivate(Arg*);
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual bool isValid(void*, void*);
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void computePartitionInfo(void*, Arg*);
+};
+
 extern "C" void reactivateClip(Arg* self, Cls* obj)
 {
     if (obj == nullptr) {
@@ -1071,10 +1104,8 @@ extern "C" void reactivateClip(Arg* self, Cls* obj)
     if (*(void**)((uint8_t*)obj + 0xe8) == nullptr) {
         return;
     }
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void(*)(void*, Arg*)>(vtbl[0x0a])(obj, self);
-    void** vtbl2 = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void(*)(void*, Arg*)>(vtbl2[0x07])(obj, self);
+    reinterpret_cast<hkbClipGenerator*>(obj)->deactivate(self);
+    reinterpret_cast<hkbClipGenerator*>(obj)->activate(self);
 
     uint8_t local[8];
     hkStringPtr_ctor(local);
@@ -1086,18 +1117,16 @@ extern "C" void reactivateClip(Arg* self, Cls* obj)
             rax = *reinterpret_cast<void**>((uint8_t*)p + 0x80);
         }
         if (reinterpret_cast<Obj*>(rax)->unk1ae != 0) {
-            void** vtbl3 = *reinterpret_cast<void***>(obj);
             void* p2 = *reinterpret_cast<void**>(self);
-            bool r = reinterpret_cast<bool(*)(void*, void*, void*)>(vtbl3[0x0d])(obj, p2, local);
+            bool r = reinterpret_cast<hkbClipGenerator*>(obj)->isValid(p2, local);
             if (!r) {
                 hkStringPtr_dtor(local);
                 return;
             }
         }
         void* rdx = *reinterpret_cast<void**>((uint8_t*)obj + 0x48);
-        void** vtbl4 = *reinterpret_cast<void***>(obj);
         rdx = (uint8_t*)rdx + 0x28;
-        reinterpret_cast<void(*)(void*, void*, Arg*)>(vtbl4[0x1d])(obj, rdx, self);
+        reinterpret_cast<hkbClipGenerator*>(obj)->computePartitionInfo(rdx, self);
     }
 
     hkStringPtr_dtor(local);
@@ -1669,7 +1698,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 struct DispatchVtable {
     void* field_0;
     void* field_8;
-    void* (*dispatch)(void* object, void* owner, uint32_t index);
+    void* (*blockFree)(void* object, void* owner, uint32_t index);
 };
 
 struct DispatchObject {
@@ -1704,7 +1733,7 @@ void* hkbBehaviorGraphStringData_operator_delete(RoutedHandle* p, uint64_t nbyte
         index = p->id;
     }
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return context->dispatcher->vtable->dispatch(context->dispatcher, p, index);
+    return context->dispatcher->vtable->blockFree(context->dispatcher, p, index);
 }
 }   // namespace ns_hkbBehaviorGraphStringData_operator_delete
 

@@ -2302,7 +2302,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -2326,7 +2326,7 @@ void CombatPathRequest_CombatPathingRequestCovered_LoadGame(RefPtr* destination)
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 
@@ -2367,7 +2367,7 @@ struct HandlerVTable {
     void* slot_0a;
     void* slot_0b;
     void* slot_0c;
-    void (*Run)(Handler* self, BSPathingSolution** result);
+    void (*DoWritePathingSolution)(Handler* self, BSPathingSolution** result);
 };
 
 struct Handler {
@@ -2393,7 +2393,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestCovered(CombatPathT
         Handler stream(apSaveGameBuffer);
         BSPathingSolution* result = 0;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, owner, reinterpret_cast<void**>(&result));
-        stream.vtable->Run(&stream, &result);
+        stream.vtable->DoWritePathingSolution(&stream, &result);
         BSPathingSolution* counted = result;
         if (counted && _InterlockedDecrement(&counted->uiRefCount) == 0) {
             BSPathingSolution_dtor(counted);

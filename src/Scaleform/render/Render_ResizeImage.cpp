@@ -566,8 +566,8 @@ void Scaleform_Render_PixelFilterBoxGray8(unsigned char* dest, const unsigned ch
 }
 
 // @f4 0x14242f130  Scaleform/render/Render_ResizeImage.cpp:108
-// src: reasoned name (copies a pixel of three bytes; passed to the image scaling loop)
-void CopyPixel24(uint8_t* destination, const uint8_t* source)
+// src: PDB 1.10.155 name Scaleform::Render::PixelFilterBoxRGB24; description (ours): (copies a pixel of three bytes; passed to the image scaling loop)
+void Scaleform_Render_PixelFilterBoxRGB24(uint8_t* destination, const uint8_t* source)
 {
     destination[0] = source[0];
     destination[1] = source[1];
@@ -575,8 +575,8 @@ void CopyPixel24(uint8_t* destination, const uint8_t* source)
 }
 
 // @f4 0x14242f150  Scaleform/render/Render_ResizeImage.cpp:116
-// src: reasoned name (copies a pixel of four bytes; passed to the image scaling loop)
-void CopyPixel32(uint8_t* destination, const uint8_t* source)
+// src: PDB 1.10.155 name Scaleform::Render::PixelFilterBoxRGBA32; description (ours): (copies a pixel of four bytes; passed to the image scaling loop)
+void Scaleform_Render_PixelFilterBoxRGBA32(uint8_t* destination, const uint8_t* source)
 {
     destination[0] = source[0];
     destination[1] = source[1];
@@ -585,8 +585,8 @@ void CopyPixel32(uint8_t* destination, const uint8_t* source)
 }
 
 // @f4 0x14242f170  Scaleform/render/Render_ResizeImage.cpp:126
-// src: reasoned name (copies a pixel of three bytes and makes it opaque; passed to the image scaling loop)
-void CopyPixel24To32(uint8_t* destination, const uint8_t* source)
+// src: PDB 1.10.155 name Scaleform::Render::PixelFilterBoxRGBtoRGBA32; description (ours): (copies a pixel of three bytes and makes it opaque; passed to the image scaling loop)
+void Scaleform_Render_PixelFilterBoxRGBtoRGBA32(uint8_t* destination, const uint8_t* source)
 {
     destination[0] = source[0];
     destination[1] = source[1];

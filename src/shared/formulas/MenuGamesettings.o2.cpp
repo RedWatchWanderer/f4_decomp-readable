@@ -126,6 +126,7 @@ extern "C" bool MenuGameSettings_IsRepairKit(TESForm* arForm, void* unused)
 }   // namespace ns_MenuGameSettings_IsRepairKit
 
 // @f4 0x140666560  shared/formulas/MenuGamesettings.cpp:1178
+// src: PDB 1.10.155 name PipboyStatusDataUtils::GetMinigameHolotapeFormIDs.
 struct TESForm {
     char baseFields[0x14];
     uint32_t formID;
@@ -153,7 +154,7 @@ struct FormIDArray : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // src: reasoned from reserving space and collecting the IDs of six global forms.
-void AppendGlobalFormIDs(FormIDArray& ids) {
+void PipboyStatusDataUtils_GetMinigameHolotapeFormIDs(FormIDArray& ids) {
     ids.Reserve(ids.size + NumHolotapeGamesSC);
     ids.Append(AtomicCommand_HolotapeGame_DO_pForm);
     ids.Append(ZetaInvaders_HolotapeGame_DO_pForm);

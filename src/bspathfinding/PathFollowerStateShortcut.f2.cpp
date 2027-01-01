@@ -46,7 +46,7 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
 };
 struct MovementParameters {
   virtual ~MovementParameters();
-  virtual float speed() const;
+  virtual float GetMaxSpeed() const;
   long uiRefCount;
 };
 struct ParameterRef {
@@ -143,7 +143,7 @@ int PathFollowerStateShortcut::Update(const PathFollowerStateUpdateData &arData,
     float distance = direction.length();
     if (distance > 0.f) {
       direction *= 1.f / distance;
-      float speed = arData.spRequest->spDefaultParameters.pPtr->speed();
+      float speed = arData.spRequest->spDefaultParameters.pPtr->GetMaxSpeed();
       if (bCanShortcut) {
         if (distance <= fMaxArrivalDistanceSC) {
           handled = Handled;

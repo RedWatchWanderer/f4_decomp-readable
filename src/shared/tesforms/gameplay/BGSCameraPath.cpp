@@ -979,8 +979,8 @@ bool BGSCameraPath_GetAllowNoShots(const void* record)
 }
 
 // @f4 0x1404a0350  shared/tesforms/gameplay/BGSCameraPath.cpp:605
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt38Mask80(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name BGSCameraPath::SetAllowNoShots; description (ours): sets or clears one field bit according to the requested state.
+void BGSCameraPath_SetAllowNoShots(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[56] |= 0x80;
     } else {
@@ -1005,8 +1005,8 @@ bool BGSCameraPath::GetRandomPaths() const
 }   // namespace ns_BGSCameraPath_GetRandomPaths
 
 // @f4 0x1404a0380  shared/tesforms/gameplay/BGSCameraPath.cpp:625
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt38Mask40(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name BGSCameraPath::SetRandomPaths; description (ours): sets or clears one field bit according to the requested state.
+void BGSCameraPath_SetRandomPaths(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[56] |= 0x40;
     } else {
@@ -1141,6 +1141,7 @@ bool BGSCameraPath::GetZoomShotList() const
 }   // namespace ns_BGSCameraPath_GetZoomShotList
 
 // @f4 0x1404a0410  shared/tesforms/gameplay/BGSCameraPath.cpp:678
+// src: PDB 1.10.155 name BGSCameraPath::SetZoomShotList.
 struct Record
 {
     unsigned __int64 field00, SourceFiles, field10, field18, Conditions, ShotList_m_item, ShotList_m_pkNext;
@@ -1148,7 +1149,7 @@ struct Record
 };
 
 // src: reasoned - clears flag bit zero and sets flag bit one.
-void SetSecondAndClearFirstFlag(Record* record)
+void BGSCameraPath_SetZoomShotList(Record* record)
 {
     record->data &= 0xfe;
     record->data |= 2;

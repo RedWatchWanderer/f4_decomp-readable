@@ -566,7 +566,7 @@ public:
     virtual void UnknownVirtual50();  // placeholder, not used here
     virtual void UnknownVirtual58();  // placeholder, not used here
     virtual void UnknownVirtual60();  // placeholder, not used here
-    virtual void SetAimController(CombatProjectileAimController* apController);  // src: reasoned
+    virtual void SetupAimController(CombatProjectileAimController* apController);  // src: reasoned
 };
 
 class CombatInventoryItem
@@ -656,7 +656,7 @@ CombatBehaviorContextMagic::CombatBehaviorContextMagic(CombatInventoryItem* apEq
                 pAim->uiFlags &= ~0x400;
         }
         spAimController->fAimVariance = pMagic->GetCastingType() == 2 ? fCombatMagicConcentrationAimVariance_uValue_str : fCombatMagicImmediateAimVariance_uValue_str;
-        spCaster->SetAimController(spAimController);
+        spCaster->SetupAimController(spAimController);
         CombatProjectileAimController* pAim = spAimController;
         if (AITimer_fTimer - pAim->UpdateTimer_fStartTime >= pAim->UpdateTimer_fTargetTime && pAim->CanUpdate())
             pAim->Update();
