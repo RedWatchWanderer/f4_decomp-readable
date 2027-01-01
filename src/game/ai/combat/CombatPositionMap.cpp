@@ -734,7 +734,7 @@ class Actor;
 
 float Actor_GetWidth(void* object);  // the measured value
 
-// src: reasoned name (the first parameter is the unused owner). Returns the object's value scaled by real_3f000000.
+// src: PDB 1.10.155 (name) (the first parameter is the unused owner). Returns the object's value scaled by real_3f000000.
 float CombatPositionMap::CalculateLOFRadius(Actor* apActor) const
 {
     return Actor_GetWidth(apActor) * 0.5f;
@@ -2567,7 +2567,7 @@ struct PlayerCharacter {
     void* QBulletAutoAim();
 };
 
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
+// src: PDB 1.10.155 (name) (one instance of a member getter). Returns the address of the embedded member.
 void* PlayerCharacter::QBulletAutoAim()
 {
     return member;

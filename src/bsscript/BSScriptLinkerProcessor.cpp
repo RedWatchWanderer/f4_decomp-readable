@@ -1077,7 +1077,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // src: string literals in the executable
 
 // The engine's interned string; its text assignment lives in the shared map.
-// src: reasoned name (shared symbol map)
+// src: PDB 1.10.155 (name) (shared symbol map)
 class BSFixedString {
 public:
     void* pData;  // +0x00
@@ -13728,7 +13728,7 @@ static inline BSTScatterTableEntry_BSFixedString_BSScript_PropertyTypeInfo* Allo
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;

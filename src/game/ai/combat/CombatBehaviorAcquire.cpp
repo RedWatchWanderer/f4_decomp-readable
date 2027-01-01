@@ -1044,10 +1044,10 @@ public:
         {
         };
 
-        CombatAcquireObject Object;         // 00 src: reasoned name
-        CombatAcquireObject SecondaryObject;     // 30 src: reasoned name
-        float fScore;                       // 60 src: reasoned name
-        RESULT eResult;                     // 64 src: reasoned name
+        CombatAcquireObject Object;         // 00 src: PDB 1.10.155 (name)
+        CombatAcquireObject SecondaryObject;     // 30 src: PDB 1.10.155 (name)
+        float fScore;                       // 60 src: PDB 1.10.155 (name)
+        RESULT eResult;                     // 64 src: PDB 1.10.155 (name)
     };
 
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
@@ -4335,7 +4335,7 @@ CombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(CombatBehavi
 
 // @f4 0x1410d5680  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextAcquireObject {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+// src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
 class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();
@@ -6867,6 +6867,7 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFollowPath>* 
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_Abort
 
 // @f4 0x1410d7170  game/ai/combat/CombatBehaviorTreeNode.inl:48
+// src: PDB 1.10.155 name CombatBehaviorTreeNodeObjectBase::Abort.
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6885,7 +6886,7 @@ void CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);  // makes the cu
 
 // src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>'s vtable) and a reasoned name: the node is done, so the running behavior
 // thread goes back to its parent node.
-void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>* node)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_Abort(CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>* node)
 {
     CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }

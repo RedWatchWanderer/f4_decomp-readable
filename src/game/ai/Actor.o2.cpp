@@ -977,8 +977,8 @@ void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayer
 }   // namespace ns_Actor_SetPlayerTeammate
 
 // @f4 0x140da73d0  game/ai/Actor.cpp:24392
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt43CMask8000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetAttackOnSight; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetAttackOnSight(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[271] |= 0x8000;
     } else {
@@ -999,8 +999,8 @@ void SetDwordBitAt43CMask40000(uint32_t* fields, bool abEssential) {
 }   // namespace ns_Actor_SetEssential
 
 // @f4 0x140da7410  game/ai/Actor.cpp:2236
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt43CMask80000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetProtected; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetProtected(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[271] |= 0x80000;
     } else {
@@ -1009,8 +1009,8 @@ void SetDwordBitAt43CMask80000(uint32_t* fields, bool enabled) {
 }
 
 // @f4 0x140da7430  game/ai/Actor.cpp:2243
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt43CMask400000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetSceneRotationHeadTrack; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetSceneRotationHeadTrack(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[271] |= 0x400000;
     } else {
@@ -1019,8 +1019,8 @@ void SetDwordBitAt43CMask400000(uint32_t* fields, bool enabled) {
 }
 
 // @f4 0x140da7450  game/ai/Actor.cpp:2250
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt43CMask1000000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetCrimeSearch; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetCrimeSearch(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[271] |= 0x1000000;
     } else {
@@ -1041,8 +1041,8 @@ void SetDwordBitAt43CMask2000000(uint32_t* fields, bool abMoving) {
 }   // namespace ns_Actor_SetMovingIntoLoadedArea
 
 // @f4 0x140da7490  game/ai/Actor.cpp:2264
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt43CMask4000000(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name Actor::SetNotShowOnStealthMeter; description (ours): sets or clears one field bit according to the requested state.
+void Actor_SetNotShowOnStealthMeter(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[271] |= 0x4000000;
     } else {
@@ -1378,7 +1378,7 @@ void* AIProcess_GetPackageThatIsRunning_2(Part* part)
 int AIProcess_GetPackageThatIsRunning_2(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -2251,7 +2251,7 @@ void* AIProcess_GetActorKnowledge(Part* part, void* target)
 int AIProcess_GetActorKnowledge(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -2431,7 +2431,7 @@ extern "C" void* AIProcess_CreateActorKnowledge(AIProcess* owner, Actor* context
 extern "C" LookupRecord* ActorKnowledge_RequestDetectionState(void* table, uint32_t index);
 
 // Reports whether the record selected for the given source has bit 2 set.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool Actor::RequestLOS(Actor* apTarget, uint32_t aePriority)
 {
     AIProcess* owner;
@@ -2457,7 +2457,7 @@ struct AIState
     unsigned char ucProcessLevel;  // +0xDF
 };
 
-// The owner of the AI state, reached through the actor.  src: reasoned name
+// The owner of the AI state, reached through the actor.  src: PDB 1.10.155 (name)
 struct Actor
 {
     char pad0[0x300];
@@ -2475,7 +2475,7 @@ struct AIProcess
 void* AIProcess_CreateActorKnowledge(AIState* aState, void* aOwner, void* aTarget);
 void* ActorKnowledge_RequestDetectionState(void* aProcess, int aMode);
 
-// True when the actor has a live AI process whose flag is set.  src: reasoned name
+// True when the actor has a live AI process whose flag is set.  src: PDB 1.10.155 (name)
 bool Actor::Request360LOS(Actor* apTarget, int aePriority)
 {
     if (apTarget)
@@ -3790,7 +3790,7 @@ public:
     bool UsesAggroRadius() const { return (iModifiedInterruptFlag >> 6) & 1; }
 };
 
-bool HasOptionalByteAt10Offset575(const unsigned char* const* processState);
+bool AIProcess_GetCommandState(const unsigned char* const* processState);
 
 class AIProcess {
     const unsigned char* processState[3];
@@ -3798,7 +3798,7 @@ class AIProcess {
 public:
     ActorPackage* GetActorPackageThatIsRunning();
     ActorPackage* GetCurrentActorPackage() { return CurrentPackage.pPackage ? &CurrentPackage : nullptr; }
-    bool HasAggroRadiusOverride() const { return HasOptionalByteAt10Offset575(processState); }
+    bool HasAggroRadiusOverride() const { return AIProcess_GetCommandState(processState); }
 };
 
 class NiPoint3A {
@@ -4133,7 +4133,7 @@ inline void ReleasePathObject(PathObject* pObject)
 }
 
 // Returns the fly-land request id when the context resolves to one, else 0.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 int32_t Actor::GetFlightLandingRequestType()
 {
     PathObject* pObject = NULL;
@@ -7005,7 +7005,7 @@ float Actor::CalculateCachedForwardLength() const
 // @f4 0x140db0e90  game/ai/Actor.cpp:5115
 
 
-// Actor_PrecalculateCachedValues: Actor::PrecalculateCachedValues  // src: PDB 1.10.155
+// Actor::PrecalculateCachedValues: Actor::PrecalculateCachedValues  // src: PDB 1.10.155
 
 void Actor_CalculateCachedRadius(void* actor);
 void Actor_CalculateCachedWidth(void* actor);
@@ -7514,7 +7514,7 @@ enum ForEachResult { Stop, Continue };
 class MovementMessagePathCleared;
 class Actor;
 
-bool HasOptionalByteAt10Offset57F(const unsigned char* const* process);
+bool AIProcess_GetApproachingAutoTeleportDoor(const unsigned char* const* process);
 
 class AIProcess {
 public:
@@ -7525,7 +7525,7 @@ public:
     FADE_STATE GetFadeState() const;
     bool ShouldRestoreFadeOnPathCleared() const
     {
-        return HasOptionalByteAt10Offset57F(reinterpret_cast<const unsigned char* const*>(this));
+        return AIProcess_GetApproachingAutoTeleportDoor(reinterpret_cast<const unsigned char* const*>(this));
     }
     void ForceFadeToNormal(Actor* actor);
 
@@ -8398,7 +8398,7 @@ struct Target {
 // Looks the world object up.  src: traced callee
 extern "C" Target* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(void* self);
 
-// Forwards the payload to the sub-object's slot.  src: reasoned name
+// Forwards the payload to the sub-object's slot.  src: PDB 1.10.155 (name)
 void Actor::IsHorse()
 {
     Target* pTarget = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(this);
@@ -11337,7 +11337,7 @@ bool Actor_GetFreezeGraphLocomotionChannel(Actor* self)
 namespace ns_Actor_FreezeGraphLocomotionChannel {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -11573,14 +11573,14 @@ namespace ns_Actor_ReDressIfNeeded {
 extern "C" void AIProcess_Set3DUpdateFlag(void* object, uint32_t mode);
 
 // The settings object hung off +0x300.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char pad0[0xdf];
     uint8_t ucProcessLevel;  // +0xdf
 };
 
 // The owner of the settings object.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char pad0[0x300];
     AIProcess* pCurrentProcess;  // +0x300
@@ -12219,7 +12219,7 @@ namespace ns_Actor_GetLookAt {
 struct Part;
 bool AIProcess_GetLookAt(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -12500,7 +12500,7 @@ namespace ns_Actor_GetPlayerActivated {
 struct Part;
 bool AIProcess_GetPlayerActivated(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -16476,7 +16476,7 @@ enum SIT_SLEEP_STATE
 
 
 unsigned int* AIProcess_GetOccupiedFurniture(const AIProcess* apProcess, unsigned int* apHandle);
-bool HasOptionalByteAt8Offset4B7(const unsigned char* const* apData);
+bool AIProcess_HasStartedFurnitureAnimation(const unsigned char* const* apData);
 
 // ActorState.h layout, with the protected sit/sleep virtual this override needs
 class ActorState : public IMovementState
@@ -16541,7 +16541,7 @@ SIT_SLEEP_STATE Actor::DoGetSitSleepState() const
         unsigned int hFurniture;
         bsleeping = pCurrentProcess->GetIsFurnitureForSleeping(*AIProcess_GetOccupiedFurniture(pCurrentProcess, &hFurniture) != 0);
         // Q14: cast only to pass the parameter type the shared map gives this helper.
-        bplayedAnim = HasOptionalByteAt8Offset4B7(reinterpret_cast<const unsigned char* const*>(pCurrentProcess));
+        bplayedAnim = AIProcess_HasStartedFurnitureAnimation(reinterpret_cast<const unsigned char* const*>(pCurrentProcess));
     }
     // Q14: outer zero test kept on purpose (game tests 0 before the case ladder); same logic, shapes code only.
     if (nInteractingState != 0) {
@@ -18369,7 +18369,7 @@ public:
     uint8_t ucProcessLevel;
 };
 
-extern bool HasOptionalByteAt10Offset57F(const uint8_t* const* apValue);
+extern bool AIProcess_GetApproachingAutoTeleportDoor(const uint8_t* const* apValue);
 
 class Actor
 {
@@ -18391,7 +18391,7 @@ void Actor::CancelTeleportPathFadeOut()
 {
     if (GetProcessLevel() == PROCESS_TYPE_HIGH &&
         pCurrentProcess->GetFadeState() == AIProcess::FADE_STATE_NORMAL &&
-        HasOptionalByteAt10Offset57F((const uint8_t* const*)pCurrentProcess))
+        AIProcess_GetApproachingAutoTeleportDoor((const uint8_t* const*)pCurrentProcess))
     {
         pCurrentProcess->ForceFadeToNormal(this);
     }
@@ -20869,7 +20869,7 @@ namespace ns_Actor_lambda_4e2f16ef_operator_call {
 struct LookupSource;
 
 // The node the second lookup resolves; the kind byte is at +0x44.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char pad00[0x44];
     uint8_t cCellState;   // +0x44

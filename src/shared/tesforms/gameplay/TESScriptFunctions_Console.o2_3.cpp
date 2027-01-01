@@ -118,10 +118,11 @@ void UI_ToggleMenuSystemVisible(UI* self)
 }   // namespace ns_UI_ToggleMenuSystemVisible
 
 // @f4 0x140551770  bsshader/BSShaderAccumulator.h:177
+// src: PDB 1.10.155 name BSShaderAccumulator::ToggleRefractionDebugTexture.
 extern bool BSShaderAccumulator_bShowRefractionDebugTexture;
 
 // src: reasoned - toggles the global Boolean setting.
-void ToggleGlobalSetting()
+void BSShaderAccumulator_ToggleRefractionDebugTexture()
 {
     BSShaderAccumulator_bShowRefractionDebugTexture = !BSShaderAccumulator_bShowRefractionDebugTexture;
 }

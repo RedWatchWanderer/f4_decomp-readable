@@ -240,8 +240,8 @@ UI::~UI()
 }   // namespace ns_UI_dtor
 
 // @f4 0x142042030  bsmenu/UI.cpp:146
-// src: REASONED compares the selected unsigned field with zero.
-bool IsDwordAt1E4Positive(const uint32_t* fields) {
+// src: PDB 1.10.155 name UI::QItemMenuOpen; description (ours): compares the selected unsigned field with zero.
+bool UI_QItemMenuOpen(const uint32_t* fields) {
     return fields[121] > 0;
 }
 
@@ -466,8 +466,8 @@ extern "C" uint8_t UI_GetMenuOpen_BSTArray(UI* self, void* arMenusNamesA)
 }   // namespace ns_UI_GetMenuOpen_BSTArray
 
 // @f4 0x1420422c0  bsmenu/UI.cpp:1311
-// src: REASONED compares the selected unsigned field with zero.
-bool IsDwordAt1ECPositive(const UI* fields) {
+// src: PDB 1.10.155 name UI::UseFreezeFrameMenuBackground; description (ours): compares the selected unsigned field with zero.
+bool UI_UseFreezeFrameMenuBackground(const UI* fields) {
     return fields->uiFreezeFrameMenuBG > 0;
 }
 
@@ -567,8 +567,8 @@ bool UI::UI_GetSavingAllowed()
 }   // namespace ns_UI_GetSavingAllowed
 
 // @f4 0x142042320  bsmenu/UI.cpp:1216
-// src: REASONED compares the selected unsigned field with zero.
-bool IsDwordAt1FCPositive(const UI* fields) {
+// src: PDB 1.10.155 name UI::QUseLargeCacheRenderMode; description (ours): compares the selected unsigned field with zero.
+bool UI_QUseLargeCacheRenderMode(const UI* fields) {
     return fields->uiLargeCacheRenderModeCount > 0;
 }
 

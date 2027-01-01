@@ -431,7 +431,7 @@ public:
     void BSTArray_ForEach_GatherDataFunctor(EntryKeyVisitor& visitor) throw();  // the same walk with a key-matching visitor
 };
 
-// src: reasoned name. An object that keeps an entry array behind a reader/writer lock; its callers reach it
+// src: PDB 1.10.155 (name). An object that keeps an entry array behind a reader/writer lock; its callers reach it
 // through a pointer at +0xf8 of their owner.
 class BGSInventoryList {
 public:
@@ -498,7 +498,7 @@ public:
 };
 
 // BGSInventoryItem::IsEquipped (bound in the shared symbol map under another name)
-bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* apItem, unsigned int auiStack);
+bool BGSInventoryItem_IsEquipped(const BGSInventoryItem* apItem, unsigned int auiStack);
 
 // src: PC_PDB_2019 (class and field names)
 class GatherDataFunctor {
@@ -508,7 +508,7 @@ public:
         BSContainer::ForEachResult result = BSContainer::Continue;
         if (arItem.pObject == pObj) {
             bHasObject = true;
-            bObjectIsEquipped = BGSInventoryItem_IsEquipped_uint(&arItem, 0);
+            bObjectIsEquipped = BGSInventoryItem_IsEquipped(&arItem, 0);
             usCount = static_cast<unsigned short>(arItem.SumStackCounts());
             result = BSContainer::Stop;
         }
@@ -571,7 +571,7 @@ public:
     void BSTArray_ForEach_GatherDataFunctor(EntryKeyVisitor& visitor) throw();  // the same walk with a key-matching visitor
 };
 
-// src: reasoned name. An object that keeps an entry array behind a reader/writer lock; its callers reach it
+// src: PDB 1.10.155 (name). An object that keeps an entry array behind a reader/writer lock; its callers reach it
 // through a pointer at +0xf8 of their owner.
 class BGSInventoryList {
 public:
@@ -745,7 +745,7 @@ struct GatherDataFunctor
     uint16_t usCount;
 };
 
-bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* item, uint32_t stackIndex);
+bool BGSInventoryItem_IsEquipped(const BGSInventoryItem* item, uint32_t stackIndex);
 uint32_t BGSInventoryItem_SumStackCounts(const BGSInventoryItem* item);
 
 enum VisitResult
@@ -768,7 +768,7 @@ struct InventoryVisitor
         if (current->pObject == result->pObj)
         {
             result->bHasObject = true;
-            result->bObjectIsEquipped = BGSInventoryItem_IsEquipped_uint(current, 0);
+            result->bObjectIsEquipped = BGSInventoryItem_IsEquipped(current, 0);
             result->usCount = static_cast<uint16_t>(BGSInventoryItem_SumStackCounts(current));
             status = Stop;
         }
@@ -1016,7 +1016,7 @@ public:
     TESForm** Items() const { return static_cast<TESForm**>(data); }
 };
 
-// src: reasoned name. An object with a form list at +0x20.
+// src: PDB 1.10.155 (name). An object with a form list at +0x20.
 class BGSListForm {
 public:
     void BGSListForm_ForEachInList_AddToContainerFunctor(AddToContainerFunctor& request);
@@ -2121,17 +2121,17 @@ BSContainer::ForEachResult DisplayInventoryFunctor::operator()(const ExtraDataLi
 
 // @f4 0x140516430  shared/tesforms/gameplay/TESScriptFunctions.cpp:11704
 namespace ns_GatherDataFunctor_operator_call {
-// src: reasoned name. An entry keyed by its first field, followed by a chain of nodes.
+// src: PDB 1.10.155 (name). An entry keyed by its first field, followed by a chain of nodes.
 class BGSInventoryItem {
 public:
-    uint8_t BGSInventoryItem_IsEquipped_uint(uint32_t index) const;  // a byte of the index-th node of the chain
+    uint8_t BGSInventoryItem_IsEquipped(uint32_t index) const;  // a byte of the index-th node of the chain
     uint32_t BGSInventoryItem_SumStackCounts() const;               // the sum of the chain's counts
 
     void* pObject;    // 00
     void* spStackData;  // 08
 };
 
-// src: reasoned name. A visitor that looks for the entry with its key and records what it found.
+// src: PDB 1.10.155 (name). A visitor that looks for the entry with its key and records what it found.
 class GatherDataFunctor {
 public:
     uint32_t GatherDataFunctor_operator_call(BGSInventoryItem* entry);
@@ -2148,7 +2148,7 @@ uint32_t GatherDataFunctor::GatherDataFunctor_operator_call(BGSInventoryItem* ar
 {
     if (arItem->pObject == pObj) {
         bHasObject = true;
-        bObjectIsEquipped = arItem->BGSInventoryItem_IsEquipped_uint(0);
+        bObjectIsEquipped = arItem->BGSInventoryItem_IsEquipped(0);
         usCount = static_cast<uint16_t>(arItem->BGSInventoryItem_SumStackCounts());
         return BSContainer::Stop;
     }
@@ -2520,7 +2520,7 @@ template bool BSTArray<TESForm*, BSTArrayHeapAllocator>::InitialReserve(unsigned
 // @f4 0x140516f50  shared/ai/ActorValue.h:222
 namespace ns_ActorValue_QIGNORE_CRIPPLED_LIMBS {
 // ActorValue_QIGNORE_CRIPPLED_LIMBS: the pointer at +0xF8 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08

@@ -384,8 +384,8 @@ void BSCurrent_Velocities_SetLinear3(char* rcx, char* arVel)
 }
 
 // @f4 0x1400b5f00  bsmain/BSOcclusionPlane.h:115
-// src: reasoned - assigns a 64-bit slot after thirty-four leading slots.
-void SetIndexedSlot34(unsigned __int64* values, int akConnection, unsigned __int64 apPlane)
+// src: PDB 1.10.155 name BSOcclusionPlane::SetLinkedPlane; description (ours): assigns a 64-bit slot after thirty-four leading slots.
+void BSOcclusionPlane_SetLinkedPlane(unsigned __int64* values, int akConnection, unsigned __int64 apPlane)
 {
     values[static_cast<__int64>(akConnection) + 34] = apPlane;
 }
@@ -458,7 +458,7 @@ void BGSLoadFormData::SetOldChangeFlags(int aiChangeFlags) { iOldChangeFlags = a
 }   // namespace ns_BGSLoadFormData_SetOldChangeFlags
 
 // @f4 0x1400b5f70  shared/extradata/ExtraDataObjects.h:872
-// ExtraReferenceHandles_SetOrigReference: copy int from source pointer into field at 0x18.
+// ExtraReferenceHandles::SetOrigReference: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraReferenceHandles {
     void* f00; void* pNext; void* f10;
@@ -556,7 +556,7 @@ void BGSLoadFormData::SetReconstructedForm(bool abValue)
 }
 
 // @f4 0x1400b5ff0  shared/extradata/ExtraDataObjects.h:548
-// ExtraOriginalReference_SetReference: copy int from source pointer into field at 0x18.
+// ExtraOriginalReference::SetReference: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraOriginalReference {
     void* f00; void* pNext; void* f10;
@@ -1120,7 +1120,7 @@ void BSTScatterTableKernel_SetTableCounters_BSTSetKeyValuePolicy_BSTScatterTable
 }
 
 // @f4 0x1400b6830  shared/extradata/ExtraDataObjects.h:1839
-// ExtraHeadingTarget_SetTarget: copy int from source pointer into field at 0x18.
+// ExtraHeadingTarget::SetTarget: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraHeadingTarget {
     void* f00; void* pNext; void* f10;

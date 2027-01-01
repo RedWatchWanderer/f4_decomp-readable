@@ -104,16 +104,17 @@ extern "C" ImageSwizzlerContext* Scaleform_Render_ImageSwizzlerContext_ctor(Imag
 }   // namespace ns_Scaleform_Render_ImageSwizzlerContext_ctor
 
 // @f4 0x1423fb960  Scaleform/render/Render_DrawableImage_SW.cpp:777
+// src: PDB 1.10.155 name Scaleform::Render::PerlinGenerator::CosInterpolate.
 
 // Interpolator that eases between two values along half a cosine wave.
 class CosineInterpolator
 {
 public:
-    float Interpolate(float from, float to, float t) const;
+    float CosInterpolate(float from, float to, float t) const;
 };
 
-// src: reasoned name (blend weight (1 - cos(t * pi)) / 2 between from and to).
-float CosineInterpolator::Interpolate(float from, float to, float t) const
+// description (ours): (blend weight (1 - cos(t * pi)) / 2 between from and to).
+float CosineInterpolator::CosInterpolate(float from, float to, float t) const
 {
     float weight = (1.0f - cosf(t * 3.14159265f)) * 0.5f;
     return (1.0f - weight) * from + weight * to;
@@ -1520,6 +1521,7 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
 }   // namespace ns_Scaleform_Render_DICommand_GetPixels_ExecuteSW
 
 // @f4 0x1423fd420  Scaleform/render/Render_DrawableImage_SW.cpp:466
+// src: PDB 1.10.155 name Scaleform::Render::DICommand_Histogram::ExecuteSW.
 // src: PC_PDB_2019 0x1423fd420
 
 struct Dims {
@@ -1594,14 +1596,14 @@ struct Histogram {
     int y1;
     uint32_t* bins;
 
-    void compute(RenderTarget* rt, ImageInfo* info);
+    void ExecuteSW(RenderTarget* rt, ImageInfo* info);
 };
 
 static inline int minInt(int a, int b) {
     return a < b ? a : b;
 }
 
-void Histogram::compute(RenderTarget* rt, ImageInfo* info) {
+void Histogram::ExecuteSW(RenderTarget* rt, ImageInfo* info) {
     PixelAccessor* acc = rt->inner->GetTextureManager()->GetImageSwizzler();
     PixelCtx ctx;
     ctx.info = info;

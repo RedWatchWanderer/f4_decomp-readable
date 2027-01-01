@@ -2269,11 +2269,11 @@ namespace hkcdPlanarSolid
     struct ArrayIdDiscriminant;
     typedef hkHandle<hkUint32, 0xFFFFFFFF, ArrayIdDiscriminant> ArrayId;
 
-    // src: reasoned name
+    // src: PDB 1.10.155 (name)
     struct ArraySlot
     {
-        hkUint32 m_offset;  // src: reasoned name
-        int m_size;         // src: reasoned name
+        hkUint32 m_offset;  // src: PDB 1.10.155 (name)
+        int m_size;         // src: PDB 1.10.155 (name)
     };
 
     // src: RTTI (hkcdPlanarSolid::ArrayMgr)
@@ -2354,11 +2354,11 @@ namespace hkcdPlanarSolid
     struct ArrayIdDiscriminant;
     typedef hkHandle<hkUint32, 0xFFFFFFFF, ArrayIdDiscriminant> ArrayId;
 
-    // src: reasoned name
+    // src: PDB 1.10.155 (name)
     struct ArraySlot
     {
-        hkUint32 m_offset;  // src: reasoned name
-        int m_size;         // src: reasoned name
+        hkUint32 m_offset;  // src: PDB 1.10.155 (name)
+        int m_size;         // src: PDB 1.10.155 (name)
     };
 
     // src: RTTI (hkcdPlanarSolid::ArrayMgr)

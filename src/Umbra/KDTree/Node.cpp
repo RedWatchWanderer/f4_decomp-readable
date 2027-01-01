@@ -4,6 +4,7 @@
 #include <string.h>
 
 // @f4 0x1428e2570
+// src: PDB 1.10.155 name Umbra::KDTree::Node::getDebugLines.
 namespace box_geometry {
 struct Point {
     float x;
@@ -27,7 +28,7 @@ struct Bounds {
 }
 
 // src: emits both endpoints of all twelve bounds edges, grouped by axis.
-void WriteBoxEdgeVertices(const box_geometry::Bounds* bounds, box_geometry::Point* vertices) {
+void Umbra_KDTree_Node_getDebugLines(const box_geometry::Bounds* bounds, box_geometry::Point* vertices) {
     using box_geometry::Point;
     const box_geometry::Extent& lo = bounds->low;
     const box_geometry::Extent& hi = bounds->high;

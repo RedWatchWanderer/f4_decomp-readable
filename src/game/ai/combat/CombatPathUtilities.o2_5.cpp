@@ -12824,14 +12824,15 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathReques
 }   // namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath
 
 // @f4 0x14123ab00  game/ai/combat/CombatPath.inl:21
+// src: PDB 1.10.155 name CombatPathT::UpdateDestination.
 class StateMachineOwner;
 
 int CombatPathDestinationRef_Update(void* stateMachine, StateMachineOwner* owner);
 void CombatPath_Restart(StateMachineOwner* owner);
 void CombatPath_SetState(StateMachineOwner* owner, int state);
 
-// src: reasoned name; advances the owner's state machine and acts on the result.
-void StateMachineOwner_UpdateState(StateMachineOwner* owner)
+// description (ours): advances the owner's state machine and acts on the result.
+void CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestStandard_UpdateDestination(StateMachineOwner* owner)
 {
     switch (CombatPathDestinationRef_Update(reinterpret_cast<char*>(owner) + 0x98, owner)) {
     case CombatPathDestination::FAILED:

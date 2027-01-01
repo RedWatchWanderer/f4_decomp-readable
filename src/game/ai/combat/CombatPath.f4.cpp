@@ -5004,7 +5004,7 @@ struct CombatPathDestinationRefs {
     BSTArrayBase valueCount;
 };
 
-// src: reasoned name, reference-counted ownership interface.
+// src: PDB 1.10.155 (name), reference-counted ownership interface.
 struct NiRefObject {
     virtual void Reserved();
     virtual void DeleteThis();

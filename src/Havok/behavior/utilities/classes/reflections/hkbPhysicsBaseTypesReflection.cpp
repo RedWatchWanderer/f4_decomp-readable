@@ -65,9 +65,10 @@ void cleanupLoadedObjecthkbCharacterControllerSetup(Object* p)
 }   // namespace ns_cleanupLoadedObjecthkbCharacterControllerSetup
 
 // @f4 0x1419b5560  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:142
+// src: PDB 1.10.155 name cleanupLoadedObjecthkbConstraintSetup.
 // Nothing to unload for a ragdoll controller setup.
 // src: PC_PDB_2019 0x1419b5560
-void cleanupLoadedObjecthkbRagdollControllerSetup()
+void cleanupLoadedObjecthkbConstraintSetup()
 {
 }
 

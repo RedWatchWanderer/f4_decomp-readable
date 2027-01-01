@@ -502,7 +502,7 @@ namespace ns_PathingCell_QLoaded {
 // Returns the current object.  src: reasoned name
 extern "C" void* PathingCell_GetCell();
 
-// The object being tested.  src: reasoned name
+// The object being tested.  src: PDB 1.10.155 (name)
 struct TESObjectCELL
 {
     char pad000[0x44];

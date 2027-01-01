@@ -1945,7 +1945,7 @@ bool BSTScatterTableKernel_GetAt_BSNavmesh_NoOpPreviousValueFunctor(HashTable* t
 
 // @f4 0x142528300  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSNavmesh {
-// A shared object released by reference count.  src: reasoned name
+// A shared object released by reference count.  src: PDB 1.10.155 (name)
 struct BSNavmesh
 {
     virtual ~BSNavmesh();
@@ -3480,8 +3480,8 @@ uint32_t BSVirtualPathingNode::BSVirtualPathingNode_HasActualLocation() const
 }   // namespace ns_BSVirtualPathingNode_HasActualLocation
 
 // @f4 0x142529ac0  bspathfinding/BSVirtualPathingNode.h:135
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskByteAt2BBy1(const BSVirtualPathingNode* fields) {
+// src: PDB 1.10.155 name BSVirtualPathingNode::HasNavMesh; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t BSVirtualPathingNode_HasNavMesh(const BSVirtualPathingNode* fields) {
     return static_cast<uint32_t>(fields->Location.uiClientData) & 0x1;
 }
 

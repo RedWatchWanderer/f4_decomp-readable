@@ -182,7 +182,7 @@ BSCXAPOWrapper* BSXAudio2AudioEffects::GetEffect(unsigned int auiID)
 
 // @f4 0x141b03880  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:460
 namespace ns_GetBSOverdrive_XAPOInstance {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched).
 
 extern char BSOverdrive_XAPOCache;
 void BSCXAPOCache_BSOverdrive_XAPO_16_QFreeObject(void *object);
@@ -192,7 +192,7 @@ void GetBSOverdrive_XAPOInstance() { BSCXAPOCache_BSOverdrive_XAPO_16_QFreeObjec
 
 // @f4 0x141b038a0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:461
 namespace ns_GetBSStateVariableFilter_XAPOInstance {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched).
 
 extern char BSStateVariableFilter_XAPOCache;
 void BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject(void *object);
@@ -202,7 +202,7 @@ void GetBSStateVariableFilter_XAPOInstance() { BSCXAPOCache_BSStateVariableFilte
 
 // @f4 0x141b038c0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:462
 namespace ns_GetBSDelayEffect_XAPOInstance {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched).
 
 extern char BSDelayEffect_XAPOCache;
 void BSCXAPOCache_BSDelayEffect_XAPO_8_QFreeObject(void *object);
@@ -1817,7 +1817,7 @@ struct BSDelayEffect_XAPO {
     void ResetState();
 };
 
-// src: reasoned; clears the pool storage and resets the allocation cursor. Name unknown.
+// src: reasoned; clears the pool storage and resets the allocation cursor.
 void BSDelayEffect_XAPO::ResetState()
 {
     memset(DelayBuf, 0, 0x9600);
@@ -1928,7 +1928,7 @@ struct BSStateVariableFilter_XAPO
 };
 
 // Stores the scaled sine of the ratio.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSStateVariableFilter_XAPO::SetFrequencyControl(float afCenterFreq, float afSampleRate)
 {
     fFrequencyControl = sinf(afCenterFreq * 3.14159274f / afSampleRate) * 2.0f;

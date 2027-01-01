@@ -5275,7 +5275,7 @@ bool CombatPathRequest_Queue_CombatPathingGoalPolicyReturnToCombatArea(const NiP
 namespace ns_CombatPathT_QueueRequest_CombatBehaviorMisc {
 class RefCallManager;
 
-// src: reasoned name. A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
+// src: PDB 1.10.155 (name). A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
 // destructor at zero).
 class CombatPathingRequest {
 public:
@@ -5322,7 +5322,7 @@ bool CombatPathT_QueueRequest_CombatBehaviorMisc(CombatPathT* owner)
 namespace ns_CombatPathT_QueueRequest_CombatBehaviorMisc_2 {
 class RefCallManager;
 
-// src: reasoned name. A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
+// src: PDB 1.10.155 (name). A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
 // destructor at zero).
 class CombatPathingRequest {
 public:
@@ -5535,7 +5535,7 @@ bool CombatPath::CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGen
 namespace ns_CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea {
 class RefCallManager;
 
-// src: reasoned name. A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
+// src: PDB 1.10.155 (name). A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
 // destructor at zero).
 class CombatPathingRequest {
 public:
@@ -5580,7 +5580,7 @@ bool CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 
 // @f4 0x141181d40  game/ai/combat/CombatPath.h:272
 namespace ns_CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation {
-// A reference-counted object; slot 0 deletes it.  src: reasoned name
+// A reference-counted object; slot 0 deletes it.  src: PDB 1.10.155 (name)
 struct BSPathingRequest {
     virtual void DeleteThis(uint32_t freeMemory);
     volatile long uiRefCount;   // +0x08
@@ -5624,7 +5624,7 @@ bool FindDestination(CombatPath* self)
 namespace ns_CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea {
 class RefCallManager;
 
-// src: reasoned name. A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
+// src: PDB 1.10.155 (name). A counted object (BSIntrusiveRefCounted-style count at +8, deleted through its virtual
 // destructor at zero).
 class CombatPathingRequest {
 public:

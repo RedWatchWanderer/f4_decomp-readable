@@ -1569,7 +1569,7 @@ struct IVMDebugInterface {
     virtual void GetStackFrame(int first, int second, int zero, BSFixedString* name);
 };
 
-// The owner of the handler.  src: reasoned name
+// The owner of the handler.  src: PDB 1.10.155 (name)
 struct GameVM {
     char pad00[0xC0];
     IVMDebugInterface* pDebugInterface;  // +0xC0
@@ -1588,7 +1588,7 @@ extern "C" void* BSFixedString_QEmptyString_empty;
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 
 // Fills the caller's name from the static "." and forwards the request to the
-// owner's handler.  src: reasoned name
+// owner's handler.  src: PDB 1.10.155 (name)
 void GameVM::GetStackFrame(unsigned int auiStackID, unsigned int auiFrame, BSFixedString* arsFrame)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
@@ -4139,14 +4139,14 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_Calendar;
 
 // Milliseconds per second.  src: data in the executable (1000.0f)
 
-// The object holding the converted time.  src: reasoned name
+// The object holding the converted time.  src: PDB 1.10.155 (name)
 struct GameVM {
     uint8_t m_pad000[0x614];
     int32_t uiCurrentGameTime;   // +0x614
     void UpdateGameTimeImpl();
 };
 
-// Stores the current game time in milliseconds.  src: reasoned name
+// Stores the current game time in milliseconds.  src: PDB 1.10.155 (name)
 //
 // The conversion goes through int64_t so cl keeps the game's 64-bit
 // `cvttss2si rax, xmm0` and then stores the low dword.  Keeping the
@@ -4608,7 +4608,7 @@ struct EventCallbackAdapter
 };
 
 // Asks the held target, or answers false when there is none.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool EventCallbackAdapter::SaveImpl()
 {
     IEventCallback* target = m_pTarget;
@@ -6448,7 +6448,7 @@ void BSTCommonLLMessageQueue::BSTCommonLLMessageQueue_ForEach_BSTSmartPointer(Sa
 
 // @f4 0x14137a010  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_EffectEventRelayFunctor {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;

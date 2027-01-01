@@ -680,7 +680,7 @@ public:
     virtual ~BSSystemFileStorage();
     bool IsGood() const;
 
-    BSSystemFile TheFile;   // name guessed
+    BSSystemFile TheFile;   // src: PDB 1.10.155 (name)
     bool ReadSupported;      // meaning unknown
     bool WriteSupported;      // meaning unknown
     bool FileIsGood;      // meaning unknown
@@ -4924,7 +4924,7 @@ public:
     BSStaticStringT_260() : pString(0), length(0) {}
     const char* Get() const { return pString ? pString : ""; }
 };
-int FormatFixedString260(BSStaticStringT_260*, const char*, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260*, const char*, ...);
 namespace BSPlatform { enum BNetResult : int; }
 typedef std::function<void(BSPlatform::BNetResult, uint64_t, const char*)> DownloadCallback;
 void CreationClub_DownloadCallbackFn(BSPlatform::BNetResult, uint64_t, const char*);
@@ -4986,7 +4986,7 @@ void CreationClub_DownloadCreation(Value* mod) {
                 undefinedVal.Release();
             }
             BSStaticStringT_260 strPath;
-            FormatFixedString260(&strPath, "%s%s-%d.ckm", CreationClub_strCKMDownloadFolder ? CreationClub_strCKMDownloadFolder : "", contentIdVal.String(), branchIdVal.mValue.signedInteger);
+            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s-%d.ckm", CreationClub_strCKMDownloadFolder ? CreationClub_strCKMDownloadFolder : "", contentIdVal.String(), branchIdVal.mValue.signedInteger);
             const char* contentID = contentIdVal.String();
             uint64_t id = BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, contentIdVal.String(), projectIdVal.mValue.signedInteger,
                 branchIdVal.mValue.signedInteger, strPath.Get(), size, CreationClub_DownloadCallbackFn);
@@ -5529,7 +5529,7 @@ public:
 };
 // BSStringT<char,260,FixedLengthMemoryManagementPol>::SPrintF (src: PC_PDB_2019 0x140046b70) and BSsprintf
 // (src: PC_PDB_2019 0x1400431d0), under the names the shared symbol map binds.  src: modding community (Buffout 4 PDB)
-int FormatFixedString260(BSStaticStringT_260* buffer, const char* format, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* buffer, const char* format, ...);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // The game's data folders.  src: PC_PDB_2019 (class name); layout src: reasoned (the root folder's text)
@@ -5606,7 +5606,7 @@ void CreationClub::PopulateLibraryPluginList()
 {
     CreationClub_LibraryPluginArray.RemoveElements(0);
     BSStaticStringT_260 strPath;
-    FormatFixedString260(&strPath, "%sdata", BSGameDataSystemUtility::QInstance().rootPath);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%sdata", BSGameDataSystemUtility::QInstance().rootPath);
     // Captured by the data folder lambda.  src: reasoned
     bool getFileIndex;
     {
@@ -5627,7 +5627,7 @@ void CreationClub::PopulateLibraryPluginList()
     }
     char strcontentId[260] = "";
     const char* ccFolder = sCreationsDownloadDirectory_uValue_str;
-    FormatFixedString260(&strPath, "%s%s", BSGameDataSystemUtility::QInstance().rootPath, ccFolder);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s", BSGameDataSystemUtility::QInstance().rootPath, ccFolder);
     {
         _lambda_b1f9f1be5bfa667e5816c3fc5490d7a8_ ccVisitor = { strcontentId };
         VisitResult result = kVisitContinue;

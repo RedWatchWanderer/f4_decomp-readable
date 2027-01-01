@@ -91,7 +91,7 @@ struct hknpCvxCvxDetectorTimers {
     void exportTimers(hkMonitorStream& stream);
 };
 
-// src: reasoned name, from the timer strings and the class layout
+// src: PDB 1.10.155 (name), from the timer strings and the class layout
 void hknpCvxCvxDetectorTimers::exportTimers(hkMonitorStream& stream)
 {
     char* end = stream.m_end;
@@ -269,7 +269,7 @@ struct hknpCvxCompositeKeysTimers {
     void exportTimers(hkMonitorStream& stream);
 };
 
-// src: reasoned name, from the timer strings and the class layout
+// src: PDB 1.10.155 (name), from the timer strings and the class layout
 void hknpCvxCompositeKeysTimers::exportTimers(hkMonitorStream& stream)
 {
     char* end = stream.m_end;

@@ -1518,7 +1518,7 @@ BSCullingProcess::BSCullingProcess(NiVisibleArray* apVisibleSet)
 // @f4 0x141ccdf10  bsmain/BSCullingProcess.cpp:1680
 namespace ns_BSCullingProcess_dtor {
 // A polymorphic object owned by the culling process: the first virtual slot
-// destroys it, the second releases the last reference.  src: reasoned name
+// destroys it, the second releases the last reference.  src: PDB 1.10.155 (name)
 class BSPortalGraphEntry {
 public:
     virtual ~BSPortalGraphEntry();      // vtable +0x00
@@ -1994,7 +1994,7 @@ struct NiAccumulator {
     virtual bool RegisterObject(Arg* arg) = 0;  // vtable +0x168
 };
 
-// An object with an optional part at +0x190.  src: reasoned name
+// An object with an optional part at +0x190.  src: PDB 1.10.155 (name)
 struct BSCullingProcess {
     char unknown000[0x190];
     NiAccumulator* spAccumulator;
@@ -2041,7 +2041,7 @@ struct BSCullingProcess {
     void PopCullMode();
 };
 
-// src: reasoned; pops one level and restores the saved value of the level below. Name unknown.
+// src: reasoned; pops one level and restores the saved value of the level below.
 void BSCullingProcess::PopCullMode()
 {
     --iCTStackIndex;
@@ -5625,7 +5625,7 @@ struct BSCuller {
     unsigned char QBeginGroupingAlphas(unsigned int i) const;
 };
 
-// src: reasoned; the first byte of entry i. Name unknown.
+// src: reasoned; the first byte of entry i.
 unsigned char BSCuller::QBeginGroupingAlphas(unsigned int auiObj) const
 {
     return entries[auiObj].a;
@@ -5784,7 +5784,7 @@ struct BSCuller {
     uint8_t QEndGroupingAlphas(uint32_t index);
 };
 
-// Returns the first byte of the indexed table entry.  src: reasoned name
+// Returns the first byte of the indexed table entry.  src: PDB 1.10.155 (name)
 uint8_t BSCuller::QEndGroupingAlphas(uint32_t auiObj)
 {
     return (&entries[0])[auiObj].bytes[0];

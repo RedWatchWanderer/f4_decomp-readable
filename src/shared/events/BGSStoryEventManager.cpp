@@ -43,7 +43,7 @@ struct BSStringT_char_1
     unsigned int m_u8;    // 0x08
 };
 
-// The object being constructed.  src: reasoned name
+// The object being constructed.  src: PDB 1.10.155 (name)
 struct BGSRegisteredStoryEvent
 {
     unsigned int uiUniqueID;    // 0x00
@@ -339,7 +339,7 @@ struct BGSStoryEventManager {
     BGSRegisteredStoryEvent* GetEventData(uint32_t index);
 };
 
-// BGSStoryEventManager_GetEventData: returns the address of the record at an index.  src: reasoned name (placeholder kept)
+// BGSStoryEventManager::GetEventData: returns the address of the record at an index.  src: PDB 1.10.155 (name)
 BGSRegisteredStoryEvent* BGSStoryEventManager::GetEventData(uint32_t auiIndex)
 {
     return &RegisteredEventArray_pBuffer[auiIndex];
@@ -738,7 +738,7 @@ void BGSLoadGameBuffer_LoadDataEndian(void* stream, const char* tag, uint32_t a,
 uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* stream);
 void BGSStoryEvent_LoadGame(BGSStoryEvent* entry, void* stream);
 
-// BGSStoryEventManager_LoadGame: reads the event count and then each event entry from the stream.
+// BGSStoryEventManager::LoadGame: reads the event count and then each event entry from the stream.
 void BGSStoryEventManager::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, BGSStoryEvent_uiNextID, 4, 4);

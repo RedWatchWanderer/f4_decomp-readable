@@ -21232,7 +21232,7 @@ public:
     }
 
     unsigned long Flags;
-    union Extra { void* pWeakProxy; } Bonus;   // member name inferred
+    union Extra { void* pWeakProxy; } Bonus;   // src: PDB 1.10.155 (name)
     union VU
     {
         struct VSType
@@ -21294,7 +21294,7 @@ public:
     void* ScopeStack_Data_Size;   // meaning unknown
     void* ScopeStack_Data_Policy;   // meaning unknown
     void* ScopeStack_Data_pHeap;   // meaning unknown
-    bool HandleException;   // A8, name inferred
+    bool HandleException;   // A8, src: PDB 1.10.155 (name)
 };
 
 class Traits : public RefCountBaseGC<328>

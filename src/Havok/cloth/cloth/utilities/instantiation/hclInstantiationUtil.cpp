@@ -11,7 +11,7 @@
 
 // @f4 0x141e18c10  Havok/cloth/cloth/utilities/instantiation/hclInstantiationUtil.cpp:188
 namespace ns_hclInstantiationUtil_instantiateBuffers {
-// hclInstantiationUtil_instantiateBuffers: walks the buffer definitions of a cloth setup and creates a runtime
+// hclInstantiationUtil::instantiateBuffers: walks the buffer definitions of a cloth setup and creates a runtime
 // buffer for each one by its type; unknown types report an error.
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);

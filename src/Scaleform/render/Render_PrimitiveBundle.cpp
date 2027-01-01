@@ -1010,7 +1010,7 @@ static Scaleform::Render::SortKeyInterface& GetBlendA() { return Scaleform_Rende
 static Scaleform::Render::SortKeyInterface& GetBlendB() { return Scaleform_Render_SKI_BlendMode_Start_Instance; }
 static Scaleform::Render::SortKeyInterface& GetOther() { return Scaleform_Render_SKI_BlendMode_End_Instance; }
 
-bool IsInValueSet2_7_13_14(unsigned int mode);
+bool Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(unsigned int mode);
 
 namespace Scaleform {
 namespace Render {
@@ -1028,7 +1028,7 @@ SortKey::SortKey(SortKeyType blendKeyType, BlendMode mode)
 {
     if ((int)blendKeyType == ::Scaleform::Render::SortKey_BlendModeStart)
     {
-        bool alloc = IsInValueSet2_7_13_14(mode);
+        bool alloc = Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(mode);
         Data = (void*)(long long)mode;
         if (alloc)
         {
@@ -5105,8 +5105,8 @@ void **Scaleform_Render_MaskEffect_GetBoundsMatrix(MaskEffect* object, void **ou
 }   // namespace ns_Scaleform_Render_MaskEffect_GetBoundsMatrix
 
 // @f4 0x14239aa00  Scaleform/render/Render_Primitive.h:798
-// src: REASONED reads a 64-bit element at a signed index.
-uint64_t ReadSignedIndexQword(const uint64_t* values, int32_t index) {
+// src: PDB 1.10.155 name Scaleform::Render::RQCacheInterface::GetCache; description (ours): reads a 64-bit element at a signed index.
+uint64_t Scaleform_Render_RQCacheInterface_GetCache(const uint64_t* values, int32_t index) {
     return values[index];
 }
 

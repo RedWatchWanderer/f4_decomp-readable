@@ -11521,8 +11521,8 @@ int MeasureRingDistance128At400And500(const layout::BSTLocklessQueue_PtrMultiPro
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_GetNumElements
 
 // @f4 0x140d2ef60  bscore/bstlocklessqueue.h:211
-// src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance64At200And300(const layout::BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash* fields) {
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::GetNumElements; description (ours): returns the forward distance between two masked ring indices.
+int BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_ptr_64_GetNumElements(const layout::BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash* fields) {
     const int to = fields->uiQueueEnd;
     const int from = fields->uiQueueStart;
     if ((to & 63) >= (from & 63)) {
@@ -11532,8 +11532,8 @@ int MeasureRingDistance64At200And300(const layout::BSTLocklessQueue_PtrMultiProd
 }
 
 // @f4 0x140d2ef80  bscore/bstlocklessqueue.h:211
-// src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance8At80And180(const layout::BSTLocklessQueue_PtrMultiProdCons_MovieResource* fields) {
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::GetNumElements; description (ours): returns the forward distance between two masked ring indices.
+int BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_GetNumElements(const layout::BSTLocklessQueue_PtrMultiProdCons_MovieResource* fields) {
     const int to = fields->uiQueueEnd;
     const int from = fields->uiQueueStart;
     if ((to & 7) >= (from & 7)) {
@@ -11697,8 +11697,8 @@ int MeasureRingDistance64At300And400(const int* fields) {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_MuzzleFlash
 
 // @f4 0x140d2f120  bscore/bstlocklessqueue.h:373
-// src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance8At100And200(const int* fields) {
+// src: PDB 1.10.155 name BSTLocklessQueue::ObjQueueBase::GetNumQueuedElements; description (ours): returns the forward distance between two masked ring indices.
+int BSTLocklessQueue_ObjQueueBase_PtrMultiProdCons_MovieResource_MovieResource_GetNumQueuedElements(const int* fields) {
     const int to = fields[128];
     const int from = fields[64];
     if ((to & 7) >= (from & 7)) {
@@ -11747,8 +11747,8 @@ int MeasureRingDistance128At600And700(const int* fields) {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSAnimationGraphManager
 
 // @f4 0x140d2f1b0  bscore/bstlocklessqueue.h:373
-// src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance128At600And700(const int* fields) {
+// src: PDB 1.10.155 name BSTLocklessQueue::ObjQueueBase::GetNumQueuedElements; description (ours): returns the forward distance between two masked ring indices.
+int BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements(const int* fields) {
     const int to = fields[448];
     const int from = fields[384];
     if ((to & 127) >= (from & 127)) {
@@ -11784,8 +11784,8 @@ int MeasureRingDistance4096AtC000AndC100(const int* fields) {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSTempEffect_4096
 
 // @f4 0x140d2f220  bscore/bstlocklessqueue.h:373
-// src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance32At180And280(const int* fields) {
+// src: PDB 1.10.155 name BSTLocklessQueue::ObjQueueBase::GetNumQueuedElements; description (ours): returns the forward distance between two masked ring indices.
+int BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_2(const int* fields) {
     const int to = fields[160];
     const int from = fields[96];
     if ((to & 31) >= (from & 31)) {
@@ -12330,8 +12330,8 @@ bool HasRingEntries4096WithPendingAt144B8(const int* fields) {
 }   // namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_HasItems
 
 // @f4 0x140d2f680  bssystem/IDeferredDeleter.h:326
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries128WithPendingAtE38(const int* fields) {
+// src: PDB 1.10.155 name QueueWithOverflow::HasItems; description (ours): reports whether either the ring or deferred storage has pending entries.
+bool QueueWithOverflow_TESBoundObject_ptr_HasItems(const int* fields) {
     const int to = fields[448];
     const int from = fields[384];
     const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
@@ -12373,8 +12373,8 @@ bool HasRingEntries8WithPendingAt5B8(const int* fields) {
 }   // namespace ns_QueueWithOverflow_MovieResource_4_HasItems
 
 // @f4 0x140d2f740  bssystem/IDeferredDeleter.h:326
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries128WithPendingAtD38(const int* fields) {
+// src: PDB 1.10.155 name QueueWithOverflow::HasItems; description (ours): reports whether either the ring or deferred storage has pending entries.
+bool QueueWithOverflow_BSPointerHandle_TESObjectREFR_HasItems(const int* fields) {
     const int to = fields[384];
     const int from = fields[320];
     const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
@@ -12446,8 +12446,8 @@ bool HasRingEntries128WithPendingAtE38(const int* fields) {
 }   // namespace ns_QueueWithOverflow_NiPointer_BSCloneReserver_64_HasItems
 
 // @f4 0x140d2f880  bssystem/IDeferredDeleter.h:326
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries32WithPendingAt6B8(const int* fields) {
+// src: PDB 1.10.155 name QueueWithOverflow::HasItems; description (ours): reports whether either the ring or deferred storage has pending entries.
+bool QueueWithOverflow_NiPointer_BSTempEffect_HasItems(const int* fields) {
     const int to = fields[160];
     const int from = fields[96];
     const int count = (to & 31) >= (from & 31) ? ((to & 31) - (from & 31)) : ((to & 31) - (from & 31) + 32);

@@ -3139,8 +3139,8 @@ void Scaleform_Render_StrokeScaler_Clear()
 }
 
 // @f4 0x142433b00  Scaleform/render/Render_GlyphCache.h:201
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields8And10(uint8_t* fields) {
+// src: PDB 1.10.155 name Scaleform::Render::TextureUpdatePacker::Clear; description (ours): initializes the selected object fields to their observed default values.
+void Scaleform_Render_TextureUpdatePacker_Clear(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint32_t*>(fields + 16) = 0;
 }
@@ -3292,9 +3292,10 @@ void Scaleform_ConstructorPOD_ConstructArray_Render(void*, unsigned __int64)
 }
 
 // @f4 0x142433c90  Scaleform/render/Render_GlyphCache.cpp:1259
+// src: PDB 1.10.155 name Scaleform::Render::ImgBlurWrapperX::CopySpanTo.
 struct PixelCopyRegion { unsigned char* Img; unsigned int Pitch; unsigned int Sx; unsigned int Sy; };
-// src: reasoned name; copies bytes into a pitched region at a relative pixel offset.
-void CopyPitchedRegionBytes(PixelCopyRegion* region, unsigned int x, unsigned int y,
+// description (ours): copies bytes into a pitched region at a relative pixel offset.
+void Scaleform_Render_ImgBlurWrapperX_CopySpanTo(PixelCopyRegion* region, unsigned int x, unsigned int y,
     unsigned int count, const void* source)
 {
     unsigned __int64 offset = (region->Sy + y) * region->Pitch;

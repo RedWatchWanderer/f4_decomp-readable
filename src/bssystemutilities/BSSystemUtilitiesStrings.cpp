@@ -105,7 +105,7 @@ struct BSSystemUtilitiesStrings {
     void SetString(int aeType, const char* apcString);
 };
 
-// src: reasoned name (frees the slot's old copy and stores a heap copy of the new string)
+// src: PDB 1.10.155 (name) (frees the slot's old copy and stores a heap copy of the new string)
 void BSSystemUtilitiesStrings::SetString(int aeType, const char* apcString)
 {
     char*& slot = strings[aeType];

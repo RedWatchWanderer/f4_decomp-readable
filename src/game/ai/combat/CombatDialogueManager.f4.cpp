@@ -79,7 +79,7 @@ struct CombatDialogueTopicData
 };
 
 
-// src: reasoned name (holds a write lock for its scope; no lock when given none)
+// src: PDB 1.10.155 (name) (holds a write lock for its scope; no lock when given none)
 class AutoCombatDialogueWriteLock
 {
 public:

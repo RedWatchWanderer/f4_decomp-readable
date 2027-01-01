@@ -46,9 +46,10 @@ extern "C" void finishLoadedObjecthkbEventProperty()
 }
 
 // @f4 0x1419cbf40  Havok/behavior/behavior/classes/reflections/hkbEventReflection.cpp:217
+// src: PDB 1.10.155 name cleanupLoadedObjecthkbEventProperty.
 // src: PC_PDB_2019 0x1419cbf40
 
-void target(hkbClipTrigger* p) {
+void cleanupLoadedObjecthkbEventProperty(hkbClipTrigger* p) {
     if (p->m_pntr) {
         p->m_pntr->removeReference();
     }

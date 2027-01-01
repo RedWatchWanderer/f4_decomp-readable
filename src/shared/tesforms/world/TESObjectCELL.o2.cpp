@@ -5298,7 +5298,7 @@ struct BSTObjectArena {
 };
 
 // Drains remaining uint64 items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         Page* cur = pHead;
@@ -5697,7 +5697,7 @@ struct BSTObjectArena {
 };
 
 // Releases remaining smart pointers and frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~SmartPtr(); ++pCurrHeadPos; if (pCurrHeadPos >= &pHead->cBuffer[32]) PopFront(); --Size; }
     while (pHead != NULL) { PopFront(); }
@@ -5772,7 +5772,7 @@ struct BSTObjectArena {
 };
 
 // Releases remaining handle-ref items and frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -5869,7 +5869,7 @@ struct BSTObjectArena {
 };
 
 // Releases queued 10-bit refcounted smart pointers and frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -9558,7 +9558,7 @@ struct BSTObjectArena {
 };
 
 // Releases remaining smart pointers and recycles or frees active pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) { pCurrHeadPos->~SmartPtr(); ++pCurrHeadPos; if (pCurrHeadPos >= &pHead->cBuffer[32]) PopFront(abFreeMemory); --Size; }
     while (pHead != NULL) { PopFront(abFreeMemory); }
@@ -9732,7 +9732,7 @@ struct BSTObjectArena {
 };
 
 // Releases remaining handle-ref items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -9834,7 +9834,7 @@ struct BSTObjectArena {
 };
 
 // Releases queued 10-bit refcounted smart pointers and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -10066,7 +10066,7 @@ void AdvanceCursor(BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64* s
 
 // @f4 0x1403d9980  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BSLeafAnimNode {
-// A reference-counted object; the second virtual slot is its release.  src: reasoned name
+// A reference-counted object; the second virtual slot is its release.  src: PDB 1.10.155 (name)
 struct NiRefObject {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -14457,7 +14457,7 @@ extern "C" int32_t BSShaderManager_St_uiFrameCount;
 extern "C" float BSShaderManager_St_fBoneTintingTiming;
 
 // Fills the five slots and advances the timing counters.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSShaderManager::UpdateTimers(bool abMenuMode)
 {
     for (int32_t i = 0; i < 5; ++i) {

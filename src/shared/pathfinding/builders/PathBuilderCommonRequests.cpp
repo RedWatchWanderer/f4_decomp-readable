@@ -50,7 +50,7 @@ void BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(void* part, void* k
 void BSPathingSolution_SetLoadedVirtualNodeIndices(BSPathingSolution* target, uint32_t unk1, uint32_t unk2); // refreshes the target
 void BSTArray_Add_BSPathingNode(void* points, void* key, NiPoint3* point);       // sets the point for a key
 
-// src: reasoned name (a capturing visitor; the real name is not known yet).
+// src: PDB 1.10.155 (name) (a capturing visitor).
 // Clears the target's entries for the source's name twice, refreshes the target, then sets the name's point to the
 // default point twice. Always continues.
 bool BuildZeroLengthPath(BSTSmartPointer_BSPathingRequest* aspRequest, BSPathingSolution** aspRetSolution)

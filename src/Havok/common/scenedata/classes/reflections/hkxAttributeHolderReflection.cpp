@@ -8,7 +8,7 @@
 
 // @f4 0x141a894c0  Havok/common/scenedata/classes/reflections/hkxAttributeHolderReflection.cpp:70
 namespace ns_finishLoadedObjecthkxAttributeHolder {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkxAttributeHolder_vftable;
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkxAttributeHolder(void* p)
 
 // @f4 0x141a894e0  Havok/common/scenedata/classes/reflections/hkxAttributeHolderReflection.cpp:76
 namespace ns_cleanupLoadedObjecthkxAttributeHolder {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkxAttributeHolder;
 

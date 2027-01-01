@@ -17083,9 +17083,10 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_long_AS3_Obj_Display_All
 
 // @f4 0x142254c20  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Display_All(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_double_AllocatorDH_double_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Display_All(self, heap, newSize);

@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 // @f4 0x141de1510  Havok/behavior/behavior/classes/reflections/hkbComputeRotationToTargetModifierReflection.cpp:179
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbComputeRotationToTargetModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -15,7 +15,7 @@ void finishLoadedObjecthkbComputeRotationToTargetModifier(void* apThis)
 
 // @f4 0x141de1530  Havok/behavior/behavior/classes/reflections/hkbComputeRotationToTargetModifierReflection.cpp:185
 namespace ns_cleanupLoadedObjecthkbComputeRotationToTargetModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbComputeRotationToTargetModifier;
 

@@ -132,7 +132,7 @@ public:
 
 // A property getter declares no parameters, so the caller's slots are filled
 // with the shared empty name and an unset value and nothing is reported.
-// src: reasoned name (the setter twin's slot reports its single argument)
+// src: PDB 1.10.155 (name) (the setter twin's slot reports its single argument)
 void AutoPropGetFunction::GetParam(uint32_t index, BSFixedString& arsParamName, TypeInfo* arkParamType) const
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
@@ -391,8 +391,8 @@ const void* BGSProcedureRangeExecState::BSScript_Internal_AutoPropSetFunction_Ge
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetStateName
 
 // @f4 0x14276db00  bsscript/BSScriptPropertyTypeInfo.cpp:238
-// src: REASONED clears the selected fields in the output object.
-uint8_t* ClearOutputFieldsAt0And0(const void*, uint8_t* fields) {
+// src: PDB 1.10.155 name BSScript::Internal::AutoPropSetFunction::GetReturnType; description (ours): clears the selected fields in the output object.
+uint8_t* BSScript_Internal_AutoPropSetFunction_GetReturnType(const void*, uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint32_t*>(fields + 0) = 0;
     return fields;

@@ -752,7 +752,7 @@ struct Accelerometer {
     void setRequestedUpdateInterval(double unused, double number);
 };
 
-// Converts a double to the owner's number slot and forwards it.  src: reasoned name
+// Converts a double to the owner's number slot and forwards it.  src: PDB 1.10.155 (name)
 void Accelerometer::setRequestedUpdateInterval(double result, double number)
 {
     Value value;

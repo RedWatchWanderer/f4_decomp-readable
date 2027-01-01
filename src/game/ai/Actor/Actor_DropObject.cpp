@@ -148,7 +148,7 @@ struct Handle {
 
 extern void AIProcess_RemoveQueuedItem(AIProcess* self, TESBoundObject* apObject, unsigned int auiStackIndex);
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* self);
-extern bool BGSInventoryItem_IsEquipped_uint(BGSInventoryItem const* self, unsigned int auiStackID);
+extern bool BGSInventoryItem_IsEquipped(BGSInventoryItem const* self, unsigned int auiStackID);
 extern int TESObjectREFR_IsObjectStackEquippedFunctor_operator_call(void* self, BGSInventoryItem const& arEquippedItem);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* self);
 extern unsigned int AIProcess_GetCurrentAmmoCount(AIProcess const* self, BGSEquipIndex aEquipIndex);
@@ -396,7 +396,7 @@ public:
             BGSInventoryList::Iterator iter = pList->begin();
             BGSInventoryList::Iterator last = pList->end();
             for (; iter != last; ++iter) {
-                if (BGSInventoryItem_IsEquipped_uint(&*iter, 0)) {
+                if (BGSInventoryItem_IsEquipped(&*iter, 0)) {
                     if (arFunctor(*iter) != 1)
                         break;
                 }

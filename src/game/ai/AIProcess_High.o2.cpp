@@ -1560,7 +1560,7 @@ struct Self
 };
 
 // Resolves the scene-graph node for the reference's extra data.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void FindActorEyeObject(Self* self, NiPointer_NiAVObject* arNode)
 {
     if (self == NULL)
@@ -2327,7 +2327,7 @@ struct BSResource_Entry
     void* Data;         // 0x20
 };
 
-// The owner.  src: reasoned name
+// The owner.  src: PDB 1.10.155 (name)
 struct HighProcessData
 {
     char pad000[0x4a0];
@@ -2335,7 +2335,7 @@ struct HighProcessData
 };
 
 // Returns the object's payload when its state is valid.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void* GetLipAnim_Util(HighProcessData* arData)
 {
     if (arData->hLipSynchAnim != NULL)
@@ -9755,10 +9755,11 @@ uint32_t Array::BSTArray_AddUninitialized_SubgraphIdentifier()
 }   // namespace ns_BSTArray_AddUninitialized_SubgraphIdentifier
 
 // @f4 0x140e6bdc0  bscore/BSTArray.inl:731
+// src: PDB 1.10.155 name BSTArray::AddUninitialized.
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t AppendInlineEntryOfSize4(uint8_t* fields) {
+uint32_t BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_AddUninitialized(uint8_t* fields) {
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable, fields};
     return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
@@ -10062,7 +10063,7 @@ struct BSTObjectArena {
 };
 
 // Destroys queued string items and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item_140e6c0d0();
@@ -10722,7 +10723,7 @@ struct BSPathingCell {
     virtual bool QLoaded() = 0;  // vtable +0x50
 };
 
-// An object with an optional part at +0x20.  src: reasoned name
+// An object with an optional part at +0x20.  src: PDB 1.10.155 (name)
 struct BSPathingLocation {
     char unknown000[0x20];
     BSPathingCell* spCell;
@@ -10790,10 +10791,11 @@ uint32_t RandomDialogueStoryEventProcessor_ProcessEvent(uint64_t self, uint64_t 
 }
 
 // @f4 0x140e6d370  shared/ai/ActorValue.h:221
+// src: PDB 1.10.155 name ActorValue::QIDLE_CHATTER_TIME_MAX.
 extern const uint64_t* BSTSingletonImplicit_ActorValue_QInstance();
 
 // src: REASONED reads the requested slot from the shared object.
-uint64_t ReadSharedQwordSlotF0() {
+uint64_t ActorValue_QIDLE_CHATTER_TIME_MAX() {
     return BSTSingletonImplicit_ActorValue_QInstance()[30];
 }
 

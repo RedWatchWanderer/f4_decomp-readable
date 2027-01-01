@@ -2169,6 +2169,7 @@ void hkMeshVertexBufferUtil_convertUint8DwordToInt16(const hkMeshVertexBufferBuf
 }
 
 // @f4 0x142003730  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:947
+// src: PDB 1.10.155 name hkMeshVertexBufferUtil_convertInt16ToUint8Dword.
 struct VertexBuf {
     void* m_start;           // +0x00
     int m_stride;            // +0x08
@@ -2176,7 +2177,7 @@ struct VertexBuf {
     unsigned char m_element_m_numValues;   // +0x0D
 };
 
-void ConvertVertex(const VertexBuf* src, VertexBuf* dst, int count) {
+void hkMeshVertexBufferUtil_convertInt16ToUint8Dword(const VertexBuf* src, VertexBuf* dst, int count) {
     if (src->m_element_m_numValues == 4 && dst->m_element_m_numValues == 4 && src->m_element_m_dataType == 3 &&
         (dst->m_element_m_dataType == 7 || dst->m_element_m_dataType == 8)) {
         const short* s = static_cast<const short*>(src->m_start);

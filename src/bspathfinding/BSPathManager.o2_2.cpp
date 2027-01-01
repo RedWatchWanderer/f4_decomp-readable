@@ -250,7 +250,7 @@ inline MemoryManager* GetMemoryManager()
 
 // The refcounted pointer held by the object.  src: reasoned name
 
-// The owning object.  src: reasoned name
+// The owning object.  src: PDB 1.10.155 (name)
 struct PathManagerMessage
 {
     RefCounted* spTaskData;  // 0x00

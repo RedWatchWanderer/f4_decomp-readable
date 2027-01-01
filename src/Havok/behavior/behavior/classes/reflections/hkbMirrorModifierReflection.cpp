@@ -6,7 +6,7 @@
 #include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141de56d0  Havok/behavior/behavior/classes/reflections/hkbMirrorModifierReflection.cpp:97
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbMirrorModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -18,7 +18,7 @@ void finishLoadedObjecthkbMirrorModifier(void* apThis)
 
 // @f4 0x141de56f0  Havok/behavior/behavior/classes/reflections/hkbMirrorModifierReflection.cpp:103
 namespace ns_cleanupLoadedObjecthkbMirrorModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbMirrorModifier;
 

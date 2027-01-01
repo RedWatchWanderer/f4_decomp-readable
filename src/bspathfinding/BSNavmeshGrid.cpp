@@ -541,8 +541,8 @@ void HeapSort_unsigned_short_BSTArrayHeapAllocator(BSTArray<uint16_t, BSTArrayHe
 }   // namespace ns_HeapSort_unsigned_short_BSTArrayHeapAllocator
 
 // @f4 0x14250dda0  bscore/bstarrayalg.h:305
-// src: REASONED reports whether an entry has a matching key.
-bool ContainsWordKeyAt0Stride2(const BSTArrayHeapAllocator* entries, const uint16_t* key) {
+// src: PDB 1.10.155 name IsInArray; description (ours): reports whether an entry has a matching key.
+bool IsInArray_unsigned_short_ArrayEqualFunctor_unsigned_short(const BSTArrayHeapAllocator* entries, const uint16_t* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
@@ -704,7 +704,7 @@ struct CellList
 };
 
 // Records the cell at (x, y) in the list, if the coordinates are inside the grid.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void AddTriangleArray(CellList* self, Grid* grid, int x, int y)
 {
     if (x < 0)

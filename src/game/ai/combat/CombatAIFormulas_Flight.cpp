@@ -94,7 +94,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatHoverChanceMin_uValue_str;
 extern float fCombatHoverChanceMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0xC0 of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0xC0 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatHoverChanceMin_uValue_str and fCombatHoverChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcHoverChance(Actor* object)
 {
@@ -174,7 +174,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatPerchAttackChanceMin_uValue_str;
 extern float fCombatPerchAttackChanceMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0xD4 of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0xD4 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatPerchAttackChanceMin_uValue_str and fCombatPerchAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcPerchAttackChance(Actor* object)
 {
@@ -213,7 +213,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatFlyingAttackChanceMin_uValue_str;
 extern float fCombatFlyingAttackChanceMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0xDC of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0xDC of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatFlyingAttackChanceMin_uValue_str and fCombatFlyingAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcFlyingAttackChance(Actor* object)
 {

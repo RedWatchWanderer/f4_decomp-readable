@@ -7000,7 +7000,7 @@ struct BSTScatterTableScrapAllocator {
     BSTScatterTableScrapAllocator();
 };
 
-// src: reasoned name; initializes the memory manager and acquires its context.
+// src: PDB 1.10.155 (name); initializes the memory manager and acquires its context.
 BSTScatterTableScrapAllocator::BSTScatterTableScrapAllocator()
 {
     pThreadScrapHeap = ::MemoryManager::Instance().GetThreadScrapHeap();
@@ -7191,7 +7191,7 @@ struct INSTANCE_FILTER {
 };
 extern void BSTArrayBase_ctor(BSTArrayBase* elements);
 
-// src: reasoned name; initializes an empty tagged array and its scrap allocator.
+// src: PDB 1.10.155 (name); initializes an empty tagged array and its scrap allocator.
 INSTANCE_FILTER::INSTANCE_FILTER() : uiLevelOverride(0), tag(0), bEpic(0)
 {
     BSTArrayBase_ctor(&elements);
@@ -7199,13 +7199,14 @@ INSTANCE_FILTER::INSTANCE_FILTER() : uiLevelOverride(0), tag(0), bEpic(0)
 }   // namespace ns_INSTANCE_FILTER_ctor_BGSObjectInstanceExtra
 
 // @f4 0x140042530  shared/tesforms/objects/BGSMod_Object.h:200
+// src: PDB 1.10.155 name BGSMod::Attachment::LoadData::LoadData.
 struct ReferenceRegistry;
 struct RegistrySharedState;
 extern ReferenceRegistry* BGSMod_Attachment_LoadDataT_100_ctor(ReferenceRegistry* registry, void* source,
                                       RegistrySharedState* shared, void* context, void* storage);
 
-// src: reasoned name; initializes a registry and returns the supplied registry object.
-ReferenceRegistry* InitializeReferenceRegistry(ReferenceRegistry* registry, void* apOwner,
+// description (ours): initializes a registry and returns the supplied registry object.
+ReferenceRegistry* BGSMod_Attachment_LoadData_ctor(ReferenceRegistry* registry, void* apOwner,
                                                RegistrySharedState* apParent, void* arArgs, void* apHandleList)
 {
     BGSMod_Attachment_LoadDataT_100_ctor(registry, apOwner, apParent, arArgs, apHandleList);

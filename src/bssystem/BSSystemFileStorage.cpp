@@ -110,7 +110,7 @@ struct BSSystemFileStorage {
     bool IsGood() const;
 };
 
-// src: reasoned; true when active and the 30-bit count is zero. Name unknown.
+// src: reasoned; true when active and the 30-bit count is zero.
 bool BSSystemFileStorage::IsGood() const
 {
     return FileIsGood && (TheFile_uiFlags & 0x3fffffff) == 0;
@@ -247,6 +247,7 @@ BSStorageDefs::ErrorCode BSSystemFileStorage::Seek(__int64 aOffset, BSStorageDef
 }   // namespace ns_BSSystemFileStorage_Seek
 
 // @f4 0x141b62c80  bssystem/BSSystemFileStorage.cpp:101
+// src: PDB 1.10.155 name BSSystemFileStorage::Read.
 struct FileStorage {
     char pad0[0x18];
     uint32_t TheFile_uiFlags;
@@ -259,12 +260,12 @@ struct FileStorage {
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual uint32_t Write(uint64_t size, const void* buf);
+    virtual uint32_t Read(uint64_t size, const void* buf);
 };
 
 uint32_t BSSystemFile_DoRead(uint32_t* flags, const void* buf, uint64_t size, uint64_t* done);
 
-uint32_t FileStorage::Write(uint64_t size, const void* buf)
+uint32_t FileStorage::Read(uint64_t size, const void* buf)
 {
     if (ReadSupported) {
         bool hitEOF = false;

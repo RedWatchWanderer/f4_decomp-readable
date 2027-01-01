@@ -218,7 +218,7 @@ enum COMPONENT_ID
     COMPONENT_ID_CKWD = 0x44574b43,   // the keywords
 };
 
-// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
+// src: PDB 1.10.155 (name) (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a piece of armor, or null.
 BaseFormComponent* GetComponentsARMO(TESForm* apForm, unsigned int auiType)
 {
@@ -666,7 +666,7 @@ struct Reader
 
 extern "C" void TESFile_GetChunkData_uint(TESFile* stream, uint8_t* buffer, uint32_t size);
 
-// Reads the serialized bytes into the object.  src: reasoned name
+// Reads the serialized bytes into the object.  src: PDB 1.10.155 (name)
 void InstanceData::Load(TESFile* apFile)
 {
     Reader reader;
@@ -809,12 +809,13 @@ extern "C" void TESObjectARMO_InstanceData_CreateBlockBashData(InstanceData* sel
 }   // namespace ns_TESObjectARMO_InstanceData_CreateBlockBashData
 
 // @f4 0x140331360  shared/tesforms/objects/TESObjectARMO.cpp:727
+// src: PDB 1.10.155 name TESObjectARMO::InstanceData::DeleteBlockBashData.
 class ArmorInstanceExtra {
 public:
   virtual ~ArmorInstanceExtra();
 };
 // src: RTTI for TESObjectARMO::InstanceData, reasoned owned extra-data cleanup.
-void ClearArmorInstanceExtra(void *instance) {
+void TESObjectARMO_InstanceData_DeleteBlockBashData(void *instance) {
   ArmorInstanceExtra **extra = reinterpret_cast<ArmorInstanceExtra **>(
       static_cast<uint8_t *>(instance) + 0x20);
   if (*extra)
@@ -5550,8 +5551,8 @@ BGSMod_Property_Bridge_TESFurniture_InstanceData_GetViewablePropertyName_Result*
 }
 
 // @f4 0x1403357e0  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_ArmorAddon_BSTArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
 }
 

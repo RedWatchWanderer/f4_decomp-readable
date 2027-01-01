@@ -4858,7 +4858,7 @@ void SetNestedDwordAt58Offset70(uint32_t* const* fields, uint32_t aeClampMode) {
 // @f4 0x1427ca060  gamebryo/corelibs/nimain/NiAlphaProperty.inl:115
 namespace ns_NiAlphaProperty_SetEnableEditorAlphaRef {
 // NiAlphaProperty_SetEnableEditorAlphaRef: sets or clears flag 0x8000 of the 16-bit flags at +0x28.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiAlphaProperty {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

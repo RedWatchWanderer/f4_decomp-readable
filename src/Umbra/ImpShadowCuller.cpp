@@ -576,8 +576,8 @@ bool ImpShadowCuller::isAABBActivePlanes(__m128 lowArg, __m128 highArg, ActivePl
 }   // namespace ns_Umbra_ImpShadowCuller_isAABBActivePlanes
 
 // @f4 0x1428b8660
-// src: REASONED copies the observed fields in order.
-void CopyDword0To86ACAnd4To86B0And8To86B4(uint32_t* dest, const uint32_t* src) {
+// src: PDB 1.10.155 name Umbra::ImpShadowCuller::setLightDir; description (ours): copies the observed fields in order.
+void Umbra_ImpShadowCuller_setLightDir(uint32_t* dest, const uint32_t* src) {
     dest[8619] = src[0];
     dest[8620] = src[1];
     dest[8621] = src[2];

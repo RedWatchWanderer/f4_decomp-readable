@@ -375,7 +375,7 @@ public:
     void* pStack;
 };
 
-bool HasIndexedStackActivity(const void* apItem, uint32_t auiIndex);
+bool BGSInventoryItem_IsEquipped(const void* apItem, uint32_t auiIndex);
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -832,7 +832,7 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
             BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::iterator it = pInvList->data.begin();
             BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::iterator end = pInvList->data.end();
             for (; it != end; ++it) {
-                if (HasIndexedStackActivity(it.ptr(), 0)) {
+                if (BGSInventoryItem_IsEquipped(it.ptr(), 0)) {
                     if (FindPowerArmorUnwearablesConditionFunctor_operator_call(&collectUnwearablesFunc, *it) != BSContainer::kContinue) {
                         break;
                     }

@@ -483,6 +483,7 @@ BSValueNode* BSValueNode_ctor_NiNode(BSValueNode* pNode, ValueObject* apNode)
 }   // namespace ns_BSValueNode_ctor_NiNode
 
 // @f4 0x141cae440  bsmain/BSValueNode.cpp:250
+// src: PDB 1.10.155 name BSValueNode::ParseNameForValue.
 // src: modding community (BSFixedString: one pooled string)
 struct ValueNodeName {
     const char* pData;
@@ -560,7 +561,7 @@ inline bool IsValueCharacter(char c)
 
 // src: modding community (BSValueNode: its value comes from the number at the end of its name) and RTTI (slot 67).
 // Reads the value suffix of the node's name into +0x144 and reports whether there was one.
-bool ParseValue(ValueNodeView* node)
+bool BSValueNode_ParseNameForValue(ValueNodeView* node)
 {
     bool found = false;
     const char* pValue = BSFixedString_QString(&node->m_kName);
@@ -667,14 +668,14 @@ void BSValueNode::BSValueNode_SetAppCulled(bool bAppCulled)
 
 // @f4 0x141cae580  bsmain/BSValueNode.cpp:61
 namespace ns_BSValueNode_ReserveAssociatedObject {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct NiObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x148.  src: reasoned name
+// An object holding a counted pointer at +0x148.  src: PDB 1.10.155 (name)
 struct BSValueNode {
     char unknown000[0x148];
     NiObject* spReservedObject;
@@ -969,7 +970,7 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode(void* value
 
 // @f4 0x141cae9b0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_char_BSValueNode {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -981,7 +982,7 @@ struct NiBinaryStream {
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -1105,8 +1106,8 @@ const NiRTTI* BSValueNode::GetRTTI() const
 }   // namespace ns_BSValueNode_GetRTTI
 
 // @f4 0x141caeb00  bsmain/BSValueNode.h:61
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt140Mask1(uint8_t* fields, bool abBillboard) {
+// src: PDB 1.10.155 name BSValueNode::SetBillboardWorldZ; description (ours): sets or clears one field bit according to the requested state.
+void BSValueNode_SetBillboardWorldZ(uint8_t* fields, bool abBillboard) {
     if (abBillboard) {
         fields[320] |= 0x1;
     } else {

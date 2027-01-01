@@ -1494,8 +1494,8 @@ bool RenderPassArray::BSShaderProperty_RenderPassArray_IsEmpty() const
 }   // namespace ns_BSShaderProperty_RenderPassArray_IsEmpty
 
 // @f4 0x1427bcc90  bsshader/BSShaderProperty.h:674
-// src: REASONED combines the inputs with a left shift of eight bits.
-uint32_t CombineDwordsWithByteShift(uint32_t low, uint32_t high) {
+// src: PDB 1.10.155 name BSShaderProperty::MakePassState; description (ours): combines the inputs with a left shift of eight bits.
+uint32_t BSShaderProperty_MakePassState(uint32_t low, uint32_t high) {
     return (high << 8) | low;
 }
 

@@ -1838,7 +1838,7 @@ namespace hknpCharacterState {
 }
 
 
-// The character controller; its context sits at +0x2a0.  src: reasoned name
+// The character controller; its context sits at +0x2a0.  src: PDB 1.10.155 (name)
 class bhkCharacterController {
 public:
     uint8_t m_pad000[0x2a0];
@@ -4926,7 +4926,7 @@ struct A {
     uint32_t flags;     // +4
 };
 
-// Return value of the 0x3d0 slot.  src: reasoned name
+// Return value of the 0x3d0 slot.  src: PDB 1.10.155 (name)
 struct ActorValueInfo {
     char pad000[0x170];
     int32_t eAVType;   // +0x170
@@ -4964,7 +4964,7 @@ extern "C" Iface* pPlayer;
 extern "C" int32_t iPCStartSpellSkillLevel_uValue_str;
 extern "C" void Actor_AddSpell(void* iface, SpellItem* self);
 
-// Tests the flag and distance before reporting the object.  src: reasoned name
+// Tests the flag and distance before reporting the object.  src: PDB 1.10.155 (name)
 int SetStartSpellFunctor(SpellItem* apForm)
 {
     A* a = apForm->vtbl->slot400(apForm);
@@ -5415,7 +5415,7 @@ struct ByteContext {
     uint8_t* abShow;   // +0x08
 };
 
-// Forwards the two byte arguments to the processor.  src: reasoned name
+// Forwards the two byte arguments to the processor.  src: PDB 1.10.155 (name)
 void EnableLightEffects(void* apRoot, uint8_t abShow, uint8_t abRecurse)
 {
     if (!apRoot)
@@ -8020,6 +8020,7 @@ void Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_f7a89a05
 
 // @f4 0x140ecac60  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 struct ScatterTableEntry
 {
     uint32_t key;
@@ -8036,8 +8037,8 @@ struct ScatterTable
     ScatterTableEntry* sentinel;
 };
 
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint32_t* key)
+// description (ours): (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
+bool BSTScatterTableKernel_unsigned_int_SayOnceTimeStampStruct_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint32_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -8069,6 +8070,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 }
 
 // @f4 0x140ecad30  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -8085,8 +8087,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_TESQuest_ptr_QuestTargetArray_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -11093,7 +11095,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_StatInventoryVisitor(void* arFun
 
 // @f4 0x140ecea10  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_247a5d98 {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -12086,7 +12088,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x40.  src: reasoned name
+// An object with a member at +0x40.  src: PDB 1.10.155 (name)
 struct ProcessLists {
     char unknown000[0x40];
     Member HighActorHandleArray;

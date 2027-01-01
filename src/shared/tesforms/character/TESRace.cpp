@@ -1162,7 +1162,7 @@ BGSHeadPart* TESRace::TESRace_GetDefaultHeadPart(int32_t aeSex, uint32_t aeType)
 
 // @f4 0x140602c50  shared/tesforms/character/TESRace.cpp:2778
 namespace ns_TESRace_AddDefaultHeadPart {
-bool IsSelectedValue(int32_t value);
+bool BGSHeadPart_GetMustHeadPartBeUnique(int32_t value);
 
 struct BGSHeadPart {
     uint64_t unk00;
@@ -1207,7 +1207,7 @@ bool TESRace_AddDefaultHeadPartSimple(SlotOwner* owner, int32_t slot, BGSHeadPar
 // Clears slot first when item's type is selected and the slot already holds an item of that type, then equips.
 bool TESRace_AddDefaultHeadPart(SlotOwner* owner, int32_t aeSex, BGSHeadPart* apHeadPart) {
     if (apHeadPart) {
-    if (IsSelectedValue(apHeadPart->eType)) {
+    if (BGSHeadPart_GetMustHeadPartBeUnique(apHeadPart->eType)) {
         SlotGroup* group = GetGroup(owner, aeSex);
         BGSHeadPart* found = 0;
         int32_t type = apHeadPart->eType;
@@ -1722,7 +1722,7 @@ __forceinline void* L31C0Allocate(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-// src: reasoned name (adds an item to a kind's list; the real name is not known yet).
+// src: PDB 1.10.155 (name) (adds an item to a kind's list).
 // Makes the kind's holder and its item list on first use, then appends the item.
 void TESRace::AddAvailableHairColor(int32_t aeSex, BGSColorForm* apColor)
 {
@@ -2030,7 +2030,7 @@ inline bool P3780Bit(uint32_t flags, int bit)
     return (flags >> bit) & 1;
 }
 
-// src: reasoned name (rebuilds the model names; the real name is not known yet).
+// src: PDB 1.10.155 (name) (rebuilds the model names).
 // For each of the two models (the first for both when flag 9 is set): splits its path and stores the name built
 // from the parts in the object's names at +0x348.
 void TESRace::InitializeRootBehaviorGraphNames()
@@ -2864,14 +2864,14 @@ bool TESRace::QCanUseWeaponType(int aeType) const
 
 // @f4 0x140603fb0  shared/tesforms/character/TESRace.cpp:2287
 namespace ns_TESRace_QCanUseWeapons {
-// The object holding the flag word tested here.  src: reasoned name
+// The object holding the flag word tested here.  src: PDB 1.10.155 (name)
 struct TESRace {
     char pad00[0x5f0];
     uint32_t uiValidEquipTypes;     // +0x5f0
     bool QCanUseWeapons();
 };
 
-// Tells whether any of the low selection bits is set.  src: reasoned name
+// Tells whether any of the low selection bits is set.  src: PDB 1.10.155 (name)
 bool TESRace::QCanUseWeapons()
 {
     return (uiValidEquipTypes & 0x1fe) > 0;
@@ -3944,7 +3944,7 @@ namespace BGSCharacterMorph {
 enum WeightComponent {};
 }
 int BSsprintf(char *, unsigned __int64, char const *, ...);
-char const * GetBodyMorphName(int);
+char const * BGSCharacterMorph_GetWeightComponentName(int);
 class TESRace {
 public:
     void GetBodyMorphBoneBaseScalesFilename(SEX aeSex, BGSCharacterMorph::WeightComponent aeComponent, char * apBuffer, unsigned __int64 auiBufferSize) const;
@@ -3960,7 +3960,7 @@ void TESRace::GetBodyMorphBoneBaseScalesFilename(SEX aeSex, BGSCharacterMorph::W
     uint32_t a2 = (uint32_t)aeComponent;
     char *v1;
 
-    v1 = ((char *)(GetBodyMorphName(a2)));
+    v1 = ((char *)(BGSCharacterMorph_GetWeightComponentName(a2)));
     BSsprintf(apBuffer, auiBufferSize, (char const *)("Meshes\\Actors\\Character\\CharacterAssets\\%sBoneScales%s%s.txt"), ((uint64_t)((TESForm *)self)->GetFormEditorID()), (&sexName)[(int)a1], v1);
     return;
 }
@@ -4543,7 +4543,7 @@ struct TESRace
 };
 
 // Checks whether the sub-object accepts the singleton's value.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool TESRace::GetIsVampire()
 {
     BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -5531,7 +5531,7 @@ int32_t TESRace_lambda_dd857c46_operator_call(lambda_dd857c46* self, void* apEnt
 // @f4 0x1406081b0  shared/tesforms/character/TESRace.cpp:3597
 namespace ns_TESRace_lambda_d1f4dbee_operator_call {
 // The owner keeps two destination lists near the end of its record. Stand-in
-// fields are declared by name at their offsets.  src: reasoned name
+// fields are declared by name at their offsets.  src: PDB 1.10.155 (name)
 struct BGSBodyPart {
     void* unused000;  // +0x000
     void* unused008;  // +0x008
@@ -6396,6 +6396,7 @@ void Array::ForEachRemovable(Ctx* aFunctor, bool abRemoveFast) {
 }   // namespace ns_BSTArray_ConditionalRemove_BGSCharacterMorph
 
 // @f4 0x140609630  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -6412,8 +6413,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_TESRace_ptr_IDLE_CHATTER_VALUE_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -12666,8 +12667,8 @@ float BGSBodyPart_GetOnCrippleGenericDebrisScale(layout::BGSBodyPart* object)
 }
 
 // @f4 0x14060f810  shared/tesforms/character/TESRace.h:487
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt1A0By1(const uint32_t* fields) {
+// src: PDB 1.10.155 name TESRace::GetPlayable; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t TESRace_GetPlayable(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[104]) & 0x1;
 }
 
@@ -13004,7 +13005,7 @@ void* BSTScatterTableEntry_QKey_BONE_MODIFIER_MIN_MAX(void* self) { return self;
 // @f4 0x14060fd20  shared/ai/ActorValue.h:232
 namespace ns_ActorValue_QMASS {
 // ActorValue_QMASS: the pointer at +0x148 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -13061,7 +13062,7 @@ void* ActorValue_QMASS()
 // @f4 0x14060fda0  shared/ai/ActorValue.h:277
 namespace ns_ActorValue_QRESTORE_AP_RATE {
 // ActorValue_QRESTORE_AP_RATE: the pointer at +0x2A8 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -13162,7 +13163,7 @@ void* ActorValue_QRESTORE_AP_RATE()
 // @f4 0x14060fdc0  shared/ai/ActorValue.h:254
 namespace ns_ActorValue_QRESTORE_CONDITION_RATE {
 // ActorValue_QRESTORE_CONDITION_RATE: the pointer at +0x1F0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -13240,7 +13241,7 @@ void* ActorValue_QRESTORE_CONDITION_RATE()
 // @f4 0x14060fde0  shared/ai/ActorValue.h:276
 namespace ns_ActorValue_QRESTORE_HEALTH_RATE {
 // ActorValue_QRESTORE_HEALTH_RATE: the pointer at +0x2A0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -13795,7 +13796,7 @@ struct UnkOwner
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_TESRace(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSTScatterTableKernel_TESRace_ptr_IDLE_CHATTER_VALUE_ConditionalRemoveAt_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
 void BSTHashMapBase_Remove_TESRace(UnkOwner* owner, uint64_t* aKey)
 {
@@ -13803,18 +13804,18 @@ void BSTHashMapBase_Remove_TESRace(UnkOwner* owner, uint64_t* aKey)
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_TESRace(table, table->pTable, hash, aKey, &result);
+    BSTScatterTableKernel_TESRace_ptr_IDLE_CHATTER_VALUE_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESRace
 
 // @f4 0x1406106c0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_TESRace {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESRace(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_TESRace_ptr_IDLE_CHATTER_VALUE_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_TESRace(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESRace(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_TESRace_ptr_IDLE_CHATTER_VALUE_ConditionalRemoveAt_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TESRace
 
@@ -14004,7 +14005,7 @@ struct BSTScatterTableBase
 };
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned int* hash, const char* name, int flags);
-extern void BSTScatterTableKernel_ConditionalRemoveAt_TESRace(BSTScatterTableBase* table, void* buckets, unsigned int hash, const char** name, bool* inserted);
+extern void BSTScatterTableKernel_TESRace_ptr_IDLE_CHATTER_VALUE_ConditionalRemoveAt_AlwaysMatchFunctor(BSTScatterTableBase* table, void* buckets, unsigned int hash, const char** name, bool* inserted);
 
 // src: reasoned name (hashes the name and inserts it into the table)
 void InsertHashedName(BSTScatterTableBase* table, const char** aKey)
@@ -14012,7 +14013,7 @@ void InsertHashedName(BSTScatterTableBase* table, const char** aKey)
     unsigned int hash;
     bool inserted;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_TESRace(table, table->pTable, hash, aKey, &inserted);
+    BSTScatterTableKernel_TESRace_ptr_IDLE_CHATTER_VALUE_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &inserted);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESRace
 

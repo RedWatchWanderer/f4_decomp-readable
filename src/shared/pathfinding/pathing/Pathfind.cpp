@@ -786,7 +786,7 @@ struct LookupKey {
     uint32_t second;  // 0x04
 };
 
-// The object that supplies the first key half at 0x14.  src: reasoned name
+// The object that supplies the first key half at 0x14.  src: PDB 1.10.155 (name)
 struct TESWorldSpace {
     char pad00[0x14];
     uint32_t iFormID;  // 0x14
@@ -1739,7 +1739,7 @@ extern "C" bool BSPathingLocation_ResolveNavMeshInfo(void* object);
 extern "C" bool Pathing_CheckNavmeshesConnected(void* owner, void* first, void* second);
 
 // The state object whose first field at +0x10 is used.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSPathingLocation {
     char pad0[0x10];
     void* pNavMesh;  // +0x10
@@ -1850,7 +1850,7 @@ float Pathing_GetExteriorCellWidth()
 
 // @f4 0x14076c070  shared/pathfinding/pathing/Pathfind.cpp:1974
 namespace ns_Pathing_GetPathingCell_TESObjectREFR {
-// Pathing_GetPathingCell_TESObjectREFR: 186 bytes.
+// Pathing::GetPathingCell: 186 bytes.
 // Real name (PC_PDB_2019): Pathing::GetPathingCell
 // Declaration: bool Pathing::GetPathingCell(TESObjectREFR const* apRef, BSTSmartPointer<BSPathingCell,BSTSmartPointerIntrusiveRefCount>& aspRetCell)
 // Decorated: ?GetPathingCell@Pathing@@QEAA_NPEBVTESObjectREFR@@AEAV?$BSTSmartPointer@VBSPathingCell@@UBSTSmartPointerIntrusiveRefCount@@@@@Z
@@ -3577,7 +3577,7 @@ uint32_t Find_PathingCell(const BSTArray* arArray, const PathingCellInfo* arValu
 
 // @f4 0x14076e270  bscore/bstarrayalg.h:226
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+// src: PDB 1.10.155 name Find; description (ours): layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
     void* items[32];
     PointerBlock* next;
@@ -3617,8 +3617,8 @@ struct SegmentedPointerArray {
     }
 };
 
-// src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value,
+// description (ours): (index of the element equal to *value in read order, -1 when absent)
+int Find_BSTSmartPointer_BSNavmesh_ArrayEqualFunctor_BSTSmartPointer_BSNavmesh(SegmentedPointerArray* array, void* const* value,
     const ArrayEqualFunctor<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> >& arFunctor)
 {
     unsigned int iretIndex = 0;
@@ -7929,7 +7929,7 @@ static inline BSTScatterTableEntry* AllocEntries(void* alloc, uint32_t n) {
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;

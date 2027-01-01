@@ -449,7 +449,7 @@ struct PLAYER_TARGET_LOC {
     }
 };
 
-// src: reasoned name (reference-counted scene object)
+// src: PDB 1.10.155 (name) (reference-counted scene object)
 class NiAVObject {
 public:
     virtual void Unk0();

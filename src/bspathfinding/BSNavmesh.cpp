@@ -4500,7 +4500,7 @@ private:
     BSTScatterTable<BSTArray<unsigned short>*> precuts;
 };
 
-// src: reasoned name, confirmed by the registered symbol
+// src: PDB 1.10.155 (name), confirmed by the registered symbol
 void BSNavmesh::RemovePrecutsForID(unsigned int aPrecutID)
 {
     BSTArray<unsigned short>* triangles = 0;
@@ -9527,7 +9527,7 @@ struct BSTObjectArena {
 };
 
 // Releases remaining smart pointers and frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~SmartPtr(); ++pCurrHeadPos; if (pCurrHeadPos >= &pHead->cBuffer[128]) PopFront(); --Size; }
     while (pHead != NULL) { PopFront(); }
@@ -10409,7 +10409,7 @@ struct BSTObjectArena {
 };
 
 // Releases remaining smart-pointer items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();

@@ -53,13 +53,13 @@ void TES_PurgeBufferedCells(TES* apThis)
 }   // namespace ns_TES_PurgeBufferedCells
 
 // @f4 0x1400f7180  shared/fileio/TES.cpp:3565
+// src: PDB 1.10.155 name TES::ClearCellsForWorld.
 extern "C" {
 extern uint32_t iExteriorBufferSize_uValue_str;
 void TES_RemoveCellFromExteriorBuffer(void* owner, void* entry, bool remove);
 }
 
-// src: reasoned name
-void RemoveEntriesMatchingSource(layout::TES* owner, const void* source)
+void TES_ClearCellsForWorld(layout::TES* owner, const void* source)
 {
     uint32_t count = iExteriorBufferSize_uValue_str;
     for (uint32_t i = 0; i < count; ++i) {
@@ -651,7 +651,7 @@ extern "C" int32_t MemoryManager_Instance_uiinitFence;
 
 extern "C" void MemoryManager_UpdateInitState(void* memoryManager, int32_t* state);
 
-// A reference-counted object whose second virtual slot releases it.  src: reasoned name
+// A reference-counted object whose second virtual slot releases it.  src: PDB 1.10.155 (name)
 struct ImageSpaceModifierInstance {
     virtual void slot0();
     virtual void DeleteThis();   // +0x08

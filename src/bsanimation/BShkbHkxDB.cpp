@@ -2403,6 +2403,7 @@ bool ScatterTablea8b60::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixe
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB
 
 // @f4 0x1414a8cd0  bscore/BSTScatterTable.h:1058
+// src: PDB 1.10.155 name BSTScatterTableBase::SetAtImpl.
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -2415,8 +2416,7 @@ struct EntryOwner
     void* pTable;
 };
 
-// src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
+unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_BSAnimationDBData_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
     unsigned int index;
@@ -6358,7 +6358,7 @@ extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData;
 extern StreamRequest* BSTIntrusiveRBTree_Search_BSAnimationDBData(StreamRequest*, const StreamRequestKey&);
 extern void BSTIntrusiveRBTree_Remove_BSAnimationDBData(StreamRequest*);
 extern void BSTIntrusiveRBTree_Insert_BSAnimationDBData(StreamRequest**, StreamRequest*, StreamRequest**);
-extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationDBData(IncomingQueue*);
+extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next(IncomingQueue*);
 extern void BSResource_Streamer_ReleaseRequestList_BSAnimationDBData(Streamer*, StreamRequest**);
 
 struct Streamer {
@@ -6446,7 +6446,7 @@ void BSResource_Streamer_Reschedule_BSAnimationDBData(Streamer* queue, unsigned 
             queue->insert(node);
             node = next;
         }
-        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationDBData(&queue->Queue_Queued)) {
+        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next(&queue->Queue_Queued)) {
             _mm_mfence();
             if (entry->active()) {
                 unsigned priority = entry->priority();

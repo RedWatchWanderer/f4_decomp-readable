@@ -636,8 +636,8 @@ struct Functor
 void TESFurniture_InitItemImpl(BGSTerminal* self) throw();
 void TESCondition_InitItem(void* condition, BGSTerminal* owner) throw();
 void BSTArray_ForEach_lambda_9ea1470d(void* table, Functor* functor) throw();
-void SetDwordBitAt17CMask40000000(uint32_t* object, bool value) throw();
-void SetDwordBitAt10Mask8(uint32_t* object, bool value) throw();
+void TESFurniture_SetCanSitOn(uint32_t* object, bool value) throw();
+void TESForm_SetInitialized(uint32_t* object, bool value) throw();
 
 struct BGSTerminal
 {
@@ -672,8 +672,8 @@ void BGSTerminal::BGSTerminal_InitItemImpl()
     int iindex = 0;
     Functor functor = { this, itempint, &iindex };
     BSTArray_ForEach_lambda_9ea1470d(MenuItemA_pBuffer, &functor);
-    SetDwordBitAt17CMask40000000((uint32_t*)this, true);
-    SetDwordBitAt10Mask8((uint32_t*)this, true);
+    TESFurniture_SetCanSitOn((uint32_t*)this, true);
+    TESForm_SetInitialized((uint32_t*)this, true);
 }
 }   // namespace ns_BGSTerminal_InitItemImpl
 
@@ -800,7 +800,7 @@ public:
     const char* c_str() const { return pString ? pString : ""; }
 };
 
-int FormatFixedString260(BSStaticStringT_260* out, const char* format, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* out, const char* format, ...);
 
 class ObjectRefHandle
 {
@@ -1009,7 +1009,7 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
                         else if (plock->pKey)
                         {
                             const char* format = sHackingKeyOnly_uValue_str;
-                            FormatFixedString260(&message, format, plock->pKey->name.GetFullName());
+                            BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&message, format, plock->pKey->name.GetFullName());
                         }
                         else if (elockLevel == 4)
                             BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&message, sTerminalPasswordRequired_uValue_str, 0);
@@ -1571,7 +1571,7 @@ ConcreteFormFactory<BGSTerminal, 55>::ConcreteFormFactory(const char* name)
 // @f4 0x140308e40  shared/tesforms/objects/BGSTerminal.h:74
 namespace ns_BGSTerminal_BodyTextItem_ctor_2 {
 // BGSTerminal_BodyTextItem_ctor_2: runs BGSLocalizedString_ctor on itself and TESCondition_ctor on its part at +0x08; returns itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct TESCondition {
     uint64_t pHead;  // 00
 

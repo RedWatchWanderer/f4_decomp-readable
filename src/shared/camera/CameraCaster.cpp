@@ -101,7 +101,7 @@ class OwnedHeldObject;
 
 void CameraCollisionRigImpl_scalar_deleting_dtor(OwnedHeldObject* object, uint32_t flags);  // the object's deleting destructor
 
-// src: reasoned name. A holder owning one object.
+// src: PDB 1.10.155 (name). A holder owning one object.
 struct CameraCollisionRig {
     OwnedHeldObject* pImpl;  // 00
 };
@@ -154,13 +154,13 @@ class OwnedHeldObject;
 
 void CameraCollisionRigImpl_scalar_deleting_dtor(OwnedHeldObject* object, uint32_t flags);  // the object's deleting destructor
 
-// src: reasoned name. A holder owning one object.
+// src: PDB 1.10.155 (name). A holder owning one object.
 struct CameraCollisionRig {
     OwnedHeldObject* pImpl;  // 00
     void Destroy();
 };
 
-// src: reasoned name (one instance of a template). Deletes the held object when there is one and forgets it.
+// src: PDB 1.10.155 (name) (one instance of a template). Deletes the held object when there is one and forgets it.
 void CameraCollisionRig::Destroy()
 {
     if (pImpl) {
@@ -191,7 +191,7 @@ struct StampScratch {
 class StampedThing;
 const uint64_t* CameraCollisionRigImpl_CalculateAdjustment(StampedThing* thing, StampScratch* scratch);  // the thing's stamp
 
-// src: reasoned name. A handle holding the thing (may be empty).
+// src: PDB 1.10.155 (name). A handle holding the thing (may be empty).
 struct CameraCollisionRig {
     StampedThing* pImpl;  // 00
 };
@@ -249,13 +249,13 @@ struct CameraCollisionRigImpl {
     float AdjustmentSpring_fSpringConstant;       // 200
 };
 
-// src: reasoned name. A handle holding the object (may be empty).
+// src: PDB 1.10.155 (name). A handle holding the object (may be empty).
 struct CameraCollisionRig {
     CameraCollisionRigImpl* pImpl;  // 00
     void Reset();
 };
 
-// src: reasoned name. Restarts the held object's stamps at now with a rate of one.
+// src: PDB 1.10.155 (name). Restarts the held object's stamps at now with a rate of one.
 void CameraCollisionRig::Reset()
 {
     CameraCollisionRigImpl* object = pImpl;

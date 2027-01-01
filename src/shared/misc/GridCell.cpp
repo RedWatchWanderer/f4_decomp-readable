@@ -558,7 +558,7 @@ namespace ns_GridCellArray_RunReferenceMovement {
 struct GridNode;
 
 // The square grid: the edge count at +0x10 and the row-major cell array at
-// +0x18.  src: reasoned name
+// +0x18.  src: PDB 1.10.155 (name)
 struct GridCellArray
 {
     char pad00[0x10];
@@ -580,7 +580,7 @@ struct GridCellArray
 // Applies the grid node to the argument.  src: reasoned name
 extern "C" void TESObjectCELL_RunReferenceMovement(GridNode* pNode, void* pArg);
 
-// Visits every populated cell of the square grid.  src: reasoned name
+// Visits every populated cell of the square grid.  src: PDB 1.10.155 (name)
 void GridCellArray::RunReferenceMovement(void* arOutRefsToMoveToNewSpacesA)
 {
     for (uint32_t x = 0; x < iDimension; ++x)

@@ -81,7 +81,7 @@ LazyResult* ShakeData_ctor(LazyStatic* object);  // sets up the static object an
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_ShakeData_QBuffer_cBuffer;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_ShakeData;  // the cached result
 
-// src: reasoned name (one instance of a lazy initializer). Sets up the static object the first time.
+// src: PDB 1.10.155 (name) (one instance of a lazy initializer). Sets up the static object the first time.
 void InitCameraShake()
 {
     if (!BSTSingletonSDMBase_pinstanceS_ShakeData) {
@@ -120,7 +120,7 @@ float GetCameraShakeCurrentTime()
 namespace ns_GetCameraShakeCurrentTime {
 extern float fCameraShakeCurrentTime;  // a float setting or constant
 
-// src: reasoned name (one instance of a value getter). Returns the float.
+// src: PDB 1.10.155 (name) (one instance of a value getter). Returns the float.
 float GetCameraShakeCurrentTime()
 {
     return fCameraShakeCurrentTime;

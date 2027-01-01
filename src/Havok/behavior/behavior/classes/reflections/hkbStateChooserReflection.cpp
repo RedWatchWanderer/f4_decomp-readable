@@ -14,7 +14,7 @@
 
 // @f4 0x141ddf8b0  Havok/behavior/behavior/classes/reflections/hkbStateChooserReflection.cpp:96
 namespace ns_finishLoadedObjecthkbStateChooserWrapper {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbStateChooserWrapper_vftable;
 
@@ -29,7 +29,7 @@ void finishLoadedObjecthkbStateChooserWrapper(void* p)
 
 // @f4 0x141ddf8d0  Havok/behavior/behavior/classes/reflections/hkbStateChooserReflection.cpp:102
 namespace ns_cleanupLoadedObjecthkbStateChooserWrapper {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbStateChooserWrapper;
 

@@ -88,7 +88,7 @@ void Scaleform_GFx_Value_operator_assign(void* part, void* value);  // updates t
 void nsButtonBarMenu_SetButtonHintData(ButtonHintBar* updater);   // the alternate step
 void nsButtonBarMenu_HideButtons(ButtonHintBar* updater);   // the normal step
 
-// src: reasoned name. Updates the part with the event's value, then runs the alternate or the normal step.
+// src: PDB 1.10.155 (name). Updates the part with the event's value, then runs the alternate or the normal step.
 void ButtonHintBar::Redirect_SetButtonHintData(const Params* arParams)
 {
     Scaleform_GFx_Value_operator_assign(part, arParams->pArgs);
@@ -612,7 +612,7 @@ struct Value {
 
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* handle, Value* record, void* context);  // closes the handle
 
-// src: reasoned name. Closes the handle with the record and its context, then forgets it.
+// src: PDB 1.10.155 (name). Closes the handle with the record and its context, then forgets it.
 void Value::ReleaseManagedValue()
 {
     Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue);

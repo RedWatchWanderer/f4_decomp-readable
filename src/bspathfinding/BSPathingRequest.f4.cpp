@@ -88,7 +88,7 @@ private:
     BSPathingRestrictions restrictions;
 };
 
-// src: reasoned name; removes all avoid nodes of the requested type.
+// src: PDB 1.10.155 (name); removes all avoid nodes of the requested type.
 void BSPathingRequest::RemoveAvoidNodes(BSPathingAvoidNode::AVOID_NODE_TYPE aeType) {
     BSPathingAvoidNodeArray* nodes = restrictions.avoidNodes;
     if (nodes) {

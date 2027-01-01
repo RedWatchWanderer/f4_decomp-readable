@@ -3132,7 +3132,7 @@ struct DestroyItemsTag {
 
 void BSTArray_ForEach_KeywordStringSearchNode(KeywordStringSearchNode* array, DestroyItemsTag* tag);  // destroys the items
 
-// src: reasoned name (BSTArray<T>::clear with the block freed, one instance of the template). Destroys the items and
+// src: PDB 1.10.155 (name) (BSTArray<T>::clear with the block freed, one instance of the template). Destroys the items and
 // frees the block, emptying the array.
 void KeywordStringSearchNode::ClearAllChildren()
 {
@@ -3163,7 +3163,7 @@ struct DestroyItemsTag {
 
 void BSTArray_ForEach_KeywordStringSearchNode(KeywordStringSearchTree* array, DestroyItemsTag* tag);  // destroys the items
 
-// src: reasoned name (one instance of a template). Destroys the items, frees the block (emptying the array) and clears
+// src: PDB 1.10.155 (name) (one instance of a template). Destroys the items, frees the block (emptying the array) and clears
 // the cursor.
 void KeywordStringSearchTree::ClearAllData()
 {

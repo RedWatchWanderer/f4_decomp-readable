@@ -14570,7 +14570,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_bottomScrollVGet(TargetObject
 
 // @f4 0x1423b37c0  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:184
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletGet {
-// Same code as 0x14165a310 (matched). Original name unknown.
+// Same code as 0x14165a310 (matched).
 
 struct TextFormat;
 
@@ -14666,7 +14666,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_charCountGet(unsigned __in
 
 // @f4 0x1423b3830  Scaleform/gfx/as3/obj/text/as3_obj_text_stylesheet.cpp:267
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_clear {
-// Same code as 0x1417d9220 (matched). Original name unknown.
+// Same code as 0x1417d9220 (matched).
 
 struct StyleSheet;
 

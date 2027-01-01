@@ -5794,6 +5794,7 @@ void hknpWorldEx_removeBodiesWhichLeftTheBroadPhase(hknpWorld* world, void*, con
 }   // namespace ns_hknpWorldEx_removeBodiesWhichLeftTheBroadPhase
 
 // @f4 0x1414c5340  Havok/physics/physics/dynamics/world/hknpWorld.cpp:2569
+// src: PDB 1.10.155 name hknpWorldEx::freezeBodiesWhichLeftTheBroadPhase.
 // Default transform vector shared by the engine's transform tables.
 extern const float g_vectorfConstants_2_m128_f32_0[4];
 
@@ -5809,8 +5810,8 @@ struct ElementHandle {
     int32_t index;
 };
 
-// src: reasoned name - applies the default transform to the indexed element, then tags it with state 3.
-void SetIndexedTransformAndState(void* owner, void* reserved, ElementHandle* handle)
+// description (ours): applies the default transform to the indexed element, then tags it with state 3.
+void hknpWorldEx_freezeBodiesWhichLeftTheBroadPhase(void* owner, void* reserved, ElementHandle* handle)
 {
     hknpWorld_setBodyVelocity(owner, handle->index, g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_2_m128_f32_0);
     hknpWorld_setBodyMotionProperties(owner, handle->index, 3);
@@ -21394,7 +21395,7 @@ struct hknpSimulationContext {
     hknpSimulationThreadContext* getThreadContext(int i);
 };
 
-// src: reasoned; address of entry i. Name unknown.
+// src: reasoned; address of entry i.
 hknpSimulationThreadContext* hknpSimulationContext::getThreadContext(int i)
 {
     return &entries[i];
@@ -21413,8 +21414,8 @@ void hknpDeactivationManager_initDeactivationManager(hknpDeactivationManager* de
 }
 
 // @f4 0x1414d4410  Havok/physics/physics/dynamics/constraint/hknpConstraintManager.h:124
-// src: REASONED sets the result to the largest signed 32-bit value.
-void SetSignedMaximum(int32_t* value) {
+// src: PDB 1.10.155 name hknpConstraintManager::ConstraintOps::invalidate; description (ours): sets the result to the largest signed 32-bit value.
+void hknpConstraintManager_ConstraintOps_invalidate(int32_t* value) {
     *value = 2147483647;
 }
 
@@ -21475,7 +21476,7 @@ struct hknpConstraint {
     bool isEnabled() const;
 };
 
-// src: reasoned; true when bit 2 of the +0x16 byte is clear. Name unknown.
+// src: reasoned; true when bit 2 of the +0x16 byte is clear.
 bool hknpConstraint::isEnabled() const
 {
     return !bit2;

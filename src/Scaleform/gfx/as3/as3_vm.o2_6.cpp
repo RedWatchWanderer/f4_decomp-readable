@@ -22364,9 +22364,10 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_fl_external
 
 // @f4 0x1420cac10  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_Geolocation(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_Geolocation_ptr_AllocatorLH_Geolocation_ptr_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_Geolocation(self, heap, newSize);

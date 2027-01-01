@@ -454,7 +454,7 @@ struct CombatBehaviorAccessors
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool flag);
 void CombatBehaviorThread_Ascend(CombatContext* context);
 
-// A combat state machine; state 6 ends it, 1..4 are running.  src: reasoned name
+// A combat state machine; state 6 ends it, 1..4 are running.  src: PDB 1.10.155 (name)
 class CombatPath {
 public:
     virtual void Unknown00();
@@ -471,7 +471,7 @@ public:
     bool IsRunning() const { return eState >= 1 && eState <= 4; }
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatBehaviorSearchWander {
     CombatPath* spPath;
 
@@ -587,7 +587,7 @@ struct CombatBehaviorAccessors
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool flag);
 void CombatBehaviorThread_Ascend(CombatContext* context);
 
-// A combat state machine; state 6 ends it, 1..4 are running.  src: reasoned name
+// A combat state machine; state 6 ends it, 1..4 are running.  src: PDB 1.10.155 (name)
 class CombatPath {
 public:
     virtual void Unknown00();
@@ -604,7 +604,7 @@ public:
     bool IsRunning() const { return eState >= 1 && eState <= 4; }
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatBehaviorSearchCenter {
     CombatPath* spPath;
 
@@ -4433,7 +4433,7 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearch(void* 
 
 // @f4 0x14119e670  game/ai/combat/CombatPathUtilities.inl:19
 namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone {
-// A reference-counted object (count at +8).  src: reasoned name
+// A reference-counted object (count at +8).  src: PDB 1.10.155 (name)
 struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);
     volatile long uiRefCount;
@@ -5276,7 +5276,7 @@ void CombatBehaviorStack::CombatBehaviorStack_Deallocate_CombatBehaviorSearchCen
 
 // @f4 0x14119ed90  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSearchInvestigateDoor {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -5285,7 +5285,7 @@ public:
     long m_uiRefCount;  // 08
 };
 
-// src: reasoned name. A byte stack of fixed-size entries: the block and the byte offset past the top entry.
+// src: PDB 1.10.155 (name). A byte stack of fixed-size entries: the block and the byte offset past the top entry.
 struct CombatBehaviorStack {
     char* pBuffer;      // 00
     uint32_t uiBufferSize;  // 08
@@ -5307,7 +5307,7 @@ struct ObjectStackEntry {
     NiRefObject* object;  // 00
 };
 
-// src: reasoned name (one instance of a template). Destroys the top 0x18-byte entry, which releases the object it
+// src: PDB 1.10.155 (name) (one instance of a template). Destroys the top 0x18-byte entry, which releases the object it
 // holds, then pops it.
 void CombatBehaviorStack::Deallocate()
 {
@@ -14672,7 +14672,7 @@ void CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyInvestigateLocation
 // @f4 0x1411a4e50
 namespace ns_CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicySearch {
 // CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicySearch: runs CombatPathingGoalPolicySearch_dtor on its part at +0x168, then CombatPathingRequest_dtor on itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct CombatPathingGoalPolicySearch {
     uint64_t pSearch;  // 00
 
@@ -14741,7 +14741,7 @@ void Object::CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicySearch()
 // @f4 0x1411a4e80
 namespace ns_CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicySearchWander {
 // CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicySearchWander: runs CombatPathingGoalPolicySearchWander_dtor on its part at +0x168, then CombatPathingRequest_dtor on itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct CombatPathingGoalPolicySearchWander {
     uint64_t pSearch;  // 00
 

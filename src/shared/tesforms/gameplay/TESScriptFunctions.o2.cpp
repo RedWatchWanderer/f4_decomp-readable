@@ -3969,7 +3969,7 @@ public:
     bool GetRefPersists();               // whether the reference is persistent
 };
 
-void SetReferenceWantsDelete(TESObjectREFR* ref, bool wantsDelete);
+void TESObjectREFR_SetWantsDelete(TESObjectREFR* ref, bool wantsDelete);
 
 extern TESObjectREFR* pPlayer;    // the player
 extern BSSimpleList<TESObjectREFR*> Script_ReferencesToDelete;  // references created at runtime that wait to be deleted
@@ -3981,7 +3981,7 @@ bool Cmd_MarkForDelete_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     if (apRefObject && !apRefObject->IsDeleted() && apRefObject != pPlayer) {
         apRefObject->SetDelete(true);
         if (!apRefObject->GetFile(0) && !apRefObject->GetRefPersists()) {
-            SetReferenceWantsDelete(apRefObject, true);
+            TESObjectREFR_SetWantsDelete(apRefObject, true);
             if (Script_ReferencesToDelete.m_head.m_item) {
                 BSSimpleList<TESObjectREFR*>::Node* node = new (GetMemoryManager().Allocate(sizeof(BSSimpleList<TESObjectREFR*>::Node), 0, false)) BSSimpleList<TESObjectREFR*>::Node(Script_ReferencesToDelete.m_head.m_item);
                 node->m_next = Script_ReferencesToDelete.m_head.m_next;

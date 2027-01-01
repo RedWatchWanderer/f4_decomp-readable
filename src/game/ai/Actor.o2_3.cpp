@@ -6591,7 +6591,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -6747,7 +6747,7 @@ struct BSTObjectArena {
 };
 
 // Drains remaining uint32 items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         Page* cur = pHead;
@@ -12234,7 +12234,7 @@ template void BSTArray<TESPackage*, BSScrapArrayAllocator>::Clear(bool);
 // @f4 0x140de9550  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSPathingRequest {
 // A reference-counted object: vtable at +0x00, count at +0x08.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSPathingRequest {
     virtual void Delete(int freeMemory);
     long uiRefCount;   // +0x08
@@ -12366,7 +12366,7 @@ typedef void (*DeleteObjectFn)(void* object, int flags);
 extern "C" void BSScrapArrayAllocator_Deallocate(void* list);
 
 // Deletes every object the list still holds, then optionally releases the
-// storage and resets the count.  src: reasoned name
+// storage and resets the count.  src: PDB 1.10.155 (name)
 void BSTArray::Clear(bool abFreeMemory)
 {
     BSTTuple* entries = pBuffer;
@@ -12485,7 +12485,7 @@ void BSTArray_BGSObjectInstance_BSScrapArrayAllocator::BSTArray_BGSObjectInstanc
 
 // @f4 0x140de9820  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_Clear {
-// The reference type released through vtable slot 1.  src: reasoned name
+// The reference type released through vtable slot 1.  src: PDB 1.10.155 (name)
 class NiRefObject {
 public:
     virtual void Slot0();
@@ -12494,7 +12494,7 @@ public:
     long m_uiRefCount;  // +0x08
 };
 
-// The reference type deleted through vtable slot 0 with a flag.  src: reasoned name
+// The reference type deleted through vtable slot 0 with a flag.  src: PDB 1.10.155 (name)
 class TBO_InstanceData {
 public:
     virtual void DeleteThis(int32_t flags);  // vtable slot 0
@@ -12689,7 +12689,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining 16-byte items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -12855,7 +12855,7 @@ struct BSTObjectArena {
 };
 
 // Clears queued uint32 entries and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         Page* cur = pHead;

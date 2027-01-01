@@ -154,7 +154,7 @@ public:
 }  // namespace BGSMod
 
 // Returns the parent of a template item.  src: f4decomp_symbols.json
-void* LookupElement(void* apElement);
+void* BGSMod_Template_Item_GetParentItem(void* apElement);
 
 // The object modifications of an object instance.  src: PC_PDB_2019 BGSObjectInstanceExtra
 class BGSObjectInstanceExtra : public BSExtraData {
@@ -211,7 +211,7 @@ BGSObjectInstanceExtra::BGSObjectInstanceExtra(const BGSMod::Template::Item* apI
                     *slot = apItem;
                 }
             }
-            apItem = static_cast<const BGSMod::Template::Item*>(LookupElement(const_cast<BGSMod::Template::Item*>(apItem)));
+            apItem = static_cast<const BGSMod::Template::Item*>(BGSMod_Template_Item_GetParentItem(const_cast<BGSMod::Template::Item*>(apItem)));
         } while (apItem);
         pValues = BGSMod::Container::MakeInstance(itemA, nullptr, apParentForm, filter);
     }

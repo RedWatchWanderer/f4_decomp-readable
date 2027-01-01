@@ -8070,8 +8070,8 @@ int GameScript_ConvertPropertyFunctor_QNonConvertedProperties(const UnknownRecor
 }
 
 // @f4 0x141325c40  bsscript/BSScriptBoundScript.h:172
-// src: reasoned - returns a 32-byte record address after a 24-byte prefix.
-unsigned char* GetRecord32Address(unsigned char* base, unsigned int index)
+// src: PDB 1.10.155 name BSScript::BoundScript::QProperty; description (ours): returns a 32-byte record address after a 24-byte prefix.
+unsigned char* BSScript_BoundScript_QProperty(unsigned char* base, unsigned int index)
 {
     return base + (static_cast<unsigned __int64>(index) * 32 + 24);
 }

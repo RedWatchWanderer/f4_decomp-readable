@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141808dc0  Havok/common/internal/geometryprocessing/hkGeometryProcessing.cpp:1079
+// src: PDB 1.10.155 name hkGeometryProcessing::detachTriangles.
 struct hkGeometryTriangle {
     int m_a;
     int m_b;
@@ -15,7 +16,7 @@ struct hkGeometryData : public hkReferencedObject {
     hkArray<hkGeometryTriangle> m_triangles;
 };
 
-void splitSharedVertices(hkGeometryData* geometry) {
+void hkGeometryProcessing_detachTriangles(hkGeometryData* geometry) {
     hkArray<hkVector4f> vertices;
     vertices.reserve(geometry->m_triangles.getSize() * 3);
     for (int i = 0; i < geometry->m_triangles.getSize(); ++i) {

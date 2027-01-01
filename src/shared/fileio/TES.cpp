@@ -107,7 +107,7 @@ void* TESWorldSpace_GetSkyCell(Part* part)
 int TESWorldSpace_GetSkyCell(Part* part);
 #endif
 
-// An object with an optional part at +0xd8.  src: reasoned name
+// An object with an optional part at +0xd8.  src: PDB 1.10.155 (name)
 struct TES {
     char unknown000[0xd8];
     Part* pWorldSpace;
@@ -1279,7 +1279,7 @@ char TES::HasCellToFree()
 
 // @f4 0x1400f6f50  shared/fileio/TES.cpp:3582
 namespace ns_TES_DetachAllCells {
-// A reference-counted object with a vtable.  src: reasoned name
+// A reference-counted object with a vtable.  src: PDB 1.10.155 (name)
 struct GridCellArray {
     virtual void Slot0();
     virtual void DetachAll();
@@ -1305,7 +1305,7 @@ extern "C" void TESObjectLAND_ClearLandShaderBuffers();
 extern "C" void TESObjectCELL_Detach(void* object, bool release, uint32_t flags);
 
 // Releases the referenced object and the owned pointer, then shuts down.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TES::DetachAllCells()
 {
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler != NULL)
@@ -2258,8 +2258,8 @@ void TES_ResumeMasterFileLoads()
 
 // @f4 0x1400f9360  shared/fileio/TES.cpp:10504
 namespace ns_TES_LoadAllGrass {
-// The grid the scan walks: it holds the centre cell (unk48 column, unk4C row),
-// a lookup table at unk18 and an optional secondary grid at unkD8.
+// The grid the scan walks: it holds the centre cell (iCurrentGridX column, iCurrentGridY row),
+// a lookup table in pGridCellA and an optional world space in pWorldSpace.
 class GridCellArray;
 class TESWorldSpace;
 struct TES
@@ -2334,8 +2334,8 @@ void TES::LoadAllGrass()
 
 // @f4 0x1400f9460  shared/fileio/TES.cpp:10526
 namespace ns_TES_RemoveAllGrass {
-// The grid the scan walks: it holds the centre cell (unk48 column, unk4C row),
-// a lookup table at unk18 and an optional secondary grid at unkD8.
+// The grid the scan walks: it holds the centre cell (iCurrentGridX column, iCurrentGridY row),
+// a lookup table in pGridCellA and an optional world space in pWorldSpace.
 class GridCellArray;
 class TESWorldSpace;
 struct TES
@@ -5633,14 +5633,15 @@ void TES::InitDistantTextureBlending()
 }   // namespace ns_TES_InitDistantTextureBlending
 
 // @f4 0x1400fec00  shared/fileio/TES.cpp:10222
+// src: PDB 1.10.155 name TES::ActivateAllSubmergedReferencesIslands.
 extern "C" {
 extern uint32_t uGridsToLoad_uValue_str;
 void** GridCellArray_Get(void* grid, uint32_t row, uint32_t column);
 void TESObjectCELL_ActivateAllSubmergedReferencesIslands(void* cell);
 }
 
-// src: reasoned name from the single-cell and grid traversal paths.
-void ProcessLoadedCells(void* world)
+// description (ours): from the single-cell and grid traversal paths.
+void TES_ActivateAllSubmergedReferencesIslands(void* world)
 {
     unsigned char* state = static_cast<unsigned char*>(world);
     void* cell = *reinterpret_cast<void**>(state + 0x58);
@@ -5979,7 +5980,7 @@ bool TES_FindRandomReferenceOfBaseObjectWithinRadius(Space* space, uint64_t orig
 
 // @f4 0x1400ff050  shared/fileio/TES.cpp:10803
 namespace ns_TES_CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius {
-// TES_CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius: 101 bytes.
+// TES::CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius: 101 bytes.
 // Real name (PC_PDB_2019): TES::CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius
 // Declaration: bool TES::CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius(BSScrapArray<TESBoundObject*> const& arBaseObjectsA, NiPoint3 const& arCenter, float afRadius, BSScrapArray<NiPointer<TESObjectREFR> >& arOutRefsA) const
 // Decorated: ?CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius@TES@@QEBA_NAEBV?$BSScrapArray@PEAVTESBoundObject@@@@AEBVNiPoint3@@MAEAV?$BSScrapArray@V?$NiPointer@VTESObjectREFR@@@@@@@Z
@@ -8458,7 +8459,7 @@ bool TES_lambda_430f395a_helper_func_cdecl(ManagedObject* const& aHandle)
 namespace ns_TES_lambda_382d49e5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TES_lambda_382d49e5_operator_call(void* context, ManagedObject* const& aHandle)
@@ -8467,7 +8468,7 @@ bool TES_lambda_382d49e5_operator_call(void* context, ManagedObject* const& aHan
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -8477,7 +8478,7 @@ bool TES_lambda_382d49e5_operator_call(void* context, ManagedObject* const& aHan
 // @f4 0x140101b20  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TES_lambda_382d49e5_helper_func_cdecl(ManagedObject* const& object)
@@ -8486,7 +8487,7 @@ bool TES_lambda_382d49e5_helper_func_cdecl(ManagedObject* const& object)
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -11304,7 +11305,7 @@ NiCamera* NiCamera::GetWorldLocation() { return (NiCamera*)(this + 0xa0); }
 // @f4 0x14010a080  shared/tesforms/world/TESLand.h:535
 namespace ns_TESObjectLAND_HasVertices {
 // TESObjectLAND_HasVertices: whether the pointer at +0x40 is set.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct TESObjectLAND {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08

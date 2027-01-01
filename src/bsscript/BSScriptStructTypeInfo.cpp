@@ -459,7 +459,7 @@ struct BSScript_StructTypeInfo_StructVar
 };
 
 // Looks the key up and returns the stride field of the record it names.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t StructTypeInfo::GetVariableUserFlags(const uint64_t* asName, bool abCheckValid)
 {
     if (eLinkedValid == 3 || !abCheckValid)
@@ -1381,7 +1381,7 @@ void StructTypeInfo::GetVariableHash()
 
 // @f4 0x14271a3d0  bsscript/BSScriptStructTypeInfo.cpp:212
 namespace ns_BSScript_StructTypeInfo_Clear {
-// The engine's fixed string; only its destructor is used here.  src: reasoned name
+// The engine's fixed string; only its destructor is used here.  src: PDB 1.10.155 (name)
 class BSFixedString {
 public:
     ~BSFixedString();

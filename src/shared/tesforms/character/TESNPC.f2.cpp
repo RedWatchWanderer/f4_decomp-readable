@@ -481,7 +481,7 @@ public:
     float fHeightMax;    // +0x288
 };
 
-// src: reasoned name. The NPC's height for a reference: a per-reference pick between the NPC's min and max height,
+// src: PDB 1.10.155 (name). The NPC's height for a reference: a per-reference pick between the NPC's min and max height,
 // scaled by the race's height for the NPC's sex (the player's base NPC, form 7, keeps the default scale).
 float TESNPC::GetHeight(const TESObjectREFR& arRef, const TESRace* apOverrideRace)
 {

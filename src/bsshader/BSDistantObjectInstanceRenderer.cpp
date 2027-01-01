@@ -336,7 +336,7 @@ public:
     uint32_t unk1C;
     uint64_t pPass;
     uint64_t pMaterial;
-    uint32_t uiGeomCount;  // src: reasoned name
+    uint32_t uiGeomCount;  // src: PDB 1.10.155 (name)
 };
 
 // Releases the block with the given handle and removes it from its mesh.

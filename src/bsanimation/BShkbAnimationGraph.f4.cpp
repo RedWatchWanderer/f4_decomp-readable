@@ -4040,7 +4040,7 @@ extern "C" void hkbContext_dtor(hkbContext* pStack);
 extern "C" void BShkbAnimationGraph_UseContextEventQueue(BShkbAnimationGraph* self, hkbContext* pStack, void* pArg);
 
 // Runs the pending script call through the handler, guarded by the thread flag.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool BShkbAnimationGraph::DeactivateImpl(void* apEventQueue)
 {
     TlsGuard guard(0x73);

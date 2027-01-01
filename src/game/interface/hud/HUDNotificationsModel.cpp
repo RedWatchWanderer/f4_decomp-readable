@@ -704,7 +704,7 @@ struct HUDNotificationsModel {
     bool CanDisplayXPChange(const ExperienceModelData& value);
 };
 
-// src: reasoned name. True when the value is not required, or the matcher has a key equal to it.
+// src: PDB 1.10.155 (name). True when the value is not required, or the matcher has a key equal to it.
 bool HUDNotificationsModel::CanDisplayXPChange(const ExperienceModelData& arData)
 {
     return !arData.ChangeData_SyncedXP || (CurrentSyncedXP_hasValue && XPChangeData_operator_eq(CurrentSyncedXP_AlignedBuffer, &arData));
@@ -5850,7 +5850,7 @@ NiObject* HUDNotificationDisplayData_ctor_HUDNotificationsModel(NiObject* object
 // @f4 0x140a6bfa0
 namespace ns_HUDNotificationDisplayData_ctor_HUDNotificationsModel_2 {
 // HUDNotificationDisplayData_ctor_HUDNotificationsModel_2: runs BSFixedStringCS_ctor on itself and BSFixedStringCS_ctor on its part at +0x08; returns itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSFixedStringCS {
     uint64_t pData;  // 00
 

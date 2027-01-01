@@ -831,10 +831,11 @@ bool BookMenu::OnButtonEventRelease(const BSFixedString& arEventName)
 }   // namespace ns_BookMenu_OnButtonEventRelease
 
 // @f4 0x141258550  game/interface/menus/BookMenu.cpp:774
+// src: PDB 1.10.155 name BookMenu::MapCodeObjectFunctions.
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
 // Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "SetButtonVisibility" and 0.  src: STRING "SetButtonVisibility"
-void CallSetButtonVisibility(void* target)
+void BookMenu_MapCodeObjectFunctions(void* target)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "SetButtonVisibility", 0);
 }

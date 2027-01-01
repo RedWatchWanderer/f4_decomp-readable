@@ -1598,7 +1598,7 @@ struct ResolverObject {
 };
 
 // Looks up the object, hands its value to the owner and releases the lookup
-// reference.  src: reasoned name
+// reference.  src: PDB 1.10.155 (name)
 void SetSoundPositionFromReceiver(void* arHandle, void* ahReceiverRef)
 {
     void* spreceiverRef = NULL;
@@ -14476,7 +14476,7 @@ namespace ns_IsPlayingOrPaused {
 bool BSSoundHandle_IsPlaying(void* value);
 bool BSSoundHandle_IsPaused(void* value);
 
-// src: reasoned; true when either test (BSSoundHandle_IsPlaying, then BSSoundHandle_IsPaused) holds. Name unknown.
+// src: reasoned; true when either test (BSSoundHandle_IsPlaying, then BSSoundHandle_IsPaused) holds.
 bool IsPlayingOrPaused(void* arHandle)
 {
     return BSSoundHandle_IsPlaying(arHandle) || BSSoundHandle_IsPaused(arHandle);
@@ -15931,7 +15931,7 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
 
-// A reference-counted object hanging off each pool slot.  src: reasoned name
+// A reference-counted object hanging off each pool slot.  src: PDB 1.10.155 (name)
 struct BSActorPathingMessageQueue {
     long uiRefCount;  // +0x00
 };

@@ -360,7 +360,7 @@ namespace ns_CombatBehaviorChase_SaveGame {
 // The receiver of the collected values.  src: reasoned name
 struct Collector;
 
-// A node with four collected pointers.  src: reasoned name
+// A node with four collected pointers.  src: PDB 1.10.155 (name)
 struct CombatBehaviorChase {
     void* spPath;   // +0x00
     void* spTargetLocationSearch;  // +0x08
@@ -12139,7 +12139,7 @@ CombatPathingRequestGeneric* CombatPathingRequestGeneric_ctor_CombatBehaviorFlan
 
 // @f4 0x141124170  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextFlankingMovement {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+// src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
 class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();

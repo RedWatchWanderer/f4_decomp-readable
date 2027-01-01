@@ -1932,7 +1932,7 @@ struct MatchInput {
     uint8_t pad[0x50];
 };
 
-bool FUN_0(const MatchCollection* apColl, const MatchInput* apInput);
+bool SubGraphDataUtils_GetAllKeywordsMatch(const MatchCollection* apColl, const MatchInput* apInput);
 
 struct FilterItem {
     uint8_t pad00[0x18];
@@ -2081,7 +2081,7 @@ bool RaceSubGraphData::HasSubGraphData(
                 match = (actorkeywordA.Find(*reinterpret_cast<FilterItem* const*>(reinterpret_cast<const char*>(entry.requiredItems.Data()) + off)) != -1);
             }
         }
-        if (match && FUN_0(arTargetA, &entry.matchInput)) {
+        if (match && SubGraphDataUtils_GetAllKeywordsMatch(arTargetA, &entry.matchInput)) {
             found = true;
         } else {
             found = false;

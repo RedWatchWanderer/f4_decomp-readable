@@ -2466,8 +2466,8 @@ struct Obj {
 int BSTHashMapBase_QSize_BSPathingLOSGrid(Obj* self) { return self->uiSize - self->uiFree; }
 
 // @f4 0x14251eb90  bscore/BSTScatterTable.h:1243
-// src: REASONED combines the two unsigned fields with the observed arithmetic operation.
-uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
+// src: PDB 1.10.155 name BSTScatterTableBase::QSizeImpl; description (ours): combines the two unsigned fields with the observed arithmetic operation.
+uint32_t BSTScatterTableBase_unsigned_int_BSPathingLOSGrid_ptr_QSizeImpl(const uint32_t* fields) {
     return fields[1] - fields[2];
 }
 

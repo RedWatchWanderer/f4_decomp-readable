@@ -680,7 +680,7 @@ struct NiCollisionData {
     int TestCollisionProcessing(unsigned int width, unsigned int height) const;
 };
 
-// src: reasoned; 1 when forced or when both counts exceed 1. Name unknown.
+// src: reasoned; 1 when forced or when both counts exceed 1.
 int NiCollisionData::TestCollisionProcessing(unsigned int ePropagationMode1, unsigned int ePropagationMode2) const
 {
     return m_bAuxCallbacks || (ePropagationMode1 > ::NiCollisionData::PROPAGATE_ON_FAILURE && ePropagationMode2 > ::NiCollisionData::PROPAGATE_ON_FAILURE);
@@ -724,7 +724,7 @@ struct NiCollisionData {
     void DestroyOBB();
 };
 
-// src: reasoned; deletes the owned object and clears the pointer. Name unknown.
+// src: reasoned; deletes the owned object and clears the pointer.
 void NiCollisionData::DestroyOBB()
 {
     if (m_pkOBBRoot) {
@@ -1147,7 +1147,7 @@ void NiStream::NiStreamLoadEnum_NiCollisionData_PropagationMode(void* value)
 
 // @f4 0x141be1030  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiCollisionData_CollisionMode {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -1159,7 +1159,7 @@ struct NiBinaryStream {
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -1177,7 +1177,7 @@ void NiStream::NiStreamSaveEnum_NiCollisionData_CollisionMode(void* value)
 
 // @f4 0x141be1060  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiCollisionData_PropagationMode {
-// A byte stream.  src: reasoned name
+// A byte stream.  src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -1189,7 +1189,7 @@ struct NiBinaryStream {
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -1380,8 +1380,8 @@ void NiCollisionData::SetPropagationMode(uint32_t ePropagation)
 }   // namespace ns_NiCollisionData_SetPropagationMode
 
 // @f4 0x141be1220  gamebryo/corelibs/nicollision/NiOBBRoot.inl:32
-// src: REASONED copies the observed fields in order.
-void CopyDword0To1CAnd4To20And8To24(uint32_t* dest, const uint32_t* velocity) {
+// src: PDB 1.10.155 name NiOBBRoot::SetVelocity; description (ours): copies the observed fields in order.
+void NiOBBRoot_SetVelocity(uint32_t* dest, const uint32_t* velocity) {
     dest[7] = velocity[0];
     dest[8] = velocity[1];
     dest[9] = velocity[2];

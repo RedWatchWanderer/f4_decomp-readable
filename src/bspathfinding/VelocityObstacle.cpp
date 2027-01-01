@@ -1622,11 +1622,12 @@ uint32_t AppendDefaultScrapEntryOfSizeA8(uint8_t* fields) {
 }   // namespace ns_BSTArray_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator_Add
 
 // @f4 0x142566e40  bscore/BSTArray.inl:616
+// src: PDB 1.10.155 name BSTArray::Add.
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern void BSTArray_ConstructDefaultItems_VelocityObstacle(uint8_t*, uint32_t, uint32_t);
 
 // src: REASONED adds a slot, initializes one new entry on success, and returns the index.
-uint32_t AppendDefaultHeapEntryOfSizeA8(uint8_t* fields) {
+uint32_t BSTArray_ObstaclePolygon_BSTArrayHeapAllocator_Add(uint8_t* fields) {
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, fields};
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields + 0x8);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);

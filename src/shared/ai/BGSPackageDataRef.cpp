@@ -515,7 +515,7 @@ namespace ns_BGSPackageDataRef_GetDescription {
 struct Part;
 void PackageTarget_GetDescription(Part* part);
 
-// An object with an optional part at +0x10.  src: reasoned name
+// An object with an optional part at +0x10.  src: PDB 1.10.155 (name)
 struct BGSPackageDataRef {
     char unknown000[0x10];
     Part* NameAndFlags;

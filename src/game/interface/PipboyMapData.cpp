@@ -2114,7 +2114,7 @@ extern "C" void nsPipboy_LocalMap_GetLocalMapCameraExtents(NiPoint3* c, NiPoint3
 extern "C" void PipboyMapData_UpdateMapExtents(PipboyMapData* self, void* target, NiPoint2* c, NiPoint2* b, NiPoint2* a);
 
 // Projects the three helper points to 2D and forwards them.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void PipboyMapData::UpdateLocalMapExtents()
 {
     NiPoint3 bottomLeft, topRight, topLeft;

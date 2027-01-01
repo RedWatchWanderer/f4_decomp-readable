@@ -6625,8 +6625,8 @@ CursorPair BSTObjectArena::BSTObjectArena_Begin_SavedLayerGeneratorData() {
 }   // namespace ns_BSTObjectArena_Begin_SavedLayerGeneratorData
 
 // @f4 0x14163d300  bscore/BSTObjectArena.h:554
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundaryB00(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::Begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_Begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -6730,8 +6730,8 @@ StreamIterator ChunkStream::BSTObjectArena_Begin_SavedPoseMatchingGenData() cons
 }
 
 // @f4 0x14163d450  bscore/BSTObjectArena.h:554
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary500(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::Begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_Begin_2(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -6790,7 +6790,7 @@ struct BSTObjectArena {
 };
 
 // Returns the start iterator of a chunked pointer queue, stepping across full pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 Iter BSTObjectArena::Begin() const {
     return (pCurrHeadPos == pCurrAddPos)
         ? Iter(EndPtr(), NULL)
@@ -6967,8 +6967,8 @@ Cursor* BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Begin(Containe
 }
 
 // @f4 0x14163d6f0  bscore/BSTObjectArena.h:554
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary900(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::Begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_SavedActiveTransitionInfo_BSTObjectArenaScrapAlloc_Begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -7617,7 +7617,7 @@ struct BSTObjectArena {
 };
 
 // Destroys queued string entries and optionally releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -7698,7 +7698,7 @@ struct BSTObjectArena {
 };
 
 // Destroys queued string pairs and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -7777,7 +7777,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining 144-byte items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -7856,7 +7856,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining 16-byte items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -7990,7 +7990,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining string-pair items and recycles or frees active pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) { pCurrHeadPos->~Item(); ++pCurrHeadPos; if (pCurrHeadPos >= &pHead->cBuffer[32]) PopFront(abFreeMemory); --Size; }
     while (pHead != NULL) { PopFront(abFreeMemory); }
@@ -8051,7 +8051,7 @@ struct BSTObjectArena {
 };
 
 // Destroys queued 32-byte string entries and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -8132,7 +8132,7 @@ struct BSTObjectArena {
 };
 
 // Destroys queued 40-byte string pairs and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -8211,7 +8211,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining 160-byte items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -8290,7 +8290,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining 112-byte items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -8373,7 +8373,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining string-pair items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -8424,7 +8424,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and recycles or frees active pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) { pCurrHeadPos->~Item(); ++pCurrHeadPos; if (pCurrHeadPos >= &pHead->cBuffer[32]) PopFront(abFreeMemory); --Size; }
     while (pHead != NULL) { PopFront(abFreeMemory); }
@@ -8522,7 +8522,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining string-pair items and recycles or frees active pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) { pCurrHeadPos->~Item(); ++pCurrHeadPos; if (pCurrHeadPos >= &pHead->cBuffer[32]) PopFront(abFreeMemory); --Size; }
     while (pHead != NULL) { PopFront(abFreeMemory); }
@@ -8583,7 +8583,7 @@ struct BSTObjectArena {
 };
 
 // Destroys queued string items and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -9830,6 +9830,7 @@ void BSTArray_DestructItems_BSTSmartPointer_BShkbAnimationGraph(BSTArray* a_arra
 }   // namespace ns_BSTArray_DestructItems_BSTSmartPointer_BShkbAnimationGraph
 
 // @f4 0x1416406b0  bscore/BSTArray.inl:1452
+// src: PDB 1.10.155 name BSTArray::DestructItems.
 
 // An array of hkRefPtr<T> whose elements live inline at +8 while bit 31 of the first word is set, else behind the
 // pointer at +8.  src: reasoned
@@ -9846,8 +9847,8 @@ struct HavokReferenceSmallArray {
     };
 };
 
-// src: reasoned name (drops the references of count pointers from start and clears them)
-void ClearReferences(HavokReferenceSmallArray* array, unsigned int aiStartIndex, unsigned int aiCount)
+// description (ours): (drops the references of count pointers from start and clears them)
+void BSTArray_hkRefPtr_hkbEventPayload_BSTSmallArrayHeapAllocator_DestructItems(HavokReferenceSmallArray* array, unsigned int aiStartIndex, unsigned int aiCount)
 {
     hkReferencedObject** pointers = array->Data() + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; i++) {
@@ -10239,6 +10240,7 @@ BSTScatterTableEntry_BSFixedString_SavedPoseMatchingGenData const* BSTScatterTab
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_5
 
 // @f4 0x1416410c0  bscore/BSTScatterTable.h:301
+// src: PDB 1.10.155 name BSTScatterTableKernel::GetAt.
 struct WideScatterLookupEntry {
     uintptr_t Key;
     uintptr_t Value_ActiveStateName;
@@ -10256,8 +10258,8 @@ struct WideScatterLookupTable {
     WideScatterLookupEntry* pTerminator;
 };
 
-// src: reasoned name from looking up a wide scatter-table bucket by its hashed key.
-const WideScatterLookupEntry* FindWideScatterEntry(const WideScatterLookupTable* table,
+// description (ours): from looking up a wide scatter-table bucket by its hashed key.
+const WideScatterLookupEntry* BSTScatterTableKernel_BSFixedString_SavedStateMachineData_GetAt(const WideScatterLookupTable* table,
                                                     const WideScatterLookupEntry* entries,
                                                     uint32_t hash, const uintptr_t& key)
 {

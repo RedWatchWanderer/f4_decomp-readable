@@ -16,7 +16,7 @@
 
 // @f4 0x1424e9a20  bspathfinding/MovementUtils.cpp:37
 namespace ns_MovementUtils_ComputeRotationFromDelta {
-// MovementUtils_ComputeRotationFromDelta: 152 bytes.
+// MovementUtils::ComputeRotationFromDelta: 152 bytes.
 // Real name (PC_PDB_2019): MovementUtils::ComputeRotationFromDelta
 // Declaration: float MovementUtils::ComputeRotationFromDelta(float afCurrentAngle, float afTargetAngle, float afTimeDelta)
 // Decorated: ?ComputeRotationFromDelta@MovementUtils@@YAMMMM@Z
@@ -385,15 +385,16 @@ bool EstimateTransitionDistance(float afCurrentSpeed, float afTargetSpeed, float
 }   // namespace ns_MovementUtils_EstimateTransitionDistance
 
 // @f4 0x1424eaae0  bspathfinding/MovementUtils.cpp:479
+// src: PDB 1.10.155 name MovementUtils::ComputeSpeedForSlowDownDistance.
 // Solves a constant-acceleration move for its duration and final speed:
 //   distance = afTargetSpeed * t + acceleration * t^2 / 2
 // so t = (sqrt(afTargetSpeed^2 + 2 * acceleration * distance) - afTargetSpeed)
 //     / acceleration, and the final speed is afTargetSpeed + acceleration * t.
 // The move is only solved when the acceleration is at least 5.0 and the
-// radicand is not negative.  src: reasoned name (movement module; the
+// radicand is not negative.  description (ours): (movement module; the
 // neighbouring helpers in this unit are the MovementAgent/MovementArbiter
 // solvers)
-bool SolveAcceleratedMove(float afDeceleration, float afDistance, float afTargetSpeed,
+bool MovementUtils_ComputeSpeedForSlowDownDistance(float afDeceleration, float afDistance, float afTargetSpeed,
                           float* arfOutTime, float* arfOutSpeed)
 {
     bool bret = afDeceleration >= 5.0f;

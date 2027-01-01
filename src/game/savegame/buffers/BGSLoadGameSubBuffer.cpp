@@ -240,7 +240,7 @@ public:
     void* pForm;
 };
 
-struct Target { };
+struct TESObjectREFR { };
 
 struct TESForm
 {
@@ -295,7 +295,7 @@ struct TESForm
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void v50();
-    virtual Target* IsReference();
+    virtual TESObjectREFR* IsReference();
     virtual void w52();
     virtual void w53();
     virtual void w54();
@@ -325,7 +325,7 @@ extern BGSSaveLoadManager* pSaveLoadManager;
 
 void BGSLoadGameSubBuffer::BGSLoadGameSubBuffer_SaveAnimation(TESForm* apForm)
 {
-    Target* pref = apForm->IsReference();
+    TESObjectREFR* pref = apForm->IsReference();
     if (pref)
     {
         char saveFormBuffer[0x30];
@@ -468,7 +468,7 @@ extern "C" void BGSLoadGameSubBuffer_LoadGame(BGSLoadGameSubBuffer* out, BGSLoad
 namespace ns_BGSLoadGameSubBuffer_CopyBuffer {
 extern __declspec(thread) uint32_t etMemContextS;
 
-int GetPackedUIntSize(unsigned int value);
+int GetVariableSizedValueSize(unsigned int value);
 
 struct BGSLoadGameSubBuffer {
     uint8_t* Buffer;
@@ -496,7 +496,7 @@ void BGSLoadGameSubBuffer_CopyBuffer(BGSLoadGameSubBuffer* buffer, BGSSaveFormBu
     ContextSave context(0x58);
     uint32_t isubBufferSize = apSaveGameBuffer->iBufferPosition;
     if (isubBufferSize) {
-        uint32_t packed = GetPackedUIntSize(isubBufferSize);
+        uint32_t packed = GetVariableSizedValueSize(isubBufferSize);
         BGSSaveLoadBuffer_AllocateBuffer(buffer, isubBufferSize + 1 + packed);
         uint8_t* p = buffer->Buffer;
         *p = apSaveGameBuffer->Header_cVersion;

@@ -1798,7 +1798,7 @@ struct Object {
     void* pCurrentObj;   // +0x08
 };
 
-// The source argument whose first pointer is stored.  src: reasoned name
+// The source argument whose first pointer is stored.  src: PDB 1.10.155 (name)
 struct BGSInventoryItem {
     void* pObject;   // +0x00
 };

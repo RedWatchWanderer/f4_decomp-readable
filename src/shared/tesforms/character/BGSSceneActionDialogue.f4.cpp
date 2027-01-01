@@ -1151,7 +1151,7 @@ void TESObjectREFR_SetSayToTopicInfo(TESObjectREFR* refr, DialogueItem* item, co
 bool BGSScene_QPlayerDialogueScene(BGSScene* scene);  // BGSScene::QPlayerDialogueScene
 bool Actor_IsPathing(Actor* actor);  // Actor::IsPathing
 
-void SetDwordBitAt43CMask400000(unsigned int* value, bool flag);  // Actor::SetSceneRotationHeadTrack
+void Actor_SetSceneRotationHeadTrack(unsigned int* value, bool flag);  // Actor::SetSceneRotationHeadTrack
 
 class BGSSceneAction
 {
@@ -1296,7 +1296,7 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
 
                         if (topicInfo && pprocess && pprocess->ProcessGreet(pactor, topic, topicInfo, false, false, false, false))
                         {
-                            SetDwordBitAt43CMask400000(reinterpret_cast<unsigned int*>(pactor), false);
+                            Actor_SetSceneRotationHeadTrack(reinterpret_cast<unsigned int*>(pactor), false);
 
                             BGSKeyword* pKeyword = LinkedRefBroadcastSpeaker_DO_pForm;
                             if (pKeyword)

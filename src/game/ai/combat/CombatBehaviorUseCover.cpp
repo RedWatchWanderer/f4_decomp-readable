@@ -742,7 +742,7 @@ float CombatBehaviorContextCover::CalcChangeStanceChance()
 
 // @f4 0x1411bb150  game/ai/combat/CombatBehaviorUseCover.cpp:542
 namespace ns_CombatBehaviorContextCover_CalcChangeCoverChance {
-float Lerp(float a, float b, float t);
+float CombatAIFormulas_Approach(float a, float b, float t);
 extern float fCombatCoverChangeCoverInvalidAttackFailedBonus_uValue_str;
 
 class CombatAIFormulas
@@ -772,7 +772,7 @@ float CombatBehaviorContextCover::CalcChangeCoverChance() const
     {
         float fchance = CombatAIFormulas::CalcCoverChangeCoverChance();
         if (fchance > fResult && (bAttackLocationInvalid || ucAttackFromCoverFailedCount > 0))
-            fResult = Lerp(fchance, 1.0f, fCombatCoverChangeCoverInvalidAttackFailedBonus_uValue_str);
+            fResult = CombatAIFormulas_Approach(fchance, 1.0f, fCombatCoverChangeCoverInvalidAttackFailedBonus_uValue_str);
         else
             fResult = fchance;
     }
@@ -4030,7 +4030,7 @@ struct CombatCoverSearch {
     float z;  // +0x54
 };
 
-// The holder: the tested object and a reference angle.  src: reasoned name
+// The holder: the tested object and a reference angle.  src: PDB 1.10.155 (name)
 struct CombatPathingGoalPolicyFindFlankCover {
     char pad08[0x08];
     CombatCoverSearch* spCoverSearch;  // +0x08
@@ -4168,7 +4168,7 @@ extern "C" float Actor_GetAmmoClipPercentage(void* pObject, int iKey);
 // The comparison threshold.  src: data in the executable (0.75f)
 extern "C" const float fCombatCoverWaitReloadClipPercentage_uValue_str;
 
-// The key object.  src: reasoned name
+// The key object.  src: PDB 1.10.155 (name)
 struct EquippedWeapon {
     uint8_t m_pad00[0x18];
     int32_t EquipIndex;   // +0x18
@@ -4375,7 +4375,7 @@ struct MeasureSelf {
     MeasureOwner* arFunctor;   // +0x00
 };
 
-// The argument record.  src: reasoned name
+// The argument record.  src: PDB 1.10.155 (name)
 struct EquippedItem {
     uint8_t m_pad00[0x18];
     uint32_t EquipIndex;   // +0x18
@@ -5560,6 +5560,7 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorCover
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCoverFlank
 
 // @f4 0x1411c5f30  game/ai/combat/CombatBehaviorStack.inl:74
+// src: PDB 1.10.155 name CombatBehaviorStack::Allocate.
 // An offset into a RangeStream.
 struct RangeStreamRef {
     struct RangeStream* stream;
@@ -5578,15 +5579,15 @@ struct RangeStreamEntry {
 // A growable byte stream that hands out offsets into its storage.
 struct RangeStream {
     void CombatBehaviorStack_CheckBuffer(uint32_t newSize);
-    RangeStreamRef AppendEntry();
+    RangeStreamRef Allocate();
 
     char* pBuffer;
     uint32_t uiBufferSize;
     uint32_t size;
 };
 
-// src: reasoned name (appends a 16-byte range entry to the stream and returns a reference to it)
-RangeStreamRef RangeStream::AppendEntry()
+// description (ours): (appends a 16-byte range entry to the stream and returns a reference to it)
+RangeStreamRef RangeStream::Allocate()
 {
     uint32_t newSize = size + sizeof(RangeStreamEntry);
     CombatBehaviorStack_CheckBuffer(newSize);
@@ -5872,7 +5873,7 @@ struct Element {
     float limit1c;      // +0x1c
 };
 
-// A growable byte arena; used is a byte offset into data.  src: reasoned name
+// A growable byte arena; used is a byte offset into data.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     void* pBuffer;         // +0x00
     uint32_t uiBufferSize;  // +0x08
@@ -6772,6 +6773,7 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorFall
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorFallbackSelector_RandomChanceChildSelector
 
 // @f4 0x1411c7000  game/ai/combat/CombatBehaviorTree.inl:100
+// src: PDB 1.10.155 name CombatBehaviorTree::CreateObject.
 // src: RTTI vtable ??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorAttackFromCover@@@@6B@
 // The node is allocated from the combat behavior tree node memory manager, then constructed
 // in place with the attack-from-cover vtable.
@@ -6792,7 +6794,7 @@ struct AttackFromCoverNode {
 };
 
 // Creates a combat behavior tree node for attacking from cover.
-AttackFromCoverNode* CreateAttackFromCoverNode()  // src: RTTI vtable of CombatBehaviorTreeNodeObject<CombatBehaviorAttackFromCover>
+AttackFromCoverNode* CombatBehaviorTree_CreateObject_CombatBehaviorAttackFromCover()  // src: RTTI vtable of CombatBehaviorTreeNodeObject<CombatBehaviorAttackFromCover>
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -12212,7 +12214,7 @@ CombatPathingRequestGeneric* CombatPathingRequestGeneric::CombatPathingRequestGe
 
 // @f4 0x1411cabd0  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextCover {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+// src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
 class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();
@@ -16413,7 +16415,7 @@ extern "C" void CombatBehaviorContext_CombatBehaviorContextCover_Fail(void* self
 extern "C" __declspec(thread) void* CombatBehaviorController_pCurrentThread;
 
 // The thread's state object.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatBehaviorThread {
     char pad0[0x148];
     uint32_t eStatus;    // +0x148

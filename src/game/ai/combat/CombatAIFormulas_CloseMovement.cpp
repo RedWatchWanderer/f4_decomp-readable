@@ -267,7 +267,7 @@ class CombatEquipment
 class CombatInventory
 {
 public:
-    CombatController* pCombatController; // name inferred
+    CombatController* pCombatController; // src: PDB 1.10.155 (name)
     BSTArray<NiPointer<CombatInventoryItem> > InventoryArray[7]; // constructor initializes seven arrays
     BSTArray<BGSObjectInstance> PrimaryItemArray; // meaning unknown
     BSTArray<TESForm*> SecondaryItemArray; // meaning unknown
@@ -534,7 +534,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatCircleChanceMin_uValue_str;
 extern float fCombatCircleChanceMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0x7C of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0x7C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatCircleChanceMin_uValue_str and fCombatCircleChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcCircleChance(Actor* object)
 {
@@ -560,7 +560,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatCircleDistantChanceMin_uValue_str;
 extern float fCombatCircleDistantChanceMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0x7C of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0x7C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatCircleDistantChanceMin_uValue_str and fCombatCircleDistantChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcCircleDistantChance(Actor* object)
 {
@@ -659,14 +659,14 @@ struct Scaler {
 
 float Actor_GetDamagePerSecond(Scaler* self, Target* target);
 Context* BSTSingletonImplicit_ActorValue_QInstance();
-float MapRangeClamped(float value, float a, float b, float c, float d);
+float CombatAIFormulas_Interpolate(float value, float a, float b, float c, float d);
 
 float Scaler::CombatAIFormulas_CalcDistractChance(Target* target)
 {
     float fdps = Actor_GetDamagePerSecond(this, target);
     Context* ctx = BSTSingletonImplicit_ActorValue_QInstance();
     float value = target->source.GetValue(ctx->pHEALTH);
-    return MapRangeClamped(value / fdps, fCombatFlankingDistractTargetLifeTimeMin_uValue_str, fCombatFlankingDistractTargetLifeTimeMax_uValue_str, fCombatFlankingDistractChanceMin_uValue_str, fCombatFlankingDistractChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(value / fdps, fCombatFlankingDistractTargetLifeTimeMin_uValue_str, fCombatFlankingDistractTargetLifeTimeMax_uValue_str, fCombatFlankingDistractChanceMin_uValue_str, fCombatFlankingDistractChanceMax_uValue_str);
 }
 
 // @f4 0x14123c540  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:225
@@ -706,7 +706,7 @@ float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatFlankingStalkTimeMin_uValue_str;
 extern float fCombatFlankingStalkTimeMax_uValue_str;
 
-// src: reasoned name (passes the float at offset 0x88 of the object Actor_GetCombatStyle returns, with the two global limits
+// src: PDB 1.10.155 (name) (passes the float at offset 0x88 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatFlankingStalkTimeMin_uValue_str and fCombatFlankingStalkTimeMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas::CalcStalkTime(Actor* object)
 {

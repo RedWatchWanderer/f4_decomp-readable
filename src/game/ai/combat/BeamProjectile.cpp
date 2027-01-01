@@ -173,7 +173,7 @@ char BeamProjectile::InitializeImpl()
 
 // @f4 0x140fa4f60  game/ai/combat/BeamProjectile.cpp:579
 namespace ns_BeamProjectile_Relaunch {
-// An object with a byte flag at +0x37e.  src: reasoned name
+// An object with a byte flag at +0x37e.  src: PDB 1.10.155 (name)
 struct BeamProjectile {
     char unknown000[0x37e];
     uint8_t bDealtDamage;

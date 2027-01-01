@@ -748,14 +748,14 @@ struct Inner {
     char pad00[0x58];
     void* value;  // 58
 };
-struct Source {
+struct BSGeometry {
     char pad00[0x138];
     Inner* inner;  // 138
 };
 void BSShaderProperty_SetMaterial(Inner* inner, void* value, bool flag);
 
 // Runs BSShaderProperty_SetMaterial on the source's inner object (+0x138) when there is one; answers 0.
-uint32_t CreateUniqueMaterialFunctor_operator_call(void* unused, Source* apGeometry)
+uint32_t CreateUniqueMaterialFunctor_operator_call(void* unused, BSGeometry* apGeometry)
 {
     Inner* pprop = apGeometry->inner;
     if (pprop) {

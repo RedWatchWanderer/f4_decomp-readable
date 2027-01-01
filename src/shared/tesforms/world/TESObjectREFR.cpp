@@ -1368,7 +1368,7 @@ void TESObjectREFR_CreateGroupData(TESObjectREFR* self, FORM* apOutGroupFORM, FO
 
 // @f4 0x1403edba0  shared/tesforms/world/TESObjectREFR.cpp:14036
 namespace ns_TESObjectREFR_AddLockChange {
-// TESObjectREFR_AddLockChange: 365 bytes.
+// TESObjectREFR::AddLockChange: 365 bytes.
 // Real name (PC_PDB_2019): TESObjectREFR::AddLockChange
 // Declaration: void TESObjectREFR::AddLockChange()
 // Decorated: ?AddLockChange@TESObjectREFR@@QEAAXXZ
@@ -5345,8 +5345,8 @@ uint32_t TESObjectREFR::TESObjectREFR_GetBypassHavokSettleOnLoad() const
 }   // namespace ns_TESObjectREFR_GetBypassHavokSettleOnLoad
 
 // @f4 0x1403f4c40  shared/tesforms/world/TESObjectREFR.cpp:5013
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask20000000(uint32_t* fields, bool abVal) {
+// src: PDB 1.10.155 name TESObjectREFR::SetBypassHavokSettleOnLoad; description (ours): sets or clears one field bit according to the requested state.
+void TESObjectREFR_SetBypassHavokSettleOnLoad(uint32_t* fields, bool abVal) {
     if (abVal) {
         fields[4] |= 0x20000000;
     } else {
@@ -5426,8 +5426,8 @@ unsigned char TESObjectREFR::GetVisibleDistant()
 }   // namespace ns_TESObjectREFR_GetVisibleDistant
 
 // @f4 0x1403f4cc0  shared/tesforms/world/TESObjectREFR.cpp:5049
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask8000(uint32_t* fields, bool abVal) {
+// src: PDB 1.10.155 name TESObjectREFR::SetVisibleDistant; description (ours): sets or clears one field bit according to the requested state.
+void TESObjectREFR_SetVisibleDistant(uint32_t* fields, bool abVal) {
     if (abVal) {
         fields[4] |= 0x8000;
     } else {
@@ -9852,7 +9852,7 @@ struct ExtraSayToTopicInfo {
     TESTopicInfo* topicInfo;
 };
 
-// A reference with its extra data list at +0x100.  src: reasoned name
+// A reference with its extra data list at +0x100.  src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     char unknown000[0x100];
     ExtraDataList* spExtraList;
@@ -10768,7 +10768,7 @@ uint8_t TESObjectREFR_GetLight(const TESObjectREFR* self, void* arLightOut)
 
 // @f4 0x1403f8b40  shared/tesforms/world/TESObjectREFR.cpp:9822
 namespace ns_TESObjectREFR_HasLight {
-// TESObjectREFR_HasLight: tests flag 0x29 of the object's shared data while holding the data's read lock.
+// TESObjectREFR::HasLight: tests flag 0x29 of the object's shared data while holding the data's read lock.
 
 
 void BSReadWriteLock_LockForRead(ReadWriteLock* a_lock) throw();
@@ -11046,7 +11046,7 @@ bool TESObjectREFR::TESObjectREFR_HasSpellEffectLight()
 // @f4 0x1403f8d60  shared/tesforms/world/TESObjectREFR.cpp:9882
 namespace ns_TESObjectREFR_SetSpellEffectLight {
 // A reference-counted engine object whose second vtable slot destroys it.
-// src: reasoned name (count at +8, second vtable slot).
+// src: PDB 1.10.155 (name) (count at +8, second vtable slot).
 struct NiRefObject {
     virtual void Unused00();
     virtual void DeleteThis();
@@ -11054,7 +11054,7 @@ struct NiRefObject {
 };
 
 // Two references and a weight handed to the helper by address.
-// src: reasoned name (the helper may replace either reference).
+// src: PDB 1.10.155 (name) (the helper may replace either reference).
 struct REFR_LIGHT {
     NiRefObject* spLight;       // +0x00
     NiRefObject* spBSLight;      // +0x08
@@ -12834,7 +12834,7 @@ namespace ns_TESObjectREFR_UnregisterInventoryEventSink {
 struct Part;
 void BSTEventSource_BGSInventoryListEvent_Event_UnregisterSink(Part* part);
 
-// An object with an optional part at +0xf8.  src: reasoned name
+// An object with an optional part at +0xf8.  src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     char unknown000[0xf8];
     Part* pInventoryList;
@@ -12853,7 +12853,7 @@ void TESObjectREFR::TESObjectREFR_UnregisterInventoryEventSink()
 // @f4 0x1403fb410  shared/tesforms/world/TESObjectREFR.cpp:19606
 namespace ns_TESObjectREFR_GetInventoryDisplayFullName {
 // TESObjectREFR_GetInventoryDisplayFullName: passes the call on to the object held at +0xF8.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BGSInventoryList {
     uint64_t mLock;  // 00
 
@@ -12937,7 +12937,7 @@ struct TESObjectREFR
 extern "C" void BGSInventoryList_FindAndWriteStackDataForItem(void* component, void* a2, void* a3, bool a4);
 
 // Forwards the call to the wrapped component when there is one.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESObjectREFR::FindAndWriteStackDataForInventoryItem(void* arCompareFunc, void* arWriteFunc, bool abAlwaysContinue)
 {
     if (pInventoryList != NULL)
@@ -12963,7 +12963,7 @@ extern "C" void* TESForm_GetFormComponent_2(void* converter, uint32_t type);
 extern "C" void* TESContainer_GetObjectCount(void* converter, void* arg);
 
 // Resolves the argument through the owner's converter, or through the typed
-// converter when the direct one is absent.  src: reasoned name
+// converter when the direct one is absent.  src: PDB 1.10.155 (name)
 void* TESObjectREFR::GetInventoryObjectCount(void* apObject)
 {
     if (apObject == NULL)
@@ -13861,7 +13861,7 @@ struct InventoryItem
     void* pObject;
     void* spStackData;
 
-    bool BGSInventoryItem_IsEquipped_uint(bool arg);
+    bool BGSInventoryItem_IsEquipped(bool arg);
 };
 
 struct InventoryVisitor
@@ -13955,7 +13955,7 @@ void TESObjectREFR::TESObjectREFR_CopyInventoryList_BGSInventoryList(InventoryVi
         scope.lock->LockForRead();
         for (InventoryItem& item : list->DataA)
         {
-            if (copyIt.bWornItems || !item.BGSInventoryItem_IsEquipped_uint(false))
+            if (copyIt.bWornItems || !item.BGSInventoryItem_IsEquipped(false))
                 copyIt.rTargetCopy->BGSInventoryList_AddItem_BGSInventoryItem(&item);
         }
         if (scope.lock)
@@ -14376,10 +14376,11 @@ void TESObjectREFR::InitFromContainerExtra() throw() {
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1403fded0  shared/tesforms/world/TESObjectREFR.cpp:17238
+// src: PDB 1.10.155 name TESObjectREFR::SetItemOwnership.
 extern void BGSInventoryList_SetItemOwnership(void*, void* key, uint32_t index, void* payload);
 
 // src: REASONED forwards the consumed call arguments only when the child reference is present.
-void DispatchToOptionalChild_1403fded0(const TESObjectREFR* fields, void* key, uint32_t index, void* payload) {
+void TESObjectREFR_SetItemOwnership(const TESObjectREFR* fields, void* key, uint32_t index, void* payload) {
     if (void* child = fields->pInventoryList) {
         BGSInventoryList_SetItemOwnership(child, key, index, payload);
     }
@@ -14453,7 +14454,7 @@ struct TESObjectREFR
     BGSInventoryItem* GetInventoryItem();
 };
 
-// src: reasoned name — resolves an index and returns the matching entry.
+// src: PDB 1.10.155 (name) — resolves an index and returns the matching entry.
 BGSInventoryItem* TESObjectREFR::GetInventoryItem()
 {
     if (pInventoryList != NULL)
@@ -14800,7 +14801,7 @@ struct TESObjectREFR
 // Handles the event with the resolved value.  src: reasoned name
 extern "C" void TESObjectREFR_AttachEmbeddedWeapon(TESObjectREFR* self, Arg* arg, void* value);
 
-// src: reasoned name — forwards the event when its type and operands match.
+// src: PDB 1.10.155 (name) — forwards the event when its type and operands match.
 void TESObjectREFR::NotifyInventoryItemAdded(Arg* apObject)
 {
     if (apObject->cFormType == 0x2b && apObject->m_pField2e0 != NULL && pLoadedData != NULL)
@@ -16116,6 +16117,7 @@ extern "C" void* TESObjectREFR_HasContainer(const TESObjectREFR* self)
 }   // namespace ns_TESObjectREFR_HasContainer
 
 // @f4 0x140401210  shared/tesforms/world/TESObjectREFR.cpp:19990
+// src: PDB 1.10.155 name TESObjectREFR::AddAliasContainerToInventory.
 struct EntryRecord {
     uint32_t i_count;
     void* pObj;
@@ -16137,8 +16139,8 @@ struct AddAliasContainerListFunctor {
 void AddAliasContainerListFunctor_AddAliasContainerObject(AddAliasContainerListFunctor* context, void* key, uint32_t type, void* value, void* userData, uint32_t flags,
                    void* extra);
 
-// src: reasoned name (visits every record of a list with the same context)
-void EntryRecordList_VisitAll(void* owner, EntryRecordList* apCont, void* apQuest, uint32_t auiAliasID) {
+// description (ours): (visits every record of a list with the same context)
+void TESObjectREFR_AddAliasContainerToInventory(void* owner, EntryRecordList* apCont, void* apQuest, uint32_t auiAliasID) {
     if (apCont) {
         AddAliasContainerListFunctor context = {owner, apQuest, auiAliasID};
         for (uint32_t i = 0; i < apCont->uiNumContainerObjects; ++i) {
@@ -18312,7 +18314,7 @@ struct LOADED_REF_DATA {
     NiAVObject* m_spData3D;
 };
 
-// An object with an optional part at +0xf0.  src: reasoned name
+// An object with an optional part at +0xf0.  src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     char unknown000[0xf0];
     LOADED_REF_DATA* pLoadedData;
@@ -21455,13 +21457,13 @@ class DismemberedLimbData;
 
 BSExtraData* GetDismemberedLimbsExtraData(const ExtraDataList* list);
 
-// The extra data this getter returns: its payload at +0x38.  src: reasoned name (registry getter)
+// The extra data this getter returns: its payload at +0x38.  src: PDB 1.10.155 (name) (registry getter)
 struct ExtraDismemberedLimbs {
     char unknown000[0x38];
     DismemberedLimbData* pDeathObject;
 };
 
-// A reference with its extra data list at +0x100.  src: reasoned name
+// A reference with its extra data list at +0x100.  src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     char unknown000[0x100];
     ExtraDataList* spExtraList;
@@ -23087,10 +23089,11 @@ void TESObjectREFR::TESObjectREFR_GetBaseFullName()
 }   // namespace ns_TESObjectREFR_GetBaseFullName
 
 // @f4 0x14040bc80  shared/tesforms/world/TESObjectREFR.cpp:11669
+// src: PDB 1.10.155 name TESObjectREFR::GetOriginalObjectReference.
 extern void *ExtraDataList_GetLevCreaOriginalBase(void *extraData);
 // src: reasoned — resolves extra data first and falls back to the base
 // reference field.
-void *ResolveExtraOrBaseReferenceData(const layout::TESObjectREFR* reference) {
+void *TESObjectREFR_GetOriginalObjectReference(const layout::TESObjectREFR* reference) {
   const layout::TESObjectREFR* data = reference;
   void *poriginalObject = ExtraDataList_GetLevCreaOriginalBase(data->spExtraList.pPtr);
   if (!poriginalObject)
@@ -25994,13 +25997,14 @@ extern "C" void* TESObjectREFR_CullOrShowReferencesFunctor_operator_call(Cls* se
 }   // namespace ns_TESObjectREFR_CullOrShowReferencesFunctor_operator_call
 
 // @f4 0x1404115c0  shared/tesforms/world/TESObjectREFR.cpp:8771
+// src: PDB 1.10.155 name TESObjectREFR::SetWantsDelete.
 class TESObjectREFR;
 void TESForm_SetInGameFormFlags(TESObjectREFR* reference, uint16_t flags, bool enabled);
 bool TESForm_IsCreated(TESObjectREFR* reference);
 void BGSLocation_ClearCreatedRef(TESObjectREFR* reference);
 
 // src: TESObjectREFR::SetWantsDelete in CommonLibF4 and reference-handle cleanup callers.
-void SetReferenceWantsDelete(TESObjectREFR* reference, bool abVal)
+void TESObjectREFR_SetWantsDelete(TESObjectREFR* reference, bool abVal)
 {
     TESForm_SetInGameFormFlags(reference, 1, abVal);
     if (abVal && TESForm_IsCreated(reference))

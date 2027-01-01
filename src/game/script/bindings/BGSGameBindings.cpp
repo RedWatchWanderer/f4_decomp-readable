@@ -3036,7 +3036,7 @@ void* GameScript_st_Game_GetAggressionAV() { return *(void**)((char*)BSTSingleto
 // @f4 0x1413c2180  game/script/bindings/BGSGameBindings.cpp:1141
 namespace ns_GameScript_st_Game_GetConfidenceAV {
 // GameScript_st_Game_GetConfidenceAV: the pointer at +0x98 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -3071,7 +3071,7 @@ void* GameScript_st_Game_GetConfidenceAV()
 // @f4 0x1413c21a0  game/script/bindings/BGSGameBindings.cpp:1147
 namespace ns_GameScript_st_Game_GetSuspiciousAV {
 // GameScript_st_Game_GetSuspiciousAV: the pointer at +0x250 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -3161,7 +3161,7 @@ void* GameScript_st_Game_GetSuspiciousAV()
 // @f4 0x1413c21c0  game/script/bindings/BGSGameBindings.cpp:1153
 namespace ns_GameScript_st_Game_GetHealthAV {
 // GameScript_st_Game_GetHealthAV: the pointer at +0xD8 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -3204,7 +3204,7 @@ void* GameScript_st_Game_GetHealthAV()
 // @f4 0x1413c21e0  game/script/bindings/BGSGameBindings.cpp:1159
 namespace ns_GameScript_st_Game_GetStrengthAV {
 // GameScript_st_Game_GetStrengthAV: the pointer at +0x248 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -3293,7 +3293,7 @@ void* GameScript_st_Game_GetStrengthAV()
 // @f4 0x1413c2200  game/script/bindings/BGSGameBindings.cpp:1165
 namespace ns_GameScript_st_Game_GetPerceptionAV {
 // GameScript_st_Game_GetPerceptionAV: the pointer at +0x170 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -3355,7 +3355,7 @@ void* GameScript_st_Game_GetPerceptionAV()
 // @f4 0x1413c2220  game/script/bindings/BGSGameBindings.cpp:1171
 namespace ns_GameScript_st_Game_GetEnduranceAV {
 // GameScript_st_Game_GetEnduranceAV: the pointer at +0xC0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -3395,7 +3395,7 @@ void* GameScript_st_Game_GetEnduranceAV()
 // @f4 0x1413c2240  game/script/bindings/BGSGameBindings.cpp:1177
 namespace ns_GameScript_st_Game_GetCharismaAV {
 // GameScript_st_Game_GetCharismaAV: the pointer at +0x88 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -3428,7 +3428,7 @@ void* GameScript_st_Game_GetCharismaAV()
 // @f4 0x1413c2260  game/script/bindings/BGSGameBindings.cpp:1183
 namespace ns_GameScript_st_Game_GetIntelligenceAV {
 // GameScript_st_Game_GetIntelligenceAV: the pointer at +0x100 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -3487,7 +3487,7 @@ void* GameScript_st_Game_GetAgilityAV() { return *(void**)((char*)BSTSingletonIm
 // @f4 0x1413c22a0  game/script/bindings/BGSGameBindings.cpp:1195
 namespace ns_GameScript_st_Game_GetLuckAV {
 // GameScript_st_Game_GetLuckAV: the pointer at +0x140 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08

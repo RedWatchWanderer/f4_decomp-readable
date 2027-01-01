@@ -6883,7 +6883,7 @@ VisitResult CombatPathingGoalPolicySearch_IsGoal(CombatPathingGoalPolicySearch *
 
 // @f4 0x1411b3ee0  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel {
-// CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyInvestigateLocation: 201 bytes, ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyInvestigateLocation@@V?$CombatPathingSearchPolicyTunnel@VCombatPathingSearchPolicyStandard@@, virtual function slot 2.
+// CombatNavmeshSearchT::IsGoalNode: 201 bytes, ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyInvestigateLocation@@V?$CombatPathingSearchPolicyTunnel@VCombatPathingSearchPolicyStandard@@, virtual function slot 2.
 // Real name (PC_PDB_2019): CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::IsGoalNode
 // Declaration: virtual bool CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::IsGoalNode(AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle> const* apNode)
 // Decorated: ?IsGoalNode@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyInvestigateLocation@@V?$CombatPathingSearchPolicyTunnel@VCombatPathingSearchPolicyStandard@@@@@@MEAA_NPEBV?$AStarNode@VCombatNavmeshSearchNode@@UBSFastNavmeshEdgeHandle@@@@@Z

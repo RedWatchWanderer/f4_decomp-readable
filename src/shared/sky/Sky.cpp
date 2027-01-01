@@ -665,7 +665,7 @@ struct Sky {
 extern "C" GlobalObject* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern "C" void Sky_ForceWeather(Sky* self, void* a2, bool a3, bool a4);
 
-// Attaches or clears the attachment flags.  src: reasoned name
+// Attaches or clears the attachment flags.  src: PDB 1.10.155 (name)
 void Sky::SetWeatherExternal(TESWeather* apWeather, bool abOverride, bool abAccelerate)
 {
     if (pCurrentWeather != NULL)
@@ -2050,7 +2050,7 @@ struct BSSimpleList_SkySound_ptr
     BSSimpleList_SkySound_ptr* m_pkNext;    // 0x08
 };
 
-// The object holding the list.  src: reasoned name
+// The object holding the list.  src: PDB 1.10.155 (name)
 struct Sky
 {
     char pad000[0x370];
@@ -2059,7 +2059,7 @@ struct Sky
 };
 
 // Applies every record in the list, stopping at the first empty node.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void Sky::StopPlayingAllWeatherSounds()
 {
     for (BSSimpleList_SkySound_ptr* pCurrentNode = pSkySoundList; pCurrentNode != NULL; pCurrentNode = pCurrentNode->m_pkNext)

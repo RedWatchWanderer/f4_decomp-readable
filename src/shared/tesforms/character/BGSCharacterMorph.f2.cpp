@@ -36,6 +36,7 @@ extern "C" bool BGSCharacterMorph_Transform_operator_eq(const FloatCompareStruct
 }
 
 // @f4 0x1402a3060  shared/tesforms/character/BGSCharacterMorph.cpp:87
+// src: PDB 1.10.155 name BGSCharacterMorph::Transform::LoadFrom.
 struct MorphPoint {
   float x, y, z;
 };
@@ -61,7 +62,7 @@ struct MorphReader {
 };
 
 // src: reasoned from the paired face-morph writer
-void ReadFaceMorphValues(FaceMorphValues &morph, MorphReader &arStream) {
+void BGSCharacterMorph_Transform_LoadFrom(FaceMorphValues &morph, MorphReader &arStream) {
   arStream.read(morph.position.x);
   arStream.read(morph.position.y);
   arStream.read(morph.position.z);

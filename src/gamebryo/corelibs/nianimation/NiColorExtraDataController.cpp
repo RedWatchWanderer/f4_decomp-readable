@@ -255,7 +255,7 @@ struct NiColorExtraDataController
 
 extern float NiInterpController_INVALID_TIME;
 bool NiTimeController_DontDoUpdate(NiColorExtraDataController* updater, float delta);
-void NiColorExtraData_SetValue_NiColorA(void* listener, NiColorA result);
+void NiColorExtraData_SetValue(void* listener, NiColorA result);
 
 void NiColorExtraDataController::NiColorExtraDataController_Update(const NiUpdateData* UpdateData)
 {
@@ -270,7 +270,7 @@ void NiColorExtraDataController::NiColorExtraDataController_Update(const NiUpdat
     if (m_spInterpolator) {
         NiColorA kValue;
         if (m_spInterpolator->Update( m_fScaledTime, m_pkTarget, &kValue) && m_spExtraData)
-            NiColorExtraData_SetValue_NiColorA(m_spExtraData, kValue);
+            NiColorExtraData_SetValue(m_spExtraData, kValue);
     }
 }
 }   // namespace ns_NiColorExtraDataController_Update

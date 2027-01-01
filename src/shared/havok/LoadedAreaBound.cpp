@@ -321,7 +321,7 @@ bhkWorld* TESObjectCELL_GetbhkWorld(void* key);
 void LoadedAreaBound_WarpBodiesNotOverlappingBound(LoadedAreaBound* link, void* payload);
 
 // Resolves the target on first use and applies the payload to it
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void LoadedAreaBound::CheckForDynamicBodiesOutsideBound()
 {
     if (!pWorld) {

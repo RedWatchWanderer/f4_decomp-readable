@@ -1291,14 +1291,14 @@ struct Object
 	unsigned __int64 pLowest;
 };
 
-unsigned __int64 BSTIntrusiveRBTree_Iterate_Data(unsigned __int64);
+unsigned __int64 BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(unsigned __int64);
 void BSTIntrusiveRBTree_Remove_Data(unsigned __int64);
 
 void BSResource_Streamer_UnscheduleRequest_Data(Object* apThis, unsigned __int64 apReq)
 {
 	if (apReq == apThis->pLowest)
 	{
-	unsigned __int64 data = BSTIntrusiveRBTree_Iterate_Data(apReq);
+	unsigned __int64 data = BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(apReq);
 	apThis->pLowest = data;
 	}
 	BSTIntrusiveRBTree_Remove_Data(apReq);
@@ -1349,8 +1349,8 @@ uint64_t* BSTArray_begin_BSQueuedResourceCollection(BSTArray* object, uint64_t* 
 }   // namespace ns_BSTArray_begin_BSQueuedResourceCollection
 
 // @f4 0x140372540  bscore/BSTObjectArena.h:555
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_BSTTuple_CDXInfoKey_BSTObjectArenaScrapAlloc_begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -1414,8 +1414,8 @@ extern "C" void** BSTArray_end_BSQueuedResourceCollection(BSTArray_end_BSQueuedR
 }
 
 // @f4 0x140372620  bscore/BSTObjectArena.h:551
-// src: REASONED builds the current iterator state, following the next chunk when needed.
-uintptr_t* GetCurrentChunkIteratorAtBoundary300(const uintptr_t* fields, uintptr_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::end; description (ours): builds the current iterator state, following the next chunk when needed.
+uintptr_t* BSTObjectArena_BSTTuple_CDXInfoKey_BSTObjectArenaScrapAlloc_end(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
     uintptr_t current = fields[5];
     if (chunk && current >= chunk + 0x300) {

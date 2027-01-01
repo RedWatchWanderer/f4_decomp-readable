@@ -2193,7 +2193,7 @@ void BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112::Clear() {
 
 // @f4 0x1424a3040
 namespace ns_BSVirtualPathingNode_operator_assign {
-// A reference-counted engine object.  src: reasoned name
+// A reference-counted engine object.  src: PDB 1.10.155 (name)
 struct MovementMessage
 {
     virtual ~MovementMessage();

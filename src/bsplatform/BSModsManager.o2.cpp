@@ -5848,7 +5848,7 @@ struct UgcAuthorFilterInfo {
 
 void bnet_impl_detail_FixedString_Append_char_64(void* self, void* arg);
 
-// Resets the container and forwards to the assignment helper.  src: reasoned name
+// Resets the container and forwards to the assignment helper.  src: PDB 1.10.155 (name)
 void UgcAuthorFilterInfo::SetAuthorName(void* authorName)
 {
     void*& slot = m_authorName_m_length;

@@ -2759,7 +2759,7 @@ public:
     uint64_t cScriptName_pString;
     uint64_t unk18;
     uint64_t unk20;
-    uint32_t uiLastLineNumber;  // src: reasoned name
+    uint32_t uiLastLineNumber;  // src: PDB 1.10.155 (name)
     uint32_t unk2c;
     uint64_t pOutput;
     uint64_t unk38;
@@ -2770,7 +2770,7 @@ public:
     uint64_t listRefObjects_m_item;
     uint64_t listRefObjects_m_pkNext;
     uint64_t pCurrentScript;
-    BSSimpleList<ScriptLine*> listLines;  // src: reasoned name
+    BSSimpleList<ScriptLine*> listLines;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
@@ -3355,8 +3355,9 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* apCompileData, SCRIPT_WORD* ap
 }   // namespace ns_ScriptCompiler_GetNextWord
 
 // @f4 0x1404ed9b0  shared/tesforms/gameplay/TESScriptCompiler.cpp:2207
+// src: PDB 1.10.155 name ScriptCompiler::SkipWhiteSpace.
 // src: parser caller and the tab, space and comma delimiters.
-void SkipArgumentSeparators(const char* apExpLine, uint32_t& auiLineOffset)
+void ScriptCompiler_SkipWhiteSpace(const char* apExpLine, uint32_t& auiLineOffset)
 {
     for (;;) {
         switch (apExpLine[auiLineOffset]) {
@@ -3386,9 +3387,10 @@ bool CheckQuotes(const char* apExpLine, int auiLineOffset) {
 }
 
 // @f4 0x1404eda30  shared/tesforms/gameplay/TESScriptCompiler.cpp:2148
+// src: PDB 1.10.155 name ScriptCompiler::CheckParentheses.
 // Returns true when the parentheses from pos to the end of the
 // null-terminated string form a balanced sequence.
-bool AreParenthesesBalanced(const char* apExpLine, int auiLineOffset) // src: reasoned (balances '(' and ')' from an index to end of string; parser helper near script argument parsing)
+bool ScriptCompiler_CheckParentheses(const char* apExpLine, int auiLineOffset) // src: reasoned (balances '(' and ')' from an index to end of string; parser helper near script argument parsing)
 {
     int count = 0;
     for (int i = auiLineOffset; apExpLine[i]; ++i)

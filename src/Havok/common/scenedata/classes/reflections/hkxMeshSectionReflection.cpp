@@ -13,7 +13,7 @@
 
 // @f4 0x141a863e0  Havok/common/scenedata/classes/reflections/hkxMeshSectionReflection.cpp:80
 namespace ns_finishLoadedObjecthkxMeshSection {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkxMeshSection_vftable;
 
@@ -27,7 +27,7 @@ void finishLoadedObjecthkxMeshSection(void* p)
 }   // namespace ns_finishLoadedObjecthkxMeshSection
 
 // @f4 0x141a86400  Havok/common/scenedata/classes/reflections/hkxMeshSectionReflection.cpp:86
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct Object;
 

@@ -290,8 +290,8 @@ void BGSPrimitiveLine::SetRadii(const NiPoint3& aRadii)
 }   // namespace ns_BGSPrimitiveLine_SetRadii
 
 // @f4 0x1401bcb70  shared/misc/BGSPrimitive.cpp:668
-// src: reasoned — stores an absolute radius into all three primitive extents.
-void SetUniformPrimitiveRadius(void *primitive, float radius) {
+// src: PDB 1.10.155 name BGSPrimitiveSphere::SetRadius; description (ours): — stores an absolute radius into all three primitive extents.
+void BGSPrimitiveSphere_SetRadius(void *primitive, float radius) {
   float *extents =
       reinterpret_cast<float *>(static_cast<uint8_t *>(primitive) + 0xC);
   extents[0] = extents[1] = extents[2] = fabsf(radius);
@@ -328,9 +328,10 @@ void BGSPrimitiveEllipsoid::SetRadii(const NiPoint3& aRadii)
 }   // namespace ns_BGSPrimitiveEllipsoid_SetRadii
 
 // @f4 0x1401bd480  shared/misc/BGSPrimitive.h:167
+// src: PDB 1.10.155 name BGSPrimitiveSphere::SetRadii.
 // src: RTTI for BGSPrimitiveSphere, reasoned uniform extents from the first
 // coordinate.
-void SetSphereExtents(void *sphere, const NiPoint3* extents) {
+void BGSPrimitiveSphere_SetRadii(void *sphere, const NiPoint3* extents) {
   float *dimensions =
       reinterpret_cast<float *>(static_cast<uint8_t *>(sphere) + 0xC);
   dimensions[0] = dimensions[1] = dimensions[2] = fabsf(extents->x);

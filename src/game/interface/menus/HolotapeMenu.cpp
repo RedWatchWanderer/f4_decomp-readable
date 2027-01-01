@@ -1595,7 +1595,7 @@ NiObject* HolotapeSaveData_ctor_HolotapeMenu(NiObject* object1, NiObject* object
 // @f4 0x140b84280
 namespace ns_HolotapeSaveData_ctor_HolotapeMenu_2 {
 // HolotapeSaveData_ctor_HolotapeMenu_2: runs BSFixedString_ctor on itself and BSFixedString_ctor on its part at +0x08; returns itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSFixedString {
     uint64_t pData;  // 00
 

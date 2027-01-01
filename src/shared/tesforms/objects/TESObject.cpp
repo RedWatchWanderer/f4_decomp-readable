@@ -1057,6 +1057,7 @@ void TESBoundObject_LoadObjectBound(uint64_t self, uint64_t apFile)
 }
 
 // @f4 0x140325270  shared/tesforms/objects/TESObject.cpp:1146
+// src: PDB 1.10.155 name TESBoundObject::LoadPreviewTransform.
 struct Record
 {
     unsigned __int64 field00, SourceFiles, field10, field18, field20, field28, field30, ObjectTemplate_ItemA_pBuffer, field40, field48;
@@ -1065,7 +1066,7 @@ struct Record
 extern void BGSPreviewTransform_Load(void* member, void* source);
 
 // src: reasoned - forwards a nonnull source to the embedded member's loader.
-void LoadMemberIfSourcePresent(Record* record, void* source)
+void TESBoundObject_LoadPreviewTransform(Record* record, void* source)
 {
     if (source)
         BGSPreviewTransform_Load(record->PreviewTransform, source);
@@ -2331,7 +2332,7 @@ struct IFormFactory {
     FormVtbl* m_pVtable;   // +0x00
 };
 
-// The object whose type byte is looked up.  src: reasoned name
+// The object whose type byte is looked up.  src: PDB 1.10.155 (name)
 struct TESBoundObject {
     uint8_t m_pad00[0x1a];
     uint8_t cFormType;   // +0x1a
@@ -2341,7 +2342,7 @@ struct TESBoundObject {
 // Looks the form up by type.  src: traced callee
 extern "C" IFormFactory* IFormFactory_GetFormFactory(uint8_t ucType);
 
-// Runs the form's handler.  src: reasoned name
+// Runs the form's handler.  src: PDB 1.10.155 (name)
 void TESBoundObject::GetPropertyBridge()
 {
     IFormFactory* pForm = IFormFactory_GetFormFactory(cFormType);

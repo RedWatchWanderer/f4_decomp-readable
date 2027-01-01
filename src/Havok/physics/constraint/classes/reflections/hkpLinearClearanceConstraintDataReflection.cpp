@@ -37,7 +37,7 @@ void finishLoadedObjecthkpLinearClearanceConstraintData(uint64_t *p,uint32_t fin
 
 // @f4 0x141df24e0  Havok/physics/constraint/classes/reflections/hkpLinearClearanceConstraintDataReflection.cpp:168
 namespace ns_cleanupLoadedObjecthkpLinearClearanceConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpLinearClearanceConstraintData;
 

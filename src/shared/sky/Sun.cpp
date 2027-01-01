@@ -509,14 +509,14 @@ void Sun::RemoveTextures()
 
 // @f4 0x14065bb70  shared/sky/Sun.cpp:645
 namespace ns_Sun_SetAccumulator {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct BSShaderAccumulator {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x50.  src: reasoned name
+// An object holding a counted pointer at +0x50.  src: PDB 1.10.155 (name)
 struct Sun {
     char unknown000[0x50];
     BSShaderAccumulator* spSunAccumulator;

@@ -1817,6 +1817,7 @@ TESFile* TESForm::GetFile(int32_t aiIndex)
 }   // namespace ns_TESForm_GetFile
 
 // @f4 0x1401536c0  shared/formcomponents/TESForm.cpp:2105
+// src: PDB 1.10.155 name TESForm::GetRevertFile.
 // name: TESForm vtable slot 23 (12 form classes); last entry of the file array at +8
 
 struct PointerArray {
@@ -1829,8 +1830,8 @@ struct PointerArrayHolder {
     PointerArray* SourceFiles;
 };
 
-// src: reasoned name (returns the last element of the holder's array, or null when empty)
-void* TESForm_GetLastSourceFile(PointerArrayHolder* holder)
+// description (ours): (returns the last element of the holder's array, or null when empty)
+void* TESForm_GetRevertFile(PointerArrayHolder* holder)
 {
     PointerArray* array = holder->SourceFiles;
     if (array && array->uiNumElements > 0) {
@@ -2428,8 +2429,8 @@ void TESForm::IsCreated()
 }   // namespace ns_TESForm_IsCreated
 
 // @f4 0x140153ce0  shared/formcomponents/TESForm.cpp:1300
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask10(uint32_t* fields, bool abNonOccluder) {
+// src: PDB 1.10.155 name TESForm::SetNonOccluder; description (ours): sets or clears one field bit according to the requested state.
+void TESForm_SetNonOccluder(uint32_t* fields, bool abNonOccluder) {
     if (abNonOccluder) {
         fields[4] |= 0x10;
     } else {
@@ -2438,8 +2439,8 @@ void SetDwordBitAt10Mask10(uint32_t* fields, bool abNonOccluder) {
 }
 
 // @f4 0x140153d00  shared/formcomponents/TESForm.cpp:1292
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask1(uint32_t* fields, bool abMaster) {
+// src: PDB 1.10.155 name TESForm::SetMaster; description (ours): sets or clears one field bit according to the requested state.
+void TESForm_SetMaster(uint32_t* fields, bool abMaster) {
     if (abMaster) {
         fields[4] |= 0x1;
     } else {
@@ -2499,8 +2500,8 @@ void TESForm::SetDelete(bool abDeleted)
 }   // namespace ns_TESForm_SetDelete
 
 // @f4 0x140153d70  shared/formcomponents/TESForm.cpp:1804
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask8(uint32_t* fields, bool abInit) {
+// src: PDB 1.10.155 name TESForm::SetInitialized; description (ours): sets or clears one field bit according to the requested state.
+void TESForm_SetInitialized(uint32_t* fields, bool abInit) {
     if (abInit) {
         fields[4] |= 0x8;
     } else {
@@ -2864,8 +2865,8 @@ void TESForm::SetLockMultiBound(bool abVal)
 }   // namespace ns_TESForm_SetLockMultiBound
 
 // @f4 0x140154020  shared/formcomponents/TESForm.cpp:1796
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask40(uint32_t* fields, bool abValue) {
+// src: PDB 1.10.155 name TESForm::SetGlobalConstant; description (ours): sets or clears one field bit according to the requested state.
+void TESForm_SetGlobalConstant(uint32_t* fields, bool abValue) {
     if (abValue) {
         fields[4] |= 0x40;
     } else {
@@ -3478,8 +3479,8 @@ bool TESForm::SetInGameFormFlags(uint16_t ausFlags, bool abBool)
 }   // namespace ns_TESForm_SetInGameFormFlags
 
 // @f4 0x1401547d0  shared/formcomponents/TESForm.cpp:3932
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt14ByFFFFFF(const TESForm* fields) {
+// src: PDB 1.10.155 name TESForm::GetFormIDWithoutIndex; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t TESForm_GetFormIDWithoutIndex(const TESForm* fields) {
     return static_cast<uint32_t>(fields->iFormID) & 0xffffff;
 }
 
@@ -4177,8 +4178,8 @@ void BGSTypedFormValuePair_Clear(int64_t *arpPairs)
 }   // namespace ns_BGSTypedFormValuePair_Clear
 
 // @f4 0x1401554f0  shared/formcomponents/TESForm.cpp:6696
-// src: REASONED reads the selected field, or returns zero for a null pointer.
-uint32_t ReadDwordAt10OrZero(const uint32_t* apPairs) {
+// src: PDB 1.10.155 name BGSTypedFormValuePair::CountPairs; description (ours): reads the selected field, or returns zero for a null pointer.
+uint32_t BGSTypedFormValuePair_CountPairs(const uint32_t* apPairs) {
     if (apPairs) {
         return apPairs[4];
     }

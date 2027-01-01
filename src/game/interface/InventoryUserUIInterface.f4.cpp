@@ -2396,7 +2396,7 @@ public:
     Stack* spStackData;
 };
 
-bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* apItem, uint32_t auiIndex);
+bool BGSInventoryItem_IsEquipped(const BGSInventoryItem* apItem, uint32_t auiIndex);
 
 namespace PipboyInventoryUtils
 {
@@ -2449,7 +2449,7 @@ void TESObjectREFR::ForEachEquippedItem(const FillEquippedDamageTypesFunctor& ar
         BSTArray<BGSInventoryItem>::const_iterator itEnd = pList->DataA.end();
         for (; it != itEnd; ++it)
         {
-            if (BGSInventoryItem_IsEquipped_uint(&(*it), 0))
+            if (BGSInventoryItem_IsEquipped(&(*it), 0))
             {
                 arFunctor(*it);
             }

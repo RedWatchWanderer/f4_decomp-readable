@@ -63,7 +63,7 @@ struct NiStream {
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 4-byte field at +0xc.  src: reasoned name
+// A record with a 4-byte field at +0xc.  src: PDB 1.10.155 (name)
 struct NiPlane {
     char unknown000[0xc];
     uint32_t m_fConstant;
@@ -90,7 +90,7 @@ struct NiStream {
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 4-byte field at +0xc.  src: reasoned name
+// A record with a 4-byte field at +0xc.  src: PDB 1.10.155 (name)
 struct NiPlane {
     char unknown000[0xc];
     uint32_t m_fConstant;

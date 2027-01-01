@@ -625,7 +625,7 @@ public:
     TESTopic* pCurrentTopic;           // 58
 };
 
-// src: reasoned name (vtable slot 12 of BGSSceneActionRadio: writes the running radio state to the save game)
+// src: PDB 1.10.155 (name) (vtable slot 12 of BGSSceneActionRadio: writes the running radio state to the save game)
 void BGSSceneActionRadio::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID_TESForm((const TESForm*)pTopicSound, 0);

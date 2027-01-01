@@ -1572,8 +1572,8 @@ void TESObjectCELL::TESObjectDOOR_ReleaseTransitionCell()
 }   // namespace ns_TESObjectDOOR_ReleaseTransitionCell
 
 // @f4 0x14033ef30  shared/tesforms/objects/TESObjectDOOR.cpp:1909
-// src: REASONED compares the selected unsigned field with zero.
-bool IsDwordAt148Positive(const uint32_t* fields) {
+// src: PDB 1.10.155 name TESObjectDOOR::IsRandomDoor; description (ours): compares the selected unsigned field with zero.
+bool TESObjectDOOR_IsRandomDoor(const uint32_t* fields) {
     return fields[82] > 0;
 }
 
@@ -3096,14 +3096,14 @@ struct Record {
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(DispatchSink* sink, Record* record);
 
 bool TESObjectDOOR_lambda_763898af_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_ModelDB;
     uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(&dispatcher->sink, record);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(&dispatcher->sink, record);
         record->Ctrl;
     }
     return true;
@@ -3114,7 +3114,7 @@ bool TESObjectDOOR_lambda_763898af_operator_call(void* unused, Record** aHandle)
 namespace ns_TESObjectDOOR_lambda_763898af_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TESObjectDOOR_lambda_763898af_helper_func_cdecl(ManagedObject* const& aHandle)
@@ -3123,7 +3123,7 @@ bool TESObjectDOOR_lambda_763898af_helper_func_cdecl(ManagedObject* const& aHand
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;

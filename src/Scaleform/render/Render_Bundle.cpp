@@ -1250,8 +1250,8 @@ void Scaleform_Render_BundleEntryRange_VerifyValidChildDepth(Wrapper* wrapper)
 }
 
 // @f4 0x14239c740  Scaleform/render/Render_Bundle.cpp:358
-// src: reasoned pointer lookup with a validated 16-bit cached index.
-bool FindCachedDisplayEntry(const layout::Render_Bundle* collection, uint64_t *index,
+// src: PDB 1.10.155 name Scaleform::Render::Bundle::findEntryIndex; description (ours): pointer lookup with a validated 16-bit cached index.
+bool Scaleform_Render_Bundle_findEntryIndex(const layout::Render_Bundle* collection, uint64_t *index,
                             void *entry) {
   const layout::Render_Bundle* data = collection;
   uint16_t *cached = reinterpret_cast<uint16_t *>(

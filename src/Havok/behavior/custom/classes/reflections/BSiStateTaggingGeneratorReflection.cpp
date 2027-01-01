@@ -68,7 +68,7 @@ void* getVtableBSiStateTaggingGenerator()
 }   // namespace ns_getVtableBSiStateTaggingGenerator
 
 // @f4 0x1418bc780  Havok/behavior/custom/classes/reflections/BSiStateTaggingGeneratorReflection.cpp:193
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -80,7 +80,7 @@ void finishLoadedObjectBSiStateTaggingStateListener(void* apThis)
 
 // @f4 0x1418bc7a0  Havok/behavior/custom/classes/reflections/BSiStateTaggingGeneratorReflection.cpp:199
 namespace ns_cleanupLoadedObjectBSiStateTaggingStateListener {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSiStateTaggingStateListener;
 

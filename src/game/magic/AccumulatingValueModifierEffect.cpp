@@ -920,7 +920,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_FinishActiveEffectVisitor()
 
 // @f4 0x140c4de20  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_FindMaxMagnitudeVisitor {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -955,7 +955,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c4de60  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_FinishActiveEffectVisitor {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;

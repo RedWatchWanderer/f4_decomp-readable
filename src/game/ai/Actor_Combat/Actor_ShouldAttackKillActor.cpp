@@ -727,7 +727,7 @@ public:
     AIProcess* pCurrentProcess;
 };
 
-bool HasOptionalByteAt8Offset4A8(const unsigned char* const* apProcess);
+bool AIProcess_GetDoNoDamage(const unsigned char* const* apProcess);
 
 extern "C" {
     extern Actor* TESObjectREFR_pPlayerRefr;
@@ -738,7 +738,7 @@ extern "C" {
 bool Actor::ShouldAttackKillActor(Actor* apTarget) {
     bool bresult = false;
     if (apTarget && !apTarget->IsDead(false) && apTarget->CanKillMe(this)) {
-        if (!pCurrentProcess || !HasOptionalByteAt8Offset4A8(reinterpret_cast<const unsigned char* const*>(pCurrentProcess)) ||
+        if (!pCurrentProcess || !AIProcess_GetDoNoDamage(reinterpret_cast<const unsigned char* const*>(pCurrentProcess)) ||
             IsInActiveCombat()) {
             BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> spvatsCommand;
             if (this == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_VATS->GetConditionFunctionAction(spvatsCommand)) {

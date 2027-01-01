@@ -3,7 +3,7 @@
 #include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141df29b0  Havok/behavior/custom/classes/reflections/BSRootTwistModifierReflection.cpp:129
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSRootTwistModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -15,7 +15,7 @@ void finishLoadedObjectBSRootTwistModifier(void* apThis)
 
 // @f4 0x141df29d0  Havok/behavior/custom/classes/reflections/BSRootTwistModifierReflection.cpp:135
 namespace ns_cleanupLoadedObjectBSRootTwistModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSRootTwistModifier;
 

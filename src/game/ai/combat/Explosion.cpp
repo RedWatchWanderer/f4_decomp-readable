@@ -2230,7 +2230,7 @@ struct Explosion {
 extern void* BSShaderManager_St;
 void ShadowSceneNode_RemoveLight_NiLight(void* manager, NiLight* object);
 
-// src: reasoned name (unregisters the attached object from its manager and drops the owner's reference)
+// src: PDB 1.10.155 (name) (unregisters the attached object from its manager and drops the owner's reference)
 void Explosion::DetachLight()
 {
     if (spLight) {

@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 
 // @f4 0x14144f010  bsscript/bsscripttypetraitsobject.inl:44
+// src: PDB 1.10.155 name BSScript::Internal::CreateVarFromValue.
 struct _14144f010_TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long uiRefCount;
@@ -111,8 +112,7 @@ static inline void ResetVar_14144f010(_14144f010_Variable* v, const _14144f010_V
 }
 
 // Binds a script object of VM type 0x50 and stores it in the output variable.
-// src: reasoned name
-_14144f010_Variable* BindScriptObject_14144f010(_14144f010_Variable* out, void* obj, _14144f010_VM* vm) {
+_14144f010_Variable* BSScript_Internal_CreateVarFromValue_TESQuest_2(_14144f010_Variable* out, void* obj, _14144f010_VM* vm) {
     InitType_14144f010(&out->VarType);
     out->uiValue = 0;
     if (obj) {
@@ -336,7 +336,7 @@ struct BSScript_Variable
 Actor* BSScript_TypeTraits_TESTopicInfo_ExtractFromVariable(const Variable_14139e0e0& apVariable, IVirtualMachine_14139e0e0& apVM);
 
 // Wraps a native object pointer in a script variable bound through the virtual machine.
-void* BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESTopicInfoBindings(void* apResult, void* apValue, void* apVM);
+void* BSScript_Internal_CreateVarFromValue_TESQuest_2(void* apResult, void* apValue, void* apVM);
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
@@ -349,7 +349,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_TESQuest(BSScrip
 	if (self) {
 		bSuccess = true;
 		BSScript_Variable kResult;
-		BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESTopicInfoBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_14144f550*>(apVM), auiStackID, self), apVM);
+		BSScript_Internal_CreateVarFromValue_TESQuest_2(&kResult, apStub(reinterpret_cast<IVirtualMachine_14144f550*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

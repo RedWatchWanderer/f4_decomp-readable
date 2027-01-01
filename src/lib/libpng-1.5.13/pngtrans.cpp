@@ -22,7 +22,7 @@ struct FlaggedObject {
     uint8_t kind;      // +0x270
 };
 
-// Raises the flag when the object is of the expected kind.  src: reasoned name
+// Raises the flag when the object is of the expected kind.  src: PDB 1.10.155 (name)
 void png_set_swap(FlaggedObject* self)
 {
     if (self != NULL && self->kind == 0x10)

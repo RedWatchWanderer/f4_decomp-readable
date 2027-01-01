@@ -644,7 +644,7 @@ unsigned int AIProcess::GetProcessedDay()
 
 // @f4 0x140e29210  game/ai/AIProcess.cpp:622
 namespace ns_AIProcess_GetProcessedMonth {
-// An object with packed flags at +0x50.  src: reasoned name
+// An object with packed flags at +0x50.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x50];
     uint32_t iDateLastProcessed;
@@ -661,7 +661,7 @@ uint32_t AIProcess::AIProcess_GetProcessedMonth() const
 
 // @f4 0x140e29220  game/ai/AIProcess.cpp:628
 namespace ns_AIProcess_GetProcessedYear {
-// An object with packed flags at +0x50.  src: reasoned name
+// An object with packed flags at +0x50.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x50];
     uint32_t iDateLastProcessed;
@@ -1187,7 +1187,7 @@ void AIProcess::AIProcess_SetCurrentActionComplete(bool abValue)
 
 // @f4 0x140e2a210  game/ai/AIProcess.cpp:1319
 namespace ns_AIProcess_GetCurrentActionComplete {
-// An object with packed flags at +0xde.  src: reasoned name
+// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -1591,7 +1591,7 @@ BoneScaleMap* AIProcess::GetBoneScaleMap(Actor& arActor, bool abRecreate, NiAVOb
 
 // @f4 0x140e2a4d0  game/ai/AIProcess.cpp:1464
 namespace ns_AIProcess_GetIsAggressor {
-// An object with packed flags at +0xde.  src: reasoned name
+// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -1607,8 +1607,8 @@ uint32_t AIProcess::AIProcess_GetIsAggressor() const
 }   // namespace ns_AIProcess_GetIsAggressor
 
 // @f4 0x140e2a4f0  game/ai/AIProcess.cpp:1470
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAtDEMask4(uint8_t* fields, bool abFlag) {
+// src: PDB 1.10.155 name AIProcess::SetIsAggressor; description (ours): sets or clears one field bit according to the requested state.
+void AIProcess_SetIsAggressor(uint8_t* fields, bool abFlag) {
     if (abFlag) {
         fields[222] |= 0x4;
     } else {
@@ -2478,7 +2478,7 @@ void AIProcess_ProcessTravel_Object::AIProcess_ProcessTravel(void* apActor, void
 
 // @f4 0x140e2adb0  game/ai/AIProcess.cpp:1867
 namespace ns_AIProcess_GetAlert {
-// An object with packed flags at +0xde.  src: reasoned name
+// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -2494,8 +2494,8 @@ uint32_t AIProcess::AIProcess_GetAlert() const
 }   // namespace ns_AIProcess_GetAlert
 
 // @f4 0x140e2add0  game/ai/AIProcess.cpp:1873
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAtDEMask8(uint8_t* fields, bool abFlag) {
+// src: PDB 1.10.155 name AIProcess::SetAlert; description (ours): sets or clears one field bit according to the requested state.
+void AIProcess_SetAlert(uint8_t* fields, bool abFlag) {
     if (abFlag) {
         fields[222] |= 0x8;
     } else {
@@ -2505,7 +2505,7 @@ void SetByteBitAtDEMask8(uint8_t* fields, bool abFlag) {
 
 // @f4 0x140e2adf0  game/ai/AIProcess.cpp:1861
 namespace ns_AIProcess_GetPackageIdleDone {
-// An object with packed flags at +0xde.  src: reasoned name
+// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -2607,7 +2607,7 @@ void AIProcess::ClearAcquireList() {
 
 // @f4 0x140e2afd0  game/ai/AIProcess.cpp:2075
 namespace ns_AIProcess_IsAFollower {
-// An object with packed flags at +0xde.  src: reasoned name
+// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -2623,8 +2623,8 @@ uint32_t AIProcess::AIProcess_IsAFollower() const
 }   // namespace ns_AIProcess_IsAFollower
 
 // @f4 0x140e2aff0  game/ai/AIProcess.cpp:2081
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAtDEMask10(uint8_t* fields, bool abFlag) {
+// src: PDB 1.10.155 name AIProcess::SetFollower; description (ours): sets or clears one field bit according to the requested state.
+void AIProcess_SetFollower(uint8_t* fields, bool abFlag) {
     if (abFlag) {
         fields[222] |= 0x10;
     } else {
@@ -2865,7 +2865,7 @@ struct TargetFlags
     unsigned int b31 : 1;
 };
 
-// The target object.  src: reasoned name
+// The target object.  src: PDB 1.10.155 (name)
 struct Actor
 {
     char pad000[0x43c];
@@ -2891,14 +2891,14 @@ void AIProcess_MoveRider(AIProcess* self, Actor* apActor)
 }   // namespace ns_AIProcess_MoveRider
 
 // @f4 0x140e2b830  game/ai/AIProcess.cpp:2238
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskByteAtDEBy1(const layout::AIProcess* fields) {
+// src: PDB 1.10.155 name AIProcess::IsTargetActivated; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t AIProcess_IsTargetActivated(const layout::AIProcess* fields) {
     return static_cast<uint32_t>(fields->ucLowProcessFlags) & 0x1;
 }
 
 // @f4 0x140e2b850  game/ai/AIProcess.cpp:2244
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAtDEMask1(uint8_t* fields, bool abFlag) {
+// src: PDB 1.10.155 name AIProcess::SetTargetActivated; description (ours): sets or clears one field bit according to the requested state.
+void AIProcess_SetTargetActivated(uint8_t* fields, bool abFlag) {
     if (abFlag) {
         fields[222] |= 0x1;
     } else {
@@ -2963,7 +2963,7 @@ struct Handle {
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
 
-// An object holding a handle at +0xc0.  src: reasoned name
+// An object holding a handle at +0xc0.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xc0];
     Handle hGenericLocation;
@@ -3043,7 +3043,7 @@ struct Handle {
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
 
-// An object holding a handle at +0xc4.  src: reasoned name
+// An object holding a handle at +0xc4.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xc4];
     Handle hGenericSecondLocation;
@@ -3219,7 +3219,7 @@ void AIProcess::CalculateIgnoreCombatState(Actor* apActor, TESPackage* apPack)
 
 // @f4 0x140e2ba80  game/ai/AIProcess.cpp:2322
 namespace ns_AIProcess_IsPackageDoneOnce {
-// An object with packed flags at +0xde.  src: reasoned name
+// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -3235,8 +3235,8 @@ uint32_t AIProcess::AIProcess_IsPackageDoneOnce() const
 }   // namespace ns_AIProcess_IsPackageDoneOnce
 
 // @f4 0x140e2baa0  game/ai/AIProcess.cpp:2328
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAtDEMask20(uint8_t* fields, bool abFlag) {
+// src: PDB 1.10.155 name AIProcess::SetPackageDoneOnce; description (ours): sets or clears one field bit according to the requested state.
+void AIProcess_SetPackageDoneOnce(uint8_t* fields, bool abFlag) {
     if (abFlag) {
         fields[222] |= 0x20;
     } else {
@@ -3330,7 +3330,7 @@ namespace ns_AIProcess_ClearCachedActorValues {
 struct Part;
 void CachedValues_ClearCachedActorValues(Part* part);
 
-// An object with an optional part at +0x58.  src: reasoned name
+// An object with an optional part at +0x58.  src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x58];
     Part* pCachedValues;
@@ -3939,8 +3939,8 @@ void AIProcess::ResetTarget(Actor* apActor)
 }   // namespace ns_AIProcess_ResetTarget
 
 // @f4 0x140e2d170  game/ai/AIProcess.cpp:1541
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAtDEMask40(uint8_t* fields, bool abFlag) {
+// src: PDB 1.10.155 name AIProcess::SetPackageIdleDone; description (ours): sets or clears one field bit according to the requested state.
+void AIProcess_SetPackageIdleDone(uint8_t* fields, bool abFlag) {
     if (abFlag) {
         fields[222] |= 0x40;
     } else {
@@ -5796,7 +5796,7 @@ struct SearchContainerEntry {
     PackageObjectSearch& arFunctor;
 };
 
-bool BGSInventoryItem_IsEquipped_uint(const InventoryItem* item, uint32_t stackIndex);
+bool BGSInventoryItem_IsEquipped(const InventoryItem* item, uint32_t stackIndex);
 bool TESPackage_FormMatchesPackageObjectType(TESForm* form, uint32_t type);
 
 uint32_t AIProcess_lambda_207bcdb4_operator_call(SearchContainerEntry* visitor, const ContainerObject* apContObj)
@@ -5815,7 +5815,7 @@ uint32_t AIProcess_lambda_207bcdb4_operator_call(SearchContainerEntry* visitor, 
 
         InventoryItem& current = visitor->ritem;
         PackageObjectSearch& search = visitor->arFunctor;
-        if (!BGSInventoryItem_IsEquipped_uint(&current, 0)) {
+        if (!BGSInventoryItem_IsEquipped(&current, 0)) {
             uint32_t type = search.query->type;
             if (type)
                 TESPackage_FormMatchesPackageObjectType(current.object, type);
@@ -6536,7 +6536,7 @@ struct EvaluateInventoryFunctor
     bool bShouldAdd;                     // 0x08
 };
 
-bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* stack, unsigned index);
+bool BGSInventoryItem_IsEquipped(const BGSInventoryItem* stack, unsigned index);
 bool TESPackage_FormMatchesPackageObjectType(Form* a, uint32_t b);
 
 int StackArray::BSTArray_ForEach_EvaluateInventoryFunctor(EvaluateInventoryFunctor* functor)
@@ -6546,7 +6546,7 @@ int StackArray::BSTArray_ForEach_EvaluateInventoryFunctor(EvaluateInventoryFunct
     int result = 1;
     for (; it != last; ++it)
     {
-        if (!BGSInventoryItem_IsEquipped_uint(it, 0) && functor->rResults->ePackageObjectType)
+        if (!BGSInventoryItem_IsEquipped(it, 0) && functor->rResults->ePackageObjectType)
             TESPackage_FormMatchesPackageObjectType(it->pObject, functor->rResults->ePackageObjectType);
         result = functor->bShouldAdd == 0;
         if (result != 1)
@@ -6631,7 +6631,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_53d7a0a1_lambda_0abed277(BGSEquipSl
 
 // @f4 0x140e32ee0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_207bcdb4 {
-extern bool BGSInventoryItem_IsEquipped_uint(const void* item, uint32_t stackIndex);
+extern bool BGSInventoryItem_IsEquipped(const void* item, uint32_t stackIndex);
 extern bool TESPackage_FormMatchesPackageObjectType(void* form, uint32_t packageObjectType);
 
 
@@ -6686,7 +6686,7 @@ struct ContainerVisitor
 
             BGSInventoryItem* checkItem = pItem;
             EvaluateInventoryFunctor* state = pState;
-            if (!BGSInventoryItem_IsEquipped_uint(checkItem, 0))
+            if (!BGSInventoryItem_IsEquipped(checkItem, 0))
             {
                 uint32_t objectType = state->rResults->uiObjectType;
                 if (objectType != 0)
@@ -7348,7 +7348,7 @@ uint32_t AIProcessPriv_AddIfHelper_operator_call(Helper* self, BGSInventoryItem*
 
 // @f4 0x140e33cd0  game/ai/AIProcess.cpp:767
 namespace ns_EvaluateInventoryFunctor_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void* self, uint32_t value);
+extern "C" bool BGSInventoryItem_IsEquipped(void* self, uint32_t value);
 extern "C" void TESPackage_FormMatchesPackageObjectType(void* self, uint32_t value);
 
 struct EvaluateInventoryFunctor_operator_call_Struct {
@@ -7358,7 +7358,7 @@ struct EvaluateInventoryFunctor_operator_call_Struct {
 
 extern "C" bool EvaluateInventoryFunctor_operator_call(EvaluateInventoryFunctor_operator_call_Struct* self, layout::BGSInventoryItem* arItem)
 {
-    if (!BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (!BGSInventoryItem_IsEquipped(arItem, 0)) {
         uint64_t* p = self->rResults;
         uint32_t value = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 8);
         if (value != 0) {
@@ -7519,7 +7519,7 @@ struct ExtraDataList
     long uiRefCount;  // 0x00
 };
 
-// Owner of one ref-counted block.  src: reasoned name (only +0x18 is used).
+// Owner of one ref-counted block.  src: PDB 1.10.155 (name) (only +0x18 is used).
 struct ObjectstoAcquire
 {
     void* unk00;    // 0x00

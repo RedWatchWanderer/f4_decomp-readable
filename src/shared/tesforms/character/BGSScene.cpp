@@ -1592,7 +1592,7 @@ struct IdArray
 };
 
 // The object this function belongs to: two inline id arrays and the pointer to
-// the shared owner that holds the live ones.  src: reasoned name
+// the shared owner that holds the live ones.  src: PDB 1.10.155 (name)
 struct BGSScene
 {
     uint8_t pad00[0x48];  // 0x00
@@ -1611,7 +1611,7 @@ extern "C" IdArray* BGSScene_GetActorProgressionFlags(void* owner);
 
 // Finds the key's position in the id array, then reads the two flag bits that
 // belong to the slot and returns 1 for the first set bit, 2 for the second, or
-// 0 when neither is set.  src: reasoned name
+// 0 when neither is set.  src: PDB 1.10.155 (name)
 uint32_t BGSScene::GetSceneProgressionType(uint32_t aiAliasID, uint32_t aeAction)
 {
     void* owner = pTemplateScene;
@@ -2517,7 +2517,7 @@ struct BGSScene_SetCurrentActionCompleteFunctor {
 extern "C" int32_t BGSScene_SetCurrentActionCompleteFunctor_operator_call(BGSScene_SetCurrentActionCompleteFunctor* pContext, void* pElement);
 
 // Visits the elements until one of them stops the walk.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BGSScene::SetCurrentActionComplete(TESObjectREFR* apRef, int32_t aeType)
 {
     BGSScene_SetCurrentActionCompleteFunctor func;
@@ -9696,14 +9696,14 @@ uint32_t BGSScene::BGSScene_QGamePause() const
 }   // namespace ns_BGSScene_QGamePause
 
 // @f4 0x140595cb0  shared/tesforms/character/TESQuest.h:329
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t ShiftRightWordAtF4ByF(const layout::TESQuest* fields) {
+// src: PDB 1.10.155 name TESQuest::QHasDialogueData; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t TESQuest_QHasDialogueData(const layout::TESQuest* fields) {
     return static_cast<uint32_t>(fields->data.usFlags) >> 0xf;
 }
 
 // @f4 0x140595cc0  shared/tesforms/character/BGSSceneAction.h:134
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt18By3FFFFFFF(const uint32_t* fields) {
+// src: PDB 1.10.155 name BGSSceneAction::QID; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t BGSSceneAction_QID(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[6]) & 0x3fffffff;
 }
 

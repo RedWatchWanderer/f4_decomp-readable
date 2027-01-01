@@ -421,7 +421,7 @@ inline NiPoint3 operator*(const NiPoint3& value, float scale)
 }
 
 // One particle: its position at 0, and the time offset at 0x14.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiParticleInfo {
     NiPoint3 m_kVelocity;  // 0x00
     float pad0c;    // 0x0c
@@ -432,7 +432,7 @@ struct NiParticleInfo {
 };
 
 // The particle array: a 16-bit count at 0x14 and the data pointer at 0x90.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiPSysData {
     uint8_t pad00[0x14];
     uint16_t m_usActive;        // 0x14
@@ -440,7 +440,7 @@ struct NiPSysData {
     NiParticleInfo* m_pkParticleInfo;   // 0x90
 };
 
-// The effect that scales the particle positions.  src: reasoned name
+// The effect that scales the particle positions.  src: PDB 1.10.155 (name)
 struct NiPSysDragFieldModifier {
     uint8_t pad00[0x38];
     float m_fMagnitude;   // 0x38

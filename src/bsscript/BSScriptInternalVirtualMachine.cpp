@@ -8645,8 +8645,8 @@ void* BSTScatterTableHeapAllocator_Allocate_BSScriptInternalVirtualMachine(Array
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScriptInternalVirtualMachine
 
 // @f4 0x1427627c0  bscore/BSTObjectArena.h:554
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::Begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_FunctionMessage_BSTObjectArenaScrapAlloc_Begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -10512,8 +10512,8 @@ BSTScatterTableBase_Iterator* BSTHashMapBase_End_uint64(BSTHashMapBase* object, 
 }   // namespace ns_BSTHashMapBase_End_uint64
 
 // @f4 0x142764610  bscore/BSTObjectArena.h:535
-// src: REASONED builds the current iterator state, following the next chunk when needed.
-uintptr_t* GetCurrentChunkIteratorAtBoundary300(const uintptr_t* fields, uintptr_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::End; description (ours): builds the current iterator state, following the next chunk when needed.
+uintptr_t* BSTObjectArena_FunctionMessage_BSTObjectArenaScrapAlloc_End(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
     uintptr_t pcurrPos = fields[5];
     if (chunk && pcurrPos >= chunk + 0x300) {
@@ -11928,7 +11928,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_1bea699f_GetErrorMsg(Messag
 
 // @f4 0x1427658e0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_305d2cc5_GetErrorMsg {
-// The interned string this unit builds and returns.  src: reasoned name (BSFixedString)
+// The interned string this unit builds and returns.  src: PDB 1.10.155 (name) (BSFixedString)
 struct BSFixedString {
     const char* pData;  // +0x00
 };

@@ -776,7 +776,7 @@ namespace ns_TESObjectLAND_AssignTexture {
 // Reads the record into the local buffer.  src: reasoned name
 extern "C" bool TESObjectLAND_GetCoordData(void* aSelf, void* aOut, void* a2, int aSize);
 
-// The object being updated.  src: reasoned name
+// The object being updated.  src: PDB 1.10.155 (name)
 struct TESObjectLAND
 {
     char pad000[0x28];
@@ -791,7 +791,7 @@ struct Record
 };
 
 // Reads the record and marks the object as updated.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESObjectLAND::AssignTexture(void* aCoord, TESLandTexture* apTexture)
 {
     Record coordData;
@@ -2441,7 +2441,7 @@ bool TESObjectLAND_GetCoordData(TESObjectLAND* self, COORD_DATA* state, void* ar
 bool TESObjectLAND_GetLandHeight_COORD_DATA(TESObjectLAND* self, COORD_DATA* state, float* out);
 float TESWorldSpace_GetDefaultLandHeight(void* detail);
 
-// TESObjectLAND_GetLandHeight_NiPoint3: evaluates the query and, when it fails, writes the default value for the target.
+// TESObjectLAND::GetLandHeight: evaluates the query and, when it fails, writes the default value for the target.
 bool TESObjectLAND::GetLandHeight(void* coord, float* height)
 {
     COORD_DATA cdata;
@@ -2835,8 +2835,8 @@ bool TESObjectLAND::TESObjectLAND_VertexInRect(tagRECT* apRect, const NiPoint3& 
 }   // namespace ns_TESObjectLAND_VertexInRect
 
 // @f4 0x1403a5f20  shared/tesforms/world/TESLand.cpp:3354
-// src: REASONED tests whether any selected bits of the field are set.
-bool ByteAt28HasMaskBitsWith27(const uint8_t* fields) {
+// src: PDB 1.10.155 name TESObjectLAND::IsLandAltered; description (ours): tests whether any selected bits of the field are set.
+bool TESObjectLAND_IsLandAltered(const uint8_t* fields) {
     return (fields[40] & 0x27) != 0;
 }
 
@@ -2854,8 +2854,8 @@ bool TESObjectLAND_IsLoaded(const Flags* apThis)
 }
 
 // @f4 0x1403a5f40  shared/tesforms/world/TESLand.cpp:3373
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt28Mask8(uint32_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESObjectLAND::MarkLoaded; description (ours): sets or clears one field bit according to the requested state.
+void TESObjectLAND_MarkLoaded(uint32_t* fields, bool enabled) {
     if (enabled) {
         fields[10] |= 0x8;
     } else {
@@ -3823,7 +3823,7 @@ void TESObjectLAND::RemoveTextureFromArrays(unsigned char acBlock, unsigned shor
 
 // @f4 0x1403a9200  shared/tesforms/world/TESLand.cpp:144
 namespace ns_UpdateGrassVisibility {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void TESObjectCELL_ShowGrass(void* apThis);
 
@@ -5135,7 +5135,7 @@ void NiBound::SetCenterAndRadius(const NiPoint3& kCenter, float fRadius)
 
 // @f4 0x1403aa920  gamebryo/corelibs/nimain/BSGeometry.h:135
 namespace ns_BSGeometry_SetProperty {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct NiShadeProperty {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8

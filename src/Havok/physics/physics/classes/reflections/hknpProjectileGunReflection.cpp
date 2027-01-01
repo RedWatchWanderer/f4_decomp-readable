@@ -7,7 +7,7 @@
 
 // @f4 0x141e03240  Havok/physics/physics/classes/reflections/hknpProjectileGunReflection.cpp:117
 namespace ns_finishLoadedObjecthknpProjectileGun {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpProjectileGun_ctor(void* apThis);
 
@@ -20,7 +20,7 @@ void finishLoadedObjecthknpProjectileGun(void* p)
 
 // @f4 0x141e03260  Havok/physics/physics/classes/reflections/hknpProjectileGunReflection.cpp:123
 namespace ns_cleanupLoadedObjecthknpProjectileGun {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpProjectileGun;
 

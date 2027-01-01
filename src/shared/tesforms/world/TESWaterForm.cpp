@@ -1144,14 +1144,14 @@ void TESWaterForm::TESWaterForm_InitItemImpl()
 }   // namespace ns_TESWaterForm_InitItemImpl
 
 // @f4 0x14048a6c0  shared/tesforms/world/TESWaterForm.cpp:445
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskByteAt99By1(const uint8_t* fields) {
+// src: PDB 1.10.155 name TESWaterForm::GetDangerous; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t TESWaterForm_GetDangerous(const uint8_t* fields) {
     return static_cast<uint32_t>(fields[153]) & 0x1;
 }
 
 // @f4 0x14048a6e0  shared/tesforms/world/TESWaterForm.cpp:452
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt99Mask1(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWaterForm::SetDangerous; description (ours): sets or clears one field bit according to the requested state.
+void TESWaterForm_SetDangerous(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[153] |= 0x1;
     } else {
@@ -1175,8 +1175,8 @@ uint32_t Flags::TESWaterForm_GetSoundDirectional() const
 }
 
 // @f4 0x14048a720  shared/tesforms/world/TESWaterForm.cpp:469
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt99Mask4(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESWaterForm::SetSoundDirectional; description (ours): sets or clears one field bit according to the requested state.
+void TESWaterForm_SetSoundDirectional(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[153] |= 0x4;
     } else {
@@ -2192,11 +2192,12 @@ void* ConcreteObjectFormFactory_TESWaterForm_87_29_7_GetObjectName(ConcreteObjec
 }   // namespace ns_ConcreteObjectFormFactory_TESWaterForm_87_29_7_GetObjectName
 
 // @f4 0x14048b9f0  shared/formcomponents/TESForm.h:234
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectType.
 class IFormFactory;
 enum class OBJECT_TYPE;
 
 // src: TESWaterForm factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetTESWaterFormFactoryObjectType(const IFormFactory*)
+OBJECT_TYPE ConcreteObjectFormFactory_TESWaterForm_GetObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x1d);
 }

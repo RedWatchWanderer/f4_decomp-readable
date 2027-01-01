@@ -4903,13 +4903,13 @@ struct LogInfo
     uint32_t unknown000;
 };
 
-struct Logger
+struct Log
 {
     virtual void unknown000();
     virtual void LogMessageVarg(LogInfo* info, const char* format, va_list args);
 };
 
-void Scaleform_Log_LogWarning(Logger* object, const char* format, ...)
+void Scaleform_Log_LogWarning(Log* object, const char* format, ...)
 {
     LogInfo info;
     info.unknown000 = 0x21000;
@@ -7069,9 +7069,10 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH_POD
 
 // @f4 0x1421d9de0  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_uint(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_unsigned_int_AllocatorLH_POD_unsigned_int_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_uint(self, heap, newSize);

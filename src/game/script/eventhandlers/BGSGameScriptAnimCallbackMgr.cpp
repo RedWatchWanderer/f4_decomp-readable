@@ -287,7 +287,7 @@ extern "C" void BSScript_ICachedErrorMessage_dtor(void* message);
 extern "C" char BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_vftable[];
 
 // Emits a cached script error for the request when the owner's state belongs to
-// the expected object.  src: reasoned name
+// the expected object.  src: PDB 1.10.155 (name)
 void AnimationEventCallback::DumpEventInformationToLog(void* apLinePrefix, void* aObject, void* aScriptName, void* arLogger)
 {
     if (pTargetObj == NULL)
@@ -2143,7 +2143,7 @@ void CallbackScatterTable::BSTScatterTableBase_ConditionalRemoveImpl_CallbackLis
 
 // @f4 0x1412cd650  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_GameScript {
-// A one-pointer string value whose copy constructor is out of line.  src: reasoned name
+// A one-pointer string value whose copy constructor is out of line.  src: PDB 1.10.155 (name)
 class BSFixedString {
 public:
     BSFixedString(const BSFixedString& other) throw();
@@ -6916,7 +6916,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining smart-pointer items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();

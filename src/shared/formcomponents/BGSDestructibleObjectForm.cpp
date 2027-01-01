@@ -801,9 +801,10 @@ uint32_t BGSDestructibleObjectForm_GetObjectHealth()
 }   // namespace ns_BGSDestructibleObjectForm_GetObjectHealth
 
 // @f4 0x14013a360  shared/formcomponents/BGSDestructibleObjectForm.cpp:229
+// src: PDB 1.10.155 name BGSDestructibleObjectForm::GetDestructionForm.
 
 // src: PC_PDB_2019 0x14013a360
-void* LocalFn(Form* f) {
+void* BGSDestructibleObjectForm_GetDestructionForm(Form* f) {
     void* pdestruct = 0;
     if (f) {
         switch (f->formType) {
@@ -1657,7 +1658,7 @@ extern "C" int32_t MemoryManager_Instance_uiinitFence;
 // Finishes the manager's one-time initialisation.  src: traced callee
 extern "C" void MemoryManager_UpdateInitState(void* heap, int32_t* state);
 
-// A pooled block header: a flag byte, then the payload pointer.  src: reasoned name
+// A pooled block header: a flag byte, then the payload pointer.  src: PDB 1.10.155 (name)
 struct DestructibleObjectData {
     char pad00[4];
     uint8_t cNumStages;     // +0x04
@@ -1665,7 +1666,7 @@ struct DestructibleObjectData {
     void* pStagesArray;    // +0x08
 };
 
-// The object whose pool block is released here.  src: reasoned name
+// The object whose pool block is released here.  src: PDB 1.10.155 (name)
 struct BGSDestructibleObjectForm {
     char pad00[8];
     DestructibleObjectData* pData;   // +0x08
@@ -1673,7 +1674,7 @@ struct BGSDestructibleObjectForm {
 };
 
 // Clears the block's flag, returns its payload to the heap manager and drops
-// the block pointer.  src: reasoned name
+// the block pointer.  src: PDB 1.10.155 (name)
 void BGSDestructibleObjectForm::ClearStages()
 {
     if (pData == NULL)

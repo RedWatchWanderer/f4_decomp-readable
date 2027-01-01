@@ -757,7 +757,7 @@ struct TOPIC_INFO_DATA {
     void SetResetHours(float hours) { usTimeUntilReset = static_cast<uint16_t>(hours * 65535.0f); }
 };
 
-void SetDwordBitAt10Mask8(uint32_t* form, bool initialized);
+void TESForm_SetInitialized(uint32_t* form, bool initialized);
 int FormatTextBuffer(char* text, size_t capacity, const char* format, ...);
 
 namespace BSCRC32 {
@@ -967,7 +967,7 @@ void TESTopicInfo::InitItemImpl() {
             pResetGlobal = resetGlobal;
         }
     }
-    SetDwordBitAt10Mask8(reinterpret_cast<uint32_t*>(static_cast<TESForm*>(this)), true);
+    TESForm_SetInitialized(reinterpret_cast<uint32_t*>(static_cast<TESForm*>(this)), true);
 }
 }   // namespace ns_TESTopicInfo_InitItemImpl
 
@@ -1480,10 +1480,10 @@ protected:
     uint64_t unk18;
     uint64_t pParentTopic;
     uint64_t pResetGlobal;
-    TESTopicInfo* pDataInfo;       // 30  src: reasoned name
+    TESTopicInfo* pDataInfo;       // 30  src: PDB 1.10.155 (name)
     uint64_t objConditions_pHead;
     uint64_t unk40;
-    ResponseListWrapper m_ListResponses;  // 48  src: reasoned name
+    ResponseListWrapper m_ListResponses;  // 48  src: PDB 1.10.155 (name)
 };
 
 
@@ -4390,7 +4390,7 @@ __forceinline G2BF0Entry* G2BF0Find(TESTopicInfo* const& key)
     return found;
 }
 
-// src: reasoned name (a form's filed value; the real name is not known yet).
+// src: PDB 1.10.155 (name) (a form's filed value).
 // The value filed for the form when it has one, else the one filed for its base form, else NULL.
 void* TESTopicInfo::GetSoundOutputModel()
 {

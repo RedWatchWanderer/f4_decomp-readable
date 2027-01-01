@@ -11,7 +11,7 @@
 
 // @f4 0x141e07ef0  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAnalogDriverInputReflection.cpp:70
 namespace ns_finishLoadedObjecthknpVehicleDefaultAnalogDriverInput {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hknpVehicleDefaultAnalogDriverInput_vftable;
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthknpVehicleDefaultAnalogDriverInput(void* p)
 
 // @f4 0x141e07f10  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAnalogDriverInputReflection.cpp:76
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultAnalogDriverInput {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpVehicleDefaultAnalogDriverInput;
 

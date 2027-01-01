@@ -1269,7 +1269,7 @@ static NiBlendBoolInterpolator* AsTable(NiInterpolator* object)
     return isTable ? (NiBlendBoolInterpolator*)object : nullptr;
 }
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void* NiPSysEmitterCtlr::GetEmitterActiveInterpolator()
 {
     void* pkBoolInterp = m_spEmitterActiveInterpolator->IsNiBoolInterpolator();

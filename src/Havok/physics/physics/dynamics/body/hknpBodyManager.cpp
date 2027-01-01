@@ -1939,26 +1939,26 @@ void hknpBodyManager::clearAllScheduledBodyChanges()
 }   // namespace ns_hknpBodyManager_clearAllScheduledBodyChanges
 
 // @f4 0x1416e52b0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
-// src: REASONED returns the larger of two signed integers.
-int MaximumSignedInt(int a, int b) {
+// src: PDB 1.10.155 name hkMath::max2; description (ours): returns the larger of two signed integers.
+int hkMath_max2_int_2(int a, int b) {
     return a > b ? a : b;
 }
 
 // @f4 0x1416e52c0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
-// src: REASONED returns the smaller of two signed integers.
-int MinimumSignedInt(int a, int b) {
+// src: PDB 1.10.155 name hkMath::min2; description (ours): returns the smaller of two signed integers.
+int hkMath_min2_int(int a, int b) {
     return a < b ? a : b;
 }
 
 // @f4 0x1416e52d0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
-// src: REASONED returns the smaller of two unsigned integers.
-unsigned MinimumUnsignedInt(unsigned a, unsigned b) {
+// src: PDB 1.10.155 name hkMath::min2; description (ours): returns the smaller of two unsigned integers.
+unsigned hkMath_min2_unsigned_int(unsigned a, unsigned b) {
     return a < b ? a : b;
 }
 
 // @f4 0x1416e52e0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
-// src: REASONED returns the larger of two unsigned integers.
-unsigned MaximumUnsignedInt(unsigned a, unsigned b) {
+// src: PDB 1.10.155 name hkMath::max2; description (ours): returns the larger of two unsigned integers.
+unsigned hkMath_max2_unsigned_int(unsigned a, unsigned b) {
     return a > b ? a : b;
 }
 

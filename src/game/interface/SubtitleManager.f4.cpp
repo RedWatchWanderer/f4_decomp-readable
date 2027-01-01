@@ -108,11 +108,11 @@ public:
 };
 
 struct SubtitleInfo {
-    SpeakerHandle hSpeaker; // name inferred
-    BSFixedStringCS strSubtitleText; // name inferred
-    TESTopicInfo* pTopicInfo; // name inferred
-    int ePriority; // name inferred
-    float fDistFromPlayer; // name inferred
+    SpeakerHandle hSpeaker; // src: PDB 1.10.155 (name)
+    BSFixedStringCS strSubtitleText; // src: PDB 1.10.155 (name)
+    TESTopicInfo* pTopicInfo; // src: PDB 1.10.155 (name)
+    int ePriority; // src: PDB 1.10.155 (name)
+    float fDistFromPlayer; // src: PDB 1.10.155 (name)
 };
 
 typedef BSTArray<SubtitleInfo, BSTArrayHeapAllocator> SubtitleStorage;

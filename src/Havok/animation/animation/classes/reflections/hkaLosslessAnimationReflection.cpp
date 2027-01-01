@@ -10,7 +10,7 @@
 
 // @f4 0x141e13370  Havok/animation/animation/classes/reflections/hkaLosslessAnimationReflection.cpp:93
 namespace ns_finishLoadedObjecthkaLosslessCompressedAnimation {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkaLosslessCompressedAnimation_vftable;
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkaLosslessCompressedAnimation(void* p)
 
 // @f4 0x141e13390  Havok/animation/animation/classes/reflections/hkaLosslessAnimationReflection.cpp:99
 namespace ns_cleanupLoadedObjecthkaLosslessCompressedAnimation {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkaLosslessCompressedAnimation;
 

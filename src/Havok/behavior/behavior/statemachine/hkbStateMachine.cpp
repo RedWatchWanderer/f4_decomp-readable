@@ -3041,7 +3041,7 @@ public:
     void removeState(int stateId);
 };
 
-// src: reasoned name, hkbStateMachine state removal
+// src: PDB 1.10.155 (name), hkbStateMachine state removal
 void hkbStateMachine::removeState(int stateId)
 {
     const int stateIndex = getStateIndex(stateId);

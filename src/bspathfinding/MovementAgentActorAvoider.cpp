@@ -1542,7 +1542,7 @@ uint32_t Coll::BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentAc
 }
 
 // @f4 0x142546680  bscore/BSTObjectArena.h:176
-extern "C" void* BSTObjectArena_Reserve_ObstacleMovingSphere(void* self);
+extern "C" void* BSTObjectArena_ObstacleMovingSphere_BSTObjectArenaScrapAlloc_Reserve(void* self);
 
 struct Cls {
     uint8_t unk00[0x38];
@@ -1561,7 +1561,7 @@ struct Data {
 
 extern "C" uint32_t BSTObjectArena_Add_ObstacleMovingSphere(Cls* self, Data* arElem)
 {
-    uint32_t* dst = static_cast<uint32_t*>(BSTObjectArena_Reserve_ObstacleMovingSphere(self));
+    uint32_t* dst = static_cast<uint32_t*>(BSTObjectArena_ObstacleMovingSphere_BSTObjectArenaScrapAlloc_Reserve(self));
     if (dst != nullptr) {
         dst[0] = arElem->SphereData_Center_x;
         dst[1] = arElem->SphereData_Center_y;
@@ -1848,6 +1848,7 @@ void AvoidActorInfo::Read(BSPathingStreamRead& arStream)
 }   // namespace ns_AvoidActorInfo_Read
 
 // @f4 0x142546b90  bscore/BSTObjectArena.h:72
+// src: PDB 1.10.155 name BSTObjectArena::Reserve.
 struct Pool;
 
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, unsigned int size);
@@ -1869,8 +1870,7 @@ struct Pool
     unsigned int Size;
 };
 
-// src: reasoned name
-void* PoolAlloc(Pool* pool)
+void* BSTObjectArena_ObstacleMovingSphere_BSTObjectArenaScrapAlloc_Reserve(Pool* pool)
 {
     Block* block = pool->pCurr;
     if (block == 0 || pool->pCurrAddPos == block->data + 0x380)

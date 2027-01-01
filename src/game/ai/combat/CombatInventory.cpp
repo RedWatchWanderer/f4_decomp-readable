@@ -6720,7 +6720,7 @@ void MemoryManager_Deallocate(void* manager, void* block, bool unaligned);
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 // An engine object with a reference count behind its vtable; the first virtual
-// slot destroys it.  src: reasoned name (the increment/decrement sites agree)
+// slot destroys it.  src: PDB 1.10.155 (name) (the increment/decrement sites agree)
 class TBO_InstanceData {
 public:
     virtual void Destroy(int dispose);   // +0x00
@@ -10329,8 +10329,8 @@ float CombatEquipment::QEquipmentScore()
 }   // namespace ns_CombatEquipment_QEquipmentScore
 
 // @f4 0x14104c400  game/ai/combat/CombatInventory.h:115
-// src: REASONED tests whether any selected bits of the field are set.
-bool WordAt1E8HasMaskBits(const layout::CombatInventory* fields, uint16_t mask) {
+// src: PDB 1.10.155 name CombatInventory::QFlag; description (ours): tests whether any selected bits of the field are set.
+bool CombatInventory_QFlag(const layout::CombatInventory* fields, uint16_t mask) {
     return (static_cast<uint16_t>(fields->Flags.Flags) & mask) != 0;
 }
 

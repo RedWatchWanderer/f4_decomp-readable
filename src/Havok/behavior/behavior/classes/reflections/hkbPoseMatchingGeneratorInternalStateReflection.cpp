@@ -6,7 +6,7 @@
 
 // @f4 0x141de5c80  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorInternalStateReflection.cpp:70
 namespace ns_finishLoadedObjecthkbPoseMatchingGeneratorInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbPoseMatchingGeneratorInternalState_vftable;
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbPoseMatchingGeneratorInternalState(void* p)
 
 // @f4 0x141de5ca0  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorInternalStateReflection.cpp:76
 namespace ns_cleanupLoadedObjecthkbPoseMatchingGeneratorInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbPoseMatchingGeneratorInternalState;
 

@@ -2235,10 +2235,11 @@ bool Cmd_ToggleVBlankOptim_Execute(const SCRIPT_PARAMETER* apParameters, const c
 }   // namespace ns_Script_ToggleVBlankOptim
 
 // @f4 0x1405326c0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:24852
+// src: PDB 1.10.155 name Script::ProcessValidDismemberments.
 extern void BSDismember_CalculateValidDismembermentLocations_bool(void *actor, bool enabled);
 // src: reasoned — enables a state on an optional actor and acknowledges the
 // request.
-bool EnableOptionalActorState(void *context, void *argument, void *reference, TESObjectREFR* apContainer, Script* apScript,
+bool Script_ProcessValidDismemberments(void *context, void *argument, void *reference, TESObjectREFR* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset) {
   (void)context;
   (void)argument;
@@ -4508,7 +4509,7 @@ uint32_t call_v460_v168(FlagObj* self, FormV460* apRef) {
 
 // @f4 0x140535000  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:8603
 namespace ns_ConsoleShaderError {
-// Same code as 0x1400e33f0 (matched). Original name unknown.
+// Same code as 0x1400e33f0 (matched).
 
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 void ConsoleLog_PrintLine(void*, void*);
@@ -6565,14 +6566,14 @@ struct Record {
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(DispatchSink* sink, Record* record);
 
 bool TESScriptFunctions_Console_lambda_a428b3aa_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_ModelDB;
     uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(&dispatcher->sink, record);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(&dispatcher->sink, record);
         record->Ctrl;
     }
     return true;
@@ -6583,7 +6584,7 @@ bool TESScriptFunctions_Console_lambda_a428b3aa_operator_call(void* unused, Reco
 namespace ns_TESScriptFunctions_Console_lambda_a428b3aa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TESScriptFunctions_Console_lambda_a428b3aa_helper_func_cdecl(ManagedObject* const& aHandle)
@@ -6592,7 +6593,7 @@ bool TESScriptFunctions_Console_lambda_a428b3aa_helper_func_cdecl(ManagedObject*
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -10403,7 +10404,7 @@ public:
     void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bef55f28(TableKeyVisitor& visitor) throw();  // the same walk with a visitor that holds a key
 };
 
-// src: reasoned name. An object that keeps a BSTArray of 16-byte entries at +0x58 behind a reader/writer lock
+// src: PDB 1.10.155 (name). An object that keeps a BSTArray of 16-byte entries at +0x58 behind a reader/writer lock
 // at +0x78 (the same layout as the locked entry list of the 0x140510000 block).
 class BGSInventoryList {
 public:
@@ -11080,7 +11081,7 @@ public:
     void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bef55f28(TableKeyVisitor& visitor) throw();  // the same walk with a visitor that holds a key
 };
 
-// src: reasoned name. An object that keeps a BSTArray of 16-byte entries at +0x58 behind a reader/writer lock
+// src: PDB 1.10.155 (name). An object that keeps a BSTArray of 16-byte entries at +0x58 behind a reader/writer lock
 // at +0x78 (the same layout as the locked entry list of the 0x140510000 block).
 class BGSInventoryList {
 public:
@@ -13112,7 +13113,7 @@ public:
     ListedObject** Items() const { return static_cast<ListedObject**>(data); }
 };
 
-// src: reasoned name. An owner with an object list at +0x100.
+// src: PDB 1.10.155 (name). An owner with an object list at +0x100.
 class TESQuest {
 public:
     void TESQuest_ForEachStage_lambda_d9673309(ObjectTarget* const& target);

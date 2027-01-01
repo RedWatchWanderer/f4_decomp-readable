@@ -71,7 +71,7 @@ extern BSWaterShaderProperty* BSWaterShaderProperty_ctor(void* storage);
 extern void BSShaderProperty_CopyMembers(BSWaterShaderProperty* source,
                          BSWaterShaderProperty* destination, void* cloneContext);
 
-// src: reasoned name, allocates and copies a water shader property.
+// src: PDB 1.10.155 (name), allocates and copies a water shader property.
 BSWaterShaderProperty* BSWaterShaderProperty::CreateClone(void* arCloneData)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {

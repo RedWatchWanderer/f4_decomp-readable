@@ -56,7 +56,7 @@ void BSSoundHandle_Play(SkySound* handle);                     // plays the soun
 float BSSoundHandle_GetVolume(SkySound* handle);                    // the sound's volume
 void BSSoundHandle_SetVolume(SkySound* handle, float volume);       // sets the sound's volume
 
-// src: reasoned name (plays a sound at a volume; the real name is not known yet).
+// src: PDB 1.10.155 (name) (plays a sound at a volume).
 // Unless sounds are muted or off: makes sure the handle's sound is started and playing, then sets its volume when it
 // differs by more than 0.01.
 void SkySound::Play(float afVol)

@@ -2110,6 +2110,7 @@ void* CreateByName(const BSFixedString& name)
 }
 
 // @f4 0x14248bd70  bscore/BSTScatterTable.h:301
+// src: PDB 1.10.155 name BSTScatterTableKernel::GetAt.
 struct HashSetEntry {
     uint32_t Key;
     uint64_t Value;
@@ -2123,8 +2124,8 @@ struct HashSetHeader {
     HashSetEntry* pTerminator;
 };
 
-// src: reasoned name (BSTScatterTable-style lookup of a 32-bit key in its hash bucket chain)
-HashSetEntry* FindHashEntry(HashSetHeader* table, HashSetEntry* entries, uint32_t hash, const uint32_t* key)
+// description (ours): (BSTScatterTable-style lookup of a 32-bit key in its hash bucket chain)
+HashSetEntry* BSTScatterTableKernel_unsigned_int_IBSTCreator_ptr_BSPathingCell_GetAt(HashSetHeader* table, HashSetEntry* entries, uint32_t hash, const uint32_t* key)
 {
     HashSetEntry* presult = 0;
     if (entries) {

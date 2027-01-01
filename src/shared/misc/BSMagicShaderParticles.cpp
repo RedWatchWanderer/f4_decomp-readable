@@ -546,7 +546,7 @@ namespace ns_BSMagicShaderParticles_Stop {
 struct Owner;
 struct Tag {}; void BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229(Owner* owner, const Tag* tag);
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSMagicShaderParticles {
     void* spProtoSystem;
     Owner* spParticlesRoot;

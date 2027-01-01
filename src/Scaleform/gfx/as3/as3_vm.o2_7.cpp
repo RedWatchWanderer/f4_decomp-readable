@@ -13768,7 +13768,7 @@ struct State {
     void exec_add_i();
 };
 
-// Walks the object chain and issues the update.  src: reasoned name
+// Walks the object chain and issues the update.  src: PDB 1.10.155 (name)
 void State::exec_add_i()
 {
     const uint32_t value = 0x79;
@@ -14471,7 +14471,7 @@ struct VM {
     void exec_decrement_i();
 };
 
-// Releases the held resource when the status flag is set.  src: reasoned name
+// Releases the held resource when the status flag is set.  src: PDB 1.10.155 (name)
 void VM::exec_decrement_i()
 {
     HeldObject* pObject = OpStack_pCurrent;
@@ -19522,7 +19522,7 @@ extern "C" bool* Scaleform_GFx_AS3_Value_Convert2Int32(Sub* p, bool* found, uint
 // Applies the looked-up value.  src: reasoned name
 extern "C" void Scaleform_GFx_AS3_Value_SetSInt32(Sub* p, uint32_t value);
 
-// Looks up and applies the value.  src: reasoned name
+// Looks up and applies the value.  src: PDB 1.10.155 (name)
 void VM::exec_increment_i()
 {
     Sub* p = OpStack_pCurrent;
@@ -24833,10 +24833,11 @@ void State::exec_setlocal0()
 }   // namespace ns_Scaleform_GFx_AS3_TR_State_exec_setlocal0
 
 // @f4 0x1420ecdf0  Scaleform/gfx/as3/as3_codeexecute.cpp:1813
+// src: PDB 1.10.155 name Scaleform::GFx::AS3::VM::exec_setlocal0.
 extern void Scaleform_GFx_AS3_Value_Pick_AS3_All(void* owner, void* entry);
 
-// src: reasoned name; releases the current entry and rewinds a thirty-two-byte cursor.
-void ReleaseAndRewindEntryCursor(void* state)
+// description (ours): releases the current entry and rewinds a thirty-two-byte cursor.
+void Scaleform_GFx_AS3_VM_exec_setlocal0(void* state)
 {
     char** cursor = reinterpret_cast<char**>(static_cast<char*>(state) + 0x40);
     void* owner = *reinterpret_cast<void**>(static_cast<char*>(state) + 0x68);

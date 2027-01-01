@@ -947,7 +947,7 @@ Ret CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorContextThrow
 
 // @f4 0x14089ad40  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorThrow {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -1314,7 +1314,7 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_ctor(VtableOb
 
 // @f4 0x14089b270  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextThrow {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+// src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
 class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();
@@ -1616,7 +1616,7 @@ void* CombatBehaviorContextThrow_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14089b7e0  game/ai/combat/CombatBehaviorContext.inl:23
 namespace ns_CombatBehaviorContext_CombatBehaviorContextThrow_Abort {
-// Per-thread state with a pending mode and its parent's state.  src: reasoned name
+// Per-thread state with a pending mode and its parent's state.  src: PDB 1.10.155 (name)
 struct CombatBehaviorThread {
     void ClearAborted() { Flags &= ~8u; }
     char unknown000[0x148];
@@ -2582,8 +2582,9 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Upda
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Update
 
 // @f4 0x14089c4c0  game/ai/combat/CombatBehaviorTreeNode.inl:271
+// src: PDB 1.10.155 name CombatBehaviorTreeCreateContextNode::UpdateContext.
 extern __declspec(thread) void* volatile CombatBehaviorController_pCurrentThread;
-void CreateContextNode_Throw_SyncThreadSlot() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
+void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_UpdateContext() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
 
 // @f4 0x14089c4f0  game/ai/combat/CombatBehaviorTreeNode.inl:231
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextThrow {
@@ -2602,7 +2603,7 @@ bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehavior
 
 // @f4 0x14089c500  game/ai/combat/CombatBehaviorTreeNode.inl:319
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_Validate {
-// src: reasoned name. A record whose 32-bit field at +0x20 holds its state.
+// src: PDB 1.10.155 (name). A record whose 32-bit field at +0x20 holds its state.
 struct CombatBehaviorTreeNode {
     char unk00[0x20];
     uint32_t uiChildCount;  // 20

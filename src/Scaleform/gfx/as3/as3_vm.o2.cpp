@@ -55,8 +55,8 @@
 #include "layout/StringDataPtr.h"
 
 // @f4 0x142063570  Scaleform/gfx/as3/as3_slot.cpp:45
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And4And8And10And18And20(uint8_t* fields) {
+// src: PDB 1.10.155 name Scaleform::GFx::AS3::SlotInfo::SlotInfo; description (ours): initializes the selected object fields to their observed default values.
+uint8_t* Scaleform_GFx_AS3_SlotInfo_ctor(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 0) = 0xffff8000;
     *reinterpret_cast<uint32_t*>(fields + 4) = 0;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;

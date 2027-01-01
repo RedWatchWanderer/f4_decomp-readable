@@ -7917,7 +7917,7 @@ struct Object
 };
 
 // Stores the scaled value as a double.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BevelFilter::blurXGet(double* result)
 {
     Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);
@@ -8182,7 +8182,7 @@ struct Object
 };
 
 // Stores the scaled value as a double.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BevelFilter::blurYGet(double* result)
 {
     Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);
@@ -9692,7 +9692,7 @@ struct Object
 };
 
 // Stores the scaled value as a double.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BevelFilter::distanceGet(double* result)
 {
     Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);

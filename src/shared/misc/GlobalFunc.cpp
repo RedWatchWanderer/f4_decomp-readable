@@ -593,11 +593,12 @@ int GetObjectCountInSceneGraph(NiAVObject* apRoot, bool abIgnoreDecals, bool abI
 }   // namespace ns_GetObjectCountInSceneGraph
 
 // @f4 0x1401cf010  shared/misc/GlobalFunc.cpp:791
+// src: PDB 1.10.155 name GetObjectIndexInSceneGraph.
 extern bool RecurseAndGetObjectIndexInSceneGraph_NiAVObject_int(void *owner, const void *key, uint32_t *index,
                           bool firstOption, bool secondOption);
 
 // src: reasoned optional index lookup with an invalid-index sentinel.
-int32_t FindOptionalKeyIndex(void *apRoot, const void *apObject, bool abIgnoreDecals,
+int32_t GetObjectIndexInSceneGraph(void *apRoot, const void *apObject, bool abIgnoreDecals,
                             bool abIgnoreSkinnedDecals) {
   uint32_t index = 0;
   if (RecurseAndGetObjectIndexInSceneGraph_NiAVObject_int(apRoot, apObject, &index, abIgnoreDecals, abIgnoreSkinnedDecals))

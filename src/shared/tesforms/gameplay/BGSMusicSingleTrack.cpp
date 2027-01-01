@@ -261,7 +261,7 @@ public:
     LoopData* pLoopData;           // 58 LNAM
 };
 
-// src: reasoned name (vtable slot 12 of BGSMusicSingleTrack: reads the track's chunks)
+// src: PDB 1.10.155 (name) (vtable slot 12 of BGSMusicSingleTrack: reads the track's chunks)
 void BGSMusicSingleTrack::Load(TESFile* apFile)
 {
     ChunkID chunk = apFile->TESFile_GetTESChunk();

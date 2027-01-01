@@ -15,7 +15,7 @@ struct NiStream {
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 2-byte field at +0x70.  src: reasoned name
+// A record with a 2-byte field at +0x70.  src: PDB 1.10.155 (name)
 struct NiTriBasedGeomData {
     char unknown000[0x70];
     uint16_t m_usTriangles;
@@ -60,7 +60,7 @@ struct NiStream {
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 2-byte field at +0x70.  src: reasoned name
+// A record with a 2-byte field at +0x70.  src: PDB 1.10.155 (name)
 struct NiTriBasedGeomData {
     char unknown000[0x70];
     uint16_t m_usTriangles;

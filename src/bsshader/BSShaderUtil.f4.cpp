@@ -752,7 +752,7 @@ extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
 extern void *operator_new(size_t);
 extern void NiExtraData_ctor(NiBinaryExtraData *);
 extern NiBinaryExtraData *NiObjectNET_GetExtraData(BSGeometry *, const BSFixedString &);
-extern bool NiObjectNET_AddExtraData_BSFixedString(BSGeometry *, const BSFixedString &,
+extern bool NiObjectNET_AddExtraData(BSGeometry *, const BSFixedString &,
                           NiBinaryExtraData *);
 extern void BSShaderProperty_SetFlag(BSShaderProperty *, unsigned, bool);
 extern void BSShaderProperty_SetMaterial(BSShaderProperty *, BSShaderMaterial *, bool);
@@ -786,7 +786,7 @@ void BSShaderUtil::TintGeometry(BSGeometry *apGeom, const NiColorA &arColor,
       pprop->inc();
     pundoextra = new (allocateObject(sizeof(NiBinaryExtraData)))
         NiBinaryExtraData(pprop);
-    NiObjectNET_AddExtraData_BSFixedString(apGeom, UndoTintExtraTag, pundoextra);
+    NiObjectNET_AddExtraData(apGeom, UndoTintExtraTag, pundoextra);
     BSShaderProperty *pnewprop;
     if (abKeepTexture && pprop) {
       pnewprop = new (operator_new(sizeof(BSEffectShaderProperty)))

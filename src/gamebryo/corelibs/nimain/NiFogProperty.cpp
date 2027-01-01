@@ -526,17 +526,17 @@ void Object::NiPointer_NiFogProperty_Release(NiFogProperty* apObject)
 // Merges bits into the 16-bit field at the start of the object: the masked-out
 // bits of the third argument keep their old value, the second argument is shifted
 // in by the fourth.
-// src: reasoned name
+// src: PDB 1.10.155 name NiTFlags::SetField.
 
 class BitFieldMerge
 {
 public:
-    BitFieldMerge* Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
+    BitFieldMerge* SetField(unsigned short aVal, unsigned short aMask, unsigned char aPos);
 
     unsigned short Flags;   // +0x00
 };
 
-BitFieldMerge* BitFieldMerge::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
+BitFieldMerge* BitFieldMerge::SetField(unsigned short aVal, unsigned short aMask, unsigned char aPos)
 {
     Flags = (unsigned short)((Flags & ~aMask) | (aVal << aPos));
     return this;
@@ -550,7 +550,7 @@ struct NiFogProperty {
     NiFogProperty* SetField(unsigned short value, unsigned short mask, unsigned char shift);
 };
 
-// src: reasoned; replaces the masked bits of the +0x28 flags with value << shift, returning the object. Name unknown.
+// src: reasoned; replaces the masked bits of the +0x28 flags with value << shift, returning the object.
 NiFogProperty* NiFogProperty::SetField(unsigned short uVal, unsigned short uMask, unsigned char uPos)
 {
     m_uFlags = (uVal << uPos) | (m_uFlags & ~uMask);
@@ -567,7 +567,7 @@ struct NiFogProperty {
     void SetFogFunction(unsigned short value);
 };
 
-// src: reasoned; stores the two-bit value in bits 1-2 of the flags. Name unknown.
+// src: reasoned; stores the two-bit value in bits 1-2 of the flags.
 void NiFogProperty::SetFogFunction(unsigned short eFunc)
 {
     m_uFlags &= 0xfff9;

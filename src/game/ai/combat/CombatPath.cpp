@@ -2154,7 +2154,7 @@ struct CombatPath
 };
 
 // Passes the computed value to the owner's virtual function.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void CombatPath::ResetSpeed()
 {
     float fspeed = CombatPath_CalculateSpeed(this, eSpeed);

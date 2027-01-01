@@ -97,7 +97,7 @@ struct NiStream {
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 4-byte field at +0x50.  src: reasoned name
+// A record with a 4-byte field at +0x50.  src: PDB 1.10.155 (name)
 struct BSLightingShaderPropertyColorController {
     char unknown000[0x50];
     uint32_t uiType;
@@ -142,7 +142,7 @@ struct NiStream {
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 4-byte field at +0x50.  src: reasoned name
+// A record with a 4-byte field at +0x50.  src: PDB 1.10.155 (name)
 struct BSLightingShaderPropertyColorController {
     char unknown000[0x50];
     uint32_t uiType;

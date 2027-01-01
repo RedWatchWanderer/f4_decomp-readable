@@ -392,7 +392,7 @@ public:
     BGSInventoryList* inventoryList;
 };
 
-bool HasIndexedStackActivity(const void* apItem, unsigned int auiIndex);
+bool BGSInventoryItem_IsEquipped(const void* apItem, unsigned int auiIndex);
 
 struct UnequipFormTypeFunctor
 {
@@ -425,7 +425,7 @@ void ActorEquipManager::UnequipFormType(Actor& arActor, ENUM_FORM_ID aeFormType,
         for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
         {
             const BGSInventoryItem* pItem = &*it;
-            if (HasIndexedStackActivity(pItem, 0) && unequipFormTypes(*pItem) != BSContainer::Continue)
+            if (BGSInventoryItem_IsEquipped(pItem, 0) && unequipFormTypes(*pItem) != BSContainer::Continue)
                 break;
         }
     }

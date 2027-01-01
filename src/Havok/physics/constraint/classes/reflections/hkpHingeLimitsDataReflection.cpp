@@ -14,7 +14,7 @@ void cleanupLoadedObjecthkpHingeLimitsDataAtoms() {
 
 // @f4 0x141df2200  Havok/physics/constraint/classes/reflections/hkpHingeLimitsDataReflection.cpp:147
 namespace ns_cleanupLoadedObjecthkpHingeLimitsData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpHingeLimitsData;
 

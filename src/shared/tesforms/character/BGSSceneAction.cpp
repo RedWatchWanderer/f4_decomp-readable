@@ -763,6 +763,7 @@ bool BGSSceneAction_lambda_933c79b9_helper_func_cdecl(void* const& aHandle)
 }   // namespace ns_BGSSceneAction_lambda_933c79b9_helper_func_cdecl
 
 // @f4 0x140597c40  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -779,8 +780,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_BGSSceneActionDialogue_ptr_FOVDATA_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -1271,7 +1272,7 @@ struct UnkOwner_1405982d0
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionDialogue(UnkTable_1405982d0* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSTScatterTableKernel_BGSSceneActionDialogue_ptr_FOVDATA_ConditionalRemoveAt_AlwaysMatchFunctor(UnkTable_1405982d0* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
 void BSTHashMapBase_Remove_BGSSceneActionDialogue(UnkOwner_1405982d0* owner, uint64_t* aKey)
 {
@@ -1279,18 +1280,18 @@ void BSTHashMapBase_Remove_BGSSceneActionDialogue(UnkOwner_1405982d0* owner, uin
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionDialogue(table, table->pTable, hash, aKey, &result);
+    BSTScatterTableKernel_BGSSceneActionDialogue_ptr_FOVDATA_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSSceneActionDialogue
 
 // @f4 0x140598320  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BGSSceneActionDialogue {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionDialogue(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_BGSSceneActionDialogue_ptr_FOVDATA_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_BGSSceneActionDialogue(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionDialogue(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_BGSSceneActionDialogue_ptr_FOVDATA_ConditionalRemoveAt_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSSceneActionDialogue
 
@@ -1306,14 +1307,14 @@ struct BSTScatterTableBase
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionDialogue(BSTScatterTableBase* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+bool BSTScatterTableKernel_BGSSceneActionDialogue_ptr_FOVDATA_ConditionalRemoveAt_AlwaysMatchFunctor(BSTScatterTableBase* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
 bool BSTScatterTableBase_RemoveImpl_BGSSceneActionDialogue(BSTScatterTableBase* a_map, void** aKey)
 {
 	uint32_t hash;
 	bool result;
 	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionDialogue(a_map, a_map->pTable, hash, aKey, &result);
+	return BSTScatterTableKernel_BGSSceneActionDialogue_ptr_FOVDATA_ConditionalRemoveAt_AlwaysMatchFunctor(a_map, a_map->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSSceneActionDialogue
 

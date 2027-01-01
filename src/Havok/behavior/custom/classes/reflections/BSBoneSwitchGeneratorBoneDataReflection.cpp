@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 // @f4 0x141df0da0  Havok/behavior/custom/classes/reflections/BSBoneSwitchGeneratorBoneDataReflection.cpp:78
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSBoneSwitchGeneratorBoneData_ctor(void* apThis);
 
@@ -16,7 +16,7 @@ void finishLoadedObjectBSBoneSwitchGeneratorBoneData(void* apThis)
 
 // @f4 0x141df0dc0  Havok/behavior/custom/classes/reflections/BSBoneSwitchGeneratorBoneDataReflection.cpp:84
 namespace ns_cleanupLoadedObjectBSBoneSwitchGeneratorBoneData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSBoneSwitchGeneratorBoneData;
 

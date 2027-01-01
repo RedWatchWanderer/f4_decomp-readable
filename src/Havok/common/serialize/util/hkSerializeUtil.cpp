@@ -44,7 +44,7 @@ struct LoadOptions {
     void* getClassNameRegistry() const;
 };
 
-// src: reasoned; the +8 pointer, or the global provider's slot 5 default when it is null. Name unknown.
+// src: reasoned; the +8 pointer, or the global provider's slot 5 default when it is null.
 void*LoadOptions::getClassNameRegistry() const
 {
     void* value = m_classNameReg;
@@ -78,7 +78,7 @@ struct LoadOptions {
     void* getTypeInfoRegistry() const;
 };
 
-// src: reasoned; the +0x10 pointer, or the global provider's slot 4 default when it is null. Name unknown.
+// src: reasoned; the +0x10 pointer, or the global provider's slot 4 default when it is null.
 void*LoadOptions::getTypeInfoRegistry() const
 {
     void* value = m_typeInfoReg;
@@ -2392,7 +2392,7 @@ struct hkContentPredicate {
     void* applyPredicate(const Vector4* value) const;
 };
 
-// src: reasoned; calls the stored callback with a local copy of the value. Name unknown.
+// src: reasoned; calls the stored callback with a local copy of the value.
 void* hkContentPredicate::applyPredicate(const Vector4* value) const
 {
     __m128 copy = _mm_loadu_ps(&value->x);

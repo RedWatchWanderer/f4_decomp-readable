@@ -100,6 +100,7 @@ void Scaleform_HashSetBase::Scaleform_HashSetBase_RemoveAlt_MeshCacheItem(MeshCa
 }   // namespace ns_Scaleform_HashSetBase_RemoveAlt_MeshCacheItem
 
 // @f4 0x14243bd40  Scaleform/kernel/sf_hash.h:741
+// src: PDB 1.10.155 name Scaleform::HashSetBase::add.
 // src: PC_PDB_2019 0x14243bd40
 
 extern void Scaleform_HashSetBase_setRawCapacity_MeshCacheItem(void* self, void* out, unsigned long long newCap);
@@ -120,7 +121,7 @@ struct Hash {
     Table* pTable;
 };
 
-void LocalFn(Hash* self, void* out, unsigned long long* val, unsigned long long hash) {
+void Scaleform_HashSetBase_MeshCacheItem_ptr_HashFunctor_add_MeshCacheItem_ptr(Hash* self, void* out, unsigned long long* val, unsigned long long hash) {
     Table* t = self->pTable;
     if (!t) {
         Scaleform_HashSetBase_setRawCapacity_MeshCacheItem(self, out, 8);
@@ -787,7 +788,7 @@ void* Scaleform_Render_MeshCacheItem_MeshBaseContent_operator_index_Array::Scale
 }
 
 // @f4 0x14243c440  Scaleform/render/Render_MeshCache.h:199
-struct Record
+struct MeshCacheItem
 {
     int unk00;
     int unk04;
@@ -803,7 +804,7 @@ struct Record
     int unk2c;
     int HashKey;
 };
-int Scaleform_Render_MeshCacheItem_HashFunctor_operator_call(const void* context, const Record* record)
+int Scaleform_Render_MeshCacheItem_HashFunctor_operator_call(const void* context, const MeshCacheItem* record)
 {
     return record->HashKey;
 }
@@ -2153,6 +2154,7 @@ void Scaleform::Render::MeshCacheListSet::EvictAll()
 }   // namespace ns_Scaleform_Render_MeshCacheListSet_EvictAll
 
 // @f4 0x14243d220  Scaleform/render/Render_MeshCache.cpp:228
+// src: PDB 1.10.155 name Scaleform::Render::MeshCacheListSet::EvictLRU.
 // Drains a circular queue: while the queue (sentinel node) is not empty, the handler processes its first node
 // (virtual slot 8; it unlinks what it handles) and the loop stops with true once the handler's result reaches the
 // limit. Returns false when the queue empties first. Real names unknown.
@@ -2179,12 +2181,12 @@ public:
 
 struct Drainer
 {
-    bool Drain(QueueNode* queue, void* context, size_t limit);
+    bool EvictLRU(QueueNode* queue, void* context, size_t limit);
 
     Handler* pCache;   // 00
 };
 
-bool Drainer::Drain(QueueNode* queue, void* context, size_t limit)
+bool Drainer::EvictLRU(QueueNode* queue, void* context, size_t limit)
 {
     while (queue->next != queue) {
         if (pCache->Evict(queue->next, context, 0) >= limit)

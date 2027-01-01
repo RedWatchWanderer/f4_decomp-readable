@@ -3074,9 +3074,10 @@ void ArrayDataBase<char, AllocatorGH<char, 2>, ArrayDefaultPolicy>::Reserve(cons
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_char
 
 // @f4 0x1422fc0c0  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_char(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_char_AllocatorGH_char_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_char(self, heap, newSize);

@@ -348,7 +348,7 @@ struct NiBSplineTransformInterpolator {
     void SetPoseTranslate(const NiQuatTransform* value);
 };
 
-// src: reasoned; stores the pose point and invalidates the cache when there is key data. Name unknown.
+// src: reasoned; stores the pose point and invalidates the cache when there is key data.
 void NiBSplineTransformInterpolator::SetPoseTranslate(const NiQuatTransform* kTranslate)
 {
     m_kTransformValue = *kTranslate;
@@ -386,7 +386,7 @@ struct NiBSplineTransformInterpolator {
     void SetPoseRotate(const NiQuaternion* value);
 };
 
-// src: reasoned; stores the pose colour and invalidates the cache when there is key data. Name unknown.
+// src: reasoned; stores the pose colour and invalidates the cache when there is key data.
 void NiBSplineTransformInterpolator::SetPoseRotate(const NiQuaternion* kRotate)
 {
     m_kTransformValue_m_kRotate = *kRotate;

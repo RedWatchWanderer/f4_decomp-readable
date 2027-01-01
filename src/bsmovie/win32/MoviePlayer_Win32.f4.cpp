@@ -100,7 +100,7 @@ struct BINKTEXTURESET {
 
 extern MoviePlayer *pMoviePlayer;
 
-static inline unsigned int RoundUpToBucketSize(unsigned int value)
+static inline unsigned int Round_up_to_next_2_power(unsigned int value)
 {
   if (value > 0x10) {
     if (value > 0x40) {
@@ -145,7 +145,7 @@ BINKTEXTURESET *Open_RAD_3D_image_pow2(unsigned int width, unsigned int height, 
                                        unsigned int maximum_texture_size, float afScale, float fXOffset,
                                        float fYOffset) {
   unsigned int pitch = (width * pixel_size + 15) & ~15;
-  unsigned int remnant_width = RoundUpToBucketSize(width % maximum_texture_size);
+  unsigned int remnant_width = Round_up_to_next_2_power(width % maximum_texture_size);
   unsigned int remnant_height = height % maximum_texture_size;
   unsigned int total_textures = ((width + (maximum_texture_size - 1)) / maximum_texture_size) *
                                 ((height + (maximum_texture_size - 1)) / maximum_texture_size);

@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 // @f4 0x141df1800  Havok/behavior/custom/classes/reflections/BSLookAtCapturePoseModifierReflection.cpp:113
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSLookAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -15,7 +15,7 @@ void finishLoadedObjectBSLookAtCapturePoseModifier(void* apThis)
 
 // @f4 0x141df1820  Havok/behavior/custom/classes/reflections/BSLookAtCapturePoseModifierReflection.cpp:119
 namespace ns_cleanupLoadedObjectBSLookAtCapturePoseModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSLookAtCapturePoseModifier;
 

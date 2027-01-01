@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 // @f4 0x141de5c10  Havok/behavior/behavior/classes/reflections/hkbParametricMotionGeneratorReflection.cpp:124
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbParametricMotionGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -17,7 +17,7 @@ void finishLoadedObjecthkbParametricMotionGenerator(void* apThis)
 
 // @f4 0x141de5c30  Havok/behavior/behavior/classes/reflections/hkbParametricMotionGeneratorReflection.cpp:130
 namespace ns_cleanupLoadedObjecthkbParametricMotionGenerator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbParametricMotionGenerator;
 

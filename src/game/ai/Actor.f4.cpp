@@ -4544,8 +4544,8 @@ private:
     }
 };
 uint32_t* AIProcess_GetCurrentFurnitureHandle(void* process, uint32_t* handle);
-void SetFlagAndCopyValue(void* process, unsigned char fromProximity, void* topicInfo);
-bool HasOptionalByteAt10Offset570(const unsigned char* const* process);
+void AIProcess_QueuePlayerActivation(void* process, unsigned char fromProximity, void* topicInfo);
+bool AIProcess_GetGreetingFlag(const unsigned char* const* process);
 
 class AIProcess {
 public:
@@ -4665,7 +4665,7 @@ bool Actor::StartGreetingPlayer(TESTopicInfo* apTopicInfo, bool abActivated)
             if (!actorState.IsInFurniture())
                 InitiateGetUpPackage();
             if (!pCurrentProcess->QPlayerActivationQueued())
-                SetFlagAndCopyValue(pCurrentProcess, !abActivated, apTopicInfo);
+                AIProcess_QueuePlayerActivation(pCurrentProcess, !abActivated, apTopicInfo);
         } else {
             if (CanTalk() && (abActivated || !greetingPlayer))
                 StopCurrentDialogue(false);
@@ -4700,7 +4700,7 @@ bool Actor::StartGreetingPlayer(TESTopicInfo* apTopicInfo, bool abActivated)
 
                 pCurrentProcess->ProcessGreet(this, apTopicInfo->pParentTopic, apTopicInfo, false, false, bque, false);
                 greetingPlayer = true;
-                if (HasOptionalByteAt10Offset570(reinterpret_cast<const unsigned char* const*>(pCurrentProcess))) {
+                if (AIProcess_GetGreetingFlag(reinterpret_cast<const unsigned char* const*>(pCurrentProcess))) {
                     if (!apTopicInfo->GetScene())
                         SetHasSpokenFlag(true);
                     pCurrentProcess->SetExclusiveTimer(2.0f);
@@ -5797,9 +5797,9 @@ namespace AIProcessUtils
 }
 
 unsigned* AIProcess_GetCurrentFurnitureHandle(void*, unsigned*);
-void SetByteBitAtDEMask1(unsigned char*, bool);
-void SetByteBitAtDEMask20(unsigned char*, bool);
-bool HasOptionalByteAt8Offset4B8(const unsigned char* const*);
+void AIProcess_SetTargetActivated(unsigned char*, bool);
+void AIProcess_SetPackageDoneOnce(unsigned char*, bool);
+bool AIProcess_IsInstantInteractionInProgress(const unsigned char* const*);
 extern "C" float Calendar_GetHour(Calendar*);
 extern "C" unsigned* AIProcess_GetTarget(AIProcess*, unsigned*);
 extern "C" void AIProcess_SetNumberOfItemsActivated(AIProcess*, int);
@@ -5905,15 +5905,15 @@ void Actor::EvaluatePackage(bool abImmediate, bool abResetAI)
                 currentProcess->ClearCurrentPackage(*this);
                 currentProcess->ClearCurrentDataforProcess(this);
             }
-            SetByteBitAtDEMask1(reinterpret_cast<unsigned char*>(currentProcess), false);
+            AIProcess_SetTargetActivated(reinterpret_cast<unsigned char*>(currentProcess), false);
             currentProcess->CheckforNewPackage(this, true);
             AIProcess* evaluatedProcess = currentProcess;
             if (pcurrentPack && evaluatedProcess->CurrentPackage_pPackage != pcurrentPack) {
                 evaluatedProcess->ChangePackage(this, pcurrentPack);
-                SetByteBitAtDEMask20(reinterpret_cast<unsigned char*>(currentProcess), false);
+                AIProcess_SetPackageDoneOnce(reinterpret_cast<unsigned char*>(currentProcess), false);
             }
 
-            if (!HasOptionalByteAt8Offset4B8(currentProcess->processData) &&
+            if (!AIProcess_IsInstantInteractionInProgress(currentProcess->processData) &&
                 esitSleepState != kNormal && esitSleepState != kSitting && esitSleepState != kSleeping) {
                 bhkCharacterController* controller = currentProcess ? currentProcess->GetCharController() : nullptr;
                 if (controller)
@@ -8203,7 +8203,7 @@ public:
     int GetProcessLevel() const { return ucProcessLevel; }
 };
 
-bool HasOptionalByteAt10Offset575(const unsigned char* const* apProcess);
+bool AIProcess_GetCommandState(const unsigned char* const* apProcess);
 
 class PlayerCharacter;
 
@@ -8506,7 +8506,7 @@ void Actor::InitiateMovementBlockedPackage()
         uint32_t uiLifeState = GetLifeState();
         if (uiLifeState == 0 || uiLifeState == 5)
         {
-            if (pCurrentProcess && HasOptionalByteAt10Offset575((const unsigned char* const*)pCurrentProcess))
+            if (pCurrentProcess && AIProcess_GetCommandState((const unsigned char* const*)pCurrentProcess))
                 return;
             if (pCurrentProcess->IsRunningRunOnce())
                 return;
@@ -13433,7 +13433,7 @@ struct ProcessListsFlags
 };
 
 TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess* process);
-void SetByteBitAtDEMask8(unsigned char* bits, bool abSet);
+void AIProcess_SetAlert(unsigned char* bits, bool abSet);
 
 extern PlayerCharacter* pPlayer;
 extern Actor* TESObjectREFR_pPlayerRefr;
@@ -13462,7 +13462,7 @@ void Actor::EndInterruptPackage(bool bNotRunOnceDialogue)
         if (!GetBoolBit7() || IsInCombatWithActor(pPlayer) || GetBoolFlag13())
         {
             if (pCurrentProcess)
-                SetByteBitAtDEMask8(reinterpret_cast<unsigned char*>(pCurrentProcess), false);
+                AIProcess_SetAlert(reinterpret_cast<unsigned char*>(pCurrentProcess), false);
         }
         TESPackage* ppack = pCurrentProcess->CurrentPackage_pPackage;
         if (ppack == pPlayer->pInterruptedPackage)
@@ -22079,8 +22079,8 @@ extern void RemoveSayToTopicInfoExtraData(ExtraDataList* extraData);
 extern TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* process);  // Effective package, including the interrupt package.
 extern ActiveEffectList* AIProcess_GetActiveEffectList(AIProcess* process);
 extern float Calendar_GetHour(const Calendar* calendar);
-extern bool HasOptionalByteAt10Offset574(const unsigned char* const* process);
-extern bool HasOptionalByteAt10Offset577(const unsigned char* const* process);
+extern bool AIProcess_QTalkingtoPC(const unsigned char* const* process);
+extern bool AIProcess_ContinuingPackageforPC(const unsigned char* const* process);
 
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -22133,7 +22133,7 @@ bool Actor::MovetoMiddleLow() {
         TESPackage* package = AIProcess_GetPackageThatIsRunning_2(currentProcess);
         if (package &&
             ((package->type == kDoNothingPackage &&
-              HasOptionalByteAt10Offset574(reinterpret_cast<const unsigned char* const*>(currentProcess))) ||
+              AIProcess_QTalkingtoPC(reinterpret_cast<const unsigned char* const*>(currentProcess))) ||
              package->type == kFleePackage)) {
             EndInterruptPackage(false);
         }
@@ -22186,7 +22186,7 @@ bool Actor::MovetoMiddleLow() {
     }
 
     bool bevalflag = currentProcess ?
-        HasOptionalByteAt10Offset577(reinterpret_cast<const unsigned char* const*>(currentProcess)) : false;
+        AIProcess_ContinuingPackageforPC(reinterpret_cast<const unsigned char* const*>(currentProcess)) : false;
     transitionFlags &= ~0x8u;
     if (GetProcessLevel() <= kMiddleHighProcess && GetProcessLevel() >= kHighProcess)
         currentProcess->ClearMountDismountTimer();
@@ -22676,8 +22676,8 @@ bool LockDoorsatLocation(TESObjectREFR* reference, __int64 context);
 }
 
 void RemoveSayToTopicInfoExtraData(ExtraDataList* list);
-bool HasOptionalByteAt10Offset574(const unsigned char* const* process);
-bool HasOptionalByteAt10Offset577(const unsigned char* const* process);
+bool AIProcess_QTalkingtoPC(const unsigned char* const* process);
+bool AIProcess_ContinuingPackageforPC(const unsigned char* const* process);
 unsigned int* AIProcess_GetCurrentFurnitureHandle(void* process, unsigned int* handle);
 
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -22728,7 +22728,7 @@ bool Actor::MovetoMiddleHigh()
     if (pPack && pPack->PackData_cPackType == PACKAGE_GET_UP)
         pPack = pCurrentProcess->currentPackage.pPackage;
     if (pPack &&
-        ((pPack->PackData_cPackType == PACKAGE_DIALOGUE && HasOptionalByteAt10Offset574(
+        ((pPack->PackData_cPackType == PACKAGE_DIALOGUE && AIProcess_QTalkingtoPC(
              reinterpret_cast<const unsigned char* const*>(pCurrentProcess))) ||
          pPack->PackData_cPackType == PACKAGE_TRESPASS || pPack->PackData_cPackType == PACKAGE_REACT_TO_DESTROYED_OBJECT))
         EndInterruptPackage(false);
@@ -22813,7 +22813,7 @@ bool Actor::MovetoMiddleHigh()
         IsFollowing(pPlayer);
 
     const bool bevalflag = pCurrentProcess
-        ? HasOptionalByteAt10Offset577(reinterpret_cast<const unsigned char* const*>(pCurrentProcess))
+        ? AIProcess_ContinuingPackageforPC(reinterpret_cast<const unsigned char* const*>(pCurrentProcess))
         : false;
     pCurrentProcess->MoveToMiddleHigh();
     if (pCurrentProcess->GetAlert())
@@ -34751,7 +34751,7 @@ namespace BGSEntryPoint
     bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apActor, ...);
 }
 
-extern "C" bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* apItem, uint32_t auiStackID);
+extern "C" bool BGSInventoryItem_IsEquipped(const BGSInventoryItem* apItem, uint32_t auiStackID);
 
 struct BGSInventoryListEventSource
 {
@@ -34906,7 +34906,7 @@ public:
             BSTArray<BGSInventoryItem>::const_iterator itEnd = pList->aData.end();
             for (; it != itEnd; ++it)
             {
-                if (BGSInventoryItem_IsEquipped_uint(&*it, 0) && arFunctor(*it) != BSContainer::Continue)
+                if (BGSInventoryItem_IsEquipped(&*it, 0) && arFunctor(*it) != BSContainer::Continue)
                     break;
             }
         }
@@ -36850,7 +36850,7 @@ struct Unknown_Instances {
     BSTArrayBase base;
 };
 
-bool HasIndexedStackActivity(const void* apItem, uint32_t auiIndex);
+bool BGSInventoryItem_IsEquipped(const void* apItem, uint32_t auiIndex);
 
 // An object and its stacks.  src: PC_PDB_2019 (BGSInventoryItem)
 class BGSInventoryItem {
@@ -36919,7 +36919,7 @@ public:
 BSContainer::ForEachResult Unknown_Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_47a53347(const Unknown_Visit& functor) const
 {
     for (auto& item : *this) {
-        if (HasIndexedStackActivity(&item, 0)) {
+        if (BGSInventoryItem_IsEquipped(&item, 0)) {
             Unknown_Instances*& instances = functor.arFunctor;
             TESBoundObject* object = item.pObject;
             instances->Add(BGSObjectInstance(object, item.GetInstanceData(item.GetEquippedStackID())));

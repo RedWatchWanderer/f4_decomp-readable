@@ -3814,8 +3814,8 @@ float Scaleform_GFx_SpriteDef_GetWidth()
 }
 
 // @f4 0x142316890  Scaleform/gfx/gfx_charposinfo.h:69
-// src: reasoned - extracts bit one from a 16-bit flag value.
-unsigned int GetWordSecondFlag(const unsigned short* flags)
+// src: PDB 1.10.155 name Scaleform::GFx::CharPosInfoFlags::HasCharacterId; description (ours): extracts bit one from a 16-bit flag value.
+unsigned int Scaleform_GFx_CharPosInfoFlags_HasCharacterId(const unsigned short* flags)
 {
     return (*flags >> 1) & 1;
 }
@@ -4107,6 +4107,7 @@ void Scaleform::GFx::RemoveObjectTag::Read(LoadProcess* p) {
 }   // namespace ns_Scaleform_GFx_RemoveObjectTag_Read
 
 // @f4 0x142316c30  Scaleform/gfx/GFx_SpriteDef.cpp:1540
+// src: PDB 1.10.155 name Scaleform::GFx::SetBackgroundColorTag::Read.
 // Three one-byte colour components, stored blue-first; the trace below names them
 // red-first.
 struct ColorBgr
@@ -4144,7 +4145,7 @@ void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(void* stream, cons
 // Hands the operation's colour to the owner's change sink and notes it on the owner's
 // trace stream.
 // src: STRING "  SetBackgroundColor: (%d %d %d)\n"
-void TraceSetBackgroundColor(ColorOperation* operation, StateOwner* owner)
+void Scaleform_GFx_SetBackgroundColorTag_Read(ColorOperation* operation, StateOwner* owner)
 {
     uint64_t* sink = owner->pAltStream;
     if (sink == 0) {

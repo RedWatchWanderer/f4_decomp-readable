@@ -1004,7 +1004,7 @@ struct BSAudioManager {
     void ResumeAudioThread() const;
 };
 
-// src: Windows import (ReleaseSemaphore); wakes the worker once when it is active and waiting. Name unknown.
+// src: Windows import (ReleaseSemaphore); wakes the worker once when it is active and waiting.
 void BSAudioManager::ResumeAudioThread() const
 {
     BSAudioManagerThread* worker = pUpdateThread;
@@ -1016,13 +1016,13 @@ void BSAudioManager::ResumeAudioThread() const
 
 // @f4 0x141aca390  bsaudio/BSAudioManager.cpp:1378
 namespace ns_BSAudioManager_SetAudioThreadSleepTime {
-// The part's setting at +0x64.  src: reasoned name
+// The part's setting at +0x64.  src: PDB 1.10.155 (name)
 struct BSAudioManagerThread {
     char unknown000[0x64];
     uint32_t iSleepTime;
 };
 
-// An object with an optional part at +0x1a0.  src: reasoned name
+// An object with an optional part at +0x1a0.  src: PDB 1.10.155 (name)
 struct BSAudioManager {
     char unknown000[0x1a0];
     BSAudioManagerThread* pUpdateThread;
@@ -1253,7 +1253,7 @@ struct BSAudioManager
 };
 
 // Removes the node holding the key from the table's bucket chain.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSAudioManager::UnRegisterObjectOutputOverride(unsigned long long apObj)
 {
     BSSpinLock_Lock(&OutputOverrideLock, 0);
@@ -2579,7 +2579,7 @@ struct BSAudioManager {
 };
 
 // Dispatches the event while the flag is set, then releases the lock.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSAudioManager::Seek(unsigned int auiSoundID, void* auiMilliseconds)
 {
     if ((flag20c & 1) == 0)
@@ -3047,7 +3047,7 @@ struct BSAudioManager {
 
 void BSAudioManager_ClearCache(BSAudioManager* object);
 
-// src: reasoned; sets flag 8, or clears it and calls BSAudioManager_ClearCache. Name unknown.
+// src: reasoned; sets flag 8, or clears it and calls BSAudioManager_ClearCache.
 void BSAudioManager::SetCacheEnabled(bool abEnableCache)
 {
     if (abEnableCache) {
@@ -3061,7 +3061,7 @@ void BSAudioManager::SetCacheEnabled(bool abEnableCache)
 
 // @f4 0x141acd0f0  bsaudio/BSAudioManager.cpp:3811
 namespace ns_BSAudioManager_GetCacheEnabled {
-// An object with packed flags at +0x20c.  src: reasoned name
+// An object with packed flags at +0x20c.  src: PDB 1.10.155 (name)
 struct BSAudioManager {
     char unknown000[0x20c];
     uint32_t uiStateFlags;
@@ -4019,7 +4019,7 @@ struct BSAudioManager {
     void DoApplySeek(BSGameSound& sound, unsigned int value);
 };
 
-// src: reasoned; passes the value to slot 15 of the sound unless BSAudioManager_SyncedPlaybackManager_HandleSeek holds for the +0x178 list. Name unknown.
+// src: reasoned; passes the value to slot 15 of the sound unless BSAudioManager_SyncedPlaybackManager_HandleSeek holds for the +0x178 list.
 void BSAudioManager::DoApplySeek(BSGameSound& sound, unsigned int value)
 {
     if (!BSAudioManager_SyncedPlaybackManager_HandleSeek(SyncManager_SyncFamilies_pBuffer)) {
@@ -5468,7 +5468,7 @@ struct BSISoundCategory {
     virtual bool GetSkipOPMOverrides() = 0;  // vtable +0x70
 };
 
-// An object with an optional part at +0x70.  src: reasoned name
+// An object with an optional part at +0x70.  src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x70];
     BSISoundCategory* pCategory;
@@ -17754,7 +17754,7 @@ Cursor* BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Begin(Container* 
 
 // @f4 0x141ae1ee0  bsaudio/BSAudioManager.cpp:392
 namespace ns_VolumeFadeDesc_CalcCurrentVolume {
-// VolumeFadeDesc_CalcCurrentVolume: piecewise-linear interpolation over an index; src: unknown original name, accepted placeholder.
+// VolumeFadeDesc::CalcCurrentVolume: piecewise-linear interpolation over an index; src: unknown original name, accepted placeholder.
 struct VolumeFadeDesc {
     uint64_t reserved0;
     uint64_t uiElapsedMS;
@@ -17790,7 +17790,7 @@ struct SndCallbackEntry {
     void Call() const;
 };
 
-// src: reasoned; calls the callback with its context when it is set. Name unknown.
+// src: reasoned; calls the callback with its context when it is set.
 void SndCallbackEntry::Call() const
 {
     if (function) {

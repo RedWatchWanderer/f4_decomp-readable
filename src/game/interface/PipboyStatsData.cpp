@@ -2468,7 +2468,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_PipboyStatsData_PopulateActiveEffec
 
 // @f4 0x140c42a10  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_PipboyStatsData {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -3403,7 +3403,7 @@ bool BSTScatterTableBase_QContainsKeyImpl_MagicItem(BSTScatterTableBase* table, 
 // @f4 0x140c439e0  shared/ai/ActorValue.h:216
 namespace ns_ActorValue_QENDURANCE_CONDITION {
 // ActorValue_QENDURANCE_CONDITION: the pointer at +0xC8 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08

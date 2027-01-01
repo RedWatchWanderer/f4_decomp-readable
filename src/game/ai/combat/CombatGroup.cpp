@@ -1028,8 +1028,8 @@ int CombatSearchLocation::CalculatePriority(float afScore) const {
 
 
 // @f4 0x141024df0  game/ai/combat/CombatGroup.cpp:515
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8AndA(uint8_t* fields) {
+// src: PDB 1.10.155 name CombatSearchDoor::CombatSearchDoor; description (ours): initializes the selected object fields to their observed default values.
+uint8_t* CombatSearchDoor_ctor(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint16_t*>(fields + 8) = 0;
     fields[10] = 0;
@@ -1957,7 +1957,7 @@ bool CombatGroup::IsMember(ActorHandle ahActor) const
 // @f4 0x141026a00  game/ai/combat/CombatGroup.cpp:1146
 namespace ns_CombatGroup_FillMemberArray {
 // One 0x18-byte source entry; the value copied out sits at +0.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatMember {
     uint32_t hActor;      // +0x00
     uint8_t m_pad04[0x14];
@@ -2440,7 +2440,7 @@ bool CombatGroup::CombatGroup_GetTargetSuspected(Actor* apTarget)
 
 // @f4 0x1410284c0  game/ai/combat/CombatGroup.cpp:2088
 namespace ns_CombatGroup_GetTargetConfirmed {
-// The looked-up object; the tested bit is at +0xc.  src: reasoned name
+// The looked-up object; the tested bit is at +0xc.  src: PDB 1.10.155 (name)
 struct CombatTarget {
     char pad00[0x0c];   // +0x00
     uint32_t Flags;   // +0x0c
@@ -3491,7 +3491,7 @@ void CombatGroup::NotifyMemberKilled(Actor *apMember, Actor *apAttacker) {
 
 // @f4 0x141029c70  game/ai/combat/CombatGroup.cpp:2474
 namespace ns_CombatGroup_FindTargetNearLocation {
-// CombatGroup_FindTargetNearLocation: 278 bytes.
+// CombatGroup::FindTargetNearLocation: 278 bytes.
 // Real name (PC_PDB_2019): CombatGroup::FindTargetNearLocation
 // Declaration: Actor* CombatGroup::FindTargetNearLocation(BGSWorldLocation const& arWorldLoc, float afRadius, bool abDetectedOnly) const
 // Decorated: ?FindTargetNearLocation@CombatGroup@@QEBAPEAVActor@@AEBVBGSWorldLocation@@M_N@Z
@@ -4905,7 +4905,7 @@ struct Handle {
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(Handle* handle, Actor* target);
 
-// An object holding a handle at +0xbc.  src: reasoned name
+// An object holding a handle at +0xbc.  src: PDB 1.10.155 (name)
 struct CombatGroup {
     char unknown000[0xbc];
     Handle hSearchingMember;
@@ -5153,7 +5153,7 @@ void CombatGroup_FailedToInvestigateSearchDoor()
 namespace ns_CombatGroup_ReserveSearchDoor {
 class CombatGroup;
 class TESObjectREFR;
-// The object returned by the lookup.  src: reasoned name
+// The object returned by the lookup.  src: PDB 1.10.155 (name)
 struct CombatSearchDoor {
     char pad00[0x0a];
     uint8_t bReserved;   // +0x0a
@@ -5493,11 +5493,11 @@ public:
         apSaveGameBuffer->Write(bReserved);
     }
 
-    ObjectRefHandle hDoor;          // 00 src: reasoned name
-    ObjectRefHandle hLinkedDoor;    // 04 src: reasoned name
-    bool ucFailedAttempts;                 // 08 src: reasoned name
-    bool bInvestigated;           // 09 src: reasoned name
-    bool bReserved;                   // 0a src: reasoned name
+    ObjectRefHandle hDoor;          // 00 src: PDB 1.10.155 (name)
+    ObjectRefHandle hLinkedDoor;    // 04 src: PDB 1.10.155 (name)
+    bool ucFailedAttempts;                 // 08 src: PDB 1.10.155 (name)
+    bool bInvestigated;           // 09 src: PDB 1.10.155 (name)
+    bool bReserved;                   // 0a src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (BSPathingStreamWrite)
@@ -11427,7 +11427,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x40.  src: reasoned name
+// An object with a member at +0x40.  src: PDB 1.10.155 (name)
 struct CombatGroup {
     char unknown000[0x40];
     Member ClusterArray;
@@ -11454,7 +11454,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x40.  src: reasoned name
+// An object with a member at +0x40.  src: PDB 1.10.155 (name)
 struct CombatGroup {
     char unknown000[0x40];
     Member ClusterArray;
@@ -11736,7 +11736,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x10.  src: reasoned name
+// An object with a member at +0x10.  src: PDB 1.10.155 (name)
 struct CombatCluster {
     char unknown000[0x10];
     Member MemberArray;
@@ -12647,13 +12647,13 @@ class CombatBehaviorStack
 public:
     void CheckBuffer(uint32_t auiSize);
 
-    // Address of the value stored at auiOffset.  src: reasoned name
+    // Address of the value stored at auiOffset.  src: PDB 1.10.155 (name)
     void* GetData(uint32_t auiOffset) const { return pBuffer + auiOffset; }
     // A value slot on a stack: the stack and the slot's offset.  src: reasoned name
     struct Handle
     {
         Handle(CombatBehaviorStack* apStack, uint32_t auiOffset) : pStack(apStack), uiOffset(auiOffset) {}
-        // Address of the slot (0 without a stack).  src: reasoned name
+        // Address of the slot (0 without a stack).  src: PDB 1.10.155 (name)
         void* GetData() const
         {
             void* pdata = 0;
@@ -16604,10 +16604,11 @@ uint32_t BSTArray_CombatTarget_BSTArrayHeapAllocator_Add(CombatTargetArray* arra
 }   // namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_Add_CombatGroup
 
 // @f4 0x14103a5b0  bscore/BSTArray.inl:584
+// src: PDB 1.10.155 name BSTArray::Add.
 extern void BSTArray_CombatTarget_BSTArrayHeapAllocator_ConstructItems_CombatTarget(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t InsertHeapArrayValueOfSizeD0(uint8_t* fields, const void* value) {
+uint32_t BSTArray_CombatTarget_BSTArrayHeapAllocator_Add(uint8_t* fields, const void* value) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
@@ -16819,8 +16820,8 @@ void* BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_Actor_BSUntypedPoint
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTSetKeyValuePolicy
 
 // @f4 0x14103aa20  bscore/BSTObjectArena.h:554
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary600(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::Begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_BSTTuple3_unsigned_int_BSTObjectArenaScrapAlloc_Begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];

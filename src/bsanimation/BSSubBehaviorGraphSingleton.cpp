@@ -4833,7 +4833,7 @@ struct AutoLock {
     ~AutoLock() { if (lock) UnlockSpin(lock); }
 };
 
-// A reference-counted object.  src: reasoned name
+// A reference-counted object.  src: PDB 1.10.155 (name)
 struct BSSubBehaviorGraphSingletonData {
     char unknown000[0x30];
     volatile long iRefCount;
@@ -5310,15 +5310,15 @@ public:
     uint64_t unk140;
     uint64_t SharedData_StateMachineTemplateMap_pTable;
     uint64_t SharedData_spGlobalTransitionData_pPtr;
-    BShkbHkxDB::QueuedHandles* spSubBehaviorHandles;                         // 158  src: reasoned name
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> LoadedBehaviorFileA;  // 160  src: reasoned name
+    BShkbHkxDB::QueuedHandles* spSubBehaviorHandles;                         // 158  src: PDB 1.10.155 (name)
+    BSTArray<BSFixedString, BSTArrayHeapAllocator> LoadedBehaviorFileA;  // 160  src: PDB 1.10.155 (name)
     uint64_t AnimationPathA_pBuffer;
     uint64_t unk180;
     uint64_t unk188;
     uint64_t GraphNameC_pData;
-    SubgraphIdentifier IdentifierC;                                 // 198  src: reasoned name
+    SubgraphIdentifier IdentifierC;                                 // 198  src: PDB 1.10.155 (name)
     uint32_t unk1A0;
-    bool bFoundSubgraphFilenames;                                          // 1A4  src: reasoned name
+    bool bFoundSubgraphFilenames;                                          // 1A4  src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x141717270

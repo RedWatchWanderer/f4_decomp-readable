@@ -1524,7 +1524,7 @@ int64_t GameScript_mem_Actor_GetCurrentPackage(uint64_t apVM,uint64_t auiStackID
 // @f4 0x141388a80  game/script/bindings/BGSActorBindings.cpp:1114
 namespace ns_GameScript_mem_Actor_GetDialogueTarget {
 // The reference header every resolved form carries at +0x20; the low ten bits of
-// the count decide when the object is released.  src: reasoned name
+// the count decide when the object is released.  src: PDB 1.10.155 (name)
 struct NiRefObject
 {
     virtual void Unknown00();
@@ -1846,7 +1846,7 @@ void *GameScript_mem_Actor_GetKiller(void *apVM, void *auiStackID, void *obj) {
 // @f4 0x141388f10  game/script/bindings/BGSActorBindings.cpp:1258
 namespace ns_GameScript_mem_Actor_GetForcedLandingMarker {
 // The header at +0x20 of a form reference: its second virtual slot deletes
-// the object.  src: reasoned name
+// the object.  src: PDB 1.10.155 (name)
 struct NiRefObject {
     virtual void Unknown00();
     virtual void DeleteThis();
@@ -1865,7 +1865,7 @@ struct FormRef {
     NiRefObject header;  // +0x20
 };
 
-// An object that owns a form handle.  src: reasoned name
+// An object that owns a form handle.  src: PDB 1.10.155 (name)
 struct Actor {
     char pad00[0x100];  // +0x00
     void* spExtraList;       // +0x100
@@ -3143,7 +3143,7 @@ bool PlayIdleWithTarget(BSScript::IVirtualMachine* apVM, unsigned int auiStackID
 
 // @f4 0x14138a250  game/script/bindings/BGSActorBindings.cpp:1953
 namespace ns_GameScript_mem_Actor_PlaySubGraphAnimation {
-// src: reasoned name; reference-counted object returned by event target resolution.
+// src: PDB 1.10.155 (name); reference-counted object returned by event target resolution.
 struct BSAnimationGraphManager {
     virtual ~BSAnimationGraphManager();
     long uiRefCount;
@@ -4354,7 +4354,7 @@ struct Actor {
 };
 
 
-void SetTargetHandler(HandlerOwner* owner, void* target);
+void AIProcess_SetCurrentProcessIdle(HandlerOwner* owner, void* target);
 void Actor_SetUnconscious(Actor* actor, bool value);
 void Actor_ClearPath(Actor* actor);
 void AIProcess_SetIdleTimer(void* handler, float value);
@@ -4367,7 +4367,7 @@ bool GameScript_mem_Actor_SetUnconscious(VirtualMachine* apVM, unsigned int auiS
         if (arg1) {
             reinterpret_cast<void (*)(Actor*)>(apSelf->vtable[256])(apSelf);
             if ((apSelf->flags_130 & 0x1e0000) != 0x60000 && apSelf->pCurrentProcess != 0) {
-                SetTargetHandler(reinterpret_cast<HandlerOwner*>(apSelf->pCurrentProcess), 0);
+                AIProcess_SetCurrentProcessIdle(reinterpret_cast<HandlerOwner*>(apSelf->pCurrentProcess), 0);
             }
             Actor_SetUnconscious(apSelf, true);
             Actor_ClearPath(apSelf);
@@ -4376,7 +4376,7 @@ bool GameScript_mem_Actor_SetUnconscious(VirtualMachine* apVM, unsigned int auiS
             }
         } else {
             if ((apSelf->flags_130 & 0x1e0000) == 0x60000 && apSelf->pCurrentProcess != 0) {
-                SetTargetHandler(reinterpret_cast<HandlerOwner*>(apSelf->pCurrentProcess), 0);
+                AIProcess_SetCurrentProcessIdle(reinterpret_cast<HandlerOwner*>(apSelf->pCurrentProcess), 0);
             }
             Actor_SetUnconscious(apSelf, false);
         }
@@ -7564,11 +7564,11 @@ void SetAlert(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, bool arg1
 
 // @f4 0x1413913f0  game/script/bindings/BGSActorBindings.cpp:3373
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetAttackActorOnSight_Actor_SetAttackActorOnSight {
-void SetDwordBitAt43CMask8000(unsigned*, bool);
+void Actor_SetAttackOnSight(unsigned*, bool);
 
 void GameScript_BindActorToScript_mem_Actor_SetAttackActorOnSight_Actor_SetAttackActorOnSight(void*, void*, unsigned* apSelf, bool arg1)
 {
-    SetDwordBitAt43CMask8000(apSelf, arg1);
+    Actor_SetAttackOnSight(apSelf, arg1);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_SetAttackActorOnSight_Actor_SetAttackActorOnSight
 

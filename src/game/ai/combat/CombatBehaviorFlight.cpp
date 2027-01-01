@@ -189,7 +189,7 @@ struct CombatBehaviorAccessors
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool flag);
 void CombatBehaviorThread_Ascend(CombatContext* context);
 
-// A combat state machine; state 6 ends it, 1..4 are running.  src: reasoned name
+// A combat state machine; state 6 ends it, 1..4 are running.  src: PDB 1.10.155 (name)
 class CombatPath {
 public:
     virtual void Unknown00();
@@ -206,7 +206,7 @@ public:
     bool IsRunning() const { return eState >= 1 && eState <= 4; }
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatBehaviorDiveBomb {
     CombatPath* spPath;
 
@@ -3195,6 +3195,7 @@ CombatBehaviorStackObjectPtr CombatBehaviorStack::PushFloatEntry(const float& ar
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorLandNearby_float
 
 // @f4 0x1411558c0  game/ai/combat/CombatBehaviorStack.inl:74
+// src: PDB 1.10.155 name CombatBehaviorStack::Allocate.
 // An offset into a RangeStream.
 struct RangeStreamRef {
     struct RangeStream* stream;
@@ -3213,15 +3214,15 @@ struct RangeStreamEntry {
 // A growable byte stream that hands out offsets into its storage.
 struct RangeStream {
     void CombatBehaviorStack_CheckBuffer(uint32_t newSize);
-    RangeStreamRef AppendEntry();
+    RangeStreamRef Allocate();
 
     char* data;
     uint32_t uiBufferSize;
     uint32_t size;
 };
 
-// src: reasoned name (appends a 16-byte range entry to the stream and returns a reference to it)
-RangeStreamRef RangeStream::AppendEntry()
+// description (ours): (appends a 16-byte range entry to the stream and returns a reference to it)
+RangeStreamRef RangeStream::Allocate()
 {
     uint32_t newSize = size + sizeof(RangeStreamEntry);
     CombatBehaviorStack_CheckBuffer(newSize);
@@ -3410,7 +3411,7 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorRepea
 
 // @f4 0x141155a60  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorTakeoff {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -8108,6 +8109,7 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelec
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_WeightedRandomChildSelector
 
 // @f4 0x1411593a0  game/ai/combat/CombatBehaviorTreeNode.inl:48
+// src: PDB 1.10.155 name CombatBehaviorTreeNodeObjectBase::Abort.
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8126,7 +8128,7 @@ void CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);  // makes the cu
 
 // src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorDiveBomb>'s vtable) and a reasoned name: the node is done, so the running behavior
 // thread goes back to its parent node.
-void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorDiveBomb>* node)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorDiveBomb_Abort(CombatBehaviorTreeNodeObjectBase<CombatBehaviorDiveBomb>* node)
 {
     CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
@@ -9914,8 +9916,8 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorTakeoff>::CombatBehaviorTree
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorTakeoff_Exit
 
 // @f4 0x14115a250  bscore/BSTArray.inl:481
-// src: REASONED returns the address of the indexed entry in the referenced array.
-const uint32_t* GetDwordArrayEntryAt8StrideC(const uint32_t* const* fields, uint32_t index) {
+// src: PDB 1.10.155 name BSTArray::GetAt; description (ours): returns the address of the indexed entry in the referenced array.
+const uint32_t* BSTArray_NiPoint3_BSScrapArrayAllocator_GetAt(const uint32_t* const* fields, uint32_t index) {
     return fields[1] + static_cast<size_t>(index) * 3;
 }
 

@@ -1720,6 +1720,7 @@ extern "C" int TESAudio_LoadGame(void* reader)
 }
 
 // @f4 0x140c8eae0  game/audio/TESAudio.cpp:1668
+// src: PDB 1.10.155 name TESAudio::Revert.
 struct EntryC8EAE0 {
     uint64_t m00;
     void* ptr;
@@ -1759,7 +1760,7 @@ extern "C" {
     extern uint32_t hCurrentSpaceRef;
 }
 
-void Match() {
+void TESAudio_Revert() {
     EntryC8EAE0* arr = CurrentRegionSounds_pTable;
     if (arr) {
         uint32_t n = CurrentRegionSounds_uiSize;
@@ -2159,7 +2160,7 @@ struct BSMusicEvent {
 };
 
 
-void EraseOrderedInlineRangeOfItemSize8(uint8_t* data, uint32_t index, uint32_t count);
+void BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_Remove(uint8_t* data, uint32_t index, uint32_t count);
 void BSMusicEvent_ProcessEvent(BSMusicEvent* holder);
 
 void ScriptedMusicState::Remove(void* apToRemove)
@@ -2179,7 +2180,7 @@ void ScriptedMusicState::Remove(void* apToRemove)
     }
 
     if (found != UINT32_MAX)
-        EraseOrderedInlineRangeOfItemSize8(reinterpret_cast<uint8_t*>(array), found, 1);
+        BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_Remove(reinterpret_cast<uint8_t*>(array), found, 1);
 
     RefCounted* ref = 0;
     if (apToRemove != 0)
@@ -4123,7 +4124,7 @@ fail:
 
 // @f4 0x140c91920  game/audio/TESAudio.cpp:2026
 // The tested object: a flags byte and a form-type word.
-// src: reasoned name
+// src: PDB 1.10.155 name TESAudio::VoiceCategoryMgmt::TopicIsNotInteresting.
 struct TypedObject {
     uint8_t pad00[0x30];
     uint8_t m_Data_cFlags;  // 0x30
@@ -4133,8 +4134,7 @@ struct TypedObject {
 
 // Tells whether the object is usable: it has no flags, no type word and one of
 // the accepted form types.
-// src: reasoned name
-bool TypedObject_IsUsable(TypedObject* self)
+bool TESAudio_VoiceCategoryMgmt_TopicIsNotInteresting(TypedObject* self)
 {
     bool interesting;
     if (self == NULL) {
@@ -8608,7 +8608,7 @@ bool SnapshotHeap::BSTBinaryHeap_RemoveAtImpl_TESAudio(const TESAudio::SnapshotM
 
 // @f4 0x140c95420  bscore/bstarrayalg.h:409
 namespace ns_RemoveFirstEqual_BGSMusicType {
-void EraseOrderedInlineRangeOfItemSize8(uint8_t* arr, uint32_t idx, uint32_t count);
+void BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_Remove(uint8_t* arr, uint32_t idx, uint32_t count);
 
 struct BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_16 {
     uint32_t flags;
@@ -8629,7 +8629,7 @@ bool target(BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_16* arArray, co
         }
     }
     if (found != -1) {
-        EraseOrderedInlineRangeOfItemSize8((uint8_t*)arArray, (uint32_t)found, 1);
+        BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_Remove((uint8_t*)arArray, (uint32_t)found, 1);
     }
     return found != -1;
 }
@@ -8637,7 +8637,7 @@ bool target(BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_16* arArray, co
 
 // @f4 0x140c95490  bscore/bstarrayalg.h:417
 namespace ns_RemoveFirstEqual_BGSMusicType_BSTSmallArrayHeapAllocator_16_BGSMusicType {
-void EraseOrderedInlineRangeOfItemSize8(uint8_t* arr, uint32_t idx, uint32_t count);
+void BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_Remove(uint8_t* arr, uint32_t idx, uint32_t count);
 
 struct BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_16 {
     uint32_t flags;
@@ -8658,7 +8658,7 @@ bool RemoveFirstEqual_BGSMusicType_BSTSmallArrayHeapAllocator_16_BGSMusicType(BS
         }
     }
     if (found != -1) {
-        EraseOrderedInlineRangeOfItemSize8((uint8_t*)arArray, (uint32_t)found, 1);
+        BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_Remove((uint8_t*)arArray, (uint32_t)found, 1);
     }
     return found != -1;
 }
@@ -14930,8 +14930,8 @@ uint32_t BSTBinaryHeap_MoveDown_TESAudio(Heap* heap, uint32_t aiIndex) {
 template void BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140c9c7c0  bscore/BSTArray.inl:1478
-// src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): chooses inline or heap data using the storage flag, then moves the requested elements.
+void BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x8);

@@ -3314,8 +3314,8 @@ template bool CompareArrays(const Links&, const Links&);
 }   // namespace ns_CompareArrays_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator
 
 // @f4 0x1400cbfa0  bscore/bstarrayalg.inl:495
-// src: reasoned name
-bool AreUInt32ArraysEqual(const BSTArrayHeapAllocator* left,
+// src: PDB 1.10.155 name CompareArrays.
+bool CompareArrays_BSPointerHandle_TESObjectREFR_ArrayEqualFunctor_BSPointerHandle_TESObjectREFR(const BSTArrayHeapAllocator* left,
                           const BSTArrayHeapAllocator* right,
     const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
@@ -3335,8 +3335,8 @@ bool AreUInt32ArraysEqual(const BSTArrayHeapAllocator* left,
 }
 
 // @f4 0x1400cc000  bscore/bstarrayalg.inl:511
-// src: reasoned name
-bool EqualUInt32Arrays(const BSTArrayHeapAllocator* left, const BSTArrayHeapAllocator* right)
+// src: PDB 1.10.155 name CompareArrays.
+bool CompareArrays_BSPointerHandle_TESObjectREFR_BSTArrayHeapAllocator(const BSTArrayHeapAllocator* left, const BSTArrayHeapAllocator* right)
 {
     const uint32_t count = reinterpret_cast<const BSTArrayBase*>(left + 1)->size;
     bool equal = false;

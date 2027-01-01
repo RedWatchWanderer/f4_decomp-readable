@@ -229,14 +229,14 @@ public:
     // src: PC_PDB_2019 0x141fe1f70
     void getAllPolygonIds(hkArray<VPolygonId>& polygonIdsOut);
 
-    hkcdPlanarGeometryPlanesCollection* m_planes;  // src: reasoned name
+    hkcdPlanarGeometryPlanesCollection* m_planes;  // src: PDB 1.10.155 (name)
     uint64_t m_vertices_m_data;
     uint64_t unk28;
     uint64_t m_lines_m_data;
     uint64_t unk38;
     uint64_t m_edges_m_data;
     uint64_t unk48;
-    VPolygonCollection m_polys;  // src: reasoned name
+    VPolygonCollection m_polys;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x141fe1f70

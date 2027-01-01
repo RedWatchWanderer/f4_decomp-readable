@@ -1059,7 +1059,7 @@ struct BSShader
     virtual void RestoreGeometry(BSRenderPass* object);   // +0x40
 };
 
-// One linked node reached through +0x10.  src: reasoned name
+// One linked node reached through +0x10.  src: PDB 1.10.155 (name)
 struct BSShaderProperty
 {
     uint8_t pad000[0x58];
@@ -1076,7 +1076,7 @@ struct Context
     uint32_t field160;  // +0x160
 };
 
-// The object reset here.  src: reasoned name
+// The object reset here.  src: PDB 1.10.155 (name)
 struct BSRenderPass
 {
     uint8_t  pad000[8];

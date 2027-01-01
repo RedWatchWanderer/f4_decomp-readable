@@ -774,7 +774,7 @@ struct PlayerControls {
 };
 
 // Marks every queued entry that is pending as touched.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void PlayerControls::SetupHeldStatesForForceRelease()
 {
     if (bNotifyingHandlers == 0)
@@ -855,13 +855,13 @@ void PlayerControls::SetCameraAutoRotation(float aDirectionX, float aDirectionY)
 
 // @f4 0x140f43bf0  game/ai/movement/PlayerControls.cpp:2820
 namespace ns_PlayerControls_ResetRightAttackHeldSeconds {
-// The part's setting at +0x60.  src: reasoned name
+// The part's setting at +0x60.  src: PDB 1.10.155 (name)
 struct AttackBlockHandler {
     char unknown000[0x60];
     uint32_t fRightAttackHeldSeconds;
 };
 
-// An object with an optional part at +0x220.  src: reasoned name
+// An object with an optional part at +0x220.  src: PDB 1.10.155 (name)
 struct PlayerControls {
     char unknown000[0x220];
     AttackBlockHandler* pAttackHandler;
@@ -884,13 +884,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x60.  src: reasoned name
+// The part's value at +0x60.  src: PDB 1.10.155 (name)
 struct AttackBlockHandler {
     char unknown000[0x60];
     float fRightAttackHeldSeconds;
 };
 
-// An object with an optional part at +0x220.  src: reasoned name
+// An object with an optional part at +0x220.  src: PDB 1.10.155 (name)
 struct PlayerControls {
     char unknown000[0x220];
     AttackBlockHandler* pAttackHandler;
@@ -912,13 +912,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x64.  src: reasoned name
+// The part's value at +0x64.  src: PDB 1.10.155 (name)
 struct AttackBlockHandler {
     char unknown000[0x64];
     float fRightAttackLastHeldSeconds;
 };
 
-// An object with an optional part at +0x220.  src: reasoned name
+// An object with an optional part at +0x220.  src: PDB 1.10.155 (name)
 struct PlayerControls {
     char unknown000[0x220];
     AttackBlockHandler* pAttackHandler;
@@ -934,8 +934,8 @@ float PlayerControls::PlayerControls_GetRightAttackLastHeldSeconds() const
 }   // namespace ns_PlayerControls_GetRightAttackLastHeldSeconds
 
 // @f4 0x140f43c70  game/ai/movement/PlayerControls.cpp:2839
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt220Offset73(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name PlayerControls::GetRightAttackHeld; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool PlayerControls_GetRightAttackHeld(const uint8_t* const* fields) {
     const uint8_t* values = fields[68];
     if (values && values[115]) {
         return true;
@@ -944,8 +944,8 @@ bool HasOptionalByteAt220Offset73(const uint8_t* const* fields) {
 }
 
 // @f4 0x140f43c90  game/ai/movement/PlayerControls.cpp:2845
-// src: REASONED checks for a nonzero member only if the outer pointer is present.
-bool HasOptionalByteAt220Offset72(const uint8_t* const* fields) {
+// src: PDB 1.10.155 name PlayerControls::GetLeftAttackHeld; description (ours): checks for a nonzero member only if the outer pointer is present.
+bool PlayerControls_GetLeftAttackHeld(const uint8_t* const* fields) {
     const uint8_t* values = fields[68];
     if (values && values[114]) {
         return true;
@@ -977,7 +977,7 @@ public:
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 
-// Holds the handles of one collection.  src: reasoned name
+// Holds the handles of one collection.  src: PDB 1.10.155 (name)
 class PlayerControls {
 public:
     uint8_t unk0000[0x1C0];   // 0x000, fields this function does not touch

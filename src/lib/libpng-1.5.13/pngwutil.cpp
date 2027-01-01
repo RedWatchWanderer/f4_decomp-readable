@@ -354,7 +354,7 @@ void png_write_complete_chunk(png_struct_def* png_ptr, unsigned int chunk_name,
                    const unsigned char* data, size_t size);
 
 // Writes the sBIT chunk describing the significant bits of each sample.
-// src: reasoned name, writes the PNG sBIT chunk (warning string "Invalid sBIT depth specified")
+// src: PDB 1.10.155 (name), writes the PNG sBIT chunk (warning string "Invalid sBIT depth specified")
 void png_write_sBIT(png_struct_def* png_ptr, const png_color_8* sbit, int color_type)
 {
     unsigned char buf[4];

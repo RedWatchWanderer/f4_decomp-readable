@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 // @f4 0x141df0f60  Havok/behavior/custom/classes/reflections/BSCyclicBlendTransitionGeneratorReflection.cpp:216
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -16,7 +16,7 @@ void finishLoadedObjectBSCyclicBlendTransitionGenerator(void* apThis)
 
 // @f4 0x141df0f80  Havok/behavior/custom/classes/reflections/BSCyclicBlendTransitionGeneratorReflection.cpp:222
 namespace ns_cleanupLoadedObjectBSCyclicBlendTransitionGenerator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSCyclicBlendTransitionGenerator;
 

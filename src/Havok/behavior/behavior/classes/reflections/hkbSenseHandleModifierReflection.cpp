@@ -28,7 +28,7 @@ void target(hkbClipTrigger* p) {
 
 // @f4 0x141de6ea0  Havok/behavior/behavior/classes/reflections/hkbSenseHandleModifierReflection.cpp:457
 namespace ns_finishLoadedObjecthkbSenseHandleModifier {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbSenseHandleModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -41,7 +41,7 @@ void finishLoadedObjecthkbSenseHandleModifier(void* p)
 
 // @f4 0x141de6ec0  Havok/behavior/behavior/classes/reflections/hkbSenseHandleModifierReflection.cpp:463
 namespace ns_cleanupLoadedObjecthkbSenseHandleModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbSenseHandleModifier;
 
@@ -109,9 +109,10 @@ void* getVtablehkbSenseHandleModifier()
 }   // namespace ns_getVtablehkbSenseHandleModifier
 
 // @f4 0x141de6f00
+// src: PDB 1.10.155 name hkbSenseHandleModifier::Range::~Range.
 // src: PC_PDB_2019 0x141de6f00
 
-void target(hkbClipTrigger* self) {
+void hkbSenseHandleModifier_Range_dtor(hkbClipTrigger* self) {
     if (self->m_pntr) {
         self->m_pntr->removeReference();
     }

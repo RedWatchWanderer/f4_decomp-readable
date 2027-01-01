@@ -759,7 +759,7 @@ namespace ns_BSEffectShaderProperty_LoadTextures {
 struct Part;
 void BSEffectShaderMaterial_LoadTextures(Part* part);
 
-// An object with an optional part at +0x58.  src: reasoned name
+// An object with an optional part at +0x58.  src: PDB 1.10.155 (name)
 struct BSEffectShaderProperty {
     char unknown000[0x58];
     Part* pMaterial;
@@ -1697,8 +1697,8 @@ unsigned int BSParticleShaderEmitter::QType() {
 }
 
 // @f4 0x1427cc170  gamebryo/corelibs/nimain/NiStream.h:154
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskWordAt3D6By1(const NiStream* fields) {
+// src: PDB 1.10.155 name NiStream::ShouldLoadTextures; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t NiStream_ShouldLoadTextures(const NiStream* fields) {
     return static_cast<uint32_t>(fields->StreamFlags) & 0x1;
 }
 

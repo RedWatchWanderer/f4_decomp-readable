@@ -156,7 +156,7 @@ struct PathFollowerStateFollowPathToParameter {
 extern void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(PathIdleData* old);
 extern char BSPathingSolution_ComputeLocationFromParameter(void* a, float f, unsigned char* out);
 
-// src: reasoned name (config constructor with refcounted source assign)
+// src: PDB 1.10.155 (name) (config constructor with refcounted source assign)
 void PathFollowerStateFollowPathToParameter::Init(const PathFollowerStateUpdateData& arDataC, PathIdleData** aspAnimationAtEndParameterC, float afNextNodeSpeed, bool abNormalizedSpeed, float afNextNodeParameter, void* arCheckEndReachedFunctorC, bool abPassedParameterIsGoalC)
 {
     PathIdleData* n = *aspAnimationAtEndParameterC;

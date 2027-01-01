@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141a99110  Havok/common/geometryutilities/classes/reflections/hkIndexedTransformSetReflection.cpp:77
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkIndexedTransformSet_ctor(void* apThis);
 
@@ -18,7 +18,7 @@ void finishLoadedObjecthkIndexedTransformSet(void* apThis)
 
 // @f4 0x141a99130  Havok/common/geometryutilities/classes/reflections/hkIndexedTransformSetReflection.cpp:83
 namespace ns_cleanupLoadedObjecthkIndexedTransformSet {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkIndexedTransformSet;
 

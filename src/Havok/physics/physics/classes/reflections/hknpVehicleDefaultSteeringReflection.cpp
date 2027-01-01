@@ -10,7 +10,7 @@
 
 // @f4 0x141e08900  Havok/physics/physics/classes/reflections/hknpVehicleDefaultSteeringReflection.cpp:72
 namespace ns_finishLoadedObjecthknpVehicleDefaultSteering {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hknpVehicleDefaultSteering_vftable;
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthknpVehicleDefaultSteering(void* p)
 
 // @f4 0x141e08920  Havok/physics/physics/classes/reflections/hknpVehicleDefaultSteeringReflection.cpp:78
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultSteering {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpVehicleDefaultSteering;
 

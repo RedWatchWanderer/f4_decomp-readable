@@ -796,7 +796,7 @@ extern "C" uint8_t* pSaveLoadManager;
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" Main* appMain;
 
-// The object being shut down: a completion byte at 0x261.  src: reasoned name
+// The object being shut down: a completion byte at 0x261.  src: PDB 1.10.155 (name)
 struct PauseMenu {
     char pad00[0x261];
     uint8_t HideScreen3D;  // 0x261
@@ -2075,7 +2075,7 @@ struct TBO_InstanceData {
     virtual void Release(int arg);
 };
 
-// The 16-byte smart pointer built on the stack.  src: reasoned name
+// The 16-byte smart pointer built on the stack.  src: PDB 1.10.155 (name)
 struct BGSObjectInstance {
     void* pObject;         // +0x00
     TBO_InstanceData* spInstanceData;   // +0x08

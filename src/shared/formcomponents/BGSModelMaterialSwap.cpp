@@ -891,10 +891,11 @@ uint64_t NiRTTI::GetBaseRTTI() const
 }
 
 // @f4 0x140054080  bsshader/BSShaderProperty.h:660
+// src: PDB 1.10.155 name BSShaderProperty::GetFlag.
 struct RuntimeBitMaskOwner;
 
-// src: reasoned name; tests the selected bit of the runtime mask.
-bool HasSelectedRuntimeMaskBit(const RuntimeBitMaskOwner* object, uint32_t index)
+// description (ours): tests the selected bit of the runtime mask.
+bool BSShaderProperty_GetFlag(const RuntimeBitMaskOwner* object, uint32_t index)
 {
     const uint64_t* mask = reinterpret_cast<const uint64_t*>(
         reinterpret_cast<const uint8_t*>(object) + 0x30);

@@ -379,20 +379,20 @@ uint32_t NiBSplineColorInterpolator::GetDegree(uint16_t usChannel) const
 }   // namespace ns_NiBSplineColorInterpolator_GetDegree
 
 // @f4 0x141c368b0  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:78
-// The check slot at 0x1e8.  src: reasoned name
+// src: PDB 1.10.155 name NiBSplineColorInterpolator::GetChannelPosed.
+// The check slot at 0x1e8.
 struct CheckVTable {
     void* unknown[0x3d];
     int32_t (*GetControlPointCount)(void* self, uint32_t value);  // 0x1e8
 };
 
-// The object carrying the check table.  src: reasoned name
+// The object carrying the check table.
 struct CheckObject {
     CheckVTable* vtable;  // 0x00
 };
 
 // Tells whether the object reports no match for the zero id.
-// src: reasoned name
-bool CheckObject_IsEmpty(CheckObject* self, uint16_t id)
+bool NiBSplineColorInterpolator_GetChannelPosed(CheckObject* self, uint16_t id)
 {
     for (uint16_t zero = 0; zero == id; ++zero)
         return self->vtable->GetControlPointCount(self, 0) == 0;

@@ -5819,8 +5819,8 @@ void NiQuatTransform_SetTranslate(Value* destination, const Value* kTranslate)
 }   // namespace ns_NiQuatTransform_SetTranslate
 
 // @f4 0x141c11ca0  gamebryo/corelibs/nianimation/NiQuatTransform.inl:145
-// src: reasoned - initializes the float to its lowest finite value unless preservation is requested.
-void InitializeLowestFloat(NiQuatTransform* value, bool bValid)
+// src: PDB 1.10.155 name NiQuatTransform::SetTranslateValid; description (ours): initializes the float to its lowest finite value unless preservation is requested.
+void NiQuatTransform_SetTranslateValid(NiQuatTransform* value, bool bValid)
 {
     if (!bValid)
         value->m_kTranslate.x = -FLT_MAX;

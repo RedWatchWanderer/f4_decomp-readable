@@ -141,7 +141,7 @@ static __forceinline int32_t FindIndex(NavMeshArray* self, int32_t id)
     return -1;
 }
 
-// src: reasoned name — rebinds the object with the given id under the write lock.
+// src: PDB 1.10.155 (name) — rebinds the object with the given id under the write lock.
 void NavMeshArray::RemoveNavMeshByID(unsigned int auiNavMeshID)
 {
     int32_t index = FindIndex(this, auiNavMeshID);

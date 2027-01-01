@@ -48,7 +48,7 @@ struct NiStream {
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 2-byte field at +0x50.  src: reasoned name
+// A record with a 2-byte field at +0x50.  src: PDB 1.10.155 (name)
 struct NiLightColorController {
     char unknown000[0x50];
     uint16_t m_uFlags;
@@ -93,7 +93,7 @@ struct NiStream {
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 2-byte field at +0x50.  src: reasoned name
+// A record with a 2-byte field at +0x50.  src: PDB 1.10.155 (name)
 struct NiLightColorController {
     char unknown000[0x50];
     uint16_t m_uFlags;
@@ -632,8 +632,8 @@ void Flags::NiLightColorController_SetAmbient(bool bIsAmbient)
 }
 
 // @f4 0x141c3c8e0  gamebryo/corelibs/nimain/niflags.h:43
-// src: REASONED sets or clears the bits selected by the caller.
-void UpdateWordBitsAt0(uint16_t* fields, bool abTF, uint16_t aMask) {
+// src: PDB 1.10.155 name NiTFlags::SetBit; description (ours): sets or clears the bits selected by the caller.
+void NiTFlags_unsigned_short_NiLightColorController_SetBit(uint16_t* fields, bool abTF, uint16_t aMask) {
     if (abTF) {
         fields[0] |= aMask;
     } else {

@@ -87,9 +87,10 @@ void NiStepRotKey_RegisterSupportedFunctions(int eContent, int eType)
 }   // namespace ns_NiStepRotKey_RegisterSupportedFunctions
 
 // @f4 0x141c51ca0  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:135
+// src: PDB 1.10.155 name NiStepRotKey::SaveToStream.
 struct Element20 { uint32_t v[5]; };
 void NiRotKey_SaveBinary(void* self, Element20* e);
-void ProcessElements(void* stream, Element20* pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiRotKey_SaveBinary(stream, pkKeys + i); }
+void NiStepRotKey_SaveToStream(void* stream, Element20* pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiRotKey_SaveBinary(stream, pkKeys + i); }
 
 // @f4 0x141c51d00  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:43
 // Same code as 0x1420863b0 (matched). Original name unknown.

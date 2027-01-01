@@ -2547,7 +2547,7 @@ uint32_t FavoritesMenu_lambda_1cbf6be0_operator_call(char* self, void* pForm)
 
 // @f4 0x141272430  game/interface/menus/FavoritesMenu.cpp:541
 namespace ns_FavoritesMenu_lambda_23b11a20_operator_call {
-// A growable byte buffer whose element cursor is a byte offset.  src: reasoned name
+// A growable byte buffer whose element cursor is a byte offset.  src: PDB 1.10.155 (name)
 struct BGSSaveGameBuffer {
     char pad00[0x08];
     char* Buffer;         // +0x08

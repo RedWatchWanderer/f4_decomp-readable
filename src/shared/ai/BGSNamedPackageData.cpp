@@ -767,7 +767,7 @@ inline BSTScatterTableEntry_BSFixedString_IBSTCreator_IPackageData__ptr* Factory
     return result;
 }
 
-// src: reasoned name (loads an owner's objects; the real name is not known yet).
+// src: PDB 1.10.155 (name) (loads an owner's objects).
 // Reads the object count, then for each a type byte and a factory name: makes the object with that factory, loads
 // it, and either replaces the owner's object of the same type (deleting the old one) or adds it.
 void BGSPackageDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)

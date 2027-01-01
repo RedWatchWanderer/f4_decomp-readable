@@ -2631,11 +2631,12 @@ void BSTArray_DestructItems_bhkUtilFunctions(BSTArray_bhkUtilFunctions_SystemInd
 }   // namespace ns_BSTArray_DestructItems_bhkUtilFunctions
 
 // @f4 0x14030e7b0  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: TESAmmo factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetTESAmmoFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_TESAmmo_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x2c);
 }

@@ -403,7 +403,7 @@ void __fastcall BSResource_Streamer_ConsumeToSchedule_BSShaderData(void* streame
 BSResource::StreamRequest* __fastcall BSResource_Streamer_TableFind_BSShaderData(void* streamer, const BSResource::Entry* entry);
 void* __fastcall BSFixedString_operator_assign(void* dst, const void* src);
 BSResource::StreamRequest* __fastcall BSTIntrusiveRBTree_Iterate_BSShaderData(BSResource::StreamRequest* node);
-void __fastcall BSTIntrusiveRBTree_Remove_BSShaderData(BSResource::StreamRequest* node);
+void __fastcall BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(BSResource::StreamRequest* node);
 void __fastcall BSResource_Streamer_ReleaseRequestList_BSShaderData(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 }
 
@@ -444,7 +444,7 @@ Entry* Streamer::PopMatchingEntry(const Entry* apEntry, CArgs& arArgsResult) {
             if (preq == pLowest) {
                 pLowest = BSTIntrusiveRBTree_Iterate_BSShaderData(preq);
             }
-            BSTIntrusiveRBTree_Remove_BSShaderData(preq);
+            BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(preq);
             StreamRequest** ppSlot = preq->ppTableSlot;
             *ppSlot = pTombstone;
             StreamRequest* pOld = pdead;
@@ -1243,6 +1243,7 @@ class TESActorBase;
 template void BSTArray<BSTTuple<TESActorBase*,unsigned short>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x14010c950  bscore/bstintrusiverbtree.h:204
+// src: PDB 1.10.155 name BSTIntrusiveRBTree::Remove.
 struct TaggedRBNode {
     uint64_t KeyHigh;
     uint64_t KeyLow;
@@ -1285,8 +1286,8 @@ struct TaggedRBNode {
 extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSShaderData_BSMaterialDB_8192_LeftRight(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
 extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSShaderData_BSMaterialDB_8192_RightLeft(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
 
-// src: reasoned name (intrusive red-black tree node unlink with bit-0 color tag)
-void UnlinkTaggedRBNode(TaggedRBNode* node) {
+// description (ours): (intrusive red-black tree node unlink with bit-0 color tag)
+void BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(TaggedRBNode* node) {
     bool isBlack = node->IsBlack();
     TaggedRBNode** rootPtr = node->ppRoot;
     TaggedRBNode* x;
@@ -1633,7 +1634,7 @@ struct AutoLightLock {
 extern "C" {
 BSResource::StreamRequest* __fastcall BSResource_Streamer_TableFind_BSShaderData(void* streamer, const BSResource::Entry* entry);
 BSResource::StreamRequest* __fastcall BSTIntrusiveRBTree_Iterate_BSShaderData(BSResource::StreamRequest* node);
-void __fastcall BSTIntrusiveRBTree_Remove_BSShaderData(BSResource::StreamRequest* node);
+void __fastcall BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(BSResource::StreamRequest* node);
 void __fastcall BSResource_Streamer_ScheduleRequest_BSShaderData(void* streamer, BSResource::StreamRequest* req);
 BSResource::StreamRequest* __fastcall BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData(void* queue);
 void __fastcall BSResource_Streamer_TableInsert_BSShaderData(void* streamer, BSResource::StreamRequest* req);
@@ -1672,7 +1673,7 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
                 if (pReq == pLowest) {
                     pLowest = BSTIntrusiveRBTree_Iterate_BSShaderData(pReq);
                 }
-                BSTIntrusiveRBTree_Remove_BSShaderData(pReq);
+                BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(pReq);
                 pReq->KeyHigh = (static_cast<uint64_t>(aNew) << 32) | static_cast<uint32_t>(pReq->KeyHigh);
                 BSResource_Streamer_ScheduleRequest_BSShaderData(this, pReq);
             }
@@ -1767,7 +1768,7 @@ BSResource::StreamRequest* __fastcall BSResource_Streamer_TableFind_NiTexture(vo
 BSResource::StreamRequest* __fastcall BSTIntrusiveRBTree_Iterate_NiTexture(BSResource::StreamRequest* node);
 void __fastcall BSTIntrusiveRBTree_Remove_NiTexture(BSResource::StreamRequest* node);
 void __fastcall BSResource_Streamer_ScheduleRequest_NiTexture(void* streamer, BSResource::StreamRequest* req);
-BSResource::StreamRequest* __fastcall BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(void* queue);
+BSResource::StreamRequest* __fastcall BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_2(void* queue);
 void __fastcall BSResource_Streamer_TableInsert_NiTexture(void* streamer, BSResource::StreamRequest* req);
 void __fastcall BSResource_Streamer_ReleaseRequestList_NiTexture(void* streamer, BSResource::StreamRequest*& deadHead);
 }
@@ -1809,7 +1810,7 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
                 BSResource_Streamer_ScheduleRequest_NiTexture(this, pReq);
             }
         } else {
-            for (StreamRequest* pQReq = BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(kQueue); pQReq != 0; pQReq = BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(kQueue)) {
+            for (StreamRequest* pQReq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_2(kQueue); pQReq != 0; pQReq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_2(kQueue)) {
                 _mm_mfence();
                 if (IsPending(pQReq->pEntry)) {
                     if (pQReq->pEntry == apEntry) {
@@ -2329,7 +2330,7 @@ struct Object
 };
 
 unsigned __int64 BSTIntrusiveRBTree_Iterate_BSShaderData(unsigned __int64);
-void BSTIntrusiveRBTree_Remove_BSShaderData(unsigned __int64);
+void BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(unsigned __int64);
 
 void BSResource_Streamer_UnscheduleRequest_BSShaderData(Object* apThis, unsigned __int64 apReq)
 {
@@ -2338,7 +2339,7 @@ void BSResource_Streamer_UnscheduleRequest_BSShaderData(Object* apThis, unsigned
 	unsigned __int64 bSShaderData = BSTIntrusiveRBTree_Iterate_BSShaderData(apReq);
 	apThis->pLowest = bSShaderData;
 	}
-	BSTIntrusiveRBTree_Remove_BSShaderData(apReq);
+	BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(apReq);
 }
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_BSShaderData
 

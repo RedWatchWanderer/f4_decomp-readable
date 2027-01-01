@@ -1032,11 +1032,12 @@ void SpellItem_SetDelivery(SpellItem* self, uint32_t aeDelivery)
 }   // namespace ns_SpellItem_SetDelivery
 
 // @f4 0x14007d7b0  shared/magic/SpellItem.cpp:304
+// src: PDB 1.10.155 name SpellItem::GetAssociatedSkill.
 extern uint8_t *MagicItem_GetCostliestEffect(const void *spell, uint32_t effectKind,
                               uint32_t flags);
 
 // src: RTTI SpellItem; reasoned selection of an associated effect object.
-void *GetSpellEffectAssociation(const void *spell) {
+void *SpellItem_GetAssociatedSkill(const void *spell) {
   uint32_t kind = *reinterpret_cast<const uint32_t *>(
       static_cast<const uint8_t *>(spell) + 0x110);
   void *association = 0;

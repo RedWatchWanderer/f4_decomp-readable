@@ -276,13 +276,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x30.  src: reasoned name
+// The part's value at +0x30.  src: PDB 1.10.155 (name)
 struct TESGlobal {
     char unknown000[0x30];
     float fValue;
 };
 
-// An object with an optional part at +0x20.  src: reasoned name
+// An object with an optional part at +0x20.  src: PDB 1.10.155 (name)
 struct Calendar {
     char unknown000[0x20];
     TESGlobal* pGameHour;
@@ -331,13 +331,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x30.  src: reasoned name
+// The part's value at +0x30.  src: PDB 1.10.155 (name)
 struct TESGlobal {
     char unknown000[0x30];
     float fValue;
 };
 
-// An object with an optional part at +0x28.  src: reasoned name
+// An object with an optional part at +0x28.  src: PDB 1.10.155 (name)
 struct Calendar {
     char unknown000[0x28];
     TESGlobal* pGameDaysPassed;

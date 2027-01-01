@@ -2845,7 +2845,7 @@ namespace ns_BSFaceGenUtils_lambda_2cbd58e2_operator_call {
 // The demand lookup the lambda runs first.  src: traced callee
 extern "C" void BSFaceGenUtils_lambda_8fbaf7f8_operator_call(void* p);
 
-// A reference-counted object whose second virtual slot releases it.  src: reasoned name
+// A reference-counted object whose second virtual slot releases it.  src: PDB 1.10.155 (name)
 class NiRefObject {
 public:
     virtual void v0();

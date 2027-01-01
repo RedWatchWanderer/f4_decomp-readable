@@ -452,7 +452,7 @@ class ActorValueInfo;
 class TESBoundObject;
 class TESObjectREFR;
 
-void* ResolveExtraOrBaseReferenceData(const void*);
+void* TESObjectREFR_GetOriginalObjectReference(const void*);
 
 class IKeywordFormBase {
 public:
@@ -512,7 +512,7 @@ public:
     {
         const TESObjectREFR* actor = cFormType == kActor ? this : nullptr;
         if (actor) {
-            return static_cast<TESBoundObject*>(ResolveExtraOrBaseReferenceData(this));
+            return static_cast<TESBoundObject*>(TESObjectREFR_GetOriginalObjectReference(this));
         }
         return data_pObjectReference;
     }
@@ -676,10 +676,11 @@ float Workshop_GetWorkshopResourceDamage(TESObjectREFR& arWorkshop, const ActorV
 }   // namespace ns_Workshop_GetWorkshopResourceDamage
 
 // @f4 0x1401fb000  shared/misc/Workshop.cpp:184
+// src: PDB 1.10.155 name Workshop::AdjustComponentCount.
 extern float Workshop_fWorkshopRepairComponentMult_uValue_str;
 
 // src: the setting is named fWorkshopRepairComponentMult.
-unsigned int GetWorkshopComponentCount(bool abRepair, unsigned int auiCount)
+unsigned int Workshop_AdjustComponentCount(bool abRepair, unsigned int auiCount)
 {
     if (abRepair) {
         float scaled = auiCount * Workshop_fWorkshopRepairComponentMult_uValue_str;
@@ -3145,11 +3146,12 @@ bool PowerUtils::PowerGrid::AreDirectlyConnected(const TESObjectREFR &arRefr0,
 }   // namespace ns_PowerUtils_PowerGrid_AreDirectlyConnected
 
 // @f4 0x140240330  bscore/bscoremath.inl:188
+// src: PDB 1.10.155 name ClampAngle.
 extern "C" float fmodf(float value, float divisor);
 extern float DEG_360_Workshop;
 
 // src: reasoned from the floating remainder and negative result adjustment.
-float WrapValueToPeriod(float afAngle)
+float ClampAngle(float afAngle)
 {
     float fangle = fmodf(afAngle, DEG_360_Workshop);
     if (fangle < 0.0f)

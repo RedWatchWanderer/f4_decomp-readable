@@ -2670,13 +2670,14 @@ bool BSTScatterTableBase::BSTScatterTableBase_GetAtImpl_BGSLocation_bool(const u
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSLocation_bool
 
 // @f4 0x1413ae020  bsscript/bsscripttypetraitsobject.inl:340
+// src: PDB 1.10.155 name BSScript::TypeTraits::GetFromStackFrame.
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);
 // unpacks one script variable into the native argument; returns the unpacked value
 void* BSScript_TypeTraits_BGSLocationRefType_ExtractFromVariable(void* variable, void* out);
 
-// src: reasoned name: fetch native-call argument <index> from the papyrus stack frame and unpack it (null past the end)
-void* UnpackStackFrameArgument(BSScriptStackFrame* akFrame, uint32_t auiIndex, uint32_t auiPageHint, void* arVM)
+// description (ours): fetch native-call argument <index> from the papyrus stack frame and unpack it (null past the end)
+void* BSScript_TypeTraits_BGSLocationRefType_ptr_GetFromStackFrame(BSScriptStackFrame* akFrame, uint32_t auiIndex, uint32_t auiPageHint, void* arVM)
 {
     if (auiIndex < akFrame->size) {
         return BSScript_TypeTraits_BGSLocationRefType_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(akFrame->parent, akFrame, auiIndex, auiPageHint), arVM);

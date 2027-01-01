@@ -3363,7 +3363,7 @@ struct hknpBodyManager_PropertyBuffer
 // Resolves the table for the id.  src: reasoned name
 void* hkMapBase_getWithDefault_ushort(void* aOwner, unsigned int aId, unsigned int aFlags);
 
-// The index the lookup uses.  src: reasoned name
+// The index the lookup uses.  src: PDB 1.10.155 (name)
 struct hknpBodyId
 {
     int m_value;  // +0x00

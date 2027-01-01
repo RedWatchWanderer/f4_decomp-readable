@@ -667,16 +667,16 @@ uint64_t FileHeaderReaderImpl::GetPtr() const
 }
 
 // @f4 0x1424220c0  Scaleform/render/imagefiles/PNG_ImageReader.cpp:245
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword18To0And1CTo4(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name Scaleform::Render::PNG::LibPNGInput::GetSize; description (ours): copies the observed fields in order.
+uint32_t* Scaleform_Render_PNG_LibPNGInput_GetSize(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[6];
     dest[1] = src[7];
     return dest;
 }
 
 // @f4 0x1424220d0  Scaleform/render/imagefiles/PNG_ImageReader.cpp:205
-// src: REASONED reads an unsigned field at a fixed offset.
-uint8_t ReadByteAt1A0(const uint8_t* fields) {
+// src: PDB 1.10.155 name Scaleform::Render::PNG::LibPNGInput::IsValid; description (ours): reads an unsigned field at a fixed offset.
+uint8_t Scaleform_Render_PNG_LibPNGInput_IsValid(const uint8_t* fields) {
     return fields[416];
 }
 

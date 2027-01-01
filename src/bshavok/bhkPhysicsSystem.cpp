@@ -338,8 +338,8 @@ bool ShapeFilter::bhkPhysicsSystem_HasInstanceInWorld(const CollisionBody* arWor
 }
 
 // @f4 0x141d83d00  bshavok/bhkPhysicsSystem.cpp:655
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool QwordAt18Equals(const layout::bhkPhysicsSystem* fields, uint64_t apSystemInstance) {
+// src: PDB 1.10.155 name bhkPhysicsSystem::IsSameInstance; description (ours): compares an unsigned field with the requested or fixed value.
+bool bhkPhysicsSystem_IsSameInstance(const layout::bhkPhysicsSystem* fields, uint64_t apSystemInstance) {
     return reinterpret_cast<uint64_t>(fields->spSystemInstance.m_pntr) == apSystemInstance;
 }
 

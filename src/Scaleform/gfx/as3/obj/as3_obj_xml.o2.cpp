@@ -13262,7 +13262,7 @@ struct XML
 };
 
 // addr: 0x142172460
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void XML::AS3childIndex(int* result)
 {
     *result = -1;
@@ -25645,7 +25645,7 @@ struct Math {
     Traits* pTraits;
 };
 
-struct Target {
+struct ASStringNode {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -25655,7 +25655,7 @@ struct Target {
 
 struct Snapshot {
     uint64_t pVoidPrev;
-    Target* target;
+    ASStringNode* target;
 };
 void* Scaleform_GFx_AS3_VM_Error_ctor(Local*,int,void*);
 void Scaleform_GFx_AS3_VM_ThrowTypeError(void* payload, void* value);
@@ -25667,7 +25667,7 @@ void Scaleform_GFx_AS3_Classes_fl_Math_Call(Math* self)
     Snapshot snapshot;
     void* value = Scaleform_GFx_AS3_VM_Error_ctor((Local*)&snapshot, Scaleform::GFx::AS3::VM_ErrorID::eMathNotFunctionError, payload);
     Scaleform_GFx_AS3_VM_ThrowTypeError(payload, value);
-    Target* target = snapshot.target;
+    ASStringNode* target = snapshot.target;
     if (--target->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefObj*)target);
 }

@@ -368,7 +368,7 @@ BSPointerHandle_TESObjectREFR* TESQuest_GetAliasedRef(void* package, BSPointerHa
 BSPointerHandle_TESObjectREFR* TESQuest_GetAliasCollectionRef(void* package, BSPointerHandle_TESObjectREFR* handle, uint32_t index, uint32_t unk);  // a package target's handle
 BSPointerHandle_TESObjectREFR* TESObjectREFR_GetHandle(void* reference, BSPointerHandle_TESObjectREFR* handle);                 // a reference's handle
 
-// src: reasoned name (a procedure target; the real name is not known yet).
+// src: PDB 1.10.155 (name); layout src: reasoned (a procedure target).
 // A target: its kind (0-8) and what it names.
 class PackageTarget {
 public:

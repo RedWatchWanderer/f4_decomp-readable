@@ -3060,7 +3060,7 @@ extern "C" void BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Swap(BST
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Swap
 
 // @f4 0x140789170  bspathfinding/BSPathingActorAttributes.h:212
-// src: reasoned name; flag predicate over two one-byte flag sets.
+// src: PDB 1.10.155 (name); flag predicate over two one-byte flag sets.
 bool TraversalFlagsAreCompatible(uint8_t aucActorTraversalFlags, uint8_t aucNavmeshTraversalFlags)
 {
     bool bactorCanTraverseNoLargeCreature = !((aucActorTraversalFlags >> 4) & 1);

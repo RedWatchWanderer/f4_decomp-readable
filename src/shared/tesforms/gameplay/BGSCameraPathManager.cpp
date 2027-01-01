@@ -111,7 +111,7 @@ public:
     void* pEvaluatingActionRef;
 };
 
-// src: reasoned name (constructor of the holder of a NiFormArray and a camera path array)
+// src: PDB 1.10.155 (name) (constructor of the holder of a NiFormArray and a camera path array)
 BGSCameraPathManager::BGSCameraPathManager() : pEvaluatingActionRef(0)
 {
 }

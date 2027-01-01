@@ -356,8 +356,8 @@ extern "C" void BSBound_SetCenter(TargetStruct* dest, SourceStruct* arCenter)
 }
 
 // @f4 0x141cd7b00  bsmain/BSBound.h:69
-// src: REASONED copies the observed fields in order.
-void CopyDword0To24And4To28And8To2C(uint32_t* dest, const uint32_t* arExtents) {
+// src: PDB 1.10.155 name BSBound::SetExtents; description (ours): copies the observed fields in order.
+void BSBound_SetExtents(uint32_t* dest, const uint32_t* arExtents) {
     dest[9] = arExtents[0];
     dest[10] = arExtents[1];
     dest[11] = arExtents[2];

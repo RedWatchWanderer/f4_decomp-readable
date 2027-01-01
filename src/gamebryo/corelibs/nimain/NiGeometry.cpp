@@ -2203,7 +2203,7 @@ struct NiGeometry {
     unsigned short GetVertexCount() const;
 };
 
-// src: reasoned; the inner 16-bit value. Name unknown.
+// src: reasoned; the inner 16-bit value.
 unsigned short NiGeometry::GetVertexCount() const
 {
     return m_spModelData->m_usVertices;

@@ -2125,7 +2125,7 @@ struct IAIWorldLocation {
     virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0xd0
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// An object with an optional part at +0x8.  src: PDB 1.10.155 (name)
 struct BGSProcedureFleeExecState {
     char unknown000[0x8];
     IAIWorldLocation* pLocation;
@@ -2436,7 +2436,7 @@ struct Handle {
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
 
-// An object holding a handle at +0x5c.  src: reasoned name
+// An object holding a handle at +0x5c.  src: PDB 1.10.155 (name)
 struct BGSProcedureFleeExecState {
     char unknown000[0x5c];
     Handle hRefFleeTo;
@@ -3688,18 +3688,18 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFleeParamTypes(const void*,
 
 // @f4 0x1406d85c0  bsmain/bstarrayptr.h:85
 // Atomically bumps the reference count at +0x18 of the object.
-// src: reasoned name
+// src: PDB 1.10.155 name BSTArrayRefCounted::IncRefCount.
 
 class RefCountedObject
 {
 public:
-    void AddRef();
+    void IncRefCount();
 
     char pad00[0x18];
     long m_uiRefCount;   // +0x18
 };
 
-void RefCountedObject::AddRef()
+void RefCountedObject::IncRefCount()
 {
     _InterlockedIncrement(&m_uiRefCount);
 }

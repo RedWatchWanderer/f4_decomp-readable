@@ -647,6 +647,7 @@ bool CombatCoverLocation::HasCoverStance() const
 }   // namespace ns_CombatCoverLocation_HasCoverStance
 
 // @f4 0x14101fae0  game/ai/combat/CombatCoverUtilities.h:682
+// src: PDB 1.10.155 name CombatEnterCoverPathController::HasEnteredCover.
 struct Record
 {
     unsigned __int64 field00, field08, spNextController, spCoverLocation, spDisableAimController, spTweener;
@@ -654,7 +655,7 @@ struct Record
 };
 
 // src: reasoned - checks whether the record's float value is negative.
-bool IsRecordValueNegative(const Record* record)
+bool CombatEnterCoverPathController_HasEnteredCover(const Record* record)
 {
     return 0.0f > record->fEnterCoverDistance;
 }
@@ -1213,7 +1214,7 @@ Record58* RecordArrayOwner::CombatCoverSearch_QCoverEdge(unsigned int a_index)
 // @f4 0x1410206d0  game/ai/combat/CombatCoverUtilities.h:174
 
 
-// CombatCoverEdge_QCoverEdgeIndex: indexed word getter, table at 0x50.
+// CombatCoverEdge::QCoverEdgeIndex: indexed word getter, table at 0x50.
 // src: reasoned â€” unsigned index keeps zero-extend + scaled word load (L37).
 unsigned short CombatCoverEdge::QCoverEdgeIndex(unsigned int auiDirection) const {
     return *(unsigned short*)((char*)this + 0x50 + (size_t)auiDirection * 2);
@@ -1836,8 +1837,8 @@ float CombatCoverEdgeSegment::QLOSOffset(unsigned int auiDirection) const
 
 
 // @f4 0x1410209e0  game/ai/combat/CombatCoverUtilities.h:113
-// src: REASONED tests whether the leading 32-bit value is one.
-bool IsLeadingValueOne(const CombatCoverData* value) {
+// src: PDB 1.10.155 name CombatCoverData::QLedgeCover; description (ours): tests whether the leading 32-bit value is one.
+bool CombatCoverData_QLedgeCover(const CombatCoverData* value) {
     return value->eCoverType == 1;
 }
 

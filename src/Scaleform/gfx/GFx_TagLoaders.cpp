@@ -8266,9 +8266,10 @@ template void ArrayDataBase<Render::TextureGlyph, AllocatorLH<Render::TextureGly
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_TextureGlyph_261
 
 // @f4 0x142136db0  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_ExecuteTag(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_ExecuteTag_ptr_AllocatorGH_ExecuteTag_ptr_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_ExecuteTag(self, heap, newSize);

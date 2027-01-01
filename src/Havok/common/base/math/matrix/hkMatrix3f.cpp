@@ -222,7 +222,7 @@ struct hkMatrix3f {
     void setMul(const __m128* scale, const hkMatrix3f& m);
 };
 
-// src: reasoned; scales each column of the matrix by the vector into the result. Name unknown.
+// src: reasoned; scales each column of the matrix by the vector into the result.
 void hkMatrix3f::setMul(const __m128* scale, const hkMatrix3f& a)
 {
     m_col0 = _mm_mul_ps(*scale, a.m_col0);

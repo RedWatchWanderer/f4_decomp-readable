@@ -43,7 +43,7 @@ struct NiStream {
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 4-byte field at +0x60.  src: reasoned name
+// A record with a 4-byte field at +0x60.  src: PDB 1.10.155 (name)
 struct NiFloatsExtraDataPoint3Controller {
     char unknown000[0x60];
     uint32_t m_iFloatsExtraDataIndex;
@@ -88,7 +88,7 @@ struct NiStream {
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 4-byte field at +0x60.  src: reasoned name
+// A record with a 4-byte field at +0x60.  src: PDB 1.10.155 (name)
 struct NiFloatsExtraDataPoint3Controller {
     char unknown000[0x60];
     uint32_t m_iFloatsExtraDataIndex;

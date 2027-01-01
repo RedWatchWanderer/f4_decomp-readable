@@ -493,7 +493,7 @@ void CombatCoveredPath_Update(__int64 obj)
 
 // @f4 0x1408ab620  game/ai/combat/CombatCoveredPath.cpp:597
 namespace ns_CombatCoveredPath_Queue {
-// src: reasoned name. A request with a state at +0x14 and a second state word at +0x40; virtual slot 26 cancels it.
+// src: PDB 1.10.155 (name). A request with a state at +0x14 and a second state word at +0x40; virtual slot 26 cancels it.
 class CombatCoveredPath {
 public:
     virtual void Unk00();
@@ -646,7 +646,7 @@ public:
     virtual void SetSpeed(uint32_t state);  // 0E (reasoned name)
 };
 
-// src: reasoned name. An object with a listener at +0x48.
+// src: PDB 1.10.155 (name). An object with a listener at +0x48.
 struct CombatCoveredPath {
     char unk00[0x48];
     CombatPath* spCoveredPath;  // 48
@@ -686,7 +686,7 @@ public:
     virtual void SetState(uint32_t state);  // 0E (reasoned name)
 };
 
-// src: reasoned name. An object with a listener at +0x48.
+// src: PDB 1.10.155 (name). An object with a listener at +0x48.
 struct CombatCoveredPath {
     char unk00[0x48];
     CombatPath* spCoveredPath;  // 48
@@ -2121,8 +2121,8 @@ void CombatCoveredPathParameters::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 // @f4 0x1408ad6a0  game/ai/combat/CombatCoveredPath.cpp:785
 namespace ns_CombatCoveredPathParameters_LoadGame {
 class BGSLoadGameBuffer;
-// CombatCoveredPathParameters_LoadGame: writes the four 32-bit components of a value to a byte stream,
-// advancing the stream's write position after each component.
+// CombatCoveredPathParameters_LoadGame: loads the four 32-bit components of a value from the save game,
+// one call for each component.
 void BGSLoadGameBuffer_LoadDataEndian(void* dest, const void* src, uint32_t size, uint32_t count);
 
 void CombatCoveredPathParameters_LoadGame(const uint32_t* src, BGSLoadGameBuffer* apLoadGameBuffer)
@@ -7011,7 +7011,7 @@ void CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyCovered_CombatPathingSearc
 
 // @f4 0x1408b3640
 namespace ns_CombatNavmeshSearchT_dtor_CombatPathingSearchPolicyCovered {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class CombatCoverSearch {
 public:
     virtual ~CombatCoverSearch();
@@ -7042,7 +7042,7 @@ void CombatNavmeshSearchT_dtor_CombatPathingSearchPolicyCovered(CombatNavmeshSea
 
 // @f4 0x1408b3670
 namespace ns_CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyStandard {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class CombatCoverSearch {
 public:
     virtual ~CombatCoverSearch();
@@ -7073,7 +7073,7 @@ void CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyCovered_CombatPathingSearc
 
 // @f4 0x1408b36c0
 namespace ns_CombatNavmeshSearchTunnel_dtor_CombatPathingGoalPolicyCovered {
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+// src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class CombatCoverSearch {
 public:
     virtual ~CombatCoverSearch();
@@ -12930,14 +12930,14 @@ bool Counter::CombatSuppressiveFireBehavior_QSelfSuppression() const
 
 // @f4 0x1408bce10  game/ai/combat/CombatCoveredPath.h:110
 namespace ns_CombatCoveredPathParameters_QStopDistance {
-// src: reasoned name. An object with a float field at +0x4.
+// src: PDB 1.10.155 (name). An object with a float field at +0x4.
 struct CombatCoveredPathParameters {
     char unk00[0x4];
     float fStopDistance;  // 4
     float QStopDistance() const;
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
+// src: PDB 1.10.155 (name) (one instance of a field getter). Returns the field.
 float CombatCoveredPathParameters::QStopDistance() const
 {
     return fStopDistance;
@@ -12946,7 +12946,7 @@ float CombatCoveredPathParameters::QStopDistance() const
 
 // @f4 0x1408bce20  game/ai/combat/CombatState.h:105
 
-// src: reasoned name. Whether the record is enabled and not blocked.
+// src: PDB 1.10.155 (name). Whether the record is enabled and not blocked.
 bool CombatState::QTargetUnknown() const
 {
     if (bTargetLost && !bTargetSuspected) {
@@ -12977,7 +12977,7 @@ struct CombatCoverSearchData {
     void* QThreatLocation();
 };
 
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
+// src: PDB 1.10.155 (name) (one instance of a member getter). Returns the address of the embedded member.
 void* CombatCoverSearchData::QThreatLocation()
 {
     return member;
@@ -13006,7 +13006,7 @@ struct CombatSuppressiveFireRequest {
     void* QThreatLocation();
 };
 
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
+// src: PDB 1.10.155 (name) (one instance of a member getter). Returns the address of the embedded member.
 void* CombatSuppressiveFireRequest::QThreatLocation()
 {
     return member;
@@ -13028,7 +13028,7 @@ uint8_t CombatPathingSearchPolicyTunnel_QTunneled(const FieldHolder_u8_1c* holde
 
 // @f4 0x1408bce90  game/ai/combat/CombatTacticalUtilities.h:49
 namespace ns_CombatSuppressiveFireBehavior_QValid {
-// src: reasoned name. A buffer: its room at +8 and two counts at +0x1c and +0x20.
+// src: PDB 1.10.155 (name). A buffer: its room at +8 and two counts at +0x1c and +0x20.
 struct CombatSuppressiveFireBehavior {
     char unk00[8];
     uint32_t m_uiRefCount;    // 08
@@ -13038,7 +13038,7 @@ struct CombatSuppressiveFireBehavior {
     bool QValid();
 };
 
-// src: reasoned name. Whether there is something and room for one item (two when the counts differ).
+// src: PDB 1.10.155 (name). Whether there is something and room for one item (two when the counts differ).
 bool CombatSuppressiveFireBehavior::QValid()
 {
     if (hSuppressor) {
@@ -13080,7 +13080,7 @@ bool CombatPathRequest_CombatPathingRequestCovered_Queue(BSPathingRequest** self
 namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered {
 // A reference-counted handle: the count lives at +8 and the first vtable slot
 // destroys the handle (with a dispose flag) when the count reaches zero.
-// src: reasoned name (count at +8, first vtable slot call).
+// src: PDB 1.10.155 (name) (count at +8, first vtable slot call).
 class BSPathingRequest {
 public:
     virtual ~BSPathingRequest();
@@ -14773,7 +14773,7 @@ namespace ns_CombatPathingSearchPolicyCovered_SetData {
 
 float NiPoint3_GetZAngleFromVector(const void* direction);  // the heading of a direction
 
-// src: reasoned name. An object with a position at +0x18 and a heading at +0x24.
+// src: PDB 1.10.155 (name). An object with a position at +0x18 and a heading at +0x24.
 struct CombatPathingSearchPolicyCovered {
     char unk00[0x18];
     NiPoint3 Start;  // 18
@@ -14781,7 +14781,7 @@ struct CombatPathingSearchPolicyCovered {
     void SetData(const NiPoint3& position, const void* direction);
 };
 
-// src: reasoned name. Sets the position and the heading from the direction.
+// src: PDB 1.10.155 (name). Sets the position and the heading from the direction.
 void CombatPathingSearchPolicyCovered::SetData(const NiPoint3& arStart, const void* arDirection)
 {
     Start.x = arStart.x;
@@ -14793,14 +14793,14 @@ void CombatPathingSearchPolicyCovered::SetData(const NiPoint3& arStart, const vo
 
 // @f4 0x1408be970  game/ai/combat/CombatPathingRequest.h:149
 namespace ns_CombatPathingRequest_SetSearchArea {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct CombatPathingSearchArea {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x158.  src: reasoned name
+// An object holding a counted pointer at +0x158.  src: PDB 1.10.155 (name)
 struct CombatPathingRequest {
     char unknown000[0x158];
     CombatPathingSearchArea* spSearchArea;

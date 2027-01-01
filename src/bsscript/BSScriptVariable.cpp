@@ -624,7 +624,7 @@ struct TempDescriptor {
 };
 
 // Processes the descriptor's kind and, for the six-kind case, resolves the source block
-// through a temporary descriptor.  src: reasoned name
+// through a temporary descriptor.  src: PDB 1.10.155 (name)
 void Variable::ClearRefVariables()
 {
     int32_t erawType = BSScript_TypeInfo_GetRawType(this);

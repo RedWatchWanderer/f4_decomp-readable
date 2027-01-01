@@ -2374,14 +2374,14 @@ struct PlayerCamera {
 struct CameraStartEvent;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern const unsigned int* Actor_GetActorHandle(const CameraStartEvent*, unsigned int*);
-extern void UpdateManagedByteProperty(void*, unsigned char);
+extern void PlayerCamera_SetCameraOverride(void*, unsigned char);
 
 bool CameraOverrideStartHandler_executeHandler(void*, const CameraStartEvent* arActor, void*)
 {
     PlayerCamera* state = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
     unsigned int id;
     if (*Actor_GetActorHandle(arActor, &id) == state->hCameraTarget)
-        UpdateManagedByteProperty(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 1);
+        PlayerCamera_SetCameraOverride(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 1);
 
     return true;
 }
@@ -11270,6 +11270,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers
 
 // @f4 0x140f725e0  bscore/BSTScatterTable.h:1058
+// src: PDB 1.10.155 name BSTScatterTableBase::SetAtImpl.
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -11282,8 +11283,7 @@ struct EntryOwner
     void* pTable;
 };
 
-// src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
+unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_IHandlerFunctor_Actor_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
     unsigned int index;

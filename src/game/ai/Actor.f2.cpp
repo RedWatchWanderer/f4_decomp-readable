@@ -1258,23 +1258,23 @@ enum PROCESS_TYPE { kInvalidProcess = -1, kHighProcess = 0, kMiddleHighProcess =
 class AIProcess;
 extern "C" TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess*); // src: reasoned middle-low package getter
 extern "C" float AIProcess_GetEssentialDownTimer(const AIProcess*); // src: reasoned essential-down timer getter
-bool HasOptionalByteAt10Offset570(const unsigned char* const*);
-bool HasOptionalByteAt10Offset579(const unsigned char* const*);
-bool HasOptionalDwordAt10Offset318(const unsigned int* const*);
+bool AIProcess_GetGreetingFlag(const unsigned char* const*);
+bool AIProcess_GetMovementStopped(const unsigned char* const*);
+bool AIProcess_GetGreetingsQueued(const unsigned int* const*);
 
 class AIProcess {
 public:
     bool HasGreeting() const
     {
-        return HasOptionalByteAt10Offset570(reinterpret_cast<const unsigned char* const*>(this));
+        return AIProcess_GetGreetingFlag(reinterpret_cast<const unsigned char* const*>(this));
     }
     bool ShouldForceGreeting() const
     {
-        return HasOptionalByteAt10Offset579(reinterpret_cast<const unsigned char* const*>(this));
+        return AIProcess_GetMovementStopped(reinterpret_cast<const unsigned char* const*>(this));
     }
     bool HasQueuedGreeting() const
     {
-        return HasOptionalDwordAt10Offset318(reinterpret_cast<const unsigned int* const*>(this));
+        return AIProcess_GetGreetingsQueued(reinterpret_cast<const unsigned int* const*>(this));
     }
     float GetLastTimeProcessed() const { return fHourLastProcessed; }
     float GetAdjustedLastTimeProcessed() const { return fHourLastProcessed - fTimeAdjustmentsMade; }
@@ -2108,7 +2108,7 @@ public:
 };
 
 NiNode* AIProcess_GetHeadNode(void* pProcess);
-float ReadOptionalFloatAt8Offset3A0(const float* const* pProcess);
+float AIProcess_GetHeadHeightOffset(const float* const* pProcess);
 float AIProcess_GetStanceHeight(ResponseTableHolder* pHolder, const ActorStance* pKey);
 
 // The animation state object embedded at 0x48 in the actor. It answers identifier queries and
@@ -2184,7 +2184,7 @@ public:
 float Actor::GetCurrentHeight() const
 {
     NiNode* pTorso = pCurrentProcess ? AIProcess_GetHeadNode(pCurrentProcess) : NULL;
-    float fresult = pTorso ? ReadOptionalFloatAt8Offset3A0((const float* const*)pCurrentProcess) + (pTorso->m_kWorld_m_Translate_z - m_unkD8) : 0.0f;
+    float fresult = pTorso ? AIProcess_GetHeadHeightOffset((const float* const*)pCurrentProcess) + (pTorso->m_kWorld_m_Translate_z - m_unkD8) : 0.0f;
 
     int stance = GetKnockState();
     int bState = IsSitSleep();
@@ -2439,7 +2439,7 @@ struct ActorStance {
     uint8_t bMirrored;
 };
 
-float GetCombatResponseValue(ResponseTableHolder* apHolder, const ActorStance* apKey);
+float AIProcess_GetStanceHeight(ResponseTableHolder* apHolder, const ActorStance* apKey);
 
 // A BSTArray of event sinks.
 struct Unknown_SinkArray {
@@ -2547,7 +2547,7 @@ void Actor::GetStanceHeights(BSTSmallArray_float_6& arHeightArray) const
         ActorStance key(uistance);
         float height = 0.0f;
         if (pCurrentProcess) {
-            height = GetCombatResponseValue(reinterpret_cast<ResponseTableHolder*>(pCurrentProcess), &key);
+            height = AIProcess_GetStanceHeight(reinterpret_cast<ResponseTableHolder*>(pCurrentProcess), &key);
         }
         if (height == 0.0f) {
             height = GetHeight();
@@ -3254,7 +3254,7 @@ struct TESRace
     float Data_fMaxRoll;   // 0x274
 };
 
-// The owner.  src: reasoned name
+// The owner.  src: PDB 1.10.155 (name)
 struct Actor
 {
     char pad000[0x418];
@@ -3266,7 +3266,7 @@ struct Actor
 extern "C" float TESObjectREFR_SetAngleOnReferenceY(Actor* self, float a2);
 
 // Clamps the input to the scaled range and applies it.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void Actor::SetBanking(float afAngle)
 {
     float v;
@@ -3874,7 +3874,7 @@ void Actor::UpdateVoiceTimer(bool abForce)
 
 // @f4 0x140dab4d0  game/ai/Actor.cpp:29569
 namespace ns_Actor_CalculateViewDelta {
-// src: reasoned name; three coordinates passed to the direction calculation.
+// src: PDB 1.10.155 (name); three coordinates passed to the direction calculation.
 struct NiPoint3 {
     float x;
     float y;

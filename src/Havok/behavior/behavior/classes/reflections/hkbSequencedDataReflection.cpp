@@ -58,9 +58,10 @@ void* getVtablehkbBoolVariableSequencedData()
 }   // namespace ns_getVtablehkbBoolVariableSequencedData
 
 // @f4 0x1419cc0c0  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:324
+// src: PDB 1.10.155 name finishLoadedObjecthkbEventSequencedDataSequencedEvent.
 // Nothing to unload for a sequenced event.
 // src: PC_PDB_2019 0x1419cc0c0
-void cleanupLoadedObjecthkbEventSequencedDataSequencedEvent()
+void finishLoadedObjecthkbEventSequencedDataSequencedEvent()
 {
 }
 

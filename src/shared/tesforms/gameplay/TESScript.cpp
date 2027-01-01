@@ -558,7 +558,7 @@ struct ScriptLocals {
     void InitializeData(Script* pArg);
 };
 
-// Initialises the object and stores the resolved argument.  src: reasoned name
+// Initialises the object and stores the resolved argument.  src: PDB 1.10.155 (name)
 void ScriptLocals::InitializeData(Script* apScript)
 {
     ScriptLocals_ClearActionList(this);

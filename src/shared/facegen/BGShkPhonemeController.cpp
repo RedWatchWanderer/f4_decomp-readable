@@ -799,7 +799,7 @@ extern "C" void BSFixedString_dtor(void* string);
 // The base class's vtable, restored by the destructor.  src: RTTI
 extern "C" char BShkNonTransformController_vftable[];  // ??_7BShkNonTransformController@@6B@
 
-// One reference-counted object held by the controller.  src: reasoned name
+// One reference-counted object held by the controller.  src: PDB 1.10.155 (name)
 class NiRefObject {
 public:
     virtual void Slot0();

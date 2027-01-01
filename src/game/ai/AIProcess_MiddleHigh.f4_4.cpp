@@ -54,7 +54,7 @@ public:
 
 typedef BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> BSAnimationGraphManagerPtr;
 
-bool ContainsUntaggedKeyAt58(const unsigned __int64* apKey, const unsigned __int64* apValue);
+bool BSAnimationGraphManager_IsAlreadyDependentManager(const unsigned __int64* apKey, const unsigned __int64* apValue);
 
 class IAnimationGraphManagerHolder
 {
@@ -110,7 +110,7 @@ void AIProcess::SetupAnimationForSitSleep(Actor& arActor, TESObjectREFR* apFurni
 		return;
 	if (!arActor.AnimGraphHolder.GetAnimationGraphManagerImpl(&spactorGraph))
 		return;
-	if (ContainsUntaggedKeyAt58((const unsigned __int64*)spactorGraph.Get(), (const unsigned __int64*)&spfurnGraph))
+	if (BSAnimationGraphManager_IsAlreadyDependentManager((const unsigned __int64*)spactorGraph.Get(), (const unsigned __int64*)&spfurnGraph))
 		return;
 
 	spactorGraph.Get()->AddDependentManager(spfurnGraph, true);

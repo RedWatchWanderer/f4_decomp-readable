@@ -7,7 +7,7 @@
 #include <stdint.h>
 
 // @f4 0x141de43c0  Havok/behavior/behavior/classes/reflections/hkbGetWorldFromModelModifierReflection.cpp:115
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbGetWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthkbGetWorldFromModelModifier(void* apThis)
 
 // @f4 0x141de43e0  Havok/behavior/behavior/classes/reflections/hkbGetWorldFromModelModifierReflection.cpp:121
 namespace ns_cleanupLoadedObjecthkbGetWorldFromModelModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbGetWorldFromModelModifier;
 

@@ -22,13 +22,14 @@ char* Scaleform_HeapMH_ListBinMH_ctor(char* self)
 }
 
 // @f4 0x14241ccf0  Scaleform/kernel/heapmh/HeapMH_FreeBin.cpp:80
-// src: reasoned - rounds up using the supplied alignment mask.
-unsigned __int64 RoundUpByMask(unsigned __int64 value, unsigned __int64 mask)
+// src: PDB 1.10.155 name Scaleform::HeapMH::ListBinMH::GetAlignedPtr; description (ours): rounds up using the supplied alignment mask.
+unsigned __int64 Scaleform_HeapMH_ListBinMH_GetAlignedPtr(unsigned __int64 value, unsigned __int64 mask)
 {
     return (value + mask) & ~mask;
 }
 
 // @f4 0x14241cd00  Scaleform/kernel/heapmh/HeapMH_FreeBin.h:93
+// src: PDB 1.10.155 name Scaleform::HeapMH::BinNodeMH::GetNext.
 struct Record
 {
     unsigned __int64 Prev;
@@ -36,7 +37,7 @@ struct Record
 };
 
 // src: reasoned - removes the low four tag bits from the stored value.
-unsigned __int64 GetValueWithoutLowTags(const Record* record)
+unsigned __int64 Scaleform_HeapMH_BinNodeMH_GetNext(const Record* record)
 {
     return record->Next & ~15ULL;
 }

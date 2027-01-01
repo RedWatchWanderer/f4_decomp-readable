@@ -602,7 +602,7 @@ releaseController:
 
 // @f4 0x140f1f820  game/ai/movement/ActorMover.cpp:289
 namespace ns_ActorMover_ClearPath {
-// ActorMover_ClearPath: ActorMover::ClearPath  // src: PDB 1.10.155
+// ActorMover::ClearPath: ActorMover::ClearPath  // src: PDB 1.10.155
 
 
 struct ActorMover { // src: PDB 1.10.155

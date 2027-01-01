@@ -191,7 +191,7 @@ struct ArgsType {
     uint8_t reserved7 : 1;
 };
 
-// A reference-counted object whose second virtual slot releases it.  src: reasoned name
+// A reference-counted object whose second virtual slot releases it.  src: PDB 1.10.155 (name)
 struct NiRefObject {
     virtual void slot0();
     virtual void DeleteThis();   // +0x08
@@ -1557,11 +1557,12 @@ void* BSSimpleList_BGSDebrisData_GetNext(BSSimpleList_BGSDebrisData_ptr* self) {
 }   // namespace ns_BSSimpleList_BGSDebrisData_GetNext
 
 // @f4 0x1402ec560  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSDebris factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSDebrisFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSDebris_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
 }

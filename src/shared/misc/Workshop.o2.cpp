@@ -4075,7 +4075,7 @@ struct BSTObjectArena {
 };
 
 // Drains remaining queued items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         Page* cur = pHead;
@@ -9752,8 +9752,8 @@ uint64_t* BuildChunkIteratorAtBoundary180(const uintptr_t* fields, uint64_t* res
 }   // namespace ns_BSTObjectArena_Begin_PowerUtils
 
 // @f4 0x14023ff90  bscore/BSTObjectArena.h:554
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::Begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_Begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -12232,6 +12232,7 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_PowerUtils_GridConnectio
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PowerUtils_GridConnection
 
 // @f4 0x1402439c0  bshavok/bhkCollisionFilter.h:289
+// src: PDB 1.10.155 name bhkCollisionFilter::GetNewSystemGroup.
 struct Counter
 {
     unsigned __int64 field00, field08, field10;
@@ -12240,7 +12241,7 @@ struct Counter
 };
 
 // src: reasoned - advances a sixteen-bit identifier, replacing wrapped zero with ten.
-unsigned __int64 AdvanceIdentifier(Counter* counter)
+unsigned __int64 bhkCollisionFilter_GetNewSystemGroup(Counter* counter)
 {
     unsigned int next = static_cast<unsigned int>((counter->uiNextGroup + 1u) & 0xffffULL);
     if (next == 0)

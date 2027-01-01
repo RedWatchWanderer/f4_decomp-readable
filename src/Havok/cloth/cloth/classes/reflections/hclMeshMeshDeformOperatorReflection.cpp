@@ -15,7 +15,7 @@ void cleanupLoadedObjecthclMeshMeshDeformOperatorTriangleVertexPair()
 
 // @f4 0x141dfc730  Havok/cloth/cloth/classes/reflections/hclMeshMeshDeformOperatorReflection.cpp:189
 namespace ns_cleanupLoadedObjecthclMeshMeshDeformOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclMeshMeshDeformOperator;
 

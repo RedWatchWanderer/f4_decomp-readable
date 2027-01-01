@@ -1045,6 +1045,7 @@ bool Cmd_IsUnderWater_Execute(const SCRIPT_PARAMETER* parameters, const char* co
 }   // namespace ns_Script_IsUnderWaterFunction
 
 // @f4 0x14050f9e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16886
+// src: PDB 1.10.155 name Script::SinFunction.
 struct SCRIPT_PARAMETER;
 class Script;
 class ScriptLocals;
@@ -1058,7 +1059,7 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
 
 // src: string in the executable (console command table: Sin)
-bool Cmd_Sin_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+bool Script_SinFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     float value = 0;
@@ -1107,6 +1108,7 @@ bool Script_CosFunction(void* apParameters, void* apCompiledParams, void* apRefO
 }
 
 // @f4 0x14050fc60  shared/tesforms/gameplay/TESScriptFunctions.cpp:16973
+// src: PDB 1.10.155 name Script::SqrtFunction.
 class TESObjectREFR;
 class Script;
 class ScriptLocals;
@@ -1120,7 +1122,7 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
 // src: STRING "Sqrt", opcode 0x121c; this is the command's execute function, named the way
 // the modding community names command handlers (Cmd_<command>_Execute).
 // Returns the square root of its float argument as the command result.
-bool Cmd_Sqrt_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+bool Script_SqrtFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
                       TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
                       uint32_t& auiOffset)
 {
@@ -1133,6 +1135,7 @@ bool Cmd_Sqrt_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompil
 }
 
 // @f4 0x14050fce0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16993
+// src: PDB 1.10.155 name Script::LogFunction.
 struct SCRIPT_PARAMETER;
 class TESObjectREFR;
 class Script;
@@ -1142,7 +1145,7 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
 
 // src: string in the executable (console command table: Log)
-bool Cmd_Log_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+bool Script_LogFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     float value = 0;

@@ -252,6 +252,7 @@ NiRotData::~NiRotData() throw()
 }   // namespace ns_NiRotData_dtor
 
 // @f4 0x141c44990  gamebryo/corelibs/nianimation/NiRotData.cpp:41
+// src: PDB 1.10.155 name NiRotData::ReplaceAnim.
 extern "C" unsigned char __ImageBase[];
 
 typedef void (*Handler)(void*);
@@ -266,11 +267,11 @@ struct TypedValue {
     int m_eType;           // 0x20
     uint8_t m_ucKeySize;       // 0x24
 
-    void assign(void* a_data, int a_count, int a_type);
+    void ReplaceAnim(void* a_data, int a_count, int a_type);
 };
 
-// src: reasoned name (fields 0x10/0x18/0x20/0x24 and a type-indexed handler table)
-void TypedValue::assign(void* a_data, int a_count, int a_type) {
+// description (ours): (fields 0x10/0x18/0x20/0x24 and a type-indexed handler table)
+void TypedValue::ReplaceAnim(void* a_data, int a_count, int a_type) {
     unsigned char* base = __ImageBase;
     if (m_pkKeys)
         ((Handler*)(void*)&base[0x5c0b3c0])[m_eType](m_pkKeys);
@@ -310,7 +311,7 @@ private:
     KeyType m_eType;
 };
 
-// src: reasoned name, forwards the rotation keys and time interval to the key adjustment routine.
+// src: PDB 1.10.155 (name), forwards the rotation keys and time interval to the key adjustment routine.
 void NiRotData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime) {
     if (m_uiNumKeys > 0) {
         NiAnimationKey* pkKeys = m_pkKeys;

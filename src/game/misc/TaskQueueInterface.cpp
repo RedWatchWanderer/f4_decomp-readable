@@ -2961,7 +2961,7 @@ extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" uint8_t TaskQueueInterface_bActive;
 extern "C" uint32_t TaskQueueInterface_ThreadID;
 
-// The event dispatch lock.  src: reasoned name
+// The event dispatch lock.  src: PDB 1.10.155 (name)
 struct BSSpinLock
 {
     uint32_t OwningThread;   // 0x00
@@ -3017,7 +3017,7 @@ struct TaskQueueInterface
     void QueueUpdate3D(TESObjectREFR* object, uint32_t argument);
 };
 
-// src: reasoned name — raises the object's event, dispatching it under the lock.
+// src: PDB 1.10.155 (name) — raises the object's event, dispatching it under the lock.
 void TaskQueueInterface::QueueUpdate3D(TESObjectREFR* apRef, uint32_t aiFlags)
 {
     if (!apRef)
@@ -3268,7 +3268,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueActorSetRotation(Actor* arActor
 
 // @f4 0x140d5bd90  game/misc/TaskQueueInterface.cpp:1317
 namespace ns_TaskQueueInterface_QueueActorTriggerPain {
-// TaskQueueInterface_QueueActorTriggerPain: stage a state-change message and hand it to the sink on the
+// TaskQueueInterface::QueueActorTriggerPain: stage a state-change message and hand it to the sink on the
 // owning thread; otherwise take the global lock and let the sink decide whether
 // the slow path is still required.  // src: reasoned name
 
@@ -5530,7 +5530,7 @@ struct MessageTarget {
     void* receiver; // +0x10
 };
 
-// A reference-counted engine object carried by a message.  src: reasoned name
+// A reference-counted engine object carried by a message.  src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     uint8_t pad00[0x28];
     volatile long m_uiRefCount; // +0x28
@@ -5730,7 +5730,7 @@ struct TaskQueueInterface
     void QueueInventoryItemStackUpdated(const layout::BSPointerHandle_TESObjectREFR* value, TESBoundObject* payload);
 };
 
-// src: reasoned name — posts the value and payload to the sink, or queues them.
+// src: PDB 1.10.155 (name) — posts the value and payload to the sink, or queues them.
 void TaskQueueInterface::QueueInventoryItemStackUpdated(const layout::BSPointerHandle_TESObjectREFR* ahOwner, TESBoundObject* apObject)
 {
     if (!apObject)
@@ -8294,7 +8294,7 @@ struct BSPackedTaskQueue {
     bool Process();
 };
 
-// Drains the buffer until the predicate returns false.  src: reasoned name
+// Drains the buffer until the predicate returns false.  src: PDB 1.10.155 (name)
 bool BSPackedTaskQueue::Process()
 {
     uint8_t task[0x80];

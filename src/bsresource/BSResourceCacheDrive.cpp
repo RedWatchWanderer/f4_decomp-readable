@@ -95,13 +95,13 @@ private:
         ImplHandle() : impl(nullptr) {}
     };
 
-    bool bMounted; // src: reasoned name, initially clear location state
+    bool bMounted; // src: PDB 1.10.155 (name), initially clear location state
     ImplHandle spImpl;
-    uint32_t uiMinimumAsyncPacketSize; // src: reasoned name, default cache block size
-    uint64_t pPartitions; // src: reasoned name, initially empty cache
-    uint32_t uiNumPartitions; // src: reasoned name, initially empty cache
-    bool bAsyncSupported; // src: reasoned name, initially clear cache state
-    bool bAvailable; // src: reasoned name, state queried for the drive
+    uint32_t uiMinimumAsyncPacketSize; // src: PDB 1.10.155 (name), default cache block size
+    uint64_t pPartitions; // src: PDB 1.10.155 (name), initially empty cache
+    uint32_t uiNumPartitions; // src: PDB 1.10.155 (name), initially empty cache
+    bool bAsyncSupported; // src: PDB 1.10.155 (name), initially clear cache state
+    bool bAvailable; // src: PDB 1.10.155 (name), state queried for the drive
 };
 
 // src: RTTI class name and constructor initialization
@@ -333,7 +333,7 @@ static __forceinline void ReleaseThread(Impl* t, CacheDrive* h)
     return;
 }
 // Releases the thread held by the owner, shutting it down when it is
-// still running.  src: reasoned name
+// still running.  src: PDB 1.10.155 (name)
 void CacheDrive::Exit()
 {
     if (!spImpl)
@@ -848,7 +848,7 @@ public:
     void InitialCachingComplete();
 };
 
-// src: reasoned; runs vtable slot 7 once and marks the object started. Name unknown.
+// src: reasoned; runs vtable slot 7 once and marks the object started.
 void Task::InitialCachingComplete()
 {
     if (!bInitialCachingCompleted) {
@@ -1458,6 +1458,7 @@ uint32_t CacheDrive::BSResource_CacheDrive_DoCreateStream(const char* apPath, St
 }   // namespace ns_BSResource_CacheDrive_DoCreateStream
 
 // @f4 0x141b8a400  bsresource/BSResourceCacheDrive.cpp:855
+// src: PDB 1.10.155 name BSResource::CacheDrive::DoCreateAsyncStream.
 class BatchedHandler
 {
 public:
@@ -1475,11 +1476,11 @@ struct BatchedHandlerList {
     BatchedHandler* pPartitions;
     uint32_t uiNumPartitions;
 
-    uint32_t ProcessAll(void* apPath, void* arspResult, void* arpLocation, bool abWritable, void* apTraverser);
+    uint32_t DoCreateAsyncStream(void* apPath, void* arspResult, void* arpLocation, bool abWritable, void* apTraverser);
 };
 
-// src: reasoned name (runs each handler in turn until one returns 0; 2 when there is no target)
-uint32_t BatchedHandlerList::ProcessAll(void* apPath, void* arspResult, void* arpLocation, bool abWritable, void* apTraverser)
+// description (ours): (runs each handler in turn until one returns 0; 2 when there is no target)
+uint32_t BatchedHandlerList::DoCreateAsyncStream(void* apPath, void* arspResult, void* arpLocation, bool abWritable, void* apTraverser)
 {
     uint32_t uicount = uiNumPartitions;
     BatchedHandler* ppart = pPartitions;

@@ -287,7 +287,7 @@ namespace ns_BSInvMarker_SaveBinary {
 struct Arg;
 
 
-// An object with a member at +0x18.  src: reasoned name
+// An object with a member at +0x18.  src: PDB 1.10.155 (name)
 struct BSInvMarker {
     char unknown000[0x18];
     InvMarkerData Mark;

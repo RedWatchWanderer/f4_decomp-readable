@@ -17097,9 +17097,10 @@ bool Script_SetActorRefOwnerFunction(void* apParameters, void* apCompiledParams,
 }   // namespace ns_Script_SetActorRefOwnerFunction
 
 // @f4 0x140501bb0  shared/tesforms/gameplay/TESScriptFunctions.cpp:1254
+// src: PDB 1.10.155 name Script::HasActorRefOwnerFunction.
 extern bool ExtraDataList_HasOwnerRef(const void *value);
 // src: reasoned seven-argument condition callback, writing a numeric boolean.
-bool EvaluateReferencedObjectCondition(void *, void *, const void *reference,
+bool Script_HasActorRefOwnerFunction(void *, void *, const void *reference,
     void *, void *, void *, float *result, unsigned int& auiOffset) {
   *result = 0.0f;
   const void *value = *reinterpret_cast<void *const *>(

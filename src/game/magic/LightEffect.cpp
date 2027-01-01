@@ -1139,7 +1139,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_LightEffect_AttachBestLightVisitor(
 
 // @f4 0x140c62500  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_LightEffect_AttachBestLightVisitor {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;

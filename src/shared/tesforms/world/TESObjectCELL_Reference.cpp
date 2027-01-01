@@ -1574,7 +1574,7 @@ struct LOADED_CELL_DATA {
     Member member;
 };
 
-// An object with an optional part at +0xd0.  src: reasoned name
+// An object with an optional part at +0xd0.  src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0xd0];
     LOADED_CELL_DATA* pLoadedData;
@@ -3786,14 +3786,14 @@ struct Record {
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(DispatchSink* sink, Record* record);
 
 bool TESObjectCELL_Reference_lambda_ba57f66f_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_ModelDB;
     uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(&dispatcher->sink, record);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(&dispatcher->sink, record);
         record->Ctrl;
     }
     return true;
@@ -3803,7 +3803,7 @@ bool TESObjectCELL_Reference_lambda_ba57f66f_operator_call(void* unused, Record*
 // @f4 0x1403e5210  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TESObjectCELL_Reference_lambda_ba57f66f_helper_func_cdecl(ManagedObject* const& object)
@@ -3812,7 +3812,7 @@ bool TESObjectCELL_Reference_lambda_ba57f66f_helper_func_cdecl(ManagedObject* co
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -5509,7 +5509,7 @@ extern "C" void* NiObjectNET_GetExtraData(void* a2, void* p);
 // The reference lock init.  src: traced callee
 extern "C" void BSSpinLock_Lock(void* p, uint32_t v);
 
-// The owner.  src: reasoned name
+// The owner.  src: PDB 1.10.155 (name)
 struct NiNode {
     uint8_t m_pad000[0x108];
     uint64_t m_uFlags;   // +0x108
@@ -8929,14 +8929,14 @@ void BSOcclusionShape::BSOcclusionShape_SetRotation(const NiMatrix3& arRotation)
 }   // namespace ns_BSOcclusionShape_SetRotation
 
 // @f4 0x1403eac50  bsmain/BSPortal.h:146
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct BSPortalSharedNode {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x140.  src: reasoned name
+// An object holding a counted pointer at +0x140.  src: PDB 1.10.155 (name)
 struct BSPortal {
     char unknown000[0x140];
     BSPortalSharedNode* spSharedGeometry;

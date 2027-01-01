@@ -1664,7 +1664,7 @@ struct REntryCache {
     uint32_t uiGrowThreshold;
     uint32_t uiTotalAllocated;
 
-    void LockRead(uint32_t& spins) {
+    void AcquireReadCtrl(uint32_t& spins) {
         int32_t cur = lock & 0x7FFFFFFF;
         VolInt expected(cur);
         VolInt desired(cur + 1);
@@ -1735,7 +1735,7 @@ Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)
     struct { uint32_t n; } uiSpins = { 0 };
 
     do {
-        LockRead(uiSpins.n);
+        AcquireReadCtrl(uiSpins.n);
         Entry** ppresult = BSResource_REntryCache_Search_BGSDistantObjectBlock(this, arID, &BSResource_REntryCache_deadbeef_BGSDistantObjectBlock);
         if (ppresult) {
             Entry* pFound = *ppresult;
@@ -2464,7 +2464,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -2490,7 +2490,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arFunctor) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_lambda_361d5998(this, arFunctor);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -2512,7 +2512,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -2538,7 +2538,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arFunctor) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_lambda_3ad60681(this, arFunctor);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -2560,7 +2560,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -2586,7 +2586,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arFunctor) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_lambda_149f6884(this, arFunctor);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -2608,7 +2608,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -2634,7 +2634,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arFunctor) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_lambda_bd2eb0f3(this, arFunctor);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -2656,7 +2656,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -2682,7 +2682,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arFunctor) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_lambda_56806a34(this, arFunctor);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -2985,8 +2985,8 @@ void VisitAcquiredStatefulObjects(BSResource_REntryCache* objects, VisitContext*
 }   // namespace ns_BSResource_REntryCache_ForEachImpl_lambda_56806a34
 
 // @f4 0x1407a9d20  bscore/bstintrusiverbtree.h:45
-// src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
-const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
+// src: PDB 1.10.155 name BSTIntrusiveRBTree::Iterate; description (ours): finds the neighboring node in tree order, ignoring the tagged parent color.
+const uintptr_t* BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
     if (node) {
         const uintptr_t* branch = reinterpret_cast<const uintptr_t*>(node[3]);
@@ -5021,7 +5021,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -5047,7 +5047,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arID) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfExistImpl_BGSDistantObjectBlock(this, arID);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -6423,7 +6423,7 @@ extern "C" {
 void __fastcall BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock(void* streamer, BSResource::StreamRequest** appDeadHead);
 BSResource::StreamRequest* __fastcall BSResource_Streamer_TableFind_BGSDistantObjectBlock(void* streamer, const BSResource::Entry* entry);
 BSResource::Entry* __fastcall BSResource_Streamer_AcquireEntry_BGSDistantObjectBlock(void* streamer, BSResource::StreamRequest* req, BSResource::CArgs* dst);
-BSResource::StreamRequest* __fastcall BSTIntrusiveRBTree_Iterate_BGSDistantObjectBlock(BSResource::StreamRequest* node);
+BSResource::StreamRequest* __fastcall BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(BSResource::StreamRequest* node);
 void __fastcall BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(BSResource::StreamRequest* node);
 void __fastcall BSResource_Streamer_ReleaseRequestList_BGSDistantObjectBlock(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 }
@@ -6453,7 +6453,7 @@ Entry* Streamer::PopMatchingEntry(const Entry* apEntry, CArgs& arArgsResult) {
         if (preq) {
             pentry = BSResource_Streamer_AcquireEntry_BGSDistantObjectBlock(this, preq, &arArgsResult);
             if (preq == pLowest) {
-                pLowest = BSTIntrusiveRBTree_Iterate_BGSDistantObjectBlock(preq);
+                pLowest = BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(preq);
             }
             BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(preq);
             StreamRequest** ppSlot = preq->ppTableSlot;
@@ -7740,7 +7740,7 @@ struct Streamer {
     void UnscheduleRequest(StreamRequest* apReq);
 };
 
-StreamRequest* BSTIntrusiveRBTree_Iterate_BGSDistantObjectBlock(StreamRequest* apReq);
+StreamRequest* BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(StreamRequest* apReq);
 void BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(StreamRequest* apReq);
 
 // BSResource::Streamer::UnscheduleRequest  src: PDB 1.10.155
@@ -7749,7 +7749,7 @@ void BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(StreamRequest* apReq);
 void Streamer::UnscheduleRequest(StreamRequest* apReq)
 {
     if (apReq == pLowest)
-        pLowest = BSTIntrusiveRBTree_Iterate_BGSDistantObjectBlock(apReq);
+        pLowest = BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(apReq);
     BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(apReq);
 }
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_BGSDistantObjectBlock

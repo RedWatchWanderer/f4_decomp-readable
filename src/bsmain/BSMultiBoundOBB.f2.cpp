@@ -320,8 +320,8 @@ public:
 class BSMultiBoundAABB : public BSMultiBoundShape
 {
 public:
-    NiPoint3A Center;        // name guessed
-    NiPoint3A HalfExtents;   // name guessed
+    NiPoint3A Center;        // src: PDB 1.10.155 (name)
+    NiPoint3A HalfExtents;   // src: PDB 1.10.155 (name)
 };
 
 class BSMultiBoundOBB : public BSMultiBoundAABB

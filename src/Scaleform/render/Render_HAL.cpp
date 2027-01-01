@@ -2035,8 +2035,8 @@ void Scaleform_ArrayBase_Clear_RenderTargetEntry(void* apArg1)
 }
 
 // @f4 0x142331b90  Scaleform/render/Render_HAL.h:264
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields10And8And0(uint8_t* fields) {
+// src: PDB 1.10.155 name Scaleform::Render::HAL::Stats::Clear; description (ours): initializes the selected object fields to their observed default values.
+void Scaleform_Render_HAL_Stats_Clear(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -3396,14 +3396,14 @@ void* Scaleform_ArrayBase_GetSize_Matrix4x4(Getter* self) {
 }   // namespace ns_Scaleform_ArrayBase_GetSize_Matrix4x4
 
 // @f4 0x1423330c0  Scaleform/kernel/sf_array.h:451
-// src: reasoned from layout — trivial getter returning the 8-byte field at offset 8
+// src: PDB 1.10.155 name Scaleform::ArrayBase::GetSize; description (ours): from layout — trivial getter returning the 8-byte field at offset 8
 // (an object's link/owner pointer); neighbouring trivial getters share this shape.
 struct Link8 {
     uint64_t reserved;
     void*    Data_Size;   // offset 8
 };
 
-void* getLink8(Link8* self) {
+void* Scaleform_ArrayBase_ArrayData_HMatrix_GetSize(Link8* self) {
     return self->Data_Size;
 }
 
@@ -6666,16 +6666,17 @@ void Scaleform_Render_MatrixState_SetUserMatrix(MatrixState* apThis, unsigned __
 }   // namespace ns_Scaleform_Render_MatrixState_SetUserMatrix_Render_HAL_2
 
 // @f4 0x142335b00  Scaleform/render/Render_HAL.cpp:68
-// An eight-float transform block.  src: reasoned name
+// src: PDB 1.10.155 name Scaleform::Render::MatrixState::SetViewportMatrix.
+// An eight-float transform block.
 struct Transform32
 {
     float M[8];
 };
 
-// The transform product: fills the first block and returns it.  src: reasoned name
+// The transform product: fills the first block and returns it.
 extern "C" Transform32& Scaleform_Render_operator_mul_Matrix2x4(Transform32& rOut, const Transform32& rA, const Transform32& rB);
 
-// The object this initialiser fills in.  src: reasoned name
+// The object this initialiser fills in.
 struct TransformHolder
 {
     uint8_t m_uiUnk000[0x10];
@@ -6687,12 +6688,12 @@ struct TransformHolder
     uint8_t m_uiUnk180[0x1e0 - 0x180];
     Transform32 m_kMat1E0;  // 0x1E0
 
-    void Init(const Transform32* pMat);
+    void SetViewportMatrix(const Transform32* pMat);
 };
 
 // Copies the given transform in, then stores the product of the two later blocks
-// into the 0x1E0 block.  src: reasoned name
-void TransformHolder::Init(const Transform32* pMat)
+// into the 0x1E0 block.
+void TransformHolder::SetViewportMatrix(const Transform32* pMat)
 {
     m_kMat010 = *pMat;
 

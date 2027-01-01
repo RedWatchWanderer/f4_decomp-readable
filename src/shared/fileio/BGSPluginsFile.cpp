@@ -19,7 +19,7 @@ template <class L, class R> struct ArrayEqualFunctor;
 // @f4 0x1400462d0  shared/fileio/BGSPluginsFile.cpp:36
 namespace ns_PluginsFile_GetPluginsFileAndPath {
 // A fixed string buffer with inline storage: the data pointer refers to the
-// inline array once the buffer has been grown.  src: FormatFixedString260
+// inline array once the buffer has been grown.  src: BSStringT_char_FixedLengthMemoryManagementPol_SPrintF
 struct BSStaticStringT_260 {
     char m_szInline[0x108];     // 0x000
     const char* pString;        // 0x108
@@ -34,14 +34,14 @@ extern "C" char BSUtilities_pLocalAppDataPath[];
 
 // Formats a string into a fixed buffer; the BSFixedString constructor.
 // src: symbol table
-extern "C" int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* buffer, const char* format, ...);
+extern "C" int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* buffer, const char* format, ...);
 extern "C" void BSFixedString_ctor_char(void* self, const char* text);
 
 // Names the string that holds the plugin list.  src: reasoned name
 void* PluginsFile_GetPluginsFileAndPath(void* self)
 {
     BSStaticStringT_260 outPath;
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&outPath, "%sPlugins.txt", BSUtilities_pLocalAppDataPath);
+    BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&outPath, "%sPlugins.txt", BSUtilities_pLocalAppDataPath);
     const char* text = outPath.pString ? outPath.pString : "";
     BSFixedString_ctor_char(self, text);
     return self;
@@ -119,7 +119,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetFileAttributesA(cons
 extern "C" __declspec(dllimport) int __stdcall SetFileAttributesA(const char* apFileName, unsigned long auiAttributes);
 
 // BSStringT<char,260,FixedLengthMemoryManagementPol>::SPrintF  // src: PDB 1.10.155
-int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(BSStringT<char, 260, FixedLengthMemoryManagementPol<260> >* apString, const char* apFormat, ...);
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStringT<char, 260, FixedLengthMemoryManagementPol<260> >* apString, const char* apFormat, ...);
 
 // TESFile::GetChecked  // src: PDB 1.10.155
 bool TESFile_GetChecked(TESFile* apFile);
@@ -159,7 +159,7 @@ namespace PluginsFile
         strpluginName.pString = nullptr;
         strpluginName.sLen = 0;
         strpluginName.sMaxLen = 0;
-        BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strpluginName, "%sPlugins.txt", BSUtilities_pLocalAppDataPath);
+        BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strpluginName, "%sPlugins.txt", BSUtilities_pLocalAppDataPath);
 
         BSFixedString strdataFilename;
         BSFixedString_ctor_char(&strdataFilename, strpluginName.pString ? strpluginName.pString : "");
@@ -195,7 +195,7 @@ namespace PluginsFile
                         strpluginName.sMaxLen = 0;
 
                         bool bChecked = TESFile_GetChecked(pfile);
-                        BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strpluginName, "%s%s\n", bChecked ? "*" : "", pfile->m_Filename);
+                        BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strpluginName, "%s%s\n", bChecked ? "*" : "", pfile->m_Filename);
 
                         unsigned int uiLength = strpluginName.sLen == 0xFFFF
                                                     ? (unsigned int)strlen(strpluginName.pString)
@@ -416,20 +416,22 @@ void BSSystemFile_Flush(layout::BSSystemFile* self)
 }
 
 // @f4 0x140046b70  bscore/bsstring.h:813
+// src: PDB 1.10.155 name BSStringT::SPrintF.
 class FixedStringBuffer260;
-int BSStringT_char_260_FixedLengthMemoryManagementPol_VSPrintF(FixedStringBuffer260* output, const char* format, va_list args);
+int VSPrintF(FixedStringBuffer260* output, const char* format, va_list args);
 
 // src: the formatting helper assigns the formatted text to a 260-byte inline buffer.
-int FormatFixedString260(FixedStringBuffer260* output, const char* apFormat, ...)
+int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(FixedStringBuffer260* output, const char* apFormat, ...)
 {
     va_list args;
     va_start(args, apFormat);
-    int ires = BSStringT_char_260_FixedLengthMemoryManagementPol_VSPrintF(output, apFormat, args);
+    int ires = VSPrintF(output, apFormat, args);
     va_end(args);
     return ires;
 }
 
 // @f4 0x140046bc0  bscore/bsstring.h:779
+// src: PDB 1.10.155 name BSStringT::VSPrintF.
 struct BSString {
     uint8_t inlineBuf[0x108];
     char* pString;
@@ -437,11 +439,10 @@ struct BSString {
     uint16_t sMaxLen;
 
     // Formats into a stack buffer, truncating oversized format strings, and assigns into inline or heap storage.
-    // src: reasoned name
-    int Format(char* fmt, va_list args);
+    int VSPrintF(char* fmt, va_list args);
 };
 
-int BSString::Format(char* fmt, va_list args) {
+int BSString::VSPrintF(char* fmt, va_list args) {
     char buf[0x1000];
     if (strlen(fmt) > 0x1000) {
         fmt[0xfff] = '\0';

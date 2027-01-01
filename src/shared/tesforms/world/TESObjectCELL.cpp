@@ -1103,8 +1103,9 @@ int32_t TESObjectCELL_GetGroupSubBlockKey(TESForm* form)
 }   // namespace ns_TESObjectCELL_GetGroupSubBlockKey
 
 // @f4 0x1403ae840  shared/tesforms/world/TESObjectCELL.cpp:2456
+// src: PDB 1.10.155 name TESObjectCELL::CalcExtGroupBlockKey.
 // src: groups signed cell coordinates in 32-cell intervals and packs the resulting pair.
-uint32_t PackCellBlockCoordinates(int aiX, int aiY)
+uint32_t TESObjectCELL_CalcExtGroupBlockKey(int aiX, int aiY)
 {
     int16_t column = static_cast<int16_t>(aiX >> 5);
     uint16_t row = static_cast<uint16_t>(aiY >> 5);
@@ -1112,8 +1113,9 @@ uint32_t PackCellBlockCoordinates(int aiX, int aiY)
 }
 
 // @f4 0x1403ae860  shared/tesforms/world/TESObjectCELL.cpp:2471
+// src: PDB 1.10.155 name TESObjectCELL::CalcExtGroupSubBlockKey.
 // src: groups signed cell coordinates in 8-cell intervals and packs the resulting pair.
-uint32_t PackCellSubBlockCoordinates(int aiX, int aiY)
+uint32_t TESObjectCELL_CalcExtGroupSubBlockKey(int aiX, int aiY)
 {
     int16_t column = static_cast<int16_t>(aiX >> 3);
     uint16_t row = static_cast<uint16_t>(aiY >> 3);
@@ -1313,8 +1315,8 @@ uint8_t TESObjectCELL_GetPersistentCell(const BGSMovableStatic* object)
 }
 
 // @f4 0x1403af4b0  shared/tesforms/world/TESObjectCELL.cpp:9419
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask400(uint32_t* fields, bool abVal) {
+// src: PDB 1.10.155 name TESObjectCELL::SetPersistentCell; description (ours): sets or clears one field bit according to the requested state.
+void TESObjectCELL_SetPersistentCell(uint32_t* fields, bool abVal) {
     if (abVal) {
         fields[4] |= 0x400;
     } else {
@@ -3339,9 +3341,10 @@ extern "C" void TESObjectCELL_SetDataFogHeightRange(TESObjectCELL_SetDataFogHeig
 }
 
 // @f4 0x1403b0cc0  shared/tesforms/world/TESObjectCELL.cpp:3504
+// src: PDB 1.10.155 name TESObjectCELL::GetDataFogFarHeightMid.
 extern float BGSLightingTemplate_GetDataFogFarHeightMid(const void *owner);
 // src: reasoned lookup of a captured value with an optional owner override.
-float GetCapturedOverrideScalar(const void *capture) {
+float TESObjectCELL_GetDataFogFarHeightMid(const void *capture) {
   const uint8_t *data = static_cast<const uint8_t *>(capture);
   if (data[0x40] & 1) {
     const void *entry = *reinterpret_cast<void *const *>(data + 0x50);
@@ -3623,6 +3626,7 @@ extern "C" void TESObjectCELL_SetDataFogClamp(TESObjectCELL_SetDataFogClamp_Targ
 }
 
 // @f4 0x1403b0e80  shared/tesforms/world/TESObjectCELL.cpp:3625
+// src: PDB 1.10.155 name TESObjectCELL::GetDataFogHighDensityScale.
 struct ScaleSource {
     uint8_t unknown00[0x58];
     uint8_t flags;
@@ -3641,8 +3645,8 @@ struct ScaledObject {
 
 float BGSLightingTemplate_GetDataFogHighDensityScale(void* scaleOverride);
 
-// src: reasoned name (reads the scale from the object's source, or from its override, else 1.0)
-float GetObjectScale(ScaledObject* object)
+// description (ours): (reads the scale from the object's source, or from its override, else 1.0)
+float TESObjectCELL_GetDataFogHighDensityScale(ScaledObject* object)
 {
     if (object->flags & 1) {
         ScaleSource* source = object->source;
@@ -3814,9 +3818,10 @@ extern "C" void TESObjectCELL_SetDataLightFadeStart(TESObjectCELL_SetDataLightFa
 }
 
 // @f4 0x1403b0fd0  shared/tesforms/world/TESObjectCELL.cpp:3130
+// src: PDB 1.10.155 name TESObjectCELL::GetDataLightFadeEnd.
 extern float BGSLightingTemplate_GetDataLightFadeEnd(const void *owner);
 // src: reasoned lookup of a captured value with an optional owner override.
-float GetCapturedOverrideWeight(const void *capture) {
+float TESObjectCELL_GetDataLightFadeEnd(const void *capture) {
   const uint8_t *data = static_cast<const uint8_t *>(capture);
   if (data[0x40] & 1) {
     const void *entry = *reinterpret_cast<void *const *>(data + 0x50);
@@ -4056,9 +4061,10 @@ void TESObjectCELL::SetDataCoord(int32_t aiX, int32_t aiY)
 }   // namespace ns_TESObjectCELL_SetDataCoord
 
 // @f4 0x1403b1160  shared/tesforms/world/TESObjectCELL.cpp:2846
+// src: PDB 1.10.155 name TESObjectCELL::GetDataDirectionalAmbientColor.
 extern int32_t BGSLightingTemplate_GetDataDirectionalAmbientColor(const void *owner, int32_t index);
 // src: reasoned lookup of a captured value with an optional owner override.
-int32_t GetCapturedOverrideComponent(const void *capture, int32_t index) {
+int32_t TESObjectCELL_GetDataDirectionalAmbientColor(const void *capture, int32_t index) {
   const uint8_t *data = static_cast<const uint8_t *>(capture);
   if (data[0x40] & 1) {
     const void *entry = *reinterpret_cast<void *const *>(data + 0x50);
@@ -5112,7 +5118,7 @@ struct LOADED_CELL_DATA {
     NiNode* spCell3D;
 };
 
-// An object with an optional part at +0xd0.  src: reasoned name
+// An object with an optional part at +0xd0.  src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0xd0];
     LOADED_CELL_DATA* pLoadedData;
@@ -5324,7 +5330,7 @@ namespace ns_TESObjectCELL_GetOwnershipRank {
 struct Part;
 int ExtraDataList_GetRank(Part* part);
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0x48];
     Part* spExtraList;
@@ -5816,8 +5822,8 @@ bool TESObjectCELL::HasLoadedCombinedObjects()
 }   // namespace ns_TESObjectCELL_HasLoadedCombinedObjects
 
 // @f4 0x1403b3870  shared/tesforms/world/TESObjectCELL.cpp:14277
-// src: reasoned — tests a count in an optional object state block.
-uint32_t HasObjectStateCount(const TESObjectCELL* object) {
+// src: PDB 1.10.155 name TESObjectCELL::HasAttachedCombinedObjects; description (ours): — tests a count in an optional object state block.
+uint32_t TESObjectCELL_HasAttachedCombinedObjects(const TESObjectCELL* object) {
   layout::LOADED_CELL_DATA* state = reinterpret_cast<layout::LOADED_CELL_DATA*>(object->pLoadedData);
   uint32_t result = 0;
   if (state) {
@@ -5828,7 +5834,7 @@ uint32_t HasObjectStateCount(const TESObjectCELL* object) {
 
 // @f4 0x1403b3890  shared/tesforms/world/TESObjectCELL.cpp:4556
 namespace ns_TESObjectCELL_GetHasLockList {
-// The looked-up result with its type byte.  src: reasoned name
+// The looked-up result with its type byte.  src: PDB 1.10.155 (name)
 struct BGSListForm
 {
     uint8_t pad000[0x1a];
@@ -5850,7 +5856,7 @@ extern "C" BGSListForm* ExtraDataList_GetLockList(void* p);
 extern "C" int BGSListForm_QSizeOfArray(BGSListForm* r);
 
 // Returns true unless the result is missing or the type is the special one.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool TESObjectCELL::GetHasLockList()
 {
     BGSListForm* r = ExtraDataList_GetLockList(spExtraList);
@@ -7562,7 +7568,7 @@ struct TESObjectCELL {
 };
 
 // Selects the value for the target and applies it.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESObjectCELL::SetWaterType(TESWaterForm* apWater)
 {
     void* pdefwater = pDefaultWater;
@@ -7876,7 +7882,7 @@ void TESObjectCELL::TESObjectCELL_CheckSkyCellActorsProcessLevel() throw()
 
 // @f4 0x1403b5540  shared/tesforms/world/TESObjectCELL.cpp:2489
 namespace ns_TESObjectCELL_SetInterior {
-// An object with 16-bit flags at +0x40.  src: reasoned name
+// An object with 16-bit flags at +0x40.  src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0x40];
     uint16_t sCellFlags;
@@ -8062,8 +8068,8 @@ bool TESObjectCELL::GetOffLimits()
 }   // namespace ns_TESObjectCELL_GetOffLimits
 
 // @f4 0x1403b5670  shared/tesforms/world/TESObjectCELL.cpp:2577
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask20000(uint32_t* fields, bool abVal) {
+// src: PDB 1.10.155 name TESObjectCELL::SetOffLimits; description (ours): sets or clears one field bit according to the requested state.
+void TESObjectCELL_SetOffLimits(uint32_t* fields, bool abVal) {
     if (abVal) {
         fields[4] |= 0x20000;
     } else {
@@ -8205,7 +8211,7 @@ uint8_t TESObjectCELL_PlayerFollowersCantWarpHere(const void* cell)
 // @f4 0x1403b57a0  shared/tesforms/world/TESObjectCELL.cpp:2667
 namespace ns_TESObjectCELL_SetPlayerFollowersCantWarpHere {
 // TESObjectCELL_SetPlayerFollowersCantWarpHere: sets or clears flag 0x2000 of the 16-bit flags at +0x40.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct TESObjectCELL {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08
@@ -9131,7 +9137,7 @@ namespace ns_TESObjectCELL_RemoveAutoWaterFromWaterCollisionManager {
 struct Part;
 void BGSWaterCollisionManager_BGSWaterUpdateI_RemoveFromList(Part* part);
 
-// An object with an optional part at +0x88.  src: reasoned name
+// An object with an optional part at +0x88.  src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0x88];
     Part* spAutoWater;
@@ -9149,13 +9155,13 @@ void TESObjectCELL::TESObjectCELL_RemoveAutoWaterFromWaterCollisionManager()
 
 // @f4 0x1403b81f0  shared/tesforms/world/TESObjectCELL.cpp:1159
 namespace ns_TESObjectCELL_SetDecalsQueued {
-// The part's byte setting at +0x214.  src: reasoned name
+// The part's byte setting at +0x214.  src: PDB 1.10.155 (name)
 struct LOADED_CELL_DATA {
     char unknown000[0x214];
     bool bDecalsQueued;
 };
 
-// An object with an optional part at +0xd0.  src: reasoned name
+// An object with an optional part at +0xd0.  src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0xd0];
     LOADED_CELL_DATA* pLoadedData;
@@ -10163,7 +10169,7 @@ unsigned int TESObjectCELL::FindTeleportDoorsForLocation(const NiPoint3 &arLocat
 // @f4 0x1403bafb0  shared/tesforms/world/TESObjectCELL.cpp:6966
 namespace ns_TESObjectCELL_GetCOCPlacementInfo {
 
-// The sub-object the reference's position is read from.  src: reasoned name
+// The sub-object the reference's position is read from.  src: PDB 1.10.155 (name)
 struct EXTERIOR_DATA {
     uint8_t m_pad00[0x1c];
     float fWorldX;  // +0x1c
@@ -10900,7 +10906,7 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
 // @f4 0x1403bce30  shared/tesforms/world/TESObjectCELL.cpp:8438
 namespace ns_TESObjectCELL_IsPointInCellExterior {
 // Cell-grid coordinates of a map cell (4096 world units per cell).
-// src: reasoned name (the grid PackCellBlockCoordinates in this unit uses)
+// src: reasoned name (the grid TESObjectCELL_CalcExtGroupBlockKey in this unit uses)
 struct CellGridCoordinates
 {
     int32_t x;
@@ -11060,7 +11066,7 @@ extern "C" int TESForm_GetFormTypeFromFormString(int aType);
 // The form type of the base.  src: reasoned name
 extern "C" int formEnumString_2_iFormString;
 
-// The object.  src: reasoned name
+// The object.  src: PDB 1.10.155 (name)
 struct FORM
 {
     int form;    // 0x00
@@ -11762,7 +11768,7 @@ bool TESObjectCELL::GetHasTempData() const
 
 // @f4 0x1403be470  shared/tesforms/world/TESObjectCELL.cpp:9311
 namespace ns_TESObjectCELL_SetHasTempData {
-// An object with 16-bit flags at +0x40.  src: reasoned name
+// An object with 16-bit flags at +0x40.  src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0x40];
     uint16_t sCellFlags;
@@ -13341,7 +13347,7 @@ struct TESObjectCELL
     void SetAllRefsLoaded();
 };
 
-// src: reasoned name (marks every reference of a cell as loaded)
+// src: PDB 1.10.155 (name) (marks every reference of a cell as loaded)
 void TESObjectCELL::SetAllRefsLoaded()
 {
     LOADED_CELL_DATA* pLoadedData = this->pLoadedData;
@@ -13379,13 +13385,13 @@ extern "C" uint32_t TESObjectCELL_GetQueuedRefCount(const TESObjectCELL* self)
 
 // @f4 0x1403c2130  shared/tesforms/world/TESObjectCELL.cpp:9576
 namespace ns_TESObjectCELL_ClearQueuedRefCount {
-// The part's setting at +0x204.  src: reasoned name
+// The part's setting at +0x204.  src: PDB 1.10.155 (name)
 struct LOADED_CELL_DATA {
     char unknown000[0x204];
     uint32_t iQueuedRefCount;
 };
 
-// An object with an optional part at +0xd0.  src: reasoned name
+// An object with an optional part at +0xd0.  src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0xd0];
     LOADED_CELL_DATA* pLoadedData;
@@ -13479,13 +13485,13 @@ extern "C" uint32_t TESObjectCELL_GetCriticalQueuedRefCount(const TESObjectCELL*
 
 // @f4 0x1403c21d0  shared/tesforms/world/TESObjectCELL.cpp:9658
 namespace ns_TESObjectCELL_ClearCriticalQueuedRefCount {
-// The part's setting at +0x200.  src: reasoned name
+// The part's setting at +0x200.  src: PDB 1.10.155 (name)
 struct LOADED_CELL_DATA {
     char unknown000[0x200];
     uint32_t iCriticalQueuedRefCount;
 };
 
-// An object with an optional part at +0xd0.  src: reasoned name
+// An object with an optional part at +0xd0.  src: PDB 1.10.155 (name)
 struct TESObjectCELL {
     char unknown000[0xd0];
     LOADED_CELL_DATA* pLoadedData;
@@ -14695,7 +14701,7 @@ void TESObjectCELL::ActivateAllSubmergedReferencesIslands() {
 
 // @f4 0x1403c2f70  shared/tesforms/world/TESObjectCELL.cpp:13313
 namespace ns_TESObjectCELL_QueueGrassData {
-// TESObjectCELL_QueueGrassData: when the object has both of its parts, hands it to the manager while the
+// TESObjectCELL::QueueGrassData: when the object has both of its parts, hands it to the manager while the
 // manager is active, otherwise to the fallback handler.
 
 class TESObjectLAND;
@@ -15073,7 +15079,7 @@ void TESObjectCELL_DetachHavokForReferences(TESObjectCELL* self)
 
 // @f4 0x1403c32d0  shared/tesforms/world/TESObjectCELL.cpp:10422
 namespace ns_TESObjectCELL_DetachHavokForActors {
-// The intrusive reference count base at +0x20 of an entry.  src: reasoned name
+// The intrusive reference count base at +0x20 of an entry.  src: PDB 1.10.155 (name)
 class NiRefObject
 {
 public:
@@ -19585,7 +19591,7 @@ extern "C" int TESObjectCELL_lambda_838016af_operator_call(Cls* self, Cls* other
 
 // @f4 0x1403ca100  shared/tesforms/world/TESObjectCELL.cpp:12739
 namespace ns_TESObjectCELL_lambda_6544b12f_operator_call {
-// A reference-counted engine object: the vtable, then the shared count.  src: reasoned name
+// A reference-counted engine object: the vtable, then the shared count.  src: PDB 1.10.155 (name)
 class NiRefObject {
 public:
     virtual void Unknown0();
@@ -20727,14 +20733,14 @@ struct Record {
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(DispatchSink* sink, Record* record);
 
 bool TESObjectCELL_lambda_2d4f3138_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_ModelDB;
     uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(&dispatcher->sink, record);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(&dispatcher->sink, record);
         record->Ctrl;
     }
     return true;
@@ -20745,7 +20751,7 @@ bool TESObjectCELL_lambda_2d4f3138_operator_call(void* unused, Record** aHandle)
 namespace ns_TESObjectCELL_lambda_2d4f3138_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TESObjectCELL_lambda_2d4f3138_helper_func_cdecl(ManagedObject* const& aHandle)
@@ -20754,7 +20760,7 @@ bool TESObjectCELL_lambda_2d4f3138_helper_func_cdecl(ManagedObject* const& aHand
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;

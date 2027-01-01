@@ -1080,7 +1080,7 @@ struct FadeCallback
 };
 
 // Releases the held object and clears the state.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void FadeCallback::Disable()
 {
     if (spMenu != NULL)

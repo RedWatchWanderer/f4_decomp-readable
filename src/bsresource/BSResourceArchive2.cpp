@@ -256,7 +256,7 @@ struct DataReader {
     void* GetData(void* a, void* b);
 };
 
-// src: reasoned; BSResource_Archive2_DataReader_DataLoader_GetData on the owner with this object and the two values. Name unknown.
+// src: reasoned; BSResource_Archive2_DataReader_DataLoader_GetData on the owner with this object and the two values.
 void* DataReader::GetData(void* apBuffer, void* aSize)
 {
     return BSResource_Archive2_DataReader_DataLoader_GetData(pDataLoader, this, apBuffer, aSize);
@@ -274,7 +274,7 @@ struct DataReader {
     int NextString();
 };
 
-// src: reasoned; BSResource_Archive2_DataReader_StringLoader_NextString on the resource with this object, or 8 without a resource. Name unknown.
+// src: reasoned; BSResource_Archive2_DataReader_StringLoader_NextString on the resource with this object, or 8 without a resource.
 int DataReader::NextString()
 {
     void* resource = this->pStringLoader;
@@ -328,7 +328,7 @@ struct DataReader {
     unsigned int QCurrentStringLength() const;
 };
 
-// src: reasoned; the resource 16-bit value, or 0 without a resource. Name unknown.
+// src: reasoned; the resource 16-bit value, or 0 without a resource.
 unsigned int DataReader::QCurrentStringLength() const
 {
     StringLoader* resource = this->pStringLoader;
@@ -1033,11 +1033,12 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::StandardRead(void* apB
 }   // namespace ns_BSResource_Archive2_ReaderStream_StandardRead
 
 // @f4 0x141b71040  bsresource/BSResourceArchive2.cpp:1724
+// src: PDB 1.10.155 name BSResource::Archive2::ReaderStream::StandardSeek.
 extern uint32_t BSResource_Archive2_ReaderStream_StandardRead(void *stream, uint32_t origin, uint64_t distance,
                               uint64_t *transferred);
 
 // src: reasoned stream advance with a cumulative position output.
-uint32_t AdvanceCountedStream(void *stream, uint64_t aBytes,
+uint32_t BSResource_Archive2_ReaderStream_StandardSeek(void *stream, uint64_t aBytes,
                               uint64_t *arPos) {
   uint64_t readb = 0;
   uint32_t eresult = BSResource_Archive2_ReaderStream_StandardRead(stream, 0, aBytes, &readb);
@@ -4245,7 +4246,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~Item(); Page* cur = pHead; ++pCurrHeadPos; if (pCurrHeadPos >= &cur->cBuffer[32]) PopFrontPage(cur, cur->pNext); --Size; }
     while (pHead != NULL) { PopFrontPage(pHead, pHead->pNext); }
@@ -5966,7 +5967,7 @@ struct BSTObjectArena {
 };
 
 // Destroys conditional queued strings and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();

@@ -319,41 +319,41 @@ void BSVirtualPathingNode_Read(char* object, void* arStream)
 }
 
 // @f4 0x1424fb880  bspathfinding/BSVirtualPathingNode.cpp:267
-// Runs the setup step shared by both paths.  src: reasoned name
+// src: PDB 1.10.155 name BSVirtualPathingNode::Write.
+// Runs the setup step shared by both paths.
 extern "C" void BSPathingLocation_Write(void* self, void* object);
 
-// The table of the object being configured.  src: reasoned name
+// The table of the object being configured.
 struct ObjectVTable {
     void* unknown[4];
     void (*DoWrite)(void* object, int32_t value);  // 0x20
 };
 
-// The object being configured.  src: reasoned name
+// The object being configured.
 struct ConfigObject {
     ObjectVTable* vtable;  // 0x00
 };
 
-// The optional helper object.  src: reasoned name
+// The optional helper object.
 struct HelperVTable {
     void* unknown[2];
     int32_t (*GetType)(void* helper);          // 0x10
     void (*Write)(void* helper, void* object);  // 0x18
 };
 
-// The helper object.  src: reasoned name
+// The helper object.
 struct Helper {
     HelperVTable* vtable;  // 0x00
 };
 
-// The owner of the optional helper.  src: reasoned name
+// The owner of the optional helper.
 struct Owner {
     uint8_t pad00[0x30];
     Helper* spActionAtNode;  // 0x30
 };
 
 // Configures the object from the helper when one is present.
-// src: reasoned name
-void Owner_Configure(Owner* self, ConfigObject* object)
+void BSVirtualPathingNode_Write(Owner* self, ConfigObject* object)
 {
     BSPathingLocation_Write(self, object);
 

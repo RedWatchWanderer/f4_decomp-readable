@@ -39,7 +39,7 @@ void hkVector4f_setMul4(__m128* result, const __m128* a, const __m128* b)
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define g_vectorfConstants g_vectorfConstants_2
 
-// src: reasoned name (hkcdRay from the SDK's hkcdRay.h/.inl, members under their real names)
+// src: PDB 1.10.155 (name) (hkcdRay from the SDK's hkcdRay.h/.inl, members under their real names)
 struct hkcdRay
 {
     void setEndPoints(hkVector4fParameter start, hkVector4fParameter end, hkSimdFloat32Parameter fraction);

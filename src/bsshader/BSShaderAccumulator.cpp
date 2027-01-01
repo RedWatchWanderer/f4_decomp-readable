@@ -3393,7 +3393,7 @@ BSMultiIndexTriShape* BSMultiIndexTriShape::QAdditionalShaderProperty() { return
 // @f4 0x14282fa60  bsshader/BSBatchRenderer.h:460
 namespace ns_BSBatchRenderer_QAutoClearPasses {
 // BSBatchRenderer_QAutoClearPasses: returns the byte at +0x350.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSBatchRenderer {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

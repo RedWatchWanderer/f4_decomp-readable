@@ -2548,7 +2548,7 @@ inline const T* AddressOf(const T& arObject)
 extern float AITimer_fTimer;
 
 // src: PC_PDB_2019 (AITimer; 8 bytes)
-// src: reasoned name (the two times the timer keeps)
+// src: PDB 1.10.155 (name) (the two times the timer keeps)
 class AITimer
 {
 public:

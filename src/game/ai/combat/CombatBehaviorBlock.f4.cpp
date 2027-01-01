@@ -1709,7 +1709,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -1732,8 +1732,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
 
         template <class T>
         T* Get() const;
@@ -2631,7 +2631,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -2662,8 +2662,8 @@ public:
             return reinterpret_cast<T*>(pThread->Stack.pBuffer + pThread->StackFrameArray[uiStackIndex].second);
         }
 
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
     };
     enum STATUS : int;
     enum STATE : int;
@@ -2686,7 +2686,7 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-// src: reasoned name (the flag the bash behavior checks before it starts an attack); the rest of the layout is unknown
+// src: PDB 1.10.155 (name) (the flag the bash behavior checks before it starts an attack); the rest of the layout is unknown
 class CombatState
 {
 public:
@@ -3098,9 +3098,9 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;        // name inferred
-    unsigned uiBufferSize;  // name inferred
-    unsigned uiSize;      // name inferred
+    char* pBuffer;        // src: PDB 1.10.155 (name)
+    unsigned uiBufferSize;  // src: PDB 1.10.155 (name)
+    unsigned uiSize;      // src: PDB 1.10.155 (name)
 };
 
 template <class T, class U>
@@ -3121,8 +3121,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
     };
     enum STATUS : int;
     enum STATE : int;

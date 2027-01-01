@@ -1443,9 +1443,9 @@ void Scaleform_GFx_ConvertSwfLineStyles(void)
 }
 
 // @f4 0x14231a370  Scaleform/gfx/GFx_ShapeSwf.cpp:302
-// src: reasoned name — flag-mask normalizer. Copies the low ten flag bits into
+// src: PDB 1.10.155 name Scaleform::GFx::StrokeStyleSwfReader::ConvertSwfLineStyles; description (ours): — flag-mask normalizer. Copies the low ten flag bits into
 // the result, with a combined-flag case for the pair of bits 1 and 2.
-uint32_t NormalizeFlagMask(uint32_t flags) {
+uint32_t Scaleform_GFx_StrokeStyleSwfReader_ConvertSwfLineStyles(uint32_t flags) {
     uint32_t result = 0;
     if (flags & 1u) result = 1u;
     if (flags & 2u) result |= 2u;

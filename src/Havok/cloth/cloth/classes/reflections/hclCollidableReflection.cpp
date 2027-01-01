@@ -6,7 +6,7 @@
 
 // @f4 0x141dfa2d0  Havok/cloth/cloth/classes/reflections/hclCollidableReflection.cpp:77
 namespace ns_finishLoadedObjecthclCollidable {
-// Same code as 0x141df8ec0 (matched). Original name unknown.
+// Same code as 0x141df8ec0 (matched).
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthclCollidable(uint64_t p)
 
 // @f4 0x141dfa300  Havok/cloth/cloth/classes/reflections/hclCollidableReflection.cpp:83
 namespace ns_cleanupLoadedObjecthclCollidable {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclCollidable;
 

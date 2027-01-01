@@ -5247,11 +5247,11 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    BGSProjectile* pProjectileBase;   // 18  src: reasoned name
-    TESObjectREFR* pShooter;          // 20  src: reasoned name
+    BGSProjectile* pProjectileBase;   // 18  src: PDB 1.10.155 (name)
+    TESObjectREFR* pShooter;          // 20  src: PDB 1.10.155 (name)
     uint64_t pShooterCombatController;
-    BGSObjectInstance FromWeapon;    // 30  src: reasoned name
-    TESAmmo* pFromAmmo;               // 40  src: reasoned name
+    BGSObjectInstance FromWeapon;    // 30  src: PDB 1.10.155 (name)
+    TESAmmo* pFromAmmo;               // 40  src: PDB 1.10.155 (name)
     uint64_t unk48;
     uint64_t unk50;
     uint64_t pHomingTarget;

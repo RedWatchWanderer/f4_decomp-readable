@@ -467,11 +467,12 @@ void* ConcreteObjectFormFactory_BGSFootstep_114_73_6_GetObjectName(ConcreteObjec
 }   // namespace ns_ConcreteObjectFormFactory_BGSFootstep_114_73_6_GetObjectName
 
 // @f4 0x1404aa6a0  shared/formcomponents/TESForm.h:234
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectType.
 class IFormFactory;
 enum class OBJECT_TYPE;
 
 // src: BGSFootstep factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetBGSFootstepFactoryObjectType(const IFormFactory*)
+OBJECT_TYPE ConcreteObjectFormFactory_BGSFootstep_GetObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x49);
 }

@@ -2034,7 +2034,7 @@ struct CallbackWrapper : public Base {
 };
 
 // Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
     : Base(o)
     , a40(0)

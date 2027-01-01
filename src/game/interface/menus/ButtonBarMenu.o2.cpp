@@ -357,7 +357,7 @@ void ButtonHintDataVector_dtor(uint64_t self)
 // @f4 0x140b077b0
 namespace ns_ButtonHintDataWithClone_dtor {
 // ButtonHintDataWithClone_dtor: runs ButtonHintData_dtor on its part at +0x98, then ButtonHintData_dtor on itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ButtonHintData {
     uint64_t pObjectInterface;  // 00
 

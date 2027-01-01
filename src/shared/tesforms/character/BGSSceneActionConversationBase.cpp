@@ -389,7 +389,7 @@ struct ArrayMember
     BSTArrayBase base;            // 0x10
 };
 
-// The object holding the array at 0x68.  src: reasoned name
+// The object holding the array at 0x68.  src: PDB 1.10.155 (name)
 struct BGSSceneActionConversationBase
 {
     char pad000[0x68];
@@ -452,7 +452,7 @@ public:
     DialogueTargetIDArray iHeadTrackTargetA; // 68 DTID
 };
 
-// src: reasoned name (vtable slot 5 of BGSSceneActionConversationBase: copies another action's data)
+// src: PDB 1.10.155 (name) (vtable slot 5 of BGSSceneActionConversationBase: copies another action's data)
 void BGSSceneActionConversationBase::Copy(const BGSSceneActionConversationBase& apCopy)
 {
     BGSSceneAction_Copy(apCopy);
@@ -822,6 +822,7 @@ int BGSSceneActionConversationBase_lambda_e518e282_operator_call(TypeMatcher* ma
 }   // namespace ns_BGSSceneActionConversationBase_lambda_e518e282_operator_call
 
 // @f4 0x1402c1900  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -838,8 +839,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove_1402c1900(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -1476,7 +1477,7 @@ struct BSTScatterTableBase {
 void  MemoryManager_UpdateInitState(void* lock, void* state);
 void* MemoryManager_Allocate(void* lock, unsigned long long size, void* a3, void* a4);
 void  MemoryManager_Deallocate(void* lock, void* data, unsigned int flags);
-void  BSTScatterTableKernel_SetAt_TESTopic_BGSScene_BSTScatterTableHeapAllocator(BSTScatterTableBase* self, BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* table,
+void  SetAt(BSTScatterTableBase* self, BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* table,
                     unsigned long long key, BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* cell);
 
 // Doubles the bucket table (minimum 8 cells of 24 bytes), taking it from the
@@ -1521,7 +1522,7 @@ void BSTScatterTableBase_Rehash_TESTopic_BGSScene(BSTScatterTableBase* self)
             while (uioldsize != 0) {
                 --uioldsize;
                 if (pentry->pNext != NULL) {
-                    BSTScatterTableKernel_SetAt_TESTopic_BGSScene_BSTScatterTableHeapAllocator(self, self->pTable, pentry->Key >> 3, pentry);
+                    SetAt(self, self->pTable, pentry->Key >> 3, pentry);
                 }
                 ++pentry;
             }
@@ -1535,23 +1536,23 @@ void BSTScatterTableBase_Rehash_TESTopic_BGSScene(BSTScatterTableBase* self)
 }   // namespace ns_BSTScatterTableBase_Rehash_TESTopic_BGSScene
 
 // @f4 0x1402c2380  bscore/bsthashmap.h:238
-void BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(void* apThis, void* apA, unsigned int auiB, unsigned __int64* apC, void** apOut);
+void BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(void* apThis, void* apA, unsigned int auiB, unsigned __int64* apC, void** apOut);
 
 void BSTHashMapBase_Remove_TESTopic_BGSScene(char* apThis, unsigned __int64* apKey)
 {
 	void* pOut;
 	char* pBase = apThis + 8;
-	BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(pBase, *reinterpret_cast<void**>(pBase + 0x20), static_cast<unsigned int>(*apKey >> 3), apKey, &pOut);
+	BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(pBase, *reinterpret_cast<void**>(pBase + 0x20), static_cast<unsigned int>(*apKey >> 3), apKey, &pOut);
 }
 
 // @f4 0x1402c23b0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_TESTopic_BGSScene {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_TESTopic_BGSScene(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TESTopic_BGSScene
 
@@ -1563,17 +1564,18 @@ struct BSTScatterTableBase
     void* pTable;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(BSTScatterTableBase* object, void* source, uint32_t index, const uint64_t& key, uint64_t* result);
+void BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(BSTScatterTableBase* object, void* source, uint32_t index, const uint64_t& key, uint64_t* result);
 
 void BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene(BSTScatterTableBase* object, const uint64_t& aKey)
 {
     uint32_t index = static_cast<uint32_t>(aKey >> 3);
     uint64_t result;
-    BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(object, object->pTable, index, aKey, &result);
+    BSTScatterTableKernel_TESTopic_ptr_BGSScene_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(object, object->pTable, index, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene
 
 // @f4 0x1402c2410  bscore/BSTScatterTable.h:370
+// src: PDB 1.10.155 name BSTScatterTableKernel::SetAt.
 struct Item_1402c2410 {
     uint64_t key;
     uint64_t val;
@@ -1598,11 +1600,10 @@ struct Table_1402c2410 {
     Entry_1402c2410* pTerminator;
 
     // Inserts a 24-byte scatter-table entry indexed by shifted pointer key.
-    // src: reasoned name
-    bool Insert_1402c2410(Entry_1402c2410* entries, uint32_t hash, const Item_1402c2410& item);
+    bool SetAt(Entry_1402c2410* entries, uint32_t hash, const Item_1402c2410& item);
 };
 
-bool Table_1402c2410::Insert_1402c2410(Entry_1402c2410* entries, uint32_t hash, const Item_1402c2410& item) {
+bool Table_1402c2410::SetAt(Entry_1402c2410* entries, uint32_t hash, const Item_1402c2410& item) {
     bool inserted = false;
     if (entries) {
         Entry_1402c2410* phead = &entries[(uiSize - 1) & hash];

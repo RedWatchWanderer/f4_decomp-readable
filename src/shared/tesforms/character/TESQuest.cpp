@@ -3118,7 +3118,7 @@ struct TESQuest {
 };
 
 // Reports whether the key is present with bit 0 of the entry's flag byte set.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool TESQuest::IsStageDone(uint16_t ausIndex)
 {
     uint32_t uichain = StageTable_pTableA[ausIndex & StageTable_uiMask];
@@ -3434,7 +3434,7 @@ struct OnStartUpShutDownFunctor { bool bActive; };   // the members used here
 extern "C" void BGSScene_SetSceneActive(void* aObject, unsigned char aFlag);
 
 // The object being updated.  src: reasoned name
-struct Target
+struct BGSScene
 {
     char pad000[0xb8];
     unsigned char m_b8;  // 0xb8
@@ -3442,7 +3442,7 @@ struct Target
 
 // Updates the object when the flag allows it.
 // src: reasoned name
-int TESQuest_OnStartUpShutDownFunctor_operator_call(OnStartUpShutDownFunctor* a1, Target* apScene)
+int TESQuest_OnStartUpShutDownFunctor_operator_call(OnStartUpShutDownFunctor* a1, BGSScene* apScene)
 {
     if (apScene != NULL && (a1->bActive == 0 || (apScene->m_b8 & 1) != 0))
         BGSScene_SetSceneActive(apScene, a1->bActive);
@@ -5329,7 +5329,7 @@ struct TESQuest {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed) throw();   // hashes a key
 void TESQuest_OnLocAliasRemoved(TESQuest* owner, void* value, BGSLocAlias* item) throw(); // handles the removed value
 
-// src: reasoned name (removes an item's entry; the real name is not known yet).
+// src: PDB 1.10.155 (name) (removes an item's entry).
 // Under the map's write lock, removes the item's id from the map (keeping the chain intact) and hands the removed
 // value (or NULL) and the item on.
 void TESQuest::ClearLocAlias(BGSLocAlias* item)
@@ -6303,7 +6303,7 @@ namespace ns_TESQuest_HasJournalEntry {
 // src: reasoned name, quest journal entry check
 
 struct ObjectArray;
-bool ObjectArray_AnyFlagged(ObjectArray* a);
+bool TESQuestStage_HasJournalEntry(ObjectArray* a);
 
 struct TESQuest;
 struct Iter
@@ -6334,7 +6334,7 @@ bool TESQuest::HasJournalEntry()
          ++it.p)
     {
         ObjectArray* o = *it.p;
-        if (o && ObjectArray_AnyFlagged(o))
+        if (o && TESQuestStage_HasJournalEntry(o))
             found = true;
         else
             found = false;
@@ -7877,7 +7877,7 @@ struct TESQuest {
     void RemoveBranch(int32_t kind, BGSDialogueBranch* key);
 };
 
-// src: reasoned name (removes a key from one of the owner's maps; the real name is not known yet).
+// src: PDB 1.10.155 (name) (removes a key from one of the owner's maps).
 // Removes the key from the map of the given kind (keeping the chain intact) and destroys and frees its list.
 void TESQuest::RemoveBranch(int32_t aeType, BGSDialogueBranch* key)
 {
@@ -8153,6 +8153,7 @@ BSTArray<TESTopic*, BSTArrayHeapAllocator>* TESQuest::GetTopicArray(DIALOGUE_TYP
 }   // namespace ns_TESQuest_GetTopicArray
 
 // @f4 0x1405dff20  shared/tesforms/character/TESQuest.cpp:7404
+// src: PDB 1.10.155 name TESQuest::GetContainsDialogueOfSubtype.
 struct FormLookupCapture {
   void *result;
   void *context;
@@ -8160,7 +8161,7 @@ struct FormLookupCapture {
 };
 extern void TESQuest_ForEachTopicArray_ContainsDialogueOfSubtypeFunctor(void *owner, FormLookupCapture *const *capture);
 // src: reasoned — returns a lookup result collected through an indexed context.
-void *FindFormWithIndexedContext(void *owner, uint32_t aeSubtype, void *apBranch) {
+void *TESQuest_GetContainsDialogueOfSubtype(void *owner, uint32_t aeSubtype, void *apBranch) {
   FormLookupCapture capture = {0, apBranch, aeSubtype};
   FormLookupCapture *argument = &capture;
   TESQuest_ForEachTopicArray_ContainsDialogueOfSubtypeFunctor(owner, &argument);
@@ -8201,8 +8202,8 @@ FoundItem* TESQuest_GetContainsKeywordDialogue(ItemContainer* container, BGSKeyw
 }   // namespace ns_TESQuest_GetContainsKeywordDialogue
 
 // @f4 0x1405dffa0  shared/tesforms/character/TESQuest.cpp:7825
-// src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
-float ReadOptionalFloatAtE0Offset30(const float* const* pointers) {
+// src: PDB 1.10.155 name TESQuest::QCompletionXP; description (ours): reads the pointed-to float field or returns zero when the pointer is null.
+float TESQuest_QCompletionXP(const float* const* pointers) {
     const float* values = pointers[28];
     if (values) {
         return values[12];
@@ -8966,7 +8967,7 @@ inline bool E0600Bit(uint32_t flags, int bit)
     return (flags >> bit) & 1;
 }
 
-// src: reasoned name (clears an object's pending work; the real name is not known yet).
+// src: PDB 1.10.155 (name) (clears an object's pending work).
 // Takes every pending item off the front of the list (the last one takes its place), shuts it down unless the
 // object is shutting down and deletes it; resets the buffer unless it is the empty one; destroys every element.
 void TESQuest::ClearAliasArray()
@@ -12561,6 +12562,7 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_unsigned_int_
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage_AlwaysMatchFunctor
 
 // @f4 0x1405e6480  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -12577,8 +12579,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_TESQuest_ptr_TESFile_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -16118,7 +16120,7 @@ public:
     void LoadAllChildDataFromFile(TESFile* apFile, BSScrapArray<TESForm*>& arForms);
 };
 
-// src: reasoned name (TESDataHandler compiled file list slice)
+// src: PDB 1.10.155 (name) (TESDataHandler compiled file list slice)
 class TESDataHandler {
 public:
     uint8_t pad_00[0xFA8];
@@ -18787,7 +18789,7 @@ public:
     unsigned char m_Data_type;   // meaning unknown
     unsigned short m_Data_iSubtype;    // dialogue subtype (name inferred)
     uint32_t m_uiPriorityAndJournalIndex;        // meaning unknown
-    BGSDialogueBranch* pOwnerBranch;   // name inferred
+    BGSDialogueBranch* pOwnerBranch;   // src: PDB 1.10.155 (name)
 };
 
 typedef BSTArray<TESTopic*, BSTArrayHeapAllocator> TopicArray;
@@ -18805,9 +18807,9 @@ public:
             return pResult == 0 ? BSContainer::Continue : BSContainer::Stop;
         }
 
-        TESTopic* pResult;            // name inferred
-        BGSDialogueBranch* pBranch;  // name inferred
-        unsigned int eSubtype;      // name inferred
+        TESTopic* pResult;            // src: PDB 1.10.155 (name)
+        BGSDialogueBranch* pBranch;  // src: PDB 1.10.155 (name)
+        unsigned int eSubtype;      // src: PDB 1.10.155 (name)
     };
 
     template <class Functor>

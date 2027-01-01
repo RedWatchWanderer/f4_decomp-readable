@@ -535,7 +535,7 @@ void BSXAudio2GameSound_Seek(BSXAudio2GameSound* voice)
 
 // @f4 0x141afbd70  bsaudio/xaudio2/BSXAudio2GameSound.cpp:1108
 namespace ns_BSXAudio2GameSound_SeekInSamples {
-inline uint32_t MinimumUnsignedInt(uint32_t left, uint32_t right) {
+inline uint32_t hkMath_min2_unsigned_int(uint32_t left, uint32_t right) {
     return left < right ? left : right;
 }
 
@@ -603,7 +603,7 @@ void BSXAudio2GameSound::SeekInSamples(uint32_t auiSamples) {
     if (!pSourceVoice)
         return;
 
-    auiSamples = MinimumUnsignedInt(auiSamples, dataSource->GetTotalSamples() - 1);
+    auiSamples = hkMath_min2_unsigned_int(auiSamples, dataSource->GetTotalSamples() - 1);
     dataSource->AlignForFormat(auiSamples, false);
     iSeekSampleOffset = auiSamples;
 
@@ -1774,8 +1774,8 @@ void BSXAudio2GameSound_DoApplyReverbIndex(BSXAudio2GameSound* obj)
 }   // namespace ns_BSXAudio2GameSound_DoApplyReverbIndex
 
 // @f4 0x141afda90  bsaudio/xaudio2/BSXAudio2GameSound.cpp:967
-// src: REASONED copies the observed fields in order.
-void CopyDword19CTo0And1A4To4And1A0To8(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name BSXAudio2GameSound::GetEmitterPositionImpl; description (ours): copies the observed fields in order.
+void BSXAudio2GameSound_GetEmitterPositionImpl(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[103];
     dest[1] = src[105];
     dest[2] = src[104];
@@ -3178,6 +3178,7 @@ unsigned int BSTScatterTableKernel_HashToIndex_float_BSTScatterTableScrapAllocat
 }
 
 // @f4 0x141b00310  bscore/BSTScatterTable.h:701
+// src: PDB 1.10.155 name BSTScatterTableKernel::InitializeTable.
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
 struct ScatterTableSlot16
 {
@@ -3191,8 +3192,8 @@ struct ScatterTableHeader
     unsigned int uiSize;
 };
 
-// src: reasoned name (marks every slot of a scatter table's entry block free)
-void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTable)
+// description (ours): (marks every slot of a scatter table's entry block free)
+void BSTScatterTableKernel_unsigned_int_float_InitializeTable(ScatterTableHeader* table, ScatterTableSlot16* apTable)
 {
     if (apTable)
     {
@@ -3210,7 +3211,7 @@ struct BSGameSound {
     bool IsEnvelopeLoop() const;
 };
 
-// src: reasoned; true when flag bit 13 or bit 12 is set. Name unknown.
+// src: reasoned; true when flag bit 13 or bit 12 is set.
 bool BSGameSound::IsEnvelopeLoop() const
 {
     return (uiSoundTypeFlags & 0x2000) != 0 || (uiSoundTypeFlags & 0x1000) != 0;
@@ -3339,7 +3340,7 @@ struct RiffMetaData {
     bool QIsxWMA() const;
 };
 
-// src: reasoned; true when the record type is 0x161. Name unknown.
+// src: reasoned; true when the record type is 0x161.
 bool RiffMetaData::QIsxWMA() const
 {
     return 0x161 == rFormatData->WavFmt_Format_wFormatTag;

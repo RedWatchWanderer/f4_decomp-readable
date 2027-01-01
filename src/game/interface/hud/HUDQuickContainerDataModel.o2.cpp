@@ -145,10 +145,11 @@ void InventoryUserUIInterfaceEntry::AddStackID(unsigned int auiStackID)
 }   // namespace ns_InventoryUserUIInterfaceEntry_AddStackID
 
 // @f4 0x140aa0a60  bscore/BSTArray.inl:731
+// src: PDB 1.10.155 name BSTArray::AddUninitialized.
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t AppendInlineEntryOfSize2(uint8_t* fields) {
+uint32_t BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_AddUninitialized(uint8_t* fields) {
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable, fields};
     return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
@@ -2913,6 +2914,7 @@ void BSTValueEventSink_IsPipboyActiveEvent_OnEventReceived(ValueEventSinkFields<
 }   // namespace ns_BSTValueEventSink_IsPipboyActiveEvent_OnEventReceived
 
 // @f4 0x140aa3c60  bscore/BSTValueEvent.h:294
+// src: PDB 1.10.155 name BSTValueEventSink::OnEventReceived.
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
     ~LockGuard() { if (target) target->Unlock(); }
@@ -2937,7 +2939,7 @@ struct Obj_aa3c60 {
 
 extern "C" void __fastcall BSTOptional_ViewCasterUpdateData_SetValue(Opt_aa3c60* dst, Opt_aa3c60* src);
 
-void __fastcall LocalTarget(Obj_aa3c60* self, Opt_aa3c60* src) {
+void __fastcall BSTValueEventSink_ViewCasterUpdateEvent_OnEventReceived(Obj_aa3c60* self, Opt_aa3c60* src) {
     LockGuard guard(&self->DataLock);
     Opt_aa3c60* dst = &self->EventDataStruct_OptionalValue;
     if (src != dst) {

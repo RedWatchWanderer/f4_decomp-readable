@@ -859,7 +859,7 @@ extern "C" void hkArrayUtil_reserveMore(void* aTable, void* aSelf, unsigned int 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
 // A key object with a 16-bit reference count beside a flag word.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct hclAction
 {
     char pad0[8];
@@ -896,7 +896,7 @@ static __forceinline void AddRef16(volatile long* aValue)
 }
 
 // Keeps the entry alive and appends it to the owner's array.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void hclWorld::addAction(hclAction* action)
 {
     if (*(unsigned short*)((char*)action + 0x0A) != 0)
@@ -1886,8 +1886,8 @@ template int hkArrayBase<hclAction const*>::getCapacity() const;
 template int hkArrayBase<hclCollidable const*>::getCapacity() const;
 
 // @f4 0x141dd19f0  Havok/cloth/cloth/cloth/hclClothData.inl:11
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint64_t MaskQwordAt10ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
+// src: PDB 1.10.155 name hclClothData::getName; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint64_t hclClothData_getName(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[2]) & 0xfffffffffffffffe;
 }
 

@@ -103,7 +103,7 @@ struct NiStream {
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 4-byte field at +0x38.  src: reasoned name
+// A record with a 4-byte field at +0x38.  src: PDB 1.10.155 (name)
 struct BSParentVelocityModifier {
     char unknown000[0x38];
     uint32_t fDamping;
@@ -148,7 +148,7 @@ struct NiStream {
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 4-byte field at +0x38.  src: reasoned name
+// A record with a 4-byte field at +0x38.  src: PDB 1.10.155 (name)
 struct BSParentVelocityModifier {
     char unknown000[0x38];
     uint32_t fDamping;
@@ -273,7 +273,7 @@ BSParentVelocityModifier::BSParentVelocityModifier(const char* pcName) throw()
 
 // @f4 0x141cfc470  bsmain/BSParentVelocityModifier.cpp:62
 namespace ns_BSParentVelocityModifier_Initialize {
-// BSParentVelocityModifier_Initialize: 144 bytes, BSParentVelocityModifier, virtual function slot 41.
+// BSParentVelocityModifier::Initialize: 144 bytes, BSParentVelocityModifier, virtual function slot 41.
 // Real name (PC_PDB_2019): BSParentVelocityModifier::Initialize
 // Declaration: virtual void BSParentVelocityModifier::Initialize(NiPSysData* apData, unsigned short aiNewParticle, NiPoint3* apVerts)
 // Decorated: ?Initialize@BSParentVelocityModifier@@UEAAXPEAVNiPSysData@@GPEAVNiPoint3@@@Z

@@ -9987,8 +9987,8 @@ bool Cmd_GetIsClassDefault_Eval(ConditionCheckParams& arData, void* apParam1, vo
 }   // namespace ns_Script_GetIsClassDefaultConditionFunction
 
 // @f4 0x1404ce450  shared/tesforms/gameplay/TESConditionFunctions.cpp:5119
-// src: reasoned - clears the output integer and reports success.
-bool ClearOutputAndSucceed(const void*, const void*, const void*, unsigned int* afReturnValue)
+// src: PDB 1.10.155 name Script::GetIsMyClassDefaultConditionFunction; description (ours): clears the output integer and reports success.
+bool Script_GetIsMyClassDefaultConditionFunction(const void*, const void*, const void*, unsigned int* afReturnValue)
 {
     *afReturnValue = 0;
     return true;
@@ -13173,7 +13173,7 @@ extern "C" void ConsoleLog_PrintLine(void* aLog, const char* aFormat, ...);
 
 
 // The holder of the source pointer.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ConditionCheckParams
 {
     TESObjectREFR* pActionRef;  // +0x00
@@ -17539,6 +17539,7 @@ bool Cmd_GetPathingTargetAngleOffset_Eval(ConditionCheckParams& arData, void* ap
 }   // namespace ns_Script_GetPathingTargetAngleOffsetConditionFunction
 
 // @f4 0x1404d5950  shared/tesforms/gameplay/TESConditionFunctions.cpp:10523
+// src: PDB 1.10.155 name Script::GetPlayerActionConditionFunction.
 // src: the function's own diagnostics name it "GetPlayerAction".
 struct BGSProcess;
 
@@ -17655,7 +17656,7 @@ int  AIProcess_GetPlayerActionReactionType(BGSProcess* process);
 void ConsoleLog_PrintLine(void* log, const char* message);
 }
 
-bool GetPlayerAction(ActionArgs* args, void* unusedA, void* unusedB, float* out)
+bool Script_GetPlayerActionConditionFunction(ActionArgs* args, void* unusedA, void* unusedB, float* out)
 {
     ActorRef* ref = args->pActionRef;
     if (ref) {
@@ -20034,7 +20035,7 @@ bool Cmd_GetRealHoursPassed_Eval(ConditionCheckParams& arData, void* apParam1, v
 
 // @f4 0x1404d7f20  shared/tesforms/gameplay/TESConditionFunctions.cpp:12295
 namespace ns_Script_IsUnlockedDoorConditionFunction {
-// A form's type byte; +0x1a is the record type.  src: reasoned name (TESForm layout)
+// A form's type byte; +0x1a is the record type.  src: PDB 1.10.155 (name) (TESForm layout)
 struct TESForm {
     uint8_t pad00[0x1a];
     uint8_t cFormType; // +0x1a
@@ -20046,7 +20047,7 @@ struct TESObjectREFR {
     TESForm* data_pObjectReference; // +0xe0
 };
 
-// The lock state stored on a reference's extra data.  src: reasoned name
+// The lock state stored on a reference's extra data.  src: PDB 1.10.155 (name)
 struct REFR_LOCK {
     uint8_t pad00[0x10];
     uint8_t cFlags; // +0x10, bit 0 set while the door is locked
@@ -22798,12 +22799,13 @@ bool UseFastTurnInPlaceFunction(ConditionCheckParams* arData, void* apParam1, vo
 }   // namespace ns_Script_PathingRequestedFastTurnFunction
 
 // @f4 0x1404da420  shared/tesforms/gameplay/TESConditionFunctions.cpp:14012
+// src: PDB 1.10.155 name Script::EPIsCalculatingBaseDamageConditionFunction.
 
 extern __declspec(thread) bool HitData_bPredictingBaseDamage;     // set while an entry point computes base damage
 
 
 // src: string in the executable (console command table: EPIsCalculatingBaseDamage, condition function)
-bool Cmd_EPIsCalculatingBaseDamage_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Script_EPIsCalculatingBaseDamageConditionFunction(ConditionCheckParams& params, void* param1, void* param2, float& result)
 {
     result = HitData_bPredictingBaseDamage ? 1.0f : 0.0f;
     return true;

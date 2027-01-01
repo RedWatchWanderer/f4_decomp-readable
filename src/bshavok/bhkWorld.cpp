@@ -1768,7 +1768,7 @@ struct bhkWorld {
     void FinishClothStep() const;
 };
 
-// src: reasoned; hclWorld_firePostSimulateCallback on the target with 0.016 (one 60 Hz frame), when there is one. Name unknown.
+// src: reasoned; hclWorld_firePostSimulateCallback on the target with 0.016 (one 60 Hz frame), when there is one.
 void bhkWorld::FinishClothStep() const
 {
     void* target = spClothWorld;
@@ -2791,7 +2791,7 @@ struct NiNode {
 };
 
 // One node of the tree.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiAVObject {
     virtual void V0();
     virtual void V1();
@@ -4024,7 +4024,7 @@ struct bhkPickData {
     void* GetAllCollectorRayHitSize() const;
 };
 
-// src: reasoned; slot 5 of the target unless disabled (then null). Name unknown.
+// src: reasoned; slot 5 of the target unless disabled (then null).
 void* bhkPickData::GetAllCollectorRayHitSize() const
 {
     if (eCollectorType == bhkPickData_COLLECTOR_TYPE::ALL_HIT) {
@@ -4111,7 +4111,7 @@ struct bhkPickData {
     void SortAllCollectorHits() const;
 };
 
-// src: reasoned; hknpAllHitsCollector_sortHits on the target unless disabled. Name unknown.
+// src: reasoned; hknpAllHitsCollector_sortHits on the target unless disabled.
 void bhkPickData::SortAllCollectorHits() const
 {
     if (eCollectorType == bhkPickData_COLLECTOR_TYPE::ALL_HIT) {
@@ -4137,7 +4137,7 @@ struct bhkPickData {
     void AddAllCollectorRayHit() const;
 };
 
-// src: reasoned; slot 3 of the target unless disabled or missing. Name unknown.
+// src: reasoned; slot 3 of the target unless disabled or missing.
 void bhkPickData::AddAllCollectorRayHit() const
 {
     if (eCollectorType == bhkPickData_COLLECTOR_TYPE::ALL_HIT) {
@@ -4430,7 +4430,7 @@ bool bhkPickData::IsMotionDynamic(hknpRayCastQueryResult const& arResult) const
 
 // @f4 0x141d73190  bshavok/bhkWorld.cpp:183
 namespace ns_onBodyBufferFullSignal {
-// The record the query runs against.  src: reasoned name
+// The record the query runs against.  src: PDB 1.10.155 (name)
 struct hknpBodyManager
 {
     char pad0[0x58];
@@ -4440,7 +4440,7 @@ struct hknpBodyManager
 // Runs the query for the record.  src: reasoned name
 void hknpBodyManager_relocateBodyBuffer(hknpBodyManager* aRecord, int* aOut, unsigned int aFlags, int aLimit);
 
-// Starts the query for the record with the raised limit.  src: reasoned name
+// Starts the query for the record with the raised limit.  src: PDB 1.10.155 (name)
 void onBodyBufferFullSignal(void* aUnused, hknpBodyManager* apBodyManager)
 {
     int out;
@@ -4513,7 +4513,7 @@ void onBreakableConstraintForceExceeded(hknpWorld** arInput, const ConstraintEnt
 
 // @f4 0x141d73240  bshavok/bhkWorld.cpp:469
 namespace ns_ProcessTaskScheduleFn {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched).
 void bhkTaskSchedule_Process();
 
 void ProcessTaskScheduleFn(void)
@@ -12956,14 +12956,15 @@ void BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, 
 }   // namespace ns_BSTArray_DestructItems_bhkWorld
 
 // @f4 0x141d7b690  bscore/BSTArray.inl:1452
+// src: PDB 1.10.155 name BSTArray::DestructItems.
 
 // An hkArray of hkRefPtr<T>: only its data pointer is used here.  src: reasoned
 struct hkRefPtrArray {
     hkReferencedObject** pBuffer;
 };
 
-// src: reasoned name (drops the references of count pointers from start and clears them)
-void ClearReferences(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned int aiCount)
+// description (ours): (drops the references of count pointers from start and clears them)
+void BSTArray_hkRefPtr_hclBSClothParameterizedWindAction_BSTArrayHeapAllocator_DestructItems(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned int aiCount)
 {
     hkReferencedObject** pointers = array->pBuffer + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; i++) {
@@ -13979,7 +13980,7 @@ void BSTArrayBase_dtor(void* base);
 void operator_delete_array(void* ptr);
 }
 
-extern "C" void BSTArray_DestructItems_hkRefPtr(void* arr, uint32_t startIndex, uint32_t count);
+extern "C" void BSTArray_hkRefPtr_hclBSClothParameterizedWindAction_BSTArrayHeapAllocator_DestructItems(void* arr, uint32_t startIndex, uint32_t count);
 
 class HeapAlloc : public BSTArrayHeapAllocator {
 public:
@@ -14069,7 +14070,7 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
             ConstructDefaultItemsInline(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
-        BSTArray_DestructItems_hkRefPtr(this, aiNewSize, size - aiNewSize);
+        BSTArray_hkRefPtr_hclBSClothParameterizedWindAction_BSTArrayHeapAllocator_DestructItems(this, aiNewSize, size - aiNewSize);
     } else {
         ConstructDefaultItemsInline(size, aiNewSize - size);
     }
@@ -14164,7 +14165,7 @@ struct bhkMultithreadedSystem {
     void WaitJobsComplete() const;
 };
 
-// src: Windows import (WaitForSingleObjectEx); waits forever on the handle, not alertable. Name unknown.
+// src: Windows import (WaitForSingleObjectEx); waits forever on the handle, not alertable.
 void bhkMultithreadedSystem::WaitJobsComplete() const
 {
     WaitForSingleObjectEx(JobsComplete, 0xffffffff, 0);

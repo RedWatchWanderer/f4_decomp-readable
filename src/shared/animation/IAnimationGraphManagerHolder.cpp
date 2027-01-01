@@ -76,7 +76,7 @@ bool IAnimationGraphManagerHolder_lambda_4b841932_operator_call(void* context, M
 
 // @f4 0x14081cdb0  shared/animation/IAnimationGraphManagerHolder.cpp:40
 namespace ns_IAnimationGraphManagerHolder_HasAnimationGraphManager {
-// src: reasoned name. A counted object handed back through an out parameter (count at +8, deleted at zero).
+// src: PDB 1.10.155 (name). A counted object handed back through an out parameter (count at +8, deleted at zero).
 class BSAnimationGraphManager {
 public:
     virtual ~BSAnimationGraphManager();
@@ -103,7 +103,7 @@ public:
     bool HasAnimationGraphManager();
 };
 
-// src: reasoned name. Whether virtual slot 4 hands an object back; the object itself is released at once.
+// src: PDB 1.10.155 (name). Whether virtual slot 4 hands an object back; the object itself is released at once.
 bool IAnimationGraphManagerHolder::HasAnimationGraphManager()
 {
     BSAnimationGraphManager* spmanager = 0;
@@ -1006,7 +1006,7 @@ namespace ns_IAnimationGraphManagerHolder_SetAnimationGraphTargets_BSScrapArray 
 // The per-thread flag this call raises.  src: reasoned name
 extern "C" __declspec(thread) int32_t etMemContextS;
 
-// The refcounted result object.  src: reasoned name
+// The refcounted result object.  src: PDB 1.10.155 (name)
 class BSAnimationGraphManager
 {
 public:
@@ -1043,7 +1043,7 @@ inline void ReleaseResult(BSAnimationGraphManager* pResult)
         delete pResult;
 }
 
-// Collects the result and runs the handler under the thread flag.  src: reasoned name
+// Collects the result and runs the handler under the thread flag.  src: PDB 1.10.155 (name)
 bool IAnimationGraphManagerHolder::SetAnimationGraphTargets(void* arNodeToAnimateA, bool abMapBonesC)
 {
     bool breturnVal = false;
@@ -1817,7 +1817,7 @@ public:
     void SetDefaultTargets();
 };
 
-// src: reasoned name. Passes what virtual slot 22 gives to 0x14081daa0 with true.
+// src: PDB 1.10.155 (name). Passes what virtual slot 22 gives to 0x14081daa0 with true.
 void IAnimationGraphManagerLoadingTask::SetDefaultTargets()
 {
     IAnimationGraphManagerHolder_SetAnimationGraphTargets(Get(), true);
@@ -3312,7 +3312,7 @@ struct BSTObjectArena {
 };
 
 // Releases queued reference-counted object pointers and frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -3874,7 +3874,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining smart-pointer items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -3904,7 +3904,7 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
 
 // @f4 0x140820dc0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount {
-// src: reasoned name. A counted object (count at +8), deleted through its virtual destructor at zero.
+// src: PDB 1.10.155 (name). A counted object (count at +8), deleted through its virtual destructor at zero.
 class BShkbAnimationGraph {
 public:
     virtual ~BShkbAnimationGraph();

@@ -889,7 +889,7 @@ struct hkDataClassDict {
 
 void hkDataWorldDict_ObjectTracker_intern(void* data, void* result);
 
-// src: reasoned; hkDataWorldDict_ObjectTracker_intern on the inner object +0x10 data into *result; returns result. Name unknown.
+// src: reasoned; hkDataWorldDict_ObjectTracker_intern on the inner object +0x10 data into *result; returns result.
 void* hkDataClassDict::intern(void* result) const
 {
     hkDataWorldDict_ObjectTracker_intern(m_world->m_tracker, result);
@@ -1038,7 +1038,7 @@ struct hkDataClassDict {
 
 void hkDataWorldDict_ObjectTracker_internClassNameHandle(void* data, void* result);
 
-// src: reasoned; hkDataWorldDict_ObjectTracker_internClassNameHandle on the inner object +0x10 data into *result; returns result. Name unknown.
+// src: reasoned; hkDataWorldDict_ObjectTracker_internClassNameHandle on the inner object +0x10 data into *result; returns result.
 void* hkDataClassDict::internClassNameHandle(void* result) const
 {
     hkDataWorldDict_ObjectTracker_internClassNameHandle(m_world->m_tracker, result);
@@ -1864,7 +1864,7 @@ template void hkSerializeMultiMap<hkDataClassDict*, hkDataObjectDict*, hkPointer
 // @f4 0x1417d6000  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2362
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_StructArrayImplementation_removeMember {
-// StructArrayImplementation_removeMember: 156 bytes.
+// StructArrayImplementation::removeMember: 156 bytes.
 // Real name (PC_PDB_2019): StructArrayImplementation::removeMember
 // Declaration: void StructArrayImplementation::removeMember(`anonymous namespace'::InternedString s)
 // Original source file: Havok/Common/Serialize/Data/Dict/hkDataObjectDict.cpp
@@ -4097,7 +4097,7 @@ public:
 };
 
 // The implementation object behind a tuple view; its +0x18 member is the sink.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ArrayOfTuplesImplementation {
     uint8_t m_pad[0x18];
     hkDataArrayImpl* m_impl;  // +0x18

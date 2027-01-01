@@ -1627,7 +1627,7 @@ bool LocalRead(BSStream* stream, BSTSmartPointer_BSPathingLockData& aspRetObject
 
 // @f4 0x14254d460  bspathfinding/MovementAvoidBoxResultSignal.h:102
 namespace ns_MovementAvoidBoxResultSignal_TryGet {
-// A reference-counted object whose first virtual slot destroys it.  src: reasoned name
+// A reference-counted object whose first virtual slot destroys it.  src: PDB 1.10.155 (name)
 struct BSPathingDoor {
     virtual ~BSPathingDoor();
     int32_t uiRefCount;   // +0x08
@@ -1650,7 +1650,7 @@ struct MovementAvoidBoxResultSignal {
 };
 
 // Copies the slot while its state word is free, returning whether it did.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool MovementAvoidBoxResultSignal::TryGet(Result* arRetValue)
 {
     bool bret = _InterlockedCompareExchange((long*)&eState, -1, 1) == 1;

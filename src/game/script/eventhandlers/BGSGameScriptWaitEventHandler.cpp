@@ -183,7 +183,7 @@ struct WaitEventHandler {
     void RegisterForAllGameEvents();
 };
 
-// src: reasoned; TESObjectREFR_Events_RegisterForWaitStartEvent on the object, then TESObjectREFR_Events_RegisterForWaitStopEvent on its +8 base part (null-safe). Name unknown.
+// src: reasoned; TESObjectREFR_Events_RegisterForWaitStartEvent on the object, then TESObjectREFR_Events_RegisterForWaitStopEvent on its +8 base part (null-safe).
 void WaitEventHandler::RegisterForAllGameEvents()
 {
     TESObjectREFR_Events_RegisterForWaitStartEvent(this);
@@ -202,7 +202,7 @@ struct WaitEventHandler {
     void UnregisterForAllGameEvents();
 };
 
-// src: reasoned; TESObjectREFR_Events_UnregisterForWaitStartEvent on the object, then TESObjectREFR_Events_UnregisterForWaitStopEvent on its +8 base part (null-safe). Name unknown.
+// src: reasoned; TESObjectREFR_Events_UnregisterForWaitStartEvent on the object, then TESObjectREFR_Events_UnregisterForWaitStopEvent on its +8 base part (null-safe).
 void WaitEventHandler::UnregisterForAllGameEvents()
 {
     TESObjectREFR_Events_UnregisterForWaitStartEvent(this);

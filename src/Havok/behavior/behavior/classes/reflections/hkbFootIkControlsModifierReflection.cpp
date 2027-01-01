@@ -35,7 +35,7 @@ void target(hkbClipTrigger* p) {
 }   // namespace ns_cleanupLoadedObjecthkbFootIkControlsModifierLeg
 
 // @f4 0x141de3be0  Havok/behavior/behavior/classes/reflections/hkbFootIkControlsModifierReflection.cpp:278
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbFootIkControlsModifier_ctor(void* apThis);
 
@@ -47,7 +47,7 @@ void finishLoadedObjecthkbFootIkControlsModifier(void* apThis)
 
 // @f4 0x141de3c00  Havok/behavior/behavior/classes/reflections/hkbFootIkControlsModifierReflection.cpp:284
 namespace ns_cleanupLoadedObjecthkbFootIkControlsModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbFootIkControlsModifier;
 

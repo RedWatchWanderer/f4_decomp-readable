@@ -4396,7 +4396,7 @@ struct BSTObjectArena {
 };
 
 // Releases remaining smart-pointer items and returns pages via the queue allocator.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -5309,7 +5309,7 @@ struct BSTObjectArena {
 };
 
 // Empties the queue: releases every held object, then drains the remaining pages and the free list.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool freePages) {
     while (Size != 0) {
         NiRefObject* obj = pCurrHeadPos->obj;
@@ -6002,8 +6002,8 @@ uint16_t DismembermentData::BSDismember_DismembermentData_QIndex(uint32_t auiInd
 }   // namespace ns_BSDismember_DismembermentData_QIndex
 
 // @f4 0x1402a1950  bscore/bsstring.h:516
-// src: REASONED reads an unsigned field at a fixed offset.
-uint16_t ReadWordAt100A(const uint16_t* fields) {
+// src: PDB 1.10.155 name BSStringT::QMaxLength; description (ours): reads an unsigned field at a fixed offset.
+uint16_t BSStringT_char_FixedLengthMemoryManagementPol_QMaxLength(const uint16_t* fields) {
     return fields[2053];
 }
 
@@ -6028,7 +6028,7 @@ void* TESModel::QModelAsFixedString() {
 
 // @f4 0x1402a1980  gamebryo/corelibs/nimain/NiAVObject.h:257
 namespace ns_NiAVObject_QNoDismemberValidity {
-// An object with packed flags at +0x108.  src: reasoned name
+// An object with packed flags at +0x108.  src: PDB 1.10.155 (name)
 struct NiAVObject {
     char unknown000[0x108];
     uint64_t m_uFlags;

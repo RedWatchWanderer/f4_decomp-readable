@@ -3157,8 +3157,8 @@ bool TESObjectREFR_IsInWater(void* self) {
 }   // namespace ns_TESObjectREFR_IsInWater
 
 // @f4 0x1404de5d0  game/ai/ActorState.h:77
-// src: REASONED tests whether any selected bits of the field are set.
-bool ByteAtCHasMaskBitsWithC0(const uint8_t* fields) {
+// src: PDB 1.10.155 name ActorState::IsRecoiling; description (ours): tests whether any selected bits of the field are set.
+bool ActorState_IsRecoiling(const uint8_t* fields) {
     return (fields[12] & 0xc0) != 0;
 }
 
@@ -3194,7 +3194,7 @@ struct LockGuard {
     }
 };
 
-// Checks the flag and runs the guarded lookup.  src: reasoned name
+// Checks the flag and runs the guarded lookup.  src: PDB 1.10.155 (name)
 bool Actor::IsSeatedOnMount()
 {
     if ((flags & 0xc0000) == 0x80000) {
@@ -4773,7 +4773,7 @@ float Actor_QVoiceTimer(const Actor* self)
 // @f4 0x1404deb30  shared/ai/ActorValue.h:308
 namespace ns_ActorValue_QWORKSHOP_PLAYER_OWNED {
 // ActorValue_QWORKSHOP_PLAYER_OWNED: the pointer at +0x3A0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08

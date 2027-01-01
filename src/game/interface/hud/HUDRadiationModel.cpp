@@ -1832,7 +1832,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_5cc831d3()
 
 // @f4 0x140aac7b0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_5cc831d3 {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;

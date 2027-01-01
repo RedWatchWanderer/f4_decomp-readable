@@ -417,7 +417,7 @@ struct TagScope {
 };
 
 // Erases the element at the given index, compacting the tail.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void Manager::RemoveAtChecked(uint32_t auiIndex)
 {
     TagScope scope;
@@ -2970,8 +2970,8 @@ bool UIntArray::IsInArray_Hazard(const uint32_t& a_item,
 }
 
 // @f4 0x140fbd220  bscore/bstarrayalg.h:310
-// src: REASONED reports whether an entry has a matching key.
-bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const layout::BSPointerHandle_Hazard* key) {
+// src: PDB 1.10.155 name IsInArray; description (ours): reports whether an entry has a matching key.
+bool IsInArray_BSPointerHandle_Hazard_BSTArrayHeapAllocator(const BSTArrayHeapAllocator* entries, const layout::BSPointerHandle_Hazard* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {

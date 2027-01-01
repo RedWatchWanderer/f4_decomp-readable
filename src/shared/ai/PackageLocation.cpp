@@ -599,7 +599,7 @@ void PackageLocation::SetRefCollectionAlias(unsigned int auiAliasID, unsigned in
 
 // @f4 0x140726910  shared/ai/PackageLocation.cpp:1127
 namespace ns_PackageLocation_SetLocAlias {
-// PackageLocation_SetLocAlias: placeholder name (no provenance found). Sets the byte at
+// PackageLocation::SetLocAlias: placeholder name (no provenance found). Sets the byte at
 // offset 0x08 of its first argument to 9 and stores its second argument in
 // the 32-bit field at offset 0x18.
 struct PackageLocation {
@@ -1955,7 +1955,7 @@ void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(L886
 void BGSLoadGameBuffer_LoadFormID(L8860Loader* loader, uint32_t* formID);                           // reads a form id
 BF40Form* TESForm_GetFormByNumericID(uint32_t formID);                             // looks a form up
 
-// src: reasoned name (loads a typed value; the real name is not known yet).
+// src: PDB 1.10.155 (name) (loads a typed value).
 // Reads the value's type and header, then its payload as the type asks: a reference handle, a form (by id), a
 // number, two numbers or a byte.
 void PackageLocation::LoadGame(L8860Loader* apLoadGameBuffer)

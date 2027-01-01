@@ -239,6 +239,7 @@ int64_t FILEFile::Scaleform_FILEFile_BytesAvailable()
 }   // namespace ns_Scaleform_FILEFile_BytesAvailable
 
 // @f4 0x14241c290  Scaleform/kernel/SF_FileFILE.cpp:490
+// src: PDB 1.10.155 name Scaleform::FILEFile::ChangeSize.
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20;
@@ -247,7 +248,7 @@ struct Record
 };
 
 // src: reasoned - assigns state 0x1003 and returns false.
-bool SetRecordState1003(Record* record)
+bool Scaleform_FILEFile_ChangeSize(Record* record)
 {
     record->state = 0x1003;
     return false;

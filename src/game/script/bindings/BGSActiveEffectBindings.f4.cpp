@@ -7,6 +7,7 @@
 #include "shared/VarType.h"
 
 // @f4 0x141385390  bsscript/bsscripttypetraitsobject.inl:44
+// src: PDB 1.10.155 name BSScript::Internal::CreateVarFromValue.
 struct _141385390_TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long uiRefCount;
@@ -112,8 +113,7 @@ static inline void ResetVar_141385390(_141385390_Variable* v, const _141385390_V
 }
 
 // Binds a script object of VM type 0x41 and stores it in the output variable.
-// src: reasoned name
-_141385390_Variable* BindScriptObject_141385390(_141385390_Variable* out, void* obj, _141385390_VM* vm) {
+_141385390_Variable* BSScript_Internal_CreateVarFromValue_Actor(_141385390_Variable* out, void* obj, _141385390_VM* vm) {
     InitType_141385390(&out->VarType);
     out->uiValue = 0;
     if (obj) {

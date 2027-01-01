@@ -130,7 +130,7 @@ public:
     uint64_t unk100;
     uint64_t unk108;
     uint64_t iLastUpdateTime;
-    uint32_t SourceFormID;  // 118 // src: reasoned name
+    uint32_t SourceFormID;  // 118 // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)

@@ -4386,7 +4386,7 @@ struct Context;
 struct Part;
 void BSSkin_Instance_MakeBonesReal(Part* part);
 
-// An object with an optional part at +0x140.  src: reasoned name
+// An object with an optional part at +0x140.  src: PDB 1.10.155 (name)
 struct BSGeometry {
     char unknown000[0x140];
     Part* spSkinInstance;
@@ -4406,7 +4406,7 @@ namespace ns_BSDismember_lambda_e74b430e_helper_func_cdecl {
 struct Part;
 void BSSkin_Instance_MakeBonesReal(Part* part);
 
-// An object with an optional part at +0x140.  src: reasoned name
+// An object with an optional part at +0x140.  src: PDB 1.10.155 (name)
 struct BSGeometry {
     char unknown000[0x140];
     Part* spSkinInstance;
@@ -9677,16 +9677,16 @@ void *InitializeDefaultStringBuffer(void *buffer) {
 }   // namespace ns_BSTScatterTableBase_ctor_FinalizeDismembermentData
 
 // @f4 0x1402bbc70  shared/misc/handletypes.h:141
-// src: REASONED initializes two fields from separate caller-provided inputs.
-uint8_t* CopyInputsToDwordAt0AndQwordAt8(uint8_t* fields, const uint32_t* aKey, const uint64_t* aValue) {
+// src: PDB 1.10.155 name BSTScatterTableDefaultKVStorage::BSTScatterTableDefaultKVStorage; description (ours): initializes two fields from separate caller-provided inputs.
+uint8_t* BSTScatterTableDefaultKVStorage_BSPointerHandle_TESObjectREFR_FinalizeDismembermentData_ptr_ctor(uint8_t* fields, const uint32_t* aKey, const uint64_t* aValue) {
     *reinterpret_cast<uint32_t*>(fields + 0) = aKey[0];
     *reinterpret_cast<uint64_t*>(fields + 8) = aValue[0];
     return fields;
 }
 
 // @f4 0x1402bbc80  bscore/BSTScatterTable.h:70
-// src: REASONED initializes one value field and the fields supplied through both input pointers.
-uint8_t* InitializeThreeInputsAt0And10And8(uint8_t* fields, uintptr_t apNext, const uint32_t* aKey, const uintptr_t* aValue) {
+// src: PDB 1.10.155 name BSTScatterTableEntry::BSTScatterTableEntry; description (ours): initializes one value field and the fields supplied through both input pointers.
+uint8_t* BSTScatterTableEntry_BSPointerHandle_TESObjectREFR_FinalizeDismembermentData_ptr_ctor(uint8_t* fields, uintptr_t apNext, const uint32_t* aKey, const uintptr_t* aValue) {
     *reinterpret_cast<uint32_t*>(fields + 0) = aKey[0];
     const uintptr_t extra = aValue[0];
     *reinterpret_cast<uint64_t*>(fields + 16) = apNext;
@@ -11848,6 +11848,7 @@ uint64_t BSTAlignedHeapArrayAllocator_AllocatorFunctor_Allocate(uint64_t self, u
 }
 
 // @f4 0x1402be1a0  bscore/BSTObjectArena.h:554
+// src: PDB 1.10.155 name BSTObjectArena::Begin.
 struct BlockIterator {
     char* current;
     void* block;
@@ -11876,19 +11877,19 @@ struct BlockChain {
         return at;
     }
 
-    BlockIterator GetPosition() const;
+    BlockIterator Begin() const;
 };
 
-// src: reasoned name (returns the position of the chain's cursor, stepping into the next block at a block's end)
-BlockIterator BlockChain::GetPosition() const
+// description (ours): (returns the position of the chain's cursor, stepping into the next block at a block's end)
+BlockIterator BlockChain::Begin() const
 {
     return pCurrHeadPos == pCurrAddPos ? BlockIterator(GetStart(), 0)
                             : BlockIterator(pHead ? pCurrHeadPos : 0, pHead);
 }
 
 // @f4 0x1402be210  bscore/BSTObjectArena.h:554
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary700(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::Begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_Begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -12076,7 +12077,8 @@ struct BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page {
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* pNext;
 };
 
-struct Pool {
+// BSTObjectArena<HavokBodySaveLoad,BSTObjectArenaHeapAlloc,16>
+struct BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc {
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* head;      // 0x00
     void* sentinel;           // 0x08
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* end;       // 0x10
@@ -12086,9 +12088,9 @@ struct Pool {
     int32_t count;            // 0x30
 };
 
-void BSTObjectArenaHeapAlloc_Deallocate(Pool* self, BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* item);
+void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc* self, BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* item);
 
-void BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Clear(Pool* self, bool abFreeMemory)
+void BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Clear(BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc* self, bool abFreeMemory)
 {
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* node;
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* next;
@@ -14505,8 +14507,8 @@ void* BSShaderMaterialExtraData_Tag()
 }   // namespace ns_BSShaderMaterialExtraData_Tag
 
 // @f4 0x1402c09b0  bscore/BSTObjectArena.h:555
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary700_1402c09b0(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];

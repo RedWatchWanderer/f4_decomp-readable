@@ -4951,7 +4951,7 @@ BSShaderAccumulator* BSShaderAccumulator::QBatchRenderer() { return (BSShaderAcc
 
 // @f4 0x1401ed420  shared/misc/OldScreenEffectControl.h:27
 namespace ns_OldScreenEffectControl_QBrightness {
-// OldScreenEffectControl_QBrightness: float getter at offset 0xc.
+// OldScreenEffectControl::QBrightness: float getter at offset 0xc.
 // src: reasoned â€” movss getter shape.
 struct OldScreenEffectControl {
     void* UVOffset;
@@ -4983,7 +4983,7 @@ void* Cls::BSTSmallArrayHeapAllocator_32_QBuffer()
 
 // @f4 0x1401ed450  shared/misc/OldScreenEffectControl.h:26
 namespace ns_OldScreenEffectControl_QBurstAmount {
-// OldScreenEffectControl_QBurstAmount: float getter at offset 8.
+// OldScreenEffectControl::QBurstAmount: float getter at offset 8.
 // src: reasoned â€” movss getter shape.
 struct OldScreenEffectControl {
     void* UVOffset;

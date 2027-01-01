@@ -2794,7 +2794,7 @@ namespace ns_EquippedWeapon_ctor_BGSProcedureUseWeapon {
 // Initialises the base object.  src: reasoned name
 extern "C" void BGSObjectInstance_ctor_TESForm(void* aSelf, void* a2, void* a3);
 
-// The object being constructed.  src: reasoned name
+// The object being constructed.  src: PDB 1.10.155 (name)
 struct EquippedWeapon
 {
     char pad000[0x10];

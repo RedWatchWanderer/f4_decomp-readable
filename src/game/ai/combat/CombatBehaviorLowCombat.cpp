@@ -835,7 +835,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_CombatState
 
 // @f4 0x14115d540  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAttackLow {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -910,7 +910,8 @@ Pair* CombatBehaviorTree_CreateExpression_TESObjectREFR(Pair* result, void* firs
 }
 
 // @f4 0x14115d6b0  game/ai/combat/CombatBehaviorTree.inl:235
-// A saved pair of 64-bit values copied around by the engine.  src: reasoned name
+// src: PDB 1.10.155 name CombatBehaviorTree::CreateExpression.
+// A saved pair of 64-bit values copied around by the engine.
 // (the two-word payload and the "return the destination" convention identify it).
 struct SavedPair {
     uint64_t first;
@@ -920,7 +921,7 @@ struct SavedPair {
 };
 
 // Copies the saved pair into the destination object and returns that object.
-SavedPair* CopySavedPair(SavedPair* self, uint64_t value) {
+SavedPair* CombatBehaviorTree_CreateExpression_CombatController_CombatBehaviorAttacker(SavedPair* self, uint64_t value) {
     SavedPair saved(value);
     self->first = saved.first;
     self->second = saved.second;

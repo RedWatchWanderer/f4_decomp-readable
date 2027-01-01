@@ -5343,7 +5343,7 @@ public:
 	void QueueNodeDetach(NiAVObject* __restrict apNode);
 };
 
-void UpdateManagedByteProperty(void* apOwner, unsigned char aucValue);
+void PlayerCamera_SetCameraOverride(void* apOwner, unsigned char aucValue);
 void ShadowSceneNode_RemoveObject(void* apScene, NiAVObject* apObject, bool abFirst, bool abSecond);
 
 extern Main* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -5578,7 +5578,7 @@ void PlayerCharacter::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 	{
 		BSTSingletonSDMBase_pinstanceS_PlayerCamera->Clear1stPersonCamera3D();
 		if (!(static_cast<uint8_t>(pSaveLoadGame->uiFlags >> 1) & 1))
-			UpdateManagedByteProperty(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
+			PlayerCamera_SetCameraOverride(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
 
 		if (sp1stPerson3D)
 		{
@@ -7289,7 +7289,7 @@ struct Provider {
 };
 
 // The global manager whose field at +0xd0 is the provider argument.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ActorValue {
     char pad00[0xd0];
     void* pEXPERIENCE;  // +0xd0
@@ -7391,7 +7391,7 @@ struct PlayerCharacter
 
 extern uint32_t BGSIncreaseLevelEvent_uiIndex;
 Object* BSTSingletonImplicit_ActorValue_QInstance();
-void TESActorBaseData_SetLevel(uint8_t*, uint16_t);  // SetFormComponentWord7 (src: f4decomp symbol map)
+void TESActorBaseData_SetLevel(uint8_t*, uint16_t);
 Object* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 void BGSIncreaseLevelEvent_ctor(uint8_t*, uint32_t);  // BGSIncreaseLevelEvent::BGSIncreaseLevelEvent (src: PDB 1.10.155)
 uint32_t BGSStoryEventManager_AddEvent(Object*, uint32_t, uint8_t*);  // BGSStoryEventManager::AddEvent (src: PDB 1.10.155)
@@ -8261,7 +8261,7 @@ bool PlayerCharacter::PlayerCharacter_IsActorFollowingPlayer(Actor* apActor)
 // @f4 0x140ea2320  game/ai/PlayerCharacter.cpp:13690
 namespace ns_PlayerCharacter_ModAwarePlayerTimer {
 // PlayerCharacter_ModAwarePlayerTimer: passes the call on to the object held at +0x300.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct AIProcess {
     uint64_t pMiddleLow;  // 00
 
@@ -8379,7 +8379,7 @@ void PlayerCharacter::PlayerCharacter_ModAwarePlayerTimer()
 // @f4 0x140ea2340  game/ai/PlayerCharacter.cpp:13697
 namespace ns_PlayerCharacter_GetPlayerAwareTimer {
 // PlayerCharacter_GetPlayerAwareTimer: passes the call on to the object held at +0x300.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct AIProcess {
     uint64_t pMiddleLow;  // 00
 
@@ -13939,8 +13939,8 @@ Actor * PlayerCharacter::GetBumpedActor()
 }   // namespace ns_PlayerCharacter_GetBumpedActor
 
 // @f4 0x140eb2010  game/ai/PlayerCharacter.cpp:3866
-// src: REASONED sets the field to the observed constant.
-void SetDwordAtBA4To3F000000(uint32_t* fields) {
+// src: PDB 1.10.155 name PlayerCharacter::StartPivotToFaceCamera; description (ours): sets the field to the observed constant.
+void PlayerCharacter_StartPivotToFaceCamera(uint32_t* fields) {
     fields[745] = 0x3f000000;
 }
 
@@ -22390,20 +22390,20 @@ extern "C" bool UI_GetMenuOpen_BSFixedString(void* manager, void* object);
 // Applies a float value to the sub-object.  src: traced callee
 extern "C" void MagicTarget_UpdateTarget(void* object, float value);
 
-// The manager layout; only the count at +0x1e0 is read.  src: reasoned name
+// The manager layout; only the count at +0x1e0 is read.  src: PDB 1.10.155 (name)
 struct UI {
     uint8_t m_pad00[0x1e0];
     uint32_t uiMenuMode;  // +0x1e0
 };
 
-// The owner object; only the flag at +0xb6c is read.  src: reasoned name
+// The owner object; only the flag at +0xb6c is read.  src: PDB 1.10.155 (name)
 struct PlayerCharacter {
     uint8_t m_pad00[0xb6c];
     uint32_t uiSleepSeconds;  // +0xb6c
     void RefreshMagicForUI();
 };
 
-// src: reasoned name — refreshes the owner's sub-object when the manager allows.
+// src: PDB 1.10.155 (name) — refreshes the owner's sub-object when the manager allows.
 void PlayerCharacter::RefreshMagicForUI()
 {
     UI* manager = (UI*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;

@@ -5984,8 +5984,8 @@ bool HMatrix::Scaleform_Render_MatrixPoolImpl_HMatrix_IsNull() const
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_IsNull
 
 // @f4 0x14232dc30  Scaleform/render/Render_Primitive.cpp:157
-// src: REASONED checks the unsigned upper bound of two.
-bool IsIndexAtMostTwo(uint32_t index) {
+// src: PDB 1.10.155 name Scaleform::Render::PrimitiveFill::IsSolid; description (ours): checks the unsigned upper bound of two.
+bool Scaleform_Render_PrimitiveFill_IsSolid(uint32_t index) {
     return index <= 2;
 }
 
@@ -6080,7 +6080,7 @@ void Scaleform_Render_MeshStagingNode_OnStagingNodeEvict(void* self)
 }
 
 // @f4 0x14232dcb0  Scaleform/render/Render_Primitive.cpp:1069
-bool IsInValueSet2_7_13_14(uint32_t value);
+bool Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(uint32_t value);
 
 class EventTarget;
 
@@ -6167,7 +6167,7 @@ class WatchedOwner : public WatchedObject, public StateWatcher {
 uint32_t StateWatcher::Scaleform_Render_BlendPrimitive_Prepare(void* unused, EventTarget** target) {
     if (state == 0x15) {
         (*target)->PrepareCacheable(static_cast<WatchedOwner*>(this), true);
-    } else if (IsInValueSet2_7_13_14(state)) {
+    } else if (Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(state)) {
         (*target)->PrepareCacheable(static_cast<WatchedOwner*>(this), false);
     }
     return Scaleform::Render::RenderQueueItem_QIPrepareResult::QIP_Done;

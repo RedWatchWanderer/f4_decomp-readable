@@ -175,7 +175,7 @@ struct NiKeyframeManager
     bool Add(NiSequence* object);
 };
 
-// src: reasoned name — adds a referenced value to the container at +0x48.
+// src: PDB 1.10.155 (name) — adds a referenced value to the container at +0x48.
 bool NiKeyframeManager::Add(NiSequence* pkSequence)
 {
     void* pcName = pkSequence->m_pcName;

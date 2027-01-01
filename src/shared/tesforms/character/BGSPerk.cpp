@@ -1172,7 +1172,7 @@ class BGSEntryPointPerkEntry;
 
 namespace PerkValueEvents {
 
-// The event sent when a perk entry changes.  src: reasoned name
+// The event sent when a perk entry changes.  src: PDB 1.10.155 (name)
 struct PerkEntryUpdatedEvent {
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hOwner;   // +0x00
     BGSEntryPointPerkEntry* pPerkEntry;                                  // +0x08

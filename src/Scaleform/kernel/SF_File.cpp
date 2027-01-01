@@ -882,6 +882,7 @@ int BufferedFile::Seek(int offset, int origin)
 }   // namespace ns_Scaleform_BufferedFile_Seek
 
 // @f4 0x14239e100  Scaleform/kernel/SF_File.cpp:97
+// src: PDB 1.10.155 name Scaleform::BufferedFile::SetBufferMode.
 // Switches the controller to a new state: fails without a target (+0x18); same state is a no-op success; otherwise
 // leaves the current state (Scaleform_BufferedFile_FlushBuffer), and entering state 2 also needs the handler (+0x10) to agree (virtual
 // slot 3). On success the state is stored and its two counters reset. Real names unknown.
@@ -897,7 +898,7 @@ public:
 
 struct Controller
 {
-    bool SetState(int32_t newState);
+    bool SetBufferMode(int32_t newState);
     void Scaleform_BufferedFile_FlushBuffer();
 
     char unk00[0x10];
@@ -908,7 +909,7 @@ struct Controller
     int32_t DataSize;             // 28
 };
 
-bool Controller::SetState(int32_t newState)
+bool Controller::SetBufferMode(int32_t newState)
 {
     if (!pBuffer)
         return false;

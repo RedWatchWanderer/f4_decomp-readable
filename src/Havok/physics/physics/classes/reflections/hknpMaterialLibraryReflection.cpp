@@ -35,7 +35,7 @@ void finishLoadedObjecthknpMaterialLibrary(Object* p)
 
 // @f4 0x141e06690  Havok/physics/physics/classes/reflections/hknpMaterialLibraryReflection.cpp:83
 namespace ns_cleanupLoadedObjecthknpMaterialLibrary {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpMaterialLibrary;
 

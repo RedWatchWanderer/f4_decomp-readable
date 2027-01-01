@@ -267,7 +267,7 @@ public:
     uint64_t unk390;
     uint64_t m_pkIstr;
 
-    NiBinaryStream* m_pkOstr;  // src: reasoned name
+    NiBinaryStream* m_pkOstr;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)

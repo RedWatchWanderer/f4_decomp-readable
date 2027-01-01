@@ -2683,8 +2683,8 @@ void Object::NiPointer_SummonPlacementEffect_Release(SummonPlacementEffect* apOb
 }   // namespace ns_NiPointer_SummonPlacementEffect_Release
 
 // @f4 0x140c87d80  game/magic/SummonCreatureEffect.h:62
-// src: REASONED copies the observed fields in order.
-void CopyDword0To98And4To9CAnd8ToA0(uint32_t* dest, const uint32_t* arLocation) {
+// src: PDB 1.10.155 name SummonCreatureEffect::SetLocation; description (ours): copies the observed fields in order.
+void SummonCreatureEffect_SetLocation(uint32_t* dest, const uint32_t* arLocation) {
     dest[38] = arLocation[0];
     dest[39] = arLocation[1];
     dest[40] = arLocation[2];

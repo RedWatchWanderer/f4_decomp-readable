@@ -47,7 +47,7 @@ PeakValueModifierEffect* PeakValueModifierEffect_ctor(PeakValueModifierEffect* a
 
 // @f4 0x140c79840  game/magic/PeakValueModifierEffect.cpp:47
 namespace ns_PeakValueModifierEffect_dtor {
-// A reference-counted engine object: the vtable, then the shared count.  src: reasoned name
+// A reference-counted engine object: the vtable, then the shared count.  src: PDB 1.10.155 (name)
 class ActiveEffect {
 public:
     virtual ~ActiveEffect();
@@ -1234,7 +1234,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_6dce7675()
 
 // @f4 0x140c7a920  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_0ee65758 {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -1269,7 +1269,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c7a960  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_3101fc7c {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -1304,7 +1304,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c7a9a0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_6dce7675 {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;

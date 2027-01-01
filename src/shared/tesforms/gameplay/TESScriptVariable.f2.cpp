@@ -15,7 +15,7 @@ struct ScriptVariable {
     bool Compare(ScriptVariable* other);
 };
 
-// Reports whether the objects differ.  src: reasoned name
+// Reports whether the objects differ.  src: PDB 1.10.155 (name)
 bool ScriptVariable::Compare(ScriptVariable* apCompare)
 {
     if (!apCompare)

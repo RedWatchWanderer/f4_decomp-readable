@@ -45,7 +45,7 @@ extern "C" uint64_t bnet_Logger_s_logFct;
 extern "C" int bnet_Logger_s_minSeverity;
 extern "C" int bnet_Logger_s_maxDetail;
 
-uint64_t Convert(wchar_t* out, uint64_t capacity, const char* src, uint64_t len);
+uint64_t bnet_impl_StringUtil_CharToWChar(wchar_t* out, uint64_t capacity, const char* src, uint64_t len);
 extern "C" void bnet_impl_detail_FixedString_resize_40_0(Output* output, uint64_t value);
 
 static void ReportFailure(int64_t result, const char* shortFormat, const char* buffer)
@@ -71,7 +71,7 @@ void bnet_impl_FixedWString_40_0_0_bnet_impl_StdAllocator_wchar_t_Set_uint64(Out
     context.buffer[0] = 0;
     context.Append(source, length);
 
-    uint64_t value = Convert(nullptr, 0, context.buffer, length);
+    uint64_t value = bnet_impl_StringUtil_CharToWChar(nullptr, 0, context.buffer, length);
     if (value == -1)
     {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 5)
@@ -80,7 +80,7 @@ void bnet_impl_FixedWString_40_0_0_bnet_impl_StdAllocator_wchar_t_Set_uint64(Out
     else
     {
         bnet_impl_detail_FixedString_resize_40_0(output, value);
-        uint64_t next = Convert((wchar_t*)&output->unk10, value + 1, context.buffer, length);
+        uint64_t next = bnet_impl_StringUtil_CharToWChar((wchar_t*)&output->unk10, value + 1, context.buffer, length);
         if (next == -1)
         {
             if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 5)

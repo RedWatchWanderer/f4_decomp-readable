@@ -208,9 +208,9 @@ public:
     uint64_t unkB8;
     uint64_t m_indexSelector_m_pntr;
     uint64_t unkC8;
-    hkbTransitionEffect* m_currentTransitionEffect;  // src: reasoned name
-    const hkbStateMachine* m_parentStateMachine;                // src: reasoned name
-    const hkbBehaviorGraph* m_referenceBehavior;  // src: reasoned name
+    hkbTransitionEffect* m_currentTransitionEffect;  // src: PDB 1.10.155 (name)
+    const hkbStateMachine* m_parentStateMachine;                // src: PDB 1.10.155 (name)
+    const hkbBehaviorGraph* m_referenceBehavior;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x141eee7d0
@@ -402,6 +402,7 @@ void hkbManualSelectorTransitionEffect::getChildren(int flags, hkbNode::Children
 }   // namespace ns_hkbManualSelectorTransitionEffect_getChildren
 
 // @f4 0x141eeea70  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:140
+// src: PDB 1.10.155 name hkbManualSelectorTransitionEffect::isValid.
 // src: PC_PDB_2019 0x141eeea70
 
 extern "C" void hkStringPtr_operator_assign_char(void* self, const char* str);
@@ -415,7 +416,7 @@ struct Validator {
     uint8_t m_selectedIndex;
 };
 
-bool Validate(Validator* self, void* dummy, void* out) {
+bool hkbManualSelectorTransitionEffect_isValid(Validator* self, void* dummy, void* out) {
     int n = self->count;
     int64_t i = 0;
     if (n > 0) {

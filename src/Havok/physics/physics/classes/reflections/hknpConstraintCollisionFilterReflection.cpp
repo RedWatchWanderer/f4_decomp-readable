@@ -10,7 +10,7 @@
 #include <stddef.h>
 
 // @f4 0x141e059f0  Havok/physics/physics/classes/reflections/hknpConstraintCollisionFilterReflection.cpp:70
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpConstraintCollisionFilter_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -22,7 +22,7 @@ void finishLoadedObjecthknpConstraintCollisionFilter(void* apThis)
 
 // @f4 0x141e05a10  Havok/physics/physics/classes/reflections/hknpConstraintCollisionFilterReflection.cpp:76
 namespace ns_cleanupLoadedObjecthknpConstraintCollisionFilter {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpConstraintCollisionFilter;
 
