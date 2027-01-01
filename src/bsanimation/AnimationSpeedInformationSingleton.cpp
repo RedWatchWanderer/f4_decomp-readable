@@ -281,9 +281,7 @@ void BSTScatterTableBase_KillTable_AnimationSpeedInformation(PoolOwner* owner, v
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;

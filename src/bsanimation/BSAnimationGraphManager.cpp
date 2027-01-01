@@ -1493,17 +1493,13 @@ void BSTScatterTableBase_KillTable_BSAnimationGraphLoadScrapper(BSTScatterTableB
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                uisize--;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, pentry->field_8);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                pentry++;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, pentry->field_8);
+                pentry->pNext = 0;
+                BSFixedString_dtor(pentry);
+            }
+            pentry++;
         }
         if (abFreeMemory) {
             table->uiSize = 0;
@@ -2047,17 +2043,13 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::BSTScatterTableBase_dtor_BSAnimationGraphLoadScrapper() {
     Entry* cur = pTable;
     if (cur != nullptr) {
-        uint32_t n = uiSize;
-        if (n != 0) {
-            do {
-                --n;
-                if (cur->ptr10 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_BSAnimationGraphLoadScrapper(cur, &cur->unk08);
-                    cur->ptr10 = nullptr;
-                    cur->key.~BSFixedString();
-                }
-                ++cur;
-            } while (n != 0);
+        for (uint32_t n = uiSize; n-- != 0;) {
+            if (cur->ptr10 != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_BSAnimationGraphLoadScrapper(cur, &cur->unk08);
+                cur->ptr10 = nullptr;
+                cur->key.~BSFixedString();
+            }
+            ++cur;
         }
         uiSize = 0;
         uiFree = 0;

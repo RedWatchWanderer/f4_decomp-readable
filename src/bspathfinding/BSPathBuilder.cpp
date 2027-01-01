@@ -1980,19 +1980,15 @@ void BSTScatterTableBase_KillTable_BSNavmesh(BSTScatterTableBase* map, EntryCall
 {
     BSTScatterTableEntry* pentry = map->pTable;
     if (pentry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    BSNavmesh* object = pentry->Value;
-                    pentry->pNext = 0;
-                    if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
-                        delete object;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                BSNavmesh* object = pentry->Value;
+                pentry->pNext = 0;
+                if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
+                    delete object;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(map->pThreadScrapHeap, map->pTable);

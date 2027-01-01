@@ -17584,16 +17584,12 @@ void BSTScatterTableBase_KillTable_BSTFreeListElem(ExtendedMap* map, EntryCallba
 {
     MapEntry* pentry = map->pTable;
     if (pentry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    callback(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                callback(pentry, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (freeBuckets) {
             map->uiSize = 0;

@@ -1357,27 +1357,22 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_ReadableTypeTable(KillFu
     BSTScatterTableEntry* pentry = pTable;
     if (pentry)
     {
-        uint32_t remaining = uiSize;
-        if (remaining)
+        for (uint32_t remaining = uiSize; remaining-- != 0;)
         {
-            do
+            if (pentry->pNext)
             {
-                --remaining;
-                if (pentry->pNext)
+                aFunctor(pentry->Key, pentry->Value);
+                SaveTypeInfo* value = pentry->Value;
+                pentry->pNext = 0;
+                if (value && _InterlockedDecrement(&value->uiRefCount) == 0)
                 {
-                    aFunctor(pentry->Key, pentry->Value);
-                    SaveTypeInfo* value = pentry->Value;
-                    pentry->pNext = 0;
-                    if (value && _InterlockedDecrement(&value->uiRefCount) == 0)
-                    {
-                        value->~SaveTypeInfo();
-                        SaveTypeInfoBlock* block = (SaveTypeInfoBlock*)((char*)value - 8);
-                        block->heap->Deallocate(block);
-                    }
-                    pentry->Key.~BSFixedString();
+                    value->~SaveTypeInfo();
+                    SaveTypeInfoBlock* block = (SaveTypeInfoBlock*)((char*)value - 8);
+                    block->heap->Deallocate(block);
                 }
-                ++pentry;
-            } while (remaining != 0);
+                pentry->Key.~BSFixedString();
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {

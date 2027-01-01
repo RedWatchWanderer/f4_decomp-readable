@@ -12344,29 +12344,24 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_Stack(BSTScatterTabl
     BSTScatterTableEntry* pentry = list->pTable;
     if (pentry != 0)
     {
-        uint32_t uisize = list->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = list->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext != 0)
             {
-                --uisize;
-                if (pentry->pNext != 0)
+                aFunctor(pentry, &pentry->Value);
+                BSScript_Stack* holder = pentry->Value;
+                pentry->pNext = 0;
+                if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
                 {
-                    aFunctor(pentry, &pentry->Value);
-                    BSScript_Stack* holder = pentry->Value;
-                    pentry->pNext = 0;
-                    if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
+                    BSScript_Stack_dtor(holder);
+                    if (MemoryManager_Instance_uiinitFence != 2)
                     {
-                        BSScript_Stack_dtor(holder);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                        {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     }
+                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -12422,26 +12417,22 @@ extern "C" void BSTScatterTableBase_KillTable_BSScript_Stack_BSTScatterTableScra
 {
     BSTScatterTableEntry* pentry = static_cast<BSTScatterTableEntry*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != nullptr) {
-                    aFunctor(pentry, &pentry->Value);
-                    void* ptr = pentry->Value;
-                    pentry->pNext = nullptr;
-                    if (ptr != nullptr) {
-                        if (_InterlockedDecrement(&static_cast<RefCounted*>(ptr)->refCount) == 0) {
-                            BSScript_Stack_dtor(ptr);
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            }
-                            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != nullptr) {
+                aFunctor(pentry, &pentry->Value);
+                void* ptr = pentry->Value;
+                pentry->pNext = nullptr;
+                if (ptr != nullptr) {
+                    if (_InterlockedDecrement(&static_cast<RefCounted*>(ptr)->refCount) == 0) {
+                        BSScript_Stack_dtor(ptr);
+                        if (MemoryManager_Instance_uiinitFence != 2) {
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         }
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
                     }
                 }
-                pentry = reinterpret_cast<BSTScatterTableEntry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
-            } while (uisize != 0);
+            }
+            pentry = reinterpret_cast<BSTScatterTableEntry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
         }
         if (abFreeMemory != 0) {
             ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);
@@ -12523,10 +12514,8 @@ void NameTable::BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_ObjectTyp
     BSTScatterTableEntry* pentry = entries;
     if (pentry)
     {
-        uint32_t uisize = capacity;
-        while (uisize)
+        for (uint32_t uisize = capacity; uisize-- != 0;)
         {
-            --uisize;
             if (pentry->pNext)
                 pentry->Clear(aFunctor);
             ++pentry;
@@ -12578,27 +12567,23 @@ extern "C" void BSTScatterTableBase_KillTable_ScriptNode(Cls* self, void (*aFunc
 {
     Entry* pentry = static_cast<Entry*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->unk10 != nullptr) {
-                    aFunctor(pentry, &pentry->ptr);
-                    Entry* p = static_cast<Entry*>(pentry->ptr);
-                    pentry->unk10 = nullptr;
-                    if (p != nullptr) {
-                        if (_InterlockedDecrement(&p->refCount) == 0) {
-                            BSScript_Internal_ScriptNode_dtor(p);
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            }
-                            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->unk10 != nullptr) {
+                aFunctor(pentry, &pentry->ptr);
+                Entry* p = static_cast<Entry*>(pentry->ptr);
+                pentry->unk10 = nullptr;
+                if (p != nullptr) {
+                    if (_InterlockedDecrement(&p->refCount) == 0) {
+                        BSScript_Internal_ScriptNode_dtor(p);
+                        if (MemoryManager_Instance_uiinitFence != 2) {
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         }
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
                     }
-                    BSFixedString_dtor(pentry);
                 }
-                pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
-            } while (uisize != 0);
+                BSFixedString_dtor(pentry);
+            }
+            pentry = reinterpret_cast<Entry*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
         }
         if (abFreeMemory != 0) {
             void* block = self->pTable;
@@ -12682,9 +12667,7 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_StructTypeInfo(BSTSc
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        while (uisize) {
-            --uisize;
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 RefCountedObject* object = pentry->Value.pPtr;
@@ -12760,24 +12743,20 @@ void BSTScatterTableBase_KillTable_TargetList(EntryTable* table, EntryCallback a
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    TargetList* value = pentry->Value;
-                    pentry->pNext = 0;
-                    if (value) {
-                        if (_InterlockedDecrement(reinterpret_cast<long*>(&value->uiRefCount)) == 0) {
-                            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&value->field_10, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
-                            ReleaseStorage(value);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                TargetList* value = pentry->Value;
+                pentry->pNext = 0;
+                if (value) {
+                    if (_InterlockedDecrement(reinterpret_cast<long*>(&value->uiRefCount)) == 0) {
+                        BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&value->field_10, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
+                        ReleaseStorage(value);
                     }
-                    pentry->Key.~BSFixedString();
                 }
-                ++pentry;
-            } while (uisize != 0);
+                pentry->Key.~BSFixedString();
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ReleaseStorage(table->entries);
@@ -12806,9 +12785,7 @@ void BSTScatterTableBase_KillTable_BSScriptInternalVirtualMachine(PoolOwner* own
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -12879,9 +12856,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_VirtualMachine(EntryVisi
 {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        uint32_t uisize = uiSize;
-        while (uisize) {
-            --uisize;
+        for (uint32_t uisize = uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value_pArray);
                 Array* object = pentry->Value_pArray;
@@ -12968,9 +12943,7 @@ struct ScatterTableBase {
 void ScatterTableBase::KillTable(Callback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = entries;
     if (pentry) {
-        uint32_t uisize = capacity;
-        while (uisize) {
-            --uisize;
+        for (uint32_t uisize = capacity; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry->Key, pentry->Value);
                 pentry->~BSTScatterTableEntry();
@@ -13034,23 +13007,19 @@ static inline void HeapFree(void* memory) {
 void BSTScatterTableBase_KillTable_Internal_EventRelay(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    BSScript_Internal_EventRelay* shared = pentry->Value;
-                    pentry->pNext = 0;
-                    if (shared) {
-                        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
-                            BSTScatterTableBase_KillTable_TargetList(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_TargetList, true);
-                            HeapFree(shared);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                BSScript_Internal_EventRelay* shared = pentry->Value;
+                pentry->pNext = 0;
+                if (shared) {
+                    if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
+                        BSTScatterTableBase_KillTable_TargetList(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_TargetList, true);
+                        HeapFree(shared);
                     }
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -13190,29 +13159,24 @@ void BSTScatterTableBase_KillTable_Struct(BSTScatterTableBase* list, EntryCallba
     BSTScatterTableEntry* pentry = list->pTable;
     if (pentry != 0)
     {
-        uint32_t uisize = list->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = list->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext != 0)
             {
-                --uisize;
-                if (pentry->pNext != 0)
+                aFunctor(pentry, &pentry->Value);
+                BSScript_Struct* holder = pentry->Value;
+                pentry->pNext = 0;
+                if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
                 {
-                    aFunctor(pentry, &pentry->Value);
-                    BSScript_Struct* holder = pentry->Value;
-                    pentry->pNext = 0;
-                    if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
+                    BSScript_Struct_dtor(holder);
+                    if (MemoryManager_Instance_uiinitFence != 2)
                     {
-                        BSScript_Struct_dtor(holder);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                        {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     }
+                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {

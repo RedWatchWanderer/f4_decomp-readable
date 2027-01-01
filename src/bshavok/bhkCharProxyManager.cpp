@@ -394,8 +394,7 @@ void bhkCharProxyManager::UnregisterAllCharProxyControllers()
     Item* items = mProxyControllerIndex_pTable;
     if (items != NULL)
     {
-        uint32_t remaining = mProxyControllerIndex_uiSize;
-        while (remaining--)
+        for (uint32_t remaining = mProxyControllerIndex_uiSize; remaining-- != 0;)
         {
             if (items->pNext != 0)
             {

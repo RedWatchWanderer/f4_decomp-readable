@@ -3386,23 +3386,18 @@ void BSTScatterTableBase_KillTable_BSFlattenedBoneRef(BSTScatterTableBase* self,
     BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef* pentry = self->pTable;
     if (pentry)
     {
-        unsigned int uisize = self->uiSize;
-        if (uisize)
+        for (unsigned int uisize = self->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext)
             {
-                --uisize;
-                if (pentry->pNext)
-                {
-                    aFunctor(pentry->Key, pentry->value);
-                    NiAVObject* v = pentry->value.m_pObject;
-                    pentry->pNext = 0;
-                    if (v) { long r = _InterlockedDecrement(&v->m_uiRefCount); if (!r) v->decRef(); }
-                    NiAVObject* k = pentry->Key;
-                    if (k) { long r = _InterlockedDecrement(&k->m_uiRefCount); if (!r) k->decRef(); }
-                }
-                ++pentry;
-            } while (uisize);
+                aFunctor(pentry->Key, pentry->value);
+                NiAVObject* v = pentry->value.m_pObject;
+                pentry->pNext = 0;
+                if (v) { long r = _InterlockedDecrement(&v->m_uiRefCount); if (!r) v->decRef(); }
+                NiAVObject* k = pentry->Key;
+                if (k) { long r = _InterlockedDecrement(&k->m_uiRefCount); if (!r) k->decRef(); }
+            }
+            ++pentry;
         }
         if (abFreeMemory) { self->uiSize = 0; self->pTable = 0; }
     }
@@ -5263,10 +5258,8 @@ BSTScatterTableBase<BoneMapTraits>::~BSTScatterTableBase()
 	BoneMapEntry* pentry = pTable;
 	if (pentry)
 	{
-		uint32_t uiRemaining = uiSize;
-		while (uiRemaining)
+		for (uint32_t uiRemaining = uiSize; uiRemaining-- != 0;)
 		{
-			--uiRemaining;
 			if (pentry->pNext)
 			{
 				NoOpFunctor(pentry->key, pentry->value);

@@ -3338,16 +3338,12 @@ extern "C" uint32_t BSTScatterTableBase_ClearImpl_ushort(BSTScatterTableBase* se
 {
     Node* node = static_cast<Node*>(self->pTable);
     if (node != nullptr) {
-        uint32_t count = self->uiSize;
-        if (count != 0) {
-            do {
-                --count;
-                if (node->unk08 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_ushort(node, reinterpret_cast<uint8_t*>(node) + 2);
-                    node->unk08 = nullptr;
-                }
-                node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(node) + 0x10);
-            } while (count != 0);
+        for (uint32_t count = self->uiSize; count-- != 0;) {
+            if (node->unk08 != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_ushort(node, reinterpret_cast<uint8_t*>(node) + 2);
+                node->unk08 = nullptr;
+            }
+            node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(node) + 0x10);
         }
         if (abFreeMemory != 0) {
             ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);

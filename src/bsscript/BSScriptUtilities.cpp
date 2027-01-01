@@ -5125,20 +5125,16 @@ void BSTScatterTableBase_KillTable_BSScript_ObjectTypeInfo_BSTScatterTableScrapA
 {
     BSTScatterTableEntry* pentry = map->pTable;
     if (pentry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                    ObjectTypeInfo* object = pentry->Value;
-                    if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
-                        delete object;
-                    pentry->Key.~BSFixedString();
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+                ObjectTypeInfo* object = pentry->Value;
+                if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
+                    delete object;
+                pentry->Key.~BSFixedString();
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(map->pThreadScrapHeap, map->pTable);
@@ -5178,24 +5174,20 @@ extern "C" void BSTScatterTableBase_KillTable_BSScript_StructTypeInfo_BSTScatter
 {
     Elem* pentry = static_cast<Elem*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->unk10 != nullptr) {
-                    aFunctor(pentry, &pentry->unk08);
-                    void* rc = pentry->unk08;
-                    pentry->unk10 = nullptr;
-                    if (rc != nullptr) {
-                        if (_InterlockedDecrement(&static_cast<RefCounted*>(rc)->refCount) == 0) {
-                            void** vtbl = *reinterpret_cast<void***>(rc);
-                            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
-                        }
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->unk10 != nullptr) {
+                aFunctor(pentry, &pentry->unk08);
+                void* rc = pentry->unk08;
+                pentry->unk10 = nullptr;
+                if (rc != nullptr) {
+                    if (_InterlockedDecrement(&static_cast<RefCounted*>(rc)->refCount) == 0) {
+                        void** vtbl = *reinterpret_cast<void***>(rc);
+                        reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
                     }
-                    BSFixedString_dtor(pentry);
                 }
-                pentry = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
-            } while (uisize != 0);
+                BSFixedString_dtor(pentry);
+            }
+            pentry = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
         }
         if (abFreeMemory != 0) {
             ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);
@@ -9277,9 +9269,7 @@ void BSTScatterTableBase_Rehash_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllo
     }
     if (poldTable != 0) {
         BSTScatterTableEntry* entry = poldTable;
-        uint32_t uioldsize = oldCount;
-        while (uioldsize != 0) {
-            --uioldsize;
+        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
@@ -9336,9 +9326,7 @@ void BSTScatterTableBase_Rehash_ReadableTypeTable(BSTScatterTableBase* table) {
     }
     if (poldTable != 0) {
         BSTScatterTableEntry* entry = poldTable;
-        uint32_t uioldsize = oldCount;
-        while (uioldsize != 0) {
-            --uioldsize;
+        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
@@ -9395,9 +9383,7 @@ void BSTScatterTableBase_Rehash_BSScript_StructTypeInfo_BSTScatterTableScrapAllo
     }
     if (poldTable != 0) {
         BSTScatterTableEntry* entry = poldTable;
-        uint32_t uioldsize = oldCount;
-        while (uioldsize != 0) {
-            --uioldsize;
+        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);

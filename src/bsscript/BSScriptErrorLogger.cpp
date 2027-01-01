@@ -1589,16 +1589,12 @@ void BSTScatterTableBase_KillTable_PerThreadErrorCounts(BSTScatterTableBase* map
 {
     BSTScatterTableEntry* entry = map->pTable;
     if (entry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (entry->pNext != 0) {
-                    aFunctor(entry, &entry->value);
-                    entry->pNext = 0;
-                }
-                ++entry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (entry->pNext != 0) {
+                aFunctor(entry, &entry->value);
+                entry->pNext = 0;
+            }
+            ++entry;
         }
         if (abFreeMemory) {
             entry = map->pTable;
@@ -1972,10 +1968,8 @@ void BSTScatterTableBase_dtor_PerThreadErrorCounts(HashTable* table)
     HashEntry* entry = table->buckets;
     if (entry != 0)
     {
-        uint32_t remaining = table->count;
-        while (remaining != 0)
+        for (uint32_t remaining = table->count; remaining-- != 0;)
         {
-            --remaining;
             if (entry->next != 0)
             {
                 BSTScatterTableKernel_NoOpFunctor_PerThreadErrorCounts(entry, (uint32_t*)&entry->key + 1);

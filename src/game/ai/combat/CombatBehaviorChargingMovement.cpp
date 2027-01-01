@@ -12960,9 +12960,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_BSTTuple_uchar(void (*aF
     BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool *pentry = this->pTable;
 
     if (pentry != 0) {
-        unsigned int uisize = this->uiSize;
-        while (uisize != 0) {
-            --uisize;
+        for (unsigned int uisize = this->uiSize; uisize-- != 0;) {
             if (pentry->pNext != 0) {
                 aFunctor(pentry, &pentry->field4);
                 pentry->pNext = 0;

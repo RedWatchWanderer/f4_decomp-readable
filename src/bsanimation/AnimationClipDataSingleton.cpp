@@ -2747,9 +2747,7 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_SubgraphClipData_BSTScatte
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -2802,17 +2800,13 @@ void BSTScatterTableBase_KillTable_BoundAnimationData(BSTScatterTableBase* conta
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -2859,17 +2853,13 @@ void BSTScatterTableBase_KillTable_LoadedGraphData(BSTScatterTableBase* containe
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -2916,17 +2906,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_ClipGeneratorData(BSTScatterTab
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -2972,17 +2958,13 @@ void BSTScatterTableBase_KillTable_BSTTuple_float(BSTScatterTableBase* table, Ca
 {
     BSTScatterTableEntry_BSFixedString_BSTTuple_float_bool* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
@@ -3030,19 +3012,14 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_SubgraphClipData_BSContain
     BSTScatterTableEntry_SubgraphIdentifier_SubgraphClipData_ptr* entry = self->pTable;
     if (entry != nullptr)
     {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;)
         {
-            do
+            if (entry->pNext != nullptr)
             {
-                --uisize;
-                if (entry->pNext != nullptr)
-                {
-                    BSContainer_HashMapDeleter_operator_call_SubgraphClipData(aFunctor, entry, entry->Value);
-                    entry->pNext = nullptr;
-                }
-                ++entry;
-            } while (uisize != 0);
+                BSContainer_HashMapDeleter_operator_call_SubgraphClipData(aFunctor, entry, entry->Value);
+                entry->pNext = nullptr;
+            }
+            ++entry;
         }
 
         if (abFreeMemory)
@@ -3119,8 +3096,7 @@ void BSTScatterTableBase::Clear(void* aFunctor, bool abFreeMemory)
     BSTScatterTableEntry_BSFixedString_LoadedGraphData_ptr* pentry = this->pTable;
     if (pentry != NULL)
     {
-        uint32_t uisize = this->uiSize;
-        while (uisize--)
+        for (uint32_t uisize = this->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext != NULL)
             {
@@ -5360,8 +5336,7 @@ void BSTScatterTableBase_dtor_SubgraphClipData(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_SubgraphClipData(entry, &entry->owner);
                 entry->data = 0;
@@ -5426,8 +5401,7 @@ void BSTScatterTableBase_dtor_BoundAnimationData(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -5495,8 +5469,7 @@ void BSTScatterTableBase_dtor_LoadedGraphData(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -5564,8 +5537,7 @@ void BSTScatterTableBase_dtor_ClipGeneratorData(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -5621,17 +5593,13 @@ void ScrapHeap_Deallocate(void* heap, void* memory);
 void BSTScatterTableBase_dtor_BSTTuple_float(BSTScatterTableBase* container) {
     Entry* entry = container->pTable;
     if (entry) {
-        uint32_t remaining = container->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_BSTTuple_float(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                    entry->key.~BSFixedString();
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_BSTTuple_float(entry, &entry->field_08);
+                entry->field_10 = 0;
+                entry->key.~BSFixedString();
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(container->pThreadScrapHeap, container->pTable);
         container->uiSize = 0;
@@ -5725,21 +5693,17 @@ void LoadedGraphData_dtor(LoadedGraphData* object)
     Object2* table = (Object2*)((uint8_t*)object + 8);
     if (entries) {
         uint32_t count = table->uiSize;
-        if (count) {
-            uint32_t remaining = count;
-            do {
-                --remaining;
-                if (entries->pNext) {
-                    void* str = entries->m8;
-                    if (str) {
-                        BSFixedString_dtor(str);
-                        FreeMemory(str);
-                    }
-                    entries->pNext = nullptr;
-                    BSFixedString_dtor(entries);
+        for (uint32_t remaining = count; remaining-- != 0;) {
+            if (entries->pNext) {
+                void* str = entries->m8;
+                if (str) {
+                    BSFixedString_dtor(str);
+                    FreeMemory(str);
                 }
-                entries = (Object3*)((uint8_t*)entries + 0x18);
-            } while (remaining);
+                entries->pNext = nullptr;
+                BSFixedString_dtor(entries);
+            }
+            entries = (Object3*)((uint8_t*)entries + 0x18);
         }
     } else {
         table->uiSize = 0;

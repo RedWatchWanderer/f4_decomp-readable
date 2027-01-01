@@ -1301,9 +1301,7 @@ void BSTScatterTableBase_KillTable_PipboyInventoryData(PoolOwner* owner, void (*
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -1341,9 +1339,7 @@ void BSTScatterTableBase_KillTable_uint_PipboyObject(PoolOwner* owner, void (*aF
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -1381,9 +1377,7 @@ void BSTScatterTableBase_KillTable_MagicItem_PipboyObject(PoolOwner* owner, void
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -1421,9 +1415,7 @@ void BSTScatterTableBase_KillTable_BGSComponent(PoolOwner* owner, void (*aFuncto
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -1461,9 +1453,7 @@ void BSTScatterTableBase_KillTable_MapMarkerData(PoolOwner* owner, void (*aFunct
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -1506,9 +1496,7 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_KillTable_BGSInstancedQuestObjective(layout::BSTScatterTableBase_BSTTuple_TESQuest_BSTArray_BGSInstancedQuestObjective* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t uisize = self->uiSize;
-        while (uisize != 0) {
-            --uisize;
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
             if (*reinterpret_cast<void* const*>(table + 24) != nullptr) {
                 aFunctor(table, table + 16);
                 *reinterpret_cast<void**>(table + 24) = nullptr;
@@ -1558,17 +1546,13 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_PipboyObject(BSTScatterTableB
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* storage = table->pTable;
@@ -1646,27 +1630,22 @@ void BSTScatterTableBase_KillTable_ActiveEffect(BSTScatterTableBase* table, void
 
     if (pentry != 0)
     {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext != (BSTScatterTableEntry*)zero)
             {
-                --uisize;
-                if (pentry->pNext != (BSTScatterTableEntry*)zero)
+                functor(pentry->Key, pentry->Value);
+                pentry->pNext = (BSTScatterTableEntry*)zero;
+                RefCounted* ref = (RefCounted*)pentry->Key.pPtr;
+                if (ref != 0)
                 {
-                    functor(pentry->Key, pentry->Value);
-                    pentry->pNext = (BSTScatterTableEntry*)zero;
-                    RefCounted* ref = (RefCounted*)pentry->Key.pPtr;
-                    if (ref != 0)
+                    if (_InterlockedDecrement(&ref->refCount) == 0)
                     {
-                        if (_InterlockedDecrement(&ref->refCount) == 0)
-                        {
-                            delete reinterpret_cast<ActiveEffect*>(ref);
-                        }
+                        delete reinterpret_cast<ActiveEffect*>(ref);
                     }
                 }
-                pentry = (BSTScatterTableEntry*)((uint8_t*)pentry + 0x18);
-            } while (uisize != 0);
+            }
+            pentry = (BSTScatterTableEntry*)((uint8_t*)pentry + 0x18);
         }
 
         if (freeMemory)
@@ -1716,17 +1695,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_PipboyObject(BSTScatterTableBas
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -1773,17 +1748,13 @@ void BSTScatterTableBase_KillTable_BSFixedStringCS_int(BSTScatterTableBase* cont
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedStringCS_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedStringCS_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -1830,17 +1801,13 @@ void BSTScatterTableBase_KillTable_BSFixedStringCS_TESObjectREFR(BSTScatterTable
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedStringCS_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedStringCS_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -1885,16 +1852,12 @@ void BSTScatterTableBase_KillTable_ENUM_FORM_ID_BSTSetKeyValuePolicy(EntryTable*
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -1966,8 +1929,7 @@ void BSTScatterTableBase_dtor_PipboyInventoryData(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_PipboyInventoryData(entry, &entry->owner);
                 entry->data = 0;
@@ -2019,8 +1981,7 @@ void BSTScatterTableBase_dtor_uint_PipboyObject(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_PipboyObject(entry, &entry->owner);
                 entry->data = 0;
@@ -2072,8 +2033,7 @@ void BSTScatterTableBase_dtor_MagicItem_PipboyObject(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_MagicItem_PipboyObject(entry, &entry->owner);
                 entry->data = 0;
@@ -2125,8 +2085,7 @@ void BSTScatterTableBase_dtor_BGSComponent(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSComponent(entry, &entry->owner);
                 entry->data = 0;
@@ -2178,8 +2137,7 @@ void BSTScatterTableBase_dtor_MapMarkerData(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_MapMarkerData(entry, &entry->owner);
                 entry->data = 0;
@@ -2216,9 +2174,7 @@ void BSTScatterTableBase_dtor_BGSInstancedQuestObjective(layout::BSTScatterTable
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = self->uiSize;
-        while (count) {
-            --count;
+        for (uint32_t count = self->uiSize; count-- != 0;) {
             if (*reinterpret_cast<void**>(entries + 24)) {
                 BSTScatterTableKernel_NoOpFunctor_BGSInstancedQuestObjective(entries, entries + 16);
                 *reinterpret_cast<void**>(entries + 24) = nullptr;
@@ -2271,9 +2227,7 @@ void BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject(BSTScatterTableBase* 
 {
     BSTScatterTableEntry* entries = table->pTable;
     if (entries) {
-        uint32_t remaining = table->uiSize;
-        while (remaining != 0) {
-            --remaining;
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
             if (entries->pNext) {
                 uint32_t key = entries->Key;
                 BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_PipboyObject(&key, &entries->Value);
@@ -2412,8 +2366,7 @@ void BSTScatterTableBase_dtor_BSFixedString_PipboyObject(BSTScatterTableBase* ta
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -2481,8 +2434,7 @@ void BSTScatterTableBase_dtor_BSFixedStringCS_int(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -2550,8 +2502,7 @@ void BSTScatterTableBase_dtor_BSFixedStringCS_TESObjectREFR(BSTScatterTableBase*
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -2604,16 +2555,12 @@ void BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy(BSTScatterTableB
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_BSTSetKeyValuePolicy(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_BSTSetKeyValuePolicy(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)

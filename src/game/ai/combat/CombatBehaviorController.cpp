@@ -2310,9 +2310,7 @@ typedef void (*DestroyFn)(void*, void*);
 void BSTScatterTableBase_KillTable_CombatBehaviorThread(BSTScatterTableBase* m, DestroyFn aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry_unsigned_int_CombatBehaviorThread_ptr* pentry = m->pTable;
     if (pentry) {
-        uint32_t uisize = m->uiSize;
-        while (uisize) {
-            --uisize;
+        for (uint32_t uisize = m->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(&pentry->key, &pentry->Value);
                 pentry->pNext = 0;
@@ -2361,17 +2359,13 @@ void BSTScatterTableBase_KillTable_CombatBehaviorResource(BSTScatterTableBase* c
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -2940,16 +2934,12 @@ void BSTScatterTableBase_dtor_CombatBehaviorThread(BSTScatterTableBase* table)
 {
     Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_CombatBehaviorThread(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_CombatBehaviorThread(entry, &entry->field_08);
+                entry->field_10 = 0;
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
         table->uiSize = 0;
@@ -3006,8 +2996,7 @@ void BSTScatterTableBase_dtor_CombatBehaviorResource(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {

@@ -336,8 +336,7 @@ void BSTScatterTableBase_KillTable_BSThread(BSTScatterTableBase* table, Callback
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry != nullptr)
     {
-        uint32_t uisize = table->uiSize;
-        while (uisize--)
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext != 0)
             {

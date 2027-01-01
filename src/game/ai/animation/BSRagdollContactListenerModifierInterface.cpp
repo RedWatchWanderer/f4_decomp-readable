@@ -2492,19 +2492,15 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_bhkPhysicsSyst
 {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        uint32_t uisize = uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    bhkPhysicsSystem* r = pentry->Item;
-                    pentry->pNext = 0;
-                    if (r && AtomicDecrement((long*)&r->m_uiRefCount) == 0)
-                        r->Destroy();
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                bhkPhysicsSystem* r = pentry->Item;
+                pentry->pNext = 0;
+                if (r && AtomicDecrement((long*)&r->m_uiRefCount) == 0)
+                    r->Destroy();
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* block = pTable;
@@ -3223,22 +3219,17 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem()
     Entry* e = pTable;
     if (e)
     {
-        uint32_t n = uiSize;
-        if (n)
+        for (uint32_t n = uiSize; n-- != 0;)
         {
-            do
+            if (e->object)
             {
-                --n;
-                if (e->object)
-                {
-                    BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem(e, e);
-                    bhkPhysicsSystem* ref = e->ref;
-                    e->object = 0;
-                    if (ref && AtomicDecrement(&ref->refCount) == 0)
-                        ref->DeleteThis();
-                }
-                ++e;
-            } while (n);
+                BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem(e, e);
+                bhkPhysicsSystem* ref = e->ref;
+                e->object = 0;
+                if (ref && AtomicDecrement(&ref->refCount) == 0)
+                    ref->DeleteThis();
+            }
+            ++e;
         }
         Entry* memory = pTable;
         if (MemoryManager_Instance_uiinitFence != 2)

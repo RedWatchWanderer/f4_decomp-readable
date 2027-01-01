@@ -171,9 +171,7 @@ public:
     {
         if (pTable) {
             entry_type* pEntry = pTable;
-            unsigned int uiCount = uiSize;
-            while (uiCount) {
-                --uiCount;
+            for (unsigned int uiCount = uiSize; uiCount-- != 0;) {
                 if (pEntry->pNext) {
                     NoOpFunctor(pEntry->key, pEntry->value);
                     pEntry->pNext = 0;
@@ -931,9 +929,7 @@ void BSTScatterTableBase_KillTable_BSNavmeshInfo_uint(PoolOwner* owner, void (*a
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -1263,8 +1259,7 @@ void BSTScatterTableBase_dtor_BSNavmeshInfo_uint(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BSNavmeshInfo_uint(entry, &entry->owner);
                 entry->data = 0;

@@ -7840,16 +7840,12 @@ void BSTScatterTableBase_KillTable_ushort_BSTSetKeyValuePolicy(EntryTable* table
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -7895,8 +7891,7 @@ void BSTScatterTableBase_KillTable_ushort_uint_BSTScatterTableScrapAllocator(BST
 {
     BSTScatterTableEntry_unsigned_short_unsigned_int* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        while (uisize--) {
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
@@ -9546,9 +9541,7 @@ void BSTScatterTableBase_dtor_ushort_BSTScatterTableHeapAllocator(layout::BSTSca
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = self->uiSize;
-        while (count) {
-            --count;
+        for (uint32_t count = self->uiSize; count-- != 0;) {
             if (*reinterpret_cast<void**>(entries + 8)) {
                 BSTScatterTableKernel_NoOpFunctor_ushort_BSTScatterTableHeapAllocator(entries, entries + 2);
                 *reinterpret_cast<void**>(entries + 8) = nullptr;
@@ -9599,16 +9592,12 @@ void BSTScatterTableBase_dtor_ushort_BSTSetKeyValuePolicy(BSTScatterTableBase* c
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_ushort_BSTSetKeyValuePolicy(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_ushort_BSTSetKeyValuePolicy(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -9655,10 +9644,8 @@ void BSTScatterTableBase_dtor_ushort_uint_BSTScatterTableScrapAllocator(BSTScatt
 	HashEntry* entry = table->pTable;
 	if (entry)
 	{
-		uint32_t remaining = table->uiSize;
-		while (remaining)
+		for (uint32_t remaining = table->uiSize; remaining-- != 0;)
 		{
-			--remaining;
 			if (entry->next)
 			{
 				BSTScatterTableKernel_NoOpFunctor_ushort_uint_BSTScatterTableScrapAllocator(entry, &entry->value);
@@ -9742,10 +9729,8 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_ushort_BSNavmeshObstacleData(
     if (pTable)
     {
         HashEntry* entry = pTable;
-        uint32_t count = uiSize;
-        while (count)
+        for (uint32_t count = uiSize; count-- != 0;)
         {
-            --count;
             if (entry->next)
             {
                 BSTScatterTableKernel_NoOpFunctor_ushort_BSNavmeshObstacleData(entry, &entry->value);
@@ -9829,10 +9814,8 @@ void ScatterTable::BSTScatterTableBase_dtor_BSTArray_ushort()
     ScatterEntry* entry = entries;
     if (entry)
     {
-        uint32_t remaining = counts.uiSize;
-        while (remaining)
+        for (uint32_t remaining = counts.uiSize; remaining-- != 0;)
         {
-            --remaining;
             entry->Clear();
             ++entry;
         }

@@ -650,10 +650,8 @@ void BehaviorTable::BSTScatterTableBase_dtor_CombatObjectBase_512()
     BehaviorEntry* entry = entries;
     if (entry)
     {
-        uint32_t remaining = capacity;
-        while (remaining)
+        for (uint32_t remaining = capacity; remaining-- != 0;)
         {
-            --remaining;
             if (entry->pNext)
             {
                 BSTScatterTableKernel_NoOpFunctor_CombatObjectBase_512(&entry->key, &entry->Value);
@@ -716,16 +714,12 @@ void BSTScatterTableBase_dtor_BSTTuple_uchar(BSTScatterTableBase* table)
 {
     Entry* entry = table->pTable;
     if (entry) {
-        uint32_t count = table->counts.uiSize;
-        if (count != 0) {
-            do {
-                --count;
-                if (entry->item) {
-                    BSTScatterTableKernel_NoOpFunctor_BSTTuple_uchar(entry, &entry->key);
-                    entry->item = 0;
-                }
-                ++entry;
-            } while (count != 0);
+        for (uint32_t count = table->counts.uiSize; count-- != 0;) {
+            if (entry->item) {
+                BSTScatterTableKernel_NoOpFunctor_BSTTuple_uchar(entry, &entry->key);
+                entry->item = 0;
+            }
+            ++entry;
         }
         void* memory = table->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)

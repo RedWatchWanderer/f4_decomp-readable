@@ -7238,9 +7238,7 @@ static inline int metricSelect(const MetricData& data, const Node* a, const Node
 
 static inline unsigned int getAnscenstor(PtrTree* t, unsigned int idx, int levels) {
     if (levels >= 0) {
-        int k = levels;
-        while (k != 0) {
-            k--;
+        for (int k = levels; k-- != 0;) {
             unsigned int p = getNode(t, idx)->m_parent;
             if (!p) break;
             idx = p;

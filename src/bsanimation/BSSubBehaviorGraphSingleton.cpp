@@ -1550,28 +1550,23 @@ void BSTScatterTableBase_KillTable_SubgraphHandle(BSTScatterTableBase* apArg1, v
     void* zero = nullptr;
     if (pentry != nullptr)
     {
-        uint32_t uisize = apArg1->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = apArg1->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->m10 != zero)
             {
-                --uisize;
-                if (pentry->m10 != zero)
+                ((void (*)(void*, void*))aFunctor)(pentry, (uint8_t*)pentry + 8);
+                IOTask* value = pentry->m8;
+                pentry->m10 = zero;
+                if (value != nullptr)
                 {
-                    ((void (*)(void*, void*))aFunctor)(pentry, (uint8_t*)pentry + 8);
-                    IOTask* value = pentry->m8;
-                    pentry->m10 = zero;
-                    if (value != nullptr)
+                    long refCount = _InterlockedDecrement(&value->iRefCount);
+                    if (refCount == 0)
                     {
-                        long refCount = _InterlockedDecrement(&value->iRefCount);
-                        if (refCount == 0)
-                        {
-                            value->vf0(1);
-                        }
+                        value->vf0(1);
                     }
                 }
-                pentry = (Object2*)((uint8_t*)pentry + 0x18);
-            } while (uisize != 0);
+            }
+            pentry = (Object2*)((uint8_t*)pentry + 0x18);
         }
         if (abFreeMemory != 0)
         {
@@ -2441,22 +2436,18 @@ void BSTScatterTableBase_dtor_SubgraphHandle(HashMap* map)
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->next != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_SubgraphHandle(entry, &entry->value);
-                    BSSubBehaviorGraphSingletonData* value = entry->value;
-                    entry->next = 0;
-                    if (value != 0) {
-                        long count0 = _InterlockedDecrement(&value->iRefCount);
-                        if (count0 == 0)
-                            value->unk00(1);
-                    }
+        for (uint32_t remaining = map->count; remaining-- != 0;) {
+            if (entry->next != 0) {
+                BSTScatterTableKernel_NoOpFunctor_SubgraphHandle(entry, &entry->value);
+                BSSubBehaviorGraphSingletonData* value = entry->value;
+                entry->next = 0;
+                if (value != 0) {
+                    long count0 = _InterlockedDecrement(&value->iRefCount);
+                    if (count0 == 0)
+                        value->unk00(1);
                 }
-                ++entry;
-            } while (remaining != 0);
+            }
+            ++entry;
         }
         void* block = map->buckets;
         if (MemoryManager_Instance_uiinitFence != 2)

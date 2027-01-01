@@ -994,17 +994,13 @@ void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_ObjStruct_BSTScatterTa
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
@@ -1047,17 +1043,13 @@ void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_Property_BSTScatterTab
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
@@ -1100,17 +1092,13 @@ void BSTScatterTableBase_KillTable_BSTScrapHashMap_Function(BSTScatterTableBase*
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
@@ -1236,18 +1224,14 @@ void BSTScatterTableBase_KillTable_ObjVariable(BSTScatterTableBase* map, EntryCa
 {
     BSTScatterTableEntry* pentry = map->pTable;
     if (pentry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value_sType);
-                    pentry->pNext = 0;
-                    pentry->Value_sType.~BSFixedString();
-                    pentry->Key.~BSFixedString();
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value_sType);
+                pentry->pNext = 0;
+                pentry->Value_sType.~BSFixedString();
+                pentry->Key.~BSFixedString();
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ScrapHeap_Deallocate(map->pThreadScrapHeap, map->pTable);
@@ -1288,23 +1272,19 @@ extern "C" void BSTScatterTableBase_KillTable_ByteCode(BSTScatterTableBase* self
 {
     Elem* pentry = static_cast<Elem*>(self->pTable);
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->unk18 != nullptr) {
-                    aFunctor(pentry, &pentry->unk08);
-                    pentry->unk18 = nullptr;
-                    std::atomic_signal_fence(std::memory_order_seq_cst);
-                    uint32_t v = pentry->unk08;
-                    uint32_t d = v - 1;
-                    if (d <= 1 || v == 8) {
-                        BSFixedString_dtor(&pentry->unk0c);
-                    }
-                    BSFixedString_dtor(pentry);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->unk18 != nullptr) {
+                aFunctor(pentry, &pentry->unk08);
+                pentry->unk18 = nullptr;
+                std::atomic_signal_fence(std::memory_order_seq_cst);
+                uint32_t v = pentry->unk08;
+                uint32_t d = v - 1;
+                if (d <= 1 || v == 8) {
+                    BSFixedString_dtor(&pentry->unk0c);
                 }
-                pentry = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(pentry) + 0x20);
-            } while (uisize != 0);
+                BSFixedString_dtor(pentry);
+            }
+            pentry = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(pentry) + 0x20);
         }
         if (abFreeMemory != 0) {
             ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);
@@ -1348,21 +1328,17 @@ extern "C" void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_Function_BS
     uint32_t r14d = 0;
     uint8_t r15b = abFreeMemory;
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->unk10 != nullptr) {
-                    void* rbp = pentry->unk08;
-                    if (rbp != nullptr) {
-                        BSScript_UnlinkedTypes_Function_dtor(rbp);
-                        ScrapHeap_Deallocate(*reinterpret_cast<void**>(static_cast<uint8_t*>(rbp) - 8), static_cast<uint8_t*>(rbp) - 8);
-                    }
-                    pentry->unk10 = nullptr;
-                    BSFixedString_dtor(pentry);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->unk10 != nullptr) {
+                void* rbp = pentry->unk08;
+                if (rbp != nullptr) {
+                    BSScript_UnlinkedTypes_Function_dtor(rbp);
+                    ScrapHeap_Deallocate(*reinterpret_cast<void**>(static_cast<uint8_t*>(rbp) - 8), static_cast<uint8_t*>(rbp) - 8);
                 }
-                pentry = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
-            } while (uisize != 0);
+                pentry->unk10 = nullptr;
+                BSFixedString_dtor(pentry);
+            }
+            pentry = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(pentry) + 0x18);
         }
         if (r15b != 0) {
             ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);
@@ -5622,17 +5598,13 @@ void ScrapHeap_Deallocate(void* heap, void* memory);
 void BSTScatterTableBase_dtor_ObjStruct(BSTScatterTableBase* container) {
     Entry* entry = container->pTable;
     if (entry) {
-        uint32_t remaining = container->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_ObjStruct(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                    entry->key.~BSFixedString();
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_ObjStruct(entry, &entry->field_08);
+                entry->field_10 = 0;
+                entry->key.~BSFixedString();
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(container->pThreadScrapHeap, container->pTable);
         container->uiSize = 0;
@@ -5676,17 +5648,13 @@ void ScrapHeap_Deallocate(void* heap, void* memory);
 void BSTScatterTableBase_dtor_Property(BSTScatterTableBase* container) {
     Entry* entry = container->pTable;
     if (entry) {
-        uint32_t remaining = container->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_Property(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                    entry->key.~BSFixedString();
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_Property(entry, &entry->field_08);
+                entry->field_10 = 0;
+                entry->key.~BSFixedString();
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(container->pThreadScrapHeap, container->pTable);
         container->uiSize = 0;
@@ -5730,17 +5698,13 @@ void ScrapHeap_Deallocate(void* heap, void* memory);
 void BSTScatterTableBase_dtor_BSTScrapHashMap_Function(BSTScatterTableBase* container) {
     Entry* entry = container->pTable;
     if (entry) {
-        uint32_t remaining = container->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_BSTScrapHashMap_Function(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                    entry->key.~BSFixedString();
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_BSTScrapHashMap_Function(entry, &entry->field_08);
+                entry->field_10 = 0;
+                entry->key.~BSFixedString();
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(container->pThreadScrapHeap, container->pTable);
         container->uiSize = 0;
@@ -5784,17 +5748,13 @@ void ScrapHeap_Deallocate(void* heap, void* memory);
 void BSTScatterTableBase_dtor_UnlinkedTypes_Function(BSTScatterTableBase* container) {
     Entry* entry = container->pTable;
     if (entry) {
-        uint32_t remaining = container->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_UnlinkedTypes_Function(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                    entry->key.~BSFixedString();
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_UnlinkedTypes_Function(entry, &entry->field_08);
+                entry->field_10 = 0;
+                entry->key.~BSFixedString();
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(container->pThreadScrapHeap, container->pTable);
         container->uiSize = 0;
@@ -5840,18 +5800,14 @@ void BSTScatterTableBase_dtor_ObjVariable(BSTScatterTableBase* map)
 {
     MapEntry* entry = map->pTable;
     if (entry != 0) {
-        uint32_t remaining = map->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->next != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_ObjVariable(entry, &entry->value);
-                    entry->next = 0;
-                    BSFixedString_dtor(&entry->value);
-                    BSFixedString_dtor(entry);
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = map->uiSize; remaining-- != 0;) {
+            if (entry->next != 0) {
+                BSTScatterTableKernel_NoOpFunctor_ObjVariable(entry, &entry->value);
+                entry->next = 0;
+                BSFixedString_dtor(&entry->value);
+                BSFixedString_dtor(entry);
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(map->pThreadScrapHeap, map->pTable);
         map->uiSize = 0;
@@ -5930,9 +5886,7 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_ByteCode()
 {
     BSTScatterTableEntry_BSFixedString_BSScript_ByteCode_Argument* entries = pTable;
     if (entries) {
-        uint32_t count = uiSize;
-        while (count) {
-            --count;
+        for (uint32_t count = uiSize; count-- != 0;) {
             if (entries->pNext) {
                 BSTScatterTableKernel_NoOpFunctor_ByteCode(entries->Key, entries->Value);
                 entries->pNext = 0;
@@ -10161,9 +10115,7 @@ void BSTScatterTableBase_Rehash_uchar_BSTScatterTableScrapAllocator(BSTScatterTa
     }
     if (poldTable != 0) {
         BSTScatterTableEntry_BSFixedString_unsigned_char* entry = poldTable;
-        uint32_t uioldsize = oldCount;
-        while (uioldsize != 0) {
-            --uioldsize;
+        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
@@ -10220,9 +10172,7 @@ void BSTScatterTableBase_Rehash_ObjStruct(BSTScatterTableBase* table) {
     }
     if (poldTable != 0) {
         BSTScatterTableEntry* entry = poldTable;
-        uint32_t uioldsize = oldCount;
-        while (uioldsize != 0) {
-            --uioldsize;
+        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
@@ -10279,9 +10229,7 @@ void BSTScatterTableBase_Rehash_Property(BSTScatterTableBase* table) {
     }
     if (poldTable != 0) {
         BSTScatterTableEntry* entry = poldTable;
-        uint32_t uioldsize = oldCount;
-        while (uioldsize != 0) {
-            --uioldsize;
+        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
@@ -10338,9 +10286,7 @@ void BSTScatterTableBase_Rehash_BSTScrapHashMap_Function(BSTScatterTableBase* ta
     }
     if (poldTable != 0) {
         BSTScatterTableEntry* entry = poldTable;
-        uint32_t uioldsize = oldCount;
-        while (uioldsize != 0) {
-            --uioldsize;
+        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
@@ -10397,9 +10343,7 @@ void BSTScatterTableBase_Rehash_UnlinkedTypes_Function(BSTScatterTableBase* tabl
     }
     if (poldTable != 0) {
         BSTScatterTableEntry* entry = poldTable;
-        uint32_t uioldsize = oldCount;
-        while (uioldsize != 0) {
-            --uioldsize;
+        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);

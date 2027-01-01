@@ -367,8 +367,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_IHandlerFunctor_256(Entr
     if (pTable)
     {
         Entry* pentry = pTable;
-        uint32_t uisize = uiSize;
-        while (uisize--)
+        for (uint32_t uisize = uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {
@@ -457,9 +456,7 @@ void BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(BSTScatterTableBase* ta
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        while (uisize) {
-            --uisize;
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 RefCountedObject* object = pentry->Value.pPtr;

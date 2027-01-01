@@ -2748,16 +2748,12 @@ void BSTScatterTableBase_KillTable_lambda_39f59bf9(BSTScatterTableBase* map, Ent
 {
     MapEntry* entry = map->pTable;
     if (entry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (entry->next != 0) {
-                    BSPackedCombinedGeomDataExtra_lambda_39f59bf9_operator_call(aFunctor, entry->key, entry->value);
-                    entry->next = 0;
-                }
-                ++entry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (entry->next != 0) {
+                BSPackedCombinedGeomDataExtra_lambda_39f59bf9_operator_call(aFunctor, entry->key, entry->value);
+                entry->next = 0;
+            }
+            ++entry;
         }
         if (abFreeMemory) {
             entry = map->pTable;
@@ -2860,10 +2856,8 @@ void Table::BSTScatterTableBase_KillTable_lambda_ac2aa2e0(Killer& aFunctor, bool
     BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pentry = pTable;
     if (pentry)
     {
-        uint32_t uisize = uiSize;
-        while (uisize)
+        for (uint32_t uisize = uiSize; uisize-- != 0;)
         {
-            --uisize;
             if (pentry->pNext)
             {
                 aFunctor(pentry->Key, pentry->Value);

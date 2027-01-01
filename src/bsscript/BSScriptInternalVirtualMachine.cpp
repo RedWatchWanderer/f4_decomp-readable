@@ -965,9 +965,7 @@ void ScatterTable::Clear()
 {
     if (entries) {
         ScatterTableSlot* slot = entries;
-        uint32_t remaining = capacity;
-        while (remaining) {
-            --remaining;
+        for (uint32_t remaining = capacity; remaining-- != 0;) {
             if (slot->next) {
                 BSTScatterTableKernel_NoOpFunctor_uint64_BSTScatterTableHeapAllocator(slot, &slot->value);
                 slot->next = 0;

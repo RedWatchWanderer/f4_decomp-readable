@@ -688,9 +688,7 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_KillTable_SayOnceTimeStampStruct(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (table != nullptr) {
-        uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4);
-        while (uisize != 0) {
-            --uisize;
+        for (uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4); uisize-- != 0;) {
             if (*reinterpret_cast<void* const*>(table + 16) != nullptr) {
                 aFunctor(table, table + 4);
                 *reinterpret_cast<void**>(table + 16) = nullptr;
@@ -725,9 +723,7 @@ void BSTScatterTableBase_KillTable_TESQuest_QuestTargetArray_BSTScatterTableHeap
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -770,9 +766,7 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_KillTable_CrimeGoldStruct(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (table != nullptr) {
-        uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4);
-        while (uisize != 0) {
-            --uisize;
+        for (uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4); uisize-- != 0;) {
             if (*reinterpret_cast<void* const*>(table + 24) != nullptr) {
                 aFunctor(table, table + 8);
                 *reinterpret_cast<void**>(table + 24) = nullptr;
@@ -807,9 +801,7 @@ void BSTScatterTableBase_KillTable_FriendshipFactionsStruct(PoolOwner* owner, vo
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -847,9 +839,7 @@ void BSTScatterTableBase_KillTable_StolenItemValueStruct(PoolOwner* owner, void 
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -964,22 +954,17 @@ void BSTScatterTableBase::KillTable(VatsEffectVisitor& aFunctor, bool abFreeMemo
     BSTScatterTableEntry* pentry = this->pTable;
     if (pentry != 0)
     {
-        unsigned int uisize = this->uiSize;
-        if (uisize != 0)
+        for (unsigned int uisize = this->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext != 0)
             {
-                --uisize;
-                if (pentry->pNext != 0)
-                {
-                    aFunctor(BSPointerHandle(pentry->Key), pentry->Value);
-                    pentry->pNext = 0;
-                    VatsEffectTarget* pTarget = pentry->Value.pPtr;
-                    if (pTarget != 0)
-                        ReleaseTarget(pTarget);
-                }
-                ++pentry;
-            } while (uisize != 0);
+                aFunctor(BSPointerHandle(pentry->Key), pentry->Value);
+                pentry->pNext = 0;
+                VatsEffectTarget* pTarget = pentry->Value.pPtr;
+                if (pTarget != 0)
+                    ReleaseTarget(pTarget);
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -9370,9 +9355,7 @@ void BSTScatterTableBase_dtor_SayOnceTimeStampStruct(BSTScatterTableBase* self)
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = self->uiSize;
-        while (count) {
-            --count;
+        for (uint32_t count = self->uiSize; count-- != 0;) {
             if (*reinterpret_cast<void**>(entries + 16)) {
                 BSTScatterTableKernel_NoOpFunctor_SayOnceTimeStampStruct(entries, entries + 4);
                 *reinterpret_cast<void**>(entries + 16) = nullptr;
@@ -9425,8 +9408,7 @@ void BSTScatterTableBase_dtor_QuestTargetArray(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_QuestTargetArray(entry, &entry->owner);
                 entry->data = 0;
@@ -9474,9 +9456,7 @@ void BSTScatterTableBase_dtor_CrimeGoldStruct(BSTScatterTableBase* self)
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = self->uiSize;
-        while (count) {
-            --count;
+        for (uint32_t count = self->uiSize; count-- != 0;) {
             if (*reinterpret_cast<void**>(entries + 24)) {
                 BSTScatterTableKernel_NoOpFunctor_CrimeGoldStruct(entries, entries + 8);
                 *reinterpret_cast<void**>(entries + 24) = nullptr;
@@ -9529,8 +9509,7 @@ void BSTScatterTableBase_dtor_FriendshipFactionsStruct(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_FriendshipFactionsStruct(entry, &entry->owner);
                 entry->data = 0;
@@ -9582,8 +9561,7 @@ void BSTScatterTableBase_dtor_StolenItemValueStruct(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_StolenItemValueStruct(entry, &entry->owner);
                 entry->data = 0;

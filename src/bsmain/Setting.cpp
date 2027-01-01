@@ -665,9 +665,7 @@ void BSTScatterTableBase_KillTable_Setting_BSTScatterTableHeapAllocator(PoolOwne
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 release(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -819,8 +817,7 @@ void BSTScatterTableBase_dtor_Setting_BSTScatterTableHeapAllocator(BSTScatterTab
     if (map->pTable)
     {
         MapEntry* entry = map->pTable;
-        uint32_t remaining = map->uiSize;
-        while (remaining--)
+        for (uint32_t remaining = map->uiSize; remaining-- != 0;)
         {
             if (entry->next)
             {

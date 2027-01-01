@@ -5038,9 +5038,7 @@ void BSTScatterTableBase_Rehash_BSFixedString_uint_BSTScatterTableScrapAllocator
     }
     if (poldTable != 0) {
         BSTScatterTableEntry_BSFixedString_unsigned_int* entry = poldTable;
-        uint32_t uioldsize = oldCount;
-        while (uioldsize != 0) {
-            --uioldsize;
+        for (uint32_t uioldsize = oldCount; uioldsize-- != 0;) {
             if (entry->pNext != 0) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);

@@ -6762,8 +6762,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_BGSObjectInstance_BSTSet
 {
     BSTScatterTableEntry* pentry = this->pTable;
     if (pentry) {
-        uint32_t uisize = this->uiSize;
-        while (uisize--) {
+        for (uint32_t uisize = this->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->key);
                 pentry->pNext = 0;
@@ -6837,21 +6836,17 @@ void BSTScatterTableBase_KillTable_BGSObjectInstance_uint(BSTScatterTableBase* m
 {
     BSTScatterTableEntry_BGSObjectInstance_unsigned_int* entry = map->pTable;
     if (entry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (entry->pNext != 0) {
-                    aFunctor(entry, &entry->unk10);
-                    RefCounted* ref = entry->Key_spInstanceData;
-                    entry->pNext = 0;
-                    if (ref != 0) {
-                        if (_InterlockedDecrement(&ref->uiRefCount) == 0)
-                            ref->Release(1);
-                    }
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (entry->pNext != 0) {
+                aFunctor(entry, &entry->unk10);
+                RefCounted* ref = entry->Key_spInstanceData;
+                entry->pNext = 0;
+                if (ref != 0) {
+                    if (_InterlockedDecrement(&ref->uiRefCount) == 0)
+                        ref->Release(1);
                 }
-                ++entry;
-            } while (uisize != 0);
+            }
+            ++entry;
         }
         if (abFreeMemory) {
             entry = map->pTable;
@@ -9275,9 +9270,7 @@ void CombatInventoryItemDataMap::CombatInventoryItemDataMap_Clear()
 {
     Entry* it = Map_pTable;
     if (it) {
-        uint32_t n = Map_uiSize;
-        while (n) {
-            --n;
+        for (uint32_t n = Map_uiSize; n-- != 0;) {
             if (it->used) {
                 BSTScatterTableKernel_NoOpFunctor_BGSObjectInstance_uint(it, it->value);
                 it->used = 0;

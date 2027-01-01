@@ -4700,9 +4700,7 @@ void ClearInlineScatterTable512(BSTScatterTableBase* table)
 {
     BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* bucket = table->pTable;
     if (bucket) {
-        uint32_t remaining = table->uiSize;
-        while (remaining != 0) {
-            --remaining;
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
             if (bucket->pNext) {
                 BSTScatterTableKernel_NoOpFunctor_bnet(&bucket->key, &bucket->value);
                 bucket->pNext = nullptr;
@@ -4745,9 +4743,7 @@ void ClearInlineScatterTable512(BSTScatterTableBase* table)
 {
     BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* bucket = table->pTable;
     if (bucket) {
-        uint32_t remaining = table->uiSize;
-        while (remaining != 0) {
-            --remaining;
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
             if (bucket->pNext) {
                 BSTScatterTableKernel_NoOpFunctor_BSPlatform_324(&bucket->key, &bucket->Value);
                 bucket->pNext = nullptr;
