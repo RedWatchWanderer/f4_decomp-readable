@@ -4073,7 +4073,7 @@ public:
     virtual void ReadVector4(void *out);
     virtual void ReadQuaternion(void *out);
     virtual void Unk_06();
-    virtual void ReadImpl(void *out);
+    virtual void ReadImpl(float &arValue);
 };
 
 struct Quad_ReadSavedLookAtModifierBoneData { uint8_t bytes[16]; };
@@ -4104,17 +4104,17 @@ void ReadSavedLookAtModifierBoneData(IAnimationStreamRead *arReadFrom, uint8_t *
 {
     ReadQuat(arReadFrom, arBoneData);
     ReadVec(arReadFrom, arBoneData + 0x10);
-    arReadFrom->ReadImpl(arBoneData + 0x20);
-    arReadFrom->ReadImpl(arBoneData + 0x24);
-    arReadFrom->ReadImpl(arBoneData + 0x28);
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0x20));
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0x24));
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0x28));
     ReadMat(arReadFrom, arBoneData + 0x2c);
     ReadMat(arReadFrom, arBoneData + 0x5c);
-    arReadFrom->ReadImpl(arBoneData + 0x8c);
-    arReadFrom->ReadImpl(arBoneData + 0x90);
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0x8c));
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0x90));
     ReadMat(arReadFrom, arBoneData + 0x94);
     ReadMat(arReadFrom, arBoneData + 0xc4);
-    arReadFrom->ReadImpl(arBoneData + 0xf4);
-    arReadFrom->ReadImpl(arBoneData + 0xf8);
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0xf4));
+    arReadFrom->ReadImpl(*reinterpret_cast<float *>(arBoneData + 0xf8));
 }
 }   // namespace ns_ReadSavedLookAtModifierBoneData
 
