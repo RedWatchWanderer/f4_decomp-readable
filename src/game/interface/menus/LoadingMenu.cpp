@@ -1861,7 +1861,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
     BSTArray_TESLoadScreen_ptr* validScreens;
     __int64 v1085;
     __int64 v1086;
-    unsigned int v1087;
+    unsigned int validScreensAllocSize;
     __int64 v1088;
     unsigned int addUninitialized3;
     __int64 v1104;
@@ -1926,11 +1926,11 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
         validScreens = a0->rValidScreensA;
         v1085 = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         v1086 = (__int64)&lframe;
-        v1087 = (unsigned int)(static_cast<int>(validScreens->iAllocSize));
+        validScreensAllocSize = (unsigned int)(static_cast<int>(validScreens->iAllocSize));
         v1088 = reinterpret_cast<__int64>(validScreens) + (__int64)16;
         *(__int64*)((char*)((__int64)&lframe)) = v1085;
         *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(validScreens);
-        addUninitialized3 = BSTArrayBase_AddUninitialized(v1088, v1086, (int)(v1087), (int)(8));
+        addUninitialized3 = BSTArrayBase_AddUninitialized(v1088, v1086, (int)(validScreensAllocSize), (int)(8));
         if (addUninitialized3 != (unsigned int)(-1)) {
             v1104 = addUninitialized3;
             t29 = v1104 << 3;

@@ -372,11 +372,11 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSChargenUtils_PreLoadAllPresetTextures(char* self)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x510));
+    uint32_t lastCharacterPreset = *reinterpret_cast<uint32_t*>((self + 0x510));
     char* characterPresets = *reinterpret_cast<char**>((self + 0x70));
     char* targetNPC = *reinterpret_cast<char**>((self + 0x60));
     char* faceGenManager = BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
-    BSFaceGenManager_PreLoadPresetsTextures(faceGenManager, (self + 0x540), targetNPC, characterPresets, value1);
+    BSFaceGenManager_PreLoadPresetsTextures(faceGenManager, (self + 0x540), targetNPC, characterPresets, lastCharacterPreset);
 }
 }   // namespace ns_BGSChargenUtils_PreLoadAllPresetTextures
 
@@ -1464,9 +1464,9 @@ FacialBoneRegion* TESRace_GetFacialBoneRegion_uint(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSChargenUtils_GetHeadPartTypeFromFacialRegion(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x60));
-    char* value2 = *reinterpret_cast<char**>((value1 + 0x1B8));
-    FacialBoneRegion* pregion = TESRace_GetFacialBoneRegion_uint(value2);
+    char* targetNPC = *reinterpret_cast<char**>((self + 0x60));
+    char* formRace = *reinterpret_cast<char**>((targetNPC + 0x1B8));
+    FacialBoneRegion* pregion = TESRace_GetFacialBoneRegion_uint(formRace);
     if (pregion != 0) {
         uint32_t associatedHeadPartType = pregion->eAssociatedHeadPartType;
         return associatedHeadPartType;
@@ -1853,9 +1853,9 @@ void BGSLocalizedString_QString(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSChargenUtils_GetFacialBoneRegionName(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x60));
-    char* value2 = *reinterpret_cast<char**>((value1 + 0x1B8));
-    char* facialBoneRegion = TESRace_GetFacialBoneRegion_uint(value2);
+    char* targetNPC = *reinterpret_cast<char**>((self + 0x60));
+    char* formRace = *reinterpret_cast<char**>((targetNPC + 0x1B8));
+    char* facialBoneRegion = TESRace_GetFacialBoneRegion_uint(formRace);
     if (facialBoneRegion != 0) {
         BGSLocalizedString_QString((facialBoneRegion + 0x28));
     }
