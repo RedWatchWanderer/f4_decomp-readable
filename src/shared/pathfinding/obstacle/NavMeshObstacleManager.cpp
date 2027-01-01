@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/obstacle/NavMeshObstacleManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
 #include "NiMatrix3.h"
@@ -1202,132 +1203,6 @@ public:
     }
 };
 
-class TESObjectREFR : public TESForm {
-public:
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual void Unk04C();
-    virtual void Unk04D();
-    virtual void IsTalking();
-    virtual void ForceEditorLocation();
-    virtual void Update3DPosition();
-    virtual void UpdateSoundCallBack();
-    virtual void SetDialoguewithPlayer();
-    virtual void AddDynamicIdleCRC();
-    virtual void GetPreviousDynamicIdleCRCS();
-    virtual void GetFullLODRef();
-    virtual void SetFullLODRef();
-    virtual void GetSequencer();
-    virtual void QCanUpdateSync();
-    virtual void GetAllowPromoteToPersistent();
-    virtual void DoesFloat();
-    virtual void CheckForCurrentAliasPackage();
-    virtual void GetCurrentScene();
-    virtual void SetCurrentScene();
-    virtual void UpdateInDialogue();
-    virtual void GetExclusiveBranch();
-    virtual void SetExclusiveBranch();
-    virtual void StopCurrentDialogue();
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause();
-    virtual void GetActorCause();
-    virtual void GetActorWidthOrRefDiameter();
-    virtual void GetActorHeightOrRefBound();
-    virtual void GetStartingAngle();
-    virtual void GetStartingLocation();
-    virtual void SetStartingPosition();
-    virtual void UpdateRefLight();
-    virtual void RemoveItem();
-    virtual void AddWornOutfitImpl();
-    virtual void AddWornItem();
-    virtual void Unk070();
-    virtual void Unk071();
-    virtual void SetEquipStateLocked();
-    virtual void SendContainerChangedEvent();
-    virtual void UnequipArmorFromSlot();
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject();
-    virtual void Set3DUpdateFlag();
-    virtual void ClearAll3DUpdateFlags();
-    virtual void AdjustItemWeight();
-    virtual void AddObjecttoContainer();
-    virtual void GetLookingAtLocation();
-    virtual void GetMagicCaster();
-    virtual void GetMagicTarget();
-    virtual void IsChild();
-    virtual void GetTemplateActorBase();
-    virtual void SetTemplateActorBase();
-    virtual void GetFaceNodeSkinned();
-    virtual void GetFaceNode();
-    virtual void ClampToGround();
-    virtual void DetachHavok();
-    virtual void InitHavok();
-    virtual void Load3D();
-    virtual void Release3DRelatedData();
-    virtual void Set3D();
-    virtual void ShouldBackgroundClone();
-    virtual void IsReadyForAttach();
-    virtual void Unk08B();
-    virtual NiAVObject* Get3D() const;
-    virtual void GetFullyLoaded3D();
-    virtual void Is3rdPersonVisible();
-    virtual void PopulateGraphProjectsToLoad();
-    virtual void GetTESModel();
-    virtual void GetVisualsRace();
-    virtual void GetPhysicsTransform();
-    virtual void GetBoundMin();
-    virtual void GetBoundMax();
-    virtual void GetBehaviorRootNameOverrides();
-    virtual void GetBehaviorRootNameReplacement();
-    virtual void GetBehaviorRootData();
-    virtual void OnHeadInitialized();
-    virtual void InitNonNPCAnimation();
-    virtual void CheckAndFixSkinAndBoneOrder();
-    virtual void ModifyAnimationUpdateData();
-    virtual void ShouldSaveAnimationOnUnloading();
-    virtual void ShouldSaveAnimationOnSaving();
-    virtual void ShouldPerformRevert();
-    virtual void UpdateAnimation();
-    virtual void CollectPickNodes();
-    virtual void Unk0A1();
-    virtual void Unk0A2();
-    virtual void GetCurrentBiped();
-    virtual void SetBiped();
-    virtual void AttachWeapon();
-    virtual void RemoveWeapon();
-    virtual void CreateInventoryList();
-    virtual void DestroyInventoryList();
-    virtual void SetRunsInLow();
-    virtual void SetObjectReference();
-    virtual void MoveHavok();
-    virtual void GetLinearVelocity();
-    virtual void ApplyMovementDelta();
-    virtual void SetActionComplete();
-    virtual void SetMovementComplete();
-    virtual void Disable();
-    virtual void ResetInventory();
-    virtual void GetCurrent3D();
-    virtual void Unk0B3();
-    virtual void Unk0B4();
-    virtual void Unk0B5();
-    virtual void Unk0B6();
-    virtual void OnAddCellPerformQueueReference();
-    virtual void DoMoveToHigh();
-    virtual void TryMoveToMiddleLow();
-    virtual void TryChangeSkyCellActorsProcessLevel();
-    virtual void SetDisplayGeometry();
-    virtual void TryUpdateActorLastSeenTime();
-    virtual void SaveGameTest();
-    virtual void GetSaveParentCell();
-    virtual void SetParentCell();
-    virtual bool IsDynamic(bool abCheck);
-
-    float GetScale() const;
-};
-
-
 class BSNavmeshObstacleData : public NiRefObject {
 public:
     const bhkNPCollisionObject* pCollisionObject;
@@ -1413,7 +1288,6 @@ bool NavMeshObstacleManager::AddObstaclesForReference(TESObjectREFR* apRef, NiPo
 
 // @f4 0x140758a50  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:1168
 namespace ns_NavMeshObstacleManager_AddObstaclesFor3D {
-class TESObjectREFR;
 
 
 template <class T>
@@ -1474,12 +1348,6 @@ public:
     int iUnknown10;       // meaning unknown; reset to -1
     float fUnknown14;     // meaning unknown; reset to 1
     BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator> ObstaclesA;   // name is a guess
-};
-
-class TESObjectREFR
-{
-public:
-    static TESObjectREFR* FindReferenceFor3D(NiAVObject* ap3D);
 };
 
 bool HasNavmmeshObstacleCollider_Recursive_NiAVObject(NiAVObject* ap3D);
@@ -3616,16 +3484,6 @@ struct Unknown_Functor {
     BSScrapArray_TESObjectCELL_ptr* allocator;
 };
 
-// src: PC_PDB_2019 (class NiPoint3)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 class TESWorldSpace;
 

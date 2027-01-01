@@ -4571,11 +4571,6 @@ bool TESObjectREFR::IsWater() const
 // @f4 0x1403f4070  shared/tesforms/world/TESObjectREFR.cpp:5500
 namespace ns_TESObjectREFR_IsSpline {
 class TESBoundObject;
-struct TESObjectREFR
-{
-    uint8_t unk00[0xe0];
-    TESBoundObject* data_pObjectReference;
-};
 
 struct SubTargetStruct
 {
@@ -4585,7 +4580,7 @@ struct SubTargetStruct
 
 extern "C" bool TESObjectREFR_IsSpline(const TESObjectREFR* self)
 {
-    SubTargetStruct* target = (SubTargetStruct*)self->data_pObjectReference;
+    SubTargetStruct* target = (SubTargetStruct*)self->data.pObjectReference;
     if (target != nullptr)
     {
         if (target->unk1a == 0x35)
@@ -6263,12 +6258,6 @@ bool TESObjectREFR_IsSelectableJailRef(const TESObjectREFR* apRef, __int64)
 
 // @f4 0x1403f52f0  shared/tesforms/world/TESObjectREFR.cpp:5308
 namespace ns_TESObjectREFR_IsRefInWorldspace {
-struct TESObjectREFR
-{
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint32_t iFormFlags;
-};
 
 void* TESObjectREFR_GetWorldSpace(TESObjectREFR* source, void* target);
 
@@ -6526,14 +6515,6 @@ struct TESBoundObject {
     uint8_t cFormType;
 };
 
-struct TESObjectREFR {
-    uint8_t unk00[0x10];
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint8_t unk18[0xc8];
-    TESBoundObject* data_pObjectReference;
-};
-
 struct Other {
     uint8_t unk00[0x14];
     uint32_t iFormID;
@@ -6555,7 +6536,7 @@ bool TESObjectREFR_CanBeActivateParent(TESObjectREFR* apRef, Other* aiFilterData
     if (((uint8_t)(flags >> 5) & 1) || ((uint8_t)(flags >> 14) & 1))
         return false;
 
-    uint32_t type = apRef->data_pObjectReference->cFormType;
+    uint32_t type = apRef->data.pObjectReference->cFormType;
     if (type == 0x28 || type == 0x29)
         return false;
 
@@ -7853,10 +7834,6 @@ struct TESObjectREFR_GetBodyObject_Result {
     uint32_t unk1c4;
 };
 
-struct TESObjectREFR {
-    void** vtable;
-};
-
 extern "C" int32_t TESObjectREFR_GetBodyObject(TESObjectREFR* self)
 {
     TESBoundObject* sub = *reinterpret_cast<TESBoundObject**>(reinterpret_cast<uint8_t*>(self) + 0xe0);
@@ -8715,11 +8692,6 @@ struct VTable {
     bool (*func628)(void* self);
 };
 
-struct TESObjectREFR {
-    uint64_t unk_field_2[10];
-    VTable* vtable;
-};
-
 extern "C" void TESObjectREFR_HasKeyword(TESObjectREFR* self, void* apKeyword)
 {
     VTable* vtable = *reinterpret_cast<VTable**>(reinterpret_cast<uint8_t*>(self) - 0x50);
@@ -9146,13 +9118,9 @@ extern "C" {
 
 
 class TESBoundObject;
-struct TESObjectREFR {
-    uint64_t unk00[0xe0 / 8];
-    TESBoundObject* data_pObjectReference;
-};
 
 extern "C" bool TESObjectREFR_IsFlightAvoidanceArea(const TESObjectREFR* self) {
-    void* target = self->data_pObjectReference;
+    void* target = self->data.pObjectReference;
     bool result = (FlightAvoidAreaObjDO_pForm == target);
     return result;
 }
@@ -14020,20 +13988,14 @@ extern "C" void TESObjectREFR_CopyInventoryList_BGSInventoryList(void* self, voi
 
 class TESBoundObject;
 class BGSInventoryList;
-struct TESObjectREFR {
-    uint8_t unk00[0xe0];
-    TESBoundObject* data_pObjectReference;
-    uint8_t unk_e8[0x10];
-    BGSInventoryList* pInventoryList;
-};
 
 extern "C" void TESObjectREFR_CopyInventoryList(void* self, TESObjectREFR* apCopyTargetREFR, bool abClearFirst, bool abWorn)
 {
     if (apCopyTargetREFR == nullptr) {
         return;
     }
-    if (apCopyTargetREFR->pInventoryList == nullptr && apCopyTargetREFR->data_pObjectReference != nullptr) {
-        void* r = TESForm_GetFormComponent_2(apCopyTargetREFR->data_pObjectReference, 0x544e4343U);
+    if (apCopyTargetREFR->pInventoryList == nullptr && apCopyTargetREFR->data.pObjectReference != nullptr) {
+        void* r = TESForm_GetFormComponent_2(apCopyTargetREFR->data.pObjectReference, 0x544e4343U);
         if (r != nullptr) {
             reinterpret_cast< ::TESObjectREFR*>(apCopyTargetREFR)->CreateInventoryList(reinterpret_cast<const TESContainer*>(r));
         }
@@ -14868,10 +14830,6 @@ struct Cls_arg2 {
 };
 
 class LOADED_REF_DATA;
-struct TESObjectREFR {
-    uint8_t unk00[0xf0];
-    LOADED_REF_DATA* pLoadedData;
-};
 
 extern "C" void TESObjectREFR_NotifyInventoryItemRemoved(TESObjectREFR* self, Cls_arg2* apObject)
 {
@@ -16148,17 +16106,12 @@ void TESObjectREFR_TESAudioAcousticSpaceAutoLocker_dtor()
 // @f4 0x1404011f0  shared/tesforms/world/TESObjectREFR.cpp:1208
 namespace ns_TESObjectREFR_HasContainer {
 class TESBoundObject;
-struct TESObjectREFR
-{
-    uint8_t unk00[0xe0];
-    TESBoundObject* data_pObjectReference;
-};
 
 extern "C" void* TESForm_GetFormComponent_2(void* rcx, int32_t edx);
 
 extern "C" void* TESObjectREFR_HasContainer(const TESObjectREFR* self)
 {
-    void* target = self->data_pObjectReference;
+    void* target = self->data.pObjectReference;
 
     if (target != nullptr)
     {
@@ -18584,47 +18537,6 @@ extern "C" bool TESObjectREFR_ReplaceModel(TESObjectREFR* self)
 
 // @f4 0x1404082e0  shared/tesforms/world/TESObjectREFR.cpp:16291
 namespace ns_TESObjectREFR_GetHasMandatoryAnimUpdate {
-class TESObjectREFR {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual void ReservedSlot12() = 0;
-    virtual void ReservedSlot13() = 0;
-    virtual void ReservedSlot14() = 0;
-    virtual void ReservedSlot15() = 0;
-    virtual void ReservedSlot16() = 0;
-    virtual void ReservedSlot17() = 0;
-    virtual void ReservedSlot18() = 0;
-    virtual void ReservedSlot19() = 0;
-    virtual void ReservedSlot20() = 0;
-    virtual void ReservedSlot21() = 0;
-    virtual void ReservedSlot22() = 0;
-    virtual void ReservedSlot23() = 0;
-    virtual void ReservedSlot24() = 0;
-    virtual void ReservedSlot25() = 0;
-    virtual void ReservedSlot26() = 0;
-    virtual void ReservedSlot27() = 0;
-    virtual void ReservedSlot28() = 0;
-    virtual void ReservedSlot29() = 0;
-    virtual void ReservedSlot30() = 0;
-    virtual void ReservedSlot31() = 0;
-    virtual void ReservedSlot32() = 0;
-    virtual void ReservedSlot33() = 0;
-    virtual void ReservedSlot34() = 0;
-    virtual void ReservedSlot35() = 0;
-    virtual void ReservedSlot36() = 0;
-    virtual bool GetMustUpdate() = 0;
-};
 
 uint8_t TESObjectREFR_GetHasMandatoryAnimUpdate(uint64_t self)
 {
@@ -19005,14 +18917,10 @@ extern "C" float TESBoundObject_GetBoundSize(void* rcx);
 
 
 class TESBoundObject;
-struct TESObjectREFR {
-    uint8_t unk00[0xe0];
-    TESBoundObject* data_pObjectReference;
-};
 
 extern "C" float TESObjectREFR_GetModelBoundSize(const TESObjectREFR* self)
 {
-    void* ptr = self->data_pObjectReference;
+    void* ptr = self->data.pObjectReference;
     if (ptr != nullptr)
     {
         return TESBoundObject_GetBoundSize(ptr);
@@ -19027,14 +18935,10 @@ extern "C" float TESBoundObject_GetBoundXYSize(void* rcx);
 
 
 class TESBoundObject;
-struct TESObjectREFR {
-    uint8_t unk00[0xe0];
-    TESBoundObject* data_pObjectReference;
-};
 
 extern "C" float TESObjectREFR_GetModelBoundXYSize(const TESObjectREFR* self)
 {
-    void* ptr = self->data_pObjectReference;
+    void* ptr = self->data.pObjectReference;
     if (ptr != nullptr)
     {
         return TESBoundObject_GetBoundXYSize(ptr);
@@ -26064,15 +25968,6 @@ namespace ns_TESObjectREFR_GetHandle {
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(void* out, void* src);
 
-struct TESObjectREFR {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint32_t m_uiRefCount;
-};
-
 extern "C" uint32_t* TESObjectREFR_GetHandle(TESObjectREFR* self, uint32_t* out)
 {
     if (self != nullptr && (self->m_uiRefCount & 0x3FF) == 0) {
@@ -26220,14 +26115,10 @@ namespace ns_TESObjectREFR_IsSkyStaticRef {
 extern "C" bool TESObjectSTAT_QIsSkyObject(void* self);
 
 class TESBoundObject;
-struct TESObjectREFR {
-    uint8_t unk00[0xE0];
-    TESBoundObject* data_pObjectReference;
-};
 
 extern "C" bool TESObjectREFR_IsSkyStaticRef(const TESObjectREFR* self)
 {
-    void* p = self->data_pObjectReference;
+    void* p = self->data.pObjectReference;
     if (p != nullptr) {
         void* pstatObj = (reinterpret_cast<uint8_t*>(p)[0x1A] == 0x24) ? p : nullptr;
         if (pstatObj != nullptr) {
@@ -26730,30 +26621,6 @@ void TESObjectREFR::SpeakSoundHelper(const char* apSoundFile, BSSoundHandle& arS
 
 // @f4 0x140412510  shared/tesforms/world/TESObjectREFR.cpp:15705
 namespace ns_AnimationUtils_SetBipTransform {
-// src: PC_PDB_2019 NiPoint3 layout
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3& operator=(const NiPoint3& point)
-    {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-
-    NiPoint3& operator-=(const NiPoint3& point)
-    {
-        x -= point.x;
-        y -= point.y;
-        z -= point.z;
-        return *this;
-    }
-};
 
 // src: reasoned from the four-component rotation rows
 class NiPoint4

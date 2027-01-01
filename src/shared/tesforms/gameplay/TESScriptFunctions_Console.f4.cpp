@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions_Console in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -52,6 +53,7 @@
 #include "enums/IO_TASK_PRIORITY.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "shared/BSSystemFile.h"
+#include "NiPoint3.h"
 
 // @f4 0x1405186b0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:4097
 namespace ns_Script_TriggerPipboyEffect {
@@ -74,12 +76,6 @@ public:
     void TriggerSmallBurst();
     void TriggerShudder();
     void TriggerVHold();
-};
-
-class NiPoint3 {
-public:
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    float x, y, z;
 };
 
 class NiColor {

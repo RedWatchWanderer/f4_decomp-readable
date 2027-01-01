@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
@@ -352,14 +353,6 @@ public:
 
     const char* pData;
 };
-
-class NiPoint3
-{
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& a) { x = a.x; y = a.y; z = a.z; return *this; }
-};
-
 
 class ExtraGroupConstraint : public BSExtraData
 {

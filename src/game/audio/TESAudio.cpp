@@ -841,11 +841,6 @@ void TESObjectREFR_GetHandle(void* object, uint32_t* out);
 void TESAudio_ClearAcousticSpace(void* ptr);
 
 class TESBoundObject;
-struct TESObjectREFR
-{
-    uint8_t unk000[0xe0];
-    TESBoundObject* data_pObjectReference;
-};
 
 void TESAudio_ExitAcousticSpaceBound(TESObjectREFR& arSpaceRef)
 {
@@ -856,7 +851,7 @@ void TESAudio_ExitAcousticSpaceBound(TESObjectREFR& arSpaceRef)
 
     if (hCurrentSpaceRef == hexitSpaceRef)
     {
-        void* target = arSpaceRef.data_pObjectReference;
+        void* target = arSpaceRef.data.pObjectReference;
         if (target != 0)
         {
             TESAudio_ClearAcousticSpace(target);

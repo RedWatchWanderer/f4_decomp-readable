@@ -782,10 +782,6 @@ BGSPlayerGetsFavorEvent* BGSPlayerGetsFavorEvent::BGSPlayerGetsFavorEvent_ctor(T
 
 // @f4 0x1407e7a30  shared/events/BGSMiscEvents.cpp:306
 namespace ns_BGSPayFine_ctor {
-struct TESObjectREFR {
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;
-};
 
 struct BSPointerHandle_TESObjectREFR {
     __forceinline BSPointerHandle_TESObjectREFR() : iBits(0) {}
@@ -826,12 +822,6 @@ HandlePairData BGSPayFine_ctor(TESObjectREFR* apCriminal, TESObjectREFR* apGuard
 namespace ns_BGSJailEvent_ctor {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull; // the invalid handle
 
-// src: reasoned (a reference: handle reference count in the low 10 bits of 0x28)
-struct TESObjectREFR
-{
-    uint8_t  unk00[0x28];
-    uint32_t m_uiRefCount; // 0x28
-};
 
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, TESObjectREFR* reference); // creates the reference's handle
 

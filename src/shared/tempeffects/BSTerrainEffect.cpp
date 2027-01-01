@@ -1,4 +1,6 @@
 // Functions of shared/tempeffects/BSTerrainEffect in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
@@ -92,7 +94,6 @@ namespace ns_BSTerrainEffect_SetupTerrainEffect {
 // src: PC_PDB_2019 0x14073b2c0
 
 class TESObjectREFR;
-class NiPoint3;
 class TES;
 
 template <unsigned int BITS, unsigned int SHIFT>
@@ -123,15 +124,6 @@ public:
 struct BSHandleRefObject {
     void** m_vtable;
     volatile long m_refCount;
-};
-
-
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
 
 

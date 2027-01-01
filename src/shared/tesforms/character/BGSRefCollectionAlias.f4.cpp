@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "shared/BSTArrayIterator.h"
 #include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1402abd90  shared/tesforms/character/BGSRefCollectionAlias.cpp:95
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -61,40 +63,11 @@ public:
 };
 
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
-
 class TESForm {
 public:
     virtual ~TESForm();
     char pad08[0x20 - 0x08];
 };
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
 class BSUntypedPointerHandle {

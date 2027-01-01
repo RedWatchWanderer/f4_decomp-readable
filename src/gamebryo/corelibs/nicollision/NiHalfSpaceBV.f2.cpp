@@ -1,4 +1,7 @@
 // Functions of gamebryo/corelibs/nicollision/NiHalfSpaceBV in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include "NiPoint3.h"
@@ -436,54 +439,6 @@ bool NiHalfSpaceBV::HalfSpaceCapsuleTestIntersect(float fTime, const NiBoundingV
 
 // @f4 0x141bef1d0  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:370
 namespace ns_NiHalfSpaceBV_HalfSpaceBoxFindIntersect {
-struct NiPoint3
-{
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-
-    NiPoint3& operator=(const NiPoint3& v)
-    {
-        x = v.x;
-        y = v.y;
-        z = v.z;
-        return *this;
-    }
-
-    NiPoint3& operator+=(const NiPoint3& v)
-    {
-        x += v.x;
-        y += v.y;
-        z += v.z;
-        return *this;
-    }
-
-    NiPoint3& operator-=(const NiPoint3& v)
-    {
-        x -= v.x;
-        y -= v.y;
-        z -= v.z;
-        return *this;
-    }
-
-    NiPoint3& operator*=(float s)
-    {
-        x *= s;
-        y *= s;
-        z *= s;
-        return *this;
-    }
-
-    NiPoint3 operator*(float s) const
-    {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-
-    float Dot(const NiPoint3& v) const
-    {
-        return x * v.x + y * v.y + z * v.z;
-    }
-};
 
 struct CollisionPlane
 {
@@ -701,49 +656,6 @@ bool FindHalfSpaceHalfSpaceContact(float fTime, const CollisionHalfSpace& kABV0,
 
 // @f4 0x141bf0150  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:745
 namespace ns_NiHalfSpaceBV_HalfSpaceTriFindIntersect {
-struct NiPoint3
-{
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-
-    NiPoint3& operator=(const NiPoint3& v)
-    {
-        x = v.x;
-        y = v.y;
-        z = v.z;
-        return *this;
-    }
-
-    NiPoint3& operator+=(const NiPoint3& v)
-    {
-        x += v.x;
-        y += v.y;
-        z += v.z;
-        return *this;
-    }
-
-    NiPoint3& operator-=(const NiPoint3& v)
-    {
-        x -= v.x;
-        y -= v.y;
-        z -= v.z;
-        return *this;
-    }
-
-    NiPoint3& operator*=(float s)
-    {
-        x *= s;
-        y *= s;
-        z *= s;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& v) const
-    {
-        return x * v.x + y * v.y + z * v.z;
-    }
-};
 
 struct CollisionPlane
 {

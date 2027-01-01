@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/character/TESNPC in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -113,6 +115,7 @@
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "layout/BSTArray_BGSHeadPart.h"
 #include "layout/TESNPC.h"
+#include "TESObjectREFR.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class MenuOpenCloseEvent;
@@ -5075,7 +5078,6 @@ namespace ns_TESNPC_CalculateDoFavor {
 class Actor;
 class BGSDialogueBranch;
 class TESFaction;
-class TESObjectREFR;
 
 enum COMMAND_REFUSAL_TYPE { COMMAND_REFUSAL_NONE = 0, COMMAND_REFUSAL_ANY = 1, COMMAND_REFUSAL_MORAL = 3 };
 enum FIGHT_REACTION { kAlly = 2, kFriend = 3 };
@@ -5087,19 +5089,6 @@ public:
     bool ProcessGreet(Actor* actor, DIALOGUE_TYPE type, DIALOGUE_SUBTYPE subtype, TESObjectREFR* target,
                       BGSDialogueBranch* branch, bool force, bool allowCombat, bool command, bool forceSubtitle);
     void SetPCapLineFired(bool fired);
-};
-
-class TESObjectREFR {
-public:
-    bool IsDead(bool includeDying) const { return vtable->isDead(this, includeDying); }
-
-private:
-    struct VTable {
-        const void* precedingEntries[0x600 / sizeof(void*)];
-        bool (*isDead)(const TESObjectREFR*, bool);
-    };
-    const VTable* vtable;
-    unsigned char referenceData[0x110 - sizeof(void*)];
 };
 
 class Actor : public TESObjectREFR {
@@ -6149,18 +6138,6 @@ namespace ns_TESNPC_ConvertFloatToMorphWeight {
 // addr: 0x1405bac70
 // src: PC_PDB_2019 0x1405bac70
 // src: reasoned from the name TESNPC::ConvertFloatToMorphWeight(afWeight, arkWeight), blends the three body morph corners over a weight of 0 to 100
-
-struct NiPoint3
-{
-    float x, y, z;
-
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-
-    NiPoint3& operator=(const NiPoint3& arPt) { x = arPt.x; y = arPt.y; z = arPt.z; return *this; }
-    NiPoint3 operator+(const NiPoint3& arPt) const { return NiPoint3(x + arPt.x, y + arPt.y, z + arPt.z); }
-    NiPoint3 operator*(float afScalar) const { return NiPoint3(x * afScalar, y * afScalar, z * afScalar); }
-};
 
 extern NiPoint3 NiPoint3_UNIT_X;     // morph weight at 0
 extern NiPoint3 NiPoint3_UNIT_Y;     // morph weight at 100

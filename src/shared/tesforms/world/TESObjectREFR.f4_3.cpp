@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/world/TESObjectREFR in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_TESObjectREFR
 #include "f4_common.h"
 #include "NiMatrix3.h"
@@ -6,26 +8,13 @@
 #include "havok_base.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "ENUM_FORM_ID.h"
+#include "NiPoint3.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_TESObjectREFR[16 * 4]; }
 
 // @f4 0x1403f05d0  shared/tesforms/world/TESObjectREFR.cpp:3354
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_TESObjectREFR_SaveHavokData {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_TESObjectREFR
-
-
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &v) : x(v.x), y(v.y), z(v.z) {}
-  NiPoint3 &operator=(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-    return *this;
-  }
-};
 
 
 class NiTransform {

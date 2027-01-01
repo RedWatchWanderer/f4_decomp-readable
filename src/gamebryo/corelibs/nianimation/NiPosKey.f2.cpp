@@ -1,4 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiPosKey in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include "NiPoint3.h"
@@ -29,15 +32,6 @@ bool NiPosKey::Equal(const NiAnimationKey& key0, const NiAnimationKey& key1)
 
 // @f4 0x141c2e6f0  gamebryo/corelibs/nianimation/NiPosKey.cpp:44
 namespace ns_NiPosKey_GenInterp {
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-    NiPoint3() {}
-    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-};
 
 class NiAnimationKey {
 public:

@@ -1,4 +1,5 @@
 // Functions of game/ai/AIProcess_MiddleHigh in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -5098,10 +5099,6 @@ struct AIProcess {
 };
 
 class TESBoundObject;
-struct TESObjectREFR {
-    uint8_t unk00[0xe0];
-    TESBoundObject* data_pObjectReference;
-};
 
 extern "C" bool AIProcess_ShouldDisableCharController(const AIProcess* self, TESObjectREFR* apFurnitureRef, uint32_t aiFurnitureNum)
 {
@@ -5111,7 +5108,7 @@ extern "C" bool AIProcess_ShouldDisableCharController(const AIProcess* self, TES
     bool bisPerch = TESObjectREFR_IsPerch(apFurnitureRef);
     void* rcx;
     if (TESObjectREFR_IsFurniture(apFurnitureRef)) {
-        rcx = apFurnitureRef->data_pObjectReference;
+        rcx = apFurnitureRef->data.pObjectReference;
     } else {
         rcx = nullptr;
     }
@@ -6412,12 +6409,6 @@ void AIProcess::KnockParalyze(Actor& arActor) {
 // @f4 0x140e73f40  game/ai/AIProcess_MiddleHigh.cpp:3938
 namespace ns_AIProcess_KnockExplosion {
 class Actor;
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 class TaskQueueInterface;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
@@ -12906,13 +12897,6 @@ extern "C" void AIProcess_ClearNodes(AIProcess* self)
 namespace ns_AIProcess_LoadCharController {
 // src: PC_PDB_2019 0x140e7a360  AIProcess::LoadCharController (Game/AI/AIProcess_MiddleHigh.cpp)
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-};
 class hkVector4f {  // src: reasoned (stand-in for hkVector4f)
 public:
     __m128 m_quad;

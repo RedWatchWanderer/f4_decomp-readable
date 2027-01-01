@@ -414,13 +414,6 @@ namespace ns_Actor_SetHeading_TESObjectREFR {
 // Actor_SetHeading_TESObjectREFR: turns the actor to face the target: takes the offset to the target and, when
 // it is not straight up or down, sets the heading computed from it.
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
 float NiPoint3_GetZAngleFromVector(NiPoint3* a_vector);
 
 struct FacingActor
@@ -4612,10 +4605,6 @@ bool Actor::Actor_IsPointInHeadingCone_2(const NiPoint3& arPoint, float afLeftFO
 
 // @f4 0x140dabac0  game/ai/Actor.cpp:29674
 namespace ns_Actor_CalculateHeadingDelta {
-struct NiPoint3
-{
-    float x, y, z;
-};
 
 float NiPoint3_GetZAngleFromVector(NiPoint3* v);
 float GetAngleDelta_BGSProcedureActivate(float a, float b);

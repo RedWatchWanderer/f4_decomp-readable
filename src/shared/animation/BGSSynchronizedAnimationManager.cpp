@@ -568,10 +568,6 @@ namespace ns_BGSSynchronizedAnimationInstance_SwitchPlayerPerspective {
 // src: PDB 1.10.155 (class, struct, member, method and parameter names, layouts)
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
 // src: PDB 1.10.155 (member, the default and copy constructors, the dereference, the conversion and the comparison
 // with a pointer, Acquire); the smallest stand-in this function needs, with no destructor member declared
 template <class TObject>

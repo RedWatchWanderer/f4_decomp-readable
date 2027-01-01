@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESLand in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "NiPoint2.h"
@@ -1937,17 +1938,6 @@ void TESObjectLAND::UpdateCullState()
 
 // @f4 0x1403a28e0  shared/tesforms/world/TESLand.cpp:4480
 namespace ns_TESObjectLAND_GetCoordData_int {
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 struct COORD_DATA {
     float Cellpoint_x, Cellpoint_y;

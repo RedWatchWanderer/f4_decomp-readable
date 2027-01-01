@@ -352,11 +352,6 @@ struct BSPointerHandle_TESObjectREFR {
     uint32_t iBits;   // 00
 };
 
-// A form as this code reads it: flags at +0x28.
-struct TESObjectREFR {
-    char unk00[0x28];   // 00
-    uint32_t m_uiRefCount;     // 28
-};
 
 // What a target is resolved against: the subject reference and the package data.
 class TESQuest;
@@ -642,11 +637,6 @@ void PackageTarget::SetTargType(PACK_TARG_TYPE aeType)
 namespace ns_PackageTarget_SetTargReference {
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* out);
-
-struct TESObjectREFR {
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;
-};
 
 extern "C" void PackageTarget_SetTargReference(uint8_t* self, TESObjectREFR* apRef)
 {

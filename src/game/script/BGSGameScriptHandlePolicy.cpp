@@ -3690,7 +3690,6 @@ uint32_t GameScript_FindRefrObjVisitor_operator_call(FindRefrObjVisitor* p0, voi
 // @f4 0x1412e7050  game/script/BGSGameScriptHandlePolicy.cpp:371
 namespace ns_GameScript_FindUniqueIDVisitor_operator_call {
 struct Object;
-struct TESObjectREFR;
 struct Object3;
 struct Object4;
 struct NiRefObject;
@@ -3700,12 +3699,6 @@ struct Object
     TESObjectREFR* pRefr; // +0x0
     int eResult; // +0x8
     uint16_t usUniqueID; // +0xc
-};
-
-struct TESObjectREFR
-{
-    uint8_t pad0[0x14];
-    int iFormID; // +0x14
 };
 
 struct Object3

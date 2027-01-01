@@ -1,25 +1,12 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysAirFieldModifier in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include "NiAVObject.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c686a0  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:35
 namespace ns_NiPSysAirFieldModifier_ctor_char {
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3& operator=(const NiPoint3& point)
-    {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-};
 
 extern "C" const NiPoint3 NiPSysAirFieldModifier_m_ckUninitializePosition;
 

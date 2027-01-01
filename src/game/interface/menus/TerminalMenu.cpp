@@ -4448,11 +4448,6 @@ extern "C" void* BGSInventoryItem_GetScratchItem();
 extern "C" void TESContainer_ForEachContainerObject_lambda_2833ebb6(void* self, void* param);
 
 class BGSInventoryList;
-struct TESObjectREFR
-{
-    uint8_t unk00[0xf8];
-    BGSInventoryList* pInventoryList;
-};
 
 extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_e727f3b9(TESObjectREFR* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
 {

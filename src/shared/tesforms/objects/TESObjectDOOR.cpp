@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/objects/TESObjectDOOR in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -1831,19 +1833,6 @@ void TESObjectDOOR::ClearRandomTeleportList()
 
 // @f4 0x14033f3d0  shared/tesforms/objects/TESObjectDOOR.cpp:2079
 namespace ns_TESObjectDOOR_LinkRandomTeleportDoors {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-};
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
   NiPoint3A(const NiPoint3 &p) : NiPoint3(p) {}

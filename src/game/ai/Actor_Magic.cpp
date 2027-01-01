@@ -42,6 +42,7 @@
 #include "enums/PROCESS_TYPE.h"
 #include "layout/Actor.h"
 #include "layout/BGSObjectInstance.h"
+#include "NiPointer.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace SoulsTrapped { struct Event; }
@@ -4232,12 +4233,6 @@ public:
     char referenceComponents[0xe0-0x30];
     TESBoundObject* pObjectReference;
     char loadedReferenceData[0x28];
-};
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
 };
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle&, NiPointer<TESObjectREFR>&);
 class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR> {
@@ -10548,11 +10543,6 @@ extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
 class BGSInventoryList;
-struct TESObjectREFR
-{
-    uint8_t unk00[0xf8];
-    BGSInventoryList* pInventoryList;
-};
 
 extern "C" void TESObjectREFR_ForEachEquippedItem_DispelWornItemEnchantsVisitor(TESObjectREFR* self, void* arFunctor)
 {
@@ -10578,11 +10568,6 @@ extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
 class BGSInventoryList;
-struct TESObjectREFR
-{
-    uint8_t unk00[0xf8];
-    BGSInventoryList* pInventoryList;
-};
 
 extern "C" void TESObjectREFR_ForEachEquippedItem_FindEquippedWeaponMagicItemFunctor(TESObjectREFR* self, void* arFunctor)
 {

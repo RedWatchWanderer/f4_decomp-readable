@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatAnimation in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -437,22 +438,6 @@ namespace ns_CombatAnimation_GetEventData_NiPoint3 {
 // CombatAnimation::GetEventData (Game/AI/Combat/CombatAnimation.cpp): time of an animation event in the clip data and
 // the clip's translation up to it, scaled by the actor's scale.
 
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3& operator*=(float s)
-    {
-        x *= s;
-        y *= s;
-        z *= s;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 
 namespace AnimationSystemUtils

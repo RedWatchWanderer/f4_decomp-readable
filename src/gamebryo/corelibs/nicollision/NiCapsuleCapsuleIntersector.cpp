@@ -1,6 +1,10 @@
 // Functions of gamebryo/corelibs/nicollision/NiCapsuleCapsuleIntersector in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NiPoint3.h"
 
 // @f4 0x141bfe440  gamebryo/corelibs/nicollision/NiCapsuleCapsuleIntersector.cpp:29
 struct Arg2;
@@ -47,26 +51,6 @@ NiCapsuleCapsuleIntersector* NiCapsuleCapsuleIntersector_ctor(NiCapsuleCapsuleIn
 }
 
 // @f4 0x141bfe4d0  gamebryo/corelibs/nicollision/NiCapsuleCapsuleIntersector.cpp:39
-struct NiPoint3
-{
-    float x, y, z;
-    NiPoint3(const NiPoint3& p):x(p.x),y(p.y),z(p.z){}
-    NiPoint3()
-    {}
-    NiPoint3(float fx, float fy, float afDepth) : x(fx), y(fy), z(afDepth)
-    {}
-    NiPoint3 operator*(float s) const
-    {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    NiPoint3& operator+=(const NiPoint3& p)
-    {
-        x += p.x;
-        y += p.y;
-        z += p.z;
-        return *this;
-    }
-};
 
 struct NiCapsule
 {

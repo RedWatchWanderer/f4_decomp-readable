@@ -216,10 +216,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-// src: PC_PDB_2019 (TESObjectREFR)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 template <int I, int J> class BSUntypedPointerHandle
 {
@@ -446,10 +442,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-// src: PC_PDB_2019 (TESObjectREFR)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 template <int I, int J> class BSUntypedPointerHandle
 {

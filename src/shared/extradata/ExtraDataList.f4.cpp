@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -4721,14 +4722,6 @@ public:
 };
 
 class TESFileArray;
-class TESObjectREFR
-{
-public:
-    void* pVTable;
-    TESFileArray* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-};
 
 
 class ExtraPowerLinks : public BSExtraData
@@ -6604,16 +6597,6 @@ void ExtraDataList::SetSavedAnimation(const BGSLoadGameSubBuffer& arBuffer)
 
 // @f4 0x1400961b0  shared/extradata/ExtraDataList.cpp:7289
 namespace ns_ExtraDataList_SetStartingLocation {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 class BGSLocation;
 class ExtraStartingPosition;
 
@@ -9092,35 +9075,6 @@ public:
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
             DeleteSelf();
     }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
 };
 
 class TESFile;

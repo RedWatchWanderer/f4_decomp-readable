@@ -868,23 +868,6 @@ void NiPSysAirFieldModifier::UpdateNoAttenuationNoInheritNoSpreadNoMaxDistance(f
 
 // @f4 0x141c69a40  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.inl:39
 namespace ns_NiPSysAirFieldModifier_SetDirection {
-class NiPoint3 {
-public:
-    void Unitize();
-
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    bool operator==(const NiPoint3& other) const { return x == other.x && y == other.y && z == other.z; }
-
-    float x;
-    float y;
-    float z;
-};
 
 // NiPoint3::ZERO and NiPoint3::UNIT_X.
 extern NiPoint3 NiPoint3_ZERO;

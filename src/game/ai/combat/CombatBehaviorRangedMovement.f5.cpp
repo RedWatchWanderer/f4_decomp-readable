@@ -1377,12 +1377,6 @@ namespace ns_CombatBehaviorAcquireOptimalRange_Enter {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    TESForm* GetSpace() const;
-};
-
 class Actor : public TESObjectREFR
 {
 public:

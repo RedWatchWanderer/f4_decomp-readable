@@ -17331,25 +17331,6 @@ namespace ns_Script_SetActorRefOwnerFunction {
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-// The context object that receives the result; slot 13 of its vtable takes a state flag.
-class TESObjectREFR
-{
-public:
-    virtual void Unk_00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual bool AddChange(uint32_t flag);
-};
 
 bool Script_ParseParameters(void* first, void* second, void* source, TESObjectREFR* context, void* fourth, void* fifth,
                    void* sixth, void** result);

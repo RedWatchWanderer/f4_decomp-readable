@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSNavmeshInfoSearch in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -13,6 +14,7 @@
 #include "types/BSCompressedNavmeshBounds.h"
 #include "types/BSPathingSpace.h"
 #include "enums/CREATE_ASTARNODE_RESULT.h"
+#include "NiPoint3.h"
 
 // @f4 0x1424fc480  bspathfinding/BSNavmeshInfoSearch.cpp:289
 namespace ns_BSNavmeshInfoSearch_Pathfind {
@@ -41,18 +43,6 @@ public:
     virtual void UnknownVirtual50() = 0;
     virtual bool IsInSameSpace(const BSTSmartPointer<BSPathingCell>&) const = 0;
 };
-
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-};
-
 
 class BSNavmeshInfo {
 public:

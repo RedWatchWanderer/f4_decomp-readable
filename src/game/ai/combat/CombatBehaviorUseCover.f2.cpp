@@ -266,14 +266,6 @@ public:
     TESBoundObject* pObjectReference;  // +0x20
 };
 
-// src: PC_PDB_2019 TESObjectREFR  (the bases between TESForm and its own data are not described)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    unsigned __int64 unk030[0x12];   // +0x030
-    OBJ_REFR data;                   // +0x0c0
-    unsigned __int64 unk0f0[0x4];    // +0x0f0
-};
 
 extern bool Actor_IsPathing(const Actor* apActor) throw();   // Actor::IsPathing
 

@@ -7148,13 +7148,6 @@ void BSTScatterTableBase_SetAtImpl_BGSObjectInstance_BSTSetKeyValuePolicy_BSTSca
 
 // @f4 0x141049430  game/ai/combat/CombatInventory.cpp:1155
 namespace ns_SortEquipmentItems_CalculateCurrentEquipmentScoreFunctor {
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class CombatInventoryItem;
 
@@ -7211,13 +7204,6 @@ void SortEquipmentItems<CalculateCurrentEquipmentScoreFunctor>(const BSTArray<Ni
 
 // @f4 0x141049500  game/ai/combat/CombatInventory.cpp:1155
 namespace ns_SortEquipmentItems_CalculateDesiredEquipmentScoreFunctor {
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class CombatInventoryItem;
 

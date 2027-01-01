@@ -1,4 +1,5 @@
 // Functions of game/interface/UI3DSceneManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
@@ -495,13 +496,6 @@ void UI3DSceneManager::SetCameraPosition(const NiPoint3& akPos)
 
 // @f4 0x1412b6d70  game/interface/UI3DSceneManager.cpp:413
 namespace ns_UI3DSceneManager_SetCameraLookAt {
-class NiPoint3
-{
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
 
 class NiUpdateData
 {

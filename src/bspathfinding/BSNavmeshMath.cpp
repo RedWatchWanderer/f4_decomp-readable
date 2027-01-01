@@ -129,17 +129,6 @@ bool BSNavmeshMath::OrientedBoundingBox::Contains2D(NiPoint3 const& arPoint) con
 
 // @f4 0x1424c4760  bspathfinding/BSNavmeshMath.cpp:2563
 namespace ns_BSNavmeshMath_AxisAlignedBoundingBox_ctor {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-};
 
 struct __declspec(align(16)) PackedBoxVector {
   union {
@@ -438,13 +427,6 @@ struct NiPoint2
 {
     float x;
     float y;
-};
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
 };
 
 bool BSNavmeshMath_Get2DBaryCentricCoord_NiPoint2(const NiPoint2& aV0, const NiPoint2& aV1, const NiPoint2& aV2, const NiPoint2& aLoc, NiPoint3& aCoord)
@@ -783,32 +765,6 @@ int BSNavmeshMath::SegmentPlaneIntersection(const NiPoint3& aLineStart, const Ni
 
 // @f4 0x1424c69e0  bspathfinding/BSNavmeshMath.cpp:816
 namespace ns_BSNavmeshMath_ClosestPointsBetweenLines {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3& operator=(const NiPoint3& p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-
-    NiPoint3 operator*(float scale) const {
-        return NiPoint3(x * scale, y * scale, z * scale);
-    }
-
-    float Dot(const NiPoint3& other) const {
-        return x * other.x + y * other.y + z * other.z;
-    }
-};
 
 // src: reasoned from the closest-point equations for two lines
 void ClosestPointsOnNavLines(const NiPoint3& aLine1Start, const NiPoint3& aLine1End, const NiPoint3& aLine2Start,
@@ -1076,32 +1032,6 @@ void IntersectNavSegmentWithLine2D(const NiPoint3& aSegmentStart, const NiPoint3
 
 // @f4 0x1424c7ba0  bspathfinding/BSNavmeshMath.cpp:1524
 namespace ns_BSNavmeshMath_ClosestPointBetweenSegments {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3& operator=(const NiPoint3& p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-
-    NiPoint3 operator*(float scale) const {
-        return NiPoint3(x * scale, y * scale, z * scale);
-    }
-
-    float Dot(const NiPoint3& other) const {
-        return x * other.x + y * other.y + z * other.z;
-    }
-};
 
 // src: reasoned from the closest-point equations and clamped segment parameters
 void ClosestPointsOnNavSegments(const NiPoint3& arSegment1Start, const NiPoint3& arSegment1End, const NiPoint3& arSegment2Start,

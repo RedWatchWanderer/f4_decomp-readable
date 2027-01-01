@@ -1,4 +1,6 @@
 // Functions of game/interface/PipboyMapData in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -1409,24 +1411,8 @@ public:
     Handle m_handle;
 };
 
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    // Q14: the assignment is written member by member; the implicit one copies the point through integer
-    // registers and the code is 29 bytes shorter.
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
+// Q14: the assignment is written member by member; the implicit one copies the point through integer
+// registers and the code is 29 bytes shorter.
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
@@ -3147,26 +3133,6 @@ inline bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs)
     return aLhs.pData == aRhs.pData;
 }
 
-// src: PDB 1.10.155 (class template NiPointer: member, constructors, destructor, conversion and operator->)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The kit's BSUntypedPointerHandle_21_5.h and BSPointerHandle.h are flag-only under Q5 and declare no members, so private
 // stand-ins carry the PDB's members this function needs; BSPointerHandle's copy constructor makes a handle argument or
@@ -3221,11 +3187,6 @@ public:
 // The kit's TESObjectREFR.h and Actor.h are flag-only under Q5 and include BSPointerHandle.h, so private layouts
 // carry the PDB base sizes here.
 // src: PDB 1.10.155 (classes TESObjectREFR, Actor and PlayerCharacter: bases and sizes)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint8_t unknown030[0xe0];
-};
 
 
 // src: PDB 1.10.155 (class PlayerCharacter: primary base, QPlayerMapMarker and QLastUsedPowerArmor (the handles by value),
@@ -3631,26 +3592,6 @@ inline bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs)
     return aLhs.pData == aRhs.pData;
 }
 
-// src: PDB 1.10.155 (class template NiPointer: member, constructors, destructor, conversion and operator->)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The kit's BSUntypedPointerHandle_21_5.h and BSPointerHandle.h are flag-only under Q5 and declare no members, so private
 // stand-ins carry the PDB's members this function needs; BSPointerHandle's copy constructor makes a handle argument or
@@ -3705,11 +3646,6 @@ public:
 // The kit's TESObjectREFR.h and Actor.h are flag-only under Q5 and include BSPointerHandle.h, so private layouts
 // carry the PDB base sizes here.
 // src: PDB 1.10.155 (classes TESObjectREFR, Actor and PlayerCharacter: bases and sizes)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint8_t unknown030[0xe0];
-};
 
 
 // src: PDB 1.10.155 (class PlayerCharacter: primary base, QLastUsedPowerArmor (the handle by value) and
@@ -4197,17 +4133,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     }
     return arspPointer.get() != 0;
 }
-
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 class TESWorldSpace;
 

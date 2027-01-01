@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectCELL in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -5633,11 +5634,6 @@ struct ExtraDataList {
     BSReadWriteLock ExtraRWLock;
 };
 
-struct TESObjectREFR {
-    unsigned char pad00[0x14];
-    unsigned int iFormID;
-};
-
 struct TESObjectCELL {
     unsigned char pad00[0x48];
     ExtraDataList* spExtraList;
@@ -7806,12 +7802,6 @@ public:
     char unk08[0x20 - 0x08];
 };
 
-// src: PC_PDB_2019 (TESObjectREFR, reduced: BSHandleRefObject base at +0x20)
-class TESObjectREFR : public LocalTESForm, public LocalBSHandleRefObject
-{
-public:
-    virtual bool TryChangeSkyCellActorsProcessLevel();   // slot 186 (Actor overrides it)
-};
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<INDEX_BITS, AGE_BITS>)
 template <int INDEX_BITS, int AGE_BITS>
@@ -8959,14 +8949,6 @@ void TESObjectCELL::RemoveReference(TESObjectREFR *apRef) {
 namespace ns_TESObjectCELL_GetMaxHeightAtPoint {
 // addr: 0x1403b6930
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
-
 // The coarse height grid of an exterior cell: a base height plus one byte per 128-unit square.
 struct MaxHeightData
 {
@@ -9380,13 +9362,6 @@ struct ReferenceCount
 {
     const HandleMethod* methods;
     volatile long count;
-};
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
 };
 
 class TESFileArray;
@@ -10002,33 +9977,6 @@ void TESObjectCELL::TESObjectCELL_AttachLights(bool abAttach)
 
 // @f4 0x1403b9cb0  shared/tesforms/world/TESObjectCELL.cpp:6572
 namespace ns_TESObjectCELL_CalcRefCenterPoint {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& arOther) const
-    {
-        return NiPoint3(x + arOther.x, y + arOther.y, z + arOther.z);
-    }
-
-    NiPoint3 operator*(float afScalar) const
-    {
-        return NiPoint3(x * afScalar, y * afScalar, z * afScalar);
-    }
-};
 
 extern const NiPoint3 NiPoint3_ZERO;
 
@@ -13205,7 +13153,6 @@ void TESObjectCELL::ClearSeenData()
 
 // @f4 0x1403c1b20  shared/tesforms/world/TESObjectCELL.cpp:11932
 namespace ns_TESObjectCELL_GetSeenValue {
-struct NiPoint3 { float x, y, z; };
 struct VisibilityMask;
 struct Grid;
 struct CellTable;
@@ -17466,22 +17413,6 @@ public:
     }
 };
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class HandleManager;
 class TESObjectREFR;
@@ -21685,11 +21616,6 @@ bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t a
 
 // @f4 0x1403ce0d0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ConstructItems_NiPoint3 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 
 class ScrapHeap;
 class BSScrapArrayAllocator {

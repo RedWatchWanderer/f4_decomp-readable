@@ -1,4 +1,5 @@
 // Functions of game/ai/camera/PlayerCamera in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -2188,19 +2189,6 @@ public:
     void UpdateFollowersPackages();
 };
 
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3& operator+=(const NiPoint3& offset)
-    {
-        x += offset.x;
-        y += offset.y;
-        z += offset.z;
-        return *this;
-    }
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer {
 public:
@@ -2475,13 +2463,6 @@ struct Object4
 {
     uint8_t pad0[0x2a];
     unsigned char m2a;
-};
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
 };
 
 extern "C" Object4* appMain;

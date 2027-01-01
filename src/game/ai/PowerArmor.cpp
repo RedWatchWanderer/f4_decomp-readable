@@ -1,4 +1,6 @@
 // Functions of game/ai/PowerArmor in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "BSIntrusiveRefCounted.h"
@@ -2794,12 +2796,6 @@ void* PowerArmor::GetInventoryObjectFirstStackExtra(void* arRef, void* arObject)
 namespace ns_PowerArmor_RepositionFurnitureOnExit {
 // src: PC_PDB_2019 0x1409d1aa0
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-};
-
 class TESWorldSpace;
 
 class NiAVObject {
@@ -3821,7 +3817,6 @@ void LevelFurniture(TESObjectREFR* arFurniture)
 
 // @f4 0x1409d2f10  game/ai/PowerArmor.cpp:1346
 namespace ns_MoveItemToPlayerInventory {
-class TESObjectREFR;
 class TESBoundObject;
 
 // ITEM_ACQUIRE_TYPE  // src: PDB 1.10.155
@@ -3884,121 +3879,6 @@ struct ScopedInventoryChangeMessageContext
     }
 };
 
-// TESObjectREFR  // src: PDB 1.10.155
-class TESObjectREFR
-{
-public:
-    virtual void v00() {}
-    virtual void GetFormComponentType() {}
-    virtual void InitializeDataComponent() {}
-    virtual void ClearDataComponent() {}
-    virtual void InitComponent() {}
-    virtual void v05() {}
-    virtual void v06() {}
-    virtual void InitializeData() {}
-    virtual void ClearData() {}
-    virtual void Load() {}
-    virtual void LoadPartial() {}
-    virtual void LoadEdit() {}
-    virtual void CreateDuplicateForm() {}
-    virtual void AddChange() {}
-    virtual void RemoveChange() {}
-    virtual void FindInFileFast() {}
-    virtual void CheckSaveGame() {}
-    virtual void SaveGame() {}
-    virtual void LoadGame() {}
-    virtual void InitLoadGame() {}
-    virtual void FinishLoadGame() {}
-    virtual void Revert() {}
-    virtual void InitItemImpl() {}
-    virtual void GetRevertFile() {}
-    virtual void GetDescriptionOwnerFile() {}
-    virtual void GetSavedFormType() {}
-    virtual void GetFormDetailedString() {}
-    virtual void GetKnown() {}
-    virtual void GetRandomAnim() {}
-    virtual void GetPlayable() {}
-    virtual void IsHeadingMarker() {}
-    virtual void IsHeadtrackMarker() {}
-    virtual void GetDangerous() {}
-    virtual void QHasCurrents() {}
-    virtual void GetObstacle() {}
-    virtual void QIsLODLandObject() {}
-    virtual void GetOnLocalMap() {}
-    virtual void GetMustUpdate() {}
-    virtual void SetOnLocalMap() {}
-    virtual void GetIgnoredBySandbox() {}
-    virtual void SetDelete() {}
-    virtual void SetAltered() {}
-    virtual void SaveObjectBound() {}
-    virtual void LoadObjectBound() {}
-    virtual void SavePreviewTransform() {}
-    virtual void LoadPreviewTransform() {}
-    virtual void IsBoundObject() {}
-    virtual void IsObject() {}
-    virtual void IsMagicItem() {}
-    virtual void IsWater() {}
-    virtual void v50() {}
-    virtual void v51() {}
-    virtual void GetRefCount() {}
-    virtual void GetTextForParsedSubTag() {}
-    virtual void Copy() {}
-    virtual void BelongsInGroup() {}
-    virtual void CreateGroupData() {}
-    virtual void GetFormEditorIDLength() {}
-    virtual void GetFormEditorID() {}
-    virtual void SetFormEditorID() {}
-    virtual void IsParentForm() {}
-    virtual void IsParentFormTree() {}
-    virtual void IsFormTypeChild() {}
-    virtual void LoopingActivate() {}
-    virtual void Activate() {}
-    virtual void SetFormID() {}
-    virtual void GetObjectTypeName() {}
-    virtual void QAvailableInGame() {}
-    virtual void GetObjectTemplate() {}
-    virtual void GetPreviewTransform() {}
-    virtual void GetSoundTagComponent() {}
-    virtual void GetFilledSlots() {}
-    virtual void GetFilledSlotsImpl() {}
-    virtual void GetDesirability() {}
-    virtual void Predestroy() {}
-    virtual void PreModelLoaderQueueing() {}
-    virtual void v76() {}
-    virtual void v77() {}
-    virtual void IsTalking() {}
-    virtual void ForceEditorLocation() {}
-    virtual void Update3DPosition() {}
-    virtual void UpdateSoundCallBack() {}
-    virtual void SetDialoguewithPlayer() {}
-    virtual void AddDynamicIdleCRC() {}
-    virtual void GetPreviousDynamicIdleCRCS() {}
-    virtual void GetFullLODRef() {}
-    virtual void SetFullLODRef() {}
-    virtual void GetSequencer() {}
-    virtual void QCanUpdateSync() {}
-    virtual void GetAllowPromoteToPersistent() {}
-    virtual void DoesFloat() {}
-    virtual void CheckForCurrentAliasPackage() {}
-    virtual void GetCurrentScene() {}
-    virtual void SetCurrentScene() {}
-    virtual void UpdateInDialogue() {}
-    virtual void GetExclusiveBranch() {}
-    virtual void SetExclusiveBranch() {}
-    virtual void StopCurrentDialogue() {}
-    virtual void FadeCurrentDialogue() {}
-    virtual void PauseCurrentDialogue() {}
-    virtual void ResumeCurrentDialogue() {}
-    virtual void SetActorCause() {}
-    virtual void GetActorCause() {}
-    virtual void GetActorWidthOrRefDiameter() {}
-    virtual void GetActorHeightOrRefBound() {}
-    virtual void GetStartingAngle() {}
-    virtual void GetStartingLocation() {}
-    virtual void SetStartingPosition() {}
-    virtual void UpdateRefLight() {}
-    virtual void RemoveItem(BSPointerHandle* apOutHandle, RemoveItemData* apData);  // src: PDB 1.10.155
-};
 
 // TESBoundObject  // src: PDB 1.10.155
 class TESBoundObject

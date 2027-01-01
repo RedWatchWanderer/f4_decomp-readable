@@ -9888,13 +9888,6 @@ struct RefHeader {
     volatile long refs; // +8
 };
 
-// Resolved object.  src: reasoned name
-struct TESObjectREFR {
-    char pad000[0x10];
-    uint32_t iFormFlags;     // +0x10
-    char pad014[0xa4];
-    void* pParentCell;      // +0xb8
-};
 
 // Flushes the queued reference and releases it.  src: reasoned name
 int TESQuest_lambda_70f841fb_operator_call(void* self, void* parameter0, layout::BSPointerHandle_TESObjectREFR* ahRef)

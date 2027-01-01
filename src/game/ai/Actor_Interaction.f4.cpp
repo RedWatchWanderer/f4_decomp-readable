@@ -2610,10 +2610,6 @@ public:
     char formData[0x50 - 8];
 };
 
-class TESObjectREFR : public TESForm, public IKeywordFormBase
-{
-};
-
 class RefrInteraction;
 struct BSTSmartPointerIntrusiveRefCount;
 
