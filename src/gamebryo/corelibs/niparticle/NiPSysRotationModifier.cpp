@@ -10,6 +10,7 @@
 #include "types/NiNode.h"
 #include "types/NiCollisionObject.h"
 #include "types/NiRTTI.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c780d0  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:154
 namespace ns_NiPSysRotationModifier_CopyMembers {
@@ -174,26 +175,6 @@ void NiPSysRotationModifier_RegisterStreamables(void)
 // @f4 0x141c78270  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:226
 namespace ns_NiPSysRotationModifier_SaveBinary {
 class LocalStream;
-
-// Byte sink the stream writes to: slot 6 writes a block, position at 0x08.
-class NiBinaryStream {
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(const void* buffer, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 class NiStream {
 public:

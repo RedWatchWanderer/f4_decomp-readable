@@ -46,6 +46,7 @@
 #include "types/FORM_GROUP.h"
 #include "types/CHAR_NORM.h"
 #include "types/hknpBSMaterial.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x14039ef40  shared/tesforms/world/TESLand.cpp:6090
 namespace ns_TESObjectLAND_OutputToFile {
@@ -91,30 +92,6 @@ private:
 };
 
 class BSString : public BSStringT<char, -1, DynamicMemoryManagementPol> {};
-
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual operator bool() const = 0;
-    virtual void Seek(int64_t offset) = 0;
-    virtual uint64_t GetPosition() const;
-    struct BufferInfo;
-    virtual void GetBufferInfo(BufferInfo& info);
-
-    size_t Write(const void* buffer, size_t size)
-    {
-        const size_t count = DoWrite(buffer, size);
-        position += count;
-        return count;
-    }
-
-protected:
-    virtual size_t DoRead(void* buffer, size_t size) = 0;
-    virtual size_t DoWrite(const void* buffer, size_t size) = 0;
-
-private:
-    size_t position;
-};
 
 class NiFile : public NiBinaryStream {
 public:

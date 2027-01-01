@@ -735,17 +735,6 @@ uint64_t BSConnectPoint_Parent_SaveBinary(uint64_t self, uint64_t arStream)
 
 // @f4 0x141d66d00  bshavok/BSConnectPoint.cpp:716
 namespace ns_BSConnectPoint_Parent_LoadBinary {
-struct NiBinaryStream {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual __int64 DoRead(void* dst, unsigned __int64 size);
-    __int64 m_uiAbsoluteCurrentPos;
-    __int64 Read(void* apBuffer, unsigned __int64 auiBytes)
-    {
-        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 struct NiStream {
     char pad[8]; unsigned int m_BSStreamHeader_uiVersion; char pad2[0x398 - 0xc]; NiBinaryStream* m_pkIstr;
     void ReadLinkID();

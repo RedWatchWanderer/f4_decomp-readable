@@ -156,23 +156,6 @@ namespace ns_NiPSysGravityModifier_LoadBinary {
 // modifier data, the gravity object link, axis, decay, strength, force type,
 // turbulence (10.0.1.14 and up) and the world-aligned flag.
 
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void v02();
-	virtual void v03();
-	virtual void v04();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
 	char pad000[0x200];

@@ -13,6 +13,7 @@
 #include "types/NiOBBRoot.h"
 #include "types/NiCollisionObject.h"
 #include "types/NiCollisionData.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141bdffb0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:715
 namespace ns_NiCollisionData_CopyMembers {
@@ -49,21 +50,6 @@ uint64_t NiCollisionData_CopyMembers(NiCollisionData* self, NiCollisionData* pkD
 
 // @f4 0x141be0000  gamebryo/corelibs/nicollision/NiCollisionData.cpp:750
 namespace ns_NiCollisionData_LoadBinary {
-// src: modding community (NiBinaryStream: DoRead is slot 5, the count so far at +8)
-class NiBinaryStream {
-public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);   // slot 5
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 08
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: modding community (NiStream: its input stream at +0x398)
 struct NiStream {
     uint8_t unk000[0x398];
@@ -133,26 +119,6 @@ bool NiCollisionData_RegisterStreamables()
 
 // @f4 0x141be00e0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:785
 namespace ns_NiCollisionData_SaveBinary {
-// Byte sink the stream writes to: slot 6 writes a block, position at 0x08.
-class NiBinaryStream {
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(const void* buffer, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream {
 public:
     uint64_t unk000, unk008, unk010, unk018;
@@ -1168,23 +1134,6 @@ void TransferStreamWord(NiBinaryStream* os, void* value)
 
 // @f4 0x141be0fd0  gamebryo/corelibs/nimain/NiStream.inl:42
 namespace ns_NiStreamLoadEnum_NiCollisionData_CollisionMode {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The reader's stream sits at +0x398.  src: reasoned name
 struct NiStream {
     char unknown000[0x398];
@@ -1203,23 +1152,6 @@ void NiStream::NiStreamLoadEnum_NiCollisionData_CollisionMode(void* value)
 
 // @f4 0x141be1000  gamebryo/corelibs/nimain/NiStream.inl:42
 namespace ns_NiStreamLoadEnum_NiCollisionData_PropagationMode {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The reader's stream sits at +0x398.  src: reasoned name
 struct NiStream {
     char unknown000[0x398];

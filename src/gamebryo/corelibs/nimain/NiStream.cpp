@@ -636,7 +636,6 @@ uint32_t NiStream::GetLinkIDFromObject(const NiObject* pkObject) const
 // @f4 0x141bb9fe0  gamebryo/corelibs/nimain/NiStream.cpp:458
 namespace ns_NiStream_ReadLinkID {
 struct NiStream;
-class NiBinaryStream;
 struct Local8;
 struct Type;
 struct Elem4_8;
@@ -646,25 +645,6 @@ struct NiStream
 	char pad00[0x398];
 	NiBinaryStream* m_pkIstr;
     void ReadLinkID();
-};
-
-class NiBinaryStream
-{
-
-public:
-	virtual void V0();
-	virtual void V1();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual unsigned __int64 DoRead(void*, unsigned int);
-	unsigned __int64 m_uiAbsoluteCurrentPos;
-    unsigned __int64 Read(void* apBuffer, unsigned auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
 };
 
 struct Local8
@@ -2093,23 +2073,6 @@ bool write_u32_arr(WriterObj* self, uint64_t auiStartOffset) {
 // @f4 0x141bbb7a0  gamebryo/corelibs/nimain/NiStream.cpp:788
 namespace ns_NiStream_LoadObjectSizeTable {
 // BSStream slot 22: reads one 32-bit value per entry into a counted array.
-
-struct NiBinaryStream
-{
-    virtual void v00();
-    virtual void v01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);
-    size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 struct CountedArray
 {

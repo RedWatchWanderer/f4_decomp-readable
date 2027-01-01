@@ -2740,24 +2740,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-class NiBinaryStream {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* data, uint32_t size);
-
-    size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream {
 public:
     NiObject* ResolveLinkID();

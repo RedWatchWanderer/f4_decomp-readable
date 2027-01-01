@@ -14,6 +14,7 @@
 #include "types/NiStream.h"
 #include "types/BSBoneLODTuple.h"
 #include "types/BSBoneLODExtraData.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141cf8c00  bsmain/BSBoneLODExtraData.cpp:233
 namespace ns_BSBoneLODTuple_SaveBinary {
@@ -21,25 +22,6 @@ struct BSBoneLODTuple
 {
     uint8_t unknown000[0x8];
     unsigned char BoneName[0x8];
-};
-
-struct NiBinaryStream
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(BSBoneLODTuple* result, int count);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(BSBoneLODTuple* apBuffer, int auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
 };
 
 struct NiStream

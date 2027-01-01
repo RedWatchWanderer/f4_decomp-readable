@@ -161,25 +161,6 @@ struct BSStreamHeader
     unsigned int uiVersion;      // +0x00
 };
 
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void v1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned int uiBytes);
-
-    unsigned __int64 m_uiAbsoluteCurrentPos;   // +0x08
-    unsigned __int64 Read(void* apBuffer, unsigned int auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream
 {
 public:

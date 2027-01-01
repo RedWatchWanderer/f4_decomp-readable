@@ -22,24 +22,6 @@
 // @f4 0x141bae260  gamebryo/corelibs/nimain/NiGeometryData.cpp:535
 namespace ns_NiGeometryData_LoadBinary {
 
-struct NiBinaryStream
-{
-    virtual void f0();
-    virtual void f1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void*, uint64_t);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint64_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 
 class NiGeometryData
 {

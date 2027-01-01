@@ -11,24 +11,6 @@
 
 // @f4 0x141c1d250  gamebryo/corelibs/nianimation/NiFloatData.cpp:108
 namespace ns_NiFloatData_LoadBinary {
-class NiBinaryStream {
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream {
 public:
     uint64_t unk000[115];
@@ -123,7 +105,7 @@ template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 template <class T>

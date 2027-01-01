@@ -169,24 +169,6 @@ bool NiFloatInterpolator::NiFloatInterpolator_RegisterStreamables(NiStream& kStr
 
 // @f4 0x141c1dd30  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:271
 namespace ns_NiFloatInterpolator_SaveBinary {
-struct NiBinaryStream {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual size_t DoWrite(const void* data, uint32_t size);
-
-    size_t m_uiAbsoluteCurrentPos;
-    size_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream {
     virtual void Slot0();
     virtual void Slot1();

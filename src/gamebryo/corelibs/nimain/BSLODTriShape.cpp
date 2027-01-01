@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "types/NiSkinPartition.h"
 #include "types/NiRTTI.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141bd88f0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:32
 extern "C" void NiTriShape_CopyMembers(void* self, void* other);
@@ -26,17 +27,6 @@ extern "C" void BSLODTriShape_CopyMembers(Obj* self, Obj* other)
 
 // @f4 0x141bd8940  gamebryo/corelibs/nimain/BSLODTriShape.cpp:46
 namespace ns_BSLODTriShape_LoadBinary {
-struct NiBinaryStream {
-    virtual void Slot00(); virtual void Slot08(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
-    virtual unsigned __int64 DoRead(void*, unsigned int);
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-    unsigned __int64 Read(void* apBuffer, unsigned auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 struct NiStream {
     unsigned __int64 unk000;
     unsigned __int64 unk008;
@@ -229,18 +219,6 @@ void BSLODTriShape_RegisterStreamables(void)
 
 // @f4 0x141bd89b0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:63
 namespace ns_BSLODTriShape_SaveBinary {
-struct NiBinaryStream {
-    virtual void Slot00(); virtual void Slot08(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual unsigned __int64 DoWrite(void*, unsigned int);
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-    unsigned __int64 Write(void* apBuffer, unsigned auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 struct NiStream {
     unsigned __int64 unk000;
     unsigned __int64 unk008;

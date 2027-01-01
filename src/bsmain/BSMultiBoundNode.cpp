@@ -954,25 +954,6 @@ namespace ns_NiStreamSaveEnum_BSCullingProcess_BSCPCullingType {
 // Writes one enum value to the stream's binary output, accounting for the
 // number of bytes actually written.
 
-class NiBinaryStream {
-public:
-    virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void Seek() = 0;
-    virtual void GetPosition() = 0;
-    virtual void GetBufferInfo() = 0;
-    virtual void DoRead() = 0;
-    virtual unsigned long long DoWrite(const void* data, unsigned int byteCount) = 0;
-
-    unsigned long long m_uiAbsoluteCurrentPos; // +0x08
-    unsigned long long Write(const void* apBuffer, unsigned int auiBytes)
-    {
-        const unsigned long long uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream {
 public:
     char reserved[0x3a0];

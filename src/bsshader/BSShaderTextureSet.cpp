@@ -392,25 +392,6 @@ extern "C" bool BSTextureSet_CompareTextureNames(BSTextureSet* apLhs, BSTextureS
 // @f4 0x1427bd080  bsshader/BSShaderTextureSet.cpp:150
 namespace ns_BSShaderTextureSet_LoadBinary {
 
-// The binary input of a stream.
-struct NiBinaryStream
-{
-    virtual void unk00();
-    virtual void unk01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size); // slot 5
-
-    uint64_t m_uiAbsoluteCurrentPos; // 0x08
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: RTTI
 class NiStream
 {
@@ -471,22 +452,6 @@ void BSShaderTextureSet_RegisterStreamables(void)
 
 // @f4 0x1427bd130  bsshader/BSShaderTextureSet.cpp:171
 namespace ns_BSShaderTextureSet_SaveBinary {
-// src: modding community (NiBinaryStream: DoWrite is slot 6, the count so far at +8)
-class NiBinaryStream {
-public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);   // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 08
-    size_t Write(const void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // src: modding community (NiStream: its output stream at +0x3A0)
 struct NiStream {
     uint8_t unk000[0x3a0];

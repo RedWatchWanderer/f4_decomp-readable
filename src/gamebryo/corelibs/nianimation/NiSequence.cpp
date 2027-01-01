@@ -14,30 +14,12 @@
 #include "types/NiTextKeyExtraData.h"
 #include "types/NiTransformController.h"
 #include "types/NiRTTI.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c44c90  gamebryo/corelibs/nianimation/NiSequence.cpp:155
 namespace ns_NiSequence_LoadBinary {
 // Layouts from the 1.10.155 PDB (src: PDB 1.10.155).
 struct NiStream;
-
-struct NiBinaryStream
-{
-    virtual ~NiBinaryStream();
-    virtual bool GetIsLittleEndian() const;
-    virtual void SetIsLittleEndian(bool bLittleEndian);
-    virtual void Seek(__int64 iOffset);
-    virtual __int64 GetPosition();
-    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned __int64 uiBytes);
-    virtual unsigned __int64 DoWrite(const void* pvBuffer, unsigned __int64 uiBytes);
-
-    unsigned __int64 m_uiAbsoluteCurrentPos; // 0x08
-    unsigned __int64 Read(void* apBuffer, unsigned __int64 auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 struct NiTPrimitiveArrayCharPtr
 {

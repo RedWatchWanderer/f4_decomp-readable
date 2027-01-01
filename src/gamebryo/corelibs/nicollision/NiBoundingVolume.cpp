@@ -15,25 +15,6 @@
 
 // @f4 0x141bf3500  gamebryo/corelibs/nicollision/NiBoundingVolume.cpp:145
 namespace ns_NiBoundingVolume_CreateFromStream {
-// The binary input of a stream.
-struct NiBinaryStream
-{
-    virtual void unk00();
-    virtual void unk01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size); // slot 5
-
-    uint64_t m_uiAbsoluteCurrentPos; // 0x08
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiObject;
 
 // src: RTTI

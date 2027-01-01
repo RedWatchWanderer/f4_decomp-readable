@@ -14,23 +14,6 @@
 
 // @f4 0x141c34d30  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:64
 namespace ns_NiBSplineBasisData_LoadBinary {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The file's stream sits at +0x398.  src: reasoned name
 struct NiStream {
     char unknown000[0x398];
@@ -76,24 +59,6 @@ void NiBSplineBasisData_RegisterStreamables(void)
 
 // @f4 0x141c34da0  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:80
 namespace ns_NiBSplineBasisData_SaveBinary {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The file's stream sits at +0x3a0.  src: reasoned name
 struct NiStream {
     char unknown000[0x3a0];

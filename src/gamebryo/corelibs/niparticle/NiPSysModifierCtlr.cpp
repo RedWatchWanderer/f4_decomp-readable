@@ -18,6 +18,7 @@
 #include "types/NiRTTI.h"
 #include "BSFixedString.h"
 #include "types/NiSingleInterpController.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c647e0  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:89
 namespace ns_NiPSysModifierCtlr_CopyMembers {
@@ -61,23 +62,6 @@ void NiPSysModifierCtlr::CopyMembers(Arg1* pkDest)
 namespace ns_NiPSysModifierCtlr_LoadBinary {
 // NiPSysModifierCtlr::LoadBinary (vtable slot 27): loads the base
 // controller data, then the modifier name (old or new string format).
-
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 struct NiStream
 {

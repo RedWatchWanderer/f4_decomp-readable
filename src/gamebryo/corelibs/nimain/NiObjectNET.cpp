@@ -21,6 +21,7 @@
 #include "types/NiTimeController.h"
 #include "NiExtraData.h"
 #include "layout/NiPointer_NiTimeController.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141b974b0  gamebryo/corelibs/nimain/NiObjectNET.cpp:347
 namespace ns_NiObjectNET_LoadBinary {
@@ -197,26 +198,6 @@ struct NiTimeController;
 void NiObject_SaveBinary(NiObjectNET* object, NiStream* stream);
 void NiStream_SaveFixedString(NiStream* stream, void* name);
 void NiExtraDataContainer_SaveBinary(NiExtraDataList* list, NiStream* stream);
-
-// Binary output with a running byte position.
-struct NiBinaryStream
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(const void* data, uint32_t size);  // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 0x08
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 // Animation controller attached to an object; controllers form a chain.
 struct NiTimeController

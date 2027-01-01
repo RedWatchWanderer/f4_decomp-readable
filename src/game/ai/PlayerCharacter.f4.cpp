@@ -102,6 +102,7 @@
 #include "enums/WEAPON_TYPE.h"
 #include "types/TESObjectCELL.h"
 #include "enums/FLY_STATE.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x140e99540  game/ai/PlayerCharacter.cpp:4944
 namespace ns_PlayerCharacter_Sleep {
@@ -3040,30 +3041,6 @@ void PlayerCharacter::SaveSharedPlayerData() const
 
 // @f4 0x140eacde0  game/ai/PlayerCharacter.cpp:17279
 namespace ns_PlayerCharacter_LoadSharedPlayerDataOnActor {
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual operator bool() const = 0;
-    virtual void Seek(int64_t) = 0;
-    virtual uint64_t GetPosition() const;
-    struct BufferInfo;
-    virtual void GetBufferInfo(BufferInfo&);
-
-    size_t Read(void* buffer, size_t size)
-    {
-        const size_t count = DoRead(buffer, size);
-        position += count;
-        return count;
-    }
-
-protected:
-    virtual size_t DoRead(void*, size_t) = 0;
-    virtual size_t DoWrite(const void*, size_t) = 0;
-
-private:
-    size_t position;
-};
-
 class NiFile : public NiBinaryStream {
 public:
     enum OpenMode { kOpenOnRequest };

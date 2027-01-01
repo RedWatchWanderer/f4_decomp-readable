@@ -21,6 +21,7 @@
 #include "NiAVObject.h"
 #include "types/BSFadeNode.h"
 #include "enums/BSVisit.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x1427d3cc0  bsshader/BSTreeNode.cpp:288
 namespace ns_BSTreeNode_CreateClone {
@@ -120,25 +121,6 @@ void BSTreeNode_CopyMembers(char* self, char* pDest)
 // @f4 0x1427d3e00  bsshader/BSTreeNode.cpp:85
 namespace ns_BSTreeNode_LoadBinary {
 class NiStream;
-
-class NiBinaryStream
-{
-public:
-    virtual void V0() = 0;
-    virtual void V1() = 0;
-    virtual void Seek() = 0;
-    virtual void GetPosition() = 0;
-    virtual void GetBufferInfo() = 0;
-    virtual uint64_t DoRead(void* dst, uint32_t size) = 0;
-
-    uint64_t m_uiAbsoluteCurrentPos; // +0x08
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 class NiStream
 {
@@ -327,26 +309,6 @@ bool BSTreeNode::RegisterStreamables(TreeUpdateContext* arStream)
 // @f4 0x1427d40d0  bsshader/BSTreeNode.cpp:239
 namespace ns_BSTreeNode_SaveBinary {
 struct NiAVObject;
-
-// Binary output with a running byte position.
-struct NiBinaryStream
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(const void* data, uint32_t size);  // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 0x08
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 // Stream that objects save themselves into.
 struct NiStream

@@ -26,25 +26,6 @@ public:
     uint8_t pad8[0x40];
 };
 
-class NiBinaryStream
-{
-public:
-    virtual void unk00();
-    virtual void unk01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStreamLocal
 {
     uint8_t pad0[0x398];

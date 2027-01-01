@@ -137,26 +137,6 @@ void NiFogProperty::CopyMembers(Arg1* pkDest)
 
 // @f4 0x141bd1de0  gamebryo/corelibs/nimain/NiFogProperty.cpp:68
 namespace ns_NiFogProperty_LoadBinary {
-// A binary read stream: the virtual read() at vtable slot 5 copies size bytes into dst
-// and returns the number of bytes consumed, which is added to the stream position.
-class NiBinaryStream {
-public:
-    virtual uint64_t unused0() = 0;
-    virtual uint64_t unused1() = 0;
-    virtual uint64_t unused2() = 0;
-    virtual uint64_t unused3() = 0;
-    virtual uint64_t unused4() = 0;
-    virtual uint64_t DoRead(void* dst, uint32_t size) = 0;  // src: vtable slot 5
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // An object that owns the stream used while loading a fog property.
 struct NiStream {
     unsigned char inherited[0x398];
@@ -353,23 +333,6 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiFogProperty>>(NiBinaryStream& os, N
 
 // @f4 0x141bd2130  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The reader's stream sits at +0x398.  src: reasoned name
 struct NiStream {
     char unknown000[0x398];
@@ -388,24 +351,6 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty(void* va
 
 // @f4 0x141bd2160  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiFogProperty {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The reader's stream sits at +0x3a0.  src: reasoned name
 struct NiStream {
     char unknown000[0x3a0];

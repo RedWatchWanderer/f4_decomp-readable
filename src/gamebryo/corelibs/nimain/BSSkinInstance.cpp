@@ -660,22 +660,6 @@ struct BSStreamHeader {
     unsigned int uiVersion; // offset 0 (0x8 in NiStream)
 };
 
-struct NiBinaryStream {
-    virtual ~NiBinaryStream();
-    virtual void Unk01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned int uiBytes); // slot 5 (offset 0x28)
-    unsigned __int64 m_uiAbsoluteCurrentPos; // offset 8
-    unsigned __int64 Read(void* apBuffer, unsigned int auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream {
 public:
     void** __vftable; // 0
@@ -918,25 +902,6 @@ bool BSSkin_Instance_RegisterStreamables(Instance* self, void* arStream)
 
 // @f4 0x141bb2d00  gamebryo/corelibs/nimain/BSSkinInstance.cpp:791
 namespace ns_BSSkin_Instance_SaveBinary {
-class NiBinaryStream {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(const void* buffer, uint64_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(const void* apBuffer, uint64_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class SaveObject;
 
 class NiStream {
