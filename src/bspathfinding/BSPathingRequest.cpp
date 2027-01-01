@@ -1,4 +1,6 @@
 // Functions of bspathfinding/BSPathingRequest in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -42,11 +44,6 @@
 
 // @f4 0x1424c1f50  bspathfinding/BSPathingRequest.cpp:140
 namespace ns_BSPathingRequest_ctor {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &arSrc) : x(arSrc.x), y(arSrc.y), z(arSrc.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO;
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
 

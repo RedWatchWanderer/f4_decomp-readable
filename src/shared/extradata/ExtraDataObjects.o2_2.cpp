@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "NiRefObject.h"
@@ -8373,21 +8374,6 @@ hkLocalArray_hknpBodyId* hkLocalArray_hknpBodyId_ctor(hkLocalArray_hknpBodyId* a
 
 // @f4 0x1400d23e0  bspathfinding/BSPathingSpline.h:161
 namespace ns_BSPathingSpline_ctor {
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 extern const NiPoint3 NiPoint3_ZERO;  // origin point (0, 0, 0)
 

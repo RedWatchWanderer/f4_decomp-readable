@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatPathingRequest in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include <intrin.h>
@@ -4175,24 +4177,6 @@ namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPa
 
 class CombatNavmeshSearch;
 
-// src: Gamebryo (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt)
-    {
-        x = kPt.x;
-        y = kPt.y;
-        z = kPt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PC_PDB_2019
 struct BSTSmartPointerIntrusiveRefCount;

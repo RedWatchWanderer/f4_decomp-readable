@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/ConeProjectile in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -386,14 +388,6 @@ void ConeProjectile_Process3D(int64_t *self)
 // @f4 0x140fa7cd0  game/ai/combat/ConeProjectile.cpp:583
 namespace ns_ConeProjectile_SaveGame {
 class BGSSaveFormBuffer;
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer

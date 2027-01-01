@@ -313,15 +313,7 @@ extern "C" void BSGeometryConstructor_AddWireCapsule(BSCapsuleConstructor* self,
 
 // @f4 0x141ce28e0  bsmain/BSGeometryConstructor.cpp:195
 namespace ns_BSGeometryConstructor_AddBox {
-struct NiPoint3;
 struct BSBoxConstructor;
-
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-};
 
 struct BSBoxConstructor
 {
@@ -377,15 +369,7 @@ void BSGeometryConstructor_AddWireBox(BSGeometryConstructor* self, const float* 
 
 // @f4 0x141ce29a0  bsmain/BSGeometryConstructor.cpp:219
 namespace ns_BSGeometryConstructor_AddOrientedBox {
-struct NiPoint3;
 struct Object2;
-
-struct NiPoint3
-{
-    float x; // +0x0
-    float y; // +0x4
-    float z; // +0x8
-};
 
 struct Object2
 {

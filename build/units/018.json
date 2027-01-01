@@ -26063,12 +26063,12 @@
 "??_C@_0O@KGJICCBO@?$CFs?5is?5running?$AA@":"0x142c94a80",
 "??_C@_0O@MOFBEPGO@?$CFs?5is?5injured?$AA@":"0x142c95b48",
 "??_C@_0P@PNCINHGG@?$CFs?5is?5sneaking?$AA@":"0x142c94a58",
-"?AIProcess_QPathingCurrentMovementSpeed@LocalProcess@ns_Script_GetPathingCurrentSpeedConditionFunction@@QEAAPEBUNiPoint3@2@XZ":"0x140e48d90",
+"?AIProcess_QPathingCurrentMovementSpeed@LocalProcess@ns_Script_GetPathingCurrentSpeedConditionFunction@@QEAAPEBVNiPoint3@@XZ":"0x140e48d90",
 "?AIProcess_QPathingCurrentMovementSpeed@ns_Script_GetPathingCurrentSpeedAngleConditionFunction@@YAAEBUVelocity@1@PEAUAIProcess@1@@Z":"0x140e48d90",
 "?AIProcess_QPathingCurrentMovementSpeed@ns_Script_GetPathingCurrentSpeedAngleConditionFunction@@YAAEBUVelocity@1@PEAVAIProcess@@@Z":"0x140e48d90",
 "?AIProcess_QPathingCurrentMovementSpeed@ns_Script_GetPathingTargetSpeedAngleConditionFunction@@YAPEBUPathPoint2@1@PEAX@Z":"0x140e48d90",
 "?AIProcess_QPathingDesiredMovementSpeed@AIProcess@ns_Script_GetPathingTargetSpeedConditionFunction@@QEAAAEBVNiPoint3@@XZ":"0x140e48e10",
-"?AIProcess_QPathingDesiredMovementSpeed@ns_Script_GetPathingTargetSpeedAngleConditionFunction@@YAPEBUNiPoint3@1@PEAX@Z":"0x140e48e10",
+"?AIProcess_QPathingDesiredMovementSpeed@ns_Script_GetPathingTargetSpeedAngleConditionFunction@@YAPEBVNiPoint3@@PEAX@Z":"0x140e48e10",
 "?Actor_CalculateBribeSuccess@ns_Script_GetBribeSuccessConditionFunction@@YA_NPEAUActor@1@@Z":"0x140d8bd80",
 "?Actor_GetProcessLevel@Actor@ns_Script_GetPathingTargetSpeedConditionFunction@@QEAAHXZ":"0x140db8920",
 "?Actor_GetProcessLevel@LocalReference@ns_Script_GetPathingCurrentSpeedConditionFunction@@QEAAIXZ":"0x140db8920",
@@ -72027,7 +72027,7 @@
 "?InitCollection@?$SettingT@VINISettingCollection@@@@KAXXZ":"0x140024120",
 "?NiObjectNET_ms_cAppendCharacter@ns_BGSExplosion_Clone3D@@3EA":"0x1438488fc",
 "?NiObjectNET_ms_eCopyType@ns_BGSExplosion_Clone3D@@3IA":"0x145c08ea0",
-"?NiPoint3_ZERO@ns_BGSExplosion_ctor@@3VNiPoint3@1@B":"0x145c08da0",
+"?NiPoint3_ZERO@ns_BGSExplosion_ctor@@3VNiPoint3@@B":"0x145c08da0",
 "?fDefaultSplineColorB@ns_atexit_fDefaultSplineColorB@@3V?$SettingT@VINISettingCollection@@@@A":"0x1436e1638",
 "?fDefaultSplineColorG@ns_atexit_fDefaultSplineColorG@@3V?$SettingT@VINISettingCollection@@@@A":"0x1436e1620",
 "?fDefaultSplineColorR@ns_atexit_fDefaultSplineColorR@@3V?$SettingT@VINISettingCollection@@@@A":"0x1436e1608",
@@ -93617,7 +93617,7 @@
 "?MemoryManager_UpdateInitState@ns_TESGrass_scalar_deleting_dtor@@YAXPEAXPEAH@Z":"0x141b0f450",
 "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z":"0x141b10d10",
 "?NextChunk@TESFile@ns_TESGrass_Load@@QEAA_NXZ":"0x140131730",
-"?NiPoint3_ZERO@ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_ConstructDefaultItems@@3UNiPoint3@1@A":"0x145c08da0",
+"?NiPoint3_ZERO@ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_ConstructDefaultItems@@3VNiPoint3@@A":"0x145c08da0",
 "?NotJunkJetAmmo_DO@ns_atexit_NotJunkJetAmmo_DO@@3DA":"0x1458e3270",
 "?NotJunkJetAmmo_DO@ns_init_NotJunkJetAmmo_DO@@3PAEA":"0x1458e3270",
 "?ObjectTypeSyringerAmmo_DO@ns_atexit_ObjectTypeSyringerAmmo_DO@@3DA":"0x1458e32e0",
@@ -147849,7 +147849,7 @@
 },
 {
 "address":"0x1403bafb0",
-"symbol":"?UpdateWorldPosition@ns_TESObjectCELL_GetCOCPlacementInfo@@YAXPEAUTESObjectCELL@1@PEAUNiPoint3@1@1_N@Z",
+"symbol":"?UpdateWorldPosition@ns_TESObjectCELL_GetCOCPlacementInfo@@YAXPEAUTESObjectCELL@1@PEAVNiPoint3@@1_N@Z",
 "size":240
 },
 {
@@ -148269,12 +148269,12 @@
 },
 {
 "address":"0x1403c30c0",
-"symbol":"?TESObjectCELL_GetAutoWaterLinearVelocity@ns_TESObjectCELL_GetAutoWaterLinearVelocity@@YAPEAUNiPoint3@1@PEAUTESObjectCELL@1@PEAU21@@Z",
+"symbol":"?TESObjectCELL_GetAutoWaterLinearVelocity@ns_TESObjectCELL_GetAutoWaterLinearVelocity@@YAPEAVNiPoint3@@PEAUTESObjectCELL@1@PEAV2@@Z",
 "size":65
 },
 {
 "address":"0x1403c3110",
-"symbol":"?TESObjectCELL_GetAutoWaterRotationalVelocity@ns_TESObjectCELL_GetAutoWaterRotationalVelocity@@YAPEAUNiPoint3@1@PEAUTESObjectCELL@1@PEAU21@@Z",
+"symbol":"?TESObjectCELL_GetAutoWaterRotationalVelocity@ns_TESObjectCELL_GetAutoWaterRotationalVelocity@@YAPEAVNiPoint3@@PEAUTESObjectCELL@1@PEAV2@@Z",
 "size":65
 },
 {
@@ -196895,7 +196895,7 @@
 },
 {
 "address":"0x1404958a0",
-"symbol":"?TESWorldSpace_FindClosestLandingZones@ns_TESWorldSpace_FindClosestLandingZones@@YAXPEAXPEAUNiPoint3@1@PEAUArg2@1@PEAUArg3@1@@Z",
+"symbol":"?TESWorldSpace_FindClosestLandingZones@ns_TESWorldSpace_FindClosestLandingZones@@YAXPEAXPEAVNiPoint3@@PEAUArg2@1@PEAUArg3@1@@Z",
 "size":113
 },
 {

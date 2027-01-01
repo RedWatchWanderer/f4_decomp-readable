@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysDragModifier in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -233,12 +235,6 @@ uint64_t NiPSysDragModifier_SaveBinary(NiPSysDragModifier* self, NiStream* kStre
 namespace ns_NiPSysDragModifier_ctor_char {
 extern char NiPSysDragModifier_vftable[];
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct NiPSysDragModifier {
     void* vtbl;
     uint8_t pad8[0x28];
@@ -344,16 +340,6 @@ void NiPSysDragModifier_ProcessClone(NiPSysDragModifier* self, NiCloningProcess&
 
 // @f4 0x141c6f9c0  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:36
 namespace ns_NiPSysDragModifier_ctor {
-// src: RTTI
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 extern const NiPoint3 NiPoint3_UNIT_X; // the default drag axis
 

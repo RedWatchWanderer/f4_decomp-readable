@@ -1,4 +1,5 @@
 // Functions of game/ai/movement/MovementAvoidanceManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -25,6 +26,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "NiPoint3.h"
 
 // @f4 0x140f24c70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementAvoidanceManager_lambda_3917b636_operator_call {
@@ -942,10 +944,6 @@ void ArrayQuickSortRecursive_IMovementAvoidanceManager(Sorter* arArray, void* ar
 
 // @f4 0x140f25c20  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_IMovementAvoidanceManager {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 
 struct MovementAvoidancePriority {
     int index;

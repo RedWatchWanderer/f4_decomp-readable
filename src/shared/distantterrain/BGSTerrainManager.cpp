@@ -371,12 +371,6 @@ struct BGSTerrainManager {
     void UpdateTreeLOD(TESObjectCELL* apUpdateCell);
 };
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct Local {
     uint32_t unk00;
     NiPoint3 point;

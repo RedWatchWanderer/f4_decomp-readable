@@ -1,4 +1,5 @@
 // Functions of bsmain/BSCompoundFrustum in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "BSTArray.h"
@@ -42,15 +43,6 @@ public:
     NiFrustumPlanes() : m_uiActivePlanes(63), m_uiBasePlaneStates(63) {}
 };
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3 &operator=(const NiPoint3 &p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-};
 extern const NiPoint3 NiPoint3_ZERO;
 
 namespace BSCoreUtils { struct BSCPUFeatures; }
@@ -300,15 +292,6 @@ extern "C" void BSCompoundFrustum_Free(BSCompoundFrustum* apFrustum)
 
 // @f4 0x141cf0b40  bsmain/BSCompoundFrustum.cpp:79
 namespace ns_BSCompoundFrustum_CopyMembers {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 struct NiFrustumPlanes {
     NiPlane m_akCullingPlanes[6];
     unsigned m_uiActivePlanes, state[3];
@@ -1133,15 +1116,6 @@ bool BSCompoundFrustum::BSCompoundFrustum_AddOcclusionBox(BSOcclusionBox* apBox)
 
 // @f4 0x141cf1ee0  bsmain/BSCompoundFrustum.cpp:499
 namespace ns_BSCompoundFrustum_AddCompoundFrustum {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 struct NiPlane {
     NiPoint3 m_kNormal;
     float m_fConstant;
@@ -1438,15 +1412,6 @@ void BSCompoundFrustum::MakeIntoIntersection()
 
 // @f4 0x141cf24c0  bsmain/BSCompoundFrustum.cpp:713
 namespace ns_BSCompoundFrustum_BuildForPortal {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 struct NiPlane {
   NiPoint3 normal;
   float constant;

@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESNPC in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSScrapArray.h"
@@ -36,6 +37,7 @@
 #include "types/TESNPC.h"
 #include "layout/BSTArray_BGSHeadPart.h"
 #include "layout/BSTBTreePolicy_Group.h"
+#include "NiPoint3.h"
 
 // @f4 0x1405cdfb0
 namespace ns_TESNPC_HeadRelatedData_scalar_deleting_dtor {
@@ -2110,19 +2112,6 @@ bool BSTScatterTableBase_GetAtImpl_BoneBaseScales(BSTScatterTableBase* map, cons
 
 // @f4 0x1405cfc30  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_NiPoint3 {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-    NiPoint3& operator=(NiPoint3 const& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 struct BSTScatterTableEntry_BSFixedString_NiPoint3
 {
     BSFixedString Key;

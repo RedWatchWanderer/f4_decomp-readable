@@ -3427,16 +3427,6 @@ void BSTArray_ConstructItems_ParentSpaceNode(Holder* self, uint32_t aiStartIndex
 // @f4 0x14076dc00  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_ConstructItems_TeleportLink {
 
-// A point in 3D space: three floats, copied member by member (members and the copy
-// constructor inferred; same shape as the confirmed Library claim on the 3-float point).
-class NiPoint3 {
-public:
-	NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-
-	float x;
-	float y;
-	float z;
-};
 
 // A door and where it teleports to, 24 bytes.  src: PC_PDB_2019 0x14076dc00
 struct TeleportLink {
@@ -7318,17 +7308,6 @@ namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_Add {
 // addr: 0x140774500
 // src: public symbol PC_PDB_2019 0x140774500
 // BSTArray<TeleportLink,BSTArrayHeapAllocator>::Add(aValue)
-
-struct NiPoint3
-{
-    float x;  // 0x00
-    float y;  // 0x04
-    float z;  // 0x08
-
-    NiPoint3(const NiPoint3& arOther)
-        : x(arOther.x), y(arOther.y), z(arOther.z) // member-wise copy
-    { }
-};
 
 struct TeleportLink
 {

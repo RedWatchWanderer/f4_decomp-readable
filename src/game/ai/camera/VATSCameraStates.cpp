@@ -1,4 +1,5 @@
 // Functions of game/ai/camera/VATSCameraStates in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -392,12 +393,6 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayBase_ctor(BSTArrayBase*);
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& arAllocator,
                    uint32_t auiCapacity, uint32_t auiNewCapacity, uint32_t auiItemSize);
-
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& arPoint) { x = arPoint.x; y = arPoint.y; z = arPoint.z; }
-    float x, y, z;
-};
 
 class __declspec(align(16)) NiPoint4 {
 public:
@@ -815,11 +810,6 @@ void VATSCamera::LookAtCameraState::Activate(const Data &arData) {
 
 // @f4 0x14083f650  game/ai/camera/VATSCameraStates.cpp:342
 namespace ns_VATSCamera_LookAtCameraState_PreUpdate {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct StateOutput {
     float rotation[3][4];

@@ -202,23 +202,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-// src: PDB 1.10.155 (members, the copy constructor and copy assignment it declares, with their parameter)
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, SaveFormID by id, the
 // SaveFormID template for a handle with its local spForm, the SaveData overload used here and SaveSimpleData, with
@@ -333,16 +316,6 @@ extern SettingT<GameSettingCollection> fCombatTargetLocationWidthSizeMult;
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
-
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 

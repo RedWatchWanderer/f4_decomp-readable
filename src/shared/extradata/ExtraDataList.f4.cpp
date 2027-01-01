@@ -5115,21 +5115,6 @@ protected:
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
-
 // NiPoint3::ZERO
 extern const NiPoint3 NiPoint3_ZERO;
 

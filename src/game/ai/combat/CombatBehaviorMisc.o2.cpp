@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorMisc in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
@@ -7703,10 +7705,6 @@ namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFind
 // src: PDB 1.10.155
 
 class CombatNavmeshSearch;
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 struct CombatPathingGoalPolicyFindValidLocation {
     uint64_t pSearch;
     NiPoint3 GoalLocation;

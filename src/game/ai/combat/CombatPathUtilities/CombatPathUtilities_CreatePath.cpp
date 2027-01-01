@@ -1,3 +1,5 @@
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "NiRefObject.h"
@@ -8,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "shared/CombatPathRequestFlight.h"
 #include "shared/CombatPathRequestMultiGoal.h"
+#include "NiPoint3.h"
 
 // src: PC_PDB_2019 0x1411f7bd0 (function name, parameter names)
 // src: PC_PDB_2019 0x1411f79d0 (the one-location overload's name and parameter names)
@@ -81,22 +84,6 @@ struct BSTTuple
 
 // src: PDB 1.10.155 (members, the copy constructor and assignment and their parameter, member-wise, as the game's own
 // copies 0x140007950 and 0x1400079e0 copy them)
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 class TESForm;
 

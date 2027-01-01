@@ -1,4 +1,5 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include <intrin.h>
@@ -4972,20 +4973,6 @@ char* InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR(char* self, c
 
 // @f4 0x140de2540  bspathfinding/IdleSelectionMovementData.h:95
 namespace ns_IdleMovementData_ctor_Actor {
-// src: PC_PDB_2019 (class name)
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
-        return *this;
-    }
-    float x;
-    float y;
-    float z;
-};
 // A point padded to 16 bytes.  src: PC_PDB_2019 (class name NiPoint3A); layout src: reasoned
 class NiPoint3A : public NiPoint3 {
 public:

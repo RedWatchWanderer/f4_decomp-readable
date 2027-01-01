@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/objects/TESFurniture in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
@@ -45,6 +47,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "TESObjectREFR.h"
+#include "NiPoint3.h"
 
 // @f4 0x140314140  bsmain/BSModelDB.h:365
 namespace ns_TESFurniture_lambda_3763db3e_ctor {
@@ -4128,10 +4131,6 @@ void BSFurnitureMarkerArray::Clear(bool abFreeMemory)
 
 // @f4 0x1403198d0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_ConstructDefaultItems {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 

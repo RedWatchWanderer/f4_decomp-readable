@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorAvoidThreat in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include "AITimer.h"
@@ -544,24 +547,6 @@ public:
     T* pObject;
 };
 
-// src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
-class NiPoint3
-{
-public:
-    NiPoint3() { }
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) { }
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PC_PDB_2019 NiPoint3A  (gamebryo/corelibs/nimain/nipoint3.h)
 // A point widened to a whole vector register: the vector unit loads and subtracts all four lanes.

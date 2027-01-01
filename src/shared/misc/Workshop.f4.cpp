@@ -1,4 +1,5 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -1608,23 +1609,6 @@ bool HaveSharedPowerGrid(TESObjectREFR& arRefr1, TESObjectREFR& arRefr2) {
 
 // @f4 0x1401f4250  shared/misc/Workshop.cpp:16883
 namespace ns_Workshop_HandleLoad3DForSpline {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    NiPoint3 v = {x + rhs.x, y + rhs.y, z + rhs.z};
-    return v;
-  }
-  NiPoint3 operator-(const NiPoint3 &rhs) const {
-    NiPoint3 v = {x - rhs.x, y - rhs.y, z - rhs.z};
-    return v;
-  }
-  NiPoint3 operator*(float s) const {
-    NiPoint3 v = {x * s, y * s, z * s};
-    return v;
-  }
-  float SqrLength() const { return x * x + y * y + z * z; }
-};
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 class BSHandleRefObject {
 public:
@@ -2967,11 +2951,6 @@ bool LocalFn(TESObjectREFR* arRefr) {
 
 // @f4 0x1401fbf00  shared/misc/Workshop.cpp:8815
 namespace ns_Workshop_IsSplineValid {
-class NiPoint3 {
-public:
-  float x, y, z;
-  float SquaredLength() const { return x * x + y * y + z * z; }
-};
 class ExtraDataList {
 public:
   bool GetBendableSplineInfo(float *, float *, NiPoint3 *, bool *) const;
@@ -3038,7 +3017,7 @@ bool IsSplineValid(const TESObjectREFR *apRefr) {
     } else {
       NiPoint3 pthalfExtents;
       apRefr->spExtraList->GetBendableSplineInfo(0, 0, &pthalfExtents, 0);
-      float squaredLength = pthalfExtents.SquaredLength();
+      float squaredLength = pthalfExtents.SqrLength();
       if (4.0f * squaredLength > fWorkshopWireMaxLength_uValue_str * fWorkshopWireMaxLength_uValue_str) {
         Workshop_InternalPlacementStatus = 6;
       } else if (current) {

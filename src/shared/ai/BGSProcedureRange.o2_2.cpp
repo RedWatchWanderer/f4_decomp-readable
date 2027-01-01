@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedureRange in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
@@ -21,17 +22,6 @@
 // @f4 0x140018810  shared/ai/BGSProcedureRange.cpp:1895
 namespace ns_BGSProcedureRangeExecState_AddInvalidWaypoint {
 // src: PC_PDB_2019 0x140018810
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
-
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

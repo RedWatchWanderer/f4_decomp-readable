@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorMelee in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "AITimer.h"
 #include <float.h>
@@ -680,14 +682,6 @@ inline ActorPointer LookupActor(const ActorHandle& h)
     return actor;
 }
 
-// src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer

@@ -1,4 +1,6 @@
 // Functions of bsmain/BSFurnitureMarker in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -426,11 +428,6 @@ void AllocateSufficient_BSFurnitureMarker_BSTArrayHeapAllocator(Arr* arArray, ui
 
 // @f4 0x141cc6dc0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSFurnitureMarker {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 class BSFurnitureMarker {
 public:
     NiPoint3 position;

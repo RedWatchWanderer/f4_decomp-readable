@@ -145081,7 +145081,7 @@
 "?MemoryManager_UpdateInitState@ns_BGSTypedItem_scalar_deleting_dtor_BGSAIWorldLocationPointRadius@@YAXPEAXPEAH@Z":"0x141b0f450",
 "?NiCollisionObject_ms_RTTI@ns_init_NiCollisionObject_ms_RTTI@@3UNiRTTI@1@A":"0x146736290",
 "?NiObject_ms_RTTI@ns_init_NiCollisionObject_ms_RTTI@@3UNiRTTI@1@A":"0x145c08e80",
-"?NiPoint3_INFINITY_POINT3@ns_BGSAIWorldLocationPointRadius_ctor@@3VNiPoint3@1@A":"0x1438487e0",
+"?NiPoint3_INFINITY_POINT3@ns_BGSAIWorldLocationPointRadius_ctor@@3VNiPoint3@@A":"0x1438487e0",
 "?NiPoint3_ZERO@ns_BGSAIWorldLocationInteriorCell_ctor@@3MA":"0x145c08da0",
 "?NiPoint3_ZERO_y@ns_BGSAIWorldLocationInteriorCell_ctor@@3MA":"0x145c08da4",
 "?NiPoint3_ZERO_z@ns_BGSAIWorldLocationInteriorCell_ctor@@3MA":"0x145c08da8",

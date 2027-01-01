@@ -2038,7 +2038,6 @@ TESObjectREFR *GetLocationForPackage(AIProcess *process, Actor *apActor, TESPack
 // @f4 0x140e2d800  game/ai/AIProcess.cpp:3726
 namespace ns_AIProcess_UpdateMiddleLow {
 struct Owner;
-struct NiPoint3 { float x, y, z; };
 class NiRefObject
 {
 public:

@@ -1,4 +1,7 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
@@ -44,6 +47,7 @@
 #include "layout/BSFixedString.h"
 #include "layout/BSTSmartPointer_SoundData.h"
 #include "layout/ExtraAttachedArrows3D_DataItem.h"
+#include "NiPoint3.h"
 
 // @f4 0x1400d8a70  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Begin {
@@ -4585,39 +4589,6 @@ void BSPathingSpline_SetKeys_BSPathingSplineKey(unsigned __int64 auiArg0, BSPath
 
 // @f4 0x1400dce30  bspathfinding/BSPathingSpline.h:188
 namespace ns_BSPathingSpline_SetKeys_NiPoint3 {
-struct NiPoint3 {
-    float x, y, z;
-    float PlanarLengthSquared() const { return x * x + y * y; }
-
-    NiPoint3() {}
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3& operator+=(const NiPoint3& other) {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-
-    NiPoint3& operator-=(const NiPoint3& other) {
-        x -= other.x;
-        y -= other.y;
-        z -= other.z;
-        return *this;
-    }
-
-    NiPoint3 operator*(float scale) const {
-        return NiPoint3(scale * x, scale * y, scale * z);
-    }
-};
 
 struct BSPathingSpline {
     NiPoint3 cubic, quadratic, linear, origin, displacement;
@@ -4644,7 +4615,7 @@ void BSPathingSpline_SetKeys_NiPoint3(BSPathingSpline& segment, const NiPoint3& 
         segment.fOneOverDeltaSqrXYLength = FLT_MAX;
         return;
     }
-    const float fdeltaSqrXYLength = segment.displacement.PlanarLengthSquared();
+    const float fdeltaSqrXYLength = segment.displacement.SqrXYLength();
     if (fdeltaSqrXYLength > 0.001f)
         segment.fOneOverDeltaSqrXYLength = 1.0f / fdeltaSqrXYLength;
     else

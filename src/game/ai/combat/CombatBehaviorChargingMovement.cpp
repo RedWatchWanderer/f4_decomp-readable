@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -4724,16 +4726,6 @@ namespace ns_CombatChargingSearchData_ctor {
 
 extern volatile long NiRefObject_ms_uiObjects;  // NiRefObject live-object count
 
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-
-    float x;
-    float y;
-    float z;
-};
-
 extern const NiPoint3 NiPoint3_ZERO;  // the shared origin point
 
 class NiRefObject
@@ -4794,16 +4786,6 @@ CombatChargingSearchData::CombatChargingSearchData(float afChargeDistance, float
 
 // @f4 0x1408518b0  game/ai/combat/CombatBehaviorChargingMovement.cpp:1091
 namespace ns_CombatChargingSearchData_SaveGame {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 class BGSSaveGameBuffer;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer*, unsigned int);
@@ -5667,10 +5649,6 @@ void CombatPathingSearchPolicyWithdraw::LoadGame(BGSLoadGameBuffer* apLoadGameBu
 
 // @f4 0x140853800  game/ai/combat/CombatBehaviorChargingMovement.cpp:1961
 namespace ns_CombatPathingGoalPolicyWithdraw_SaveGame {
-struct NiPoint3
-{
-    float x, y, z;
-};
 
 struct BGSSaveGameBuffer
 {
@@ -8670,13 +8648,6 @@ namespace ns_BSTArray_ConstructItems_CombatNavmeshSearchNode {
 // src: PC_PDB_2019 0x140856ae0
 // BSTArray<CombatNavmeshSearchNode,BSTArrayHeapAllocator>::ConstructItems<CombatNavmeshSearchNode const&>
 // (Game/AI/Combat/CombatBehaviorChargingMovement.cpp)
-
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-};
-
 
 struct BSFastNavmeshTriHandle {
     BSNavmesh* pNavMesh;
@@ -18863,7 +18834,6 @@ Obj::Obj(void* apActor, void* arRequest, const SrcBase* arDestination, void* aPa
 namespace ns_CombatPathT_ctor_CombatBehaviorChargingMovement_6 {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -19178,7 +19148,6 @@ template CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<Com
 namespace ns_CombatPathT_ctor_CombatBehaviorChargingMovement_8 {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -20243,16 +20212,6 @@ template CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolic
 // @f4 0x14085fe90  game/ai/combat/CombatPath.h:252
 namespace ns_CombatPathT_ctor_CombatBehaviorChargingMovement_16 {
 extern long NiRefObject_ms_uiObjects;
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3() {}
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 extern float CombatPath_DEFAULT_RADIUS;

@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/searches/PathingRequestFlyHover in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
@@ -666,19 +667,6 @@ BSPathingGoal* BSPathingGoal_ctor_PathingRequestFlyHover(BSPathingGoal* apThis, 
 
 // @f4 0x140794520  bspathfinding/BSPathingGoal.h:69
 namespace ns_BSPathingGoal_ctor_PathingRequestFlyHover_2 {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 
 // Position with a squared-distance bound, an embedded record, and two more bounds.
 struct BSPathingGoal {

@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/NiParticlesData in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -192,18 +194,6 @@ NiParticlesData* NiParticlesData_CreateObject()
 
 // @f4 0x141bd2f40  gamebryo/corelibs/nimain/NiParticlesData.cpp:44
 namespace ns_NiParticlesData_ctor_ushort {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(const NiPoint3& other)
-        : x(other.x)
-        , y(other.y)
-        , z(other.z)
-    {
-    }
-};
 
 extern "C" void* NiParticlesData_vftable;
 extern "C" NiPoint3 NiPoint3_ZERO;

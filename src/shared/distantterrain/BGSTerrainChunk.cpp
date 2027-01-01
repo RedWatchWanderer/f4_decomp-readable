@@ -1018,18 +1018,6 @@ struct NiUpdateData
     uint32_t FadeNodeDepth;
 };
 
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& r)
-    {
-        x = r.x;
-        y = r.y;
-        z = r.z;
-        return *this;
-    }
-    float x, y, z;
-};
-
 struct WaterNode;
 struct BSMultiBoundNode;
 struct SegmentData;

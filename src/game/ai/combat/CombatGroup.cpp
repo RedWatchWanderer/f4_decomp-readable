@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatGroup in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -1173,18 +1174,6 @@ void CombatGroupDetectionListener::ClearCombatGroup()
 
 // @f4 0x141025280  game/ai/combat/CombatGroup.cpp:588
 namespace ns_CombatCluster_CheckStraightLine {
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    float SqrLength() const { return x * x + y * y + z * z; }
-
-    NiPoint3() {}
-    NiPoint3(float newX, float newY, float newZ) : x(newX), y(newY), z(newZ) {}
-
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    NiPoint3 operator+(const NiPoint3& rhs) const { return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z); }
-};
 
 struct CombatMathUtilities_LineSegment {
     NiPoint3 Start;
@@ -1390,7 +1379,6 @@ struct CombatGroupDetectionListener : NiRefObject {
 };
 extern CombatBlackboard *CombatBlackboard_ctor(CombatBlackboard *);
 
-struct NiPoint3 { float x,y,z; NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {} };
 extern NiPoint3 NiPoint3_ZERO;
 extern float fCombatGroupUpdateInitialTime_uValue_str, AITimer_fTimer;
 struct AITimer {
@@ -3821,19 +3809,6 @@ uint64_t CombatGroup_FindMemberEngagingActor(void* object, uint64_t apTarget, vo
 
 // @f4 0x14102ab20  game/ai/combat/CombatGroup.cpp:2761
 namespace ns_CombatGroup_ComputeMemberBoundingSphere {
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3& operator=(const NiPoint3& p) { x = p.x; y = p.y; z = p.z; return *this; }
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator+(const NiPoint3& p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
-    NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
-    NiPoint3 operator*(float s) const { return NiPoint3(x * s, y * s, z * s); }
-    float SqrLength() const { return x * x + y * y + z * z; }
-    float x, y, z;
-};
 
 class CombatGroup
 {
@@ -3856,19 +3831,6 @@ float CombatGroup::CombatGroup_ComputeMemberBoundingSphere(NiPoint3& arCenter) c
 
 // @f4 0x14102abf0  game/ai/combat/CombatGroup.cpp:2773
 namespace ns_CombatGroup_ComputeTargetBoundingSphere {
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3& operator=(const NiPoint3& p) { x = p.x; y = p.y; z = p.z; return *this; }
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator+(const NiPoint3& p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
-    NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
-    NiPoint3 operator*(float s) const { return NiPoint3(x * s, y * s, z * s); }
-    float SqrLength() const { return x * x + y * y + z * z; }
-    float x, y, z;
-};
 
 class CombatGroup
 {
@@ -3891,25 +3853,6 @@ float CombatGroup::CombatGroup_ComputeTargetBoundingSphere(NiPoint3& arCenter) c
 
 // @f4 0x14102acc0  game/ai/combat/CombatGroup.cpp:2785
 namespace ns_CombatGroup_ComputeTotalBoundingSphere {
-class NiPoint3
-{
-public:
-    float x, y, z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3& operator=(const NiPoint3& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
-        return *this;
-    }
-    NiPoint3 operator+(const NiPoint3& pt) const { return NiPoint3(x + pt.x, y + pt.y, z + pt.z); }
-    NiPoint3 operator-(const NiPoint3& pt) const { return NiPoint3(x - pt.x, y - pt.y, z - pt.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 class CombatGroup
 {

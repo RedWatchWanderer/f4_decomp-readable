@@ -2322,23 +2322,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-// src: PDB 1.10.155 (members, the copy constructor and copy assignment it declares, with their parameter)
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveFormID template
 // for a handle with its local spForm, the SaveData overload used here and SaveSimpleData, with their parameters);
@@ -3211,7 +3194,6 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class P> class BSTSmartPointer { public: BSTSmartPointer():pObject(0) {} T* pObject; T& operator*() const { return *pObject; } T* operator->() const { return pObject; } };
-class NiPoint3 { public: float x,y,z; NiPoint3() {} NiPoint3(const NiPoint3& p):x(p.x),y(p.y),z(p.z) {} };
 extern NiPoint3 NiPoint3_ZERO;
 template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
 public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;
@@ -3334,7 +3316,6 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class P> class BSTSmartPointer { public: T* pObject; BSTSmartPointer():pObject(0){} T& operator*() const { return *pObject; } T* operator->() const { return pObject; } };
-class NiPoint3 { public: float x,y,z; NiPoint3() {} NiPoint3(const NiPoint3& p):x(p.x),y(p.y),z(p.z) {} };
 extern NiPoint3 NiPoint3_ZERO;
 template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
 public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;

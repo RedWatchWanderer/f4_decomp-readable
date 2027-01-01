@@ -1,4 +1,5 @@
 // Functions of game/ai/PowerArmor in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -675,16 +676,6 @@ struct NiMatrix3 {
     NiPoint4 entry[3];
 };
 
-// The transform's translation: three floats that are assigned member by member.
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-};
 
 struct NiTransform {
     NiTransform() : m_fScale(1.0f) {}

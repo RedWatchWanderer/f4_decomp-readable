@@ -1,4 +1,5 @@
 // Functions of bshavok/bhkUtilFunctions in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -45,6 +46,7 @@
 #include "layout/NiAVObject.h"
 #include "layout/NiPointer_NiCollisionObject.h"
 #include "MemoryManager.h"
+#include "NiPoint3.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1733,17 +1735,6 @@ float ComputeAttachedBodySystemMass(const hknpBSWorld& arPhysicsWorld, hknpBodyI
 
 // @f4 0x141d8e900  bshavok/bhkUtilFunctions.cpp:814
 namespace ns_bhkUtilFunctions_MoveFirstCollisionObjectToRoot {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& p)
-    {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-};
 
 struct __declspec(align(16)) NiPoint4 {
     float x, y, z, w;

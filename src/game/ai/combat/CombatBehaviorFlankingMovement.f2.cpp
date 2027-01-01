@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorFlankingMovement in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -1742,22 +1743,6 @@ SearchNode* CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSear
 
 // @f4 0x14112a500  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFlankDistant_CombatPathingSearchPolicyTunnel {
-class NiPoint3
-{
-public:
-    float x, y, z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator-(const NiPoint3& pt) const
-    {
-        return NiPoint3(x - pt.x, y - pt.y, z - pt.z);
-    }
-    float Length() const
-    {
-        return sqrtf(x * x + y * y + z * z);
-    }
-};
 
 class BSNavmesh
 {

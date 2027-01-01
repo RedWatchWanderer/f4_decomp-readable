@@ -1,4 +1,6 @@
 // Functions of shared/ai/BGSProcedureStayAway in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
@@ -1183,12 +1185,6 @@ namespace ns_BSTArray_ConstructItems_BGSProcedureStayAway {
 // BSTArray<BSPathingAvoidNode,BSTArrayHeapAllocator>::ConstructItems<BSPathingAvoidNode const&>
 // (Shared/AI/BGSProcedureStayAway.cpp)
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-};
-
 class BSPathingAvoidNode {
 public:
     NiPoint3 Point1;
@@ -1869,14 +1865,6 @@ uint32_t BSTArray_Add_BGSProcedureStayAway(UInt32Array* array, const layout::BSP
 
 // @f4 0x140029720  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_BGSProcedureStayAway {
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    float x;
-    float y;
-    float z;
-};
 
 class BSPathingAvoidNode
 {

@@ -1,25 +1,18 @@
 // Functions of bsaudio/BSNullImplGameSound in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <atomic>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "NiPoint3.h"
 
 // @f4 0x141af5210  bsaudio/BSNullImplGameSound.cpp:19
 namespace ns_BSNullImplGameSound_ctor {
 // BSGameSound::BSGameSound()
 void BSGameSound_ctor(void* sound);
-
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& src) : x(src.x), y(src.y), z(src.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // Origin point the null sound reports as its position.
 extern const NiPoint3 NiPoint3_ZERO;

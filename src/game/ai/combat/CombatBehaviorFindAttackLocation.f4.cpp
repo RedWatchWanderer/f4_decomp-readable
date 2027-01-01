@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorFindAttackLocation in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "AITimer.h"
@@ -1394,16 +1395,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPrevi
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindAttackLocation {
 class CombatNavmeshSearch;
 
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-
-    float x;
-    float y;
-    float z;
-};
-
 struct BSTSmartPointerIntrusiveRefCount
 {
 };
@@ -1542,7 +1533,6 @@ template CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation, CombatP
 namespace ns_CombatPathT_ctor_CombatBehaviorFindAttackLocation_8 {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 

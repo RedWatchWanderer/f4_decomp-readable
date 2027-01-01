@@ -4932,13 +4932,6 @@ struct GlobalSettings
     uint32_t flags360;
 };
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct TBO_InstanceData
 {
     virtual void Release(int flags) = 0;

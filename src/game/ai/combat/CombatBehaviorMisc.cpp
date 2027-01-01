@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorMisc in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <stdint.h>
@@ -9437,13 +9438,6 @@ extern float NiPoint3_ZERO_z;
 
 // CombatPathingRequest::CombatPathingRequest  // src: PDB 1.10.155
 extern "C" void CombatPathingRequest_ctor(void* apThis);
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 // CombatPathingGoalPolicyFindValidLocation  // src: PDB 1.10.155
 class CombatNavmeshSearch;

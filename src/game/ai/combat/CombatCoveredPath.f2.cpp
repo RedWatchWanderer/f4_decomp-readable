@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatCoveredPath in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -2010,7 +2012,6 @@ void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyStandard_CombatPathingS
 
 // @f4 0x1408b6590  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel {
-struct NiPoint3 { float x, y, z; };
 struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
@@ -2069,7 +2070,6 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
 
 // @f4 0x1408b66e0  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard {
-struct NiPoint3 { float x, y, z; };
 struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };

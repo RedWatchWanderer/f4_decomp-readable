@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatPathUtilities in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "AITimer.h"
 #include "NiPoint3.h"
@@ -2127,7 +2129,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyTun
 namespace ns_CombatPathT_ctor_CombatPathUtilities_2 {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -2215,7 +2216,6 @@ CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<Comba
 namespace ns_CombatPathT_ctor_CombatPathUtilities_4 {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -2285,7 +2285,6 @@ CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestFlight, Comba
 namespace ns_CombatPathT_ctor_CombatPathUtilities_6 {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -2349,7 +2348,6 @@ CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestFlight, Comba
 namespace ns_CombatPathT_ctor_CombatPathUtilities_16 {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -2431,7 +2429,6 @@ CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathin
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor_CombatPathUtilities {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -2495,7 +2492,6 @@ CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestFlight, CombatPathDe
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef_CombatPathUtilities {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -2553,7 +2549,6 @@ CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestFlight, CombatPathDe
 namespace ns_CombatPathT_ctor_CombatPathUtilities_23 {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -2633,7 +2628,6 @@ CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyF
 namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -2695,7 +2689,6 @@ CombatPathT<CombatCoveredPath, CombatPathRequestFlight, CombatPathDestinationAct
 namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -2751,7 +2744,6 @@ CombatPathT<CombatCoveredPath, CombatPathRequestFlight, CombatPathDestinationRef
 namespace ns_CombatPathT_ctor_CombatPathUtilities_25 {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -2831,7 +2823,6 @@ CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFollow, 
 namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -2891,7 +2882,6 @@ CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationActor>::Co
 namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -2936,7 +2926,6 @@ CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationLocation>:
 namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -2989,7 +2978,6 @@ CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationRef>::Comb
 namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestLanding {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -3040,7 +3028,6 @@ CombatPathT<CombatPath, CombatPathRequestLanding, CombatPathDestinationLocation>
 namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestOrbit {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 

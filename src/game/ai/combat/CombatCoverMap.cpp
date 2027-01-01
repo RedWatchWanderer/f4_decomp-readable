@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatCoverMap in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -837,20 +839,6 @@ void CombatCoverMap_dtor(CombatCoverMap* owner)
 
 // @f4 0x141005930  game/ai/combat/CombatCoverMap.cpp:109
 namespace ns_CalculateCoverDirection {
-// A 3D point.  src: modding community (NiPoint3)
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
-};
 
 // A moving body: where it started, two working vectors and the direction it travels in.
 struct CombatCoverSearchData

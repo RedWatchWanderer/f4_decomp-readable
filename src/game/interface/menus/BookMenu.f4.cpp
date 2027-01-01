@@ -1,4 +1,6 @@
 // Functions of game/interface/menus/BookMenu in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -1311,12 +1313,6 @@ void BookMenu::PrepareBookText(char* astrBookText, unsigned __int64 auiStrLength
 
 // @f4 0x141259250  game/interface/menus/BookMenu.cpp:228
 namespace ns_BookMenu_LoadBook {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(float vx, float vy, float vz) : x(vx), y(vy), z(vz) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 &operator=(const NiPoint3 &other) { x=other.x; y=other.y; z=other.z; return *this; }
-};
 struct NiPoint4 {
   float x, y, z, w;
   void Set(float newX, float newY, float newZ, float newW) {

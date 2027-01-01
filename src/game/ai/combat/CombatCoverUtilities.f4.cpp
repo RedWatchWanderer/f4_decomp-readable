@@ -122,14 +122,6 @@ public:
 class CombatObject : public NiRefObject {
 };
 
-// A point.  src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // A BSTArray on the heap allocator.
 template <class T>

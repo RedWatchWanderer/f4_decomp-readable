@@ -104,58 +104,6 @@ inline float NiAbs(float fValue)
     return (float)fabs(fValue);
 }
 
-// src: PDB 1.10.155 (members, copy constructor, assignment, compound operators, Dot, Cross)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
-
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-
-    NiPoint3& operator-=(const NiPoint3& other)
-    {
-        x -= other.x;
-        y -= other.y;
-        z -= other.z;
-        return *this;
-    }
-
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
-
-    NiPoint3 Cross(const NiPoint3& other) const
-    {
-        return NiPoint3(y * other.z - z * other.y, z * other.x - x * other.z, x * other.y - y * other.x);
-    }
-};
 
 // src: PDB 1.10.155 (members)
 class NiBox
@@ -624,58 +572,6 @@ inline float NiAbs(float fValue)
     return (float)fabs(fValue);
 }
 
-// src: PDB 1.10.155 (members, copy constructor, assignment, compound operators, Dot, Cross)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
-
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-
-    NiPoint3& operator-=(const NiPoint3& other)
-    {
-        x -= other.x;
-        y -= other.y;
-        z -= other.z;
-        return *this;
-    }
-
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
-
-    NiPoint3 Cross(const NiPoint3& other) const
-    {
-        return NiPoint3(y * other.z - z * other.y, z * other.x - x * other.z, x * other.y - y * other.x);
-    }
-};
 
 // src: PDB 1.10.155 (members)
 class NiBox

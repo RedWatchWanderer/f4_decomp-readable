@@ -2921,27 +2921,6 @@ struct bhkWorldReadLock {
     }
 };
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3 &operator=(const NiPoint3 &p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-    NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
-    NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-    NiPoint3 &operator+=(const NiPoint3 &p) {
-        x += p.x;
-        y += p.y;
-        z += p.z;
-        return *this;
-    }
-};
 struct NiPoint4 {
     __m128 v;
 };

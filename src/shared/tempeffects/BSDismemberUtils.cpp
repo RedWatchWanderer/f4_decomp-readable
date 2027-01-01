@@ -1,4 +1,5 @@
 // Functions of shared/tempeffects/BSDismemberUtils in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "BSFixedString.h"
@@ -1423,16 +1424,6 @@ namespace ns_BSDismemberUtils_lambda_aae1f05c_operator_call {
 extern const __m128 DirectX_g_XMMask3;
 extern const __m128 DirectX_g_XMMaskW;
 
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-    return *this;
-  }
-};
-
 struct PackedRotation {
   __m128 row[3];
   __m128 rotate(__m128 v) const {
@@ -1577,16 +1568,6 @@ int BSDismemberUtils_lambda_aae1f05c_operator_call(const TransformSearch &search
 namespace ns_BSDismemberUtils_lambda_db6fec29_operator_call {
 extern const __m128 DirectX_g_XMMask3;
 extern const __m128 DirectX_g_XMMaskW;
-
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-    return *this;
-  }
-};
 
 struct PackedRotation {
   __m128 row[3];

@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiPathController in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -6,6 +7,7 @@
 #include "NiObjectNET.h"
 #include "types/NiFloatData.h"
 #include "types/NiTimeController.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c40e20  gamebryo/corelibs/nianimation/NiPathController.cpp:57
 namespace ns_NiPathController_ReplacePathData {
@@ -26,16 +28,6 @@ public:
 protected:
     static void UpdateInitState(char* pBuffer, unsigned int* pFence);
 };
-
-class NiPoint3
-{
-public:
-    float x, y, z;
-
-    bool operator==(const NiPoint3& pt) const { return x == pt.x && y == pt.y && z == pt.z; }
-    bool operator!=(const NiPoint3& pt) const { return !(*this == pt); }
-};
-
 
 class NiObject : public NiRefObject
 {

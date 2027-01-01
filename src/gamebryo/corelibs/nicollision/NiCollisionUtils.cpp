@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nicollision/NiCollisionUtils in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiTransform.h"
@@ -693,23 +694,6 @@ int NiCollisionUtils_TriToBndVolFindIntersect(float fTime, NiAVObject *pkTBG, Ni
 
 // @f4 0x141be1f50  gamebryo/corelibs/nicollision/NiCollisionUtils.cpp:392
 namespace ns_NiCollisionUtils_FindBoundIntersect {
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3 operator-(const NiPoint3& other) const
-    {
-        NiPoint3 difference = { x - other.x, y - other.y, z - other.z };
-        return difference;
-    }
-
-    float Dot(const NiPoint3& other) const
-    {
-        return x * other.x + y * other.y + z * other.z;
-    }
-
-    float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 struct NiBound {
     NiPoint3 m_kCenter;

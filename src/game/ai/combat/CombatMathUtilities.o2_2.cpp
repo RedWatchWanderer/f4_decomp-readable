@@ -2269,46 +2269,6 @@ extern "C"
     extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone;
 }
 
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-
-    NiPoint3(float afX, float afY, float afZ)
-        : x(afX)
-        , y(afY)
-        , z(afZ)
-    {
-    }
-
-    NiPoint3& operator=(const NiPoint3& arRhs)
-    {
-        x = arRhs.x;
-        y = arRhs.y;
-        z = arRhs.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& arRhs) const
-    {
-        return NiPoint3(x + arRhs.x, y + arRhs.y, z + arRhs.z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& arRhs) const
-    {
-        return NiPoint3(x - arRhs.x, y - arRhs.y, z - arRhs.z);
-    }
-
-    float SqrLength() const
-    {
-        return x * x + y * y + z * z;
-    }
-
-    float x;
-    float y;
-    float z;
-};
-
 namespace CombatMathUtilities
 {
     struct ShapeFlags
@@ -2670,27 +2630,6 @@ uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_AddUninitialized(SmallA
 
 // @f4 0x140989c70  game/ai/combat/CombatMathUtilities.cpp:2091
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_AABB_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -2702,7 +2641,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -2748,27 +2687,6 @@ float CalculateDistanceDispatcher2<SweptShape<SweptShape<AABB> >, Sphere>::Calcu
 
 // @f4 0x140989e90  game/ai/combat/CombatMathUtilities.cpp:2091
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Box_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -2780,7 +2698,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -2827,27 +2745,6 @@ float CalculateDistanceDispatcher2<SweptShape<SweptShape<Box> >, Sphere>::Calcul
 
 // @f4 0x14098a0b0  game/ai/combat/CombatMathUtilities.cpp:2091
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Capsule_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -2859,7 +2756,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -2902,27 +2799,6 @@ float CalculateDistanceDispatcher2<SweptShape<SweptShape<Capsule> >, Sphere>::Ca
 
 // @f4 0x14098a2d0  game/ai/combat/CombatMathUtilities.cpp:2091
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Cone_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -2934,7 +2810,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -2977,27 +2853,6 @@ float CalculateDistanceDispatcher2<SweptShape<SweptShape<Cone> >, Sphere>::Calcu
 
 // @f4 0x14098a4f0  game/ai/combat/CombatMathUtilities.cpp:2091
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_HalfSpace_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -3009,7 +2864,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -3057,27 +2912,6 @@ float CalculateDistanceDispatcher2<SweptShape<SweptShape<HalfSpace> >, Sphere>::
 
 // @f4 0x14098a710  game/ai/combat/CombatMathUtilities.cpp:2091
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Point_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -3089,7 +2923,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -3132,27 +2966,6 @@ float CalculateDistanceDispatcher2<SweptShape<SweptShape<Point> >, Sphere>::Calc
 
 // @f4 0x14098a930  game/ai/combat/CombatMathUtilities.cpp:2091
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Sphere {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -3164,7 +2977,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -3207,27 +3020,6 @@ float CalculateDistanceDispatcher2<SweptShape<SweptShape<Sphere> >, Sphere>::Cal
 
 // @f4 0x14098ab50  game/ai/combat/CombatMathUtilities.cpp:2091
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_AABB_Sphere_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -3239,7 +3031,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -3285,27 +3077,6 @@ float CalculateDistanceDispatcher2<SweptShape<AABB>, Sphere>::CalculateDistance(
 
 // @f4 0x14098ad70  game/ai/combat/CombatMathUtilities.cpp:2091
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Box_Sphere_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -3317,7 +3088,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -3364,27 +3135,6 @@ float CalculateDistanceDispatcher2<SweptShape<Box>, Sphere>::CalculateDistance(
 
 // @f4 0x14098b1d0  game/ai/combat/CombatMathUtilities.cpp:2091
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Cone_Sphere_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -3396,7 +3146,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -3439,27 +3189,6 @@ float CalculateDistanceDispatcher2<SweptShape<Cone>, Sphere>::CalculateDistance(
 
 // @f4 0x14098b3f0  game/ai/combat/CombatMathUtilities.cpp:2091
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_HalfSpace_Sphere_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -3471,7 +3200,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -3519,27 +3248,6 @@ float CalculateDistanceDispatcher2<SweptShape<HalfSpace>, Sphere>::CalculateDist
 
 // @f4 0x14098c4e0  game/ai/combat/CombatMathUtilities.cpp:2090
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_AABB {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -3551,7 +3259,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -3597,27 +3305,6 @@ float CalculateDistanceDispatcher2<Sphere, SweptShape<SweptShape<AABB> > >::Calc
 
 // @f4 0x14098c5c0  game/ai/combat/CombatMathUtilities.cpp:2090
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Box {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -3629,7 +3316,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -3676,27 +3363,6 @@ float CalculateDistanceDispatcher2<Sphere, SweptShape<SweptShape<Box> > >::Calcu
 
 // @f4 0x14098c6a0  game/ai/combat/CombatMathUtilities.cpp:2090
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Capsule {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -3708,7 +3374,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -3751,27 +3417,6 @@ float CalculateDistanceDispatcher2<Sphere, SweptShape<SweptShape<Capsule> > >::C
 
 // @f4 0x14098c780  game/ai/combat/CombatMathUtilities.cpp:2090
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Cone {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -3783,7 +3428,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -3826,27 +3471,6 @@ float CalculateDistanceDispatcher2<Sphere, SweptShape<SweptShape<Cone> > >::Calc
 
 // @f4 0x14098c860  game/ai/combat/CombatMathUtilities.cpp:2090
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -3858,7 +3482,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -3906,27 +3530,6 @@ float CalculateDistanceDispatcher2<Sphere, SweptShape<SweptShape<HalfSpace> > >:
 
 // @f4 0x14098c940  game/ai/combat/CombatMathUtilities.cpp:2090
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Point {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -3938,7 +3541,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -3981,27 +3584,6 @@ float CalculateDistanceDispatcher2<Sphere, SweptShape<SweptShape<Point> > >::Cal
 
 // @f4 0x14098ca20  game/ai/combat/CombatMathUtilities.cpp:2090
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -4013,7 +3595,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -4056,27 +3638,6 @@ float CalculateDistanceDispatcher2<Sphere, SweptShape<SweptShape<Sphere> > >::Ca
 
 // @f4 0x14098cb00  game/ai/combat/CombatMathUtilities.cpp:2090
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_AABB_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -4088,7 +3649,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -4134,27 +3695,6 @@ float CalculateDistanceDispatcher2<Sphere, SweptShape<AABB> >::CalculateDistance
 
 // @f4 0x14098cbe0  game/ai/combat/CombatMathUtilities.cpp:2090
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Box_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -4166,7 +3706,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -4213,27 +3753,6 @@ float CalculateDistanceDispatcher2<Sphere, SweptShape<Box> >::CalculateDistance(
 
 // @f4 0x14098cdc0  game/ai/combat/CombatMathUtilities.cpp:2090
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Cone_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -4245,7 +3764,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -4288,27 +3807,6 @@ float CalculateDistanceDispatcher2<Sphere, SweptShape<Cone> >::CalculateDistance
 
 // @f4 0x14098cea0  game/ai/combat/CombatMathUtilities.cpp:2090
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_HalfSpace_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -4320,7 +3818,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Sphere {
 public:
@@ -5089,26 +4587,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 
 // @f4 0x14098f340  game/ai/combat/CombatMathUtilities.cpp:2085
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &v) const {
-    return NiPoint3(x + v.x, y + v.y, z + v.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &v) const {
-    return NiPoint3(x - v.x, y - v.y, z - v.z);
-  }
-  float LengthSquared() const { return x * x + y * y + z * z; }
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 namespace CombatMathUtilities {
 struct ShapeData {
@@ -5120,7 +4598,7 @@ struct Segment {
   NiPoint3 start, direction;
   float lengthSquared;
   Segment(const NiPoint3 &from, const NiPoint3 &to)
-      : start(from), direction(to - from), lengthSquared(direction.LengthSquared()) {}
+      : start(from), direction(to - from), lengthSquared(direction.SqrLength()) {}
 };
 class Capsule {
 public:

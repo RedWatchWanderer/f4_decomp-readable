@@ -1,4 +1,7 @@
 // Functions of game/interface/Interface3DRenderer in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiBound.h"
@@ -2836,11 +2839,6 @@ extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apui
 extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize, unsigned auiAlignment, bool abAlignmentRequired);
 extern const float DEG_TO_RAD_Interface3DRenderer;  // degrees to radians
 
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-};
 template <class T> struct NiRect {
   T left, right, top, bottom;
   NiRect() {}

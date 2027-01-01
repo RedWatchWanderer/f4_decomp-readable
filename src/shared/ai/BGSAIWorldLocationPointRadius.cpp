@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSAIWorldLocationPointRadius in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -21,14 +22,6 @@
 namespace ns_BGSAIWorldLocationPointRadius_ctor {
 // src: PC_PDB_2019 0x140007d40 (class layout from the same build)
 class TESWorldSpace;
-
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-
-    float x, y, z;
-};
 
 extern NiPoint3 NiPoint3_INFINITY_POINT3;
 

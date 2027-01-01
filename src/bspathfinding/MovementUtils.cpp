@@ -827,32 +827,6 @@ namespace MovementUtils
 
 // @f4 0x1424eb490  bspathfinding/MovementUtils.cpp:764
 namespace ns_MovementUtils_DampenMovementVector {
-struct NiPoint3 {
-  float x, y, z;
-
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 v = {x * scale, y * scale, z * scale};
-    return v;
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    NiPoint3 v = {x - p.x, y - p.y, z - p.z};
-    return v;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  float dot(const NiPoint3 &p) const { return x * p.x + y * p.y + z * p.z; }
-  float length() const { return sqrtf(dot(*this)); }
-};
 
 struct NiPoint3A {
   union {
@@ -891,10 +865,10 @@ void MovementUtils_DampenMovementVector(const MovementVector &arCurrentVel, cons
   NiPoint3 to = arTargetVel.velocity();
   NiPoint3 change = to - from;
   bool speedingUp =
-      (arCurrentVel.fSpeed == 0 || (arTargetVel.fSpeed > 0 && from.dot(to) > 0)) &&
+      (arCurrentVel.fSpeed == 0 || (arTargetVel.fSpeed > 0 && from.Dot(to) > 0)) &&
       arTargetVel.fSpeed > arCurrentVel.fSpeed;
   float limit = (speedingUp ? afAcceleration : afDeceleration) * afTimeDelta;
-  float length = change.length();
+  float length = change.Length();
   if (length > limit) {
     change *= 1.0f / length;
     change *= limit;
@@ -904,7 +878,7 @@ void MovementUtils_DampenMovementVector(const MovementVector &arCurrentVel, cons
         -atan2f(change.z, sqrtf(change.x * change.x + change.y * change.y));
     arOutVel.EulerAngles.y = 0;
     arOutVel.EulerAngles.z = atan2f(change.x, change.y);
-    arOutVel.fSpeed = change.length();
+    arOutVel.fSpeed = change.Length();
   } else {
     arOutVel.EulerAngles.packed = arTargetVel.EulerAngles.packed;
     arOutVel.fSpeed = arTargetVel.fSpeed;

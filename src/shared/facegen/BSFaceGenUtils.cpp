@@ -1,4 +1,7 @@
 // Functions of shared/facegen/BSFaceGenUtils in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -71,6 +74,7 @@
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "layout/TESNPC.h"
 #include "TESObjectREFR.h"
+#include "NiPoint3.h"
 
 // @f4 0x1406877b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenUtils_lambda_3917b636_operator_call {
@@ -2195,30 +2199,6 @@ public:
     float r;
     float g;
     float b;
-};
-
-struct NiPoint3 {
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-
-    NiPoint3& operator=(const NiPoint3& point) {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-
-    NiPoint3 operator*(float factor) const {
-        return NiPoint3(x * factor, y * factor, z * factor);
-    }
-    friend NiPoint3 operator+(const NiPoint3& first, const NiPoint3& second) {
-        return NiPoint3(first.x + second.x, first.y + second.y, first.z + second.z);
-    }
-
-    float x;
-    float y;
-    float z;
 };
 
 extern const NiPoint3 NiPoint3_ZERO;

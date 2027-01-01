@@ -1,4 +1,6 @@
 // Functions of bspathfinding/BSPathSmootherPOV in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
@@ -477,13 +479,6 @@ public:
 
 protected:
 	static void UpdateInitState(char* a_instance, uint32_t* a_state) throw();
-};
-
-class NiPoint3
-{
-public:
-	NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-	float x, y, z;
 };
 
 extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO

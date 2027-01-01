@@ -1,4 +1,5 @@
 // Functions of bsshader/shaders/BSLightingShaderMaterial in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -2031,22 +2032,6 @@ public:
     T* m_pObject;
 };
 
-// The point's own copy members, member-wise (src: PDB 1.10.155).
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& point)
-    {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: RTTI (BSLightingShaderMaterialBase); spTextureSet as F4SE 0.6.23 NiMaterials.h names it
 class BSLightingShaderMaterialBase

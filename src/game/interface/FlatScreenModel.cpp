@@ -1,4 +1,5 @@
 // Functions of game/interface/FlatScreenModel in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -12,6 +13,7 @@
 #include "types/NiCamera.h"
 #include "enums/Interface3D.h"
 #include "enums/BSEventNotifyControl.h"
+#include "NiPoint3.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct UIAdvanceMenusFunctionCompleteEvent;
@@ -119,15 +121,6 @@ int FlatScreenModel::ProcessEvent(const void* event, void* source)
 namespace ns_FlatScreenModel_InitModel {
 class NiNode;
 
-// src: modding community (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: RTTI (NiAVObject); layout src: modding community. Only the members used here are named.
 class NiAVObject

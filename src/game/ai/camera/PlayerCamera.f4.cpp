@@ -365,11 +365,6 @@ struct BSTSmartPointer_TESCameraState {
   }
 };
 
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-};
-
 class FirstPersonState : public TESCameraState {
 public:
   virtual ~FirstPersonState();

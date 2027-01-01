@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorFlankingMovement in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <float.h>
@@ -3166,10 +3167,6 @@ struct CombatPathingSearchPolicyStandard {
 struct DestNone {
 };
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-};
 struct CombatPathingGoalPolicyFlankDistant {
     uint64_t pSearch;
     NiPoint3 StartLocation;

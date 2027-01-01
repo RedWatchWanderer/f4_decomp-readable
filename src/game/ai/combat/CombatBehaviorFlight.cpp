@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorFlight in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
@@ -2760,15 +2762,6 @@ namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFlyingAttack {
 // the new record and constructs it in place (no pointers, the point from the global NiPoint3_ZERO, both limits at
 // the lowest float). Real names unknown.
 
-// src: modding community (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -9081,14 +9074,6 @@ struct CombatTime {
     float time;
 };
 
-// A point in 3D space.  src: modding community (Buffout 4 PDB)
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // The zero point.  src: reasoned (.data, copied into new behaviors)
 extern NiPoint3 NiPoint3_ZERO;

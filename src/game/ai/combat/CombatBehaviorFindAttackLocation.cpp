@@ -1489,15 +1489,6 @@ float* CombatBehaviorFunc_operator_cast_AITimeStamp_AITimeStamp(CombatBehaviorFu
 
 // @f4 0x14110a530  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSTTuple_BGSWorldLocation_float {
-// A point in space.  src: Gamebryo naming
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) throw() : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // Where something is and what it relates to.
 struct BGSWorldLocation {
@@ -2039,11 +2030,6 @@ void BSTArray_ConditionalRemove_lambda_dabc7b9d(HandleList &list, const Proximit
 
 // @f4 0x14110ad40  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_BSTTuple_BGSWorldLocation_float_BSScrapArrayAllocator {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-};
 
 class BGSWorldLocation {
 public:
@@ -5136,9 +5122,6 @@ namespace ns_CombatPathT_ctor_CombatBehaviorFindAttackLocation_2 {
 // vftable of CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>.  src: RTTI
 extern const void* const CombatPathT_vftable_17[];
 
-struct NiPoint3 {
-    float x, y, z;
-};
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 extern float CombatPath_DEFAULT_RADIUS;           // default search radius
 
@@ -5379,9 +5362,6 @@ namespace ns_CombatPathT_ctor_CombatBehaviorFindAttackLocation_4 {
 // CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>.  src: RTTI
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation[];
 
-struct NiPoint3 {
-    float x, y, z;
-};
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 extern float CombatPath_DEFAULT_RADIUS;           // default search radius
 

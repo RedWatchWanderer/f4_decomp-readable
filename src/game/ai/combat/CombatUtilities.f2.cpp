@@ -1907,15 +1907,6 @@ float CombatUtilities::CalculateAnticipatedDistanceSquared(TESObjectREFR* apRef1
 
 // @f4 0x1410b6b90  game/ai/combat/CombatUtilities.cpp:2667
 namespace ns_CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3 {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  float squaredLength() const { return x * x + y * y + z * z; }
-};
 struct PathActor;
 struct PathSetting {
   const void *vtable;
@@ -1954,7 +1945,7 @@ float CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(PathActor *apAttack
   else
     delta.z = 0.0f;
   delta.z = delta.z * fCombatPathingHeightOffsetMult.value;
-  return delta.squaredLength();
+  return delta.SqrLength();
 }
 }   // namespace ns_CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3
 

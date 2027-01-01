@@ -2886,17 +2886,9 @@ Reference* TESWorldSpace_FindClosestLandingZone(ReferenceSearch* search, const P
 
 // @f4 0x1404958a0  shared/tesforms/world/TESWorldSpace.cpp:3477
 namespace ns_TESWorldSpace_FindClosestLandingZones {
-struct NiPoint3;
 struct Localm38;
 struct Arg2;
 struct Arg3;
-
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-};
 
 struct Localm38
 {

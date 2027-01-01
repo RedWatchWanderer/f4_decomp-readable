@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatAnimation in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -1123,14 +1124,6 @@ bool CombatAnimation::Execute(Actor* apActor, TESObjectREFR* apTarget, ANIM aeAn
 
 // @f4 0x140ffa940  game/ai/combat/CombatAnimation.cpp:480
 namespace ns_CombatMovementAnimation_FindAnimation {
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-};
 
 class NiPoint3A {
 public:

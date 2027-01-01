@@ -1,4 +1,6 @@
 // Functions of bsmain/BSMultiBoundRoom in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
@@ -734,12 +736,6 @@ uint32_t TestRoomSlot42(BSMultiBoundRoom* room, void* aTargetBound)
 namespace ns_BSMultiBoundRoom_UpdateWorldBound {
 // src: PC_PDB_2019 0x141cab070
 
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    float x, y, z;
-};
 extern "C" const NiPoint3 NiPoint3_ZERO;
 class NiBound
 {

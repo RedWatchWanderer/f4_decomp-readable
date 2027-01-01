@@ -8431,13 +8431,6 @@ namespace ns_ExtraWaterCurrentZoneData_ctor {
 struct WaterCurrentZone;
 struct WaterCurrentEntry;
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct ExtraData
 {
     const void* vtable;

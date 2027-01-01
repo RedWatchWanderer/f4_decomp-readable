@@ -1,4 +1,5 @@
 // Functions of bshavok/bhkCharacterController in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -827,17 +828,6 @@ struct hkVector4f {
   hkVector4f(const hkVector4f &o) : v(o.v) {}
   hkVector4f &operator=(const hkVector4f &o) {
     v = o.v;
-    return *this;
-  }
-};
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
     return *this;
   }
 };
@@ -1679,22 +1669,6 @@ namespace ns_bhkCharacterController_SetWorld {
 class bhkWorld;
 class bhkCharacterController;
 
-// src: PC_PDB_2019 (NiPoint3, with its member-wise assignment)
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& aPt)
-    {
-        x = aPt.x;
-        y = aPt.y;
-        z = aPt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 
@@ -2631,7 +2605,6 @@ struct BSSpinLock { unsigned char storage[88]; };
 struct BSBound { unsigned char storage[48]; };
 struct hknpCharacterSurfaceInfo { unsigned char storage[48]; };
 struct hkStepInfo { float m_startTime, m_endTime, m_deltaTime, m_invDeltaTime; };
-struct NiPoint3 { float x, y, z; };
 
 class bhkICharOrientationController;
 class bhkCharacterController {

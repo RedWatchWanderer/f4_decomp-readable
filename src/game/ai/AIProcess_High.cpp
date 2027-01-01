@@ -10118,16 +10118,6 @@ struct MiddleLowProcessData;
 struct MiddleHighProcessData;
 struct HighProcessData;
 struct BGSSaveFormBuffer;
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-    NiPoint3& operator=(const NiPoint3& point) {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-};
 struct __declspec(align(16)) NiPoint3A { float x, y, z, w; };
 struct ActorMovementData {
     NiPoint3A movementRotation, rotationSpeed;

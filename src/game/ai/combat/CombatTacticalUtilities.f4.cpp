@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatTacticalUtilities in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
@@ -404,18 +406,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
   }
   return spSmartPointerOut.m_pObject != 0;
 }
-
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &aPoint) : x(aPoint.x), y(aPoint.y), z(aPoint.z) {}
-  NiPoint3 &operator=(const NiPoint3 &aPoint) {
-    x = aPoint.x;
-    y = aPoint.y;
-    z = aPoint.z;
-    return *this;
-  }
-};
 
 class AITimer {
 public:

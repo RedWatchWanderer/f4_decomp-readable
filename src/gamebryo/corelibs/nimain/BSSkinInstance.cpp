@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/BSSkinInstance in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include <stdint.h>
@@ -3079,11 +3081,6 @@ void BSTArray_Clear_BSSkin(BSTArray* array, bool abFreeMemory) {
 
 // @f4 0x141bb4f00  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSSkin {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -3213,15 +3210,6 @@ uint64_t BSTArray_InitialReserve_BSSkin(uint64_t self, uint64_t aiReserveSize)
 
 // @f4 0x141bb4ff0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_InitialSetup_BSSkin {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 

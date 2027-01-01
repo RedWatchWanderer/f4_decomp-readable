@@ -1,4 +1,6 @@
 // Functions of bspathfinding/MovementControllerAI in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
@@ -2122,13 +2124,6 @@ void* BSTTuple_BSFixedString_IMovementInterface_ctor(BSTTuple_BSFixedString_IMov
 // @f4 0x1424f0b20  bspathfinding/movementhandlerupdatedata.h:79
 namespace ns_MovementHandlerUpdateDataSmallDelta_ctor {
 // src: PC_PDB_2019 0x1424f0b20
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-    float x, y, z;
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {

@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorSearch in the original source (src: PDB 1.10.155).
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -2453,28 +2454,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSe
 
 // @f4 0x1411a9a70  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyTunnel {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-    __forceinline NiPoint3 operator-(const NiPoint3& o) const {
-        NiPoint3 r = { x - o.x, y - o.y, z - o.z };
-        return r;
-    }
-    __forceinline float Length() const {
-        return sqrtf(y * y + x * x + z * z);
-    }
-    __forceinline float LengthSq() const {
-        return y * y + x * x + z * z;
-    }
-    __forceinline bool operator==(const NiPoint3& o) const {
-        return x == o.x && y == o.y && z == o.z;
-    }
-    __forceinline bool operator!=(const NiPoint3& o) const {
-        return !(*this == o);
-    }
-};
 
 class BSNavmesh {
 public:
@@ -2605,28 +2584,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyTun
 
 // @f4 0x1411a9c10  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyStandard {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-    __forceinline NiPoint3 operator-(const NiPoint3& o) const {
-        NiPoint3 r = { x - o.x, y - o.y, z - o.z };
-        return r;
-    }
-    __forceinline float Length() const {
-        return sqrtf(y * y + x * x + z * z);
-    }
-    __forceinline float LengthSq() const {
-        return y * y + x * x + z * z;
-    }
-    __forceinline bool operator==(const NiPoint3& o) const {
-        return x == o.x && y == o.y && z == o.z;
-    }
-    __forceinline bool operator!=(const NiPoint3& o) const {
-        return !(*this == o);
-    }
-};
 
 class BSNavmesh {
 public:
@@ -2751,19 +2708,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearch, CombatPathingSearchPolicySta
 
 // @f4 0x1411a9d90  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3 operator-(const NiPoint3& other) const {
-        NiPoint3 result = {x - other.x, y - other.y, z - other.z};
-        return result;
-    }
-    float Length() const {
-        return sqrtf(x * x + y * y + z * z);
-    }
-};
 
 struct BSNavmesh {
     virtual void Unknown0();
@@ -2859,28 +2803,6 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* CombatNavmeshSearchT_
 
 // @f4 0x1411a9ef0  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStandard {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-    __forceinline NiPoint3 operator-(const NiPoint3& o) const {
-        NiPoint3 r = { x - o.x, y - o.y, z - o.z };
-        return r;
-    }
-    __forceinline float Length() const {
-        return sqrtf(y * y + x * x + z * z);
-    }
-    __forceinline float LengthSq() const {
-        return y * y + x * x + z * z;
-    }
-    __forceinline bool operator==(const NiPoint3& o) const {
-        return x == o.x && y == o.y && z == o.z;
-    }
-    __forceinline bool operator!=(const NiPoint3& o) const {
-        return !(*this == o);
-    }
-};
 
 class BSNavmesh {
 public:
@@ -2999,7 +2921,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearchWander, CombatPathingSearchPol
 
 // @f4 0x1411aa040  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel {
-struct NiPoint3 { float x, y, z; };
 struct NavVt { void* f0; uint32_t (*GetType)(void*); };
 struct BSNavmesh { NavVt* vtbl; };
 struct BSFastNavmeshTriLocation { BSNavmesh* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
@@ -3154,7 +3075,6 @@ void* CombatNavmeshSearchT::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalP
 
 // @f4 0x1411aa380  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyTunnel {
-struct NiPoint3 { float x, y, z; };
 struct NavVt { void* f0; uint32_t (*GetType)(void*); };
 struct NavObj { NavVt* vtbl; };
 struct BSFastNavmeshTriLocation { NavObj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
@@ -3226,7 +3146,6 @@ void* CombatNavmeshSearchT::AddStartNode(const BSFastNavmeshTriLocation* arStart
 
 // @f4 0x1411aa500  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyStandard {
-struct NiPoint3 { float x, y, z; };
 struct NavVt { void* f0; uint32_t (*GetType)(void*); };
 struct NavObj { NavVt* vtbl; };
 struct BSFastNavmeshTriLocation { NavObj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
@@ -3298,7 +3217,6 @@ void* CombatNavmeshSearchT::AddStartNode(const BSFastNavmeshTriLocation* arStart
 
 // @f4 0x1411aa680  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel {
-struct NiPoint3 { float x, y, z; };
 struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
@@ -3357,7 +3275,6 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
 
 // @f4 0x1411aa7d0  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStandard {
-struct NiPoint3 { float x, y, z; };
 struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };

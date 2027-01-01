@@ -1,17 +1,15 @@
 // Functions of gamebryo/corelibs/nimain/NiGeometryData in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include "shared/NiColorA.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiAdditionalGeometryData.h"
+#include "NiPoint3.h"
 
 // @f4 0x141bafc20  gamebryo/corelibs/nimain/NiGeometryData.cpp:60
 namespace ns_NiGeometryData_ctor_ushort {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 class NiRTTI;
 class NiStream;
@@ -177,7 +175,6 @@ protected:
 public:
     virtual ~NiObject();
 };
-struct NiPoint3 { float x,y,z; NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {} };
 extern const NiPoint3 NiPoint3_ZERO;
 struct NiBound
 {

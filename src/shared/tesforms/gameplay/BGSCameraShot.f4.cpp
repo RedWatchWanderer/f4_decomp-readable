@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSCameraShot in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
@@ -211,15 +212,6 @@ void BGSCameraShot::InitCamera(TESObjectREFR *apAttackerRef,
 
 // @f4 0x1404a3530  shared/tesforms/gameplay/BGSCameraShot.cpp:484
 namespace ns_BGSCameraShot_SetCameraLocation {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 struct NiBound {
   NiPoint3 m_kCenter;
   union {

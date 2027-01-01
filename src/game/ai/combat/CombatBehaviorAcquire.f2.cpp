@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorAcquire in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -18,6 +20,7 @@
 #include "types/BGSLoadedReferenceCollection.h"
 #include "TESForm.h"
 #include "enums/ACQUIRE_RESULT.h"
+#include "NiPoint3.h"
 
 // @f4 0x1410cc7f0  game/ai/combat/CombatBehaviorAcquire.cpp:187
 namespace ns_CombatBehaviorContextAcquireObject_Enter {
@@ -916,19 +919,6 @@ class HandleManager;
 class TESObjectREFR;
 class TESBoundObject;
 
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 extern NiPoint3 NiPoint3_ZERO;
 __declspec(align(16)) class NiPoint3A : public NiPoint3 {
 public:

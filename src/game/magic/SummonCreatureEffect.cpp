@@ -1,4 +1,6 @@
 // Functions of game/magic/SummonCreatureEffect in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -1306,15 +1308,6 @@ struct NiAVObjectPointer
     NiAVObject* m_pObject;
 };
 
-// src: PC_PDB_2019
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-    NiPoint3& operator=(const NiPoint3& arPoint) { x = arPoint.x; y = arPoint.y; z = arPoint.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019
 class BGSSaveLoadGame

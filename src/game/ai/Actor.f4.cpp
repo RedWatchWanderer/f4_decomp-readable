@@ -35186,13 +35186,6 @@ struct ActorValueStorage
     uint64_t AVLock;
 };
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
 class ExtraDataList;
 class TESObjectREFR
 {

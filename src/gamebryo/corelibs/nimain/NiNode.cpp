@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/NiNode in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include <string.h>
@@ -1384,15 +1385,6 @@ public:
     NiExtraDataContainer* pExtra;
 };
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-};
 struct NiTransform
 {
     NiMatrix3 m_Rotate;

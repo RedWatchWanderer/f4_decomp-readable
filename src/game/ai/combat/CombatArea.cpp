@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/CombatArea in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "AITimer.h"
 #include "NiPoint2.h"
@@ -426,21 +429,6 @@ bool CombatAreaShape::CheckLocation(const BSPathingLocation& arPathingLocation, 
 
 // @f4 0x140ffb6b0  game/ai/combat/CombatArea.cpp:180
 namespace ns_CombatAreaShape_CheckStraightLine {
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3& operator=(const NiPoint3& arRhs) { x = arRhs.x; y = arRhs.y; z = arRhs.z; return *this; }
-    NiPoint3 operator+(const NiPoint3& arRhs) const { return NiPoint3(x + arRhs.x, y + arRhs.y, z + arRhs.z); }
-    NiPoint3 operator-(const NiPoint3& arRhs) const { return NiPoint3(x - arRhs.x, y - arRhs.y, z - arRhs.z); }
-    NiPoint3 operator*(float fScale) const { return NiPoint3(x * fScale, y * fScale, z * fScale); }
-    float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 
 class CombatController;

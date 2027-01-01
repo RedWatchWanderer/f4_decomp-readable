@@ -1,4 +1,7 @@
 // Functions of bspathfinding/BSNavmeshBounds in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "MemoryManager.h"
@@ -446,15 +449,6 @@ void BSCompressedNavmeshBounds_dtor(BSCompressedNavmeshBounds* self)
 
 // @f4 0x142511180  bspathfinding/BSNavmeshBounds.cpp:1124
 namespace ns_BSCompressedNavmeshBounds_ToBSNavmeshBounds {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-    return *this;
-  }
-};
 struct NavMeshBoundsVertex {
   unsigned char x, y, z;
 };
@@ -813,16 +807,6 @@ inline MemoryManager& GetMemoryManager()
 
 inline ScrapHeap* GetScrapHeap() { return GetMemoryManager().GetThreadScrapHeap(); }
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-};
-
 struct EditorNavMeshBoundsVertex {
     NiPoint3 position;
     char connectivity[36];
@@ -939,20 +923,6 @@ inline void MemoryManager::ScrapFree(void* apMemory)
     MemoryManager_Instance_cbuffer.GetThreadScrapHeap()->Deallocate(apMemory);
 }
 
-// A point.  src: PC_PDB_2019 NiPoint3
-struct NiPoint3 {
-    NiPoint3& operator=(const NiPoint3& aPt)
-    {
-        x = aPt.x;
-        y = aPt.y;
-        z = aPt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 struct EditorNavMeshBoundsTriangle;
 struct EditorNavMeshBoundsVertex;
@@ -1624,17 +1594,6 @@ public:
 
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
-};
-
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator-(const NiPoint3& kPt) const { return NiPoint3(x - kPt.x, y - kPt.y, z - kPt.z); }
-
-    float x;
-    float y;
-    float z;
 };
 
 struct EditorNavMeshBoundsTriangle;

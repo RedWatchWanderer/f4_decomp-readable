@@ -3731,19 +3731,6 @@ private:
     T* m_pObject;
 };
 
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-    float x, y, z;
-};
-
 class __declspec(align(16)) NiPoint4
 {
 public:

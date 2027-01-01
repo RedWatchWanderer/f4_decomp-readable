@@ -1,4 +1,5 @@
 // Functions of bsanimation/AnimationStanceData in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -303,14 +304,6 @@ namespace ns_BSTArray_Add_AnimationStanceNodeLocationData_AnimationBoneTransform
 // src: PC_PDB_2019 0x1416ae5c0
 
 
-// Translation with the engine's user-written member-wise copy constructor (12 bytes).
-// Stand-in for NiPoint3, whose kit header does not declare its copy constructor yet.  src: PC_PDB_2019 (NiPoint3)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-    float x, y, z;
-};
 
 // One bone's rotation and position (28 bytes).  src: PC_PDB_2019 (AnimationBoneTransform)
 struct AnimationBoneTransform {
@@ -437,15 +430,6 @@ public:
     }
 };
 
-
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& aOther)
-        : x(aOther.x), y(aOther.y), z(aOther.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 struct AnimationBoneTransform {
     NiQuaternion Rotation;

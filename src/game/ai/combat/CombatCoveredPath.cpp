@@ -3223,15 +3223,6 @@ struct Unknown_Functor {
     BSTSmallArrayHeapAllocatorCore* allocator;
 };
 
-// A point in 3D.  src: PC_PDB_2019 NiPoint3
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 namespace CombatMathUtilities {
 
@@ -3369,15 +3360,6 @@ struct Unknown_Functor {
     BSTSmallArrayHeapAllocatorCore* allocator;
 };
 
-// A point in 3D.  src: PC_PDB_2019 NiPoint3
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 namespace CombatMathUtilities {
 
@@ -4061,21 +4043,6 @@ void BSTArray_ConditionalRemove_lambda_f74b16a9(HandleList &list, const Proximit
 
 // @f4 0x1408b0ab0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_CombatNavmeshSearchNode_BSScrapArrayAllocator {
-// NiPoint3  // src: PDB 1.10.155
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-    }
-};
 
 // BSFastNavmeshTriHandle  // src: PDB 1.10.155
 struct BSFastNavmeshTriHandle

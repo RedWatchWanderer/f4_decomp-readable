@@ -4323,15 +4323,6 @@ void CombatPathDestinationLocations::LoadGame(BGSLoadGameBuffer* apLoadGameBuffe
 
 // @f4 0x1411dd830  game/ai/combat/CombatPath.cpp:1447
 namespace ns_CombatPathDestinationRef_ctor {
-class NiPoint3
-{
-public:
-    NiPoint3() throw() {}
-    NiPoint3(const NiPoint3& pt) throw() : x(pt.x), y(pt.y), z(pt.z) {}
-    float x;
-    float y;
-    float z;
-};
 
 class TESWorldSpace;
 

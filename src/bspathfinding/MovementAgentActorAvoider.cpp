@@ -1,4 +1,7 @@
 // Functions of bspathfinding/MovementAgentActorAvoider in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
@@ -1659,12 +1662,6 @@ void AvoidActorInfoArray::Clear(bool abFreeMemory)
 namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_ConstructDefaultItems {
 // BSTArray<AvoidActorInfo,BSScrapArrayAllocator>::ConstructDefaultItems
 // src: PC_PDB_2019 0x1425467c0
-class NiPoint3
-{
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 
 struct AvoidActorInfo
@@ -1702,11 +1699,6 @@ void BSTArray_AvoidActorInfo_BSScrapArrayAllocator::BSTArray_AvoidActorInfo_BSSc
 
 // @f4 0x142546860  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_ConstructDefaultItems {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 extern NiPoint3 NiPoint3_ZERO;
 struct MovementAvoidancePriority {
     int priority;

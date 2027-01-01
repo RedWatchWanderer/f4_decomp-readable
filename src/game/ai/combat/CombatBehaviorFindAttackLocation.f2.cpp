@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorFindAttackLocation in the original source (src: PDB 1.10.155).
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -868,28 +869,6 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
 
 // @f4 0x141110580  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-    __forceinline NiPoint3 operator-(const NiPoint3& o) const {
-        NiPoint3 r = { x - o.x, y - o.y, z - o.z };
-        return r;
-    }
-    __forceinline float Length() const {
-        return sqrtf(x * x + y * y + z * z);
-    }
-    __forceinline float LengthSq() const {
-        return y * y + x * x + z * z;
-    }
-    __forceinline bool operator==(const NiPoint3& o) const {
-        return x == o.x && y == o.y && z == o.z;
-    }
-    __forceinline bool operator!=(const NiPoint3& o) const {
-        return !(*this == o);
-    }
-};
 
 class BSNavmesh {
 public:
@@ -1032,28 +1011,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSea
 
 // @f4 0x141110720  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyStandard {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-    __forceinline NiPoint3 operator-(const NiPoint3& o) const {
-        NiPoint3 r = { x - o.x, y - o.y, z - o.z };
-        return r;
-    }
-    __forceinline float Length() const {
-        return sqrtf(y * y + x * x + z * z);
-    }
-    __forceinline float LengthSq() const {
-        return y * y + x * x + z * z;
-    }
-    __forceinline bool operator==(const NiPoint3& o) const {
-        return x == o.x && y == o.y && z == o.z;
-    }
-    __forceinline bool operator!=(const NiPoint3& o) const {
-        return !(*this == o);
-    }
-};
 
 class BSNavmesh {
 public:

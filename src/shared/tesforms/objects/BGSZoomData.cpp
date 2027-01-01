@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/BGSZoomData in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stdint.h>
@@ -10,6 +11,7 @@
 #include "shared/ScrapBuffer.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "NiPoint3.h"
 
 // @f4 0x140309ab0  shared/tesforms/objects/BGSZoomData.cpp:66
 namespace ns_BGSZoomData_ctor {
@@ -682,7 +684,6 @@ public:
     unsigned char cFormType;
 };
 
-struct NiPoint3 { float x, y, z; NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {} };
 class TESImageSpaceModifier;
 
 class BGSZoomData : public TESForm {

@@ -1,4 +1,5 @@
 // Functions of game/ai/movement/StaticAvoidNodeManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
@@ -673,20 +674,6 @@ void BSTArray_ConstructItems_StaticAvoidNode(Element20Array* array, uint32_t aiS
 
 // @f4 0x140f4e310  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_StaticAvoidNode {
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 struct StaticAvoidNode
 {

@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSAIWorldLocationPrimitive in the original source (src: PDB 1.10.155).
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -34,19 +35,6 @@ struct BSPointerHandleSmartPointer
 };
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const unsigned int* apHandle, BSPointerHandleSmartPointer& arSmartPtr);
-
-class NiPoint3
-{
-public:
-    float Length() const
-    {
-        return sqrtf(x * x + y * y + z * z);
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 class BGSPrimitive
 {

@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSNavmeshObstacleCutter in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -212,24 +213,6 @@ bool BSNavmeshObstacleCutter::ResetNavmesh(BSNavmesh& arNavmesh, BSNavmeshObstac
 // @f4 0x14255ced0  bspathfinding/BSNavmeshObstacleCutter.cpp:173
 namespace ns_BSNavmeshObstacleCutter_Plane_GetIntersection {
 extern const __m128 xmm_7fffffff7fffffff7fffffff7fffffff;
-
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    float Dot(const NiPoint3& other) const {
-        return y * other.y + x * other.x + z * other.z;
-    }
-
-    NiPoint3 operator-(const NiPoint3& other) const {
-        NiPoint3 delta;
-        delta.x = x - other.x;
-        delta.y = y - other.y;
-        delta.z = z - other.z;
-        return delta;
-    }
-};
 
 struct Plane {
     NiPoint3 Normal;

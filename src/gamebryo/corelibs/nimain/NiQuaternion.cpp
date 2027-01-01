@@ -95,12 +95,6 @@ struct NiQuaternion {
     float m_fZ;
 };
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
-
 void NiQuaternion_FromAngleAxis(NiQuaternion* out, float angle, const NiPoint3* axis)
 {
     float fHalfAngle = angle * 0.5f;

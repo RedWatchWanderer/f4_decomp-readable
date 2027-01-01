@@ -1,4 +1,6 @@
 // Functions of game/ai/AIProcess_High in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -639,12 +641,6 @@ __forceinline void *GameAllocate(unsigned __int64 aSize) {
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aSize, 0, false);
 }
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO;
 
 extern long NiRefObject_ms_uiObjects;

@@ -1,4 +1,6 @@
 // Functions of game/interface/Inventory3DManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -260,19 +262,6 @@ inline __m128 ComposeMatrixColumn(const __m128& a,const __m128& b,const __m128& 
         _mm_mul_ps(_mm_shuffle_ps(column,column,0x55),b)),
         _mm_mul_ps(_mm_shuffle_ps(column,column,0xaa),c));
 }
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float a,float b,float c) : x(a),y(b),z(c) {}
-    NiPoint3(const NiPoint3& p) : x(p.x),y(p.y),z(p.z) {}
-    NiPoint3& operator=(const NiPoint3& p) { x=p.x;y=p.y;z=p.z;return *this; }
-    NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x-p.x,y-p.y,z-p.z); }
-    NiPoint3 operator+(const NiPoint3& p) const { return NiPoint3(x+p.x,y+p.y,z+p.z); }
-    NiPoint3 operator-() const { return NiPoint3(-x,-y,-z); }
-    NiPoint3& operator+=(const NiPoint3& p) { x+=p.x;y+=p.y;z+=p.z;return *this; }
-    float x,y,z;
-};
 extern const NiPoint3 NiPoint3_ZERO;
 class NiPoint2 { public: NiPoint2(const NiPoint2& p) : x(p.x),y(p.y) {} float x,y; };
 // Sixteen-byte ABI alignment is required by the native transform helpers' aligned accesses.

@@ -1,4 +1,7 @@
 // Functions of bsshader/BSCubeMapCamera in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -18,6 +21,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSSubIndexTriShape.h"
 #include "types/BSTriShape.h"
+#include "NiPoint3.h"
 
 // @f4 0x14288ae20  bsshader/BSCubeMapCamera.cpp:53
 namespace ns_BSCubeMapCamera_dtor {
@@ -119,28 +123,6 @@ class bhkRigidBody;
 class NiNode;
 class NiCamera;
 
-// src: PDB 1.10.155 (members, constructors, assignment, unary minus)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-
-    float x;
-    float y;
-    float z;
-};
 
 // NiPoint3::UNIT_X, NiPoint3::UNIT_Y and NiPoint3::UNIT_Z (src: PDB 1.10.155), static members the shared map does
 // not name

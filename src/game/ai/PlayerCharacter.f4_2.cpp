@@ -1,4 +1,5 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "MagicTarget.h"
@@ -45,6 +46,7 @@
 #include "types/BSSubGraphActivationUpdate.h"
 #include "types/BSAnimationGraphChannel.h"
 #include "types/BSAnimationGraphVariableCache.h"
+#include "NiPoint3.h"
 
 // @f4 0x140ea0240  game/ai/PlayerCharacter.cpp:4713
 namespace ns_PlayerCharacter_SetParentCell {
@@ -721,20 +723,6 @@ template<class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase
 {
 };
-
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-    float x, y, z;
-};
-
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;

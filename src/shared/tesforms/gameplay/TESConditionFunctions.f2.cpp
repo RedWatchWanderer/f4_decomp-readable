@@ -2601,13 +2601,6 @@ struct PathPoint2
 	float y;
 };
 
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-};
-
 struct PathingForm
 {
 	char unk000[0x1A];
@@ -2709,11 +2702,6 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 void ConsoleLog_PrintLine(ConsoleLog* log, const char* format, ...);
 
 extern __declspec(thread) bool Script_m_bSystemOutput; // set while console functions should echo their results
-
-struct NiPoint3
-{
-    float x, y, z;
-};
 
 struct LocalProcess
 {

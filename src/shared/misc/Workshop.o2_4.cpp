@@ -1,4 +1,6 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -5872,11 +5874,6 @@ uint64_t Workshop_lambda_0befc65d_operator_call(uint64_t self)
 
 // @f4 0x1402013c0  shared/misc/Workshop.cpp:3688
 namespace ns_PowerUtils_EnableSparks {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char*, unsigned*) throw();

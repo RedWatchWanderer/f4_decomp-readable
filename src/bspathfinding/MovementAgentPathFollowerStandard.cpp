@@ -2993,7 +2993,6 @@ void MovementAgentPathFollowerStandard_RecalculateNextActionNode(MovementAgentPa
 
 // @f4 0x142507bc0  bspathfinding/MovementAgentPathFollowerStandard.cpp:853
 namespace ns_MovementAgentPathFollowerStandard_StartRotatingTowardsGoal {
-struct NiPoint3 { float x, y, z; };
 extern NiPoint3 NiPoint3_INFINITY_POINT3;
 struct BSPathingFaceTarget { unsigned int eType; NiPoint3 Point; float fAngle; float fAngleToleranceCCW; float fAngleToleranceCW; };
 struct Sub { void PathFollowerStateTurnToAngle_Init(BSPathingFaceTarget*); };

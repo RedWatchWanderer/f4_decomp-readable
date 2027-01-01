@@ -6278,16 +6278,6 @@ unsigned int BSTArray<EdgeCost,BSScrapArrayAllocator>::Add<BSFastNavmeshEdgeHand
 namespace ns_BSTArray_Add_LineSegment {
 // src: PC_PDB_2019 0x1410bb5f0
 
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& aSrc) : x(aSrc.x), y(aSrc.y), z(aSrc.z) {}
-
-    float x;    // 0x00
-    float y;    // 0x04
-    float z;    // 0x08
-};
-
 class LineSegment
 {
 public:
@@ -7477,11 +7467,6 @@ template void BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAll
 
 // @f4 0x1410bcbe0  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_LineSegment {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 namespace CombatMathUtilities {
 class LineSegment {
 public:

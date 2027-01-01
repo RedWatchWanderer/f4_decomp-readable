@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatPath in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -5003,21 +5004,6 @@ public:
     T* pObject;
 };
 
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
-
 extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO (guess)
 extern float AITimer_fTimer;            // current time (guess)
 
@@ -5108,13 +5094,6 @@ bool CombatPathDestinationRef::UpdateRef(CombatPath* apPath, TESObjectREFR& arRe
 // @f4 0x1411ddfb0  game/ai/combat/CombatPath.cpp:1596
 namespace ns_CombatPathDestinationRefs_Update {
 
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arPt) : x(arPt.x), y(arPt.y), z(arPt.z) {}
-    NiPoint3& operator=(const NiPoint3& arPt) { x = arPt.x; y = arPt.y; z = arPt.z; return *this; }
-    float x, y, z;
-};
 class TESWorldSpace;
 class BGSWorldLocation
 {

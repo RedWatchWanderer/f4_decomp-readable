@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatPathBuilder in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include "BSIntrusiveRefCounted.h"
@@ -2259,12 +2260,6 @@ void CombatPathBuilderStandard_BuildPathStep(CombatPathBuilderStandard* object)
 // @f4 0x1411e59d0  game/ai/combat/CombatPathBuilder.cpp:1123
 namespace ns_CombatPathBuilderStandard_BuildStraightRaycastPath {
 // src: PC_PDB_2019 0x1411e59d0
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3 operator-(const NiPoint3& rhs) const { NiPoint3 d(*this); d.x -= rhs.x; d.y -= rhs.y; d.z -= rhs.z; return d; }
-    float SqrLength() const { return y*y + x*x + z*z; }
-};
 class BSPathingLocation {
 public:
     NiPoint3 Location;
@@ -4146,7 +4141,6 @@ namespace ns_BSTArray_Add_BSVirtualPathingNode_BSPathingDoor {
 struct Object;
 struct BSTSmartPointer_BSPathingDoor;
 struct BSPathingDoor;
-struct NiPoint3;
 
 struct Object
 {
@@ -4164,13 +4158,6 @@ struct BSPathingDoor
 {
     virtual ~BSPathingDoor();
     int uiRefCount;
-};
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
 };
 
 struct StackObj30

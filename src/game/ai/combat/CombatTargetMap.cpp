@@ -1895,12 +1895,6 @@ struct CombatTargetLocationAngle {
     float fWidth;
 };
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct CombatTargetLocationData {
     unsigned int uiTriangleKey;
     CombatTargetLocationAngle angle;
@@ -5293,7 +5287,6 @@ CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingG
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatTargetMap {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -5383,7 +5376,6 @@ CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<Comba
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatTargetMap {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -5467,7 +5459,6 @@ CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathin
 namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatTargetMap {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
@@ -5549,7 +5540,6 @@ CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyF
 namespace ns_CombatPathT_ctor_CombatPath_CombatTargetMap {
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 

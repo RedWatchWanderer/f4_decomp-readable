@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatThreatMap in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -3929,20 +3930,6 @@ bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry_unsigned_int_NiPoint
 namespace ns_CombatMathUtilities_CreateGenericMovingShape_Capsule {
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    float SqrLength() const {
-        return x * x + y * y + z * z;
-    }
-};
-
 namespace CombatMathUtilities {
 
 class Shape {
@@ -4032,20 +4019,6 @@ GenericShape CreateGenericMovingShape<SweptShape<Capsule>>(
 // @f4 0x1410aa710  game/ai/combat/CombatMathUtilities.h:508
 namespace ns_CombatMathUtilities_CreateGenericMovingShape_Cone {
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    float SqrLength() const {
-        return x * x + y * y + z * z;
-    }
-};
 
 namespace CombatMathUtilities {
 
@@ -4137,20 +4110,6 @@ GenericShape CreateGenericMovingShape<SweptShape<Cone>>(
 namespace ns_CombatMathUtilities_CreateGenericMovingShape_CombatMathUtilities_Capsule {
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule;
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    float SqrLength() const {
-        return x * x + y * y + z * z;
-    }
-};
-
 namespace CombatMathUtilities {
 
 class Shape {
@@ -4241,20 +4200,6 @@ GenericShape CreateGenericMovingShape<Capsule>(
 namespace ns_CombatMathUtilities_CreateGenericMovingShape_CombatMathUtilities_Cone {
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone;
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    float SqrLength() const {
-        return x * x + y * y + z * z;
-    }
-};
-
 namespace CombatMathUtilities {
 
 class Shape {
@@ -4344,20 +4289,6 @@ GenericShape CreateGenericMovingShape<Cone>(
 // @f4 0x1410aac80  game/ai/combat/CombatMathUtilities.h:508
 namespace ns_CombatMathUtilities_CreateGenericMovingShape_CombatMathUtilities_Sphere {
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Sphere;
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    float SqrLength() const {
-        return x * x + y * y + z * z;
-    }
-};
 
 namespace CombatMathUtilities {
 

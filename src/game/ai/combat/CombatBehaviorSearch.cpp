@@ -12356,12 +12356,6 @@ namespace ns_CombatBehaviorContextSearch_ctor {
 // CombatBehaviorContextSearch::CombatBehaviorContextSearch(): the static blackboard base, then no cover location,
 // the investigate location at the default point, and the interrupt timer / search timestamp cleared to -FLT_MAX.
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-    float x, y, z;
-};
-
 extern const NiPoint3 NiPoint3_ZERO;   // default point
 
 class TESWorldSpace;

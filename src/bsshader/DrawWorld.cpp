@@ -1,4 +1,5 @@
 // Functions of bsshader/DrawWorld in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
@@ -2715,21 +2716,6 @@ namespace ns_DrawWorld_InvalidatePreviousFrameCameraData {
 // camera data, then makes the previous camera direction and position the current ones and reads the current ones
 // from the camera's world transform.
 
-// src: modding community (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3& operator=(const NiPoint3& arPt)
-    {
-        x = arPt.x;
-        y = arPt.y;
-        z = arPt.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 // src: modding community (NiMatrix3: three rows padded to 16 bytes)
 struct NiMatrix3

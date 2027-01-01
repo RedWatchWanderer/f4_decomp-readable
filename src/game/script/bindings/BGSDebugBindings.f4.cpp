@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSDebugBindings in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
@@ -31,6 +32,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/PositionPlayerEvent.h"
 #include "BSTSingletonSDM.h"
+#include "NiPoint3.h"
 
 // @f4 0x1413b9130  game/script/bindings/BGSDebugBindings.cpp:51
 namespace ns_GameScript_st_Debug_CenterOnCell {
@@ -3483,22 +3485,6 @@ public:
 class TESWorldSpace;
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& arPt)
-    {
-        x = arPt.x;
-        y = arPt.y;
-        z = arPt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PC_PDB_2019 (NiPoint3A)
 class NiPoint3A : public NiPoint3

@@ -1,4 +1,6 @@
 // Functions of bsshader/BSFadeNode in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "NiTransform.h"
@@ -1631,10 +1633,6 @@ void BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(void* arra
 
 // @f4 0x1427d3190  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSFadeNode {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 
 extern const NiPoint3 NiPoint3_ZERO;
 

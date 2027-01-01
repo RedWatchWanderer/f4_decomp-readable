@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/niparticle/NiParticleSystem in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "BSFixedString.h"
@@ -18,19 +19,6 @@
 namespace ns_NiParticleSystem_Do_UpdateSystem {
 #define NI_INFINITY 3.402823466e+38F
 
-// src: modding community (member-wise copy, as Gamebryo's NiPoint3)
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3& operator=(const NiPoint3& rhs)
-    {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-};
 
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 

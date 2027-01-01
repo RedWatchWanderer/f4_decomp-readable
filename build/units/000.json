@@ -204437,7 +204437,7 @@
 "?NiPoint3_UNIT_Z_y@ns_BSAudioListener_ctor@@3MA":"0x1438487c4",
 "?NiPoint3_UNIT_Z_z@ns_BSAudioListener_ctor@@3MA":"0x1438487c8",
 "?NiPoint3_ZERO@ns_BSAudioListener_ctor@@3MA":"0x145c08da0",
-"?NiPoint3_ZERO@ns_BSNullImplGameSound_ctor@@3VNiPoint3@1@B":"0x145c08da0",
+"?NiPoint3_ZERO@ns_BSNullImplGameSound_ctor@@3VNiPoint3@@B":"0x145c08da0",
 "?NiPoint3_ZERO_y@ns_BSAudioListener_ctor@@3MA":"0x145c08da4",
 "?NiPoint3_ZERO_z@ns_BSAudioListener_ctor@@3MA":"0x145c08da8",
 "?TailReadMapLock@ns_BSXAudio2DataSrc_KillSDM@@3JA":"0x145b0d6d8",

@@ -1109,15 +1109,6 @@ public:
     uint32_t iBufferPosition;        // 14
 };
 
-// src: PC_PDB_2019
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-    NiPoint3& operator=(const NiPoint3& arPoint) { x = arPoint.x; y = arPoint.y; z = arPoint.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject

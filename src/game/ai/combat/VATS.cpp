@@ -6786,13 +6786,6 @@ public:
 class ImageSpaceModifierInstanceForm : public ImageSpaceModifierInstance {};
 class ImageSpaceModifierInstanceRB : public ImageSpaceModifierInstance {};
 
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-    float x, y, z;
-};
-
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
 template <class T>

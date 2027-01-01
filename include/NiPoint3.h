@@ -34,6 +34,9 @@
 //   static constants ZERO (0x145c08da0) and UNIT_Z (0x1438487c0), named in the shared map;
 //   with NIPOINT3MATH_SPECIAL_MEMBERS (they need /fp:fast for sqrtps): XYLength() const (0x14024eb80), and with
 //   NIPOINT3_SPECIAL_MEMBERS as well, UnitCross(const NiPoint3&) const (0x1400ddc30) and the operator/(float) its body uses.
+// Cross (1 Jan 2027): with NIPOINT3_SPECIAL_MEMBERS the result is built with the three-float constructor, otherwise member by member.
+//   Both forms compile to the kept copy 0x140022b40; expanded inline they differ, and most callers need the first. Four files need the
+//   second together with the constructors: they write #define NIPOINT3CROSS_BY_MEMBER before the first #include.
 #pragma once
 #include "f4_common.h"
 #if defined(NIPOINT3MATH_SPECIAL_MEMBERS)
@@ -91,10 +94,15 @@ public:
     // 10 Dec 2026: the PDB's inline products (see the note at the top)
     float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }          // kept copy 0x140022d20
     float operator*(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }    // kept copy 0x1401d1780
+    float SqrLength() const { return x * x + y * y + z * z; }                               // kept copy 0x140008930
     float SqrXYLength() const { return x * x + y * y; }                                     // kept copy 0x140008960
+#if defined(NIPOINT3_SPECIAL_MEMBERS) && !defined(NIPOINT3CROSS_BY_MEMBER)
+    NiPoint3 Cross(const NiPoint3& pt) const { NiPoint3 kCross(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x); return kCross; }   // kept copy 0x140022b40
+#else
     NiPoint3 Cross(const NiPoint3& pt) const {                                              // kept copy 0x140022b40
         NiPoint3 kCross; kCross.x = y * pt.z - z * pt.y; kCross.y = z * pt.x - x * pt.z; kCross.z = x * pt.y - y * pt.x; return kCross;
     }
+#endif
     static const NiPoint3 ZERO;     // 0x145c08da0
     static const NiPoint3 UNIT_Z;   // 0x1438487c0
 
@@ -123,7 +131,6 @@ public:
 
 public:
     // src: PC_PDB_2019 (the methods that the source calls)
-    float SqrLength() const;
     void TransformPoint(const NiTransform &, NiPoint3 &) const;
     bool CloseEnough(const NiPoint3 &, float) const;
     bool CloseEnoughXY(const NiPoint3 &, float) const;

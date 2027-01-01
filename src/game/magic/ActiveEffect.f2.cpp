@@ -1,4 +1,6 @@
 // Functions of game/magic/ActiveEffect in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
@@ -17,6 +19,7 @@
 #include "types/TESConditionItem.h"
 #include "types/NiNode.h"
 #include "enums/ActiveEffectFactory_CheckTargetArgs_FailReason.h"
+#include "NiPoint3.h"
 
 // @f4 0x140c4e230  game/magic/ActiveEffect.cpp:1112
 namespace ns_ActiveEffectFactory_CheckTargetLevelMagnitude {
@@ -258,15 +261,6 @@ public:
 
 private:
     unsigned int refCount;
-};
-
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
 };
 
 extern const NiPoint3 NiPoint3_ZERO;

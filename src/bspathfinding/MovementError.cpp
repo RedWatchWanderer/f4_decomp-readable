@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementError in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
@@ -622,11 +623,6 @@ void MovementErrorFrameArray::Clear(bool abFreeMemory)
 
 // @f4 0x14256b840  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ConstructDefaultItems {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
 
 struct MovementErrorFrame {

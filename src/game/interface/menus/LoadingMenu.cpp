@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/LoadingMenu in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
@@ -834,12 +835,6 @@ namespace ns_LoadingMenu_InitLighting {
 struct Scene;
 struct MenuInterface;
 struct SceneNode;
-
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-};
 
 struct NiColor {
     float red, green, blue;

@@ -217,20 +217,6 @@ extern const unsigned char BSParentVelocityModifier_vftable[];     // BSParentVe
 
 void NiPSysModifier_ctor(void* object);               // NiPSysModifier::NiPSysModifier  // src: PDB 1.10.155
 
-struct NiPoint3                                 // src: PDB 1.10.155
-{
-    float x;
-    float y;
-    float z;
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
-
 extern const NiPoint3 NiPoint3_ZERO;            // NiPoint3::ZERO  // src: PDB 1.10.155
 
 struct BSParentVelocityModifier                 // src: PDB 1.10.155

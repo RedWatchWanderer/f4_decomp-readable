@@ -1,4 +1,7 @@
 // Functions of bsmain/BSMultiBoundOBB in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -296,34 +299,6 @@ unsigned int BSMultiBoundOBB_QType(const BSMultiBoundOBB*)
 
 // @f4 0x141cacc90  bsmain/BSMultiBoundOBB.cpp:180
 namespace ns_BSMultiBoundOBB_GetVertices {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator*=(float factor) {
-    x *= factor;
-    y *= factor;
-    z *= factor;
-    return *this;
-  }
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  void operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-  }
-  void operator-=(const NiPoint3 &p) {
-    x -= p.x;
-    y -= p.y;
-    z -= p.z;
-  }
-  NiPoint3(float xValue, float yValue, float zValue)
-      : x(xValue), y(yValue), z(zValue) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 struct BoxVector {
   NiPoint3 value;
   float w;

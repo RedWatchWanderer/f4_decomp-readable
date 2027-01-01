@@ -164,11 +164,6 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestClosePoi
 
 // @f4 0x140799330  bspathfinding/BSPathingSolution.h:417
 namespace ns_BSPathingSolution_AddPathingNode {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct PositionedEntryValue {
     float Location_x;

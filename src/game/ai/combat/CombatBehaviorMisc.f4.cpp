@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorMisc in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include <float.h>
@@ -1402,11 +1403,6 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread *CombatBehaviorController_pCurrentThread;
 
-class NiPoint3 {
-public:
-  NiPoint3(const NiPoint3 &aRhs) : x(aRhs.x), y(aRhs.y), z(aRhs.z) {}
-  float x, y, z;
-};
 extern const NiPoint3 NiPoint3_ZERO;
 
 template <class T> class CombatFlagsT {
@@ -1550,21 +1546,6 @@ public:
         if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
             DeleteSelf();
     }
-};
-
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x, y, z;
 };
 
 extern const NiPoint3 NiPoint3_ZERO;  // the all-zero point

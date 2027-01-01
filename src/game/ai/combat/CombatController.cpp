@@ -2516,9 +2516,6 @@ void CombatController::StopHoldPosition(TESPackage* object2)
 
 // @f4 0x1408a0da0  game/ai/combat/CombatController.cpp:1471
 namespace ns_CombatController_AddDebugCombatArea {
-struct NiPoint3 {
-    float x, y, z;
-};
 class TESForm;
 class BGSWorldLocation {
   public:

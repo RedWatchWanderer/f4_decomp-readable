@@ -1,4 +1,6 @@
 // Functions of shared/pathfinding/navmesh/NavMesh in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -2227,16 +2229,6 @@ bool BSTScatterTableKernel::ConditionalRemoveAt(BSTScatterTableEntry_unsigned_sh
 
 // @f4 0x1407428d0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSNavmeshVertex {
-// A point in 3D space: three floats, copied member by member (members and the copy
-// constructor inferred).
-class NiPoint3 {
-public:
-	NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-
-	float x;
-	float y;
-	float z;
-};
 
 // One navmesh vertex: its location, 12 bytes.  src: PC_PDB_2019 0x1407428d0
 struct BSNavmeshVertex {
@@ -2270,11 +2262,6 @@ template void BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator>::
 
 // @f4 0x1407429c0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSNavmeshWaypoint {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-};
 
 struct BSNavmeshWaypoint {
     NiPoint3 position;

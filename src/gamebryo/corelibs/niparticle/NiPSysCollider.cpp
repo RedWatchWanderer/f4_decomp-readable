@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysCollider in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -643,15 +645,6 @@ protected:
     NiObject();
     virtual ~NiObject();
     uint8_t pad08[0x8];
-};
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-
-    float x;
-    float y;
-    float z;
 };
 
 struct NiPointer_NiPSysCollider

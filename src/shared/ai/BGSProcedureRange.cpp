@@ -1004,13 +1004,6 @@ namespace ns_BGSProcedureRangeExecState_RecycleChildren {
 extern unsigned int uRangingCompanionFailsBeforeWarpAttempt_uValue_str;
 extern float fRangingCompanionFailsAtDistanceRatio_uValue_str;
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct BSNavmeshWaypoint
 {
     NiPoint3 Position;
@@ -1228,14 +1221,6 @@ inline ActorPointer LookupActor(ActorHandle handle)
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, actor.m_pointer);
     return actor;
 }
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -3175,11 +3160,6 @@ bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uin
 
 // @f4 0x14001cb30  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BGSProcedureRangeExecState {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-};
 
 struct BSNavmeshWaypoint {
     NiPoint3 position;

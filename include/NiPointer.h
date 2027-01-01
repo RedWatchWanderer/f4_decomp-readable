@@ -43,6 +43,7 @@ public:
     operator T*() const { return m_pObject; }
     T* operator->() const { return m_pObject; }
     T& operator*() const { return *m_pObject; }
+    T* getPtr() const { return m_pObject; }     // the original's own name for the raw pointer
 
 protected:
     T* Acquire(T* apObject) { if (apObject) apObject->IncRefCount(); return apObject; }

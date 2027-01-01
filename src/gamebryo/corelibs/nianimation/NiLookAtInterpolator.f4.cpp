@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiLookAtInterpolator in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "MemoryManager.h"
@@ -12,6 +13,7 @@
 #include "NiPointer.h"
 #include "types/NiInterpolator.h"
 #include "types/NiQuatTransform.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c3dfe0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:311
 namespace ns_NiLookAtInterpolator_CreateClone {
@@ -168,12 +170,6 @@ public:
             if (value) _InterlockedIncrement(&value->m_uiRefCount);
             if (previous) previous->DecRefCount();
         }
-    }
-};
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x; y = rhs.y; z = rhs.z; return *this;
     }
 };
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;

@@ -1,4 +1,5 @@
 // Functions of shared/nvflex/Simulation in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -29,19 +30,6 @@ struct FlexExtSmoothTimeStepper {
     mData[slot] = dt < mMaxDt ? dt : mMaxDt;
     ++mCount;
   }
-};
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-  NiPoint3 operator+(const NiPoint3 &a) const {
-    return NiPoint3(x + a.x, y + a.y, z + a.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &a) const {
-    return NiPoint3(x - a.x, y - a.y, z - a.z);
-  }
-  NiPoint3 operator*(float a) const { return NiPoint3(x * a, y * a, z * a); }
 };
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

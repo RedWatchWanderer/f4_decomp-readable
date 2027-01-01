@@ -1,4 +1,5 @@
 // Functions of shared/nvflex/NVFlex in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -525,13 +526,6 @@ namespace ns_BSTArray_ConstructItems_SpawnCreatureEvent {
 // BSTArray<NVFlex::SpawnCreatureEvent,BSTArrayHeapAllocator>::ConstructItems<NVFlex::SpawnCreatureEvent const&>
 // (Shared/NVFlex/NVFlex.cpp)
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-};
-
-
 namespace NVFlex {
 struct SpawnCreatureEvent {
     TESObjectCELL* cell;
@@ -573,11 +567,6 @@ private:
     const char* pData;
 };
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
-
 namespace NVFlex {
 struct SpawnDebrisEvent {
     void* field00;
@@ -612,13 +601,6 @@ namespace ns_BSTArray_ConstructItems_SpawnExplosionEvent {
 // src: PC_PDB_2019 0x140269a70
 // BSTArray<NVFlex::SpawnExplosionEvent,BSTArrayHeapAllocator>::ConstructItems<NVFlex::SpawnExplosionEvent const&>
 // (Shared/NVFlex/NVFlex.cpp)
-
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-};
-
 
 namespace NVFlex {
 struct SpawnExplosionEvent {

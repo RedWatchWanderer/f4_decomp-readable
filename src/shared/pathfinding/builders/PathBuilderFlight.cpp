@@ -555,13 +555,6 @@ namespace ns_BSTArray_ConstructItems_PathBuilderFlight {
 // BSTArray<PathBuilderFlight::ActionInfo,BSScrapArrayAllocator>::ConstructItems<PathBuilderFlight::ActionInfo const&>
 // (Shared/Pathfinding/Builders/PathBuilderFlight.cpp)
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-};
-
-
 class TESIdleForm;
 
 namespace PathBuilderFlight {
