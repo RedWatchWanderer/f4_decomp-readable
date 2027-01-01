@@ -1803,7 +1803,7 @@ public:
     uint32_t Flags;     // 0x00
     void* Bonus;        // 0x08
     void* value_VNumber;       // 0x10
-    void* value_VS__2;        // 0x18
+    void* value_2;        // 0x18
 };
 
 extern char Scaleform_GFx_AS3_fl_ui_ContextMenuBuiltInItemsTI;   // target type info for the conversion

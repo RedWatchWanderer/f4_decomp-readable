@@ -18811,7 +18811,7 @@ struct PoolOwner {
 // src: reasoned name
 struct PoolEntry {
     void* data;                     // 0x00
-    uint32_t field08;               // 0x08
+    int m_tags_m_size;               // 0x08
     volatile int32_t sizeFlags;     // 0x0c
     uint8_t pad010[0x10];
     PoolOwner* volatile owner;      // 0x20
@@ -18838,7 +18838,7 @@ void hkGeometryProcessing_PoolAllocator_release_hkgpTriangulatorBase(PoolOwner**
         return;
 
     int32_t sizeFlags = object->sizeFlags;
-    object->field08 = 0;
+    object->m_tags_m_size = 0;
     if (sizeFlags >= 0)
         hkContainerHeapAllocator_s_alloc.vtable->releaseBlock(&hkContainerHeapAllocator_s_alloc, object->data,
                                            (uint32_t)(sizeFlags & 0x3fffffff) * 8);

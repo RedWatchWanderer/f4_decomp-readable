@@ -18335,7 +18335,7 @@ struct Type5_80
 
 struct Arg1
 {
-	unsigned __int64 u0;
+	unsigned __int64 pObject;
 };
 
 void Scaleform_GFx_AS3_ASVM_constructInstance(Type5_80*, Arg1*, unsigned __int64, unsigned int, unsigned __int64);
@@ -18346,7 +18346,7 @@ void TextField::defaultTextFormatGet(Arg1* result)
 	unsigned __int64 u382 = pDispObj->pe0->p10->u38;
 	unsigned __int64 u302 = pDispObj->pe0->p10->u30;
 	Scaleform_GFx_AS3_ASVM_constructInstance(pTraits->pVM, result, pTraits->pVM->u3a0, 0, 0);
-	Scaleform_GFx_AS3_Instances_fl_text_TextFormat_SetTextFormat(result->u0, u302, u382);
+	Scaleform_GFx_AS3_Instances_fl_text_TextFormat_SetTextFormat(result->pObject, u302, u382);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_SPtr
 

@@ -509,6 +509,12 @@ void ScriptCompiler_dtor()
 
 // @f4 0x1404e7cb0  shared/tesforms/gameplay/TESScriptCompiler.cpp:485
 namespace ns_ScriptCompiler_CompilePartialScript {
+struct Script
+{
+    char pad0[0x38];
+    uint64_t m_text; // +0x38
+};
+
 class Script;
 struct ScriptCompileData
 {
@@ -548,7 +554,7 @@ uint8_t ScriptCompiler_CompilePartialScript(void* self, void* apScript, uint64_t
         void* str = (void*)compilerNames[idx];
         BSStringT_char_1_DynamicMemoryManagementPol_Set(compileData.m10, str, 0);
     }
-    compileData.input = (void *)(*(uint64_t*)((uint8_t*)saved + 0x38));
+    compileData.input = (void *)(((Script*)saved)->m_text);
     uint8_t bret = ScriptCompiler_Compile(self, saved, &compileData);
     ScriptCompileData_dtor(&compileData);
     return bret;
