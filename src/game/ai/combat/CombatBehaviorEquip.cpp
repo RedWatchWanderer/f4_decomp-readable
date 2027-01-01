@@ -1246,7 +1246,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bebfc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorEquip {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorEquip()
 {
@@ -1255,7 +1255,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142bebfd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorEquip {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorEquip()
 {
@@ -1264,7 +1264,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bebfe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorEquip {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorEquip()
 {
@@ -1273,7 +1273,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorEqu
 
 // @f4 0x142bebff0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorEquip {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorEquip()
 {

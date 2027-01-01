@@ -1457,7 +1457,7 @@ void init_NoMusicType()
 
 // @f4 0x142c01d70
 namespace ns_atexit_MESink {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MESink'
 
 extern char BSTEventSink_BSMusicEvent_vftable;
 extern void* MESink;
@@ -1470,7 +1470,7 @@ void atexit_MESink()
 
 // @f4 0x142c01d80
 namespace ns_atexit_MESource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MESource'
 
 extern char MESource;
 void BSTEventSource_BSMusicEvent_dtor(void *object);

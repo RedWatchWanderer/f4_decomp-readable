@@ -840,7 +840,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc7850
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ToggleRadioStationCommand {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ToggleRadioStationCommand()
 {
@@ -849,7 +849,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ToggleRadio
 
 // @f4 0x142bc7860
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ToggleRadioStationCommand {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ToggleRadioStationCommand()
 {
@@ -858,7 +858,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ToggleRadioS
 
 // @f4 0x142bc7870
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ToggleRadioStationCommand {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ToggleRadioStationCommand()
 {
@@ -867,7 +867,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ToggleRadioStatio
 
 // @f4 0x142bc7880
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ToggleRadioStationCommand {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ToggleRadioStationCommand()
 {
@@ -876,7 +876,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ToggleRadioSt
 
 // @f4 0x142bc7890
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ToggleRadioStationCommand {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ToggleRadioStationCommand()
 {

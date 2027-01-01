@@ -1343,7 +1343,7 @@ void* BGSConveyorBelt_ConveyorBelt_operator_new(uint64_t blocksize)
 
 // @f4 0x140058760  Havok/physics/physics/dynamics/modifier/surfacevelocity/linearsurfacevelocity/hknpLinearSurfaceVelocity.h:29
 namespace ns_hknpLinearSurfaceVelocity_operator_new_BGSConveyorBelt {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2944,7 +2944,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSConveyorBelt()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSConveyorBelt
 
 // @f4 0x142b52990
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt()
 {
@@ -2952,7 +2952,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyor
 
 // @f4 0x142b529a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt()
 {
@@ -2961,7 +2961,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorB
 
 // @f4 0x142b529b0
 namespace ns_atexit_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSConveyorBelt::ConveyorBeltVelocityNodeNameSC'
 
 extern char ConveyorBeltVelocityNodeNameSC;
 void BSFixedString_dtor(void *object);
@@ -2971,7 +2971,7 @@ void atexit_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC() { BSFixedString_dto
 
 // @f4 0x142b529c0
 namespace ns_atexit_BGSConveyorBelt_ConveyorBeltsNodeNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSConveyorBelt::ConveyorBeltsNodeNameSC'
 
 extern char ConveyorBeltsNodeNameSC;
 void BSFixedString_dtor(void *object);
@@ -2980,7 +2980,7 @@ void atexit_BGSConveyorBelt_ConveyorBeltsNodeNameSC() { BSFixedString_dtor(&Conv
 }   // namespace ns_atexit_BGSConveyorBelt_ConveyorBeltsNodeNameSC
 
 // @f4 0x142b529d0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSConveyorBelt::registerConveyorBelt'
 
 extern char IBSTCreator_InitActionI_vftable;
 extern void* BGSConveyorBelt_registerConveyorBelt;

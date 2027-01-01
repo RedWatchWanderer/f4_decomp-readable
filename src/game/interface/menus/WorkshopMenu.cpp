@@ -8735,7 +8735,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Wor
 
 // @f4 0x142bd1df0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorkshopMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorkshopMenu()
 {
@@ -8744,7 +8744,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorkshopMen
 
 // @f4 0x142bd1e00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorkshopMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorkshopMenu()
 {
@@ -8753,7 +8753,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorkshopMenu
 
 // @f4 0x142bd1e10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_WorkshopMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_WorkshopMenu()
 {
@@ -8762,7 +8762,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_WorkshopMenu()
 
 // @f4 0x142bd1e20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_WorkshopMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_WorkshopMenu()
 {
@@ -8771,7 +8771,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_WorkshopMenu()
 
 // @f4 0x142bd1e30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_WorkshopMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_WorkshopMenu()
 {
@@ -8780,7 +8780,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_WorkshopMenu(
 
 // @f4 0x142bd1e40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_WorkshopMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_WorkshopMenu()
 {
@@ -8789,7 +8789,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_WorkshopMe
 
 // @f4 0x142bd1e50
 namespace ns_atexit_UserEvents_QAlternateControlsKey_AlternateControlsKeyStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QAlternateControlsKey::AlternateControlsKeyStr'
 
 extern char UserEvents_QAlternateControlsKey_AlternateControlsKeyStr;
 void BSFixedString_dtor(void *object);
@@ -8799,7 +8799,7 @@ void atexit_UserEvents_QAlternateControlsKey_AlternateControlsKeyStr() { BSFixed
 
 // @f4 0x142bd1e60
 namespace ns_atexit_UserEvents_QCloseMenu_CloseMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QCloseMenu::CloseMenuStr'
 
 extern char UserEvents_QCloseMenu_CloseMenuStr;
 void BSFixedString_dtor(void *object);
@@ -8833,7 +8833,7 @@ void atexit_nsWorkshopMenu_spInputLayer()
 
 // @f4 0x142bd22d0
 namespace ns_atexit_nsWorkshopMenu_strItemScrapped {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsWorkshopMenu::strItemScrapped'
 
 extern char strItemScrapped;
 void BSFixedString_dtor(void *object);
@@ -8843,7 +8843,7 @@ void atexit_nsWorkshopMenu_strItemScrapped() { BSFixedString_dtor(&strItemScrapp
 
 // @f4 0x142bd22e0
 namespace ns_atexit_nsWorkshopMenu_strPlacementStatusChanged {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsWorkshopMenu::strPlacementStatusChanged'
 
 extern char strPlacementStatusChanged;
 void BSFixedString_dtor(void *object);
@@ -8853,7 +8853,7 @@ void atexit_nsWorkshopMenu_strPlacementStatusChanged() { BSFixedString_dtor(&str
 
 // @f4 0x142bd22f0
 namespace ns_atexit_nsWorkshopMenu_strUpdateButtons {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsWorkshopMenu::strUpdateButtons'
 
 extern char strUpdateButtons;
 void BSFixedString_dtor(void *object);
@@ -8863,7 +8863,7 @@ void atexit_nsWorkshopMenu_strUpdateButtons() { BSFixedString_dtor(&strUpdateBut
 
 // @f4 0x142bd2300
 namespace ns_atexit_nsWorkshopMenu_strWorkshopMenu3D {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsWorkshopMenu::strWorkshopMenu3D'
 
 extern char strWorkshopMenu3D;
 void BSFixedString_dtor(void *object);

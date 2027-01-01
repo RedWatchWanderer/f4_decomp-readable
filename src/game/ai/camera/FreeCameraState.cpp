@@ -660,7 +660,7 @@ void init_strWorldZUp()
 
 // @f4 0x142beecc0
 namespace ns_atexit_strCameraZDown {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strCameraZDown'
 
 extern char strCameraZDown;
 void BSFixedString_dtor(void *object);
@@ -670,7 +670,7 @@ void atexit_strCameraZDown() { BSFixedString_dtor(&strCameraZDown); }
 
 // @f4 0x142beecd0
 namespace ns_atexit_strCameraZUp {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strCameraZUp'
 
 extern char strCameraZUp;
 void BSFixedString_dtor(void *object);
@@ -679,7 +679,7 @@ void atexit_strCameraZUp() { BSFixedString_dtor(&strCameraZUp); }
 }   // namespace ns_atexit_strCameraZUp
 
 // @f4 0x142beece0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strLockToZPlane'
 
 extern char strLockToZPlane;
 void BSFixedString_dtor(void *object);
@@ -688,7 +688,7 @@ void atexit_strLockToZPlane() { BSFixedString_dtor(&strLockToZPlane); }
 
 // @f4 0x142beecf0
 namespace ns_atexit_strWorldZDown {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strWorldZDown'
 
 extern char strWorldZDown;
 void BSFixedString_dtor(void *object);
@@ -698,7 +698,7 @@ void atexit_strWorldZDown() { BSFixedString_dtor(&strWorldZDown); }
 
 // @f4 0x142beed00
 namespace ns_atexit_strWorldZUp {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strWorldZUp'
 
 extern char strWorldZUp;
 void BSFixedString_dtor(void *object);

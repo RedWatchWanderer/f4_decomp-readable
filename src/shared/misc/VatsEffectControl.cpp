@@ -5879,7 +5879,7 @@ void atexit_spCustomCamera()
 
 // @f4 0x142b5e900
 namespace ns_atexit_strLimbNodeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'strLimbNodeName'
 
 extern char strLimbNodeName;
 void BSFixedString_dtor(void *object);

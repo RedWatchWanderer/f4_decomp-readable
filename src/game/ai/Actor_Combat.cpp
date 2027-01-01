@@ -1167,13 +1167,13 @@ void Actor_IsInCombatWithGuard(char* self)
 
 // @f4 0x140dfe4a0  game/ai/Actor_Combat.cpp:3160
 namespace ns_Actor_GetCombatGroup {
-// The part's value at +0x40.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x40];
     CombatGroup* pCombatGroup;
 };
 
-// An object with an optional part at +0x328.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x328];
     CombatController* pCombatController;
@@ -1197,7 +1197,7 @@ struct CombatController {
     void* pCombatGroup;
 };
 
-// An object with an optional part at +0x328.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x328];
     CombatController* pCombatController;
@@ -2739,7 +2739,7 @@ void Actor::Actor_HasBeenAttacked()
 // @f4 0x140e004f0  game/ai/Actor_Combat.cpp:779
 namespace ns_Actor_SetBeenAttacked {
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -2778,7 +2778,7 @@ void* AIProcess_GetLastHitData(Part* part)
 int AIProcess_GetLastHitData(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -4701,7 +4701,7 @@ uint8_t Actor_InKillMove(const Actor* object)
 namespace ns_Actor_StartDeferredKill {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -4856,7 +4856,7 @@ namespace ns_Actor_IsDeferredKill {
 struct Part;
 bool AIProcess_IsDeferredKill(Part* part);
 
-// An object with an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -6204,7 +6204,7 @@ void Actor::HandleBleedoutHealthModification(float afOriginalHealth, float afDel
 namespace ns_Actor_SetBleedoutRate {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -6247,7 +6247,7 @@ float Actor::GetBleedoutRate()
 namespace ns_Actor_SetBleedoutMaxHealth {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -12260,7 +12260,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Combat
 
 // @f4 0x142bdea00
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Combat()
 {
@@ -12268,7 +12268,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Comba
 
 // @f4 0x142bdea10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Actor_Combat {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Actor_Combat()
 {
@@ -12277,7 +12277,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Actor
 
 // @f4 0x142bdea20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Combat {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Combat()
 {
@@ -12286,7 +12286,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Combat
 
 // @f4 0x142bdea30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Combat {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Combat()
 {
@@ -12295,7 +12295,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Combat()
 
 // @f4 0x142bdea40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Actor_Combat {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Actor_Combat()
 {
@@ -12304,7 +12304,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Actor_Combat()
 
 // @f4 0x142bdea50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_Combat {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_Combat()
 {

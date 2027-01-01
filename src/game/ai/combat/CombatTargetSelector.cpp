@@ -486,7 +486,7 @@ namespace ns_CombatTargetSelectorStandard_SaveGame {
 struct Arg;
 
 
-// An object with a member at +0x28.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatTargetSelectorStandard {
     char unknown000[0x28];
     AITimer UpdateTimer;
@@ -3813,7 +3813,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142beae50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetSelector {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetSelector()
 {
@@ -3822,7 +3822,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTarge
 
 // @f4 0x142beae60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector()
 {
@@ -3830,7 +3830,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTarget
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector
 
 // @f4 0x142beae70
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector()
 {
@@ -3838,7 +3838,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector
 
 // @f4 0x142beaec0
 namespace ns_atexit_registerCombatTargetSelectorFixed {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatTargetSelectorFixed'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatTargetSelectorFixed;
@@ -3851,7 +3851,7 @@ void atexit_registerCombatTargetSelectorFixed()
 
 // @f4 0x142beaed0
 namespace ns_atexit_registerCombatTargetSelectorPreferred {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatTargetSelectorPreferred'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatTargetSelectorPreferred;
@@ -3864,7 +3864,7 @@ void atexit_registerCombatTargetSelectorPreferred()
 
 // @f4 0x142beaee0
 namespace ns_atexit_registerCombatTargetSelectorRandom {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatTargetSelectorRandom'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatTargetSelectorRandom;
@@ -3877,7 +3877,7 @@ void atexit_registerCombatTargetSelectorRandom()
 
 // @f4 0x142beaef0
 namespace ns_atexit_registerCombatTargetSelectorStandard {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatTargetSelectorStandard'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatTargetSelectorStandard;

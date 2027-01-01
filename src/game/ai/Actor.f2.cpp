@@ -3254,7 +3254,7 @@ struct TESRace
     float Data_fMaxRoll;   // 0x274
 };
 
-// The owner.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor
 {
     char pad000[0x418];

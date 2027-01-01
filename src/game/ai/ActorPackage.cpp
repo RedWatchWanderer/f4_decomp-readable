@@ -286,7 +286,7 @@ struct ActorPackageData {
     virtual void* GetProcedureExecState() = 0;  // vtable +0x10
 };
 
-// An object with an optional part at +0x10.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ActorPackage {
     char unknown000[0x10];
     ActorPackageData* pData;
@@ -312,7 +312,7 @@ struct ActorPackageData {
     virtual void SetProcedureExecState(Arg* arg) = 0;  // vtable +0x18
 };
 
-// An object with an optional part at +0x10.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ActorPackage {
     char unknown000[0x10];
     ActorPackageData* pData;
@@ -1051,7 +1051,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bdf190
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorPackage()
 {
@@ -1060,7 +1060,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorPackag
 
 // @f4 0x142bdf1a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorPackage()
 {
@@ -1069,7 +1069,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorPackage
 
 // @f4 0x142bdf1b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorPackage()
 {
@@ -1078,7 +1078,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorPackage()
 
 // @f4 0x142bdf1c0
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_ActorPackage {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
 void BSFixedString_dtor(void *object);
@@ -1088,7 +1088,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_ActorPackage() { BSFixedString_d
 
 // @f4 0x142bdf1d0
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_ActorPackage {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);

@@ -6201,7 +6201,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bec970
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMagic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMagic()
 {
@@ -6210,7 +6210,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142bec980
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMagic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMagic()
 {
@@ -6219,7 +6219,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bec990
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMagic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMagic()
 {
@@ -6228,7 +6228,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMagic(
 
 // @f4 0x142bec9a0
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_CombatBehaviorMagic {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_CombatBehaviorMagic;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -6237,7 +6237,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_CombatBehaviorMagic() { BSTScatt
 }   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_CombatBehaviorMagic
 
 // @f4 0x142bec9b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MagicTree'
 
 extern char MagicTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -6273,7 +6273,7 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextMagic()
 
 // @f4 0x142beca20
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextMagic {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorE...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextMagic;
 void BSFixedString_dtor(void *object);
@@ -6283,7 +6283,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextMagic() 
 
 // @f4 0x142beca30
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastConcentrationSpell {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastConcentrationSpell;
 void BSFixedString_dtor(void *object);
@@ -6293,7 +6293,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastConcentratio
 
 // @f4 0x142beca40
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastImmediateSpell {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastImmediateSpell>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastImmediateSpell;
 void BSFixedString_dtor(void *object);
@@ -6303,7 +6303,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCastImmediateSpe
 
 // @f4 0x142beca50
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPrepareDualCast {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCast>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPrepareDualCast;
 void BSFixedString_dtor(void *object);

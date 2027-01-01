@@ -14322,7 +14322,7 @@ void Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_clone_SPtr(uint64_t s
 
 // @f4 0x142413cd0  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_gamepadanalogevent.cpp:65
 namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_codeGet {
-// Same code as 0x1422cfb80 (matched). Original name unknown.
+// Same code as 0x1422cfb80 (matched). Original: Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent::codeGet
 
 namespace Scaleform {
 namespace GFx {

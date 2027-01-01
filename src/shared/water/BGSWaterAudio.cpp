@@ -2426,7 +2426,7 @@ void InitINISetting_uWaterAudioSamplePointsToUse_Audio()
 
 // @f4 0x142bbf2e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAudio()
 {
@@ -2435,7 +2435,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAud
 
 // @f4 0x142bbf2f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio()
 {
@@ -2443,7 +2443,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWa
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio
 
 // @f4 0x142bbf300
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio()
 {
@@ -2451,7 +2451,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudi
 
 // @f4 0x142bbf310
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio()
 {
@@ -2460,7 +2460,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio(
 
 // @f4 0x142bbf320
 namespace ns_atexit_PlacedWaterEmittersA {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PlacedWaterEmittersA'
 
 extern char PlacedWaterEmittersA_at_8;
 void BSTScatterTableBase_dtor_NiNode_BSSoundHandle(void *object);
@@ -2470,7 +2470,7 @@ void atexit_PlacedWaterEmittersA() { BSTScatterTableBase_dtor_NiNode_BSSoundHand
 
 // @f4 0x142bbf330
 namespace ns_atexit_SoundNodeNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SoundNodeNameC'
 
 extern char SoundNodeNameC;
 void BSFixedString_dtor(void *object);

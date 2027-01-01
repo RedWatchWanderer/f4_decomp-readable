@@ -1115,7 +1115,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementStateFollowPath()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementStateFollowPath
 
 // @f4 0x142c03c40
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementStateFollowPath'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementStateFollowPath;
@@ -1127,7 +1127,7 @@ void atexit_autoRegisterMovementStateFollowPath()
 
 // @f4 0x142c03c50
 namespace ns_atexit_MovementStateFollowPath_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementStateFollowPath::QClassAgentType::typeString'
 
 extern char typeString_MovementStateFollowPath;
 void BSFixedString_dtor(void *object);

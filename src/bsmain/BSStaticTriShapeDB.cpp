@@ -8839,7 +8839,7 @@ void BSBTreeFile_BPTree_NewRoot_BSStaticTriShapeDB(BSBTreeFile_BPTree* apThis, I
 
 // @f4 0x141c8b150  bsresource/bsresourceentrycache.h:69
 namespace ns_BSResource_REntryCache_NoOpFunctor_BSStaticTriShapeDB {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSResource::REntryCache<BSResource::EntryCacheTraits<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStat...
 
 void BSResource_REntryCache_NoOpFunctor_BSStaticTriShapeDB()
 {
@@ -10715,7 +10715,7 @@ void init_BSStaticTriShapeDB_ExtC()
 
 // @f4 0x142bfe2d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB()
 {

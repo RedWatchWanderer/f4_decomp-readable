@@ -475,7 +475,7 @@ void NiPosData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiPo
 }   // namespace ns_NiPosData_GetSequenceData
 
 // @f4 0x141c30140  gamebryo/corelibs/nianimation/NiPosData.cpp:104
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPosData::Create
 void NiPosData_CreateObject();
 
 void CreateNS_NiPosData_Create(void)

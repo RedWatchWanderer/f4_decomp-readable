@@ -4121,7 +4121,7 @@ void ReadSavedLookAtModifierBoneData(IAnimationStreamRead *arReadFrom, uint8_t *
 
 // @f4 0x141628540  bsanimation/BShkbAnimationGraph.cpp:1198
 namespace ns_AssignBoneWeights {
-// The owner.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct hkbGeneratorOutput
 {
     char* m_tracks;  // 0x00

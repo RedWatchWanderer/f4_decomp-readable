@@ -4386,7 +4386,7 @@ struct Context;
 struct Part;
 void BSSkin_Instance_MakeBonesReal(Part* part);
 
-// An object with an optional part at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSGeometry {
     char unknown000[0x140];
     Part* spSkinInstance;
@@ -4406,7 +4406,7 @@ namespace ns_BSDismember_lambda_e74b430e_helper_func_cdecl {
 struct Part;
 void BSSkin_Instance_MakeBonesReal(Part* part);
 
-// An object with an optional part at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSGeometry {
     char unknown000[0x140];
     Part* spSkinInstance;
@@ -14892,7 +14892,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b61fa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember()
 {
@@ -14901,7 +14901,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember
 
 // @f4 0x142b61fb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember()
 {
@@ -14909,7 +14909,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDis
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember
 
 // @f4 0x142b61fc0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember()
 {
@@ -14917,7 +14917,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember(
 
 // @f4 0x142b61fd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember()
 {
@@ -14926,7 +14926,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember()
 
 // @f4 0x142b61fe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember()
 {
@@ -14935,7 +14935,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember()
 
 // @f4 0x142b61ff0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember()
 {
@@ -15040,7 +15040,7 @@ void DestroyINISetting_iNumSteps_Dismemberment()
 
 // @f4 0x142b62080
 namespace ns_atexit_BSDismembermentExtraData_sTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSDismembermentExtraData::sTag'
 
 extern char BSDismembermentExtraData_sTag;
 void BSFixedString_dtor(void *object);
@@ -15050,7 +15050,7 @@ void atexit_BSDismembermentExtraData_sTag() { BSFixedString_dtor(&BSDismembermen
 
 // @f4 0x142b62090
 namespace ns_atexit_BSDismembermentLimbExtraData_sTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSDismembermentLimbExtraData::sTag'
 
 extern char BSDismembermentLimbExtraData_sTag;
 void BSFixedString_dtor(void *object);

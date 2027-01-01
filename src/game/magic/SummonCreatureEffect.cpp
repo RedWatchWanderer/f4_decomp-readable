@@ -2971,7 +2971,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd6290
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatureEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatureEffect()
 {
@@ -2980,7 +2980,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreat
 
 // @f4 0x142bd62a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect()
 {
@@ -2988,7 +2988,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Summo
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect
 
 // @f4 0x142bd62b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatureEffect()
 {
@@ -2996,7 +2996,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatu
 
 // @f4 0x142bd62c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect()
 {
@@ -3005,7 +3005,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEff
 
 // @f4 0x142bd62d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreatureEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreatureEffect()
 {
@@ -3014,7 +3014,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreature
 
 // @f4 0x142bd62e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect()
 {
@@ -3022,7 +3022,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect
 
 // @f4 0x142bd62f0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PlaceActorTagC'
 
 extern char PlaceActorTagC;
 void BSFixedString_dtor(void *object);

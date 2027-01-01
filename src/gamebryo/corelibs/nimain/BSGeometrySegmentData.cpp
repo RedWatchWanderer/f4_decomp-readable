@@ -5191,7 +5191,7 @@ void init_BSGeometrySegmentData_ms_RTTI()
 
 // @f4 0x142bfdfd0
 namespace ns_atexit_BSGeometrySegmentFlagData_SegmentBoneDefaultC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGeometrySegmentFlagData::SegmentBoneDefaultC'
 
 extern char BSGeometrySegmentFlagData_SegmentBoneDefaultC;
 void BSFixedString_dtor(void *object);
@@ -5201,7 +5201,7 @@ void atexit_BSGeometrySegmentFlagData_SegmentBoneDefaultC() { BSFixedString_dtor
 
 // @f4 0x142bfdfe0
 namespace ns_atexit_BSGeometrySegmentFlagData_SegmentBoneDisabledC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGeometrySegmentFlagData::SegmentBoneDisabledC'
 
 extern char BSGeometrySegmentFlagData_SegmentBoneDisabledC;
 void BSFixedString_dtor(void *object);

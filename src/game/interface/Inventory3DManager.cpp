@@ -9456,7 +9456,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bf25f0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Inventory3DManager()
 {
@@ -9464,7 +9464,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Inventory3D
 
 // @f4 0x142bf2600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DManager()
 {
@@ -9473,7 +9473,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DM
 
 // @f4 0x142bf2610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManager()
 {
@@ -9482,7 +9482,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManage
 
 // @f4 0x142bf2620
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DManager()
 {
@@ -9491,7 +9491,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DMa
 
 // @f4 0x142bf2630
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3DManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3DManager()
 {
@@ -9500,7 +9500,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3
 
 // @f4 0x142bf2640
 namespace ns_atexit_nsInventory3DManager_Active3DManagers {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsInventory3DManager::Active3DManagers'
 
 extern char nsInventory3DManager_Active3DManagers_at_8;
 void BSTScatterTableBase_dtor_Inventory3DManager(void *object);

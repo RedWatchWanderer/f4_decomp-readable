@@ -1091,7 +1091,7 @@ namespace ns_CombatController_RemoveTarget {
 struct Part;
 void CombatGroup_RemoveTarget_Actor(Part* part);
 
-// An object with an optional part at +0x40.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x40];
     Part* pCombatGroup;
@@ -1112,7 +1112,7 @@ namespace ns_CombatController_IsActoraCombatTarget {
 struct Part;
 bool CombatGroup_IsTarget(Part* part);
 
-// An object with an optional part at +0x40.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x40];
     Part* pCombatGroup;
@@ -1374,7 +1374,7 @@ struct CombatTargetSelector {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x118.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x118];
     CombatTargetSelector* spDefaultTargetSelector;
@@ -11701,7 +11701,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bc5710
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatController()
 {
@@ -11710,7 +11710,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatContr
 
 // @f4 0x142bc5720
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatController()
 {
@@ -11719,7 +11719,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Comba
 
 // @f4 0x142bc5730
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatController()
 {
@@ -11728,7 +11728,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatContro
 
 // @f4 0x142bc5740
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatController()
 {
@@ -11737,7 +11737,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatController(
 
 // @f4 0x142bc5750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatController()
 {
@@ -11746,7 +11746,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatControll
 
 // @f4 0x142bc5760
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatController()
 {
@@ -11755,7 +11755,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatController()
 
 // @f4 0x142bc5770
 namespace ns_atexit_CombatCanTunnelBlackboardFlag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatCanTunnelBlackboardFlag'
 
 extern char CombatCanTunnelBlackboardFlag;
 void BSFixedString_dtor(void *object);
@@ -11764,7 +11764,7 @@ void atexit_CombatCanTunnelBlackboardFlag() { BSFixedString_dtor(&CombatCanTunne
 }   // namespace ns_atexit_CombatCanTunnelBlackboardFlag
 
 // @f4 0x142bc5900
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatController::UpdateCurrentCombatStyle::chargingMovement'
 
 extern char chargingMovement;
 void BSFixedString_dtor(void *object);
@@ -11773,7 +11773,7 @@ void atexit_CombatController_UpdateCurrentCombatStyle_chargingMovement() { BSFix
 
 // @f4 0x142bc5910
 namespace ns_atexit_CombatController_UpdateCurrentCombatStyle_closeMovement {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatController::UpdateCurrentCombatStyle::closeMovement'
 
 extern char closeMovement;
 void BSFixedString_dtor(void *object);
@@ -11783,7 +11783,7 @@ void atexit_CombatController_UpdateCurrentCombatStyle_closeMovement() { BSFixedS
 
 // @f4 0x142bc5920
 namespace ns_atexit_CombatController_UpdateCurrentCombatStyle_flankingMovement {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatController::UpdateCurrentCombatStyle::flankingMovement'
 
 extern char flankingMovement;
 void BSFixedString_dtor(void *object);
@@ -11793,7 +11793,7 @@ void atexit_CombatController_UpdateCurrentCombatStyle_flankingMovement() { BSFix
 
 // @f4 0x142bc5930
 namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorTreeManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<CombatBehaviorTreeManager>::QInstance::instance'
 
 extern char instance_at_8_CombatController;
 void BSTScatterTableBase_dtor_CombatController(void *object);

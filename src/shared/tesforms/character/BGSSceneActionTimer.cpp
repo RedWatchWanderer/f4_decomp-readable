@@ -2707,7 +2707,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionTimer()
 
 // @f4 0x142b6dfb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer()
 {
@@ -2715,7 +2715,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAct
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer
 
 // @f4 0x142b6dfc0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer()
 {
@@ -2723,7 +2723,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActi
 
 // @f4 0x142b6dfd0
 namespace ns_atexit_SceneActionResultsCallBack_sCallbackTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SceneActionResultsCallBack::sCallbackTypeC'
 
 extern char SceneActionResultsCallBack_sCallbackTypeC;
 void BSFixedString_dtor(void *object);
@@ -2733,7 +2733,7 @@ void atexit_SceneActionResultsCallBack_sCallbackTypeC() { BSFixedString_dtor(&Sc
 
 // @f4 0x142b6dfe0
 namespace ns_atexit_SceneActionTimerInternal_AllQuestStageDataMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SceneActionTimerInternal::AllQuestStageDataMap'
 
 extern char AllQuestStageDataMap_at_8_BGSSceneActionTimer;
 void BSTScatterTableBase_dtor_BGSSceneActionTimer(void *object);

@@ -171,7 +171,7 @@ void Scaleform_GFx_MovieImpl_RestoreViewport(MovieImpl* apThis)
 
 // @f4 0x142108f20  Scaleform/gfx/GFx_PlayerImpl.cpp:4968
 namespace ns_Scaleform_GFx_MovieImpl_ScheduleGC {
-// Scaleform_GFx_MovieImpl_ScheduleGC: calls virtual function 12 of the object held at +0x18.
+// Scaleform_GFx_MovieImpl_ScheduleGC: calls ScheduleGC of the object held at +0x18.
 // src: reasoned (name unknown)
 class ASMovieRootBase {
 public:
@@ -2340,7 +2340,7 @@ void Scaleform_GFx_MovieImpl_StopDragCharacter(layout::MovieImpl* self, uint64_t
 }
 
 // @f4 0x14210a860  Scaleform/gfx/GFx_PlayerImpl.cpp:4963
-// Scaleform_GFx_MovieImpl_SuspendGC: calls virtual function 11 of the object held at +0x18.
+// Scaleform_GFx_MovieImpl_SuspendGC: calls SuspendGC of the object held at +0x18.
 // src: reasoned (name unknown)
 class Inner_14210a860 {
 public:

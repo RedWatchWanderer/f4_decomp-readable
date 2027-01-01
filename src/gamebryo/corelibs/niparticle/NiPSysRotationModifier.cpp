@@ -468,7 +468,7 @@ NiPSysRotationModifier::NiPSysRotationModifier()
 }   // namespace ns_NiPSysRotationModifier_ctor
 
 // @f4 0x141c78c30  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:170
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysRotationModifier::Create
 void NiPSysRotationModifier_CreateObject();
 
 void CreateNS_NiPSysRotationModifier_Create(void)

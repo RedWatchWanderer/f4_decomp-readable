@@ -697,7 +697,7 @@ float AiFormulas_AVDeriveRegenRate(void* secondary, void* arg)
 }
 
 // @f4 0x14065d7e0  shared/formulas/AiFormulas.cpp:1411
-// Same code as 0x14007b910 (matched). Original name unknown.
+// Same code as 0x14007b910 (matched). Original: AiFormulas::AVDeriveVoiceRate
 
 extern float fVoiceRateBase_uValue_str;
 
@@ -707,7 +707,7 @@ float AiFormulas_AVDeriveVoiceRate(const ActorValueOwner* apActor, const ActorVa
 }
 
 // @f4 0x14065d7f0  shared/formulas/AiFormulas.cpp:1668
-// Same code as 0x14007b910 (matched). Original name unknown.
+// Same code as 0x14007b910 (matched). Original: AiFormulas::AVDeriveBowSpeedBonus
 
 extern float fDefaultBowSpeedBonus_uValue_str;
 
@@ -2046,7 +2046,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b71b50
 namespace ns_atexit_CommandModeActivatePackageDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CommandModeActivatePackageDO_SC'
 
 extern char CommandModeActivatePackageDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -2056,7 +2056,7 @@ void atexit_CommandModeActivatePackageDO_SC() { BGSDefaultObject_dtor(&CommandMo
 
 // @f4 0x142b71b60
 namespace ns_atexit_CommandModeTravelPackageDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CommandModeTravelPackageDO_SC'
 
 extern char CommandModeTravelPackageDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -2066,7 +2066,7 @@ void atexit_CommandModeTravelPackageDO_SC() { BGSDefaultObject_dtor(&CommandMode
 
 // @f4 0x142b71b70
 namespace ns_atexit_LeaveWorkstationPackageDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LeaveWorkstationPackageDO_SC'
 
 extern char LeaveWorkstationPackageDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -2076,7 +2076,7 @@ void atexit_LeaveWorkstationPackageDO_SC() { BGSDefaultObject_dtor(&LeaveWorksta
 
 // @f4 0x142b71b80
 namespace ns_atexit_LinkedRefBroadcastSpeaker_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LinkedRefBroadcastSpeaker_DO'
 
 extern char LinkedRefBroadcastSpeaker_DO;
 void BGSDefaultObject_dtor(void *object);

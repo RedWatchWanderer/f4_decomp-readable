@@ -269,7 +269,7 @@ void* hkObjectWriter_dtor(hkObjectWriter* apArg1)
 
 // @f4 0x141935480  Havok/common/serialize/serialize/platform/hkPlatformObjectWriter.h:26
 namespace ns_hkPlatformObjectWriter_Cache_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -299,7 +299,7 @@ void hkPlatformObjectWriter_Cache_operator_new(unsigned long long nbytes)
 
 // @f4 0x1419354b0  Havok/common/serialize/copier/hkObjectCopier.h:26
 namespace ns_hkObjectCopier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

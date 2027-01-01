@@ -6028,7 +6028,7 @@ void* TESModel::QModelAsFixedString() {
 
 // @f4 0x1402a1980  gamebryo/corelibs/nimain/NiAVObject.h:257
 namespace ns_NiAVObject_QNoDismemberValidity {
-// An object with packed flags at +0x108.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiAVObject {
     char unknown000[0x108];
     uint64_t m_uFlags;
@@ -7182,7 +7182,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b61e30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismemberUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismemberUtils()
 {
@@ -7190,7 +7190,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismemberUtils
 
 // @f4 0x142b61e40
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils()
 {
@@ -7198,7 +7198,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberU
 
 // @f4 0x142b61e50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils()
 {

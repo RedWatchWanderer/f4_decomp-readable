@@ -332,7 +332,7 @@ void NiPSysBoxEmitter::ComputeVolumeInitialPositionAndVelocity(NiTransform &kEmi
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141c6d040  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:85
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysBoxEmitter::Create
 void NiPSysBoxEmitter_CreateObject();
 
 void CreateNS_NiPSysBoxEmitter_Create(void)

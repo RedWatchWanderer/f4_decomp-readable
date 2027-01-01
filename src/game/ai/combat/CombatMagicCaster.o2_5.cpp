@@ -2537,7 +2537,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bea730
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMagicCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMagicCaster()
 {
@@ -2545,7 +2545,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMagic
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMagicCaster
 
 // @f4 0x142bea740
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatMagicCaster()
 {
@@ -2553,7 +2553,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatMagicC
 
 // @f4 0x142bea750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatMagicCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatMagicCaster()
 {
@@ -2562,7 +2562,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatMagicCaster
 
 // @f4 0x142bea760
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatMagicCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatMagicCaster()
 {
@@ -2571,7 +2571,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatMagicCaster()
 
 // @f4 0x142bea770
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_CombatMagicCaster {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_CombatMagicCaster;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -2581,7 +2581,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_CombatMagicCaster() { BSTScatter
 
 // @f4 0x142bea780
 namespace ns_atexit_MagicDisarmRestrictionTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MagicDisarmRestrictionTimerKey'
 
 extern char MagicDisarmRestrictionTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -2591,7 +2591,7 @@ void atexit_MagicDisarmRestrictionTimerKey() { CombatBlackboardMemberBase_dtor(&
 
 // @f4 0x142bea790
 namespace ns_atexit_MagicParalyzeRestrictionTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MagicParalyzeRestrictionTimerKey'
 
 extern char MagicParalyzeRestrictionTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -2601,7 +2601,7 @@ void atexit_MagicParalyzeRestrictionTimerKey() { CombatBlackboardMemberBase_dtor
 
 // @f4 0x142bea7a0
 namespace ns_atexit_MagicReanimateRestrictionTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MagicReanimateRestrictionTimerKey'
 
 extern char MagicReanimateRestrictionTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -2611,7 +2611,7 @@ void atexit_MagicReanimateRestrictionTimerKey() { CombatBlackboardMemberBase_dto
 
 // @f4 0x142bea7b0
 namespace ns_atexit_MagicRestoreRestrictionTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MagicRestoreRestrictionTimerKey'
 
 extern char MagicRestoreRestrictionTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -2621,7 +2621,7 @@ void atexit_MagicRestoreRestrictionTimerKey() { CombatBlackboardMemberBase_dtor(
 
 // @f4 0x142bea7c0
 namespace ns_atexit_MagicScriptRestrictionTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MagicScriptRestrictionTimerKey'
 
 extern char MagicScriptRestrictionTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -2631,7 +2631,7 @@ void atexit_MagicScriptRestrictionTimerKey() { CombatBlackboardMemberBase_dtor(&
 
 // @f4 0x142bea7d0
 namespace ns_atexit_MagicStaggerRestrictionTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MagicStaggerRestrictionTimerKey'
 
 extern char MagicStaggerRestrictionTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -2641,7 +2641,7 @@ void atexit_MagicStaggerRestrictionTimerKey() { CombatBlackboardMemberBase_dtor(
 
 // @f4 0x142bea7e0
 namespace ns_atexit_MagicSummonRestrictionTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MagicSummonRestrictionTimerKey'
 
 extern char MagicSummonRestrictionTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);

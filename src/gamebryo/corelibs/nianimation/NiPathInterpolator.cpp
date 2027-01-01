@@ -1370,7 +1370,7 @@ namespace ns_NiPathInterpolator_SetConstantVelocityData {
 // Computes the object's current value.  src: reasoned name
 extern "C" float NiPathInterpolator_GetTotalPathLength(void* aSelf);
 
-// The object.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiPathInterpolator
 {
     char pad000[0x18];

@@ -2747,7 +2747,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathingRequest()
 
 // @f4 0x142c021a0
 namespace ns_atexit_autoRegisterBSPathingRequest {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterBSPathingRequest'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterBSPathingRequest;
@@ -2759,7 +2759,7 @@ void atexit_autoRegisterBSPathingRequest()
 }   // namespace ns_atexit_autoRegisterBSPathingRequest
 
 // @f4 0x142c021b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<NullPathBuilderTracker>::QInstance::instance'
 
 extern char BSTSingletonImplicit_NullPathBuilderTracker_QInstance_instance;
 void NullPathBuilderTracker_dtor(void *object);

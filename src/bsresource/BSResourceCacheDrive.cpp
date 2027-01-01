@@ -4381,7 +4381,7 @@ void init_BSResource_CacheEventSource()
 
 // @f4 0x142bfdf60
 namespace ns_atexit_BSResource_AllocNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSResource::AllocNameC'
 
 extern char AllocNameC_BSResourceCacheDrive;
 void BSFixedString_dtor(void *object);
@@ -4390,7 +4390,7 @@ void atexit_BSResource_AllocNameC() { BSFixedString_dtor(&AllocNameC_BSResourceC
 }   // namespace ns_atexit_BSResource_AllocNameC
 
 // @f4 0x142bfdf70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSResource::CacheEventSource'
 
 extern char BSResource_CacheEventSource;
 void BSTEventSource_BSResource_CacheEvent_dtor(void *object);

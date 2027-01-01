@@ -1284,7 +1284,7 @@ extern "C" void Main_UpdateNonRenderSafeAITasks(Main* self)
 
 // @f4 0x140d3b5c0  game/misc/Main.cpp:11057
 namespace ns_Main_RequestQuitGame {
-// An object with a byte flag at +0x24.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Main {
     char unknown000[0x24];
     uint8_t bQuitGame;
@@ -3554,7 +3554,7 @@ void ThreadEntryFunc()
 
 // @f4 0x140d42520  game/misc/Main.cpp:9839
 namespace ns_Main_lambda_ae04aed5_helper_func_cdecl {
-// Same code as 0x1400e33f0 (matched). Original name unknown.
+// Same code as 0x1400e33f0 (matched). Original: <lambda>::<helper_func_cdecl>
 
 class TaskQueueInterface;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
@@ -8763,7 +8763,7 @@ struct Second {
     char unknown000[1];
 };
 
-// An object with members at +0x18 and +0x20.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSAudioInit {
     char unknown000[0x18];
     BSFixedString SystemName;

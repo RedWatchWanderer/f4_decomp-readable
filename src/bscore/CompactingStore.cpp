@@ -3227,7 +3227,7 @@ int RegisterExitDestructor_std_Generic_error_category()
 
 // @f4 0x142bfd3b0
 namespace ns_atexit_CompactingStore_NoopMoveCallback_instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'CompactingStore::NoopMoveCallback::instance'
 
 extern char CompactingStore_MoveCallback_vftable;
 extern void* CompactingStore_NoopMoveCallback_instance;

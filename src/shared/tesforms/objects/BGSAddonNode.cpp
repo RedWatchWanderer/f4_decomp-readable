@@ -2846,7 +2846,7 @@ void BSTArray_InitialReserve_BGSAddonNodeSoundHandleExtra(void* self, uint32_t a
 
 // @f4 0x1402e4250  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAddonNodeSoundHandleExtra {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<BGSAddonNodeSoundHandleExtra *,BSTSmartPointer<(anonymous namespace)::Add...
 
 void BSTScatterTableKernel_NoOpFunctor_BGSAddonNodeSoundHandleExtra()
 {

@@ -1878,7 +1878,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementMessageNewPath()
 
 // @f4 0x142c03e80
 namespace ns_atexit_autoRegisterMovementMessageNewPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessageNewPath'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessageNewPath;
@@ -1891,7 +1891,7 @@ void atexit_autoRegisterMovementMessageNewPath()
 
 // @f4 0x142c03e90
 namespace ns_atexit_autoRegisterMovementMessagePathComplete {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessagePathComplete'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessagePathComplete;
@@ -1903,7 +1903,7 @@ void atexit_autoRegisterMovementMessagePathComplete()
 }   // namespace ns_atexit_autoRegisterMovementMessagePathComplete
 
 // @f4 0x142c03ea0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessagePathFailed'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessagePathFailed;

@@ -8984,7 +8984,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bcb980
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarterMenu()
 {
@@ -8992,7 +8992,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarterMenu(
 
 // @f4 0x142bcb990
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarterMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarterMenu()
 {
@@ -9001,7 +9001,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarterMenu()
 
 // @f4 0x142bcb9a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BarterMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BarterMenu()
 {
@@ -9010,7 +9010,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BarterMenu()
 
 // @f4 0x142bcb9b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BarterMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BarterMenu()
 {
@@ -9019,7 +9019,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BarterMenu()
 
 // @f4 0x142bcb9c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BarterMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BarterMenu()
 {
@@ -9028,7 +9028,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BarterMenu()
 
 // @f4 0x142bcb9d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BarterMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BarterMenu()
 {
@@ -9037,7 +9037,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BarterMenu
 
 // @f4 0x142bcb9e0
 namespace ns_atexit_UserEvents_QCancel_CancelStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QCancel::CancelStr'
 
 extern char UserEvents_QCancel_CancelStr;
 void BSFixedString_dtor(void *object);
@@ -9047,7 +9047,7 @@ void atexit_UserEvents_QCancel_CancelStr() { BSFixedString_dtor(&UserEvents_QCan
 
 // @f4 0x142bcb9f0
 namespace ns_atexit_UserEvents_QL3_L3Str {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QL3::L3Str'
 
 extern char UserEvents_QL3_L3Str;
 void BSFixedString_dtor(void *object);
@@ -9056,7 +9056,7 @@ void atexit_UserEvents_QL3_L3Str() { BSFixedString_dtor(&UserEvents_QL3_L3Str); 
 }   // namespace ns_atexit_UserEvents_QL3_L3Str
 
 // @f4 0x142bcba00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QR3::R3Str'
 
 extern char UserEvents_QR3_R3Str;
 void BSFixedString_dtor(void *object);
@@ -9065,7 +9065,7 @@ void atexit_UserEvents_QR3_R3Str() { BSFixedString_dtor(&UserEvents_QR3_R3Str); 
 
 // @f4 0x142bcba10
 namespace ns_atexit_UserEvents_QRShoulder_RShoulderStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QRShoulder::RShoulderStr'
 
 extern char UserEvents_QRShoulder_RShoulderStr;
 void BSFixedString_dtor(void *object);
@@ -9075,7 +9075,7 @@ void atexit_UserEvents_QRShoulder_RShoulderStr() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bcba20
 namespace ns_atexit_UserEvents_QXButton_XButtonStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QXButton::XButtonStr'
 
 extern char UserEvents_QXButton_XButtonStr;
 void BSFixedString_dtor(void *object);
@@ -9085,7 +9085,7 @@ void atexit_UserEvents_QXButton_XButtonStr() { BSFixedString_dtor(&UserEvents_QX
 
 // @f4 0x142bcba30
 namespace ns_atexit_UserEvents_QYButton_YButtonStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QYButton::YButtonStr'
 
 extern char UserEvents_QYButton_YButtonStr;
 void BSFixedString_dtor(void *object);

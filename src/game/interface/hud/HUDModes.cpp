@@ -4291,7 +4291,7 @@ void init_pVaultBoyConditionImageModesA()
 
 // @f4 0x142bc9760
 namespace ns_atexit_HUDMode_QActivateTypeMode_ActivateTypeModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QActivateTypeMode::ActivateTypeModeMode'
 
 extern char ActivateTypeModeMode;
 void BSFixedString_dtor(void *object);
@@ -4301,7 +4301,7 @@ void atexit_HUDMode_QActivateTypeMode_ActivateTypeModeMode() { BSFixedString_dto
 
 // @f4 0x142bc9770
 namespace ns_atexit_HUDMode_QAll_AllMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QAll::AllMode'
 
 extern char AllMode;
 void BSFixedString_dtor(void *object);
@@ -4311,7 +4311,7 @@ void atexit_HUDMode_QAll_AllMode() { BSFixedString_dtor(&AllMode); }
 
 // @f4 0x142bc9780
 namespace ns_atexit_HUDMode_QAutoVanity_AutoVanityMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QAutoVanity::AutoVanityMode'
 
 extern char AutoVanityMode;
 void BSFixedString_dtor(void *object);
@@ -4321,7 +4321,7 @@ void atexit_HUDMode_QAutoVanity_AutoVanityMode() { BSFixedString_dtor(&AutoVanit
 
 // @f4 0x142bc9790
 namespace ns_atexit_HUDMode_QBookMode_BookModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QBookMode::BookModeMode'
 
 extern char BookModeMode;
 void BSFixedString_dtor(void *object);
@@ -4331,7 +4331,7 @@ void atexit_HUDMode_QBookMode_BookModeMode() { BSFixedString_dtor(&BookModeMode)
 
 // @f4 0x142bc97a0
 namespace ns_atexit_HUDMode_QCharGen_Init_CharGen_InitMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QCharGen_Init::CharGen_InitMode'
 
 extern char CharGen_InitMode;
 void BSFixedString_dtor(void *object);
@@ -4341,7 +4341,7 @@ void atexit_HUDMode_QCharGen_Init_CharGen_InitMode() { BSFixedString_dtor(&CharG
 
 // @f4 0x142bc97b0
 namespace ns_atexit_HUDMode_QCharGen_WalkingToVault_CharGen_WalkingToVaultMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QCharGen_WalkingToVault::CharGen_WalkingToVaultMode'
 
 extern char CharGen_WalkingToVaultMode;
 void BSFixedString_dtor(void *object);
@@ -4351,7 +4351,7 @@ void atexit_HUDMode_QCharGen_WalkingToVault_CharGen_WalkingToVaultMode() { BSFix
 
 // @f4 0x142bc97c0
 namespace ns_atexit_HUDMode_QContainerMode_ContainerModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QContainerMode::ContainerModeMode'
 
 extern char ContainerModeMode;
 void BSFixedString_dtor(void *object);
@@ -4361,7 +4361,7 @@ void atexit_HUDMode_QContainerMode_ContainerModeMode() { BSFixedString_dtor(&Con
 
 // @f4 0x142bc97d0
 namespace ns_atexit_HUDMode_QDialogueCameraMode_DialogueCameraModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QDialogueCameraMode::DialogueCameraModeMode'
 
 extern char DialogueCameraModeMode;
 void BSFixedString_dtor(void *object);
@@ -4371,7 +4371,7 @@ void atexit_HUDMode_QDialogueCameraMode_DialogueCameraModeMode() { BSFixedString
 
 // @f4 0x142bc97e0
 namespace ns_atexit_HUDMode_QDialogueMode_DialogueModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QDialogueMode::DialogueModeMode'
 
 extern char DialogueModeMode;
 void BSFixedString_dtor(void *object);
@@ -4381,7 +4381,7 @@ void atexit_HUDMode_QDialogueMode_DialogueModeMode() { BSFixedString_dtor(&Dialo
 
 // @f4 0x142bc97f0
 namespace ns_atexit_HUDMode_QEndingVideo_EndingVideoMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QEndingVideo::EndingVideoMode'
 
 extern char EndingVideoMode;
 void BSFixedString_dtor(void *object);
@@ -4391,7 +4391,7 @@ void atexit_HUDMode_QEndingVideo_EndingVideoMode() { BSFixedString_dtor(&EndingV
 
 // @f4 0x142bc9800
 namespace ns_atexit_HUDMode_QFavor_FavorMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QFavor::FavorMode'
 
 extern char FavorMode;
 void BSFixedString_dtor(void *object);
@@ -4401,7 +4401,7 @@ void atexit_HUDMode_QFavor_FavorMode() { BSFixedString_dtor(&FavorMode); }
 
 // @f4 0x142bc9810
 namespace ns_atexit_HUDMode_QFurnitureEnterExit_FurnitureEnterExitMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QFurnitureEnterExit::FurnitureEnterExitMode'
 
 extern char FurnitureEnterExitMode;
 void BSFixedString_dtor(void *object);
@@ -4411,7 +4411,7 @@ void atexit_HUDMode_QFurnitureEnterExit_FurnitureEnterExitMode() { BSFixedString
 
 // @f4 0x142bc9820
 namespace ns_atexit_HUDMode_QHolotape_HolotapeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QHolotape::HolotapeMode'
 
 extern char HolotapeMode;
 void BSFixedString_dtor(void *object);
@@ -4421,7 +4421,7 @@ void atexit_HUDMode_QHolotape_HolotapeMode() { BSFixedString_dtor(&HolotapeMode)
 
 // @f4 0x142bc9830
 namespace ns_atexit_HUDMode_QInsideMemory_InsideMemoryMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QInsideMemory::InsideMemoryMode'
 
 extern char InsideMemoryMode;
 void BSFixedString_dtor(void *object);
@@ -4431,7 +4431,7 @@ void atexit_HUDMode_QInsideMemory_InsideMemoryMode() { BSFixedString_dtor(&Insid
 
 // @f4 0x142bc9840
 namespace ns_atexit_HUDMode_QInspectMode_InspectModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QInspectMode::InspectModeMode'
 
 extern char InspectModeMode;
 void BSFixedString_dtor(void *object);
@@ -4441,7 +4441,7 @@ void atexit_HUDMode_QInspectMode_InspectModeMode() { BSFixedString_dtor(&Inspect
 
 // @f4 0x142bc9850
 namespace ns_atexit_HUDMode_QInvalid_InvalidMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QInvalid::InvalidMode'
 
 extern char InvalidMode;
 void BSFixedString_dtor(void *object);
@@ -4451,7 +4451,7 @@ void atexit_HUDMode_QInvalid_InvalidMode() { BSFixedString_dtor(&InvalidMode); }
 
 // @f4 0x142bc9860
 namespace ns_atexit_HUDMode_QIronSights_IronSightsMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QIronSights::IronSightsMode'
 
 extern char IronSightsMode;
 void BSFixedString_dtor(void *object);
@@ -4461,7 +4461,7 @@ void atexit_HUDMode_QIronSights_IronSightsMode() { BSFixedString_dtor(&IronSight
 
 // @f4 0x142bc9870
 namespace ns_atexit_HUDMode_QLoading_LoadingMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QLoading::LoadingMode'
 
 extern char LoadingMode;
 void BSFixedString_dtor(void *object);
@@ -4471,7 +4471,7 @@ void atexit_HUDMode_QLoading_LoadingMode() { BSFixedString_dtor(&LoadingMode); }
 
 // @f4 0x142bc9880
 namespace ns_atexit_HUDMode_QLockpickingMode_LockpickingModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QLockpickingMode::LockpickingModeMode'
 
 extern char LockpickingModeMode;
 void BSFixedString_dtor(void *object);
@@ -4481,7 +4481,7 @@ void atexit_HUDMode_QLockpickingMode_LockpickingModeMode() { BSFixedString_dtor(
 
 // @f4 0x142bc9890
 namespace ns_atexit_HUDMode_QLooksMenu_LooksMenuMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QLooksMenu::LooksMenuMode'
 
 extern char LooksMenuMode;
 void BSFixedString_dtor(void *object);
@@ -4491,7 +4491,7 @@ void atexit_HUDMode_QLooksMenu_LooksMenuMode() { BSFixedString_dtor(&LooksMenuMo
 
 // @f4 0x142bc98a0
 namespace ns_atexit_HUDMode_QMessageMode_MessageModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QMessageMode::MessageModeMode'
 
 extern char MessageModeMode;
 void BSFixedString_dtor(void *object);
@@ -4501,7 +4501,7 @@ void atexit_HUDMode_QMessageMode_MessageModeMode() { BSFixedString_dtor(&Message
 
 // @f4 0x142bc98b0
 namespace ns_atexit_HUDMode_QMovementDisabled_MovementDisabledMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QMovementDisabled::MovementDisabledMode'
 
 extern char MovementDisabledMode;
 void BSFixedString_dtor(void *object);
@@ -4511,7 +4511,7 @@ void atexit_HUDMode_QMovementDisabled_MovementDisabledMode() { BSFixedString_dto
 
 // @f4 0x142bc98c0
 namespace ns_atexit_HUDMode_QNone_NoneMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QNone::NoneMode'
 
 extern char NoneMode;
 void BSFixedString_dtor(void *object);
@@ -4521,7 +4521,7 @@ void atexit_HUDMode_QNone_NoneMode() { BSFixedString_dtor(&NoneMode); }
 
 // @f4 0x142bc98d0
 namespace ns_atexit_HUDMode_QPauseMode_PauseModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QPauseMode::PauseModeMode'
 
 extern char PauseModeMode;
 void BSFixedString_dtor(void *object);
@@ -4531,7 +4531,7 @@ void atexit_HUDMode_QPauseMode_PauseModeMode() { BSFixedString_dtor(&PauseModeMo
 
 // @f4 0x142bc98e0
 namespace ns_atexit_HUDMode_QPipboy_PipboyMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QPipboy::PipboyMode'
 
 extern char PipboyMode;
 void BSFixedString_dtor(void *object);
@@ -4541,7 +4541,7 @@ void atexit_HUDMode_QPipboy_PipboyMode() { BSFixedString_dtor(&PipboyMode); }
 
 // @f4 0x142bc98f0
 namespace ns_atexit_HUDMode_QPowerArmor_PowerArmorMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QPowerArmor::PowerArmorMode'
 
 extern char PowerArmorMode;
 void BSFixedString_dtor(void *object);
@@ -4580,7 +4580,7 @@ extern "C" void atexit_HUDModes_PowerArmorCanBeVisible_PowerArmorModesS()
 
 // @f4 0x142bc9970
 namespace ns_atexit_HUDMode_QScopeMenu_ScopeMenuMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QScopeMenu::ScopeMenuMode'
 
 extern char ScopeMenuMode;
 void BSFixedString_dtor(void *object);
@@ -4590,7 +4590,7 @@ void atexit_HUDMode_QScopeMenu_ScopeMenuMode() { BSFixedString_dtor(&ScopeMenuMo
 
 // @f4 0x142bc9980
 namespace ns_atexit_HUDMode_QSitWaitMode_SitWaitModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QSitWaitMode::SitWaitModeMode'
 
 extern char SitWaitModeMode;
 void BSFixedString_dtor(void *object);
@@ -4600,7 +4600,7 @@ void atexit_HUDMode_QSitWaitMode_SitWaitModeMode() { BSFixedString_dtor(&SitWait
 
 // @f4 0x142bc9990
 namespace ns_atexit_HUDMode_QSleepWaitMode_SleepWaitModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QSleepWaitMode::SleepWaitModeMode'
 
 extern char SleepWaitModeMode;
 void BSFixedString_dtor(void *object);
@@ -4610,7 +4610,7 @@ void atexit_HUDMode_QSleepWaitMode_SleepWaitModeMode() { BSFixedString_dtor(&Sle
 
 // @f4 0x142bc99a0
 namespace ns_atexit_HUDMode_QSpecialMode_SpecialModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QSpecialMode::SpecialModeMode'
 
 extern char SpecialModeMode;
 void BSFixedString_dtor(void *object);
@@ -4620,7 +4620,7 @@ void atexit_HUDMode_QSpecialMode_SpecialModeMode() { BSFixedString_dtor(&Special
 
 // @f4 0x142bc99b0
 namespace ns_atexit_HUDMode_QTerminalMode_TerminalModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QTerminalMode::TerminalModeMode'
 
 extern char TerminalModeMode;
 void BSFixedString_dtor(void *object);
@@ -4630,7 +4630,7 @@ void atexit_HUDMode_QTerminalMode_TerminalModeMode() { BSFixedString_dtor(&Termi
 
 // @f4 0x142bc99c0
 namespace ns_atexit_HUDMode_QVATS_VATSMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QVATS::VATSMode'
 
 extern char VATSMode;
 void BSFixedString_dtor(void *object);
@@ -4640,7 +4640,7 @@ void atexit_HUDMode_QVATS_VATSMode() { BSFixedString_dtor(&VATSMode); }
 
 // @f4 0x142bc99d0
 namespace ns_atexit_HUDMode_QVATSPlayback_VATSPlaybackMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QVATSPlayback::VATSPlaybackMode'
 
 extern char VATSPlaybackMode;
 void BSFixedString_dtor(void *object);
@@ -4650,7 +4650,7 @@ void atexit_HUDMode_QVATSPlayback_VATSPlaybackMode() { BSFixedString_dtor(&VATSP
 
 // @f4 0x142bc99e0
 namespace ns_atexit_HUDMode_QVertibirdMode_VertibirdModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QVertibirdMode::VertibirdModeMode'
 
 extern char VertibirdModeMode;
 void BSFixedString_dtor(void *object);
@@ -4660,7 +4660,7 @@ void atexit_HUDMode_QVertibirdMode_VertibirdModeMode() { BSFixedString_dtor(&Ver
 
 // @f4 0x142bc99f0
 namespace ns_atexit_HUDMode_QWorkshopCaravanMode_WorkshopCaravanModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QWorkshopCaravanMode::WorkshopCaravanModeMode'
 
 extern char WorkshopCaravanModeMode;
 void BSFixedString_dtor(void *object);
@@ -4670,7 +4670,7 @@ void atexit_HUDMode_QWorkshopCaravanMode_WorkshopCaravanModeMode() { BSFixedStri
 
 // @f4 0x142bc9a00
 namespace ns_atexit_HUDMode_QWorkshopMode_WorkshopModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QWorkshopMode::WorkshopModeMode'
 
 extern char WorkshopModeMode;
 void BSFixedString_dtor(void *object);
@@ -4811,7 +4811,7 @@ extern "C" void atexit_pCrosshairModesA()
 
 // @f4 0x142bc9bd0
 namespace ns_atexit_pDefaultModesA {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::pDefaultModesA'
 
 extern char pDefaultModesA;
 void BSFixedString_dtor(void *object);

@@ -3208,7 +3208,7 @@ void atexit_InactiveMonitorsA()
 
 // @f4 0x142bfcec0
 namespace ns_atexit_XAudio2Name {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::XAudio2Name'
 
 extern char XAudio2Name;
 void BSFixedString_dtor(void *object);

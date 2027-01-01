@@ -524,7 +524,7 @@ NiPSysGravityModifier::NiPSysGravityModifier()
 }   // namespace ns_NiPSysGravityModifier_ctor
 
 // @f4 0x141c60350  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:353
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysGravityModifier::Create
 void NiPSysGravityModifier_CreateObject();
 
 void CreateNS_NiPSysGravityModifier_Create(void)

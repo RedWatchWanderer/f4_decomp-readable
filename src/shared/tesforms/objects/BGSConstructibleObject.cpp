@@ -3865,7 +3865,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142b62a40
 namespace ns_atexit_CraftedItemDLC03_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CraftedItemDLC03_DO'
 
 extern char CraftedItemDLC03_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3875,7 +3875,7 @@ void atexit_CraftedItemDLC03_DO() { BGSDefaultObject_dtor(&CraftedItemDLC03_DO);
 
 // @f4 0x142b62a50
 namespace ns_atexit_NukaColaRecipe_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NukaColaRecipe_DO'
 
 extern char NukaColaRecipe_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3885,7 +3885,7 @@ void atexit_NukaColaRecipe_DO() { BGSDefaultObject_dtor(&NukaColaRecipe_DO); }
 
 // @f4 0x142b62a60
 namespace ns_atexit_RecipeMenuArtMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RecipeMenuArtMap'
 
 extern char RecipeMenuArtMap_at_8;
 void BSTScatterTableBase_dtor_BGSArtObject(void *object);

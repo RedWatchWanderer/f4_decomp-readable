@@ -8963,7 +8963,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142becbd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMisc {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMisc()
 {
@@ -8972,7 +8972,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142becbe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMisc {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMisc()
 {
@@ -8981,7 +8981,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142becbf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMisc {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMisc()
 {
@@ -8990,7 +8990,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMisc()
 
 // @f4 0x142becc00
 namespace ns_atexit_CheckUnreachableTargetTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CheckUnreachableTargetTree'
 
 extern char CheckUnreachableTargetTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -9000,7 +9000,7 @@ void atexit_CheckUnreachableTargetTree() { CombatBehaviorTree_dtor(&CheckUnreach
 
 // @f4 0x142becc10
 namespace ns_atexit_FindValidLocationTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FindValidLocationTree'
 
 extern char FindValidLocationTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -9010,7 +9010,7 @@ void atexit_FindValidLocationTree() { CombatBehaviorTree_dtor(&FindValidLocation
 
 // @f4 0x142becc20
 namespace ns_atexit_ReturnToCombatAreaTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ReturnToCombatAreaTree'
 
 extern char ReturnToCombatAreaTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -9105,7 +9105,7 @@ void atexit_registerCombatDisableActionController()
 
 // @f4 0x142beccc0
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatState {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Co...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatState;
 void BSFixedString_dtor(void *object);
@@ -9115,7 +9115,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatState() { BSFixedString
 
 // @f4 0x142beccd0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatUnreachableTargetAddedEvent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForEvent<CombatUnreachableTargetAddedEvent const > >::GetClassType...'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatUnreachableTargetAddedEvent;
 void BSFixedString_dtor(void *object);
@@ -9125,7 +9125,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatUnreachableTargetAddedEv
 
 // @f4 0x142becce0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCheckUnreachableTarget {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorCheckUnreachableTarget>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCheckUnreachableTarget;
 void BSFixedString_dtor(void *object);
@@ -9135,7 +9135,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCheckUnreachable
 
 // @f4 0x142beccf0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindValidLocation {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocation>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindValidLocation;
 void BSFixedString_dtor(void *object);
@@ -9144,7 +9144,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindValidLocatio
 }   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindValidLocation
 
 // @f4 0x142becd00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationLargeActor>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindValidLocationLargeActor;
 void BSFixedString_dtor(void *object);
@@ -9153,7 +9153,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindValidLocatio
 
 // @f4 0x142becd10
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindValidLocationOnNavmesh {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationOnNavmesh>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindValidLocationOnNavmesh;
 void BSFixedString_dtor(void *object);
@@ -9163,7 +9163,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindValidLocatio
 
 // @f4 0x142becd20
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorReturnToCombatArea {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorReturnToCombatArea>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorReturnToCombatArea;
 void BSFixedString_dtor(void *object);

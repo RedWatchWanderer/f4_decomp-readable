@@ -10351,7 +10351,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc5420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedGun {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedGun()
 {
@@ -10360,7 +10360,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142bc5430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedGun {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedGun()
 {
@@ -10369,7 +10369,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bc5440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGun {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGun()
 {
@@ -10377,7 +10377,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRanged
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGun
 
 // @f4 0x142bc5450
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GunTree'
 
 extern char GunTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -10412,7 +10412,7 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextGun()
 
 // @f4 0x142bc54c0
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_float_Actor {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorE...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_float_Actor;
 void BSFixedString_dtor(void *object);
@@ -10422,7 +10422,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_floa
 
 // @f4 0x142bc54d0
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGun {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextGun,bool (__...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGun;
 void BSFixedString_dtor(void *object);
@@ -10432,7 +10432,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGun() { 
 
 // @f4 0x142bc54e0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_IndexChildSelector {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<IndexChildSelector> >::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_IndexChildSelector;
 void BSFixedString_dtor(void *object);
@@ -10442,7 +10442,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_IndexChildSelector() { BSFixed
 
 // @f4 0x142bc54f0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLoopFallbackSelector {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoopFallbackSelector<NextChildSelector> >::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLoopFallbackSelector;
 void BSFixedString_dtor(void *object);
@@ -10452,7 +10452,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLoopFallbackSele
 
 // @f4 0x142bc5500
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunBurstFire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunBurstFire>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunBurstFire;
 void BSFixedString_dtor(void *object);
@@ -10462,7 +10462,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunBurstFire() {
 
 // @f4 0x142bc5510
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunFire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunFire>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_GetClassType_type;
 void BSFixedString_dtor(void *object);
@@ -10472,7 +10472,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunFire() { BSFi
 
 // @f4 0x142bc5520
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunFireCharge {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunFireCharge>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunFireCharge;
 void BSFixedString_dtor(void *object);
@@ -10482,7 +10482,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunFireCharge() 
 
 // @f4 0x142bc5530
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReload {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunReload>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReload;
 void BSFixedString_dtor(void *object);
@@ -10492,7 +10492,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReload() { BS
 
 // @f4 0x142bc5540
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReloadBehindCover {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunReloadBehindCover>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReloadBehindCover;
 void BSFixedString_dtor(void *object);
@@ -10502,7 +10502,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReloadBehindC
 
 // @f4 0x142bc5550
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveBurstFire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveBurstFire>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveBurstFire;
 void BSFixedString_dtor(void *object);
@@ -10512,7 +10512,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveBu
 
 // @f4 0x142bc5560
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFire {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveFire>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFire;
 void BSFixedString_dtor(void *object);
@@ -10522,7 +10522,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFi
 
 // @f4 0x142bc5570
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFireCharge {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunSuppressiveFireCharge>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFireCharge;
 void BSFixedString_dtor(void *object);

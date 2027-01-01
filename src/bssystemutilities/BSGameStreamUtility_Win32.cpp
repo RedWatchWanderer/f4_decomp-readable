@@ -50,7 +50,7 @@ void* BSGameStreamUtility_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x142c0bdd0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGameStreamUtility::QInstance::gameStreamUtilityS'
 
 extern char gameStreamUtilityS;
 void BSGameStreamUtility_dtor(void *object);

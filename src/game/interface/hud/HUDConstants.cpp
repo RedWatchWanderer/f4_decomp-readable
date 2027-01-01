@@ -337,7 +337,7 @@ void InitializeHdtUpdateHudOpacityFixedString()
 
 // @f4 0x142bc84a0
 namespace ns_atexit_HUDCRC32_HDT_FLASH_METER {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_FLASH_METER'
 
 extern char HUDCRC32_HDT_FLASH_METER;
 void BSFixedString_dtor(void *object);
@@ -347,7 +347,7 @@ void atexit_HUDCRC32_HDT_FLASH_METER() { BSFixedString_dtor(&HUDCRC32_HDT_FLASH_
 
 // @f4 0x142bc84b0
 namespace ns_atexit_HUDCRC32_HDT_HIDE_METER {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_HIDE_METER'
 
 extern char HUDCRC32_HDT_HIDE_METER;
 void BSFixedString_dtor(void *object);
@@ -357,7 +357,7 @@ void atexit_HUDCRC32_HDT_HIDE_METER() { BSFixedString_dtor(&HUDCRC32_HDT_HIDE_ME
 
 // @f4 0x142bc84c0
 namespace ns_atexit_HUDCRC32_HDT_HIDE_STEALTH_METER {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_HIDE_STEALTH_METER'
 
 extern char HUDCRC32_HDT_HIDE_STEALTH_METER;
 void BSFixedString_dtor(void *object);
@@ -367,7 +367,7 @@ void atexit_HUDCRC32_HDT_HIDE_STEALTH_METER() { BSFixedString_dtor(&HUDCRC32_HDT
 
 // @f4 0x142bc84d0
 namespace ns_atexit_HUDCRC32_HDT_HIDE_SUBTITLE {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_HIDE_SUBTITLE'
 
 extern char HUDCRC32_HDT_HIDE_SUBTITLE;
 void BSFixedString_dtor(void *object);
@@ -376,7 +376,7 @@ void atexit_HUDCRC32_HDT_HIDE_SUBTITLE() { BSFixedString_dtor(&HUDCRC32_HDT_HIDE
 }   // namespace ns_atexit_HUDCRC32_HDT_HIDE_SUBTITLE
 
 // @f4 0x142bc84e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_INVALID'
 
 extern char HUDCRC32_HDT_INVALID;
 void BSFixedString_dtor(void *object);
@@ -385,7 +385,7 @@ void atexit_HUDCRC32_HDT_INVALID() { BSFixedString_dtor(&HUDCRC32_HDT_INVALID); 
 
 // @f4 0x142bc84f0
 namespace ns_atexit_HUDCRC32_HDT_LOCATION_DISCOVERED {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_LOCATION_DISCOVERED'
 
 extern char HUDCRC32_HDT_LOCATION_DISCOVERED;
 void BSFixedString_dtor(void *object);
@@ -395,7 +395,7 @@ void atexit_HUDCRC32_HDT_LOCATION_DISCOVERED() { BSFixedString_dtor(&HUDCRC32_HD
 
 // @f4 0x142bc8500
 namespace ns_atexit_HUDCRC32_HDT_OBJECTIVE_ADDED {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_OBJECTIVE_ADDED'
 
 extern char HUDCRC32_HDT_OBJECTIVE_ADDED;
 void BSFixedString_dtor(void *object);
@@ -405,7 +405,7 @@ void atexit_HUDCRC32_HDT_OBJECTIVE_ADDED() { BSFixedString_dtor(&HUDCRC32_HDT_OB
 
 // @f4 0x142bc8510
 namespace ns_atexit_HUDCRC32_HDT_OBJECTIVE_COMPLETED {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_OBJECTIVE_COMPLETED'
 
 extern char HUDCRC32_HDT_OBJECTIVE_COMPLETED;
 void BSFixedString_dtor(void *object);
@@ -415,7 +415,7 @@ void atexit_HUDCRC32_HDT_OBJECTIVE_COMPLETED() { BSFixedString_dtor(&HUDCRC32_HD
 
 // @f4 0x142bc8520
 namespace ns_atexit_HUDCRC32_HDT_OBJECTIVE_FAILED {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_OBJECTIVE_FAILED'
 
 extern char HUDCRC32_HDT_OBJECTIVE_FAILED;
 void BSFixedString_dtor(void *object);
@@ -425,7 +425,7 @@ void atexit_HUDCRC32_HDT_OBJECTIVE_FAILED() { BSFixedString_dtor(&HUDCRC32_HDT_O
 
 // @f4 0x142bc8530
 namespace ns_atexit_HUDCRC32_HDT_QUEST_ADDED {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_QUEST_ADDED'
 
 extern char HUDCRC32_HDT_QUEST_ADDED;
 void BSFixedString_dtor(void *object);
@@ -435,7 +435,7 @@ void atexit_HUDCRC32_HDT_QUEST_ADDED() { BSFixedString_dtor(&HUDCRC32_HDT_QUEST_
 
 // @f4 0x142bc8540
 namespace ns_atexit_HUDCRC32_HDT_QUEST_COMPLETED {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_QUEST_COMPLETED'
 
 extern char HUDCRC32_HDT_QUEST_COMPLETED;
 void BSFixedString_dtor(void *object);
@@ -445,7 +445,7 @@ void atexit_HUDCRC32_HDT_QUEST_COMPLETED() { BSFixedString_dtor(&HUDCRC32_HDT_QU
 
 // @f4 0x142bc8550
 namespace ns_atexit_HUDCRC32_HDT_QUEST_FAILED {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_QUEST_FAILED'
 
 extern char HUDCRC32_HDT_QUEST_FAILED;
 void BSFixedString_dtor(void *object);
@@ -454,7 +454,7 @@ void atexit_HUDCRC32_HDT_QUEST_FAILED() { BSFixedString_dtor(&HUDCRC32_HDT_QUEST
 }   // namespace ns_atexit_HUDCRC32_HDT_QUEST_FAILED
 
 // @f4 0x142bc8560
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_REFRESH_METERS'
 
 extern char HUDCRC32_HDT_REFRESH_METERS;
 void BSFixedString_dtor(void *object);
@@ -463,7 +463,7 @@ void atexit_HUDCRC32_HDT_REFRESH_METERS() { BSFixedString_dtor(&HUDCRC32_HDT_REF
 
 // @f4 0x142bc8570
 namespace ns_atexit_HUDCRC32_HDT_SET_FORCE_SHOW_METER {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_SET_FORCE_SHOW_METER'
 
 extern char HUDCRC32_HDT_SET_FORCE_SHOW_METER;
 void BSFixedString_dtor(void *object);
@@ -473,7 +473,7 @@ void atexit_HUDCRC32_HDT_SET_FORCE_SHOW_METER() { BSFixedString_dtor(&HUDCRC32_H
 
 // @f4 0x142bc8580
 namespace ns_atexit_HUDCRC32_HDT_SET_MODE {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_SET_MODE'
 
 extern char HUDCRC32_HDT_SET_MODE;
 void BSFixedString_dtor(void *object);
@@ -483,7 +483,7 @@ void atexit_HUDCRC32_HDT_SET_MODE() { BSFixedString_dtor(&HUDCRC32_HDT_SET_MODE)
 
 // @f4 0x142bc8590
 namespace ns_atexit_HUDCRC32_HDT_SHOW_HIT_MARKER {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_SHOW_HIT_MARKER'
 
 extern char HUDCRC32_HDT_SHOW_HIT_MARKER;
 void BSFixedString_dtor(void *object);
@@ -493,7 +493,7 @@ void atexit_HUDCRC32_HDT_SHOW_HIT_MARKER() { BSFixedString_dtor(&HUDCRC32_HDT_SH
 
 // @f4 0x142bc85a0
 namespace ns_atexit_HUDCRC32_HDT_SHOW_LOCATION {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_SHOW_LOCATION'
 
 extern char HUDCRC32_HDT_SHOW_LOCATION;
 void BSFixedString_dtor(void *object);
@@ -503,7 +503,7 @@ void atexit_HUDCRC32_HDT_SHOW_LOCATION() { BSFixedString_dtor(&HUDCRC32_HDT_SHOW
 
 // @f4 0x142bc85b0
 namespace ns_atexit_HUDCRC32_HDT_SHOW_STEALTH_METER {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_SHOW_STEALTH_METER'
 
 extern char HUDCRC32_HDT_SHOW_STEALTH_METER;
 void BSFixedString_dtor(void *object);
@@ -513,7 +513,7 @@ void atexit_HUDCRC32_HDT_SHOW_STEALTH_METER() { BSFixedString_dtor(&HUDCRC32_HDT
 
 // @f4 0x142bc85c0
 namespace ns_atexit_HUDCRC32_HDT_SHOW_SUBTITLE {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_SHOW_SUBTITLE'
 
 extern char HUDCRC32_HDT_SHOW_SUBTITLE;
 void BSFixedString_dtor(void *object);
@@ -523,7 +523,7 @@ void atexit_HUDCRC32_HDT_SHOW_SUBTITLE() { BSFixedString_dtor(&HUDCRC32_HDT_SHOW
 
 // @f4 0x142bc85d0
 namespace ns_atexit_HUDCRC32_HDT_UPDATE_HUD_OPACITY {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDCRC32::HDT_UPDATE_HUD_OPACITY'
 
 extern char HUDCRC32_HDT_UPDATE_HUD_OPACITY;
 void BSFixedString_dtor(void *object);

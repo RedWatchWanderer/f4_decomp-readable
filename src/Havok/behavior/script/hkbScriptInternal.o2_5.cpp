@@ -2568,14 +2568,14 @@ void* tmalloc_small(mstate* m, uint64_t nb) {
 }   // namespace ns_hkbInternal_hks_dlmalloc_tmalloc_small
 
 // @f4 0x141a197d0  Havok/script/vm/platform/memory/hks_dlmalloc.cpp:3729
-// Same code as 0x1416dcfd0 (matched). Original name unknown.
+// Same code as 0x1416dcfd0 (matched). Original: hkbInternal::hks_defaultOutOfMemory
 int hkbInternal_hks_defaultOutOfMemory()
 {
     return 0;
 }
 
 // @f4 0x141a197e0  Havok/script/vm/platform/memory/hks_dlmalloc.cpp:3735
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: hkbInternal::hks_defaultLowWarn
 
 void hkbInternal_hks_defaultLowWarn()
 {

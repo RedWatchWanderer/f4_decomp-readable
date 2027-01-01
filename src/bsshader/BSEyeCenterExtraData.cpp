@@ -190,7 +190,7 @@ BSEyeCenterExtraData* BSEyeCenterExtraData_Construct(BSEyeCenterExtraData* data,
 
 // @f4 0x1428a2ac0  bsshader/BSEyeCenterExtraData.cpp:43
 namespace ns_CreateNS_BSEyeCenterExtraData_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSEyeCenterExtraData::Create
 void BSEyeCenterExtraData_CreateObject();
 
 void CreateNS_BSEyeCenterExtraData_Create(void)
@@ -758,7 +758,7 @@ void init_BSEyeCenterExtraData_ms_RTTI()
 
 // @f4 0x142c0b6d0
 namespace ns_atexit_BSEyeCenterExtraData_Key {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSEyeCenterExtraData::Key'
 
 extern char BSEyeCenterExtraData_Key;
 void BSFixedString_dtor(void *object);

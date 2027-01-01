@@ -1570,7 +1570,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiSwitchNode>>(NiBinaryStream& os, Ni
 
 // @f4 0x141ba80f0  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_int_NiStream {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -1588,7 +1588,7 @@ void NiStream::NiStreamLoadBinary_int_NiStream(void* value)
 
 // @f4 0x141ba8120  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -1606,7 +1606,7 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode(void* val
 
 // @f4 0x141ba8150  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_int_NiSwitchNode {
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -1624,7 +1624,7 @@ void NiStream::NiStreamSaveBinary_int(void* value)
 
 // @f4 0x141ba8180  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiSwitchNode {
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -1721,7 +1721,7 @@ unsigned int NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_GetSize(UnkOb
 
 // @f4 0x141ba82c0  gamebryo/corelibs/nimain/NiSwitchNode.inl:63
 namespace ns_NiSwitchNode_GetUpdateControllers {
-// An object with packed flags at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiSwitchNode {
     char unknown000[0x140];
     uint16_t m_uFlags;
@@ -1811,7 +1811,7 @@ void NiSwitchNode_SetBit(uint16_t* fields, bool bVal, uint16_t uMask) {
 
 // @f4 0x141ba8380  gamebryo/corelibs/nimain/NiSwitchNode.inl:58
 namespace ns_NiSwitchNode_SetUpdateControllers {
-// An object with 16-bit flags at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiSwitchNode {
     char unknown000[0x140];
     uint16_t m_uFlags;
@@ -1831,7 +1831,7 @@ void NiSwitchNode::NiSwitchNode_SetUpdateControllers(bool bUpdateControllers)
 
 // @f4 0x141ba83a0  gamebryo/corelibs/nimain/NiSwitchNode.inl:47
 namespace ns_NiSwitchNode_UpdateOnlyActiveChild {
-// An object with 16-bit flags at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiSwitchNode {
     char unknown000[0x140];
     uint16_t m_uFlags;

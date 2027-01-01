@@ -4602,7 +4602,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcaaf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainerDataModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainerDataModel()
 {
@@ -4610,7 +4610,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickCon
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainerDataModel
 
 // @f4 0x142bcab00
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainerDataModel()
 {
@@ -4618,7 +4618,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickCont
 
 // @f4 0x142bcab10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HUDQuickContainerDataModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HUDQuickContainerDataModel()
 {
@@ -4627,7 +4627,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HUDQuickContainer
 
 // @f4 0x142bcab20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDQuickContainerDataModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDQuickContainerDataModel()
 {
@@ -4636,7 +4636,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDQuickContainer
 
 // @f4 0x142bcab30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_HUDQuickContainerDataModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_HUDQuickContainerDataModel()
 {
@@ -4645,7 +4645,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_HUDQuickConta
 
 // @f4 0x142bcab40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_HUDQuickContainerDataModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_HUDQuickContainerDataModel()
 {
@@ -4654,7 +4654,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_HUDQuickCo
 
 // @f4 0x142bcab50
 namespace ns_atexit_UserEvents_QQCOpenTransferMenu_QCOpenTransferMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQCOpenTransferMenu::QCOpenTransferMenuStr'
 
 extern char UserEvents_QQCOpenTransferMenu_QCOpenTransferMenuStr;
 void BSFixedString_dtor(void *object);
@@ -4664,7 +4664,7 @@ void atexit_UserEvents_QQCOpenTransferMenu_QCOpenTransferMenuStr() { BSFixedStri
 
 // @f4 0x142bcab60
 namespace ns_atexit_UserEvents_QQCTakeItem_QCTakeItemStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQCTakeItem::QCTakeItemStr'
 
 extern char UserEvents_QQCTakeItem_QCTakeItemStr;
 void BSFixedString_dtor(void *object);
@@ -4674,7 +4674,7 @@ void atexit_UserEvents_QQCTakeItem_QCTakeItemStr() { BSFixedString_dtor(&UserEve
 
 // @f4 0x142bcab70
 namespace ns_atexit_UserEvents_QQuickContainerDown_QuickContainerDownStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickContainerDown::QuickContainerDownStr'
 
 extern char UserEvents_QQuickContainerDown_QuickContainerDownStr;
 void BSFixedString_dtor(void *object);
@@ -4684,7 +4684,7 @@ void atexit_UserEvents_QQuickContainerDown_QuickContainerDownStr() { BSFixedStri
 
 // @f4 0x142bcab80
 namespace ns_atexit_UserEvents_QQuickContainerPerk_QuickContainerPerkStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickContainerPerk::QuickContainerPerkStr'
 
 extern char UserEvents_QQuickContainerPerk_QuickContainerPerkStr;
 void BSFixedString_dtor(void *object);
@@ -4694,7 +4694,7 @@ void atexit_UserEvents_QQuickContainerPerk_QuickContainerPerkStr() { BSFixedStri
 
 // @f4 0x142bcab90
 namespace ns_atexit_UserEvents_QQuickContainerUp_QuickContainerUpStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickContainerUp::QuickContainerUpStr'
 
 extern char UserEvents_QQuickContainerUp_QuickContainerUpStr;
 void BSFixedString_dtor(void *object);
@@ -4704,7 +4704,7 @@ void atexit_UserEvents_QQuickContainerUp_QuickContainerUpStr() { BSFixedString_d
 
 // @f4 0x142bcaba0
 namespace ns_atexit_craft_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::craft_SC'
 
 extern char craft_SC;
 void BSFixedStringCS_dtor(void *object);
@@ -4714,7 +4714,7 @@ void atexit_craft_SC() { BSFixedStringCS_dtor(&craft_SC); }
 
 // @f4 0x142bcabb0
 namespace ns_atexit_enter_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::enter_SC'
 
 extern char enter_SC;
 void BSFixedStringCS_dtor(void *object);
@@ -4724,7 +4724,7 @@ void atexit_enter_SC() { BSFixedStringCS_dtor(&enter_SC); }
 
 // @f4 0x142bcabc0
 namespace ns_atexit_steal_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::steal_SC'
 
 extern char steal_SC;
 void BSFixedStringCS_dtor(void *object);
@@ -4734,7 +4734,7 @@ void atexit_steal_SC() { BSFixedStringCS_dtor(&steal_SC); }
 
 // @f4 0x142bcabd0
 namespace ns_atexit_take_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::take_SC'
 
 extern char take_SC;
 void BSFixedStringCS_dtor(void *object);
@@ -4744,7 +4744,7 @@ void atexit_take_SC() { BSFixedStringCS_dtor(&take_SC); }
 
 // @f4 0x142bcabe0
 namespace ns_atexit_talk_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::talk_SC'
 
 extern char talk_SC;
 void BSFixedStringCS_dtor(void *object);
@@ -4754,7 +4754,7 @@ void atexit_talk_SC() { BSFixedStringCS_dtor(&talk_SC); }
 
 // @f4 0x142bcac30
 namespace ns_atexit_workshop_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::workshop_SC'
 
 extern char workshop_SC;
 void BSFixedStringCS_dtor(void *object);

@@ -6729,7 +6729,7 @@ void std_forward_bnet_StringCountryPair_caller_2()
 
 // @f4 0x142c043c0
 namespace ns_atexit_BSPlatform_GetBNetResult_mapBNetResultMapping {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPlatform::GetBNetResult::mapBNetResultMapping'
 
 extern char mapBNetResultMapping_at_8_BSBDKHelpers;
 void BSTScatterTableBase_dtor_bnet(void *object);
@@ -6739,7 +6739,7 @@ void atexit_BSPlatform_GetBNetResult_mapBNetResultMapping() { BSTScatterTableBas
 
 // @f4 0x142c043d0
 namespace ns_atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPlatform::GetBNetResultString::mapBNetResultMapping'
 
 extern char mapBNetResultMapping_at_8_BSBDKHelpers_2;
 void BSTScatterTableBase_dtor_BSPlatform_324(void *object);
@@ -6748,7 +6748,7 @@ void atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping() { BSTScatterTa
 }   // namespace ns_atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping
 
 // @f4 0x142c043e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPlatform::GetBNetResultUserMessage::mapBNetResultMapping'
 
 extern char mapBNetResultMapping_at_8_BSBDKHelpers_3;
 void BSTScatterTableBase_dtor_BSPlatform_324(void *object);

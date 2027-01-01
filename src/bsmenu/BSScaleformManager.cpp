@@ -2109,7 +2109,7 @@ void* BSScaleformSysMemMapper_MapPages(void* unused, void* address, SIZE_T size)
 }
 
 // @f4 0x1421135d0  bscore/BSTScatterTable.h:148
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringWCS,BSFixedStringWCS,BSTScatterTableDefaultKVStorage,BSTScat...
 
 void BSTScatterTableKernel_NoOpFunctor_BSFixedStringWCS()
 {

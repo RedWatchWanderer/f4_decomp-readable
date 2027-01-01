@@ -417,7 +417,7 @@ void MultiCellVisibilityData::DoDynamicObjectQuery_ShadowCullerExt(unsigned __in
 
 // @f4 0x1427afe60  bsshader/visibility/BSPrecomputedVisibility.cpp:1093
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQueryFn {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: BSPrecomputedVisibility::MultiCellVisibilityData::LaunchQueryFn
 void BSPrecomputedVisibility_BackgroundQuery_Query();
 
 void BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQueryFn(void)
@@ -5112,7 +5112,7 @@ void InitINISetting_bPreCulledObjectsEnabled_General()
 
 // @f4 0x142c07e50
 namespace ns_atexit_BSPrecomputedVisibility_DoorStateData_ClosedDoorSet {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPrecomputedVisibility::DoorStateData::ClosedDoorSet'
 
 extern char BSPrecomputedVisibility_DoorStateData_ClosedDoorSet_at_8;
 void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(void *object);

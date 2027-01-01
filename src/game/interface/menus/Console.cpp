@@ -4639,7 +4639,7 @@ void atexit_ConsoleMacroArray()
 
 // @f4 0x142bf0bf0
 namespace ns_atexit_UserEvents_QPickNext_PickNextStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPickNext::PickNextStr'
 
 extern char UserEvents_QPickNext_PickNextStr;
 void BSFixedString_dtor(void *object);
@@ -4649,7 +4649,7 @@ void atexit_UserEvents_QPickNext_PickNextStr() { BSFixedString_dtor(&UserEvents_
 
 // @f4 0x142bf0c00
 namespace ns_atexit_UserEvents_QPickPrevious_PickPreviousStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPickPrevious::PickPreviousStr'
 
 extern char UserEvents_QPickPrevious_PickPreviousStr;
 void BSFixedString_dtor(void *object);

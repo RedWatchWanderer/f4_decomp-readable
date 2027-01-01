@@ -1632,7 +1632,7 @@ void init_BSTempEffectWeaponBlood_EffectMap()
 
 // @f4 0x142bbd5e0
 namespace ns_atexit_BSTempEffectWeaponBlood_EffectMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTempEffectWeaponBlood::EffectMap'
 
 extern char BSTempEffectWeaponBlood_EffectMap_at_8;
 void BSTScatterTableBase_dtor_BSTempEffectWeaponBlood(void *object);

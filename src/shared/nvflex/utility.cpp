@@ -2469,7 +2469,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b61750
 namespace ns_atexit_NVFlex_convertCompressedMeshShape_vertexToIndexMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NVFlex::convertCompressedMeshShape::vertexToIndexMap'
 
 extern char vertexToIndexMap_at_8;
 void BSTScatterTableBase_dtor_NiPoint3_uint(void *object);

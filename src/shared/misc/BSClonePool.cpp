@@ -1850,7 +1850,7 @@ template void BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::MoveItems(
 
 // @f4 0x1401cbef0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSClonePools {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64,BSTSmartPointer<BSClonePools::ClonePool,BSTSmartPointerI...
 
 void BSTScatterTableKernel_NoOpFunctor_BSClonePools()
 {

@@ -2869,7 +2869,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDeferredPathHelper
 
 // @f4 0x142b51820
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper()
 {
@@ -2877,7 +2877,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferred
 
 // @f4 0x142b51830
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper()
 {
@@ -2886,7 +2886,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredP
 
 // @f4 0x142b51840
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper()
 {
@@ -2895,7 +2895,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelpe
 
 // @f4 0x142b51850
 namespace ns_atexit_BSPathManager_QInstance_instance {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPathManager::QInstance::instance'
 
 extern char BSPathManager_QInstance_instance;
 void BSPathManager_dtor(void *object);

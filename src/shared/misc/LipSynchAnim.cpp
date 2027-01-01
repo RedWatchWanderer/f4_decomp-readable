@@ -5565,7 +5565,7 @@ void InitINISetting_fDialogueLookingExaggeration_Audio()
 
 // @f4 0x142b5acb0
 namespace ns_atexit_LipSynchAnimDB_AudioInterface {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'LipSynchAnimDB::AudioInterface'
 
 extern char BSExternalAudioIO_ExternalIOInterface_vftable;
 extern void* LipSynchAnimDB_AudioInterface;

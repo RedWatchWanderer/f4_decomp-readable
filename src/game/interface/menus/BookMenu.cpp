@@ -2119,7 +2119,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf03e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BookMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BookMenu()
 {
@@ -2128,7 +2128,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BookMenu()
 
 // @f4 0x142bf03f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BookMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BookMenu()
 {
@@ -2137,7 +2137,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BookMenu()
 
 // @f4 0x142bf0400
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BookMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BookMenu()
 {
@@ -2146,7 +2146,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BookMenu()
 
 // @f4 0x142bf0410
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BookMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BookMenu()
 {
@@ -2155,7 +2155,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BookMenu()
 
 // @f4 0x142bf0420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BookMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BookMenu()
 {
@@ -2164,7 +2164,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BookMenu()
 
 // @f4 0x142bf0430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BookMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BookMenu()
 {
@@ -2219,7 +2219,7 @@ void atexit_BookMenu_strBookText()
 
 // @f4 0x142bf04d0
 namespace ns_atexit_UserEvents_QNextPage_NextPageStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QNextPage::NextPageStr'
 
 extern char UserEvents_QNextPage_NextPageStr;
 void BSFixedString_dtor(void *object);
@@ -2228,7 +2228,7 @@ void atexit_UserEvents_QNextPage_NextPageStr() { BSFixedString_dtor(&UserEvents_
 }   // namespace ns_atexit_UserEvents_QNextPage_NextPageStr
 
 // @f4 0x142bf04e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPrevPage::PrevPageStr'
 
 extern char UserEvents_QPrevPage_PrevPageStr;
 void BSFixedString_dtor(void *object);
@@ -2237,7 +2237,7 @@ void atexit_UserEvents_QPrevPage_PrevPageStr() { BSFixedString_dtor(&UserEvents_
 
 // @f4 0x142bf08f0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSResource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSResource::RemapTable>::QInstance::instance'
 
 extern char BSTSingletonImplicit_BSResource_RemapTable_QInstance_instance;
 void BSResource_RemapTable_dtor(void *object);
@@ -2247,7 +2247,7 @@ void atexit_BSTSingletonImplicit_instance_BSResource() { BSResource_RemapTable_d
 
 // @f4 0x142bf0900
 namespace ns_atexit_strClose {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strClose'
 
 extern char strClose;
 void BSFixedString_dtor(void *object);
@@ -2257,7 +2257,7 @@ void atexit_strClose() { BSFixedString_dtor(&strClose); }
 
 // @f4 0x142bf0910
 namespace ns_atexit_strNext {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strNext'
 
 extern char strNext;
 void BSFixedString_dtor(void *object);
@@ -2267,7 +2267,7 @@ void atexit_strNext() { BSFixedString_dtor(&strNext); }
 
 // @f4 0x142bf0920
 namespace ns_atexit_strOpen {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strOpen'
 
 extern char strOpen;
 void BSFixedString_dtor(void *object);
@@ -2277,7 +2277,7 @@ void atexit_strOpen() { BSFixedString_dtor(&strOpen); }
 
 // @f4 0x142bf0930
 namespace ns_atexit_strPageFlipping {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strPageFlipping'
 
 extern char strPageFlipping;
 void BSFixedString_dtor(void *object);
@@ -2287,7 +2287,7 @@ void atexit_strPageFlipping() { BSFixedString_dtor(&strPageFlipping); }
 
 // @f4 0x142bf0940
 namespace ns_atexit_strPrevious {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strPrevious'
 
 extern char strPrevious;
 void BSFixedString_dtor(void *object);

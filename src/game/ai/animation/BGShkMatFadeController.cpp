@@ -411,7 +411,7 @@ struct Self { void* f00; void* f08; void* spTarget; int fLastFade; };
 void BGShkMatFadeController_Reset(Self* self) { self->fLastFade = 0x7f7fffee; }
 
 // @f4 0x142be7f60
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerFadeController'
 
 extern char IBSTCreator_BShkNonTransformController_vftable;
 extern void* registerFadeController;

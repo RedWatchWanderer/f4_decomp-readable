@@ -649,7 +649,7 @@ void init_autoRegisterPathingRequestOptimalLocation()
 
 // @f4 0x142bbe5b0
 namespace ns_atexit_autoRegisterPathingRequestOptimalLocation {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestOptimalLocation'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestOptimalLocation;

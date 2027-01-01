@@ -2188,7 +2188,7 @@ void init_MSParticleRootName()
 
 // @f4 0x142b59be0
 namespace ns_atexit_MSParticleRootName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MSParticleRootName'
 
 extern char MSParticleRootName;
 void BSFixedString_dtor(void *object);

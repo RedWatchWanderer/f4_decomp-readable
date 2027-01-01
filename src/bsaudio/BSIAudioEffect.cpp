@@ -3439,7 +3439,7 @@ void atexit_EffectIDA()
 
 // @f4 0x142bfcd60
 namespace ns_atexit_BSAudioEffects_sBSDelayEffectParamsCreator {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSAudioEffects::sBSDelayEffectParamsCreator'
 
 extern char IBSTCreator_BSIAudioEffectParameters_vftable;
 extern void* BSAudioEffects_sBSDelayEffectParamsCreator;
@@ -3452,7 +3452,7 @@ void atexit_BSAudioEffects_sBSDelayEffectParamsCreator()
 
 // @f4 0x142bfcd70
 namespace ns_atexit_BSAudioEffects_sBSDelayEffectParamsNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAudioEffects::sBSDelayEffectParamsNameC'
 
 extern char BSAudioEffects_sBSDelayEffectParamsNameC;
 void BSFixedString_dtor(void *object);
@@ -3461,7 +3461,7 @@ void atexit_BSAudioEffects_sBSDelayEffectParamsNameC() { BSFixedString_dtor(&BSA
 }   // namespace ns_atexit_BSAudioEffects_sBSDelayEffectParamsNameC
 
 // @f4 0x142bfcd80
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSAudioEffects::sBSOverdriveParamsCreator'
 
 extern char IBSTCreator_BSIAudioEffectParameters_vftable;
 extern void* BSAudioEffects_sBSOverdriveParamsCreator;
@@ -3473,7 +3473,7 @@ void atexit_BSAudioEffects_sBSOverdriveParamsCreator()
 
 // @f4 0x142bfcd90
 namespace ns_atexit_BSAudioEffects_sBSOverdriveParamsNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAudioEffects::sBSOverdriveParamsNameC'
 
 extern char BSAudioEffects_sBSOverdriveParamsNameC;
 void BSFixedString_dtor(void *object);
@@ -3483,7 +3483,7 @@ void atexit_BSAudioEffects_sBSOverdriveParamsNameC() { BSFixedString_dtor(&BSAud
 
 // @f4 0x142bfcda0
 namespace ns_atexit_BSAudioEffects_sBSStateVariableFilterParamsCreator {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSAudioEffects::sBSStateVariableFilterParamsCreator'
 
 extern char IBSTCreator_BSIAudioEffectParameters_vftable;
 extern void* BSAudioEffects_sBSStateVariableFilterParamsCreator;
@@ -3496,7 +3496,7 @@ void atexit_BSAudioEffects_sBSStateVariableFilterParamsCreator()
 
 // @f4 0x142bfcdb0
 namespace ns_atexit_BSAudioEffects_sBSStateVariableFilterParamsNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAudioEffects::sBSStateVariableFilterParamsNameC'
 
 extern char BSAudioEffects_sBSStateVariableFilterParamsNameC;
 void BSFixedString_dtor(void *object);

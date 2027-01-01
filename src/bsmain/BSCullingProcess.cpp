@@ -1994,7 +1994,7 @@ struct NiAccumulator {
     virtual bool RegisterObject(Arg* arg) = 0;  // vtable +0x168
 };
 
-// An object with an optional part at +0x190.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSCullingProcess {
     char unknown000[0x190];
     NiAccumulator* spAccumulator;

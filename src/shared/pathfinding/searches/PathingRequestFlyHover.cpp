@@ -1393,7 +1393,7 @@ void init_autoRegisterPathingRequestFlyHover()
 }   // namespace ns_init_autoRegisterPathingRequestFlyHover
 
 // @f4 0x142bbe4d0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestFlyHover'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestFlyHover;

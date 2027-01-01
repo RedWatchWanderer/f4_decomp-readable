@@ -1789,7 +1789,7 @@ uint64_t EnhanceWeaponEffect_GetAssociatedEnchantment(uint64_t self)
 }   // namespace ns_EnhanceWeaponEffect_GetAssociatedEnchantment
 
 // @f4 0x140d23ca0  game/magic/EnhanceWeaponEffect.cpp:242
-// Same code as 0x140043c10 (matched). Original name unknown.
+// Same code as 0x140043c10 (matched). Original: EnhanceWeaponEffect::GetNoWeaponString
 
 extern void* sMagicEnhanceWeaponNoWeapon_uValue_str;
 
@@ -2351,7 +2351,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd9570
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect()
 {
@@ -2360,7 +2360,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeap
 
 // @f4 0x142bd9580
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponEffect()
 {
@@ -2369,7 +2369,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeapo
 
 // @f4 0x142bd9590
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect()
 {
@@ -2378,7 +2378,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffe
 
 // @f4 0x142bd95a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect()
 {

@@ -1907,7 +1907,7 @@ extern "C" void atexit_BGSKeyword_pTypedKeywordsA()
 
 // @f4 0x142b6d410
 namespace ns_atexit_KeywordToRuleMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::KeywordToRuleMap'
 
 extern char KeywordToRuleMap_at_8;
 void BSTScatterTableBase_dtor_BGSAttractionRule(void *object);

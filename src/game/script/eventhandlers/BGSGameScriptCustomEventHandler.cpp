@@ -8029,7 +8029,7 @@ void init_ScriptShared_sUserFlagConditional_BGSGameScriptCustomEventHandler()
 
 // @f4 0x142bf73d0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptCustomEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptCustomEventHandler;
 void BSFixedString_dtor(void *object);
@@ -8039,7 +8039,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptCustomEventHandler(
 
 // @f4 0x142bf73e0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptCustomEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptCustomEventHandler;
 void BSFixedString_dtor(void *object);
@@ -8049,7 +8049,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptCustomEventHandler(
 
 // @f4 0x142bf73f0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptCustomEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptCustomEventHandler;
 void BSFixedString_dtor(void *object);
@@ -8059,7 +8059,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptCustomEventHandler() {
 
 // @f4 0x142bf7400
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptCustomEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptCustomEventHandler;
 void BSFixedString_dtor(void *object);
@@ -8069,7 +8069,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptCustomEventHandler() 
 
 // @f4 0x142bf7410
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptCustomEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptCustomEventHandler;
 void BSFixedString_dtor(void *object);
@@ -8079,7 +8079,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptCustomE
 
 // @f4 0x142bf7420
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSGameScriptCustomEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSGameScriptCustomEventHandler;
 void BSFixedString_dtor(void *object);

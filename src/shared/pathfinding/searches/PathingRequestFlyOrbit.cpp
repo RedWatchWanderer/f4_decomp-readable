@@ -572,7 +572,7 @@ void init_autoRegisterPathingRequestFlyOrbit()
 
 // @f4 0x142bbe570
 namespace ns_atexit_autoRegisterPathingRequestFlyOrbit {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestFlyOrbit'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestFlyOrbit;

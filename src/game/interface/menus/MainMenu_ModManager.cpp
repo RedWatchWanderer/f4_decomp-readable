@@ -11398,7 +11398,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mai
 
 // @f4 0x142bcdab0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MainMenu_ModManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MainMenu_ModManager()
 {
@@ -11407,7 +11407,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MainMenu_Mo
 
 // @f4 0x142bcdac0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MainMenu_ModManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MainMenu_ModManager()
 {
@@ -11416,7 +11416,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MainMenu_Mod
 
 // @f4 0x142bcdad0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MainMenu_ModManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MainMenu_ModManager()
 {
@@ -11637,7 +11637,7 @@ void atexit_ModManager_PendingRequests()
 
 // @f4 0x142bcdde0
 namespace ns_atexit_ModManager_BlacklistedModsA {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ModManager::_BlacklistedModsA'
 
 extern char ModManager_BlacklistedModsA;
 void BSTArray_dtor_CreationClubMenu(void *object);

@@ -12,7 +12,7 @@
 #include "shared/ASStringNode.h"
 
 // @f4 0x14222c460  Scaleform/gfx/as3/obj/events/as3_obj_events_timerevent.cpp:59
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: Scaleform::GFx::AS3::Instances::fl_events::TimerEvent::toString
 void Scaleform_GFx_AS3_Instances_fl_events_Event_toString();
 
 void Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_toString(void)

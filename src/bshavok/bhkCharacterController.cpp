@@ -2873,7 +2873,7 @@ struct bhkNPCollisionObject {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x390.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x390];
     bhkNPCollisionObject* spSupportBody;
@@ -2916,7 +2916,7 @@ struct bhkNPCollisionObject {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x3a0.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x3a0];
     bhkNPCollisionObject* spBumpedBody;
@@ -2959,7 +2959,7 @@ struct bhkNPCollisionObject {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x3a8.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x3a8];
     bhkNPCollisionObject* spBumpedCharCollisionObject;
@@ -9643,7 +9643,7 @@ void atexit_bhkCharacterControllerCinfo_spDefaultConvexShape()
 
 // @f4 0x142c00000
 namespace ns_atexit_bhkCharacterController_InitSDM_BumperMaterialName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'bhkCharacterController::InitSDM::BumperMaterialName'
 
 extern char BumperMaterialName;
 void BSFixedString_dtor(void *object);

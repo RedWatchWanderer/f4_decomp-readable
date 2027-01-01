@@ -1902,7 +1902,7 @@ void init_ScriptShared_sUserFlagConditional_BGSBGSSceneBindings()
 
 // @f4 0x142bf9030
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);
@@ -1912,7 +1912,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSceneBindings() { BSFixedS
 
 // @f4 0x142bf9040
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);
@@ -1922,7 +1922,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSceneBindings() { BSFixedS
 
 // @f4 0x142bf9050
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);
@@ -1932,7 +1932,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSceneBindings() { BSFixedStri
 
 // @f4 0x142bf9060
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);
@@ -1942,7 +1942,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSSceneBindings() { BSFixedStr
 
 // @f4 0x142bf9070
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);
@@ -1952,7 +1952,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSceneBindings(
 
 // @f4 0x142bf9080
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);

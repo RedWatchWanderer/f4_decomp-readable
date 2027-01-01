@@ -2546,7 +2546,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Lev
 
 // @f4 0x142bcc7e0
 namespace ns_atexit_UserEvents_QPipboy_PipboyStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPipboy::PipboyStr'
 
 extern char UserEvents_QPipboy_PipboyStr;
 void BSFixedString_dtor(void *object);
@@ -2556,7 +2556,7 @@ void atexit_UserEvents_QPipboy_PipboyStr() { BSFixedString_dtor(&UserEvents_QPip
 
 // @f4 0x142bcc7f0
 namespace ns_atexit_UserEvents_QZoomIn_ZoomInStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QZoomIn::ZoomInStr'
 
 extern char UserEvents_QZoomIn_ZoomInStr;
 void BSFixedString_dtor(void *object);
@@ -2566,7 +2566,7 @@ void atexit_UserEvents_QZoomIn_ZoomInStr() { BSFixedString_dtor(&UserEvents_QZoo
 
 // @f4 0x142bcc800
 namespace ns_atexit_UserEvents_QZoomOut_ZoomOutStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QZoomOut::ZoomOutStr'
 
 extern char UserEvents_QZoomOut_ZoomOutStr;
 void BSFixedString_dtor(void *object);
@@ -2576,7 +2576,7 @@ void atexit_UserEvents_QZoomOut_ZoomOutStr() { BSFixedString_dtor(&UserEvents_QZ
 
 // @f4 0x142bcc850
 namespace ns_atexit_LevelUpMenu_InitTextures_bottomTextureID {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LevelUpMenu::InitTextures::bottomTextureID'
 
 extern char bottomTextureID;
 void BSFixedString_dtor(void *object);
@@ -2586,7 +2586,7 @@ void atexit_LevelUpMenu_InitTextures_bottomTextureID() { BSFixedString_dtor(&bot
 
 // @f4 0x142bcc920
 namespace ns_atexit_LevelUpMenu_InitTextures_overlayBottomTextureID {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LevelUpMenu::InitTextures::overlayBottomTextureID'
 
 extern char overlayBottomTextureID;
 void BSFixedString_dtor(void *object);
@@ -2596,7 +2596,7 @@ void atexit_LevelUpMenu_InitTextures_overlayBottomTextureID() { BSFixedString_dt
 
 // @f4 0x142bcc930
 namespace ns_atexit_LevelUpMenu_InitTextures_overlayTopTextureID {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LevelUpMenu::InitTextures::overlayTopTextureID'
 
 extern char overlayTopTextureID;
 void BSFixedString_dtor(void *object);
@@ -2605,7 +2605,7 @@ void atexit_LevelUpMenu_InitTextures_overlayTopTextureID() { BSFixedString_dtor(
 }   // namespace ns_atexit_LevelUpMenu_InitTextures_overlayTopTextureID
 
 // @f4 0x142bcc940
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LevelUpMenu::HandleEvent::strCurrZoomDirection'
 
 extern char strCurrZoomDirection;
 void BSFixedString_dtor(void *object);
@@ -2614,7 +2614,7 @@ void atexit_LevelUpMenu_HandleEvent_strCurrZoomDirection() { BSFixedString_dtor(
 
 // @f4 0x142bcc950
 namespace ns_atexit_LevelUpMenu_InitTextures_topTextureID {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LevelUpMenu::InitTextures::topTextureID'
 
 extern char topTextureID;
 void BSFixedString_dtor(void *object);

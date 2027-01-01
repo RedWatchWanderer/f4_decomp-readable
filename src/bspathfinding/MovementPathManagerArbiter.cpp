@@ -3615,7 +3615,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPathManagerArbiter()
 
 // @f4 0x142c02740
 namespace ns_atexit_IMovementPathManagerAgent_StageString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementPathManagerAgent::StageString'
 
 extern char IMovementPathManagerAgent_StageString;
 void BSFixedString_dtor(void *object);
@@ -3625,7 +3625,7 @@ void atexit_IMovementPathManagerAgent_StageString() { BSFixedString_dtor(&IMovem
 
 // @f4 0x142c02750
 namespace ns_atexit_IMovementQueryPathingState_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryPathingState::TypeString'
 
 extern char IMovementQueryPathingState_TypeString;
 void BSFixedString_dtor(void *object);
@@ -3635,7 +3635,7 @@ void atexit_IMovementQueryPathingState_TypeString() { BSFixedString_dtor(&IMovem
 
 // @f4 0x142c02760
 namespace ns_atexit_IMovementSetGoal_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSetGoal::TypeString'
 
 extern char IMovementSetGoal_TypeString;
 void BSFixedString_dtor(void *object);
@@ -3644,7 +3644,7 @@ void atexit_IMovementSetGoal_TypeString() { BSFixedString_dtor(&IMovementSetGoal
 }   // namespace ns_atexit_IMovementSetGoal_TypeString
 
 // @f4 0x142c02770
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathManagerArbiter'
 
 extern char IBSTCreator_MovementArbiter_vftable;
 extern void* autoRegisterPathManagerArbiter;
@@ -3656,7 +3656,7 @@ void atexit_autoRegisterPathManagerArbiter()
 
 // @f4 0x142c02780
 namespace ns_atexit_BSTSingletonImplicit_instance_MovementPathManagerNullTracker {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MovementPathManagerNullTracker>::QInstance::instance'
 
 extern char IMovementAgentDataTracker_vftable_IMovementPathManagerAgent;
 extern void* BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance_instance;
@@ -3669,7 +3669,7 @@ void atexit_BSTSingletonImplicit_instance_MovementPathManagerNullTracker()
 
 // @f4 0x142c02790
 namespace ns_atexit_MovementPathManagerArbiter_QClassArbiterType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementPathManagerArbiter::QClassArbiterType::typeString'
 
 extern char typeString_MovementPathManagerArbiter;
 void BSFixedString_dtor(void *object);

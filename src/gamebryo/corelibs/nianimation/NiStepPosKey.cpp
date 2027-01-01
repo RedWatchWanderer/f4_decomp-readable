@@ -121,7 +121,7 @@ void NiStepPosKey_SaveToStream(void* stream, NiAnimationKey* pkKeys, uint32_t ui
 }   // namespace ns_NiStepPosKey_SaveToStream
 
 // @f4 0x141c515b0  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:43
-// Same code as 0x141d28110 (matched). Original name unknown.
+// Same code as 0x141d28110 (matched). Original: NiStepPosKey::Copy
 
 struct FourU32 {
     uint32_t a;
@@ -160,7 +160,7 @@ void NiStepPosKey::DeleteArray(NiAnimationKey* apArg1)
 
 
 // @f4 0x141c518a0  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:36
-// Same code as 0x14104dbb0 (matched). Original name unknown.
+// Same code as 0x14104dbb0 (matched). Original: NiStepPosKey::ComputeMaxCurvature
 float NiStepPosKey_ComputeMaxCurvature()
 {
     return 0.0f;
@@ -252,7 +252,7 @@ void* NiStepPosKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 }   // namespace ns_NiStepPosKey_vector_deleting_dtor
 
 // @f4 0x141c51a30  gamebryo/corelibs/nianimation/NiStepPosKey.inl:28
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiStepPosKey::Equal
 void NiPosKey_Equal();
 
 void NiStepPosKey_Equal(void)
@@ -262,7 +262,7 @@ void NiStepPosKey_Equal(void)
 }
 
 // @f4 0x141c51a40  gamebryo/corelibs/nianimation/NiStepPosKey.inl:34
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiStepPosKey::FillDerivedVals
 
 void NiStepPosKey_FillDerivedVals()
 {

@@ -8897,7 +8897,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bf7500
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptObjectBindPolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);
@@ -8907,7 +8907,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptObjectBindPolicy() 
 
 // @f4 0x142bf7510
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptObjectBindPolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);
@@ -8917,7 +8917,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptObjectBindPolicy() 
 
 // @f4 0x142bf7520
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptObjectBindPolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);
@@ -8927,7 +8927,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptObjectBindPolicy() { B
 
 // @f4 0x142bf7530
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptObjectBindPolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);
@@ -8937,7 +8937,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptObjectBindPolicy() { 
 
 // @f4 0x142bf7540
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptObjectBindPolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);

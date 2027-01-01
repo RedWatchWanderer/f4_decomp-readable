@@ -866,7 +866,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x142b69930
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR()
 {
@@ -875,7 +875,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectRE
 
 // @f4 0x142b69940
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectREFR {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectREFR()
 {
@@ -883,7 +883,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESOb
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectREFR
 
 // @f4 0x142b69950
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR()
 {
@@ -891,7 +891,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREF
 
 // @f4 0x142b69960
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESObjectREFR {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESObjectREFR()
 {
@@ -900,7 +900,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESObjectREFR()
 
 // @f4 0x142b69970
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR()
 {
@@ -909,7 +909,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR()
 
 // @f4 0x142b69980
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR()
 {
@@ -918,7 +918,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR(
 
 // @f4 0x142b69990
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESObjectREFR {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESObjectREFR()
 {
@@ -927,7 +927,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESObjectREFR
 
 // @f4 0x142b699a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESObjectREFR {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESObjectREFR()
 {
@@ -984,7 +984,7 @@ void DestroyINISetting_bPrimitivesOn()
 
 // @f4 0x142b699f0
 namespace ns_atexit_CurrentPlaneCollector_cCurrentPlaneID {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CurrentPlaneCollector::cCurrentPlaneID'
 
 extern char CurrentPlaneCollector_cCurrentPlaneID;
 void BSFixedString_dtor(void *object);
@@ -994,7 +994,7 @@ void atexit_CurrentPlaneCollector_cCurrentPlaneID() { BSFixedString_dtor(&Curren
 
 // @f4 0x142b69a00
 namespace ns_atexit_ActivationBlockedKeywordObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ActivationBlockedKeywordObject'
 
 extern char ActivationBlockedKeywordObject;
 void BGSDefaultObject_dtor(void *object);
@@ -1021,7 +1021,7 @@ extern "C" void atexit_anonymous_namespace_SAttach_QAttachMap_AttachMap()
 
 // @f4 0x142b69a60
 namespace ns_atexit_BobbleheadKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BobbleheadKeyword_DO'
 
 extern char BobbleheadKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1031,7 +1031,7 @@ void atexit_BobbleheadKeyword_DO() { BGSDefaultObject_dtor(&BobbleheadKeyword_DO
 
 // @f4 0x142b69a70
 namespace ns_atexit_DogmeatCanNotCarryKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DogmeatCanNotCarryKeyword'
 
 extern char DogmeatCanNotCarryKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -1041,7 +1041,7 @@ void atexit_DogmeatCanNotCarryKeyword() { BGSDefaultObject_dtor(&DogmeatCanNotCa
 
 // @f4 0x142b69a80
 namespace ns_atexit_DogmeatCanNotRetrieveKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DogmeatCanNotRetrieveKeyword'
 
 extern char DogmeatCanNotRetrieveKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -1051,7 +1051,7 @@ void atexit_DogmeatCanNotRetrieveKeyword() { BGSDefaultObject_dtor(&DogmeatCanNo
 
 // @f4 0x142b69a90
 namespace ns_atexit_DogmeatKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DogmeatKeyword'
 
 extern char DogmeatKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -1061,7 +1061,7 @@ void atexit_DogmeatKeyword() { BGSDefaultObject_dtor(&DogmeatKeyword); }
 
 // @f4 0x142b69aa0
 namespace ns_atexit_FeaturedItem_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FeaturedItem_DO'
 
 extern char FeaturedItem_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1071,7 +1071,7 @@ void atexit_FeaturedItem_DO() { BGSDefaultObject_dtor(&FeaturedItem_DO); }
 
 // @f4 0x142b69ab0
 namespace ns_atexit_FlightAvoidAreaObjDO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FlightAvoidAreaObjDO'
 
 extern char FlightAvoidAreaObjDO;
 void BGSDefaultObject_dtor(void *object);
@@ -1081,7 +1081,7 @@ void atexit_FlightAvoidAreaObjDO() { BGSDefaultObject_dtor(&FlightAvoidAreaObjDO
 
 // @f4 0x142b69ac0
 namespace ns_atexit_TESObjectREFR_Load3D_GOBO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESObjectREFR::Load3D::GOBO'
 
 extern char GOBO;
 void BSFixedString_dtor(void *object);
@@ -1090,7 +1090,7 @@ void atexit_TESObjectREFR_Load3D_GOBO() { BSFixedString_dtor(&GOBO); }
 }   // namespace ns_atexit_TESObjectREFR_Load3D_GOBO
 
 // @f4 0x142b69ad0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IsAshPile_DO'
 
 extern char IsAshPile_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1099,7 +1099,7 @@ void atexit_IsAshPile_DO() { BGSDefaultObject_dtor(&IsAshPile_DO); }
 
 // @f4 0x142b69ae0
 namespace ns_atexit_LODLinkDO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LODLinkDO'
 
 extern char LODLinkDO;
 void BGSDefaultObject_dtor(void *object);
@@ -1109,7 +1109,7 @@ void atexit_LODLinkDO() { BGSDefaultObject_dtor(&LODLinkDO); }
 
 // @f4 0x142b69af0
 namespace ns_atexit_LegendaryNPCKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LegendaryNPCKeyword'
 
 extern char LegendaryNPCKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -1119,7 +1119,7 @@ void atexit_LegendaryNPCKeyword() { BGSDefaultObject_dtor(&LegendaryNPCKeyword);
 
 // @f4 0x142b69b00
 namespace ns_atexit_MustPersistKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MustPersistKeyword'
 
 extern char MustPersistKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -1129,7 +1129,7 @@ void atexit_MustPersistKeyword() { BGSDefaultObject_dtor(&MustPersistKeyword); }
 
 // @f4 0x142b69b10
 namespace ns_atexit_NoLiveDismemberKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NoLiveDismemberKeyword'
 
 extern char NoLiveDismemberKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -1139,7 +1139,7 @@ void atexit_NoLiveDismemberKeyword() { BGSDefaultObject_dtor(&NoLiveDismemberKey
 
 // @f4 0x142b69b20
 namespace ns_atexit_PersistAllLocation {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PersistAllLocation'
 
 extern char PersistAllLocation;
 void BGSDefaultObject_dtor(void *object);
@@ -1163,7 +1163,7 @@ void atexit_RefrAudioUtils_RefrLoopingSoundMap()
 
 // @f4 0x142b69b60
 namespace ns_atexit_VirtualLocation {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VirtualLocation'
 
 extern char VirtualLocation;
 void BGSDefaultObject_dtor(void *object);
@@ -1172,7 +1172,7 @@ void atexit_VirtualLocation() { BGSDefaultObject_dtor(&VirtualLocation); }
 }   // namespace ns_atexit_VirtualLocation
 
 // @f4 0x142b69b70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WNPC_Caravan_KW'
 
 extern char WNPC_Caravan_KW;
 void BGSDefaultObject_dtor(void *object);
@@ -1181,7 +1181,7 @@ void atexit_WNPC_Caravan_KW() { BGSDefaultObject_dtor(&WNPC_Caravan_KW); }
 
 // @f4 0x142b69b80
 namespace ns_atexit_WNPC_Command_KW {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WNPC_Command_KW'
 
 extern char WNPC_Command_KW;
 void BGSDefaultObject_dtor(void *object);
@@ -1191,7 +1191,7 @@ void atexit_WNPC_Command_KW() { BGSDefaultObject_dtor(&WNPC_Command_KW); }
 
 // @f4 0x142b69b90
 namespace ns_atexit_WNPC_Move_KW {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WNPC_Move_KW'
 
 extern char WNPC_Move_KW;
 void BGSDefaultObject_dtor(void *object);
@@ -1201,7 +1201,7 @@ void atexit_WNPC_Move_KW() { BGSDefaultObject_dtor(&WNPC_Move_KW); }
 
 // @f4 0x142b69ba0
 namespace ns_atexit_WorkShopObject_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkShopObject_DO'
 
 extern char WorkShopObject_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1211,7 +1211,7 @@ void atexit_WorkShopObject_DO() { BGSDefaultObject_dtor(&WorkShopObject_DO); }
 
 // @f4 0x142b69bb0
 namespace ns_atexit_WorkshopAssignCaravan_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopAssignCaravan_DO'
 
 extern char WorkshopAssignCaravan_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1221,7 +1221,7 @@ void atexit_WorkshopAssignCaravan_DO() { BGSDefaultObject_dtor(&WorkshopAssignCa
 
 // @f4 0x142b69bc0
 namespace ns_atexit_WorkshopAssignHome_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopAssignHome_DO'
 
 extern char WorkshopAssignHome_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1231,7 +1231,7 @@ void atexit_WorkshopAssignHome_DO() { BGSDefaultObject_dtor(&WorkshopAssignHome_
 
 // @f4 0x142b69bd0
 namespace ns_atexit_WorkshopLocalLeaderPerk_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorkshopLocalLeaderPerk_DO'
 
 extern char WorkshopLocalLeaderPerk_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1270,7 +1270,7 @@ void SettingDestructor_bDogmeatDropNonCarryItem()
 
 // @f4 0x142b69ce0
 namespace ns_atexit_cWaterfallCollisionNodeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::cWaterfallCollisionNodeName'
 
 extern char cWaterfallCollisionNodeName;
 void BSFixedString_dtor(void *object);
@@ -1399,7 +1399,7 @@ void atexit_TESObjectREFR_GetBiped_spanim()
 
 // @f4 0x142b6a2b0
 namespace ns_atexit_TESObjectREFR_LoadControllerManager_tempNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESObjectREFR::LoadControllerManager::tempNameSC'
 
 extern char tempNameSC;
 void BSFixedString_dtor(void *object);

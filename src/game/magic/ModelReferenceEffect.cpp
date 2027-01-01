@@ -2209,7 +2209,7 @@ Handle ReferenceEffect::ReferenceEffect_QTarget()
 
 // @f4 0x140c76d50  shared/tesforms/objects/BGSArtObject.h:105
 namespace ns_BGSArtObjectCloneTask_SetFlag {
-// An object with 32-bit flags at +0xc8.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSArtObjectCloneTask {
     char unknown000[0xc8];
     uint32_t uiFlags;
@@ -2229,7 +2229,7 @@ void BGSArtObjectCloneTask::BGSArtObjectCloneTask_SetFlag(uint32_t aeFlag, bool 
 
 // @f4 0x140c76d70  game/magic/ModelReferenceEffect.h:98
 namespace ns_ModelReferenceEffect_SetFlag {
-// An object with 32-bit flags at +0xd0.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ModelReferenceEffect {
     char unknown000[0xd0];
     uint32_t uiFlags;
@@ -2494,7 +2494,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd5820
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelReferenceEffect()
 {
@@ -2502,7 +2502,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelRefere
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelReferenceEffect
 
 // @f4 0x142bd5830
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelReferenceEffect()
 {
@@ -2510,7 +2510,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Model
 
 // @f4 0x142bd5840
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelReferenceEffect()
 {
@@ -2519,7 +2519,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelReferen
 
 // @f4 0x142bd5850
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ModelReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ModelReferenceEffect()
 {
@@ -2528,7 +2528,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ModelReference
 
 // @f4 0x142bd5860
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ModelReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ModelReferenceEffect()
 {
@@ -2536,7 +2536,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ModelReferenceEffect
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ModelReferenceEffect
 
 // @f4 0x142bd5870
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_ModelReferenceEffect;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -2545,7 +2545,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_ModelReferenceEffect() { BSTScat
 
 // @f4 0x142bd5880
 namespace ns_atexit_ModelReferenceEffect_Update_name {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ModelReferenceEffect::Update::name'
 
 extern char name_ModelReferenceEffect_2;
 void BSFixedString_dtor(void *object);
@@ -2555,7 +2555,7 @@ void atexit_ModelReferenceEffect_Update_name() { BSFixedString_dtor(&name_ModelR
 
 // @f4 0x142bd5890
 namespace ns_atexit_ModelReferenceEffect_CheckArtReady_name {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ModelReferenceEffect::CheckArtReady::name'
 
 extern char name_ModelReferenceEffect;
 void BSFixedString_dtor(void *object);

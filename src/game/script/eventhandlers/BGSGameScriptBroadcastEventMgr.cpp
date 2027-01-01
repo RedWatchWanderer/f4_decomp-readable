@@ -1638,7 +1638,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptBroadcast
 
 // @f4 0x142bf70e0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBroadcastEventMgr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptBroadcastEventMgr;
 void BSFixedString_dtor(void *object);
@@ -1647,7 +1647,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBroadcastEventMgr()
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBroadcastEventMgr
 
 // @f4 0x142bf70f0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptBroadcastEventMgr;
 void BSFixedString_dtor(void *object);
@@ -1656,7 +1656,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBroadcastEventMgr()
 
 // @f4 0x142bf7100
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptBroadcastEventMgr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptBroadcastEventMgr;
 void BSFixedString_dtor(void *object);
@@ -1666,7 +1666,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptBroadcastEventMgr() { 
 
 // @f4 0x142bf7110
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptBroadcastEventMgr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptBroadcastEventMgr;
 void BSFixedString_dtor(void *object);
@@ -1676,7 +1676,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptBroadcastEventMgr() {
 
 // @f4 0x142bf7120
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr;
 void BSFixedString_dtor(void *object);

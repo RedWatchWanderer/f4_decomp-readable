@@ -3894,7 +3894,7 @@ void BSTArray_BSTTuple_BSTSmartPointer_Object_BSTArrayHeapAllocator_MoveItems(ui
 
 // @f4 0x141479610  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_StatsEventList {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<GameScript::Internal::StatsEventList,BSTSma...
 
 void BSTScatterTableKernel_NoOpFunctor_StatsEventList()
 {
@@ -4930,7 +4930,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptTrackedStatsEventHandler()
 
 // @f4 0x142bfbb60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptTrackedStatsEventHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptTrackedStatsEventHandler()
 {
@@ -4939,7 +4939,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScri
 
 // @f4 0x142bfbb70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptTrackedStatsEventHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptTrackedStatsEventHandler()
 {
@@ -4948,7 +4948,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScrip
 
 // @f4 0x142bfbb80
 namespace ns_atexit_OnTrackedStatsEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::OnTrackedStatsEventC'
 
 extern char OnTrackedStatsEventC;
 void BSFixedString_dtor(void *object);
@@ -4958,7 +4958,7 @@ void atexit_OnTrackedStatsEventC() { BSFixedString_dtor(&OnTrackedStatsEventC); 
 
 // @f4 0x142bfbb90
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTrackedStatsEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptTrackedStatsEventHandler;
 void BSFixedString_dtor(void *object);
@@ -4968,7 +4968,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTrackedStatsEventHa
 
 // @f4 0x142bfbba0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTrackedStatsEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptTrackedStatsEventHandler;
 void BSFixedString_dtor(void *object);
@@ -4978,7 +4978,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTrackedStatsEventHa
 
 // @f4 0x142bfbbb0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptTrackedStatsEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptTrackedStatsEventHandler;
 void BSFixedString_dtor(void *object);
@@ -4988,7 +4988,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptTrackedStatsEventHandl
 
 // @f4 0x142bfbbc0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptTrackedStatsEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptTrackedStatsEventHandler;
 void BSFixedString_dtor(void *object);
@@ -4998,7 +4998,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptTrackedStatsEventHand
 
 // @f4 0x142bfbbd0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTrackedStatsEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptTrackedStatsEventHandler;
 void BSFixedString_dtor(void *object);
@@ -5008,7 +5008,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTracked
 
 // @f4 0x142bfbbe0
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSGameScriptTrackedStatsEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSGameScriptTrackedStatsEventHandler;
 void BSFixedString_dtor(void *object);

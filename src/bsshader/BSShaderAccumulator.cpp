@@ -768,7 +768,7 @@ uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uin
 }
 
 // @f4 0x14282d6e0  bsshader/BSShaderAccumulator.cpp:330
-// Same code as 0x1418d1c10 (matched). Original name unknown.
+// Same code as 0x1418d1c10 (matched). Original: BSShaderAccumulator::RegisterObject_Frozen
 
 bool BSShaderAccumulator_RegisterObject_Frozen()
 {
@@ -1861,7 +1861,7 @@ void BSShaderAccumulator::RenderBlendedDecals()
 
 // @f4 0x14282e460  bsshader/BSShaderAccumulator.cpp:1614
 namespace ns_BSShaderAccumulator_FinishAccumulating_ScreenSplatter {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: BSShaderAccumulator::FinishAccumulating_ScreenSplatter
 void BSShaderAccumulator_RenderAllBatches();
 
 void BSShaderAccumulator_FinishAccumulating_ScreenSplatter(void)

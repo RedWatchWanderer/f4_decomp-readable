@@ -2177,7 +2177,7 @@ void init_sMovementTypeFactory()
 
 // @f4 0x142b6d470
 namespace ns_atexit_BGSMovementType_MovementTypeMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSMovementType::MovementTypeMap'
 
 extern char BGSMovementType_MovementTypeMap_at_8;
 void BSTScatterTableBase_dtor_BGSMovementType(void *object);

@@ -8671,7 +8671,7 @@ void atexit_NoiseTextureHandle()
 
 // @f4 0x142bbeb40
 namespace ns_atexit_BGSTerrainChunk_BGSTerrainChunk_chunkname {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTerrainChunk::BGSTerrainChunk::chunkname'
 
 extern char chunkname;
 void BSFixedString_dtor(void *object);
@@ -8681,7 +8681,7 @@ void atexit_BGSTerrainChunk_BGSTerrainChunk_chunkname() { BSFixedString_dtor(&ch
 
 // @f4 0x142bbeb50
 namespace ns_atexit_BGSTerrainChunk_BGSTerrainChunk_landname {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTerrainChunk::BGSTerrainChunk::landname'
 
 extern char landname;
 void BSFixedString_dtor(void *object);
@@ -8691,7 +8691,7 @@ void atexit_BGSTerrainChunk_BGSTerrainChunk_landname() { BSFixedString_dtor(&lan
 
 // @f4 0x142bbeb60
 namespace ns_atexit_BGSTerrainChunk_BGSTerrainChunk_watername {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTerrainChunk::BGSTerrainChunk::watername'
 
 extern char watername;
 void BSFixedString_dtor(void *object);

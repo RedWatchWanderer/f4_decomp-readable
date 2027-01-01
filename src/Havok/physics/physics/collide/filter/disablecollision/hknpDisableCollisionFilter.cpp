@@ -99,7 +99,7 @@ void init_hknpDisableCollisionFilter_g_instance()
 
 // @f4 0x142c00ab0
 namespace ns_atexit_hknpDisableCollisionFilter_g_instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'hknpDisableCollisionFilter::g_instance'
 
 extern char hkBaseObject_vftable;
 extern void* hknpDisableCollisionFilter_g_instance;

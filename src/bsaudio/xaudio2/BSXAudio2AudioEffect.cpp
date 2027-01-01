@@ -2253,7 +2253,7 @@ void init_BSStateVariableFilter_XAPO_RegPropC()  // src: PDB 1.10.155
 }   // namespace ns_init_BSStateVariableFilter_XAPO_RegPropC
 
 // @f4 0x142bfd020
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::BSCXAPOFactory'
 
 extern char BSCXAPOFactory_at_8;
 void BSTScatterTableBase_dtor_BSCXAPOWrapper(void *object);

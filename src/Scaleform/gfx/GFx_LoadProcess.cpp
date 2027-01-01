@@ -4596,7 +4596,7 @@ void init_Scaleform_GFx_static_inst()
 }
 
 // @f4 0x142c01720
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::GFx::ImageFileResourceCreator::CreateImageFileResourceData::inst'
 
 extern char Scaleform_GFx_ResourceData_DataInterface_vftable;
 extern void* inst_GFx_LoadProcess;
@@ -4607,7 +4607,7 @@ void atexit_Scaleform_GFx_ImageFileResourceCreator_CreateImageFileResourceData_i
 }
 
 // @f4 0x142c01730
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::GFx::ImageResourceCreator::CreateImageResourceData::inst'
 
 extern char Scaleform_GFx_ResourceData_DataInterface_vftable;
 extern void* inst_GFx_LoadProcess_2;
@@ -4618,7 +4618,7 @@ void atexit_Scaleform_GFx_ImageResourceCreator_CreateImageResourceData_inst()
 }
 
 // @f4 0x142c01740
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::GFx::SubImageResourceCreator::CreateSubImageResourceData::inst'
 
 extern char Scaleform_GFx_ResourceData_DataInterface_vftable;
 extern void* inst_GFx_LoadProcess_3;
@@ -4629,7 +4629,7 @@ void atexit_Scaleform_GFx_SubImageResourceCreator_CreateSubImageResourceData_ins
 }
 
 // @f4 0x142c01750
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::GFx::static_inst'
 
 extern char Scaleform_GFx_ResourceData_DataInterface_vftable;
 extern void* static_inst;

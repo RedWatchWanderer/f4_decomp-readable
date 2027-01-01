@@ -3902,7 +3902,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
 }   // namespace ns_NiControllerManager_CreateTempBlendSequence
 
 // @f4 0x141c0fbf0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:1003
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiControllerManager::Create
 void NiControllerManager_CreateObject();
 
 void CreateNS_NiControllerManager_Create(void)

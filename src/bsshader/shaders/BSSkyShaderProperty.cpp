@@ -445,7 +445,7 @@ int BSSkyShaderProperty_ForEachTexture(SkyShaderProperty* property, SkyTextureVi
 }
 
 // @f4 0x14287c680  bsshader/shaders/BSSkyShaderProperty.cpp:19
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSSkyShaderProperty::Create
 void BSSkyShaderProperty_CreateObject();
 
 void CreateNS_BSSkyShaderProperty_Create(void)

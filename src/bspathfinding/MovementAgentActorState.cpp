@@ -1007,7 +1007,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementAgentActorState()
 
 // @f4 0x142c027a0
 namespace ns_atexit_IMovementQueryState_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryState::TypeString'
 
 extern char IMovementQueryState_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1017,7 +1017,7 @@ void atexit_IMovementQueryState_TypeString() { BSFixedString_dtor(&IMovementQuer
 
 // @f4 0x142c027b0
 namespace ns_atexit_IMovementSetState_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSetState::TypeString'
 
 extern char IMovementSetState_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1026,7 +1026,7 @@ void atexit_IMovementSetState_TypeString() { BSFixedString_dtor(&IMovementSetSta
 }   // namespace ns_atexit_IMovementSetState_TypeString
 
 // @f4 0x142c027c0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementAgentActorState'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementAgentActorState;
@@ -1037,7 +1037,7 @@ void atexit_autoRegisterMovementAgentActorState()
 }
 
 // @f4 0x142c02810
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementAgentActorState::QClassAgentType::typeString'
 
 extern char typeString_MovementAgentActorState;
 void BSFixedString_dtor(void *object);

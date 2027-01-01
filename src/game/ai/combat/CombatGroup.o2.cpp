@@ -1721,7 +1721,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bea4b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatGroup()
 {
@@ -1729,7 +1729,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatGroup
 
 // @f4 0x142bea4c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatGroup {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatGroup()
 {
@@ -1738,7 +1738,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatGroup(
 
 // @f4 0x142bea4d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatGroup {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatGroup()
 {
@@ -1747,7 +1747,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatGroup()
 
 // @f4 0x142bea4e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatGroup {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatGroup()
 {
@@ -1756,7 +1756,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatGroup()
 
 // @f4 0x142bea4f0
 namespace ns_atexit_CombatGroupMemberKilledSetKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatGroupMemberKilledSetKey'
 
 extern char CombatGroupMemberKilledSetKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -1766,7 +1766,7 @@ void atexit_CombatGroupMemberKilledSetKey() { CombatBlackboardMemberBase_dtor(&C
 
 // @f4 0x142bea500
 namespace ns_atexit_registerCombatCluster {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatCluster'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatCluster;

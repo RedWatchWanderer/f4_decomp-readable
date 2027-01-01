@@ -1554,7 +1554,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bbe210
 namespace ns_atexit_BSTSingletonImplicit_instance_BSPathingLockData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingLockData>,64,BSTSingletonImplicit> >::QInsta...'
 
 extern char instance_at_8_PathingLockData;
 void BSTScatterTableBase_dtor_BSPathingLockData(void *object);
@@ -1564,7 +1564,7 @@ void atexit_BSTSingletonImplicit_instance_BSPathingLockData() { BSTScatterTableB
 
 // @f4 0x142bbe220
 namespace ns_atexit_registerPathingLockData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerPathingLockData'
 
 extern char IBSTCreator_BSPathingLockData_vftable;
 extern void* registerPathingLockData;

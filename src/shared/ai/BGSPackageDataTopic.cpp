@@ -819,7 +819,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageDataTopic()
 
 // @f4 0x142bb87d0
 namespace ns_atexit_BGSPackageDataTopic_Type {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSPackageDataTopic::Type'
 
 extern char BGSPackageDataTopic_Type;
 void BSFixedString_dtor(void *object);
@@ -828,7 +828,7 @@ void atexit_BGSPackageDataTopic_Type() { BSFixedString_dtor(&BGSPackageDataTopic
 }   // namespace ns_atexit_BGSPackageDataTopic_Type
 
 // @f4 0x142bb87e0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageDataTopic::InitSDM::autoRegBGSPackageDataTopic'
 
 extern char IBSTCreator_IPackageData_vftable;
 extern void* autoRegBGSPackageDataTopic;

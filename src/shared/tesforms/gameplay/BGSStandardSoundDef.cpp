@@ -1236,7 +1236,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b6c080
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerBGSSoundDescriptorStandard'
 
 extern char IBSTCreator_BGSSoundDescriptor_vftable;
 extern void* registerBGSSoundDescriptorStandard;

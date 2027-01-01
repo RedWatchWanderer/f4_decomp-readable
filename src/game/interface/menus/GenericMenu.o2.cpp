@@ -599,7 +599,7 @@ void atexit_GenericMenu_spPickRef()
 
 // @f4 0x142bcc460
 namespace ns_atexit_GenericMenu_strAnim {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GenericMenu::strAnim'
 
 extern char GenericMenu_strAnim;
 void BSFixedString_dtor(void *object);
@@ -608,7 +608,7 @@ void atexit_GenericMenu_strAnim() { BSFixedString_dtor(&GenericMenu_strAnim); }
 }   // namespace ns_atexit_GenericMenu_strAnim
 
 // @f4 0x142bcc470
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GenericMenu::strAnimClose'
 
 extern char GenericMenu_strAnimClose;
 void BSFixedString_dtor(void *object);
@@ -617,7 +617,7 @@ void atexit_GenericMenu_strAnimClose() { BSFixedString_dtor(&GenericMenu_strAnim
 
 // @f4 0x142bcc480
 namespace ns_atexit_GenericMenu_strPath {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GenericMenu::strPath'
 
 extern char GenericMenu_strPath;
 void BSFixedString_dtor(void *object);

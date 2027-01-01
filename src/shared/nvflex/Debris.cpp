@@ -3206,7 +3206,7 @@ void init_bhkConvert_vHk2BSScaleSC_Debris()
 
 // @f4 0x142b60bd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris()
 {
@@ -3215,7 +3215,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris()
 
 // @f4 0x142b60be0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris()
 {
@@ -3224,7 +3224,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris()
 
 // @f4 0x142b60bf0
 namespace ns_atexit_std_Error_objects_int_Iostream_object_Debris {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;
@@ -3264,7 +3264,7 @@ void atexit_NVFlex_creatureTemplates()
 
 // @f4 0x142b60c60
 namespace ns_atexit_NVFlex_debrisTemplates {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NVFlex::debrisTemplates'
 
 extern char NVFlex_debrisTemplates;
 void BSTArray_dtor_DebrisTemplate(void *object);

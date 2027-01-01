@@ -2640,7 +2640,7 @@ void* FixedStrings_QOpenString()
 }   // namespace ns_FixedStrings_QOpenString
 
 // @f4 0x140145300  shared/tesforms/objects/TESObjectDOOR.h:108
-// An object with packed flags at +0x130.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct TESObjectDOOR {
     char unknown000[0x130];
     uint8_t cFlags;
@@ -3439,7 +3439,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSOpenCloseForm()
 
 // @f4 0x142b573d0
 namespace ns_atexit_BGSOpenCloseForm_CloseStringSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSOpenCloseForm::CloseStringSC'
 
 extern char BGSOpenCloseForm_CloseStringSC;
 void BSFixedString_dtor(void *object);
@@ -3482,7 +3482,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b57490
 namespace ns_atexit_BGSOpenCloseForm_OpenStringSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSOpenCloseForm::OpenStringSC'
 
 extern char BGSOpenCloseForm_OpenStringSC;
 void BSFixedString_dtor(void *object);
@@ -3491,7 +3491,7 @@ void atexit_BGSOpenCloseForm_OpenStringSC() { BSFixedString_dtor(&BGSOpenCloseFo
 }   // namespace ns_atexit_BGSOpenCloseForm_OpenStringSC
 
 // @f4 0x142b574a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'OpenCloseStringSC'
 
 extern char OpenCloseStringSC;
 void BSFixedString_dtor(void *object);
@@ -3500,7 +3500,7 @@ void atexit_OpenCloseStringSC() { BSFixedString_dtor(&OpenCloseStringSC); }
 
 // @f4 0x142b574b0
 namespace ns_atexit_QueuedStateChanges {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QueuedStateChanges'
 
 extern char QueuedStateChanges_at_8;
 void BSTScatterTableBase_dtor_TESObjectREFR_bool_BSTScatterTableHeapAllocator(void *object);
@@ -3510,7 +3510,7 @@ void atexit_QueuedStateChanges() { BSTScatterTableBase_dtor_TESObjectREFR_bool_B
 
 // @f4 0x142b57540
 namespace ns_atexit_sCloseEvent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'sCloseEvent'
 
 extern char sCloseEvent;
 void BSFixedString_dtor(void *object);
@@ -3520,7 +3520,7 @@ void atexit_sCloseEvent() { BSFixedString_dtor(&sCloseEvent); }
 
 // @f4 0x142b57550
 namespace ns_atexit_sOpenEvent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'sOpenEvent'
 
 extern char sOpenEvent;
 void BSFixedString_dtor(void *object);
@@ -3529,7 +3529,7 @@ void atexit_sOpenEvent() { BSFixedString_dtor(&sOpenEvent); }
 }   // namespace ns_atexit_sOpenEvent
 
 // @f4 0x142b57560
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'sStartCloseEvent'
 
 extern char sStartCloseEvent;
 void BSFixedString_dtor(void *object);
@@ -3538,7 +3538,7 @@ void atexit_sStartCloseEvent() { BSFixedString_dtor(&sStartCloseEvent); }
 
 // @f4 0x142b57570
 namespace ns_atexit_sStartOpenEvent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'sStartOpenEvent'
 
 extern char sStartOpenEvent;
 void BSFixedString_dtor(void *object);

@@ -91,7 +91,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSCameraShot()
 
 // @f4 0x142bf6c60
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSCameraShot {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSCameraShot;
 void BSFixedString_dtor(void *object);
@@ -101,7 +101,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSCameraShot() { BSFixedStri
 
 // @f4 0x142bf6c70
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSCameraShot {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSCameraShot;
 void BSFixedString_dtor(void *object);
@@ -110,7 +110,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSCameraShot() { BSFixedStri
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSCameraShot
 
 // @f4 0x142bf6c80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSCameraShot;
 void BSFixedString_dtor(void *object);
@@ -119,7 +119,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSCameraShot() { BSFixedString_
 
 // @f4 0x142bf6c90
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSCameraShot {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSCameraShot;
 void BSFixedString_dtor(void *object);
@@ -129,7 +129,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSCameraShot() { BSFixedString
 
 // @f4 0x142bf6ca0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSCameraShot {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSCameraShot;
 void BSFixedString_dtor(void *object);

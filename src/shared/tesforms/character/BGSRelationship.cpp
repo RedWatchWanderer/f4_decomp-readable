@@ -2469,7 +2469,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6dc50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship()
 {
@@ -2477,7 +2477,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelation
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship
 
 // @f4 0x142b6dc60
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship()
 {
@@ -2485,7 +2485,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelations
 
 // @f4 0x142b6dc70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship()
 {
@@ -2494,7 +2494,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship()
 
 // @f4 0x142b6dc80
 namespace ns_atexit_BGSRelationship_RelationshipMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSRelationship::RelationshipMap'
 
 extern char BGSRelationship_RelationshipMap_at_8;
 void BSTScatterTableBase_dtor_BGSRelationship(void *object);

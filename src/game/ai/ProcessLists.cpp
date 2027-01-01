@@ -15933,7 +15933,7 @@ void DestroyActorProcessDataA()
 
 // @f4 0x142be4620
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_ProcessLists {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_ProcessLists;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

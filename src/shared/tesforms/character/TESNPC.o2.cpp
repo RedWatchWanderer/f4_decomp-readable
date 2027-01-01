@@ -6493,7 +6493,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESNPC()
 
 // @f4 0x142b6e450
 namespace ns_atexit_TESNPC_AlternateHeadPartListMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESNPC::AlternateHeadPartListMap'
 
 extern char TESNPC_AlternateHeadPartListMap_at_8;
 void BSTScatterTableBase_dtor_TESNPC_BGSHeadPart(void *object);
@@ -6503,7 +6503,7 @@ void atexit_TESNPC_AlternateHeadPartListMap() { BSTScatterTableBase_dtor_TESNPC_
 
 // @f4 0x142b6e460
 namespace ns_atexit_TESNPC_CharGenPresetFaceList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESNPC::CharGenPresetFaceList'
 
 extern char TESNPC_CharGenPresetFaceList;
 void BSSimpleList_TESNPC_dtor(void *object);
@@ -6546,7 +6546,7 @@ void ReleaseGlobalEntries()
 
 // @f4 0x142b6e4d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESNPC {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESNPC()
 {
@@ -6555,7 +6555,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESNPC()
 
 // @f4 0x142b6e4e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESNPC {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESNPC()
 {
@@ -6564,7 +6564,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESNP
 
 // @f4 0x142b6e4f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESNPC {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESNPC()
 {
@@ -6573,7 +6573,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESNPC()
 
 // @f4 0x142b6e500
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESNPC {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESNPC()
 {
@@ -6582,7 +6582,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESNPC()
 
 // @f4 0x142b6e510
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESNPC {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESNPC()
 {
@@ -6591,7 +6591,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESNPC()
 
 // @f4 0x142b6e520
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TESNPC {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TESNPC()
 {
@@ -6600,7 +6600,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedV
 
 // @f4 0x142b6e530
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESNPC {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData,BSTSm...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESNPC()
 {
@@ -6609,7 +6609,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG
 
 // @f4 0x142b6e540
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESNPC {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData,BSTSma...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESNPC()
 {
@@ -6617,7 +6617,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TR
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESNPC
 
 // @f4 0x142b6e550
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESNPC()
 {
@@ -6625,7 +6625,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESNPC()
 
 // @f4 0x142b6e560
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESNPC {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESNPC()
 {
@@ -6663,7 +6663,7 @@ void SettingDestructor_fNPCGeneticVariation()
 
 // @f4 0x142b6e5b0
 namespace ns_atexit_AltActivateTextMap_TESNPC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AltActivateTextMap'
 
 extern char AltActivateTextMap_at_8_TESNPC;
 void BSTScatterTableBase_dtor_uint_BGSLocalizedString(void *object);
@@ -6673,7 +6673,7 @@ void atexit_AltActivateTextMap_TESNPC() { BSTScatterTableBase_dtor_uint_BGSLocal
 
 // @f4 0x142b6e5c0
 namespace ns_atexit_DefaultRace {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DefaultRace'
 
 extern char DefaultRace;
 void BGSDefaultObject_dtor(void *object);
@@ -6683,7 +6683,7 @@ void atexit_DefaultRace() { BGSDefaultObject_dtor(&DefaultRace); }
 
 // @f4 0x142b6e5d0
 namespace ns_atexit_FacialBoneMorphIntensityMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FacialBoneMorphIntensityMap'
 
 extern char FacialBoneMorphIntensityMap_at_8;
 void BSTScatterTableBase_dtor_TESNPC_float(void *object);
@@ -6693,7 +6693,7 @@ void atexit_FacialBoneMorphIntensityMap() { BSTScatterTableBase_dtor_TESNPC_floa
 
 // @f4 0x142b6e5e0
 namespace ns_atexit_FemaleKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FemaleKeyword'
 
 extern char FemaleKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -6703,7 +6703,7 @@ void atexit_FemaleKeyword() { BGSDefaultObject_dtor(&FemaleKeyword); }
 
 // @f4 0x142b6e5f0
 namespace ns_atexit_GenderSubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::GenderSubTag'
 
 extern char GenderSubTag;
 void BSFixedString_dtor(void *object);
@@ -6713,7 +6713,7 @@ void atexit_GenderSubTag() { BSFixedString_dtor(&GenderSubTag); }
 
 // @f4 0x142b6e600
 namespace ns_atexit_MorphRegionMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MorphRegionMap'
 
 extern char MorphRegionMap_at_8;
 void BSTScatterTableBase_dtor_BODY_MORPH_REGION(void *object);
@@ -6723,7 +6723,7 @@ void atexit_MorphRegionMap() { BSTScatterTableBase_dtor_BODY_MORPH_REGION(&Morph
 
 // @f4 0x142b6e610
 namespace ns_atexit_NoWorkbenchRename_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NoWorkbenchRename_DO'
 
 extern char NoWorkbenchRename_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -6733,7 +6733,7 @@ void atexit_NoWorkbenchRename_DO() { BGSDefaultObject_dtor(&NoWorkbenchRename_DO
 
 // @f4 0x142b6e620
 namespace ns_atexit_PlayerChildKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PlayerChildKeyword'
 
 extern char PlayerChildKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -6743,7 +6743,7 @@ void atexit_PlayerChildKeyword() { BGSDefaultObject_dtor(&PlayerChildKeyword); }
 
 // @f4 0x142b6e630
 namespace ns_atexit_PlayerSpouseFemale {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PlayerSpouseFemale'
 
 extern char PlayerSpouseFemale;
 void BGSDefaultObject_dtor(void *object);
@@ -6753,7 +6753,7 @@ void atexit_PlayerSpouseFemale() { BGSDefaultObject_dtor(&PlayerSpouseFemale); }
 
 // @f4 0x142b6e640
 namespace ns_atexit_PlayerSpouseMale {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PlayerSpouseMale'
 
 extern char PlayerSpouseMale;
 void BGSDefaultObject_dtor(void *object);
@@ -6763,7 +6763,7 @@ void atexit_PlayerSpouseMale() { BGSDefaultObject_dtor(&PlayerSpouseMale); }
 
 // @f4 0x142b6e650
 namespace ns_atexit_PronounIntSubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PronounIntSubTag'
 
 extern char PronounIntSubTag;
 void BSFixedString_dtor(void *object);
@@ -6773,7 +6773,7 @@ void atexit_PronounIntSubTag() { BSFixedString_dtor(&PronounIntSubTag); }
 
 // @f4 0x142b6e660
 namespace ns_atexit_PronounObjSubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PronounObjSubTag'
 
 extern char PronounObjSubTag;
 void BSFixedString_dtor(void *object);
@@ -6783,7 +6783,7 @@ void atexit_PronounObjSubTag() { BSFixedString_dtor(&PronounObjSubTag); }
 
 // @f4 0x142b6e670
 namespace ns_atexit_PronounPosObjSubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PronounPosObjSubTag'
 
 extern char PronounPosObjSubTag;
 void BSFixedString_dtor(void *object);
@@ -6793,7 +6793,7 @@ void atexit_PronounPosObjSubTag() { BSFixedString_dtor(&PronounPosObjSubTag); }
 
 // @f4 0x142b6e680
 namespace ns_atexit_PronounPosSubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PronounPosSubTag'
 
 extern char PronounPosSubTag;
 void BSFixedString_dtor(void *object);
@@ -6802,7 +6802,7 @@ void atexit_PronounPosSubTag() { BSFixedString_dtor(&PronounPosSubTag); }
 }   // namespace ns_atexit_PronounPosSubTag
 
 // @f4 0x142b6e690
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PronounRefSubTag'
 
 extern char PronounRefSubTag;
 void BSFixedString_dtor(void *object);
@@ -6811,7 +6811,7 @@ void atexit_PronounRefSubTag() { BSFixedString_dtor(&PronounRefSubTag); }
 
 // @f4 0x142b6e6a0
 namespace ns_atexit_PronounSubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PronounSubTag'
 
 extern char PronounSubTag;
 void BSFixedString_dtor(void *object);
@@ -6821,7 +6821,7 @@ void atexit_PronounSubTag() { BSFixedString_dtor(&PronounSubTag); }
 
 // @f4 0x142b6e6b0
 namespace ns_atexit_RaceSubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RaceSubTag'
 
 extern char RaceSubTag;
 void BSFixedString_dtor(void *object);
@@ -6831,7 +6831,7 @@ void atexit_RaceSubTag() { BSFixedString_dtor(&RaceSubTag); }
 
 // @f4 0x142b6e6c0
 namespace ns_atexit_RemoveBeforeFastTravel_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RemoveBeforeFastTravel_DO'
 
 extern char RemoveBeforeFastTravel_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -6841,7 +6841,7 @@ void atexit_RemoveBeforeFastTravel_DO() { BGSDefaultObject_dtor(&RemoveBeforeFas
 
 // @f4 0x142b6e6d0
 namespace ns_atexit_ScaleCustomCharController_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScaleCustomCharController_DO'
 
 extern char ScaleCustomCharController_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -6851,7 +6851,7 @@ void atexit_ScaleCustomCharController_DO() { BGSDefaultObject_dtor(&ScaleCustomC
 
 // @f4 0x142b6e6e0
 namespace ns_atexit_ShortNameSubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ShortNameSubTag'
 
 extern char ShortNameSubTag;
 void BSFixedString_dtor(void *object);
@@ -6861,7 +6861,7 @@ void atexit_ShortNameSubTag() { BSFixedString_dtor(&ShortNameSubTag); }
 
 // @f4 0x142b6e6f0
 namespace ns_atexit_UniqueActorMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::UniqueActorMap'
 
 extern char UniqueActorMap_at_8;
 void BSTScatterTableBase_dtor_TESNPC_Actor(void *object);
@@ -6871,7 +6871,7 @@ void atexit_UniqueActorMap() { BSTScatterTableBase_dtor_TESNPC_Actor(&UniqueActo
 
 // @f4 0x142b6e780
 namespace ns_atexit_cneckBoneName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::cneckBoneName'
 
 extern char cneckBoneName;
 void BSFixedString_dtor(void *object);

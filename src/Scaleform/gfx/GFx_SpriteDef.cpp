@@ -3775,7 +3775,7 @@ int Scaleform_GFx_SpriteDef_GetType(void* self) { return Scaleform::GFx::Charact
 
 // @f4 0x142316870  Scaleform/gfx/GFx_SpriteDef.h:114
 namespace ns_Scaleform_GFx_SpriteDef_GetVersion {
-// Scaleform_GFx_SpriteDef_GetVersion: calls virtual function 9 of the object held at +0x20.
+// Scaleform_GFx_SpriteDef_GetVersion: calls GetVersion of the object held at +0x20.
 // src: reasoned (name unknown)
 class MovieDataDef {
 public:

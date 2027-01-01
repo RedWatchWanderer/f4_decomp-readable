@@ -4178,7 +4178,7 @@ void BSResource_EntryDBBSMaterialDB_DBTraitsSDMBase::KillSDM()
 
 // @f4 0x141ca0a70  bsresource/bsresourceentrycache.h:69
 namespace ns_BSResource_REntryCache_NoOpFunctor_BSShaderData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSResource::REntryCache<BSResource::EntryCacheTraits<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,...
 
 void BSResource_REntryCache_NoOpFunctor_BSShaderData()
 {

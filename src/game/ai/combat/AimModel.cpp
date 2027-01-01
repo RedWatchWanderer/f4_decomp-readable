@@ -696,7 +696,7 @@ struct OwnedRef {
     AimModel* owner;  // 20
 };
 
-// src: PDB 1.10.155 (name). An event with its reference at +0x20.
+// src: reasoned name. An event with its reference at +0x20.
 struct EquippedItem {
     char unk00[0x20];
     OwnedRef* spData;  // 20
@@ -1297,7 +1297,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Aim
 
 // @f4 0x142bc4750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel()
 {
@@ -1306,7 +1306,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel()
 
 // @f4 0x142bc4760
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel()
 {
@@ -1315,7 +1315,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel()
 
 // @f4 0x142bc4770
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel()
 {
@@ -1324,7 +1324,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel()
 
 // @f4 0x142bc4780
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModel()
 {

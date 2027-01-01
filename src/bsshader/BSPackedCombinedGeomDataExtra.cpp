@@ -1350,7 +1350,7 @@ unsigned lambda_68707ef3a63e0fe12189b6cce3aa0a0d::operator()(
 
 // @f4 0x1428473d0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1361
 namespace ns_CreateNS_BSPackedCombinedGeomDataExtra_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPackedCombinedGeomDataExtra::Create
 void BSPackedCombinedGeomDataExtra_CreateObject();
 
 void CreateNS_BSPackedCombinedGeomDataExtra_Create(void)
@@ -1502,7 +1502,7 @@ bool BSPackedCombinedGeomDataExtra_lambda_ca936b57_operator_call(Object* object,
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_ca936b57_operator_call
 
 // @f4 0x1428476c0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1637
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPackedCombinedSharedGeomDataExtra::Create
 void BSPackedCombinedSharedGeomDataExtra_CreateObject();
 
 void CreateNS_BSPackedCombinedSharedGeomDataExtra_Create(void)
@@ -4012,7 +4012,7 @@ void init_BSPackedCombinedSharedGeomDataExtra_ms_RTTI()
 
 // @f4 0x142c09560
 namespace ns_atexit_BSPackedCombinedGeomDataExtra_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPackedCombinedGeomDataExtra::TagS'
 
 extern char BSPackedCombinedGeomDataExtra_TagS;
 void BSFixedString_dtor(void *object);

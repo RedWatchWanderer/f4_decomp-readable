@@ -215,7 +215,7 @@ void NiStreamLoadBinary_float_NiStream(Object* kStream, uint64_t value)
 
 // @f4 0x141b8fd90  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_float_NiPoint3 {
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;

@@ -938,7 +938,7 @@ namespace ns_BGSPackageDataLocation_GetDescription {
 struct Part;
 void PackageLocation_GetDescription(Part* part);
 
-// An object with an optional part at +0x10.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSPackageDataLocation {
     char unknown000[0x10];
     Part* NameAndFlags;
@@ -986,7 +986,7 @@ struct PackageLocation {
     virtual void* GetAsPackageLocation() = 0;  // vtable +0x10
 };
 
-// An object with an optional part at +0x18.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSPackageDataLocation {
     char unknown000[0x18];
     PackageLocation* Pointer;
@@ -1513,7 +1513,7 @@ const BSFixedString& BGSPackageDataLocationWrapper::GetTypeName() const
 
 // @f4 0x1406aa1d0  shared/ai/BGSPackageData.cpp:456
 namespace ns_BGSPackageDataLocationWrapper_AllocateLocation {
-// BGSPackageDataLocationWrapper_AllocateLocation: calls virtual function 1 of the object held at +0x10.
+// BGSPackageDataLocationWrapper_AllocateLocation: calls Clone of the object held at +0x10.
 // src: reasoned (name unknown)
 class IAIWorldLocation {
 public:
@@ -7415,7 +7415,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageData
 
 // @f4 0x142bb8490
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData()
 {
@@ -7423,7 +7423,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageD
 
 // @f4 0x142bb84a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData()
 {
@@ -7432,7 +7432,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPa
 
 // @f4 0x142bb84b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData()
 {
@@ -7441,7 +7441,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageDa
 
 // @f4 0x142bb84c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData()
 {
@@ -7450,7 +7450,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData()
 
 // @f4 0x142bb84d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData()
 {
@@ -7459,7 +7459,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData
 
 // @f4 0x142bb84e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData()
 {
@@ -7468,7 +7468,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData()
 
 // @f4 0x142bb84f0
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationRefRadius,BGSAIWorldLocation>::TypeName'
 
 extern char BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName;
 void BSFixedString_dtor(void *object);
@@ -7478,7 +7478,7 @@ void atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName
 
 // @f4 0x142bb8500
 namespace ns_atexit_autoRegBGSPackageDataBool {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'autoRegBGSPackageDataBool'
 
 extern char IBSTCreator_IPackageData_vftable;
 extern void* autoRegBGSPackageDataBool;
@@ -7491,7 +7491,7 @@ void atexit_autoRegBGSPackageDataBool()
 
 // @f4 0x142bb8510
 namespace ns_atexit_autoRegBGSPackageDataFloat {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'autoRegBGSPackageDataFloat'
 
 extern char IBSTCreator_IPackageData_vftable;
 extern void* autoRegBGSPackageDataFloat;
@@ -7504,7 +7504,7 @@ void atexit_autoRegBGSPackageDataFloat()
 
 // @f4 0x142bb8520
 namespace ns_atexit_autoRegBGSPackageDataInt {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'autoRegBGSPackageDataInt'
 
 extern char IBSTCreator_IPackageData_vftable;
 extern void* autoRegBGSPackageDataInt;
@@ -7517,7 +7517,7 @@ void atexit_autoRegBGSPackageDataInt()
 
 // @f4 0x142bb8530
 namespace ns_atexit_autoRegBGSPackageDataLocation {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'autoRegBGSPackageDataLocation'
 
 extern char IBSTCreator_IPackageData_vftable;
 extern void* autoRegBGSPackageDataLocation;
@@ -7530,7 +7530,7 @@ void atexit_autoRegBGSPackageDataLocation()
 
 // @f4 0x142bb8540
 namespace ns_atexit_autoRegBGSPackageDataLocationSelector {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'autoRegBGSPackageDataLocationSelector'
 
 extern char IBSTCreator_IPackageData_vftable;
 extern void* autoRegBGSPackageDataLocationSelector;
@@ -7543,7 +7543,7 @@ void atexit_autoRegBGSPackageDataLocationSelector()
 
 // @f4 0x142bb8550
 namespace ns_atexit_autoRegBGSPackageDataLocationWrapper {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'autoRegBGSPackageDataLocationWrapper'
 
 extern char IBSTCreator_IPackageData_vftable;
 extern void* autoRegBGSPackageDataLocationWrapper;
@@ -7556,7 +7556,7 @@ void atexit_autoRegBGSPackageDataLocationWrapper()
 
 // @f4 0x142bb8560
 namespace ns_atexit_autoRegBGSPackageDataRefOLD {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'autoRegBGSPackageDataRefOLD'
 
 extern char IBSTCreator_IPackageData_vftable;
 extern void* autoRegBGSPackageDataRefOLD;
@@ -7569,7 +7569,7 @@ void atexit_autoRegBGSPackageDataRefOLD()
 
 // @f4 0x142bb8570
 namespace ns_atexit_autoRegBGSPackageDataTargetSelector {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'autoRegBGSPackageDataTargetSelector'
 
 extern char IBSTCreator_IPackageData_vftable;
 extern void* autoRegBGSPackageDataTargetSelector;
@@ -7582,7 +7582,7 @@ void atexit_autoRegBGSPackageDataTargetSelector()
 
 // @f4 0x142bb8580
 namespace ns_atexit_kPackageDataBoolTypeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'kPackageDataBoolTypeName'
 
 extern char kPackageDataBoolTypeName;
 void BSFixedString_dtor(void *object);
@@ -7591,7 +7591,7 @@ void atexit_kPackageDataBoolTypeName() { BSFixedString_dtor(&kPackageDataBoolTyp
 }   // namespace ns_atexit_kPackageDataBoolTypeName
 
 // @f4 0x142bb8590
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'kPackageDataFloatTypeName'
 
 extern char kPackageDataFloatTypeName;
 void BSFixedString_dtor(void *object);
@@ -7600,7 +7600,7 @@ void atexit_kPackageDataFloatTypeName() { BSFixedString_dtor(&kPackageDataFloatT
 
 // @f4 0x142bb85a0
 namespace ns_atexit_kPackageDataIntTypeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'kPackageDataIntTypeName'
 
 extern char kPackageDataIntTypeName;
 void BSFixedString_dtor(void *object);
@@ -7610,7 +7610,7 @@ void atexit_kPackageDataIntTypeName() { BSFixedString_dtor(&kPackageDataIntTypeN
 
 // @f4 0x142bb85b0
 namespace ns_atexit_kPackageDataLocationTypeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'kPackageDataLocationTypeName'
 
 extern char kPackageDataLocationTypeName;
 void BSFixedString_dtor(void *object);
@@ -7620,7 +7620,7 @@ void atexit_kPackageDataLocationTypeName() { BSFixedString_dtor(&kPackageDataLoc
 
 // @f4 0x142bb85c0
 namespace ns_atexit_kPackageDataLocationWrapperTypeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'kPackageDataLocationWrapperTypeName'
 
 extern char kPackageDataLocationWrapperTypeName;
 void BSFixedString_dtor(void *object);
@@ -7630,7 +7630,7 @@ void atexit_kPackageDataLocationWrapperTypeName() { BSFixedString_dtor(&kPackage
 
 // @f4 0x142bb85d0
 namespace ns_atexit_kPackageDataRefTypeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'kPackageDataRefTypeName'
 
 extern char kPackageDataRefTypeName;
 void BSFixedString_dtor(void *object);
@@ -7640,7 +7640,7 @@ void atexit_kPackageDataRefTypeName() { BSFixedString_dtor(&kPackageDataRefTypeN
 
 // @f4 0x142bb85e0
 namespace ns_atexit_kPackageDataTargetSelectorTypeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'kPackageDataTargetSelectorTypeName'
 
 extern char kPackageDataTargetSelectorTypeName;
 void BSFixedString_dtor(void *object);

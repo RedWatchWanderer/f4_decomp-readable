@@ -2408,7 +2408,7 @@ void DirectX_D3DXDecodeBC6HS(DirectX::HDRColorA* pColor, const DirectX::D3DX_BC6
 #pragma pop_macro("F4_BC6H_DECODE_DECL")
 
 // @f4 0x141d629e0  bsgraphics/win32/directxtex/BC6HBC7.cpp:2809
-// Same code as 0x141654f60 (matched). Original name unknown.
+// Same code as 0x141654f60 (matched). Original: DirectX::D3DXDecodeBC7
 
 void DirectX_D3DX_BC7_Decode(void*, void*);
 
@@ -2418,7 +2418,7 @@ void DirectX_D3DXDecodeBC7(void* pColor, void* pBC)
 }
 
 // @f4 0x141d62a00  bsgraphics/win32/directxtex/BC6HBC7.cpp:2789
-// Same code as 0x141930290 (matched). Original name unknown.
+// Same code as 0x141930290 (matched). Original: DirectX::D3DXEncodeBC6HU
 
 void DirectX_D3DX_BC6H_Encode(void*, int, void*);
 
@@ -2438,7 +2438,7 @@ void DirectX_D3DXEncodeBC6HS(DirectX::D3DX_BC6H* pBC, const DirectX::HDRColorA* 
 }   // namespace ns_DirectX_D3DXEncodeBC6HS
 
 // @f4 0x141d62a20  bsgraphics/win32/directxtex/BC6HBC7.cpp:2816
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: DirectX::D3DXEncodeBC7
 void DirectX_D3DX_BC7_Encode();
 
 void DirectX_D3DXEncodeBC7(void)

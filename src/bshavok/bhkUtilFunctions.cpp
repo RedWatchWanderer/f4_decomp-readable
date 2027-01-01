@@ -7147,7 +7147,7 @@ void init_bhkConvert_vBS2HkScaleSC_bhkUtilFunctions()
 
 // @f4 0x142bfff10
 namespace ns_atexit_bhkUtilFunctions_RagdollSkeletonData_sBonePrefixSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'bhkUtilFunctions::RagdollSkeletonData::sBonePrefixSC'
 
 extern char bhkUtilFunctions_RagdollSkeletonData_sBonePrefixSC;
 void BSFixedString_dtor(void *object);

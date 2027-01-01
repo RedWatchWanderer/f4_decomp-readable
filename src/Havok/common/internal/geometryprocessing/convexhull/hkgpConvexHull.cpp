@@ -7256,7 +7256,7 @@ hkgpConvexHullImpl::~hkgpConvexHullImpl()
 
 // @f4 0x141824e30  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.h:154
 namespace ns_hkgpConvexHull_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

@@ -2409,7 +2409,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bbe6c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathBuilderFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathBuilderFlight()
 {
@@ -2418,7 +2418,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathBuilder
 
 // @f4 0x142bbe6d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathBuilderFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathBuilderFlight()
 {
@@ -2427,7 +2427,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathBuilderF
 
 // @f4 0x142bbe6e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PathBuilderFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PathBuilderFlight()
 {
@@ -2436,7 +2436,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PathBuilderFlight
 
 // @f4 0x142bbe6f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PathBuilderFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PathBuilderFlight()
 {
@@ -2445,7 +2445,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PathBuilderFlight()
 
 // @f4 0x142bbe700
 namespace ns_atexit_PathBuilderFlight_autoRegisterPathBuilderFlyActionPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'PathBuilderFlight::autoRegisterPathBuilderFlyActionPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* PathBuilderFlight_autoRegisterPathBuilderFlyActionPath;
@@ -2458,7 +2458,7 @@ void atexit_PathBuilderFlight_autoRegisterPathBuilderFlyActionPath()
 
 // @f4 0x142bbe710
 namespace ns_atexit_PathBuilderFlight_autoRegisterPathBuilderFlyHoverPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'PathBuilderFlight::autoRegisterPathBuilderFlyHoverPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* PathBuilderFlight_autoRegisterPathBuilderFlyHoverPath;
@@ -2471,7 +2471,7 @@ void atexit_PathBuilderFlight_autoRegisterPathBuilderFlyHoverPath()
 
 // @f4 0x142bbe720
 namespace ns_atexit_PathBuilderFlight_autoRegisterPathBuilderFlyLandPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'PathBuilderFlight::autoRegisterPathBuilderFlyLandPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* PathBuilderFlight_autoRegisterPathBuilderFlyLandPath;
@@ -2484,7 +2484,7 @@ void atexit_PathBuilderFlight_autoRegisterPathBuilderFlyLandPath()
 
 // @f4 0x142bbe730
 namespace ns_atexit_PathBuilderFlight_autoRegisterPathBuilderFlyOrbitPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'PathBuilderFlight::autoRegisterPathBuilderFlyOrbitPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* PathBuilderFlight_autoRegisterPathBuilderFlyOrbitPath;
@@ -2497,7 +2497,7 @@ void atexit_PathBuilderFlight_autoRegisterPathBuilderFlyOrbitPath()
 
 // @f4 0x142bbe740
 namespace ns_atexit_PathBuilderFlight_autoRegisterPathBuilderFlyPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'PathBuilderFlight::autoRegisterPathBuilderFlyPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* PathBuilderFlight_autoRegisterPathBuilderFlyPath;
@@ -2510,7 +2510,7 @@ void atexit_PathBuilderFlight_autoRegisterPathBuilderFlyPath()
 
 // @f4 0x142bbe750
 namespace ns_atexit_PathBuilderFlight_autoRegisterPathBuilderFlyTakeOffPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'PathBuilderFlight::autoRegisterPathBuilderFlyTakeOffPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* PathBuilderFlight_autoRegisterPathBuilderFlyTakeOffPath;

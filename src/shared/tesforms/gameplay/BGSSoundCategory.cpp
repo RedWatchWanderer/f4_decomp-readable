@@ -1498,7 +1498,7 @@ void init_sSoundCategoryFactory()
 }
 
 // @f4 0x142b6bf30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSSoundCategoryUtils::MenuVolChangedSrc'
 
 extern char BGSSoundCategoryUtils_MenuVolChangedSrc;
 void BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_dtor(void *object);

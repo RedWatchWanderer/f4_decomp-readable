@@ -3313,7 +3313,7 @@ void* BSFixedStringWCS_QEmptyString()
 
 // @f4 0x142bfdd20
 namespace ns_atexit_BSFixedStringW_QEmptyString_empty {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSFixedStringW::QEmptyString::empty'
 
 extern char BSFixedStringW_QEmptyString_empty;
 void BSStringPool_Entry_Release(void *object);
@@ -3323,7 +3323,7 @@ void atexit_BSFixedStringW_QEmptyString_empty() { BSStringPool_Entry_Release(&BS
 
 // @f4 0x142bfdd30
 namespace ns_atexit_BSFixedStringWCS_QEmptyString_empty {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSFixedStringWCS::QEmptyString::empty'
 
 extern char BSFixedStringWCS_QEmptyString_empty;
 void BSStringPool_Entry_Release(void *object);
@@ -3333,7 +3333,7 @@ void atexit_BSFixedStringWCS_QEmptyString_empty() { BSStringPool_Entry_Release(&
 
 // @f4 0x142bfdd40
 namespace ns_atexit_anonymous_namespace_GetBucketTable_instance {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::GetBucketTable::instance'
 
 extern char instance_BSFixedString;
 void BucketTable_dtor(void *object);

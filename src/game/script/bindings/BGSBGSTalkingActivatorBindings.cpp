@@ -93,7 +93,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTalkingActivator
 
 // @f4 0x142bf9180
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSTalkingActivatorBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSTalkingActivatorBindings;
 void BSFixedString_dtor(void *object);
@@ -103,7 +103,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSTalkingActivatorBindings()
 
 // @f4 0x142bf9190
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSTalkingActivatorBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSTalkingActivatorBindings;
 void BSFixedString_dtor(void *object);
@@ -112,7 +112,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSTalkingActivatorBindings()
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSTalkingActivatorBindings
 
 // @f4 0x142bf91a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSTalkingActivatorBindings;
 void BSFixedString_dtor(void *object);
@@ -121,7 +121,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSTalkingActivatorBindings() { 
 
 // @f4 0x142bf91b0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSTalkingActivatorBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSTalkingActivatorBindings;
 void BSFixedString_dtor(void *object);
@@ -131,7 +131,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSTalkingActivatorBindings() {
 
 // @f4 0x142bf91c0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTalkingActivatorBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSTalkingActivatorBindings;
 void BSFixedString_dtor(void *object);

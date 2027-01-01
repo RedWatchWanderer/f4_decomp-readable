@@ -3353,7 +3353,7 @@ template void BSTEventSource<OtherEventEnabledEvent>::UnregisterSink(BSTEventSin
 template void BSTEventSource<UserEventEnabledEvent>::UnregisterSink(BSTEventSink<UserEventEnabledEvent>*);
 
 // @f4 0x142bfd410
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '<lambda>::operator()::sUnknownFlagC'
 
 extern char sUnknownFlagC_BSInputEnableManager;
 void BSFixedString_dtor(void *object);

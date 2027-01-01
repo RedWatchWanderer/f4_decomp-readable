@@ -1806,7 +1806,7 @@ void init_fValidDoorAngleRangeC()
 }   // namespace ns_init_fValidDoorAngleRangeC
 
 // @f4 0x142c03b00
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementPathManagerAgentAvoidBox'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementPathManagerAgentAvoidBox;
@@ -1818,7 +1818,7 @@ void atexit_autoRegisterMovementPathManagerAgentAvoidBox()
 
 // @f4 0x142c03c10
 namespace ns_atexit_MovementPathManagerAgentAvoidBox_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementPathManagerAgentAvoidBox::QClassAgentType::typeString'
 
 extern char typeString_MovementPathManagerAgentAvoidBox;
 void BSFixedString_dtor(void *object);

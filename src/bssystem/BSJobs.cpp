@@ -2301,7 +2301,7 @@ BSJobs_JobThread_SubmitRingBuffer_Desc* SubmitRingBuffer::Next(uint64_t* arLocal
 }   // namespace ns_BSJobs_JobThread_SubmitRingBuffer_Next
 
 // @f4 0x141b53380  bssystem/BSJobs.cpp:912
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSJobs::JobListLocal::Nop
 
 void BSJobs_JobListLocal_Nop()
 {
@@ -3291,7 +3291,7 @@ void atexit_BSJobs_JobThread_PrimaryNewWorkSema()
 
 // @f4 0x142bfddf0
 namespace ns_atexit_BSJobs_JobThread_PrimaryRingBuffer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSJobs::JobThread::PrimaryRingBuffer'
 
 void atexit_BSJobs_JobThread_PrimaryRingBuffer()
 {
@@ -3300,7 +3300,7 @@ void atexit_BSJobs_JobThread_PrimaryRingBuffer()
 
 // @f4 0x142bfde00
 namespace ns_atexit_BSJobs_JobListLocal_RegisterLock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSJobs::JobListLocal::RegisterLock'
 
 void atexit_BSJobs_JobListLocal_RegisterLock()
 {
@@ -3319,7 +3319,7 @@ void atexit_BSJobs_JobThread_SecondaryNewWorkSema()
 }   // namespace ns_atexit_BSJobs_JobThread_SecondaryNewWorkSema
 
 // @f4 0x142bfde20
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSJobs::JobThread::SecondaryRingBuffer'
 
 void atexit_BSJobs_JobThread_SecondaryRingBuffer()
 {

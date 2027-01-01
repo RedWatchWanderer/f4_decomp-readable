@@ -5269,7 +5269,7 @@ const char* bnet_PlatformEnumToString(Platform platform)
 }   // namespace ns_bnet_PlatformEnumToString
 
 // @f4 0x1425970d0  bsplatform/BSUserContent.h:422
-// Same code as 0x14014c150 (matched). Original name unknown.
+// Same code as 0x14014c150 (matched). Original: BSPlatform::BSSearchParams::QSearchOrder
 
 int BSPlatform_BSSearchParams_QSearchOrder(int* record)
 {

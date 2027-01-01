@@ -200,28 +200,28 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bec060
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFindAttackLocation()
 {
 }
 
 // @f4 0x142bec070
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFindAttackLocation()
 {
 }
 
 // @f4 0x142bec080
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFindAttackLocation()
 {
 }
 
 // @f4 0x142bec090
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FindAttackLocationFailedTimeStampKey'
 
 extern char FindAttackLocationFailedTimeStampKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -229,7 +229,7 @@ void CombatBlackboardMemberBase_dtor(void *object);
 void atexit_FindAttackLocationFailedTimeStampKey() { CombatBlackboardMemberBase_dtor(&FindAttackLocationFailedTimeStampKey); }
 
 // @f4 0x142bec0a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FindAttackLocationTree'
 
 extern char FindAttackLocationTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -285,7 +285,7 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextFindAttackLocatio
 }
 
 // @f4 0x142bec150
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAllyAttackLocation>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindAllyAttackLocation;
 void BSFixedString_dtor(void *object);
@@ -293,7 +293,7 @@ void BSFixedString_dtor(void *object);
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindAllyAttackLocation() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindAllyAttackLocation); }
 
 // @f4 0x142bec160
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAttackLocation>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindAttackLocation;
 void BSFixedString_dtor(void *object);
@@ -301,7 +301,7 @@ void BSFixedString_dtor(void *object);
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindAttackLocation() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindAttackLocation); }
 
 // @f4 0x142bec170
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindHoldPositionAttackLocation>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindHoldPositionAttackLocation;
 void BSFixedString_dtor(void *object);
@@ -309,7 +309,7 @@ void BSFixedString_dtor(void *object);
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindHoldPositionAttackLocation() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindHoldPositionAttackLocation); }
 
 // @f4 0x142bec180
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAttackLocation>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindLateralAttackLocation;
 void BSFixedString_dtor(void *object);
@@ -317,7 +317,7 @@ void BSFixedString_dtor(void *object);
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindLateralAttackLocation() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindLateralAttackLocation); }
 
 // @f4 0x142bec190
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSetBlackboardData;
 void BSFixedString_dtor(void *object);

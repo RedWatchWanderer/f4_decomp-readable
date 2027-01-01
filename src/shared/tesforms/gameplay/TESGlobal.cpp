@@ -714,7 +714,7 @@ void init_sGlobalFactory()
 }   // namespace ns_init_sGlobalFactory
 
 // @f4 0x142b6c370
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ValueIntSubTag'
 
 extern char ValueIntSubTag;
 void BSFixedString_dtor(void *object);
@@ -723,7 +723,7 @@ void atexit_ValueIntSubTag() { BSFixedString_dtor(&ValueIntSubTag); }
 
 // @f4 0x142b6c380
 namespace ns_atexit_ValueSubTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ValueSubTag'
 
 extern char ValueSubTag;
 void BSFixedString_dtor(void *object);

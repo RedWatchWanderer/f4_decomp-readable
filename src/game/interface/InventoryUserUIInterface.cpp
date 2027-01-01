@@ -3038,7 +3038,7 @@ struct Stack
     void* spExtra;   // 0x18
 };
 
-// The owner.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSInventoryItem
 {
     TESBoundObject* pObject;   // 0x00

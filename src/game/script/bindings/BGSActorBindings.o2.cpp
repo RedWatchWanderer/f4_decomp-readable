@@ -8730,7 +8730,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf8400
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActorBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActorBindings()
 {
@@ -8739,7 +8739,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActorBin
 
 // @f4 0x142bf8410
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSActorBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSActorBindings()
 {
@@ -8748,7 +8748,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAc
 
 // @f4 0x142bf8420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActorBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActorBindings()
 {
@@ -8756,7 +8756,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActorBind
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActorBindings
 
 // @f4 0x142bf8430
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSActorBindings()
 {
@@ -8764,7 +8764,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSActorBindings(
 
 // @f4 0x142bf8440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSActorBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSActorBindings()
 {
@@ -8773,7 +8773,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSActorBindings(
 
 // @f4 0x142bf8450
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSActorBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSActorBindings()
 {
@@ -8782,7 +8782,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSActorBindin
 
 // @f4 0x142bf8460
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BGSActorBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BGSActorBindings()
 {
@@ -8791,7 +8791,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BGSActorBindi
 
 // @f4 0x142bf8470
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSActorBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSActorBindings()
 {
@@ -8800,7 +8800,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSActorBi
 
 // @f4 0x142bf8480
 namespace ns_atexit_BSScript_TypeTraits_kinvalidValue_BGSActorBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::TypeTraits<SpellItem &>::ExtractFromVariable::kinvalidValue'
 
 extern char BSScript_TypeTraits_SpellItem_ExtractFromVariable_kinvalidValue;
 void SpellItem_dtor(void *object);
@@ -8810,7 +8810,7 @@ void atexit_BSScript_TypeTraits_kinvalidValue_BGSActorBindings() { SpellItem_dto
 
 // @f4 0x142bf8490
 namespace ns_atexit_BSScript_TypeTraits_kinvalidValue_BGSActorBindings_2 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::TypeTraits<SpellItem &>::GetFromStackFrame::kinvalidValue'
 
 extern char BSScript_TypeTraits_SpellItem_GetFromStackFrame_kinvalidValue;
 void SpellItem_dtor(void *object);
@@ -8838,7 +8838,7 @@ void atexit_GameScript_sAttachAshPileFunctorFactory()
 }   // namespace ns_atexit_GameScript_sAttachAshPileFunctorFactory
 
 // @f4 0x142bf84d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSActorBindings;
 void BSFixedString_dtor(void *object);
@@ -8847,7 +8847,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSActorBindings() { BSFixedStri
 
 // @f4 0x142bf84e0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSActorBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSActorBindings;
 void BSFixedString_dtor(void *object);
@@ -8903,7 +8903,7 @@ void ResurrectFunctorFactory_DestroyGlobal()
 
 // @f4 0x142bf8550
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSActorBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSActorBindings;
 void BSFixedString_dtor(void *object);
@@ -8913,7 +8913,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSActorBindings() { BSFixedString_
 
 // @f4 0x142bf8560
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSActorBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSActorBindings;
 void BSFixedString_dtor(void *object);
@@ -8923,7 +8923,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSActorBindings() { BSFixedString
 
 // @f4 0x142bf8570
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSActorBindings;
 void BSFixedString_dtor(void *object);
@@ -8933,7 +8933,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorBindings() {
 
 // @f4 0x142bf8580
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSActorBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSActorBindings;
 void BSFixedString_dtor(void *object);

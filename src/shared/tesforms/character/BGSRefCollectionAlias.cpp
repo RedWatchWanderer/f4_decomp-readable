@@ -984,7 +984,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSRefCollectionAlias()
 
 // @f4 0x142b61eb0
 namespace ns_atexit_BGSRefAlias_CollType {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSRefAlias::CollType'
 
 extern char BGSRefAlias_CollType;
 void BSFixedString_dtor(void *object);

@@ -7403,7 +7403,7 @@ void init_Scaleform_Render_HALEndDisplayItem_Instance()
 
 // @f4 0x142c01900
 namespace ns_atexit_Scaleform_Render_HALBeginDisplayItem_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::HALBeginDisplayItem::Instance'
 
 extern char Scaleform_Render_RenderQueueItem_Interface_vftable;
 extern void* Scaleform_Render_HALBeginDisplayItem_Instance;
@@ -7415,7 +7415,7 @@ void atexit_Scaleform_Render_HALBeginDisplayItem_Instance()
 }   // namespace ns_atexit_Scaleform_Render_HALBeginDisplayItem_Instance
 
 // @f4 0x142c01910
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::HALEndDisplayItem::Instance'
 
 extern char Scaleform_Render_RenderQueueItem_Interface_vftable;
 extern void* Scaleform_Render_HALEndDisplayItem_Instance;
@@ -7427,7 +7427,7 @@ void atexit_Scaleform_Render_HALEndDisplayItem_Instance()
 
 // @f4 0x142c01920
 namespace ns_atexit_Scaleform_Render_HAL_GetEvent_defaultEvent {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::HAL::GetEvent::defaultEvent'
 
 extern char Scaleform_Render_RenderEvent_vftable;
 extern void* defaultEvent;

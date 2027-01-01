@@ -607,7 +607,7 @@ void init_hkMultiThreadCheck_s_stackTracer()
 
 // @f4 0x142bfca70
 namespace ns_atexit_hkMultiThreadCheck_s_stackTracer {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'hkMultiThreadCheck::s_stackTracer'
 
 extern char hkMultiThreadCheck_s_stackTracer;
 void hkStackTracer_dtor(void *object);

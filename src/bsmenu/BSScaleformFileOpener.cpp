@@ -6595,7 +6595,7 @@ void init_ScaleformFile_SWFExt()
 
 // @f4 0x142c01560
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ScaleformFile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData *,BSResource::EntryDBTra...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ScaleformFile()
 {
@@ -6604,7 +6604,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_ScaleformFile()
 
 // @f4 0x142c01570
 namespace ns_atexit_ScaleformFile_FileData_QEmptyFileData_instance {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScaleformFile::FileData::QEmptyFileData::instance'
 
 extern char instance_TextName_pData;
 void BSFixedString_dtor(void *object);

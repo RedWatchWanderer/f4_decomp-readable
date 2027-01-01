@@ -1949,7 +1949,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentPlayerControl
 
 // @f4 0x142b618b0
 namespace ns_atexit_IMovementPlayerControls_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementPlayerControls::TypeString'
 
 extern char IMovementPlayerControls_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1959,7 +1959,7 @@ void atexit_IMovementPlayerControls_TypeString() { BSFixedString_dtor(&IMovement
 
 // @f4 0x142b618c0
 namespace ns_atexit_IMovementPlayerControlsFilter_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementPlayerControlsFilter::TypeString'
 
 extern char IMovementPlayerControlsFilter_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1969,7 +1969,7 @@ void atexit_IMovementPlayerControlsFilter_TypeString() { BSFixedString_dtor(&IMo
 
 // @f4 0x142b618d0
 namespace ns_atexit_IMovementSetPlayerControls_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSetPlayerControls::TypeString'
 
 extern char IMovementSetPlayerControls_TypeString;
 void BSFixedString_dtor(void *object);
@@ -2074,7 +2074,7 @@ void DestroyINISetting_fThirdPersonTransitionExtraAngularSpeed()
 }   // namespace ns_atexit_ThirdPersonTransitionExtraAngularSpeed
 
 // @f4 0x142b61960
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentPlayerControls'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentPlayerControls;
@@ -2374,7 +2374,7 @@ void DestroyINISetting_fAccelerationDampeningMult_Controls()
 
 // @f4 0x142b61af0
 namespace ns_atexit_MovementHandlerAgentPlayerControls_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentPlayerControls::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentPlayerControls;
 void BSFixedString_dtor(void *object);

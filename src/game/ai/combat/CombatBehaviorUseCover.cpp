@@ -970,7 +970,7 @@ bool CombatBehaviorContextCover::UpdateCoverLocationData() {
 namespace ns_CombatBehaviorContextCover_CheckAtCoverLocation {
 struct CombatBehaviorContextCover { layout::NiPointer_CombatCoverLocation spCoverLocation; };   // the members used here
 
-// Same code as 0x14042bb70 (matched). Original name unknown.
+// Same code as 0x14042bb70 (matched). Original: CombatBehaviorContextCover::CheckAtCoverLocation
 
 bool CombatBehaviorContextCover_CheckAtCoverLocation(const CombatBehaviorContextCover* block)
 {
@@ -4375,7 +4375,7 @@ struct MeasureSelf {
     MeasureOwner* arFunctor;   // +0x00
 };
 
-// The argument record.  src: PDB 1.10.155 (name)
+// The argument record.  src: reasoned name
 struct EquippedItem {
     uint8_t m_pad00[0x18];
     uint32_t EquipIndex;   // +0x18

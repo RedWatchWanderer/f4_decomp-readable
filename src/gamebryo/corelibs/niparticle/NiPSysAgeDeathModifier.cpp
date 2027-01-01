@@ -435,7 +435,7 @@ NiPSysAgeDeathModifier* NiPSysAgeDeathModifier_ctor(NiPSysAgeDeathModifier* apTh
 }   // namespace ns_NiPSysAgeDeathModifier_ctor
 
 // @f4 0x141c6a5b0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:141
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysAgeDeathModifier::Create
 void NiPSysAgeDeathModifier_CreateObject();
 
 void CreateNS_NiPSysAgeDeathModifier_Create(void)

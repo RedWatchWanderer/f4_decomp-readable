@@ -10360,7 +10360,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bd8430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadManager()
 {
@@ -10369,7 +10369,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoad
 
 // @f4 0x142bd8440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadManager()
 {
@@ -10378,7 +10378,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSa
 
 // @f4 0x142bd8450
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadManager()
 {
@@ -10387,7 +10387,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadM
 
 // @f4 0x142bd8460
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSSaveLoadManager()
 {
@@ -10396,7 +10396,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSSaveLoadManage
 
 // @f4 0x142bd8470
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSaveLoadManager()
 {
@@ -10405,7 +10405,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSaveLoadManage
 
 // @f4 0x142bd8480
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadManager()
 {
@@ -10414,7 +10414,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadMan
 
 // @f4 0x142bd8490
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BGSSaveLoadManager()
 {
@@ -10423,7 +10423,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BGSSaveLoadMa
 
 // @f4 0x142bd84a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSSaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSSaveLoadManager()
 {
@@ -10432,7 +10432,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSSaveLoa
 
 // @f4 0x142bd84b0
 namespace ns_atexit_IDUpdater {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IDUpdater'
 
 extern char BSTEventSink_PlayerDifficultySettingChanged_Event_vftable;
 extern void* IDUpdater;
@@ -10445,7 +10445,7 @@ void atexit_IDUpdater()
 
 // @f4 0x142bd84c0
 namespace ns_atexit_LoadGameJob_JList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LoadGameJob::JList'
 
 extern char LoadGameJob_JList;
 void BSJobs_JobList_dtor(void *object);
@@ -10484,7 +10484,7 @@ void SettingDestructor_bOutputSaveGameScreenshot_SaveGame()
 
 // @f4 0x142bd8890
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSSaveLoadManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSSaveLoadManager;
 void BSFixedString_dtor(void *object);
@@ -10493,7 +10493,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSSaveLoadManager() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSSaveLoadManager
 
 // @f4 0x142bd88a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSSaveLoadManager;
 void BSFixedString_dtor(void *object);
@@ -10502,7 +10502,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadManager() { BSFixedSt
 
 // @f4 0x142bd8930
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSSaveLoadManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSSaveLoadManager;
 void BSFixedString_dtor(void *object);
@@ -10512,7 +10512,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSSaveLoadManager() { BSFixedStrin
 
 // @f4 0x142bd8940
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSSaveLoadManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSSaveLoadManager;
 void BSFixedString_dtor(void *object);
@@ -10522,7 +10522,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSSaveLoadManager() { BSFixedStri
 
 // @f4 0x142bd8950
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSaveLoadManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSSaveLoadManager;
 void BSFixedString_dtor(void *object);

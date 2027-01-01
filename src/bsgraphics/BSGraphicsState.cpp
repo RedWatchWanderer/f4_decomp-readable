@@ -1920,7 +1920,7 @@ void atexit_BSGraphics_bTopMostWindow()
 }   // namespace ns_atexit_BSGraphics_bTopMostWindow
 
 // @f4 0x142bff510
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGraphics::gState'
 
 extern char BSGraphics_gState;
 void BSGraphics_State_dtor(void *object);

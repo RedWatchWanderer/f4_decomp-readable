@@ -1843,7 +1843,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6d810
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText()
 {
@@ -1851,7 +1851,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestIns
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText
 
 // @f4 0x142b6d820
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText()
 {
@@ -1859,7 +1859,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInst
 
 // @f4 0x142b6d830
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText()
 {
@@ -1868,7 +1868,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceT
 
 // @f4 0x142b6d840
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText()
 {
@@ -1877,7 +1877,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText
 
 // @f4 0x142b6d850
 namespace ns_atexit_AliasTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AliasTag'
 
 extern char AliasTag;
 void BSFixedString_dtor(void *object);
@@ -1886,7 +1886,7 @@ void atexit_AliasTag() { BSFixedString_dtor(&AliasTag); }
 }   // namespace ns_atexit_AliasTag
 
 // @f4 0x142b6d860
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CurrentNameSubTag'
 
 extern char CurrentNameSubTag;
 void BSFixedString_dtor(void *object);
@@ -1895,7 +1895,7 @@ void atexit_CurrentNameSubTag() { BSFixedString_dtor(&CurrentNameSubTag); }
 
 // @f4 0x142b6d870
 namespace ns_atexit_GlobalTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::GlobalTag'
 
 extern char GlobalTag;
 void BSFixedString_dtor(void *object);
@@ -1905,7 +1905,7 @@ void atexit_GlobalTag() { BSFixedString_dtor(&GlobalTag); }
 
 // @f4 0x142b6d880
 namespace ns_atexit_PlayerLabel {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PlayerLabel'
 
 extern char PlayerLabel;
 void BSFixedString_dtor(void *object);
@@ -1915,7 +1915,7 @@ void atexit_PlayerLabel() { BSFixedString_dtor(&PlayerLabel); }
 
 // @f4 0x142b6d890
 namespace ns_atexit_RelationshipTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RelationshipTag'
 
 extern char RelationshipTag;
 void BSFixedString_dtor(void *object);

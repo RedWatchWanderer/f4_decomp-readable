@@ -8553,7 +8553,7 @@ FontResource* MovieImpl::FindRegisteredFont(const char* pfontName, uint32_t matc
 
 // @f4 0x1421000e0  Scaleform/gfx/GFx_PlayerImpl.cpp:4958
 namespace ns_Scaleform_GFx_MovieImpl_ForceCollectGarbage {
-// Scaleform_GFx_MovieImpl_ForceCollectGarbage: calls virtual function 9 of the object held at +0x18.
+// Scaleform_GFx_MovieImpl_ForceCollectGarbage: calls ForceCollect of the object held at +0x18.
 // src: reasoned (name unknown)
 class ASMovieRootBase {
 public:

@@ -116,7 +116,7 @@ void SaveBinary(TextKeyExtraDataSaveView* data, PairStream& stream)
 }
 
 // @f4 0x141c46d50  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:53
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiTextKeyExtraData::Create
 void NiTextKeyExtraData_CreateObject();
 
 void CreateNS_NiTextKeyExtraData_Create(void)

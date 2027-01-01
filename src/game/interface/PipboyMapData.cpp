@@ -10088,7 +10088,7 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyMapData()
 
 // @f4 0x142bd3830
 namespace ns_atexit_PipboyMapData_CurrCellNameKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::CurrCellNameKeySC'
 
 extern char PipboyMapData_CurrCellNameKeySC;
 void BSFixedString_dtor(void *object);
@@ -10098,7 +10098,7 @@ void atexit_PipboyMapData_CurrCellNameKeySC() { BSFixedString_dtor(&PipboyMapDat
 
 // @f4 0x142bd3840
 namespace ns_atexit_PipboyMapData_CurrWorldspaceNameKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::CurrWorldspaceNameKeySC'
 
 extern char PipboyMapData_CurrWorldspaceNameKeySC;
 void BSFixedString_dtor(void *object);
@@ -10108,7 +10108,7 @@ void atexit_PipboyMapData_CurrWorldspaceNameKeySC() { BSFixedString_dtor(&Pipboy
 
 // @f4 0x142bd3850
 namespace ns_atexit_PipboyMapData_CustomMarkerKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::CustomMarkerKeySC'
 
 extern char PipboyMapData_CustomMarkerKeySC;
 void BSFixedString_dtor(void *object);
@@ -10118,7 +10118,7 @@ void atexit_PipboyMapData_CustomMarkerKeySC() { BSFixedString_dtor(&PipboyMapDat
 
 // @f4 0x142bd3860
 namespace ns_atexit_PipboyMapData_DoorMarkersKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::DoorMarkersKeySC'
 
 extern char PipboyMapData_DoorMarkersKeySC;
 void BSFixedString_dtor(void *object);
@@ -10128,7 +10128,7 @@ void atexit_PipboyMapData_DoorMarkersKeySC() { BSFixedString_dtor(&PipboyMapData
 
 // @f4 0x142bd3870
 namespace ns_atexit_PipboyMapData_DungeonClearedStatusSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::DungeonClearedStatusSC'
 
 extern char PipboyMapData_DungeonClearedStatusSC;
 void BSFixedString_dtor(void *object);
@@ -10158,7 +10158,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 
 // @f4 0x142bd38e0
 namespace ns_atexit_PipboyMapData_LocalMarkerKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::LocalMarkerKeySC'
 
 extern char PipboyMapData_LocalMarkerKeySC;
 void BSFixedString_dtor(void *object);
@@ -10168,7 +10168,7 @@ void atexit_PipboyMapData_LocalMarkerKeySC() { BSFixedString_dtor(&PipboyMapData
 
 // @f4 0x142bd38f0
 namespace ns_atexit_PipboyMapData_LocationDiscoveredFlagKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::LocationDiscoveredFlagKeySC'
 
 extern char PipboyMapData_LocationDiscoveredFlagKeySC;
 void BSFixedString_dtor(void *object);
@@ -10178,7 +10178,7 @@ void atexit_PipboyMapData_LocationDiscoveredFlagKeySC() { BSFixedString_dtor(&Pi
 
 // @f4 0x142bd3900
 namespace ns_atexit_PipboyMapData_LocationFormIdKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::LocationFormIdKeySC'
 
 extern char PipboyMapData_LocationFormIdKeySC;
 void BSFixedString_dtor(void *object);
@@ -10188,7 +10188,7 @@ void atexit_PipboyMapData_LocationFormIdKeySC() { BSFixedString_dtor(&PipboyMapD
 
 // @f4 0x142bd3910
 namespace ns_atexit_PipboyMapData_LocationMarkerFormIdKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::LocationMarkerFormIdKeySC'
 
 extern char PipboyMapData_LocationMarkerFormIdKeySC;
 void BSFixedString_dtor(void *object);
@@ -10198,7 +10198,7 @@ void atexit_PipboyMapData_LocationMarkerFormIdKeySC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd3920
 namespace ns_atexit_PipboyMapData_MapExtentsKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MapExtentsKeySC'
 
 extern char PipboyMapData_MapExtentsKeySC;
 void BSFixedString_dtor(void *object);
@@ -10208,7 +10208,7 @@ void atexit_PipboyMapData_MapExtentsKeySC() { BSFixedString_dtor(&PipboyMapData_
 
 // @f4 0x142bd3930
 namespace ns_atexit_PipboyMapData_MapExtentsNorthEastXKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MapExtentsNorthEastXKeySC'
 
 extern char PipboyMapData_MapExtentsNorthEastXKeySC;
 void BSFixedString_dtor(void *object);
@@ -10218,7 +10218,7 @@ void atexit_PipboyMapData_MapExtentsNorthEastXKeySC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd3940
 namespace ns_atexit_PipboyMapData_MapExtentsNorthEastYKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MapExtentsNorthEastYKeySC'
 
 extern char PipboyMapData_MapExtentsNorthEastYKeySC;
 void BSFixedString_dtor(void *object);
@@ -10228,7 +10228,7 @@ void atexit_PipboyMapData_MapExtentsNorthEastYKeySC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd3950
 namespace ns_atexit_PipboyMapData_MapExtentsNorthWestXKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MapExtentsNorthWestXKeySC'
 
 extern char PipboyMapData_MapExtentsNorthWestXKeySC;
 void BSFixedString_dtor(void *object);
@@ -10238,7 +10238,7 @@ void atexit_PipboyMapData_MapExtentsNorthWestXKeySC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd3960
 namespace ns_atexit_PipboyMapData_MapExtentsNorthWestYKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MapExtentsNorthWestYKeySC'
 
 extern char PipboyMapData_MapExtentsNorthWestYKeySC;
 void BSFixedString_dtor(void *object);
@@ -10248,7 +10248,7 @@ void atexit_PipboyMapData_MapExtentsNorthWestYKeySC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd3970
 namespace ns_atexit_PipboyMapData_MapExtentsSouthWestXKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MapExtentsSouthWestXKeySC'
 
 extern char PipboyMapData_MapExtentsSouthWestXKeySC;
 void BSFixedString_dtor(void *object);
@@ -10258,7 +10258,7 @@ void atexit_PipboyMapData_MapExtentsSouthWestXKeySC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd3980
 namespace ns_atexit_PipboyMapData_MapExtentsSouthWestYKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MapExtentsSouthWestYKeySC'
 
 extern char PipboyMapData_MapExtentsSouthWestYKeySC;
 void BSFixedString_dtor(void *object);
@@ -10268,7 +10268,7 @@ void atexit_PipboyMapData_MapExtentsSouthWestYKeySC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd3990
 namespace ns_atexit_PipboyMapData_MarkerHeightStateKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MarkerHeightStateKeySC'
 
 extern char PipboyMapData_MarkerHeightStateKeySC;
 void BSFixedString_dtor(void *object);
@@ -10278,7 +10278,7 @@ void atexit_PipboyMapData_MarkerHeightStateKeySC() { BSFixedString_dtor(&PipboyM
 
 // @f4 0x142bd39a0
 namespace ns_atexit_PipboyMapData_MarkerIconTypeKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MarkerIconTypeKeySC'
 
 extern char PipboyMapData_MarkerIconTypeKeySC;
 void BSFixedString_dtor(void *object);
@@ -10288,7 +10288,7 @@ void atexit_PipboyMapData_MarkerIconTypeKeySC() { BSFixedString_dtor(&PipboyMapD
 
 // @f4 0x142bd39b0
 namespace ns_atexit_PipboyMapData_MarkerNameKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MarkerNameKeySC'
 
 extern char PipboyMapData_MarkerNameKeySC;
 void BSFixedString_dtor(void *object);
@@ -10298,7 +10298,7 @@ void atexit_PipboyMapData_MarkerNameKeySC() { BSFixedString_dtor(&PipboyMapData_
 
 // @f4 0x142bd39c0
 namespace ns_atexit_PipboyMapData_MarkerPositionXKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MarkerPositionXKeySC'
 
 extern char PipboyMapData_MarkerPositionXKeySC;
 void BSFixedString_dtor(void *object);
@@ -10308,7 +10308,7 @@ void atexit_PipboyMapData_MarkerPositionXKeySC() { BSFixedString_dtor(&PipboyMap
 
 // @f4 0x142bd39d0
 namespace ns_atexit_PipboyMapData_MarkerPositionYKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MarkerPositionYKeySC'
 
 extern char PipboyMapData_MarkerPositionYKeySC;
 void BSFixedString_dtor(void *object);
@@ -10318,7 +10318,7 @@ void atexit_PipboyMapData_MarkerPositionYKeySC() { BSFixedString_dtor(&PipboyMap
 
 // @f4 0x142bd39e0
 namespace ns_atexit_PipboyMapData_MarkerRotationKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MarkerRotationKeySC'
 
 extern char PipboyMapData_MarkerRotationKeySC;
 void BSFixedString_dtor(void *object);
@@ -10328,7 +10328,7 @@ void atexit_PipboyMapData_MarkerRotationKeySC() { BSFixedString_dtor(&PipboyMapD
 
 // @f4 0x142bd39f0
 namespace ns_atexit_PipboyMapData_MarkerVisibleKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::MarkerVisibleKeySC'
 
 extern char PipboyMapData_MarkerVisibleKeySC;
 void BSFixedString_dtor(void *object);
@@ -10338,7 +10338,7 @@ void atexit_PipboyMapData_MarkerVisibleKeySC() { BSFixedString_dtor(&PipboyMapDa
 
 // @f4 0x142bd3a50
 namespace ns_atexit_PipboyMapData_PlayerMarkerKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::PlayerMarkerKeySC'
 
 extern char PipboyMapData_PlayerMarkerKeySC;
 void BSFixedString_dtor(void *object);
@@ -10348,7 +10348,7 @@ void atexit_PipboyMapData_PlayerMarkerKeySC() { BSFixedString_dtor(&PipboyMapDat
 
 // @f4 0x142bd3a60
 namespace ns_atexit_PipboyMapData_PowerArmorMarkerKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::PowerArmorMarkerKeySC'
 
 extern char PipboyMapData_PowerArmorMarkerKeySC;
 void BSFixedString_dtor(void *object);
@@ -10358,7 +10358,7 @@ void atexit_PipboyMapData_PowerArmorMarkerKeySC() { BSFixedString_dtor(&PipboyMa
 
 // @f4 0x142bd3a70
 namespace ns_atexit_PipboyMapData_QuestMarkerOnDoorFlagSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::QuestMarkerOnDoorFlagSC'
 
 extern char PipboyMapData_QuestMarkerOnDoorFlagSC;
 void BSFixedString_dtor(void *object);
@@ -10368,7 +10368,7 @@ void atexit_PipboyMapData_QuestMarkerOnDoorFlagSC() { BSFixedString_dtor(&Pipboy
 
 // @f4 0x142bd3a80
 namespace ns_atexit_PipboyMapData_QuestMarkerQuestIdSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::QuestMarkerQuestIdSC'
 
 extern char PipboyMapData_QuestMarkerQuestIdSC;
 void BSFixedString_dtor(void *object);
@@ -10378,7 +10378,7 @@ void atexit_PipboyMapData_QuestMarkerQuestIdSC() { BSFixedString_dtor(&PipboyMap
 
 // @f4 0x142bd3a90
 namespace ns_atexit_PipboyMapData_QuestMarkerSharedFlagSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::QuestMarkerSharedFlagSC'
 
 extern char PipboyMapData_QuestMarkerSharedFlagSC;
 void BSFixedString_dtor(void *object);
@@ -10388,7 +10388,7 @@ void atexit_PipboyMapData_QuestMarkerSharedFlagSC() { BSFixedString_dtor(&Pipboy
 
 // @f4 0x142bd3aa0
 namespace ns_atexit_PipboyMapData_QuestMarkersKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::QuestMarkersKeySC'
 
 extern char PipboyMapData_QuestMarkersKeySC;
 void BSFixedString_dtor(void *object);
@@ -10398,7 +10398,7 @@ void atexit_PipboyMapData_QuestMarkersKeySC() { BSFixedString_dtor(&PipboyMapDat
 
 // @f4 0x142bd3ab0
 namespace ns_atexit_PipboyMapData_TravelLocationMarkersKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::TravelLocationMarkersKeySC'
 
 extern char PipboyMapData_TravelLocationMarkersKeySC;
 void BSFixedString_dtor(void *object);
@@ -10408,7 +10408,7 @@ void atexit_PipboyMapData_TravelLocationMarkersKeySC() { BSFixedString_dtor(&Pip
 
 // @f4 0x142bd3ac0
 namespace ns_atexit_PipboyMapData_WorkshopHappinessPctSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::WorkshopHappinessPctSC'
 
 extern char PipboyMapData_WorkshopHappinessPctSC;
 void BSFixedString_dtor(void *object);
@@ -10418,7 +10418,7 @@ void atexit_PipboyMapData_WorkshopHappinessPctSC() { BSFixedString_dtor(&PipboyM
 
 // @f4 0x142bd3ad0
 namespace ns_atexit_PipboyMapData_WorkshopLinkedLocationsSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::WorkshopLinkedLocationsSC'
 
 extern char PipboyMapData_WorkshopLinkedLocationsSC;
 void BSFixedString_dtor(void *object);
@@ -10428,7 +10428,7 @@ void atexit_PipboyMapData_WorkshopLinkedLocationsSC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd3ae0
 namespace ns_atexit_PipboyMapData_WorkshopOwnedSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::WorkshopOwnedSC'
 
 extern char PipboyMapData_WorkshopOwnedSC;
 void BSFixedString_dtor(void *object);
@@ -10438,7 +10438,7 @@ void atexit_PipboyMapData_WorkshopOwnedSC() { BSFixedString_dtor(&PipboyMapData_
 
 // @f4 0x142bd3af0
 namespace ns_atexit_PipboyMapData_WorkshopPopulationSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::WorkshopPopulationSC'
 
 extern char PipboyMapData_WorkshopPopulationSC;
 void BSFixedString_dtor(void *object);
@@ -10448,7 +10448,7 @@ void atexit_PipboyMapData_WorkshopPopulationSC() { BSFixedString_dtor(&PipboyMap
 
 // @f4 0x142bd3b00
 namespace ns_atexit_PipboyMapData_WorldMapTextureKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::WorldMapTextureKeySC'
 
 extern char PipboyMapData_WorldMapTextureKeySC;
 void BSFixedString_dtor(void *object);
@@ -10458,7 +10458,7 @@ void atexit_PipboyMapData_WorldMapTextureKeySC() { BSFixedString_dtor(&PipboyMap
 
 // @f4 0x142bd3b10
 namespace ns_atexit_PipboyMapData_WorldMarkerKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyMapData::WorldMarkerKeySC'
 
 extern char PipboyMapData_WorldMarkerKeySC;
 void BSFixedString_dtor(void *object);

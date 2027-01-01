@@ -2223,7 +2223,7 @@ void FlaggedObject144::CombatPathingRequest_SetFlag(uint32_t mask, bool set)
 
 // @f4 0x1409bbc90  game/ai/combat/CombatTunnelPath.h:64
 namespace ns_CombatTunnelPathController_SetFlag {
-// An object with 32-bit flags at +0x40.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatTunnelPathController {
     char unknown000[0x40];
     uint32_t Flags;
@@ -2512,7 +2512,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc5ed0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunnelPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunnelPath()
 {
@@ -2521,7 +2521,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunne
 
 // @f4 0x142bc5ee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPath()
 {
@@ -2530,7 +2530,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnel
 
 // @f4 0x142bc5ef0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath()
 {
@@ -2538,7 +2538,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath
 
 // @f4 0x142bc5f00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatTunnelPathRestrictTimerKey'
 
 extern char CombatTunnelPathRestrictTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -2547,7 +2547,7 @@ void atexit_CombatTunnelPathRestrictTimerKey() { CombatBlackboardMemberBase_dtor
 
 // @f4 0x142bc5f10
 namespace ns_atexit_registerCombatTunnelPathController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatTunnelPathController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatTunnelPathController;

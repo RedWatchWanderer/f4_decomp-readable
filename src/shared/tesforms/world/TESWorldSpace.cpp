@@ -1379,7 +1379,7 @@ void TESWorldSpace_SetNoLODWater(uint8_t* fields, bool enabled) {
 
 // @f4 0x1404932f0  shared/tesforms/world/TESWorldSpace.cpp:2512
 namespace ns_TESWorldSpace_GetNoLand {
-// An object with packed flags at +0x88.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct TESWorldSpace {
     char unknown000[0x88];
     uint8_t cFlags;
@@ -1406,7 +1406,7 @@ void TESWorldSpace_SetNoLand(uint8_t* fields, bool enabled) {
 
 // @f4 0x140493330  shared/tesforms/world/TESWorldSpace.cpp:2529
 namespace ns_TESWorldSpace_GetNoSky {
-// An object with packed flags at +0x88.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct TESWorldSpace {
     char unknown000[0x88];
     uint8_t cFlags;
@@ -9376,7 +9376,7 @@ struct Part {
     Member member;
 };
 
-// An object with an optional part at +0x2c8.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct TESWorldSpace {
     char unknown000[0x2c8];
     Part* pMaxHeightData;
@@ -12018,7 +12018,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6ae80
 namespace ns_atexit_WorldSpaceDLC03_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WorldSpaceDLC03_DO'
 
 extern char WorldSpaceDLC03_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -12171,7 +12171,7 @@ void DestroyINISetting_bExternalLODDataFiles_General()
 }   // namespace ns_atexit_bExternalLODDataFiles
 
 // @f4 0x142b6afd0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESWorldSpace::GetMapNameForLocation::lastMapName'
 
 extern char lastMapName;
 void BSFixedStringCS_dtor(void *object);
@@ -12180,7 +12180,7 @@ void atexit_TESWorldSpace_GetMapNameForLocation_lastMapName() { BSFixedStringCS_
 
 // @f4 0x142b6afe0
 namespace ns_atexit_pLowDrawName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::pLowDrawName'
 
 extern char pLowDrawName;
 void BSFixedString_dtor(void *object);
@@ -12190,7 +12190,7 @@ void atexit_pLowDrawName() { BSFixedString_dtor(&pLowDrawName); }
 
 // @f4 0x142b6aff0
 namespace ns_atexit_pLowMaxHeightPath {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::pLowMaxHeightPath'
 
 extern char pLowMaxHeightPath;
 void BSFixedString_dtor(void *object);

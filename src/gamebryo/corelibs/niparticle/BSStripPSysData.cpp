@@ -750,7 +750,7 @@ extern "C" BSStripPSysData_141c7e0c0* BSStripPSysData_ctor(BSStripPSysData_141c7
 }
 
 // @f4 0x141c7e110  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:203
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSStripPSysData::Create
 void BSStripPSysData_CreateObject();
 
 void CreateNS_BSStripPSysData_Create(void)

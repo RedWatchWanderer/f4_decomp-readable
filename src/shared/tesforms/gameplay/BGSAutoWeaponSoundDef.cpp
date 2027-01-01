@@ -2232,7 +2232,7 @@ int init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef() {
 
 // @f4 0x142b62430
 namespace ns_atexit_BSTSingletonImplicit_instance_BGSSoundDescriptor {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BGSSoundDescriptor>,8,BSTSingletonImplicit> >::QInsta...'
 
 extern char instance_at_8_BGSAutoWeaponSoundDef;
 void BSTScatterTableBase_dtor_BGSSoundDescriptor(void *object);
@@ -2242,7 +2242,7 @@ void atexit_BSTSingletonImplicit_instance_BGSSoundDescriptor() { BSTScatterTable
 
 // @f4 0x142b62440
 namespace ns_atexit_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerBGSSoundDescriptorCompound'
 
 extern char IBSTCreator_BGSSoundDescriptor_vftable;
 extern void* registerBGSSoundDescriptorCompound;

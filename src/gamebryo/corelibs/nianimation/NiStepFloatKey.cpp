@@ -135,7 +135,7 @@ void NiStepFloatKey_Interpolate(float fTime, const Entry* pkKey0, const Entry* p
 
 // @f4 0x141c51200  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:46
 namespace ns_NiStepFloatKey_Equal {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiStepFloatKey::Equal
 void NiFloatKey_Equal();
 
 void NiStepFloatKey_Equal(void)
@@ -146,7 +146,7 @@ void NiStepFloatKey_Equal(void)
 }   // namespace ns_NiStepFloatKey_Equal
 
 // @f4 0x141c51210  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:40
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiStepFloatKey::FillDerivedVals
 
 void NiStepFloatKey_FillDerivedVals()
 {

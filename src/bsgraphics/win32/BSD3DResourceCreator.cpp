@@ -9491,7 +9491,7 @@ void atexit_iMaxNumberOfCopiesPerFrame()
 
 // @f4 0x142bff950
 namespace ns_atexit_pDeviceProxy {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::pDeviceProxy'
 
 void atexit_pDeviceProxy()
 {

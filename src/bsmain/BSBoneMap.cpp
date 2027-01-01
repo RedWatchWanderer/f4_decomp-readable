@@ -1160,7 +1160,7 @@ void init_BSBoneMap_ms_RTTI()
 
 // @f4 0x142bfe7d0
 namespace ns_atexit_BSBoneMap_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSBoneMap::TagS'
 
 extern char BSBoneMap_TagS;
 void BSFixedString_dtor(void *object);

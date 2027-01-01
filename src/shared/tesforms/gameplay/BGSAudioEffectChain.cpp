@@ -1448,7 +1448,7 @@ void init_sAudioEffectChainFactory()
 
 // @f4 0x142b623f0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSIAudioEffectParameters {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSIAudioEffectParameters>,3,BSTSingletonImplicit> >::...'
 
 extern char instance_at_8_BGSAudioEffectChain;
 void BSTScatterTableBase_dtor_BSIAudioEffectParameters(void *object);

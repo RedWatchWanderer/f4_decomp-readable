@@ -1527,7 +1527,7 @@ BSFixedString GameScript_st_Game_GetGameSettingString(VirtualMachine* apVM, uint
 
 // @f4 0x1413c1250  game/script/bindings/BGSGameBindings.cpp:637
 namespace ns_GameScript_st_Game_GetPlayer {
-// Same code as 0x140043c10 (matched). Original name unknown.
+// Same code as 0x140043c10 (matched). Original: GameScript::(anonymous namespace)::st_Game_GetPlayer
 
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
@@ -2256,7 +2256,7 @@ bool GameScript_st_Game_IsVATSControlsEnabled()
 #pragma pop_macro("F4_INPUT_ENABLE_DECL")
 
 // @f4 0x1413c1940  game/script/bindings/BGSGameBindings.cpp:787
-// Same code as 0x140181c00 (matched). Original name unknown.
+// Same code as 0x140181c00 (matched). Original: GameScript::(anonymous namespace)::st_Game_IsCamSwitchControlsEnabled
 
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 void PlayerControls_QAllowChangePOV(void*);
@@ -3542,7 +3542,7 @@ void* GameScript_st_Game_GetLuckAV()
 
 // @f4 0x1413c5770  game/script/bindings/BGSGameBindings.cpp:1211
 namespace ns_GameScript_BindGameToScript_st_Game_ClearTempEffects_Game_ClearTempEffects {
-// Same code as 0x140cbd370 (matched). Original name unknown.
+// Same code as 0x140cbd370 (matched). Original: GameScript::BindGameToScript::st_Game_ClearTempEffects::Game_ClearTempEffects
 
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void ProcessLists_DetachTempEffects(void*, int);
@@ -3555,7 +3555,7 @@ void GameScript_BindGameToScript_st_Game_ClearTempEffects_Game_ClearTempEffects(
 
 // @f4 0x1413c5790  game/script/bindings/BGSGameBindings.cpp:1212
 namespace ns_GameScript_BindGameToScript_st_Game_ClearPrison_Game_ClearPrison {
-// Same code as 0x140181c00 (matched). Original name unknown.
+// Same code as 0x140181c00 (matched). Original: GameScript::BindGameToScript::st_Game_ClearPrison::Game_ClearPrison
 
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
@@ -3598,7 +3598,7 @@ void GameScript_BindGameToScript_st_Game_ForceDisableSSRGodraysDirLight_Game_For
 
 // @f4 0x1413c57f0  game/script/bindings/BGSGameBindings.cpp:1224
 namespace ns_GameScript_BindGameToScript_st_Game_ForceThirdPerson_Game_ForceThirdPerson {
-// Same code as 0x140181c00 (matched). Original name unknown.
+// Same code as 0x140181c00 (matched). Original: GameScript::BindGameToScript::st_Game_ForceThirdPerson::Game_ForceThirdPerson
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 void PlayerCamera_Force3rdPerson(void*);
@@ -3611,7 +3611,7 @@ void GameScript_BindGameToScript_st_Game_ForceThirdPerson_Game_ForceThirdPerson(
 
 // @f4 0x1413c5810  game/script/bindings/BGSGameBindings.cpp:1225
 namespace ns_GameScript_BindGameToScript_st_Game_ForceFirstPerson_Game_ForceFirstPerson {
-// Same code as 0x140181c00 (matched). Original name unknown.
+// Same code as 0x140181c00 (matched). Original: GameScript::BindGameToScript::st_Game_ForceFirstPerson::Game_ForceFirstPerson
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 void PlayerCamera_Force1stPerson(void*);
@@ -3624,7 +3624,7 @@ void GameScript_BindGameToScript_st_Game_ForceFirstPerson_Game_ForceFirstPerson(
 
 // @f4 0x1413c5830  game/script/bindings/BGSGameBindings.cpp:1228
 namespace ns_GameScript_BindGameToScript_st_Game_GetDifficulty_Game_GetDifficulty {
-// Same code as 0x140181c00 (matched). Original name unknown.
+// Same code as 0x140181c00 (matched). Original: GameScript::BindGameToScript::st_Game_GetDifficulty::Game_GetDifficulty
 
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
@@ -3648,7 +3648,7 @@ TESForm* GameScript_BindGameToScript_st_Game_GetForm_Game_GetForm(int unused1, i
 }
 
 // @f4 0x1413c5860  game/script/bindings/BGSGameBindings.cpp:1237
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: GameScript::BindGameToScript::st_Game_GetPlayerRadioFrequency::Game_GetPlayerRadioFrequency
 void RadioManager_QCurrentPlayerFreq();
 
 void GameScript_BindGameToScript_st_Game_GetPlayerRadioFrequency_Game_GetPlayerRadioFrequency(void)
@@ -3658,7 +3658,7 @@ void GameScript_BindGameToScript_st_Game_GetPlayerRadioFrequency_Game_GetPlayerR
 }
 
 // @f4 0x1413c5870  game/script/bindings/BGSGameBindings.cpp:1243
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: GameScript::BindGameToScript::st_Game_InitializeMarkerDistances::Game_InitializeMarkerDistances
 void HUDMenuUtils_InitializeMarkerDistances();
 
 void GameScript_BindGameToScript_st_Game_InitializeMarkerDistances_Game_InitializeMarkerDistances(void)
@@ -3686,7 +3686,7 @@ void GameScript_BindGameToScript_st_Game_IsPlayerListening_Game_IsPlayerListenin
 }
 
 // @f4 0x1413c58a0  game/script/bindings/BGSGameBindings.cpp:1257
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: GameScript::BindGameToScript::st_Game_IsPlayerRadioOn::Game_IsPlayerRadioOn
 void RadioManager_QPlayerRadioEnabled();
 
 void GameScript_BindGameToScript_st_Game_IsPlayerRadioOn_Game_IsPlayerRadioOn(void)
@@ -3705,7 +3705,7 @@ bool GameScript_BindGameToScript_st_Game_IsVATSPlaybackActive_Game_IsVATSPlaybac
 }
 
 // @f4 0x1413c58d0  game/script/bindings/BGSGameBindings.cpp:1264
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: GameScript::BindGameToScript::st_Game_PrecacheCharGen::Game_PrecacheCharGen
 void LooksMenuUtils_PreCacheCharGenData();
 
 void GameScript_BindGameToScript_st_Game_PrecacheCharGen_Game_PrecacheCharGen(void)
@@ -3715,7 +3715,7 @@ void GameScript_BindGameToScript_st_Game_PrecacheCharGen_Game_PrecacheCharGen(vo
 }
 
 // @f4 0x1413c58e0  game/script/bindings/BGSGameBindings.cpp:1265
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: GameScript::BindGameToScript::st_Game_PrecacheCharGenClear::Game_PrecacheCharGenClear
 void LooksMenuUtils_ClearCachedCharGenData();
 
 void GameScript_BindGameToScript_st_Game_PrecacheCharGenClear_Game_PrecacheCharGenClear(void)
@@ -3879,7 +3879,7 @@ void GameScript_BindGameToScript_st_Game_SetPlayerReportCrime_Game_SetPlayerRepo
 }   // namespace ns_GameScript_BindGameToScript_st_Game_SetPlayerReportCrime_Game_SetPlayerReportCrime
 
 // @f4 0x1413c5a20  game/script/bindings/BGSGameBindings.cpp:1285
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: GameScript::BindGameToScript::st_Game_ShowFatigueWarningOnHUD::Game_ShowFatigueWarningOnHUD
 void SendHUDMessage_ShowFatigueWarningOnHUD();
 
 void GameScript_BindGameToScript_st_Game_ShowFatigueWarningOnHUD_Game_ShowFatigueWarningOnHUD(void)
@@ -3889,7 +3889,7 @@ void GameScript_BindGameToScript_st_Game_ShowFatigueWarningOnHUD_Game_ShowFatigu
 }
 
 // @f4 0x1413c5a30  game/script/bindings/BGSGameBindings.cpp:1286
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: GameScript::BindGameToScript::st_Game_ShowTitleSequenceMenu::Game_ShowTitleSequenceMenu
 void TitleSequenceMenu_ShowTitleSequenceMenu();
 
 void GameScript_BindGameToScript_st_Game_ShowTitleSequenceMenu_Game_ShowTitleSequenceMenu(void)
@@ -3899,7 +3899,7 @@ void GameScript_BindGameToScript_st_Game_ShowTitleSequenceMenu_Game_ShowTitleSeq
 }
 
 // @f4 0x1413c5a40  game/script/bindings/BGSGameBindings.cpp:1287
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: GameScript::BindGameToScript::st_Game_HideTitleSequenceMenu::Game_HideTitleSequenceMenu
 void TitleSequenceMenu_HideTitleSequenceMenu();
 
 void GameScript_BindGameToScript_st_Game_HideTitleSequenceMenu_Game_HideTitleSequenceMenu(void)
@@ -3925,7 +3925,7 @@ void GameScript_BindGameToScript_st_Game_ShowPipboyBootSequence_Game_ShowPipboyB
 }
 
 // @f4 0x1413c5a70  game/script/bindings/BGSGameBindings.cpp:1290
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: GameScript::BindGameToScript::st_Game_ShowPipboyPlugin::Game_ShowPipboyPlugin
 void GenericMenu_ShowPipboyPlugin();
 
 void GameScript_BindGameToScript_st_Game_ShowPipboyPlugin_Game_ShowPipboyPlugin(void)
@@ -3946,7 +3946,7 @@ void GameScript_BindGameToScript_st_Game_ShowRaceMenu_Game_ShowRaceMenu(void*, v
 }   // namespace ns_GameScript_BindGameToScript_st_Game_ShowRaceMenu_Game_ShowRaceMenu
 
 // @f4 0x1413c5ab0  game/script/bindings/BGSGameBindings.cpp:1292
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: GameScript::BindGameToScript::st_Game_ShowSPECIALMenu::Game_ShowSPECIALMenu
 void nsSPECIALMenu_ShowMenu();
 
 void GameScript_BindGameToScript_st_Game_ShowSPECIALMenu_Game_ShowSPECIALMenu(void)
@@ -4020,7 +4020,7 @@ void GameScript_BindGameToScript_st_Game_TurnPlayerRadioOn_Game_TurnPlayerRadioO
 }   // namespace ns_GameScript_BindGameToScript_st_Game_TurnPlayerRadioOn_Game_TurnPlayerRadioOn
 
 // @f4 0x1413c5b50  game/script/bindings/BGSGameBindings.cpp:1299
-// Same code as 0x140181c00 (matched). Original name unknown.
+// Same code as 0x140181c00 (matched). Original: GameScript::BindGameToScript::st_Game_UsingGamepad::Game_UsingGamepad
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 void BSInputDeviceManager_QUsingGamepad(void*);
@@ -13987,7 +13987,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf96c0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameBindings;
 void BSFixedString_dtor(void *object);
@@ -13997,7 +13997,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameBindings() { BSFixedStrin
 
 // @f4 0x142bf96d0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameBindings;
 void BSFixedString_dtor(void *object);
@@ -14029,7 +14029,7 @@ void atexit_GameScript_sPlayBinkFunctorFactory()
 
 // @f4 0x142bf9710
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameBindings;
 void BSFixedString_dtor(void *object);
@@ -14039,7 +14039,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameBindings() { BSFixedString_d
 
 // @f4 0x142bf9720
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameBindings;
 void BSFixedString_dtor(void *object);
@@ -14049,7 +14049,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameBindings() { BSFixedString_
 
 // @f4 0x142bf9730
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameBindings;
 void BSFixedString_dtor(void *object);
@@ -14059,7 +14059,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameBindings() { 
 
 // @f4 0x142bf9740
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSGameBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSGameBindings;
 void BSFixedString_dtor(void *object);

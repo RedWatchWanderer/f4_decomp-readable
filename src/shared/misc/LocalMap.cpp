@@ -153,7 +153,7 @@ bool LocalMap_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x1401dcb10  shared/misc/LocalMap.cpp:273
 namespace ns_LocalMapCamera_Reset {
-// LocalMapCamera_Reset: calls virtual function 9 of the object held at +0x28.
+// LocalMapCamera_Reset: calls Begin of the object held at +0x28.
 // src: reasoned (name unknown)
 class TESCameraState {
 public:

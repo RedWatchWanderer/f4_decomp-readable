@@ -3524,7 +3524,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142becda0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMovementTree {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMovementTree()
 {
@@ -3533,7 +3533,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142becdb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMovementTree {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMovementTree()
 {
@@ -3542,7 +3542,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142becdc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorMovementTree {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorMovementTree()
 {
@@ -3551,7 +3551,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorMov
 
 // @f4 0x142becdd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMovementTree {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMovementTree()
 {
@@ -3560,7 +3560,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMoveme
 
 // @f4 0x142becde0
 namespace ns_atexit_CombatMovementResource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatMovementResource'
 
 extern char CombatMovementResource;
 void BSFixedString_dtor(void *object);
@@ -3570,7 +3570,7 @@ void atexit_CombatMovementResource() { BSFixedString_dtor(&CombatMovementResourc
 
 // @f4 0x142becdf0
 namespace ns_atexit_CombatOffNavmeshTimeStampKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatOffNavmeshTimeStampKey'
 
 extern char CombatOffNavmeshTimeStampKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -3580,7 +3580,7 @@ void atexit_CombatOffNavmeshTimeStampKey() { CombatBlackboardMemberBase_dtor(&Co
 
 // @f4 0x142bece00
 namespace ns_atexit_MovementTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementTree'
 
 extern char MovementTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -3590,7 +3590,7 @@ void atexit_MovementTree() { CombatBehaviorTree_dtor(&MovementTree); }
 
 // @f4 0x142bece10
 namespace ns_atexit_HasInvalidLocation_findValidLocationLinkName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HasInvalidLocation::findValidLocationLinkName'
 
 extern char findValidLocationLinkName;
 void BSFixedString_dtor(void *object);
@@ -3600,7 +3600,7 @@ void atexit_HasInvalidLocation_findValidLocationLinkName() { BSFixedString_dtor(
 
 // @f4 0x142bece20
 namespace ns_atexit_CheckShouldSearch_searchLinkName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CheckShouldSearch::searchLinkName'
 
 extern char searchLinkName;
 void BSFixedString_dtor(void *object);
@@ -3610,7 +3610,7 @@ void atexit_CheckShouldSearch_searchLinkName() { BSFixedString_dtor(&searchLinkN
 
 // @f4 0x142bece30
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorTrackTarget {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBehaviorMovementIdle,CombatBehaviorTrackTarget> >::Get...'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorTrackTarget;
 void BSFixedString_dtor(void *object);
@@ -3620,7 +3620,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_Combat
 
 // @f4 0x142bece40
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForCondition {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForCondition>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForCondition;
 void BSFixedString_dtor(void *object);

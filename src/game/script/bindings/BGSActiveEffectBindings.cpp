@@ -433,7 +433,7 @@ void GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_Dispel_ActiveMagi
 // @f4 0x141384de0  game/script/bindings/BGSActiveEffectBindings.cpp:104
 namespace ns_GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_GetBaseObject_ActiveMagicEffect_GetBaseObject {
 class ActiveEffect;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActiveEffectToScript::mem_ActiveMagicEffect_GetBaseObject::ActiveMagicEffect_GetBaseObject
 
 void ActiveEffect_QEffectSetting(void*, void*, void*);
 
@@ -1989,7 +1989,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bf8310
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEffectBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEffectBindings()
 {
@@ -1998,7 +1998,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEf
 
 // @f4 0x142bf8320
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActiveEffectBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActiveEffectBindings()
 {
@@ -2007,7 +2007,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActiveEff
 
 // @f4 0x142bf8330
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSActiveEffectBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSActiveEffectBindings()
 {
@@ -2016,7 +2016,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSActiveEffectBindi
 
 // @f4 0x142bf8340
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSActiveEffectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSActiveEffectBindings;
 void BSFixedString_dtor(void *object);
@@ -2026,7 +2026,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSActiveEffectBindings() { BSFi
 
 // @f4 0x142bf8350
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSActiveEffectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSActiveEffectBindings;
 void BSFixedString_dtor(void *object);
@@ -2035,7 +2035,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSActiveEffectBindings() { BSFi
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSActiveEffectBindings
 
 // @f4 0x142bf8360
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSActiveEffectBindings;
 void BSFixedString_dtor(void *object);
@@ -2044,7 +2044,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSActiveEffectBindings() { BSFixed
 
 // @f4 0x142bf8370
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSActiveEffectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSActiveEffectBindings;
 void BSFixedString_dtor(void *object);
@@ -2054,7 +2054,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSActiveEffectBindings() { BSFixe
 
 // @f4 0x142bf8380
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActiveEffectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSActiveEffectBindings;
 void BSFixedString_dtor(void *object);
@@ -2064,7 +2064,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActiveEffectBindi
 
 // @f4 0x142bf8390
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSActiveEffectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSActiveEffectBindings;
 void BSFixedString_dtor(void *object);

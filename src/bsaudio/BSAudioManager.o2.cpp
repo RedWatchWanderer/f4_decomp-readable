@@ -2778,7 +2778,7 @@ float BSSoundInfo_GetVolume(FloatAt14* self)
 
 // @f4 0x141ae4c00  bsaudio/BSGameSound.h:153
 namespace ns_BSGameSound_HasBeenOpened {
-// An object with packed flags at +0x98.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -2795,7 +2795,7 @@ uint32_t BSGameSound::BSGameSound_HasBeenOpened() const
 
 // @f4 0x141ae4c10  bsaudio/BSGameSound.h:209
 namespace ns_BSGameSound_HasPlayed {
-// An object with packed flags at +0x98.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -3054,7 +3054,7 @@ bool BSAudioManager_IsInitializationMessage(const void*, unsigned int aMsg)
 
 // @f4 0x141ae5500  bsaudio/BSGameSound.h:234
 namespace ns_BSGameSound_IsOneShot {
-// An object with packed flags at +0x94.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x94];
     uint32_t uiSoundTypeFlags;
@@ -3077,7 +3077,7 @@ uint32_t BSGameSound_IsOpening(const uint32_t* fields) {
 
 // @f4 0x141ae5520  bsaudio/BSGameSound.h:186
 namespace ns_BSGameSound_IsPaused {
-// An object with packed flags at +0x98.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -3112,7 +3112,7 @@ unsigned int BSSoundInfo::IsPaused() {
 
 // @f4 0x141ae5540  bsaudio/BSGameSound.h:164
 namespace ns_BSGameSound_IsPlayable {
-// An object with packed flags at +0x98.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -3129,7 +3129,7 @@ uint32_t BSGameSound::BSGameSound_IsPlayable() const
 
 // @f4 0x141ae5550  bsaudio/BSGameSound.h:172
 namespace ns_BSGameSound_IsPlaying {
-// An object with packed flags at +0x98.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -3199,7 +3199,7 @@ unsigned int BSAudioManagerThread::IsSuspended() {
 
 // @f4 0x141ae5590  bsaudio/BSGameSound.h:168
 namespace ns_BSGameSound_IsValid {
-// An object with packed flags at +0x98.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -3216,7 +3216,7 @@ uint32_t BSGameSound::BSGameSound_IsValid() const
 
 // @f4 0x141ae55a0  bsaudio/BSGameSound.h:309
 namespace ns_BSGameSound_IsValidBeam {
-// An object with packed flags at +0x98.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSGameSound {
     char unknown000[0x98];
     uint32_t uiStateFlags;
@@ -8168,7 +8168,7 @@ void init_VolumeFadeMap()
 
 // @f4 0x142bfcb50
 namespace ns_atexit_CallBackMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CallBackMap'
 
 extern char CallBackMap_at_8;
 void BSTScatterTableBase_dtor_SndCallbackEntry(void *object);
@@ -8206,7 +8206,7 @@ void atexit_CategoryFadeMap()
 
 // @f4 0x142bfcbc0
 namespace ns_atexit_DeferredMessages {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DeferredMessages'
 
 extern char DeferredMessages;
 void SoundMessageList_dtor(void *object);
@@ -8216,7 +8216,7 @@ void atexit_DeferredMessages() { SoundMessageList_dtor(&DeferredMessages); }
 
 // @f4 0x142bfcbd0
 namespace ns_atexit_MasterVolumeChangedEventSource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MasterVolumeChangedEventSource'
 
 extern char MasterVolumeChangedEventSource;
 void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_dtor(void *object);
@@ -8226,7 +8226,7 @@ void atexit_MasterVolumeChangedEventSource() { BSTEventSource_BSAudioUtil_Master
 
 // @f4 0x142bfcbe0
 namespace ns_atexit_NullAudioPlatform {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::NullAudioPlatform'
 
 extern char NullAudioPlatform;
 void BSAudio_dtor(void *object);
@@ -8236,7 +8236,7 @@ void atexit_NullAudioPlatform() { BSAudio_dtor(&NullAudioPlatform); }
 
 // @f4 0x142bfcc80
 namespace ns_atexit_PendingIOA {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PendingIOA'
 
 extern char PendingIOA;
 void BSTArray_PendingAudioIO_BSTArrayHeapAllocator_dtor(void *object);
@@ -8274,7 +8274,7 @@ void atexit_VolumeFadeMap()
 
 // @f4 0x142bfccf0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSAudio {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<BSAudio>,4,BSTSingletonImplicit> >::QInstance::instance'
 
 extern char instance_at_8_BSAudioManager;
 void BSTScatterTableBase_dtor_BSAudio(void *object);

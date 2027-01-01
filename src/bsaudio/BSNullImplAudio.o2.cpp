@@ -61,7 +61,7 @@ void init_NullAudioName()
 }   // namespace ns_init_NullAudioName
 
 // @f4 0x142bfcdf0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::NullAudioName'
 
 extern char NullAudioName;
 void BSFixedString_dtor(void *object);

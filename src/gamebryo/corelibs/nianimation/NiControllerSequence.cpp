@@ -3254,7 +3254,7 @@ bool NiControllerSequence::VerifyMatchingMorphKeys(NiControllerSequence* pkTimeS
 }   // namespace ns_NiControllerSequence_VerifyMatchingMorphKeys
 
 // @f4 0x141c189e0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2488
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiControllerSequence::Create
 void NiControllerSequence_CreateObject();
 
 void CreateNS_NiControllerSequence_Create(void)
@@ -4789,7 +4789,7 @@ void init_NiControllerSequence_ms_RTTI()
 }
 
 // @f4 0x142bfe1e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NiControllerSequence::IDTag::IsTreadController::pc'
 
 extern char NiControllerSequence_IDTag_IsTreadController_pc;
 void BSFixedString_dtor(void *object);

@@ -163,7 +163,7 @@ void init_BSSegmentDataStorage_ms_RTTI()
 
 // @f4 0x142bfec20
 namespace ns_atexit_BSSegmentDataStorage_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSSegmentDataStorage::TagS'
 
 extern char BSSegmentDataStorage_TagS;
 void BSFixedString_dtor(void *object);

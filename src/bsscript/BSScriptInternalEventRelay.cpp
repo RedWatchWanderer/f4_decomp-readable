@@ -3423,7 +3423,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalEventR
 
 // @f4 0x142c07cd0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalEventRelay {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptInternalEventRelay;
 void BSFixedString_dtor(void *object);
@@ -3433,7 +3433,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalEventRelay() { B
 
 // @f4 0x142c07ce0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalEventRelay {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptInternalEventRelay;
 void BSFixedString_dtor(void *object);
@@ -3443,7 +3443,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalEventRelay() { B
 
 // @f4 0x142c07cf0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalEventRelay {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptInternalEventRelay;
 void BSFixedString_dtor(void *object);
@@ -3453,7 +3453,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalEventRelay() { BSFi
 
 // @f4 0x142c07d00
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalEventRelay {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptInternalEventRelay;
 void BSFixedString_dtor(void *object);
@@ -3463,7 +3463,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalEventRelay() { BSF
 
 // @f4 0x142c07d10
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay;
 void BSFixedString_dtor(void *object);

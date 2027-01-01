@@ -10214,7 +10214,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6eea0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest()
 {
@@ -10223,7 +10223,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest()
 
 // @f4 0x142b6eeb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuest()
 {
@@ -10232,7 +10232,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQu
 
 // @f4 0x142b6eec0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuest()
 {
@@ -10241,7 +10241,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuest()
 
 // @f4 0x142b6eed0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuest()
 {
@@ -10250,7 +10250,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuest()
 
 // @f4 0x142b6eee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuest()
 {
@@ -10259,7 +10259,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuest()
 
 // @f4 0x142b6eef0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest()
 {
@@ -10267,7 +10267,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest
 
 // @f4 0x142b6ef00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESQuest::ReservedFormMap'
 
 extern char TESQuest_ReservedFormMap_at_8;
 void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void *object);
@@ -10325,7 +10325,7 @@ void atexit_ConditionCacheA()
 
 // @f4 0x142b6efa0
 namespace ns_atexit_HelloTopicSubtypeKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HelloTopicSubtypeKeyword_DO'
 
 extern char HelloTopicSubtypeKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -10335,7 +10335,7 @@ void atexit_HelloTopicSubtypeKeyword_DO() { BGSDefaultObject_dtor(&HelloTopicSub
 
 // @f4 0x142b6efb0
 namespace ns_atexit_IdleSubtypeKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IdleSubtypeKeyword_DO'
 
 extern char IdleSubtypeKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -10345,7 +10345,7 @@ void atexit_IdleSubtypeKeyword_DO() { BGSDefaultObject_dtor(&IdleSubtypeKeyword_
 
 // @f4 0x142b6efc0
 namespace ns_atexit_LocalStateData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::LocalStateData'
 
 extern char LocalStateData;
 void FindRefConditionalStateData_dtor(void *object);
@@ -10355,7 +10355,7 @@ void atexit_LocalStateData() { FindRefConditionalStateData_dtor(&LocalStateData)
 
 // @f4 0x142b6efd0
 namespace ns_atexit_PartialQuestDataFileMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PartialQuestDataFileMap'
 
 extern char PartialQuestDataFileMap_at_8;
 void BSTScatterTableBase_dtor_TESQuest_TESFile(void *object);
@@ -10365,7 +10365,7 @@ void atexit_PartialQuestDataFileMap() { BSTScatterTableBase_dtor_TESQuest_TESFil
 
 // @f4 0x142b6efe0
 namespace ns_atexit_TimedStateData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TimedStateData'
 
 extern char TimedStateData;
 void FindRefConditionalStateData_dtor(void *object);

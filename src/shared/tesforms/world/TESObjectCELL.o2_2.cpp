@@ -1014,7 +1014,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectCELL()
 
 // @f4 0x142b68fa0
 namespace ns_atexit_TESObjectCELL_AutoWaterListLock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'TESObjectCELL::AutoWaterListLock'
 
 void atexit_TESObjectCELL_AutoWaterListLock()
 {
@@ -1023,7 +1023,7 @@ void atexit_TESObjectCELL_AutoWaterListLock()
 
 // @f4 0x142b68fb0
 namespace ns_atexit_TESObjectCELL_AutoWaterReflectList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESObjectCELL::AutoWaterReflectList'
 
 extern char TESObjectCELL_AutoWaterReflectList;
 void BSSimpleList_dtor(void *object);
@@ -1048,7 +1048,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b69020
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL()
 {
@@ -1056,7 +1056,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCE
 
 // @f4 0x142b69030
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL()
 {
@@ -1065,7 +1065,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESOb
 
 // @f4 0x142b69040
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL()
 {
@@ -1074,7 +1074,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCEL
 
 // @f4 0x142b69050
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::En...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL()
 {
@@ -1082,7 +1082,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL
 
 // @f4 0x142b69060
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL()
 {
@@ -1090,7 +1090,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL()
 
 // @f4 0x142b69070
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::St...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL()
 {
@@ -1099,7 +1099,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Mode
 
 // @f4 0x142b69080
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL()
 {
@@ -1108,7 +1108,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL(
 
 // @f4 0x142b69090
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL()
 {
@@ -1394,7 +1394,7 @@ void atexit_CellDecalApplier()
 
 // @f4 0x142b69320
 namespace ns_atexit_EMSystemTurfLink_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::EMSystemTurfLink_DO'
 
 extern char EMSystemTurfLink_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1404,7 +1404,7 @@ void atexit_EMSystemTurfLink_DO() { BGSDefaultObject_dtor(&EMSystemTurfLink_DO);
 
 // @f4 0x142b69330
 namespace ns_atexit_HoursToRespawnCellClearedMult_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::HoursToRespawnCellClearedMult_DO'
 
 extern char HoursToRespawnCellClearedMult_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1414,7 +1414,7 @@ void atexit_HoursToRespawnCellClearedMult_DO() { BGSDefaultObject_dtor(&HoursToR
 
 // @f4 0x142b69340
 namespace ns_atexit_HoursToRespawnCellMult_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::HoursToRespawnCellMult_DO'
 
 extern char HoursToRespawnCellMult_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1423,7 +1423,7 @@ void atexit_HoursToRespawnCellMult_DO() { BGSDefaultObject_dtor(&HoursToRespawnC
 }   // namespace ns_atexit_HoursToRespawnCellMult_DO
 
 // @f4 0x142b69350
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::Skip3DLoadOnVertibird_DO'
 
 extern char Skip3DLoadOnVertibird_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1466,7 +1466,7 @@ void atexit_TESObjectCELL_EnumReferencesCloseToPointFromInterior_checkedcells()
 
 // @f4 0x142b694f0
 namespace ns_atexit_TESObjectCELL_Load3D_dynamicNode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESObjectCELL::Load3D::dynamicNode'
 
 extern char dynamicNode;
 void BSFixedString_dtor(void *object);
@@ -1476,7 +1476,7 @@ void atexit_TESObjectCELL_Load3D_dynamicNode() { BSFixedString_dtor(&dynamicNode
 
 // @f4 0x142b69680
 namespace ns_atexit_CELLJobs_PostRenderUpdateJob_maxStrC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CELLJobs::PostRenderUpdateJob::maxStrC'
 
 extern char maxStrC;
 void BSFixedString_dtor(void *object);
@@ -1486,7 +1486,7 @@ void atexit_CELLJobs_PostRenderUpdateJob_maxStrC() { BSFixedString_dtor(&maxStrC
 
 // @f4 0x142b69690
 namespace ns_atexit_CELLJobs_PostRenderUpdateJob_minStrC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CELLJobs::PostRenderUpdateJob::minStrC'
 
 extern char minStrC;
 void BSFixedString_dtor(void *object);
@@ -1495,7 +1495,7 @@ void atexit_CELLJobs_PostRenderUpdateJob_minStrC() { BSFixedString_dtor(&minStrC
 }   // namespace ns_atexit_CELLJobs_PostRenderUpdateJob_minStrC
 
 // @f4 0x142b696a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::pDrawName'
 
 extern char pDrawName;
 void BSFixedString_dtor(void *object);
@@ -1504,7 +1504,7 @@ void atexit_pDrawName() { BSFixedString_dtor(&pDrawName); }
 
 // @f4 0x142b696b0
 namespace ns_atexit_pMaxHeightPath {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::pMaxHeightPath'
 
 extern char pMaxHeightPath;
 void BSFixedString_dtor(void *object);
@@ -1514,7 +1514,7 @@ void atexit_pMaxHeightPath() { BSFixedString_dtor(&pMaxHeightPath); }
 
 // @f4 0x142b696c0
 namespace ns_atexit_pVisDataPath {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::pVisDataPath'
 
 extern char pVisDataPath;
 void BSFixedString_dtor(void *object);

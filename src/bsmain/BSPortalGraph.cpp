@@ -163,7 +163,7 @@ struct BSMultiBoundRoom {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x30.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSPortalGraphEntry {
     char unknown000[0x30];
     BSMultiBoundRoom* spMultiBoundRoomRoot;
@@ -3089,7 +3089,7 @@ void init_kAlwaysQueueCrit()
 
 // @f4 0x142bfe510
 namespace ns_atexit_kAlwaysQueueCrit {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::kAlwaysQueueCrit'
 
 void atexit_kAlwaysQueueCrit()
 {

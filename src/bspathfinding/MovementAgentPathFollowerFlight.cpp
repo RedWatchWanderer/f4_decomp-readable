@@ -1702,7 +1702,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementAgentPathFollowerFlight()
 
 // @f4 0x142c03440
 namespace ns_atexit_IMovementQueryFlight_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryFlight::TypeString'
 
 extern char IMovementQueryFlight_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1712,7 +1712,7 @@ void atexit_IMovementQueryFlight_TypeString() { BSFixedString_dtor(&IMovementQue
 
 // @f4 0x142c03450
 namespace ns_atexit_autoRegisterMovementAgentPathFollowerFlight {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementAgentPathFollowerFlight'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementAgentPathFollowerFlight;
@@ -1725,7 +1725,7 @@ void atexit_autoRegisterMovementAgentPathFollowerFlight()
 
 // @f4 0x142c03620
 namespace ns_atexit_MovementAgentPathFollowerFlight_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementAgentPathFollowerFlight::QClassAgentType::typeString'
 
 extern char typeString_MovementAgentPathFollowerFlight;
 void BSFixedString_dtor(void *object);

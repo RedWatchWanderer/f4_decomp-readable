@@ -433,7 +433,7 @@ namespace ns_MemoryManager_CleanPools {
 struct Part;
 void BSSmallBlockAllocator_RequestDecommit(Part* part);
 
-// An object with an optional part at +0x430.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct MemoryManager {
     char unknown000[0x430];
     Part* pSmallBlockAllocator;
@@ -2000,7 +2000,7 @@ template void BSTEventSource<MemoryManagement::PMPEvent>::UnregisterSink(BSTEven
 
 // @f4 0x142bfd390
 namespace ns_atexit_BSTSingletonImplicit_instance_MemoryManagement {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MemoryManagement::PMPEventSource>::QInstance::instance'
 
 extern char BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance_instance;
 void BSTEventSource_MemoryManagement_PMPEvent_dtor(void *object);

@@ -4406,7 +4406,7 @@ Json::Value::CZString* Json::Value::CZString::Json_Value_CZString_ctor(const Jso
 }   // namespace ns_Json_Value_CZString_ctor
 
 // @f4 0x141488a50  jsoncpp/src/lib_json/jsoncpp.cpp:2590
-// Same code as 0x14007f520 (matched). Original name unknown.
+// Same code as 0x14007f520 (matched). Original: Json::Value::CommentInfo::CommentInfo
 
 void* Json_Value_CommentInfo_ctor(void** self) { *self = NULL; return self; }
 

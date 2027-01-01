@@ -3068,28 +3068,28 @@ void hknpWorld_unregisterBodyAtActiveList(layout::hknpWorld* self, layout::hknpB
 }   // namespace ns_hknpWorld_unregisterBodyAtActiveList
 
 // @f4 0x1414c2590  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:151
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: (anonymous namespace)::notImplementedClosestPoints
 
 void notImplementedClosestPoints_hknpWorld()
 {
 }
 
 // @f4 0x1414c25a0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:162
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: (anonymous namespace)::nopClosestPoints
 
 void nopClosestPoints_hknpWorld()
 {
 }
 
 // @f4 0x1414c25b0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:173
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: (anonymous namespace)::notImplementedShapeCast
 
 void notImplementedShapeCast_hknpWorld()
 {
 }
 
 // @f4 0x1414c25c0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:184
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: (anonymous namespace)::nopShapeCast
 
 void nopShapeCast_hknpWorld()
 {

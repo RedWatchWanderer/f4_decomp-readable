@@ -479,7 +479,7 @@ void Effect_FadeParticles(NiPSysDragFieldModifier* self, float fTime, NiPSysData
 }   // namespace ns_NiPSysDragFieldModifier_UpdateNoAttenuationNoDirNoDist
 
 // @f4 0x141c6eec0  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:258
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysDragFieldModifier::Create
 void NiPSysDragFieldModifier_CreateObject();
 
 void CreateNS_NiPSysDragFieldModifier_Create(void)

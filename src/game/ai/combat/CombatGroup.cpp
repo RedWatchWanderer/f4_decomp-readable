@@ -4905,7 +4905,7 @@ struct Handle {
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(Handle* handle, Actor* target);
 
-// An object holding a handle at +0xbc.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatGroup {
     char unknown000[0xbc];
     Handle hSearchingMember;
@@ -11427,7 +11427,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x40.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatGroup {
     char unknown000[0x40];
     Member ClusterArray;
@@ -11454,7 +11454,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x40.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatGroup {
     char unknown000[0x40];
     Member ClusterArray;
@@ -11736,7 +11736,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x10.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatCluster {
     char unknown000[0x10];
     Member MemberArray;

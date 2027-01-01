@@ -259,7 +259,7 @@ void BSLagBoneController_SetTarget(void* apArg1)
 }   // namespace ns_BSLagBoneController_SetTarget
 
 // @f4 0x141cff440  bsmain/BSLagBoneController.cpp:165
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSLagBoneController::Create
 void BSLagBoneController_CreateObject();
 
 void CreateNS_BSLagBoneController_Create(void)

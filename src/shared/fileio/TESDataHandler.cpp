@@ -14856,7 +14856,7 @@ void InitJL_DoGetNVInfoMap()
 
 // @f4 0x140128370  shared/fileio/TESDataHandler.cpp:573
 namespace ns_InitJL_DoInitAV {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: (anonymous namespace)::InitJL::DoInitAV
 void ActorValue_InitializeActorValues();
 
 void InitJL_DoInitAV(void)

@@ -2967,7 +2967,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b63b30
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo()
 {
@@ -2975,7 +2975,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo()
 
 // @f4 0x142b63b40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo()
 {
@@ -2984,7 +2984,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo()
 
 // @f4 0x142b63b50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo()
 {
@@ -2993,7 +2993,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo()
 
 // @f4 0x142b63b60
 namespace ns_atexit_AmmoJunkJet_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AmmoJunkJet_DO'
 
 extern char AmmoJunkJet_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3003,7 +3003,7 @@ void atexit_AmmoJunkJet_DO() { BGSDefaultObject_dtor(&AmmoJunkJet_DO); }
 
 // @f4 0x142b63b70
 namespace ns_atexit_AmmoSyringer_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AmmoSyringer_DO'
 
 extern char AmmoSyringer_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3013,7 +3013,7 @@ void atexit_AmmoSyringer_DO() { BGSDefaultObject_dtor(&AmmoSyringer_DO); }
 
 // @f4 0x142b63b80
 namespace ns_atexit_NotJunkJetAmmo_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NotJunkJetAmmo_DO'
 
 extern char NotJunkJetAmmo_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3023,7 +3023,7 @@ void atexit_NotJunkJetAmmo_DO() { BGSDefaultObject_dtor(&NotJunkJetAmmo_DO); }
 
 // @f4 0x142b63b90
 namespace ns_atexit_ObjectTypeSyringerAmmo_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ObjectTypeSyringerAmmo_DO'
 
 extern char ObjectTypeSyringerAmmo_DO;
 void BGSDefaultObject_dtor(void *object);

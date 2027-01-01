@@ -14800,7 +14800,7 @@ struct CombatPathingSearchArea {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x158.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatPathingRequest {
     char unknown000[0x158];
     CombatPathingSearchArea* spSearchArea;
@@ -16060,7 +16060,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc5a30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoveredPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoveredPath()
 {
@@ -16069,7 +16069,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCover
 
 // @f4 0x142bc5a40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoveredPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoveredPath()
 {
@@ -16078,7 +16078,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCovere
 
 // @f4 0x142bc5a50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoveredPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoveredPath()
 {
@@ -16087,7 +16087,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoveredPath()
 
 // @f4 0x142bc5a60
 namespace ns_atexit_autoRegisterCombatPathingRequestCovered {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestCovered'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterCombatPathingRequestCovered;
@@ -16100,7 +16100,7 @@ void atexit_autoRegisterCombatPathingRequestCovered()
 
 // @f4 0x142bc5a70
 namespace ns_atexit_autoRegisterCombatPathingRequestCoveredBuilder {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestCoveredBuilder'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterCombatPathingRequestCoveredBuilder;
@@ -16113,7 +16113,7 @@ void atexit_autoRegisterCombatPathingRequestCoveredBuilder()
 
 // @f4 0x142bc5a80
 namespace ns_atexit_registerCombatCoveredPathDebugData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatCoveredPathDebugData'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatCoveredPathDebugData;
@@ -16126,7 +16126,7 @@ void atexit_registerCombatCoveredPathDebugData()
 
 // @f4 0x142bc5a90
 namespace ns_atexit_registerCombatPath_Covered_None {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatPath_Covered_None'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatPath_Covered_None;

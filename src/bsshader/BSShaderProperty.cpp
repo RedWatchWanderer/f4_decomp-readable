@@ -1658,7 +1658,7 @@ void init_BSShaderProperty_ms_RTTI()
 
 // @f4 0x142c07fb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderProperty {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderProperty()
 {
@@ -1666,7 +1666,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderProperty()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderProperty
 
 // @f4 0x142c07fc0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSShaderProperty::GetRootName::sNullRootName'
 
 extern char sNullRootName;
 void BSFixedString_dtor(void *object);

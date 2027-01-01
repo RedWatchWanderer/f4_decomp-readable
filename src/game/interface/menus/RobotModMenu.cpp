@@ -8606,7 +8606,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcfde0
 namespace ns_atexit_KeywordAndIndexIntoDefaultObj {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::KeywordAndIndexIntoDefaultObj'
 
 extern char KeywordAndIndexIntoDefaultObj_at_8;
 void BSTScatterTableBase_dtor_BGSKeyword_uint(void *object);
@@ -8616,7 +8616,7 @@ void atexit_KeywordAndIndexIntoDefaultObj() { BSTScatterTableBase_dtor_BGSKeywor
 
 // @f4 0x142bcfdf0
 namespace ns_atexit_RobotRenamed_AV {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotRenamed_AV'
 
 extern char RobotRenamed_AV;
 void BGSDefaultObject_dtor(void *object);
@@ -8625,7 +8625,7 @@ void atexit_RobotRenamed_AV() { BGSDefaultObject_dtor(&RobotRenamed_AV); }
 }   // namespace ns_atexit_RobotRenamed_AV
 
 // @f4 0x142bcfe00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotModMenu::onUpdateItemCard::strCarryWeightCS'
 
 extern char strCarryWeightCS;
 void BSFixedStringCS_dtor(void *object);

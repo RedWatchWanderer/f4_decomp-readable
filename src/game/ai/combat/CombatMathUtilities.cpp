@@ -1779,7 +1779,7 @@ bool CombatMathUtilities_UpdateSimplex(Simplex* arSimplex, NiPoint3& arDirection
 
 // @f4 0x1408cd250  game/ai/combat/CombatMathUtilities.cpp:1967
 namespace ns_CombatMathUtilities_CheckShapeID {
-// Same code as 0x14123bb80 (matched). Original name unknown.
+// Same code as 0x14123bb80 (matched). Original: CombatMathUtilities::CheckShapeID
 
 struct GenericShape {
     uint16_t unk00;
@@ -2633,7 +2633,7 @@ bool CalculateIntersection<AABB>(const Line& arLine, const Shape& arShape, float
 
 // @f4 0x14091d060  game/ai/combat/CombatMathUtilities.cpp:2026
 namespace ns_CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Box {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateLineIntersection<CombatMathUtilities::Box>
 void CombatMathUtilities_CalculateIntersection_Line_Box();
 
 void CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Box(void)
@@ -2678,7 +2678,7 @@ void CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Cone(void
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
 
 // @f4 0x14091d0b0  game/ai/combat/CombatMathUtilities.cpp:2026
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateLineIntersection<CombatMathUtilities::HalfSpace>
 void CombatMathUtilities_CalculateIntersection_Line_HalfSpace();
 
 void CombatMathUtilities_CalculateLineIntersection_HalfSpace(void)
@@ -2705,7 +2705,7 @@ void CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Point(voi
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
 
 // @f4 0x14091d0e0  game/ai/combat/CombatMathUtilities.cpp:2026
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateLineIntersection<CombatMathUtilities::Sphere>
 void CombatMathUtilities_CalculateIntersection_Line_Sphere();
 
 void CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Sphere(void)
@@ -3010,7 +3010,7 @@ bool CalculateIntersection<AABB>(const LineSegment& arSegment, const Shape& arSh
 
 // @f4 0x14091d2d0  game/ai/combat/CombatMathUtilities.cpp:2038
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_CombatMathUtilities_Box {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateSegmentIntersection<CombatMathUtilities::Box>
 void CombatMathUtilities_CalculateIntersection_LineSegment_Box();
 
 void CombatMathUtilities_CalculateSegmentIntersection_CombatMathUtilities_Box(void)
@@ -3055,7 +3055,7 @@ void CombatMathUtilities_CalculateSegmentIntersection_Cone(void* arSegment, cons
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
 
 // @f4 0x14091d320  game/ai/combat/CombatMathUtilities.cpp:2038
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateSegmentIntersection<CombatMathUtilities::HalfSpace>
 void CombatMathUtilities_CalculateIntersection_LineSegment_HalfSpace();
 
 void CombatMathUtilities_CalculateSegmentIntersection_HalfSpace(void)
@@ -3082,7 +3082,7 @@ void CombatMathUtilities_CalculateSegmentIntersection_Point(void* arSegment, con
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
 
 // @f4 0x14091d350  game/ai/combat/CombatMathUtilities.cpp:2038
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CalculateSegmentIntersection<CombatMathUtilities::Sphere>
 void CombatMathUtilities_CalculateIntersection_LineSegment_Sphere();
 
 void CombatMathUtilities_CalculateSegmentIntersection_Sphere(void)

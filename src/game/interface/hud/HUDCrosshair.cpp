@@ -2107,7 +2107,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc86d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCrosshair {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCrosshair()
 {
@@ -2116,7 +2116,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCrosshai
 
 // @f4 0x142bc86e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCrosshair {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCrosshair()
 {
@@ -2125,7 +2125,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCrosshair
 
 // @f4 0x142bc86f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCrosshair {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCrosshair()
 {
@@ -2134,7 +2134,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCrosshair()
 
 // @f4 0x142bc8700
 namespace ns_atexit_nsFlashCrosshair_QCSActivate_ActivateStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsFlashCrosshair::QCSActivate::ActivateStr'
 
 extern char ActivateStr;
 void BSFixedStringCS_dtor(void *object);
@@ -2144,7 +2144,7 @@ void atexit_nsFlashCrosshair_QCSActivate_ActivateStr() { BSFixedStringCS_dtor(&A
 
 // @f4 0x142bc8710
 namespace ns_atexit_nsFlashCrosshair_QCSCommand_CommandStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsFlashCrosshair::QCSCommand::CommandStr'
 
 extern char CommandStr;
 void BSFixedStringCS_dtor(void *object);
@@ -2154,7 +2154,7 @@ void atexit_nsFlashCrosshair_QCSCommand_CommandStr() { BSFixedStringCS_dtor(&Com
 
 // @f4 0x142bc8720
 namespace ns_atexit_nsFlashCrosshair_QCSDot_DotStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsFlashCrosshair::QCSDot::DotStr'
 
 extern char DotStr;
 void BSFixedStringCS_dtor(void *object);
@@ -2164,7 +2164,7 @@ void atexit_nsFlashCrosshair_QCSDot_DotStr() { BSFixedStringCS_dtor(&DotStr); }
 
 // @f4 0x142bc8730
 namespace ns_atexit_nsFlashCrosshair_QCSNone_NoneStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsFlashCrosshair::QCSNone::NoneStr'
 
 extern char NoneStr;
 void BSFixedStringCS_dtor(void *object);
@@ -2173,7 +2173,7 @@ void atexit_nsFlashCrosshair_QCSNone_NoneStr() { BSFixedStringCS_dtor(&NoneStr);
 }   // namespace ns_atexit_nsFlashCrosshair_QCSNone_NoneStr
 
 // @f4 0x142bc8740
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsFlashCrosshair::QCSStandard::StandardStr'
 
 extern char StandardStr;
 void BSFixedStringCS_dtor(void *object);
@@ -2182,7 +2182,7 @@ void atexit_nsFlashCrosshair_QCSStandard_StandardStr() { BSFixedStringCS_dtor(&S
 
 // @f4 0x142bc8790
 namespace ns_atexit_nsFlashCrosshair_QCSrequestedState_requestedStateStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsFlashCrosshair::QCSrequestedState::requestedStateStr'
 
 extern char requestedStateStr;
 void BSFixedStringCS_dtor(void *object);

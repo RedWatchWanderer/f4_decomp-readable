@@ -124,7 +124,7 @@ struct BSPathingDoor {
     virtual void FixupNumericID(Arg* arg) = 0;  // vtable +0x28
 };
 
-// An object with an optional part at +0x10.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct MovementMessageDoor {
     char unknown000[0x10];
     BSPathingDoor* spDoor;
@@ -1162,7 +1162,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementMessageActivateDoor()
 
 // @f4 0x142c03160
 namespace ns_atexit_autoRegisterMovementMessageActivateDoor {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessageActivateDoor'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessageActivateDoor;

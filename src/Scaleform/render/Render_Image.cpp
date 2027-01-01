@@ -8589,7 +8589,7 @@ void Scaleform_Render_TextureManager_unmapTexture(TextureManager* apArg1, Textur
 }   // namespace ns_Scaleform_Render_TextureManager_unmapTexture
 
 // @f4 0x142c016b0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::TextureManager::GetImageSwizzler::swizzler'
 
 extern char Scaleform_Render_ImageSwizzler_vftable;
 extern void* swizzler;

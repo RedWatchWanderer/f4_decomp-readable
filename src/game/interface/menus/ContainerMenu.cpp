@@ -3393,7 +3393,7 @@ void DestroyINISetting_fPackratRatio_Interface()
 
 // @f4 0x142bf1010
 namespace ns_atexit_nsContainerMenu_strSwitchLeft {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsContainerMenu::strSwitchLeft'
 
 extern char nsContainerMenu_strSwitchLeft;
 void BSFixedString_dtor(void *object);
@@ -3403,7 +3403,7 @@ void atexit_nsContainerMenu_strSwitchLeft() { BSFixedString_dtor(&nsContainerMen
 
 // @f4 0x142bf1020
 namespace ns_atexit_nsContainerMenu_strSwitchRight {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsContainerMenu::strSwitchRight'
 
 extern char nsContainerMenu_strSwitchRight;
 void BSFixedString_dtor(void *object);
@@ -3413,7 +3413,7 @@ void atexit_nsContainerMenu_strSwitchRight() { BSFixedString_dtor(&nsContainerMe
 
 // @f4 0x142bf1030
 namespace ns_atexit_nsContainerMenu_strTakeAllTheThings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsContainerMenu::strTakeAllTheThings'
 
 extern char strTakeAllTheThings;
 void BSFixedString_dtor(void *object);

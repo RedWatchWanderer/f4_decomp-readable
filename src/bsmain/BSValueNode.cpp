@@ -675,7 +675,7 @@ struct NiObject {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x148.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSValueNode {
     char unknown000[0x148];
     NiObject* spReservedObject;
@@ -758,7 +758,7 @@ void BSValueNode::UpdateWorldData(NiUpdateData* apData)
 
 // @f4 0x141cae700  bsmain/BSValueNode.cpp:187
 namespace ns_CreateNS_BSValueNode_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSValueNode::Create
 void BSValueNode_CreateObject();
 
 void CreateNS_BSValueNode_Create(void)
@@ -952,7 +952,7 @@ void NiBinaryStreamSave_NiTFlags_unsigned_char_BSValueNode(NiBinaryStream* os, c
 
 // @f4 0x141cae980  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -970,7 +970,7 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode(void* value
 
 // @f4 0x141cae9b0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_char_BSValueNode {
-// A byte stream.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -1150,7 +1150,7 @@ void init_BSValueNode_ms_RTTI()
 
 // @f4 0x142bfe4f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSValueNode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSValueNode()
 {

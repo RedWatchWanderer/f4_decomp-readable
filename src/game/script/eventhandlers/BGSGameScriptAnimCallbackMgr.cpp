@@ -9539,7 +9539,7 @@ void init_ScriptShared_sUserFlagConditional_BGSGameScriptAnimCallbackMgr()
 
 // @f4 0x142bf6e10
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptAnimCallbackMgr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptAnimCallbackMgr;
 void BSFixedString_dtor(void *object);
@@ -9549,7 +9549,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptAnimCallbackMgr() {
 
 // @f4 0x142bf6e20
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptAnimCallbackMgr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptAnimCallbackMgr;
 void BSFixedString_dtor(void *object);
@@ -9559,7 +9559,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptAnimCallbackMgr() {
 
 // @f4 0x142bf6e30
 namespace ns_atexit_GameScript_sOnAnimationEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::(anonymous namespace)::sOnAnimationEventC'
 
 extern char sOnAnimationEventC;
 void BSFixedString_dtor(void *object);
@@ -9569,7 +9569,7 @@ void atexit_GameScript_sOnAnimationEventC() { BSFixedString_dtor(&sOnAnimationEv
 
 // @f4 0x142bf6e40
 namespace ns_atexit_GameScript_sOnAnimationEventUnregisteredC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GameScript::(anonymous namespace)::sOnAnimationEventUnregisteredC'
 
 extern char sOnAnimationEventUnregisteredC;
 void BSFixedString_dtor(void *object);
@@ -9578,7 +9578,7 @@ void atexit_GameScript_sOnAnimationEventUnregisteredC() { BSFixedString_dtor(&sO
 }   // namespace ns_atexit_GameScript_sOnAnimationEventUnregisteredC
 
 // @f4 0x142bf6e50
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptAnimCallbackMgr;
 void BSFixedString_dtor(void *object);
@@ -9587,7 +9587,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptAnimCallbackMgr() { BS
 
 // @f4 0x142bf6e60
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptAnimCallbackMgr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptAnimCallbackMgr;
 void BSFixedString_dtor(void *object);
@@ -9597,7 +9597,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptAnimCallbackMgr() { B
 
 // @f4 0x142bf6e70
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptAnimCallbackMgr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptAnimCallbackMgr;
 void BSFixedString_dtor(void *object);
@@ -9607,7 +9607,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptAnimCal
 
 // @f4 0x142bf6e80
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSGameScriptAnimCallbackMgr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSGameScriptAnimCallbackMgr;
 void BSFixedString_dtor(void *object);

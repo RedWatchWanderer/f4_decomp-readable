@@ -1159,7 +1159,7 @@ void init_BSMultiStreamInstanceTriShape_ms_RTTI()
 
 // @f4 0x142bfe560
 namespace ns_atexit_BSMultiStreamInstanceTriShape_AddGroupLock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSMultiStreamInstanceTriShape::AddGroupLock'
 
 void atexit_BSMultiStreamInstanceTriShape_AddGroupLock()
 {

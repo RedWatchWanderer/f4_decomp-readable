@@ -388,7 +388,7 @@ NiPSysBoundUpdateModifier* NiPSysBoundUpdateModifier_ctor(NiPSysBoundUpdateModif
 }   // namespace ns_NiPSysBoundUpdateModifier_ctor
 
 // @f4 0x141c6c5c0  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:378
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysBoundUpdateModifier::Create
 void NiPSysBoundUpdateModifier_CreateObject();
 
 void CreateNS_NiPSysBoundUpdateModifier_Create(void)

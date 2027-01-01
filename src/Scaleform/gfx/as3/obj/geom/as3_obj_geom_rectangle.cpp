@@ -13681,7 +13681,7 @@ void Vector3D::scaleBy(const Value&, double s)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_scaleBy
 
 // @f4 0x1423d3c30  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:418
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_geom::Rectangle::setEmpty
 
 void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_setEmpty()
 {

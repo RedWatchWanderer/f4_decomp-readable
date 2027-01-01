@@ -3162,7 +3162,7 @@ void DestroyGameSetting_iIngredientWortcraftUses()
 }   // namespace ns_atexit_IngredientItem_iIngredientWortcraftUses
 
 // @f4 0x142b53240
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::KnownFailures'
 
 extern char KnownFailures_at_8;
 void BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy(void *object);

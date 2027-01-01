@@ -496,7 +496,7 @@ NiPSysColliderManager* NiPSysColliderManager_ctor(NiPSysColliderManager* apThis)
 }   // namespace ns_NiPSysColliderManager_ctor
 
 // @f4 0x141c6d730  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:131
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysColliderManager::Create
 void NiPSysColliderManager_CreateObject();
 
 void CreateNS_NiPSysColliderManager_Create(void)

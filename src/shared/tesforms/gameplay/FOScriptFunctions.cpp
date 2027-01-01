@@ -495,7 +495,7 @@ void ReleaseAllTableRefs()
 }
 
 // @f4 0x142b6c180
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOScriptFunctions()
 {
@@ -503,7 +503,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOScriptFun
 
 // @f4 0x142b6c190
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOScriptFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOScriptFunctions()
 {
@@ -511,7 +511,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOScriptFunc
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOScriptFunctions
 
 // @f4 0x142b6c1a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOScriptFunctions()
 {
@@ -519,7 +519,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOScriptFunctions()
 
 // @f4 0x142b6c1b0
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_FOScriptFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_FOScriptFunctions;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

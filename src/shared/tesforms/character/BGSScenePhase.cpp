@@ -2418,7 +2418,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6e080
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScenePhase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScenePhase()
 {
@@ -2427,7 +2427,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScenePha
 
 // @f4 0x142b6e090
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhase()
 {
@@ -2436,7 +2436,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhas
 
 // @f4 0x142b6e0a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase()
 {
@@ -2445,7 +2445,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase()
 
 // @f4 0x142b6e0b0
 namespace ns_atexit_ScenePhaseResultsCallBack_sCallbackTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ScenePhaseResultsCallBack::sCallbackTypeC'
 
 extern char ScenePhaseResultsCallBack_sCallbackTypeC;
 void BSFixedString_dtor(void *object);
@@ -2455,7 +2455,7 @@ void atexit_ScenePhaseResultsCallBack_sCallbackTypeC() { BSFixedString_dtor(&Sce
 
 // @f4 0x142b6e0c0
 namespace ns_atexit_ScenePhaseInternal_AllQuestStageDataMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScenePhaseInternal::AllQuestStageDataMap'
 
 extern char AllQuestStageDataMap_at_8_BGSScenePhase;
 void BSTScatterTableBase_dtor_BGSScenePhase(void *object);

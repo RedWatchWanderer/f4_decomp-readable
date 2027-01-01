@@ -15536,7 +15536,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pow
 
 // @f4 0x142bc6420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor()
 {
@@ -15545,7 +15545,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor(
 
 // @f4 0x142bc6430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PowerArmor {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PowerArmor()
 {
@@ -15554,7 +15554,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Power
 
 // @f4 0x142bc6440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor()
 {
@@ -15563,7 +15563,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor()
 
 // @f4 0x142bc6450
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PowerArmor {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PowerArmor()
 {
@@ -15572,7 +15572,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PowerArmor()
 
 // @f4 0x142bc6460
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PowerArmor {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PowerArmor()
 {
@@ -15581,7 +15581,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PowerArmor()
 
 // @f4 0x142bc6470
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor()
 {
@@ -15720,7 +15720,7 @@ void DestroyINISetting_bPreloadPAExit_GamePlay()
 
 // @f4 0x142bc6570
 namespace ns_atexit_PowerArmor_SwitchToPowerArmor_camTarget {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::SwitchToPowerArmor::camTarget'
 
 extern char camTarget_PowerArmor;
 void BSFixedString_dtor(void *object);
@@ -15730,7 +15730,7 @@ void atexit_PowerArmor_SwitchToPowerArmor_camTarget() { BSFixedString_dtor(&camT
 
 // @f4 0x142bc6580
 namespace ns_atexit_PowerArmor_SwitchToPowerArmor_camTarget_2 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PowerArmor::SwitchToPowerArmor::camTarget'
 
 extern char camTarget_PowerArmor_2;
 void BSFixedString_dtor(void *object);

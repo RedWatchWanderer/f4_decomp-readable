@@ -1416,7 +1416,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Rad
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager
 
 // @f4 0x142bd7a60
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RadioManager()
 {
@@ -1424,7 +1424,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RadioManage
 
 // @f4 0x142bd7a70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RadioManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RadioManager()
 {
@@ -1433,7 +1433,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Radio
 
 // @f4 0x142bd7a80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RadioManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RadioManager()
 {
@@ -1442,7 +1442,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RadioManager
 
 // @f4 0x142bd7a90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RadioManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RadioManager()
 {
@@ -1451,7 +1451,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RadioManager()
 
 // @f4 0x142bd7aa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RadioManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RadioManager()
 {
@@ -1460,7 +1460,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RadioManager()
 
 // @f4 0x142bd7ab0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RadioManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RadioManager()
 {
@@ -1469,7 +1469,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RadioManager()
 
 // @f4 0x142bd7ac0
 namespace ns_atexit_DiscoveredFreqs {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DiscoveredFreqs'
 
 extern char DiscoveredFreqs_at_8;
 void BSTScatterTableBase_dtor_float_BSTSetKeyValuePolicy(void *object);
@@ -1479,7 +1479,7 @@ void atexit_DiscoveredFreqs() { BSTScatterTableBase_dtor_float_BSTSetKeyValuePol
 
 // @f4 0x142bd7ad0
 namespace ns_atexit_PipboyFrequencyDetectionEventSource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PipboyFrequencyDetectionEventSource'
 
 extern char PipboyFrequencyDetectionEventSource;
 void BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_dtor(void *object);
@@ -1488,7 +1488,7 @@ void atexit_PipboyFrequencyDetectionEventSource() { BSTEventSource_RadioManager_
 }   // namespace ns_atexit_PipboyFrequencyDetectionEventSource
 
 // @f4 0x142bd7ae0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PipboyRadioTuningEventSource'
 
 extern char PipboyRadioTuningEventSource;
 void BSTEventSource_RadioManager_PipboyRadioTuningEvent_dtor(void *object);
@@ -1497,7 +1497,7 @@ void atexit_PipboyRadioTuningEventSource() { BSTEventSource_RadioManager_PipboyR
 
 // @f4 0x142bd7af0
 namespace ns_atexit_PipboyTransmitterDetectionEventSource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PipboyTransmitterDetectionEventSource'
 
 extern char PipboyTransmitterDetectionEventSource;
 void BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_dtor(void *object);
@@ -1507,7 +1507,7 @@ void atexit_PipboyTransmitterDetectionEventSource() { BSTEventSource_RadioManage
 
 // @f4 0x142bd7b00
 namespace ns_atexit_PlayerFreqsMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PlayerFreqsMap'
 
 extern char PlayerFreqsMap_at_8;
 void BSTScatterTableBase_dtor_float_int(void *object);
@@ -1517,7 +1517,7 @@ void atexit_PlayerFreqsMap() { BSTScatterTableBase_dtor_float_int(&PlayerFreqsMa
 
 // @f4 0x142bd7b10
 namespace ns_atexit_RangeInfoCache {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RangeInfoCache'
 
 extern char RangeInfoCache;
 void StaticObjectCache_RangeInfo_256_dtor(void *object);
@@ -1553,7 +1553,7 @@ void atexit_ReceiverDataCache()  // `dynamic atexit destructor for 'ReceiverData
 
 // @f4 0x142bd7b70
 namespace ns_atexit_ReceiverMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ReceiverMap'
 
 extern char ReceiverMap_at_8;
 void BSTScatterTableBase_dtor_ReceiverData(void *object);
@@ -1583,7 +1583,7 @@ void atexit_RepeaterDataCache()
 
 // @f4 0x142bd7bc0
 namespace ns_atexit_RepeaterMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RepeaterMap'
 
 extern char RepeaterMap_at_8;
 void BSTScatterTableBase_dtor_RepeaterData(void *object);
@@ -1593,7 +1593,7 @@ void atexit_RepeaterMap() { BSTScatterTableBase_dtor_RepeaterData(&RepeaterMap_a
 
 // @f4 0x142bd7bd0
 namespace ns_atexit_SceneChannelCache {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SceneChannelCache'
 
 extern char SceneChannelCache;
 void StaticObjectCache_SceneChannel_32_dtor(void *object);
@@ -1603,7 +1603,7 @@ void atexit_SceneChannelCache() { StaticObjectCache_SceneChannel_32_dtor(&SceneC
 
 // @f4 0x142bd7be0
 namespace ns_atexit_TheInitialLoadListener {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TheInitialLoadListener'
 
 extern char BSTEventSink_MainStatus_StageEvent_vftable;
 extern void* TheInitialLoadListener;
@@ -1615,7 +1615,7 @@ void atexit_TheInitialLoadListener()
 }   // namespace ns_atexit_TheInitialLoadListener
 
 // @f4 0x142bd7bf0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TheLoadGameListener'
 
 extern char BSTEventSink_TESLoadGameEvent_vftable;
 extern void* TheLoadGameListener;
@@ -1627,7 +1627,7 @@ void atexit_TheLoadGameListener()
 
 // @f4 0x142bd7c00
 namespace ns_atexit_ThePlayerCellListener {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ThePlayerCellListener'
 
 extern char BSTEventSink_BGSActorCellEvent_vftable;
 extern void* ThePlayerCellListener;
@@ -1640,7 +1640,7 @@ void atexit_ThePlayerCellListener()
 
 // @f4 0x142bd7c10
 namespace ns_atexit_TheWorkshopListener {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TheWorkshopListener'
 
 extern char BSTEventSink_Workshop_ItemDestroyedEvent_vftable;
 extern void* TheWorkshopListener;
@@ -1673,7 +1673,7 @@ void atexit_TransmitterDataCache()
 
 // @f4 0x142bd7c60
 namespace ns_atexit_TransmitterMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TransmitterMap'
 
 extern char TransmitterMap_at_8;
 void BSTScatterTableBase_dtor_TransmitterData(void *object);

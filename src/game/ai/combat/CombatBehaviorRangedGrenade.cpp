@@ -7792,7 +7792,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc52a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedGrenade {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedGrenade()
 {
@@ -7801,7 +7801,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142bc52b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedGrenade {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedGrenade()
 {
@@ -7810,7 +7810,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bc52c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGrenade {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGrenade()
 {
@@ -7819,7 +7819,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRanged
 
 // @f4 0x142bc52d0
 namespace ns_atexit_GrenadeTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'GrenadeTree'
 
 extern char GrenadeTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -7829,7 +7829,7 @@ void atexit_GrenadeTree() { CombatBehaviorTree_dtor(&GrenadeTree); }
 
 // @f4 0x142bc52e0
 namespace ns_atexit_LastGrenadeThrowTimeStampKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LastGrenadeThrowTimeStampKey'
 
 extern char LastGrenadeThrowTimeStampKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -7882,7 +7882,7 @@ void atexit_BSTSingletonImplicit_instance_CombatBlackboardManager()
 
 // @f4 0x142bc5370
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGrenade {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorE...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGrenade;
 void BSFixedString_dtor(void *object);
@@ -7892,7 +7892,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGrenade(
 
 // @f4 0x142bc5380
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_Actor {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(Actor *),CombatBehavio...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_Actor;
 void BSFixedString_dtor(void *object);
@@ -7902,7 +7902,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_Acto
 
 // @f4 0x142bc5390
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeFlushTarget {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGrenadeFlushTarget>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeFlushTarget;
 void BSFixedString_dtor(void *object);
@@ -7912,7 +7912,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeFlushTarg
 
 // @f4 0x142bc53a0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeThrow {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGrenadeThrow>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeThrow;
 void BSFixedString_dtor(void *object);
@@ -7922,7 +7922,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeThrow() {
 
 // @f4 0x142bc53b0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeThrowAtGroup {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorGrenadeThrowAtGroup>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeThrowAtGroup;
 void BSFixedString_dtor(void *object);

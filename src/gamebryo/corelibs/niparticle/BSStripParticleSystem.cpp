@@ -112,7 +112,7 @@ BSStripParticleSystem* BSStripParticleSystem_ctor(BSStripParticleSystem* apThis)
 }   // namespace ns_BSStripParticleSystem_ctor
 
 // @f4 0x141c62bd0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:74
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSStripParticleSystem::Create
 void BSStripParticleSystem_CreateObject();
 
 void CreateNS_BSStripParticleSystem_Create(void)

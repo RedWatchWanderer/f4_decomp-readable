@@ -1189,7 +1189,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementStateTweener()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementStateTweener
 
 // @f4 0x142c03c20
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementStateTweener'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementStateTweener;
@@ -1200,7 +1200,7 @@ void atexit_autoRegisterMovementStateTweener()
 }
 
 // @f4 0x142c03c30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementStateTweener::QClassAgentType::typeString'
 
 extern char typeString_MovementStateTweener;
 void BSFixedString_dtor(void *object);

@@ -34,7 +34,7 @@ void RegisterType_BSTransformExtra()
 }
 
 // @f4 0x142b59bf0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTransformExtra::TagS'
 
 extern char BSTransformExtra_TagS;
 void BSFixedString_dtor(void *object);

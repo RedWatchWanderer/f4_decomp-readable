@@ -6754,7 +6754,7 @@ BGSSoundDescriptorForm* TESObjectACTI::GetLoopingSound() { return pSoundLoop; }
 
 // @f4 0x14042b360  gamebryo/corelibs/nimain/NiTimeController.inl:54
 namespace ns_NiTimeController_GetManagerControlledBit {
-// An object with packed flags at +0x10.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiTimeController {
     char unknown000[0x10];
     uint16_t m_uFlags;
@@ -6796,7 +6796,7 @@ unsigned char TESForm::GetMustBeVisibleDistant() const
 
 // @f4 0x14042b390  shared/tesforms/world/TESObjectREFR.h:556
 namespace ns_TESObjectREFR_GetMustUpdate {
-// TESObjectREFR_GetMustUpdate: calls virtual function 37 of the object held at +0xE0.
+// TESObjectREFR_GetMustUpdate: calls GetMustUpdate of the object held at +0xE0.
 // src: reasoned (name unknown)
 class TESBoundObject {
 public:
@@ -9595,7 +9595,7 @@ struct LockGuard {
     }
 };
 
-// The owner.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ExtraDataList {
     uint8_t m_pad000[8];
     uint8_t m_field8[0x18];

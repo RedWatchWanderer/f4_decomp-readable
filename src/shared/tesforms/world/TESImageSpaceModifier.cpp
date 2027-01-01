@@ -1213,7 +1213,7 @@ void init_sImageSpaceModFactory()
 
 // @f4 0x142b688a0
 namespace ns_atexit_TESImageSpaceModifier_sDefault {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESImageSpaceModifier::sDefault'
 
 extern char TESImageSpaceModifier_sDefault;
 void TESImageSpaceModifier_dtor(void *object);
@@ -1223,7 +1223,7 @@ void atexit_TESImageSpaceModifier_sDefault() { TESImageSpaceModifier_dtor(&TESIm
 
 // @f4 0x142b688b0
 namespace ns_atexit_ConcussionEffect {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ConcussionEffect'
 
 extern char ConcussionEffect;
 void BGSDefaultObject_dtor(void *object);
@@ -1232,7 +1232,7 @@ void atexit_ConcussionEffect() { BGSDefaultObject_dtor(&ConcussionEffect); }
 }   // namespace ns_atexit_ConcussionEffect
 
 // @f4 0x142b688c0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InspectImageSpacePowerArmor_DO'
 
 extern char InspectImageSpacePowerArmor_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1241,7 +1241,7 @@ void atexit_InspectImageSpacePowerArmor_DO() { BGSDefaultObject_dtor(&InspectIma
 
 // @f4 0x142b688d0
 namespace ns_atexit_InspectImageSpace_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InspectImageSpace_DO'
 
 extern char InspectImageSpace_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1251,7 +1251,7 @@ void atexit_InspectImageSpace_DO() { BGSDefaultObject_dtor(&InspectImageSpace_DO
 
 // @f4 0x142b688e0
 namespace ns_atexit_PowerArmorHudRainEffect {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PowerArmorHudRainEffect'
 
 extern char PowerArmorHudRainEffect;
 void BGSDefaultObject_dtor(void *object);

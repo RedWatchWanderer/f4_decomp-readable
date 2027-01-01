@@ -7211,7 +7211,7 @@ void SettingDestructor_sPlayedFutureRetroHolotape()
 
 // @f4 0x142b5dc20
 namespace ns_atexit_TESTrackedEvents_strAnimalsFriended {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strAnimalsFriended'
 
 extern char TESTrackedEvents_strAnimalsFriended;
 void BSFixedString_dtor(void *object);
@@ -7221,7 +7221,7 @@ void atexit_TESTrackedEvents_strAnimalsFriended() { BSFixedString_dtor(&TESTrack
 
 // @f4 0x142b5dc30
 namespace ns_atexit_TESTrackedEvents_strAnimalsKilled {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strAnimalsKilled'
 
 extern char TESTrackedEvents_strAnimalsKilled;
 void BSFixedString_dtor(void *object);
@@ -7231,7 +7231,7 @@ void atexit_TESTrackedEvents_strAnimalsKilled() { BSFixedString_dtor(&TESTracked
 
 // @f4 0x142b5dc40
 namespace ns_atexit_TESTrackedEvents_strArmorImproved {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strArmorImproved'
 
 extern char TESTrackedEvents_strArmorImproved;
 void BSFixedString_dtor(void *object);
@@ -7241,7 +7241,7 @@ void atexit_TESTrackedEvents_strArmorImproved() { BSFixedString_dtor(&TESTracked
 
 // @f4 0x142b5dc50
 namespace ns_atexit_TESTrackedEvents_strAssaults {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strAssaults'
 
 extern char TESTrackedEvents_strAssaults;
 void BSFixedString_dtor(void *object);
@@ -7251,7 +7251,7 @@ void atexit_TESTrackedEvents_strAssaults() { BSFixedString_dtor(&TESTrackedEvent
 
 // @f4 0x142b5dc60
 namespace ns_atexit_TESTrackedEvents_strBackstabs {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strBackstabs'
 
 extern char TESTrackedEvents_strBackstabs;
 void BSFixedString_dtor(void *object);
@@ -7260,7 +7260,7 @@ void atexit_TESTrackedEvents_strBackstabs() { BSFixedString_dtor(&TESTrackedEven
 }   // namespace ns_atexit_TESTrackedEvents_strBackstabs
 
 // @f4 0x142b5dc70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strBoSQuestsCompleted'
 
 extern char TESTrackedEvents_strBoSQuestsCompleted;
 void BSFixedString_dtor(void *object);
@@ -7269,7 +7269,7 @@ void atexit_TESTrackedEvents_strBoSQuestsCompleted() { BSFixedString_dtor(&TESTr
 
 // @f4 0x142b5dc80
 namespace ns_atexit_TESTrackedEvents_strBobbleheadsCollected {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strBobbleheadsCollected'
 
 extern char TESTrackedEvents_strBobbleheadsCollected;
 void BSFixedString_dtor(void *object);
@@ -7279,7 +7279,7 @@ void atexit_TESTrackedEvents_strBobbleheadsCollected() { BSFixedString_dtor(&TES
 
 // @f4 0x142b5dc90
 namespace ns_atexit_TESTrackedEvents_strBrightIdeas {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strBrightIdeas'
 
 extern char TESTrackedEvents_strBrightIdeas;
 void BSFixedString_dtor(void *object);
@@ -7289,7 +7289,7 @@ void atexit_TESTrackedEvents_strBrightIdeas() { BSFixedString_dtor(&TESTrackedEv
 
 // @f4 0x142b5dca0
 namespace ns_atexit_TESTrackedEvents_strBuildings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strBuildings'
 
 extern char TESTrackedEvents_strBuildings;
 void BSFixedString_dtor(void *object);
@@ -7299,7 +7299,7 @@ void atexit_TESTrackedEvents_strBuildings() { BSFixedString_dtor(&TESTrackedEven
 
 // @f4 0x142b5dcb0
 namespace ns_atexit_TESTrackedEvents_strCapsFound {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strCapsFound'
 
 extern char TESTrackedEvents_strCapsFound;
 void BSFixedString_dtor(void *object);
@@ -7309,7 +7309,7 @@ void atexit_TESTrackedEvents_strCapsFound() { BSFixedString_dtor(&TESTrackedEven
 
 // @f4 0x142b5dcc0
 namespace ns_atexit_TESTrackedEvents_strChemsCrafted {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strChemsCrafted'
 
 extern char TESTrackedEvents_strChemsCrafted;
 void BSFixedString_dtor(void *object);
@@ -7319,7 +7319,7 @@ void atexit_TESTrackedEvents_strChemsCrafted() { BSFixedString_dtor(&TESTrackedE
 
 // @f4 0x142b5dcd0
 namespace ns_atexit_TESTrackedEvents_strChemsTaken {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strChemsTaken'
 
 extern char TESTrackedEvents_strChemsTaken;
 void BSFixedString_dtor(void *object);
@@ -7329,7 +7329,7 @@ void atexit_TESTrackedEvents_strChemsTaken() { BSFixedString_dtor(&TESTrackedEve
 
 // @f4 0x142b5dce0
 namespace ns_atexit_TESTrackedEvents_strChestsLooted {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strChestsLooted'
 
 extern char TESTrackedEvents_strChestsLooted;
 void BSFixedString_dtor(void *object);
@@ -7339,7 +7339,7 @@ void atexit_TESTrackedEvents_strChestsLooted() { BSFixedString_dtor(&TESTrackedE
 
 // @f4 0x142b5dcf0
 namespace ns_atexit_TESTrackedEvents_strCombat {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strCombat'
 
 extern char strCombat;
 void BSFixedStringCS_dtor(void *object);
@@ -7349,7 +7349,7 @@ void atexit_TESTrackedEvents_strCombat() { BSFixedStringCS_dtor(&strCombat); }
 
 // @f4 0x142b5dd00
 namespace ns_atexit_TESTrackedEvents_strComputersHacked {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strComputersHacked'
 
 extern char TESTrackedEvents_strComputersHacked;
 void BSFixedString_dtor(void *object);
@@ -7359,7 +7359,7 @@ void atexit_TESTrackedEvents_strComputersHacked() { BSFixedString_dtor(&TESTrack
 
 // @f4 0x142b5dd10
 namespace ns_atexit_TESTrackedEvents_strCoresEjected {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strCoresEjected'
 
 extern char TESTrackedEvents_strCoresEjected;
 void BSFixedString_dtor(void *object);
@@ -7369,7 +7369,7 @@ void atexit_TESTrackedEvents_strCoresEjected() { BSFixedString_dtor(&TESTrackedE
 
 // @f4 0x142b5dd20
 namespace ns_atexit_TESTrackedEvents_strCorpsesEaten {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strCorpsesEaten'
 
 extern char TESTrackedEvents_strCorpsesEaten;
 void BSFixedString_dtor(void *object);
@@ -7379,7 +7379,7 @@ void atexit_TESTrackedEvents_strCorpsesEaten() { BSFixedString_dtor(&TESTrackedE
 
 // @f4 0x142b5dd30
 namespace ns_atexit_TESTrackedEvents_strCraftingCS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strCraftingCS'
 
 extern char strCraftingCS;
 void BSFixedStringCS_dtor(void *object);
@@ -7389,7 +7389,7 @@ void atexit_TESTrackedEvents_strCraftingCS() { BSFixedStringCS_dtor(&strCrafting
 
 // @f4 0x142b5dd40
 namespace ns_atexit_TESTrackedEvents_strCreaturesKilled {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strCreaturesKilled'
 
 extern char TESTrackedEvents_strCreaturesKilled;
 void BSFixedString_dtor(void *object);
@@ -7399,7 +7399,7 @@ void atexit_TESTrackedEvents_strCreaturesKilled() { BSFixedString_dtor(&TESTrack
 
 // @f4 0x142b5dd50
 namespace ns_atexit_TESTrackedEvents_strCreaturesKilledDLC03 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strCreaturesKilledDLC03'
 
 extern char TESTrackedEvents_strCreaturesKilledDLC03;
 void BSFixedString_dtor(void *object);
@@ -7409,7 +7409,7 @@ void atexit_TESTrackedEvents_strCreaturesKilledDLC03() { BSFixedString_dtor(&TES
 
 // @f4 0x142b5dd60
 namespace ns_atexit_TESTrackedEvents_strCreaturesKilledNukaWorld {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strCreaturesKilledNukaWorld'
 
 extern char TESTrackedEvents_strCreaturesKilledNukaWorld;
 void BSFixedString_dtor(void *object);
@@ -7418,7 +7418,7 @@ void atexit_TESTrackedEvents_strCreaturesKilledNukaWorld() { BSFixedString_dtor(
 }   // namespace ns_atexit_TESTrackedEvents_strCreaturesKilledNukaWorld
 
 // @f4 0x142b5dd70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strCrime'
 
 extern char strCrime;
 void BSFixedStringCS_dtor(void *object);
@@ -7427,7 +7427,7 @@ void atexit_TESTrackedEvents_strCrime() { BSFixedStringCS_dtor(&strCrime); }
 
 // @f4 0x142b5dd80
 namespace ns_atexit_TESTrackedEvents_strCriticalStrikes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strCriticalStrikes'
 
 extern char TESTrackedEvents_strCriticalStrikes;
 void BSFixedString_dtor(void *object);
@@ -7437,7 +7437,7 @@ void atexit_TESTrackedEvents_strCriticalStrikes() { BSFixedString_dtor(&TESTrack
 
 // @f4 0x142b5dd90
 namespace ns_atexit_TESTrackedEvents_strDLC01QuestsCompleted {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strDLC01QuestsCompleted'
 
 extern char TESTrackedEvents_strDLC01QuestsCompleted;
 void BSFixedString_dtor(void *object);
@@ -7447,7 +7447,7 @@ void atexit_TESTrackedEvents_strDLC01QuestsCompleted() { BSFixedString_dtor(&TES
 
 // @f4 0x142b5dda0
 namespace ns_atexit_TESTrackedEvents_strDaysPassed {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strDaysPassed'
 
 extern char TESTrackedEvents_strDaysPassed;
 void BSFixedString_dtor(void *object);
@@ -7457,7 +7457,7 @@ void atexit_TESTrackedEvents_strDaysPassed() { BSFixedString_dtor(&TESTrackedEve
 
 // @f4 0x142b5ddb0
 namespace ns_atexit_TESTrackedEvents_strDaysSurvived {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strDaysSurvived'
 
 extern char TESTrackedEvents_strDaysSurvived;
 void BSFixedString_dtor(void *object);
@@ -7467,7 +7467,7 @@ void atexit_TESTrackedEvents_strDaysSurvived() { BSFixedString_dtor(&TESTrackedE
 
 // @f4 0x142b5ddc0
 namespace ns_atexit_TESTrackedEvents_strDungeonsCleared {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strDungeonsCleared'
 
 extern char TESTrackedEvents_strDungeonsCleared;
 void BSFixedString_dtor(void *object);
@@ -7477,7 +7477,7 @@ void atexit_TESTrackedEvents_strDungeonsCleared() { BSFixedString_dtor(&TESTrack
 
 // @f4 0x142b5ddd0
 namespace ns_atexit_TESTrackedEvents_strFatmanDeaths {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strFatmanDeaths'
 
 extern char TESTrackedEvents_strFatmanDeaths;
 void BSFixedString_dtor(void *object);
@@ -7487,7 +7487,7 @@ void atexit_TESTrackedEvents_strFatmanDeaths() { BSFixedString_dtor(&TESTrackedE
 
 // @f4 0x142b5dde0
 namespace ns_atexit_TESTrackedEvents_strFitsOfRage {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strFitsOfRage'
 
 extern char TESTrackedEvents_strFitsOfRage;
 void BSFixedString_dtor(void *object);
@@ -7497,7 +7497,7 @@ void atexit_TESTrackedEvents_strFitsOfRage() { BSFixedString_dtor(&TESTrackedEve
 
 // @f4 0x142b5ddf0
 namespace ns_atexit_TESTrackedEvents_strFood {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strFood'
 
 extern char TESTrackedEvents_strFood;
 void BSFixedString_dtor(void *object);
@@ -7507,7 +7507,7 @@ void atexit_TESTrackedEvents_strFood() { BSFixedString_dtor(&TESTrackedEvents_st
 
 // @f4 0x142b5de00
 namespace ns_atexit_TESTrackedEvents_strFoodCooked {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strFoodCooked'
 
 extern char TESTrackedEvents_strFoodCooked;
 void BSFixedString_dtor(void *object);
@@ -7517,7 +7517,7 @@ void atexit_TESTrackedEvents_strFoodCooked() { BSFixedString_dtor(&TESTrackedEve
 
 // @f4 0x142b5de10
 namespace ns_atexit_TESTrackedEvents_strFoodEaten {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strFoodEaten'
 
 extern char TESTrackedEvents_strFoodEaten;
 void BSFixedString_dtor(void *object);
@@ -7527,7 +7527,7 @@ void atexit_TESTrackedEvents_strFoodEaten() { BSFixedString_dtor(&TESTrackedEven
 
 // @f4 0x142b5de20
 namespace ns_atexit_TESTrackedEvents_strFourLeafClovers {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strFourLeafClovers'
 
 extern char TESTrackedEvents_strFourLeafClovers;
 void BSFixedString_dtor(void *object);
@@ -7537,7 +7537,7 @@ void atexit_TESTrackedEvents_strFourLeafClovers() { BSFixedString_dtor(&TESTrack
 
 // @f4 0x142b5de30
 namespace ns_atexit_TESTrackedEvents_strFusionCoresConsumed {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strFusionCoresConsumed'
 
 extern char TESTrackedEvents_strFusionCoresConsumed;
 void BSFixedString_dtor(void *object);
@@ -7547,7 +7547,7 @@ void atexit_TESTrackedEvents_strFusionCoresConsumed() { BSFixedString_dtor(&TEST
 
 // @f4 0x142b5de40
 namespace ns_atexit_TESTrackedEvents_strGameDifficulty {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strGameDifficulty'
 
 extern char TESTrackedEvents_strGameDifficulty;
 void BSFixedString_dtor(void *object);
@@ -7557,7 +7557,7 @@ void atexit_TESTrackedEvents_strGameDifficulty() { BSFixedString_dtor(&TESTracke
 
 // @f4 0x142b5de50
 namespace ns_atexit_TESTrackedEvents_strGeneral {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strGeneral'
 
 extern char strGeneral;
 void BSFixedStringCS_dtor(void *object);
@@ -7567,7 +7567,7 @@ void atexit_TESTrackedEvents_strGeneral() { BSFixedStringCS_dtor(&strGeneral); }
 
 // @f4 0x142b5de60
 namespace ns_atexit_TESTrackedEvents_strGrandSlams {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strGrandSlams'
 
 extern char TESTrackedEvents_strGrandSlams;
 void BSFixedString_dtor(void *object);
@@ -7576,7 +7576,7 @@ void atexit_TESTrackedEvents_strGrandSlams() { BSFixedString_dtor(&TESTrackedEve
 }   // namespace ns_atexit_TESTrackedEvents_strGrandSlams
 
 // @f4 0x142b5de70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strGrimReaperSprints'
 
 extern char TESTrackedEvents_strGrimReaperSprints;
 void BSFixedString_dtor(void *object);
@@ -7585,7 +7585,7 @@ void atexit_TESTrackedEvents_strGrimReaperSprints() { BSFixedString_dtor(&TESTra
 
 // @f4 0x142b5de80
 namespace ns_atexit_TESTrackedEvents_strHappiness {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strHappiness'
 
 extern char TESTrackedEvents_strHappiness;
 void BSFixedString_dtor(void *object);
@@ -7595,7 +7595,7 @@ void atexit_TESTrackedEvents_strHappiness() { BSFixedString_dtor(&TESTrackedEven
 
 // @f4 0x142b5de90
 namespace ns_atexit_TESTrackedEvents_strHoursSlept {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTrackedEvents::strHoursSlept'
 
 extern char TESTrackedEvents_strHoursSlept;
 void BSFixedString_dtor(void *object);

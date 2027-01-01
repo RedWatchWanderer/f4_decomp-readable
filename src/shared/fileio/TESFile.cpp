@@ -3311,7 +3311,7 @@ void TESFile::TESFile_SetSmallFile(bool master)
 
 // @f4 0x140131f80  shared/fileio/TESFile.cpp:1711
 namespace ns_TESFile_GetSmallFile {
-// An object with packed flags at +0x334.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct TESFile {
     char unknown000[0x334];
     uint32_t m_Flags;
@@ -8383,7 +8383,7 @@ void init_TESFile_TransientFormTypeMap(void) {
 }   // namespace ns_init_TESFile_TransientFormTypeMap
 
 // @f4 0x142b56fb0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile()
 {
@@ -8391,7 +8391,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile()
 
 // @f4 0x142b56fc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile()
 {
@@ -8400,7 +8400,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFi
 
 // @f4 0x142b56fd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile()
 {
@@ -8409,7 +8409,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFile()
 
 // @f4 0x142b56fe0
 namespace ns_atexit_TESFile_TransientFormTypeMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESFile::TransientFormTypeMap'
 
 extern char TESFile_TransientFormTypeMap_at_8;
 void BSTScatterTableBase_dtor_uint_ENUM_FORM_ID(void *object);

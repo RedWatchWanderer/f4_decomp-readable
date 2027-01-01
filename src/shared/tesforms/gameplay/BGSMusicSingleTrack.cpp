@@ -1493,7 +1493,7 @@ void DestroyINISetting_fMusicUnDuckingSeconds_Audio()
 }   // namespace ns_atexit_fMusicUnDuckingSeconds
 
 // @f4 0x142b6bd80
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerBGSMusicSingleTrackTrack'
 
 extern char IBSTCreator_BSIMusicTrack_vftable;
 extern void* registerBGSMusicSingleTrackTrack;

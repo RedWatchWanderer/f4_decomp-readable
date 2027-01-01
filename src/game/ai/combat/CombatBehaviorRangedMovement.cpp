@@ -9273,7 +9273,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142becfd0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedMovement()
 {
@@ -9281,7 +9281,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142becfe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedMovement {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedMovement()
 {
@@ -9290,7 +9290,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142becff0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedMovement {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedMovement()
 {
@@ -9299,7 +9299,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRanged
 
 // @f4 0x142bed000
 namespace ns_atexit_CrouchRestrictionTimer {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CrouchRestrictionTimer'
 
 extern char CrouchRestrictionTimer;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -9309,7 +9309,7 @@ void atexit_CrouchRestrictionTimer() { CombatBlackboardMemberBase_dtor(&CrouchRe
 
 // @f4 0x142bed010
 namespace ns_atexit_MaintainOptimalRangeRestrictionTimer {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MaintainOptimalRangeRestrictionTimer'
 
 extern char MaintainOptimalRangeRestrictionTimer;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -9319,7 +9319,7 @@ void atexit_MaintainOptimalRangeRestrictionTimer() { CombatBlackboardMemberBase_
 
 // @f4 0x142bed020
 namespace ns_atexit_RangedMovementTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RangedMovementTree'
 
 extern char RangedMovementTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -9329,7 +9329,7 @@ void atexit_RangedMovementTree() { CombatBehaviorTree_dtor(&RangedMovementTree);
 
 // @f4 0x142bed030
 namespace ns_atexit_StrafeRestrictionTimer {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'StrafeRestrictionTimer'
 
 extern char StrafeRestrictionTimer;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -9366,7 +9366,7 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextRangedMovement()
 
 // @f4 0x142bed0a0
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextRangedMovement {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextRangedMoveme...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextRangedMovement;
 void BSFixedString_dtor(void *object);
@@ -9376,7 +9376,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextRangedMo
 
 // @f4 0x142bed0b0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCrouch {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBehaviorCrouch,CombatBehaviorCheckRangedTarget> >::Get...'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCrouch;
 void BSFixedString_dtor(void *object);
@@ -9386,7 +9386,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCrouch() { BSFix
 
 // @f4 0x142bed0c0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorCheckRangedTarget {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBehaviorMovementIdle,CombatBehaviorCheckRangedTarget>...'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorCheckRangedTarget;
 void BSFixedString_dtor(void *object);
@@ -9396,7 +9396,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_Combat
 
 // @f4 0x142bed0d0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireOptimalRange {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireOptimalRange>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireOptimalRange;
 void BSFixedString_dtor(void *object);
@@ -9406,7 +9406,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireOptimalRa
 
 // @f4 0x142bed0e0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAdjustRange {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorAdjustRange>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAdjustRange;
 void BSFixedString_dtor(void *object);
@@ -9416,7 +9416,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAdjustRange() { 
 
 // @f4 0x142bed0f0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeResourcePriority {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeResourcePriority>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeResourcePriority;
 void BSFixedString_dtor(void *object);
@@ -9426,7 +9426,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeResourcePr
 
 // @f4 0x142bed100
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMaintainOptimalRange {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorMaintainOptimalRange>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMaintainOptimalRange;
 void BSFixedString_dtor(void *object);
@@ -9436,7 +9436,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMaintainOptimalR
 
 // @f4 0x142bed110
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorStrafe {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorStrafe>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_GetClassType_type;
 void BSFixedString_dtor(void *object);

@@ -3572,7 +3572,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcbb80
 namespace ns_atexit_UserEvents_QRightStick_RightStickStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QRightStick::RightStickStr'
 
 extern char UserEvents_QRightStick_RightStickStr;
 void BSFixedString_dtor(void *object);
@@ -3582,7 +3582,7 @@ void atexit_UserEvents_QRightStick_RightStickStr() { BSFixedString_dtor(&UserEve
 
 // @f4 0x142bcbe50
 namespace ns_atexit_nsContainerMenuBase_strContainer3D {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsContainerMenuBase::strContainer3D'
 
 extern char strContainer3D;
 void BSFixedString_dtor(void *object);

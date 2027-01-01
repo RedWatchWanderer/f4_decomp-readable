@@ -1788,7 +1788,7 @@ void init_sCollisionLayerFactory()
 
 // @f4 0x142b6b830
 namespace ns_atexit_CollisionLayerMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CollisionLayerMap'
 
 extern char CollisionLayerMap_at_8;
 void BSTScatterTableBase_dtor_BGSCollisionLayer(void *object);

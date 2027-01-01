@@ -1325,7 +1325,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPostUpdateArbiter()
 
 // @f4 0x142c03250
 namespace ns_atexit_IMovementDeltaStore_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementDeltaStore::TypeString'
 
 extern char IMovementDeltaStore_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1334,7 +1334,7 @@ void atexit_IMovementDeltaStore_TypeString() { BSFixedString_dtor(&IMovementDelt
 }   // namespace ns_atexit_IMovementDeltaStore_TypeString
 
 // @f4 0x142c03260
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryDeltas::TypeString'
 
 extern char IMovementQueryDeltas_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1343,7 +1343,7 @@ void atexit_IMovementQueryDeltas_TypeString() { BSFixedString_dtor(&IMovementQue
 
 // @f4 0x142c03270
 namespace ns_atexit_autoRegisterMovementPostUpdateArbiter {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementPostUpdateArbiter'
 
 extern char IBSTCreator_MovementArbiter_vftable;
 extern void* autoRegisterMovementPostUpdateArbiter;
@@ -1356,7 +1356,7 @@ void atexit_autoRegisterMovementPostUpdateArbiter()
 
 // @f4 0x142c03280
 namespace ns_atexit_MovementPostUpdateArbiter_QClassArbiterType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementPostUpdateArbiter::QClassArbiterType::typeString'
 
 extern char typeString_MovementPostUpdateArbiter;
 void BSFixedString_dtor(void *object);

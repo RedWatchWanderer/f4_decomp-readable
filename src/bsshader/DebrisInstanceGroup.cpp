@@ -4689,7 +4689,7 @@ void init_NVFlex_DebrisInstanceGroup_ms_RTTI()
 
 // @f4 0x142c09480
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DebrisInstanceGroup {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_DebrisInstanceGroup()
 {

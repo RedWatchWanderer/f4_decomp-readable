@@ -664,7 +664,7 @@ void atexit_BSDoorHavokController_ListCritSection()
 }   // namespace ns_atexit_BSDoorHavokController_ListCritSection
 
 // @f4 0x142bdffc0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DoorsToReenable'
 
 extern char DoorsToReenable;
 void BSSimpleList_TESObjectREFR_dtor(void *object);
