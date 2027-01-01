@@ -2317,13 +2317,13 @@ bool BGSAnimationSystemUtils::InitializeActorInstant(Actor& arActor, bool abUpda
             bretVal = actionData.DoIt();
         }
 
-        BSAnimationUpdateData animationUpdateData(0.0001f);
-        arActor.UpdateAnimationGraphManager(animationUpdateData);
+        BSAnimationUpdateData updateData(0.0001f);
+        arActor.UpdateAnimationGraphManager(updateData);
 
         NiAVObject* p3d = arActor.Get3D();
         if (abUpdate3d && bretVal && p3d && (!p3d->IsCulled() || arActor.IsForceUpdate())) {
-            NiUpdateData updateData(0x303);
-            p3d->UpdateSelected(updateData);
+            NiUpdateData niUpdateData(0x303);
+            p3d->UpdateSelected(niUpdateData);
         }
 
         IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor, FixedStrings_strWeaponDrawnSyncState, 0);
