@@ -7,6 +7,8 @@
 #include "shared/Subject.h"
 #include "shared/ThunkInfo.h"
 
+namespace Scaleform { namespace GFx { class ASString; } }
+
 // @f4 0x1423bd350  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_18_Vector3D {
 extern double Scaleform_GFx_NumberUtil_NaN();
@@ -7986,14 +7988,14 @@ struct Matrix3D {
     uint8_t unk00[0x28];
     Traits* context;
 
-    ResultPointer Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_AS3_Obj_Geom_All();
+    ResultPointer Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_AS3_Obj_Geom_All(const Scaleform::GFx::ASString& orientationStyle);
 };
 
 Error Scaleform_GFx_AS3_VM_Error_ctor(uint32_t id, void* machine);
 void Scaleform_GFx_AS3_VM_ThrowError(void* machine, const Error& value);
 
 // Throws error 1001 in the context's VM and returns an empty result.
-ResultPointer Matrix3D::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_AS3_Obj_Geom_All() {
+ResultPointer Matrix3D::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_AS3_Obj_Geom_All(const Scaleform::GFx::ASString& orientationStyle) {
     ResultPointer result;
     void* machine = context->machine;
     Scaleform_GFx_AS3_VM_ThrowError(machine, Scaleform_GFx_AS3_VM_Error_ctor(0x3e9, machine));

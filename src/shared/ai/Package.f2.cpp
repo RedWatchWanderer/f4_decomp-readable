@@ -1,4 +1,6 @@
 // Functions of shared/ai/Package in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
@@ -10,16 +12,6 @@
 
 // @f4 0x14071a940  shared/ai/Package.cpp:6530
 namespace ns_TESPackage_GetLocationRadius {
-// src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3& operator-=(const NiPoint3& other) { x -= other.x; y -= other.y; z -= other.z; return *this; }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-
-    float x, y, z;
-};
 
 class TESForm
 {

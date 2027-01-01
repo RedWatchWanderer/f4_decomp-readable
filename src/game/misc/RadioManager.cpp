@@ -68,6 +68,11 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace RadioManager { struct PipboyFrequencyDetectionEvent; }
+namespace RadioManager { struct PipboyRadioTuningEvent; }
+namespace RadioManager { struct PipboyTransmitterDetectionEvent; }
+
 // @f4 0x140cc0a60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RadioManager_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
@@ -5302,7 +5307,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_RadioManager_PipboyFrequencyDetectionEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_RadioManager_PipboyFrequencyDetectionEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>*,BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5340,7 +5346,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_RadioManager_PipboyRadioTuningEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_RadioManager_PipboyRadioTuningEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<RadioManager::PipboyRadioTuningEvent>*,BSTEventSink<RadioManager::PipboyRadioTuningEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5378,7 +5385,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_RadioManager_PipboyTransmitterDetectionEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_RadioManager_PipboyTransmitterDetectionEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>*,BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

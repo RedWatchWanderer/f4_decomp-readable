@@ -4184,7 +4184,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr)
+void std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64 _Count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4203,7 +4203,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* _Ptr)
+void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64 _Count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4222,7 +4222,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(void*, void* _Ptr)
+void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64 _Count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4241,7 +4241,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void* _Ptr)
+void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigned __int64 _Count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4260,7 +4260,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate(void*, void* _Ptr)
+void std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate(void*, void* _Ptr, unsigned __int64 _Count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4279,7 +4279,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(void*, void* _Ptr)
+void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigned __int64 _Count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4298,7 +4298,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr)
+void std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4316,7 +4316,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* block)
+void std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* block, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4334,7 +4334,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(void*, void* _Ptr)
+void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4353,7 +4353,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void* _Ptr)
+void std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4372,7 +4372,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_std_Container_proxy_deallocate(void*, void* _Ptr)
+void std_allocator_std_Container_proxy_deallocate(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4391,7 +4391,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(void*, void* _Ptr)
+void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

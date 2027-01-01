@@ -78,6 +78,9 @@
 #include "layout/BShkbUtils_SavedPoseMatchingGenData.h"
 #include "layout/NiQuaternion.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0, class T1> struct BSTTuple;
+
 // @f4 0x14161b6b0  bsanimation/BShkbAnimationGraph.cpp:99
 namespace ns_BSAnimationGraphEventUtils_QStateEnterPayload {
 extern int S2_BShkbAnimationGraph;
@@ -1097,7 +1100,7 @@ void BShkbAnimationGraph::KillNonTransControllers()
 namespace ns_BShkbAnimationGraph_OutputToGamebryo {
 extern void BShkbUtils_SyncSceneGraphs(uint64_t, uint64_t, uint64_t, uint64_t);
 
-short BShkbAnimationGraph_OutputToGamebryo(int64_t self, uint16_t auiNumBones)
+short BShkbAnimationGraph_OutputToGamebryo(int64_t self, uint16_t auiNumBones, const hkQsTransformf* apWorldFromModel)
 {
   if (auiNumBones != 0) {
     BShkbUtils_SyncSceneGraphs((uint64_t)((int64_t)*(short *)(**(int64_t * *)&((fields::BShkbAnimationGraph *)self)->CharacterInstance_m_generatorOutput + 0x34) +
@@ -4921,7 +4924,8 @@ struct SearchValue
     uint64_t second;
 };
 
-int Find_BSTTuple_BSFixedString_ArrayEqualFunctor_BSScrapArrayAllocator(BSTArray* arArray, SearchValue* arValue, uint32_t aiStartIndex)
+int Find_BSTTuple_BSFixedString_ArrayEqualFunctor_BSScrapArrayAllocator(BSTArray* arArray, SearchValue* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTTuple<BSFixedString,BSFixedString>,BSTTuple<BSFixedString,BSFixedString> >& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -7364,7 +7368,8 @@ struct BSTArray {
 
 void BSTArray_Remove_BSFixedString_BSScrapArrayAllocator(BSTArray* array, uint32_t index, uint32_t count);
 
-bool RemoveFirstEqual_BSTTuple_BSFixedString_ArrayEqualFunctor_BSScrapArrayAllocator(BSTArray* arArray, const PairEntry* arValue)
+bool RemoveFirstEqual_BSTTuple_BSFixedString_ArrayEqualFunctor_BSScrapArrayAllocator(BSTArray* arArray, const PairEntry* arValue,
+    const ArrayEqualFunctor<BSTTuple<BSFixedString,BSFixedString>,BSTTuple<BSFixedString,BSFixedString> >& arFunctor)
 {
     uint32_t size = arArray->iSize;
     uint32_t index = UINT32_MAX;

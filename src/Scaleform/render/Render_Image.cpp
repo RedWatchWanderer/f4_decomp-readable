@@ -2797,22 +2797,22 @@ void Scaleform_Render_SubImage_Decode(SubImage* apArg1)
 
 // @f4 0x142139f00  Scaleform/kernel/sf_allocator.h:359
 // Empty stub: returns immediately without touching any state.
-void Scaleform_ConstructorMov_Scaleform_Render_TextureFormat_Destruct() {
+void Scaleform_ConstructorMov_Scaleform_Render_TextureFormat_Destruct(Scaleform::Render::TextureFormat** p) {
 }
 
 // @f4 0x142139f10  Scaleform/kernel/sf_allocator.h:359
 // Empty stub: returns immediately without touching any state.
-void Scaleform_ConstructorMov_unsigned_int64_Destruct() {
+void Scaleform_ConstructorMov_unsigned_int64_Destruct(unsigned __int64* p) {
 }
 
 // @f4 0x142139f20  Scaleform/kernel/sf_allocator.h:365
 // Empty stub: returns immediately without touching any state.
-void Scaleform_ConstructorMov_Scaleform_Render_TextureFormat_DestructArray() {
+void Scaleform_ConstructorMov_Scaleform_Render_TextureFormat_DestructArray(Scaleform::Render::TextureFormat** p, unsigned __int64 count) {
 }
 
 // @f4 0x142139f30  Scaleform/kernel/sf_allocator.h:365
 // Empty stub: returns immediately without touching any state.
-void Scaleform_ConstructorMov_unsigned_int64_DestructArray() {
+void Scaleform_ConstructorMov_unsigned_int64_DestructArray(unsigned __int64* p, unsigned __int64 count) {
 }
 
 // @f4 0x142139f40  Scaleform/render/Render_Image.cpp:1562
@@ -5694,7 +5694,7 @@ void Scaleform_Render_BGSTextureUseDebug_LogTextureUse_Size() {
 
 // @f4 0x14213b760  Scaleform/render/Render_Image.cpp:70
 // Empty stub: returns immediately without touching any state.
-void Scaleform_Render_BGSTextureUseDebug_LogTextureUse_Texture() {
+void Scaleform_Render_BGSTextureUseDebug_LogTextureUse_Texture(const char*, const Scaleform::Render::Texture&) {
 }
 
 // @f4 0x14213b890  Scaleform/render/Render_Image.cpp:1247

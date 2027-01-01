@@ -1,4 +1,5 @@
 // Functions of bsshader/ImageSpaceManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -20,6 +21,7 @@
 #include "types/ImageSpaceLUTData.h"
 #include "enums/BSGraphics.h"
 #include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
+#include "NiPoint3.h"
 
 // @f4 0x1427d9ab0  bsshader/ImageSpaceManager.cpp:170
 namespace ns_ImageSpaceManager_Initialize {
@@ -296,7 +298,6 @@ void ImageSpaceManager::UpdateDynamicGeometry()
 namespace ns_ImageSpaceManager_CreatePartialScreenGeometry_float {
 class BSFixedString;
 class NiPoint2;
-class NiPoint3;
 extern class BSTriShape *BSGraphics_Utility_CreateTriShape(
     unsigned int auiNumTriangles, unsigned short *apIndices,
     unsigned int auiNumVertices, class NiPoint3 *apPositions,
@@ -313,11 +314,6 @@ class BSFixedString {
 public:
   BSFixedString(const char *);
   ~BSFixedString();
-};
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
 };
 class NiPoint2 {
 public:

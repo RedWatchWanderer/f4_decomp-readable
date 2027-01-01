@@ -27,6 +27,8 @@
 #include "layout/CombatBehaviorThread.h"
 #include "layout/CombatFlagsT_int.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1410c7670  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorThread_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -1956,7 +1958,8 @@ uint32_t BSTArray_Add_CombatBehaviorTreeNode(EntryArray* array, void* aP0, uint3
 }   // namespace ns_BSTArray_Add_CombatBehaviorTreeNode
 
 // @f4 0x1410c8a80  bscore/bstarrayalg.h:197
-uint32_t Find_CombatBehaviorThread_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_32(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_CombatBehaviorThread_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_32(uint8_t* arr, const uint64_t* key, uint32_t start,
+    const ArrayEqualFunctor<CombatBehaviorThread*,CombatBehaviorThread const*>& arFunctor)
 {
     uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 40);
     uint32_t idx = static_cast<uint32_t>(-1);

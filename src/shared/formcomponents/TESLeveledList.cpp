@@ -1842,7 +1842,8 @@ struct BSTArray_unsigned_char_BSScrapArrayAllocator
     uint32_t iSize;
 };
 
-int Find_uchar_BSScrapArrayAllocator(BSTArray_unsigned_char_BSScrapArrayAllocator* arArray, uint8_t* arValue, unsigned int aiStartIndex)
+int Find_uchar_BSScrapArrayAllocator(BSTArray_unsigned_char_BSScrapArrayAllocator* arArray, uint8_t* arValue, unsigned int aiStartIndex,
+    const ArrayEqualFunctor<unsigned char,unsigned char>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -1988,7 +1989,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLeveledList_TESGl
 }
 
 // @f4 0x14015e600  bscore/bstarrayalg.h:305
-bool IsInArray_uchar(uint8_t* arr, const uint8_t* key)
+bool IsInArray_uchar(uint8_t* arr, const uint8_t* key, const ArrayEqualFunctor<unsigned char,unsigned char>& arFunctor)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 0x18);
     uint32_t idx = static_cast<uint32_t>(-1);

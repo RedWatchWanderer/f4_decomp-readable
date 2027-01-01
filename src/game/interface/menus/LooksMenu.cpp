@@ -44,6 +44,10 @@
 #include "layout/ButtonEvent.h"
 #include "layout/HandleListHead_HandleList.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct ChargenCharacterUpdateEvent;
+class LooksMenuEvent;
+
 // @f4 0x140b3bab0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -1504,7 +1508,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ChargenCharacterUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_ChargenCharacterUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ChargenCharacterUpdateEvent>*,BSTEventSink<ChargenCharacterUpdateEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1542,7 +1547,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_LooksMenuEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_LooksMenuEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<LooksMenuEvent>*,BSTEventSink<LooksMenuEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1776,7 +1782,8 @@ struct BSTArray_BSTEventSink_ChargenCharacterUpdateEvent__ptr {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_ChargenCharacterUpdateEvent(BSTArray_BSTEventSink_ChargenCharacterUpdateEvent__ptr* arArray, void* const* arValue)
+bool IsInArray_ChargenCharacterUpdateEvent(BSTArray_BSTEventSink_ChargenCharacterUpdateEvent__ptr* arArray, void* const* arValue,
+    const ArrayEqualFunctor<BSTEventSink<ChargenCharacterUpdateEvent>*,BSTEventSink<ChargenCharacterUpdateEvent>*>& arFunctor)
 {
     int found = -1;
 

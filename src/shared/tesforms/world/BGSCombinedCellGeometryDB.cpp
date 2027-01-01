@@ -4723,7 +4723,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTBTree_ctor_TESBoundObject(BlockTree* tree)
+BlockTree* BSTBTree_ctor_TESBoundObject(BlockTree* tree, unsigned int auiBaseSize)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -4744,7 +4744,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTBTreePolicy_ctor_TESBoundObject(BlockTree* tree)
+BlockTree* BSTBTreePolicy_ctor_TESBoundObject(BlockTree* tree, unsigned int)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -4843,7 +4843,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTHashMapBase_ctor_TESBoundObject(BlockTree* tree)
+BlockTree* BSTHashMapBase_ctor_TESBoundObject(BlockTree* tree, unsigned int auiBaseSize)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -5035,7 +5035,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTScrapSet_TESBoundObject_ctor(BlockTree* tree)
+BlockTree* BSTScrapSet_TESBoundObject_ctor(BlockTree* tree, unsigned int aBaseSize)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;

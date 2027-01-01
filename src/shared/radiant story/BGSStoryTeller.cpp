@@ -39,6 +39,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+template <class T0, class T1> struct BSTTuple;
+
 // @f4 0x1407f88e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryTeller_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -1869,7 +1871,8 @@ struct BSTTuple_unsigned_int_unsigned_int
     uint32_t Second;
 };
 
-int Find_BSTTuple_ArrayEqualFunctor(BSTArray_BSTTuple_unsigned_int_unsigned_int* arArray, BSTTuple_unsigned_int_unsigned_int* arValue, uint32_t aiStartIndex)
+int Find_BSTTuple_ArrayEqualFunctor(BSTArray_BSTTuple_unsigned_int_unsigned_int* arArray, BSTTuple_unsigned_int_unsigned_int* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTTuple<unsigned int,unsigned int>,BSTTuple<unsigned int,unsigned int> >& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int found = -1;
@@ -2333,7 +2336,7 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_TESQuest_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_TESQuest_ArrayEqualFunctor(PointerArray* arArray, void** arValue, const ArrayEqualFunctor<TESQuest*,TESQuest*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

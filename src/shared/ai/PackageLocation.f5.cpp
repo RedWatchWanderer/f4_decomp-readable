@@ -1,9 +1,12 @@
 // Functions of shared/ai/PackageLocation in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "NiPoint3.h"
 
 // @f4 0x1407283a0  shared/ai/PackageLocation.cpp:759
 
@@ -49,18 +52,8 @@ class TESWorldSpace : public TESForm
 {
 };
 
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    // Q14: the copy is written out member by member; with the implicit copy PackageLocation::IsAtLocation
-    // copies the start value of its two points through integer registers (772 bytes instead of 792).
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-
-    float x;
-    float y;
-    float z;
-};
+// Q14: the copy is written out member by member; with the implicit copy PackageLocation::IsAtLocation
+// copies the start value of its two points through integer registers (772 bytes instead of 792).
 
 // src: RTTI (TESObjectCELL: TESForm at 0, TESFullName at 20)
 // src: modding-community layout (the name string at 28 and the cell flags at 40)

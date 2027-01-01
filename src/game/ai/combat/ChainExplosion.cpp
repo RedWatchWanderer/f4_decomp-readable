@@ -24,6 +24,9 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct BeamProjectileImpactEvent;
+
 // @f4 0x140d20090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ChainExplosion_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
@@ -446,7 +449,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BeamProjectileImpactEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BeamProjectileImpactEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<BeamProjectileImpactEvent>*,BSTEventSink<BeamProjectileImpactEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

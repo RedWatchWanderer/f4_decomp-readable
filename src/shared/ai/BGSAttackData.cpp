@@ -191,10 +191,10 @@ struct BGSAttackData
     BGSEquipSlot* pWeaponEquipSlot;
     BGSEquipSlot* pRequiredEquipSlot;
 
-    void BGSAttackData_Copy(const BGSAttackData& source);
+    void BGSAttackData_Copy(const BGSAttackData& source, TESForm* apOwner);
 };
 
-void BGSAttackData::BGSAttackData_Copy(const BGSAttackData& apCopy)
+void BGSAttackData::BGSAttackData_Copy(const BGSAttackData& apCopy, TESForm* apOwner)
 {
     BSFixedString_operator_assign(&Event, &apCopy.Event);
     memcpy_s(Data, sizeof(Data), apCopy.Data, sizeof(apCopy.Data));
@@ -1965,7 +1965,7 @@ void BGSAttackDataMap_GetNextAttackData(const BGSAttackDataMap* object, Iterator
 // @f4 0x1406a64a0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttackData {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSAttackData()
+void BSTScatterTableKernel_NoOpFunctor_BGSAttackData(const BSFixedString&, const NiPointer<BGSAttackData>&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttackData

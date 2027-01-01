@@ -1656,7 +1656,7 @@ struct ManagedBufferCursor {
 extern void BSStreamer_ScrapAllocator_Allocate(BSTArrayHeapAllocator* storage);
 
 // src: reasoned name; allocates a buffer and starts its cursor at the beginning.
-ManagedBufferCursor* InitializeManagedBufferCursor(ManagedBufferCursor* buffer, uint32_t auiSize)
+ManagedBufferCursor* InitializeManagedBufferCursor(ManagedBufferCursor* buffer, uint32_t auiSize, bool abEndian)
 {
     buffer->storage.capacity = auiSize;
     BSStreamer_ScrapAllocator_Allocate(&buffer->storage);
@@ -1817,7 +1817,7 @@ struct ScrapStreamer {
 extern void BSStreamer_ScrapAllocator_Allocate(BSTArrayHeapAllocator* storage);
 
 // Allocates this buffer specialization and resets its cursor and state.
-ScrapStreamer* BSStreamer_ScrapStreamer_ctor(ScrapStreamer* buffer, uint32_t auiSize)
+ScrapStreamer* BSStreamer_ScrapStreamer_ctor(ScrapStreamer* buffer, uint32_t auiSize, bool abEndian)
 {
     buffer->storage.capacity = auiSize;
     BSStreamer_ScrapAllocator_Allocate(&buffer->storage);

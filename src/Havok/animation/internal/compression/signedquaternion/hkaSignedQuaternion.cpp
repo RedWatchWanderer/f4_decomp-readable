@@ -489,13 +489,13 @@ void hkaSignedQuaternion_unpackSignedQuaternion128(const Float4* source, __m128*
 
 // @f4 0x141fbfdb0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1264
 // Does nothing (an empty override or callback).
-void hkaSignedQuaternion_handleEndianSignedQuaternion24()
+void hkaSignedQuaternion_handleEndianSignedQuaternion24(unsigned char* dataInOut)
 {
 }
 
 // @f4 0x141fbfdc0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1273
 // Does nothing (an empty override or callback).
-void hkaSignedQuaternion_handleEndianSignedQuaternion16()
+void hkaSignedQuaternion_handleEndianSignedQuaternion16(unsigned char* dataInOut)
 {
 }
 
@@ -504,7 +504,7 @@ inline void swapByte(char& a,char& b){char hi=b;char lo=a;a=hi;b=lo;} void hkaSi
 
 // @f4 0x141fbfe00  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1290
 // Does nothing (an empty override or callback).
-void hkaSignedQuaternion_handleEndianSignedQuaternion40()
+void hkaSignedQuaternion_handleEndianSignedQuaternion40(unsigned char* dataInOut)
 {
 }
 

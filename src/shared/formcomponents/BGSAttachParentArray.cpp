@@ -31,6 +31,8 @@
 #include "layout/BGSTypedKeywordValueArray.h"
 #include "layout/MemoryManager_AutoScrapBuffer.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140046dd0  shared/formcomponents/BGSAttachParentArray.cpp:63
 namespace ns_BGSAttachParentArray_ctor {
 struct AttachParentArrayBase {
@@ -791,10 +793,11 @@ struct ResourceArray
     uint32_t growth;
     uint32_t count;
 
-    int32_t Find_BGSAttachParentArray(Resource* const& resource, uint32_t start) const;
+    int32_t Find_BGSAttachParentArray(Resource* const& resource, uint32_t start, const ArrayEqualFunctor<BGSKeyword*,BGSKeyword*>& arFunctor) const;
 };
 
-int32_t ResourceArray::Find_BGSAttachParentArray(Resource* const& arValue, uint32_t aiStartIndex) const
+int32_t ResourceArray::Find_BGSAttachParentArray(Resource* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSKeyword*,BGSKeyword*>& arFunctor) const
 {
     int32_t found = -1;
     for (uint32_t index = aiStartIndex; index < count && found == -1; ++index)

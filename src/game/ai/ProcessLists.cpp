@@ -90,6 +90,8 @@
 #include "layout/NiPointer_BSTempEffect.h"
 #include "layout/ProcessLists.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140f02ca0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -9251,7 +9253,8 @@ int32_t Find_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_H
 namespace ns_Find_BSTSmartPointer_SyncQueueObj_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
 struct BSTArray { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_BSTSmartPointer_SyncQueueObj_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTArray* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_BSTSmartPointer_SyncQueueObj_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTArray* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTSmartPointer<SyncQueueObj,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<SyncQueueObj,BSTSmartPointerIntrusiveRefCount> >& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9292,7 +9295,8 @@ struct BSTArray_NiPointer_BSTempEffect {
 };
 
 // Finds the first entry equal to *keyPtr, searching from start; returns its index or -1.
-int Find_BSTempEffect(BSTArray_NiPointer_BSTempEffect* arArray, void** arValue, unsigned int aiStartIndex) {
+int Find_BSTempEffect(BSTArray_NiPointer_BSTempEffect* arArray, void** arValue, unsigned int aiStartIndex,
+    const ArrayEqualFunctor<NiPointer<BSTempEffect>,BSTempEffect*>& arFunctor) {
     int result = -1;
     for (unsigned int i = aiStartIndex; i < arArray->iSize && result == -1; i++) {
         if (arArray->pBuffer[i] == *arValue) {

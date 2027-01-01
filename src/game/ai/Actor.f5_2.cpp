@@ -3511,23 +3511,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (member, the constructor, the destructor, the conversion, operator->)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (member)
 template <unsigned int IndexBits, unsigned int AgeBits>

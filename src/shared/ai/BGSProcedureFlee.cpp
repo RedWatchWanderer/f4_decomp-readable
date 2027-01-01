@@ -2308,13 +2308,13 @@ struct BGSProcedureFleeExecState {
     char unknown000[0x40];
     Member AvoidRefsA;
 
-    void BGSProcedureFleeExecState_UpdateAvoidedRefList();
+    void BGSProcedureFleeExecState_UpdateAvoidedRefList(Actor&);
 };
 
 void BSTArray_ConditionalRemove_lambda_a3b4bc66(Member* member, BGSProcedureFleeExecState** owner, int flags);
 
 // Registers this object with its member.
-void BGSProcedureFleeExecState::BGSProcedureFleeExecState_UpdateAvoidedRefList()
+void BGSProcedureFleeExecState::BGSProcedureFleeExecState_UpdateAvoidedRefList(Actor&)
 {
     BGSProcedureFleeExecState* self = this;
     BSTArray_ConditionalRemove_lambda_a3b4bc66(&AvoidRefsA, &self, 0);

@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/nicollision/NiBox in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
@@ -8,26 +10,6 @@
 
 // @f4 0x141bfb430  gamebryo/corelibs/nicollision/NiBox.cpp:23
 namespace ns_NiBox_GetPoint {
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-
-    NiPoint3& operator+=(const NiPoint3& pt)
-    {
-        x += pt.x;
-        y += pt.y;
-        z += pt.z;
-        return *this;
-    }
-
-    friend NiPoint3 operator*(float fScalar, const NiPoint3& pt) { return NiPoint3(fScalar * pt.x, fScalar * pt.y, fScalar * pt.z); }
-
-    float x;
-    float y;
-    float z;
-};
 
 class NiBox
 {

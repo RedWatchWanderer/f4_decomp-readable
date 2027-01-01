@@ -1514,63 +1514,6 @@ namespace ns_NiTArray_AddFirstEmpty_BSTriShape {
 class BSTriShape : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* p = 0) : m_pObject(p)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    bool operator==(const NiPointer& other) const { return m_pObject == other.m_pObject; }
-    bool operator!=(const NiPointer& other) const { return m_pObject != other.m_pObject; }
-
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* old = m_pObject;
-        T* newObject = other.m_pObject;
-        if (old != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            m_pObject = newObject;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* other)
-    {
-        T* old = m_pObject;
-        if (old != other) {
-            if (other) {
-                other->IncRefCount();
-            }
-            m_pObject = other;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // Gamebryo's array allocator that uses new and delete.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -1629,63 +1572,6 @@ namespace ns_NiTArray_AddFirstEmpty_NiGeometry {
 class NiGeometry : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* p = 0) : m_pObject(p)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    bool operator==(const NiPointer& other) const { return m_pObject == other.m_pObject; }
-    bool operator!=(const NiPointer& other) const { return m_pObject != other.m_pObject; }
-
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* old = m_pObject;
-        T* newObject = other.m_pObject;
-        if (old != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            m_pObject = newObject;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* other)
-    {
-        T* old = m_pObject;
-        if (old != other) {
-            if (other) {
-                other->IncRefCount();
-            }
-            m_pObject = other;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // Gamebryo's array allocator that uses new and delete.  src: PC_PDB_2019 (class name)
 template <class T>

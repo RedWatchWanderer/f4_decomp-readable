@@ -1,4 +1,7 @@
 // Functions of gamebryo/corelibs/nicollision/NiSphereBV in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "BSTArray.h"
@@ -131,14 +134,6 @@ void BSTArrayBase_ctor(void* array);
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
 
-// A point or a direction in 3D.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // The point (0, 0, 0).  src: reasoned (.data)
 extern NiPoint3 NiPoint3_ZERO;

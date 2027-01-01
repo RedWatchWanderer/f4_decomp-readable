@@ -1,4 +1,7 @@
 // Functions of bsmain/BSGeometryConstructor in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -11,12 +14,6 @@
 // @f4 0x141ce2a50  bsmain/BSGeometryConstructor.cpp:232
 namespace ns_BSGeometryConstructor_AddOrientedWireBox {
 // src: PC_PDB_2019 0x141ce2a50
-class NiPoint3
-{
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 
 
@@ -48,18 +45,6 @@ void BSGeometryConstructor::AddOrientedWireBox(const NiPoint3& arLeftVertex, con
 // @f4 0x141ce2c00  bsmain/BSGeometryConstructor.cpp:268
 namespace ns_BSGeometryConstructor_AddWireArrow {
 // src: PC_PDB_2019 0x141ce2c00
-
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator-(const NiPoint3& kPt) const { return NiPoint3(x - kPt.x, y - kPt.y, z - kPt.z); }
-
-    float x;
-    float y;
-    float z;
-};
-
 
 // Builds an arrow of the given head size along a direction.
 class BSArrowConstructor : public BSShapeConstructor {

@@ -103,6 +103,11 @@
 #include "layout/BuildABot_ModTreeNode.h"
 #include "layout/EquippedItem.h"
 
+namespace BSConnectPoint { class ChildOrigin; }
+
+template <class L, class R> struct ArrayEqualFunctor;
+namespace BGSMod { namespace Attachment { class Mod; } }
+
 // @f4 0x1409e6d70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BuildABot_lambda_3917b636_operator_call {
 class RegistryItem;
@@ -5729,7 +5734,8 @@ struct BSTObjectArena {
 };
 
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(BSTObjectArena* arObjectArena, void* const* arValue)
+int SegmentedPointerArray_IndexOf(BSTObjectArena* arObjectArena, void* const* arValue,
+    const ArrayEqualFunctor<BSConnectPoint::ChildOrigin const*,BSConnectPoint::ChildOrigin const*>& arFunctor)
 {
     int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
@@ -5759,7 +5765,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_BGSMod_Attachment_Mod_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_BGSMod_Attachment_Mod_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BGSMod::Attachment::Mod const*,BGSMod::Attachment::Mod const*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -5840,7 +5847,8 @@ struct BSTObjectArena {
 };
 
 // src: reasoned name (index of the element matching *value in read order, -1 when absent)
-int SegmentedPairArray_IndexOf(BSTObjectArena* arObjectArena, const TaggedPointer* arValue)
+int SegmentedPairArray_IndexOf(BSTObjectArena* arObjectArena, const TaggedPointer* arValue,
+    const ArrayEqualFunctor<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>,BSTTuple<BGSMod::Attachment::Mod const*,unsigned char> >& arFunctor)
 {
     int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();
@@ -5884,10 +5892,12 @@ struct ObjectEntryArray
     uint32_t allocationFlags;
     uint32_t count;
 
-    uint32_t Find_BSTTuple_BGSMod_Attachment_Mod_uchar_ArrayEqualFunctor(const BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char& key, uint32_t startIndex) const;
+    uint32_t Find_BSTTuple_BGSMod_Attachment_Mod_uchar_ArrayEqualFunctor(const BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char& key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>,BSTTuple<BGSMod::Attachment::Mod const*,unsigned char> >& arFunctor) const;
 };
 
-uint32_t ObjectEntryArray::Find_BSTTuple_BGSMod_Attachment_Mod_uchar_ArrayEqualFunctor(const BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char& arValue, uint32_t aiStartIndex) const
+uint32_t ObjectEntryArray::Find_BSTTuple_BGSMod_Attachment_Mod_uchar_ArrayEqualFunctor(const BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>,BSTTuple<BGSMod::Attachment::Mod const*,unsigned char> >& arFunctor) const
 {
     uint32_t found = UINT32_MAX;
     for (uint32_t index = aiStartIndex; index < count; ++index)
@@ -13577,7 +13587,7 @@ void BSTScatterTableKernel_NoOpFunctor_BGSMod_Attachment_Mod_BSTSetKeyValuePolic
 // @f4 0x1409f5830  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPointer_BSGeometry {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_NiPointer_BSGeometry()
+void BSTScatterTableKernel_NoOpFunctor_NiPointer_BSGeometry(const NiPointer<BSGeometry>&, const NiPointer<BSGeometry>&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPointer_BSGeometry

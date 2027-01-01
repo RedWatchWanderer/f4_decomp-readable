@@ -14,6 +14,7 @@
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
 #include "ENUM_FORM_ID.h"
+#include "TESObjectREFR.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_BGSSynchronizedAnimationManager[16*4]; }
 
 // @f4 0x14080e110  shared/animation/BGSSynchronizedAnimationManager.cpp:1674
@@ -25,7 +26,6 @@ namespace ns_BGSSynchronizedAnimationInstance_MoveActorsPostPhysics {
 
 
 class TESFileArray;
-class TESObjectREFR;
 class TESObjectCELL;
 class Actor;
 
@@ -119,12 +119,6 @@ public:
     unsigned int iFormID;             // +14
     unsigned short sInGameFormFlags;  // +18
     unsigned char cFormType;          // +1A
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    void SetAngleOnReferenceZ(float afAngle);
-    void SetLocationOnReference(const NiPoint3& arLocation);
 };
 
 class bhkCharacterController {

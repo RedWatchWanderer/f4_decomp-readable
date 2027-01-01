@@ -4717,7 +4717,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_1591a3a9(ScrapAllocator*, size_t aiCount)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_1591a3a9(ScrapAllocator*, size_t aiCount, const void*)
 {
     const size_t bytes = aiCount * 40;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -4742,7 +4742,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_1591a3a9(ScrapAllocator*, void* apPointer)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_1591a3a9(ScrapAllocator*, void* apPointer, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

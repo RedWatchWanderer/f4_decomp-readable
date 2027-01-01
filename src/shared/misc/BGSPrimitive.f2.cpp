@@ -1,4 +1,6 @@
 // Functions of shared/misc/BGSPrimitive in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
@@ -183,18 +185,6 @@ bool BGSPrimitivePlane::IsInside(const NiPoint3& aPoint) const
 
 // @f4 0x1401bc660  shared/misc/BGSPrimitive.cpp:391
 namespace ns_BGSPrimitiveBox_SetRadii {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-    NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
-};
 
 class BGSPrimitive {
 public:
@@ -259,11 +249,6 @@ bool BGSPrimitiveBox::IsInside(const NiPoint3& aPoint) const
 
 // @f4 0x1401bcad0  shared/misc/BGSPrimitive.cpp:217
 namespace ns_BGSPrimitiveLine_SetRadii {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
-};
 
 class BGSPrimitive {
 public:
@@ -314,18 +299,6 @@ void SetUniformPrimitiveRadius(void *primitive, float radius) {
 
 // @f4 0x1401bcce0  shared/misc/BGSPrimitive.cpp:687
 namespace ns_BGSPrimitiveEllipsoid_SetRadii {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-    NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
-};
 
 class BGSPrimitive {
 public:

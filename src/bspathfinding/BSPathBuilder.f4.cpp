@@ -1,4 +1,6 @@
 // Functions of bspathfinding/BSPathBuilder in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1819,29 +1821,6 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildStraightPathUsingRayCasts(BSPathingLocati
 
 // @f4 0x142525640  bspathfinding/BSPathBuilder.cpp:1304
 namespace ns_BSPathBuilder_CheckClosestEdgeToGoal {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator+=(const NiPoint3 &k) {
-    x += k.x;
-    y += k.y;
-    z += k.z;
-    return *this;
-  }
-  NiPoint3 &operator-=(const NiPoint3 &k) {
-    x -= k.x;
-    y -= k.y;
-    z -= k.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float k) {
-    x *= k;
-    y *= k;
-    z *= k;
-    return *this;
-  }
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO, NiPoint3_INFINITY_POINT3;
 class BSPathingLocation {
 public:

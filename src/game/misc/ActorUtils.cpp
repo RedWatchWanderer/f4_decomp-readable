@@ -4942,7 +4942,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSDamageType_Hash(void* unused, const
 
 // @f4 0x140caa4a0  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSDamageType()
+void BSTScatterTableKernel_NoOpFunctor_BGSDamageType(const BGSDamageType* const&, const int&)
 {
 }
 

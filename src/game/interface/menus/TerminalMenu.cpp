@@ -72,6 +72,9 @@
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/HackingGame_WordMapping.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace HackingGame { class WordBucket; }
+
 // @f4 0x140bc6cd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TerminalMenu_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -3622,7 +3625,8 @@ struct BSTArray_HackingGame_WordBucket
     uint32_t iSize;
 };
 
-int Find_HackingGame(BSTArray_HackingGame_WordBucket* arArray, const uint32_t& arValue, uint32_t aiStartIndex)
+int Find_HackingGame(BSTArray_HackingGame_WordBucket* arArray, const uint32_t& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<HackingGame::WordBucket,unsigned int>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -4444,11 +4448,6 @@ extern "C" void* BGSInventoryItem_GetScratchItem();
 extern "C" void TESContainer_ForEachContainerObject_lambda_2833ebb6(void* self, void* param);
 
 class BGSInventoryList;
-struct TESObjectREFR
-{
-    uint8_t unk00[0xf8];
-    BGSInventoryList* pInventoryList;
-};
 
 extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_e727f3b9(TESObjectREFR* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
 {

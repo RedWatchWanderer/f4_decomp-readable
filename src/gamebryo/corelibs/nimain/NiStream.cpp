@@ -1185,7 +1185,7 @@ void NiStream::NiStream_SetFilePath(const char* pcFilePath)
 // @f4 0x141bba6e0  gamebryo/corelibs/nimain/NiStream.cpp:1664
 extern uint8_t NiStream_bUseDefaultPath;
 
-uint8_t NiStream_GetNextSearchPath(uint64_t self, uint64_t pcPath)
+uint8_t NiStream_GetNextSearchPath(uint64_t self, uint64_t pcPath, unsigned int)
 {
     const uint8_t value1 = NiStream_bUseDefaultPath;
     if (!(value1 == 0)) {

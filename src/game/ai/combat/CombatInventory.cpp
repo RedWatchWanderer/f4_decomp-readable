@@ -77,6 +77,9 @@
 #include "layout/ContainerObject.h"
 #include "layout/NiPointer_CombatInventoryItem.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct FindEquippedItemFunctor;
+
 // @f4 0x14103d5e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatInventory_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -4911,7 +4914,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESForm_BGSObjectInstance(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_TESForm_BGSObjectInstance(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<TESForm*,BGSObjectInstance>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -5041,7 +5045,8 @@ struct BSTArray_CombatEquippedItem
     uint32_t iSize;
 };
 
-int Find_FindEquippedItemFunctor(BSTArray_CombatEquippedItem* arArray, SearchValue* arValue, uint32_t aiStartIndex)
+int Find_FindEquippedItemFunctor(BSTArray_CombatEquippedItem* arArray, SearchValue* arValue, uint32_t aiStartIndex,
+    const FindEquippedItemFunctor& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -6693,7 +6698,7 @@ bool IsInArray_FindEquippedItemFunctor2(void* arArray, void* arValue, void* arFu
 }   // namespace ns_IsInArray_FindEquippedItemFunctor2
 
 // @f4 0x141048d60  bscore/bstarrayalg.h:305
-bool IsInArray_FindEquippedItemFunctor(const void* arr, const uint64_t* key)
+bool IsInArray_FindEquippedItemFunctor(const void* arr, const uint64_t* key, const FindEquippedItemFunctor& arFunctor)
 {
     const uint8_t* base = static_cast<const uint8_t*>(arr);
     uint32_t size = *reinterpret_cast<const uint32_t*>(base + 0x10);
@@ -7143,13 +7148,6 @@ void BSTScatterTableBase_SetAtImpl_BGSObjectInstance_BSTSetKeyValuePolicy_BSTSca
 
 // @f4 0x141049430  game/ai/combat/CombatInventory.cpp:1155
 namespace ns_SortEquipmentItems_CalculateCurrentEquipmentScoreFunctor {
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class CombatInventoryItem;
 
@@ -7206,13 +7204,6 @@ void SortEquipmentItems<CalculateCurrentEquipmentScoreFunctor>(const BSTArray<Ni
 
 // @f4 0x141049500  game/ai/combat/CombatInventory.cpp:1155
 namespace ns_SortEquipmentItems_CalculateDesiredEquipmentScoreFunctor {
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class CombatInventoryItem;
 
@@ -7808,7 +7799,8 @@ struct Object
 
 void BGSObjectInstance_ctor(Object*, unsigned __int64);
 
-Object* BSTScatterTableEntry_ctor_BGSObjectInstance_BSTSetKeyValuePolicy(Object* apThis, unsigned __int64 apNext, unsigned __int64 aKey)
+Object* BSTScatterTableEntry_ctor_BGSObjectInstance_BSTSetKeyValuePolicy(Object* apThis, unsigned __int64 apNext, unsigned __int64 aKey,
+    const BGSObjectInstance& aValue)
 {
 	BGSObjectInstance_ctor(apThis, aKey);
 	apThis->u10 = apNext;

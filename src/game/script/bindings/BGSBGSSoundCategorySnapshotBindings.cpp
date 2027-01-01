@@ -10,6 +10,8 @@
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSTSmartPointer_IVirtualMachine.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x1412c82d0  game/script/bindings/BGSBGSSoundCategorySnapshotBindings.cpp:26
 // Same code as 0x1413f1340 (matched). Original name unknown.
 
@@ -402,7 +404,7 @@ char* BSScript_Stack_GetStackFrameVariable(char*, char*, uint32_t, uint32_t);
 uint32_t BSScript_TypeInfo_GetRawType(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-float BSScript_TypeTraits_float_GetFromStackFrame(char* akFrame, uint32_t auiIndex, uint32_t auiPageHint)
+float BSScript_TypeTraits_float_GetFromStackFrame(char* akFrame, uint32_t auiIndex, uint32_t auiPageHint, BSScript::IVirtualMachine& arVM)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((akFrame + 0x38));
     if (auiIndex < value1) {

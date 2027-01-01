@@ -21,6 +21,8 @@
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x141447bc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESPackageBindings_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -400,7 +402,7 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x52)
-void* UnpackScriptForm(const void* akVar) {
+void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     void* result = 0;
     bool valid = IsObjectType(akVar);
     if (valid) {
@@ -624,7 +626,7 @@ inline bool IsScriptObject(const ScriptVariable* value)
     return BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
-bool BSScript_TypeTraits_TESPackage_TypeMatches(const ScriptVariable* akVar)
+bool BSScript_TypeTraits_TESPackage_TypeMatches(const ScriptVariable* akVar, BSScript::IVirtualMachine&)
 {
     const bool bisObj = IsScriptObject(akVar);
     if (bisObj)

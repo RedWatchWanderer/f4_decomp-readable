@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSAIWorldLocationPointRadius in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <emmintrin.h>
@@ -403,20 +404,6 @@ void BGSAIWorldLocationPointRadius_Allocate(const NiPoint3* arPoint, TESObjectRE
 
 // @f4 0x1400080c0  shared/ai/BGSAIWorldLocationPointRadius.cpp:92
 namespace ns_BGSAIWorldLocationPointRadius_Allocate_2 {
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 class TESWorldSpace;
 

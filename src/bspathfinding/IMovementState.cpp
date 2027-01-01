@@ -1,4 +1,6 @@
 // Functions of bspathfinding/IMovementState in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -118,16 +120,6 @@ struct __declspec(align(16)) NiMatrix3 {
   }
 };
 
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 extern const NiPoint3 NiPoint3_ZERO;
 struct IMovementState {
   virtual ~IMovementState();
@@ -168,12 +160,6 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct IMovementState {
     virtual void v0();
     virtual void DoGetNumericID();
@@ -204,11 +190,6 @@ float IMovementState::GetMovementHeading() {
 
 // @f4 0x1424cb5b0  bspathfinding/IMovementState.cpp:30
 namespace ns_IMovementState_GetRotation {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct IMovementState {
     virtual void Unused0();
@@ -962,22 +943,6 @@ void NullMovementState_DoGetLocation(const NullMovementState* unused_rcx, NiPoin
 
 // @f4 0x1424cbf10  bspathfinding/IMovementState.cpp:412
 namespace ns_NullMovementState_DoGetEulerAngles {
-// src: RTTI
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 extern NiPoint3 NiPoint3_ZERO; // the stored point
 

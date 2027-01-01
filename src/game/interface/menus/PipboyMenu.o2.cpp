@@ -715,7 +715,7 @@ UshortCharEntry* UshortCharEntryKernel::GetNewEntry(UshortCharEntry* apTable)
 // @f4 0x140b97cd0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_ushort_char {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_ushort_char()
+void BSTScatterTableKernel_NoOpFunctor_ushort_char(const unsigned short&, const char* const&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ushort_char

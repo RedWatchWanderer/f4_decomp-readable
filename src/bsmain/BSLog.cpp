@@ -17,6 +17,8 @@
 #include "types/BSLog.h"
 #include "shared/BSSystemFile.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x141cf37d0  VC/time.inl:120
 extern void (*imp_localtime64_s)(void);
 
@@ -751,10 +753,12 @@ struct PointerArray
     uint32_t growthCount;
     uint32_t count;
 
-    int32_t Find_BSLog_ArrayEqualFunctor_BSLog_BSLog_BSTArrayHeapAllocator_BSLog(ArrayItem* const& item, uint32_t start) const;
+    int32_t Find_BSLog_ArrayEqualFunctor_BSLog_BSLog_BSTArrayHeapAllocator_BSLog(ArrayItem* const& item, uint32_t start,
+    const ArrayEqualFunctor<BSLog*,BSLog*>& arFunctor) const;
 };
 
-int32_t PointerArray::Find_BSLog_ArrayEqualFunctor_BSLog_BSLog_BSTArrayHeapAllocator_BSLog(ArrayItem* const& arValue, uint32_t aiStartIndex) const
+int32_t PointerArray::Find_BSLog_ArrayEqualFunctor_BSLog_BSLog_BSTArrayHeapAllocator_BSLog(ArrayItem* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSLog*,BSLog*>& arFunctor) const
 {
     int32_t found = -1;
     const uint32_t isize = count;

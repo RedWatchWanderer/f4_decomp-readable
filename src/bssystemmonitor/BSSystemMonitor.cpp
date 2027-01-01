@@ -2263,7 +2263,7 @@ struct StackTrace {
 };
 
 // Captures the call stack (up to the limit at 0x143845970 frames, skipping skip) into the trace.
-void BSCaptureStackBackTrace(StackTrace* arStackTrace, uint32_t auiFramesToSkip)
+void BSCaptureStackBackTrace(StackTrace* arStackTrace, uint32_t auiFramesToSkip, bool)
 {
     arStackTrace->uiNumFrames = RtlCaptureStackBackTrace(auiFramesToSkip, BSCoreUtils_StackTrace_uiFramesS, arStackTrace->frames, 0);
 }

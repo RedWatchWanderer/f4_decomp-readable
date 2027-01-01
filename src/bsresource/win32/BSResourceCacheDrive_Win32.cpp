@@ -75,7 +75,7 @@ bool BSResource::CacheDrive::Task::InfoEqual(const BSResource::Info& arLhs, cons
 
 // @f4 0x141b8f6a0  bsresource/win32/BSResourceCacheDrive_Win32.cpp:15
 // Always false (a trivial override).
-bool BSResource_CacheDrive_SetupDrive()
+bool BSResource_CacheDrive_SetupDrive(bool)
 {
     return false;
 }

@@ -723,7 +723,7 @@ extern float fCombatChargingDistanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0x8C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatChargingDistanceMin_uValue_str and fCombatChargingDistanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcChargeDistance(void* apActor)
+float CombatAIFormulas_CalcChargeDistance(void* apActor, Actor*)
 {
     return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(apActor)->CloseRangeData.fChargeDistanceMult, fCombatChargingDistanceMin_uValue_str, fCombatChargingDistanceMax_uValue_str);
 }

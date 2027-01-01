@@ -27,6 +27,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x1413a6590  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -1013,7 +1015,8 @@ struct AllocationScope
 };
 
 NativeFunction* BSScript_NativeFunction0_BGSEncounterZone_void_ctor(NativeFunction* function, const char* asName,
-                            const char* asObjName, EncounterZoneCallback apStub)
+                            const char* asObjName, EncounterZoneCallback apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, asName, asObjName, false, 0);
     function->callback = apStub;

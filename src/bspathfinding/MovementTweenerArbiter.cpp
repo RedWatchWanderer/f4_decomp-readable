@@ -35,6 +35,8 @@
 #include "types/IPipelineStageInterface.h"
 #include "types/MovementTweenerAgent.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1424f6470  bspathfinding/MovementTweenerArbiter.cpp:82
 namespace ns_MovementTweenerArbiter_ctor {
 extern char MovementTweenerArbiter_vftable_MovementArbiter[];
@@ -1409,7 +1411,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_IMovementTweenerAgent(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_IMovementTweenerAgent(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<IMovementTweenerAgent*,IMovementTweenerAgent*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

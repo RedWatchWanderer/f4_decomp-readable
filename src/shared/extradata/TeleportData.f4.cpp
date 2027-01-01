@@ -9,6 +9,7 @@
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 #include "types/BSFixedStringCS.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1400e0020  shared/extradata/TeleportData.cpp:166
 class TESObjectCELL;
@@ -42,11 +43,6 @@ public:
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its further bases and members are not needed here)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    const BGSLocalizedString& GetMapNameForLocation() const;   // src: PC_PDB_2019 0x1403f6b80
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 // Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.

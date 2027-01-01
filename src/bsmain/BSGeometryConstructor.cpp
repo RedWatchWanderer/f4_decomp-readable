@@ -1,4 +1,6 @@
 // Functions of bsmain/BSGeometryConstructor in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include <intrin.h>
@@ -734,13 +736,6 @@ void BSGeometryConstructor_AddQuad(BSGeometryConstructor *a_this, const NiPoint3
 
 // @f4 0x141ce3500  bsmain/BSGeometryConstructor.cpp:457
 namespace ns_BSGeometryConstructor_AddWireQuad {
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-    float x, y, z;
-};
 
 
 
@@ -802,14 +797,6 @@ void BSGeometryConstructor::AddLine(const NiPoint3& arStart, const NiPoint3& arE
 
 // @f4 0x141ce36c0  bsmain/BSGeometryConstructor.cpp:324
 namespace ns_BSGeometryConstructor_AddLine_2 {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-};
 
 
 

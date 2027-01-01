@@ -1,28 +1,17 @@
 // Functions of bsmain/BSBezierCurve in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <math.h>
 #include "NiMatrix3.h"
 #include "types/NiCamera.h"
+#include "NiPoint3.h"
 
 // @f4 0x141cf7f90  bsmain/BSBezierCurve.cpp:287
 namespace ns_BSBezierCurve_GenerateDebugGeometry {
 extern const float BSBezierCurve_stFactorialTableS[];
 
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 operator*(float t) const {
-    NiPoint3 p = {x * t, y * t, z * t};
-    return p;
-  }
-  void operator+=(const NiPoint3 &rhs) {
-    x += rhs.x;
-    y += rhs.y;
-    z += rhs.z;
-  }
-};
 class NiColorA {
 public:
   NiColorA(float red, float green, float blue, float alpha)

@@ -4671,13 +4671,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct TESObjectREFR {
-    uint8_t pad00[0x10];
-    uint32_t iFormFlags;
-    uint8_t pad14[0x06];
-    uint8_t cFormType;
-};
-
 struct GameScript_BasicEventHandler {
     uint8_t pad00[0x1f8];
     void* rGameVM;

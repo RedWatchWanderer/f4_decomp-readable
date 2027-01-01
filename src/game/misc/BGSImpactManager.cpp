@@ -1,4 +1,6 @@
 // Functions of game/misc/BGSImpactManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
@@ -33,6 +35,9 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTList_CollisionSoundHistoryItem.h"
+
+template <class L, class R> struct ArrayEqualFunctor;
+class BGSFootstepSet;
 
 // @f4 0x140d19080  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSImpactManager_lambda_3917b636_operator_call {
@@ -72,15 +77,6 @@ bool BGSImpactManager_lambda_4b841932_operator_call(void* context, ManagedObject
 // @f4 0x140d19260  game/misc/BGSImpactManager.cpp:1094
 namespace ns_BGSImpactManager_SoundHandlePool_PlayInstance {
 extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
-
-struct NiPoint3
-{
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 struct Source;
 struct Extra;
@@ -636,12 +632,6 @@ struct LandTextureState;
 struct TESWaterForm;
 struct BGSMaterialType;
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct LOADED_REF_DATA {
     uint8_t unk00[0x10];
     TESWaterForm* pCurrentWaterType;
@@ -1119,7 +1109,8 @@ uint32_t AddUnique_BGSFootstepSet_BSScrapArrayAllocator(FunctorArray* arArray, S
 
 // @f4 0x140d1c1b0  bscore/bstarrayalg.h:197
 // src: reasoned name; searches indirect pointer storage from a supplied index.
-unsigned int FindIndirectPointerEntry(void* array, void* const* value, unsigned int start)
+unsigned int FindIndirectPointerEntry(void* array, void* const* value, unsigned int start,
+    const ArrayEqualFunctor<BGSFootstepSet*,BGSFootstepSet*>& arFunctor)
 {
     char* state = static_cast<char*>(array);
     unsigned int result = 0xffffffffu;

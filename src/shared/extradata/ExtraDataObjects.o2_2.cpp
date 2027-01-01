@@ -3312,7 +3312,8 @@ template bool CompareArrays(const Links&, const Links&);
 // @f4 0x1400cbfa0  bscore/bstarrayalg.inl:495
 // src: reasoned name
 bool AreUInt32ArraysEqual(const BSTArrayHeapAllocator* left,
-                          const BSTArrayHeapAllocator* right)
+                          const BSTArrayHeapAllocator* right,
+    const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     const uint32_t isize = reinterpret_cast<const BSTArrayBase*>(left + 1)->size;
     if (reinterpret_cast<const BSTArrayBase*>(right + 1)->size == isize) {
@@ -4014,7 +4015,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESQuest_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_TESQuest_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<TESQuest*,TESQuest*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5916,7 +5918,8 @@ struct BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator
 
 // Removes one element equal to item by moving the last element into its
 // slot, then reports whether the element was present.
-bool RemoveFirstEqualFast_BSScrapArrayAllocator(BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator* arArray, void* const& arValue)
+bool RemoveFirstEqualFast_BSScrapArrayAllocator(BSTArray_BGSKeyword_ptr_BSScrapArrayAllocator* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BGSKeyword const*,BGSKeyword const*>& arFunctor)
 {
     uint32_t size = arArray->base.size;
     uint32_t index = static_cast<uint32_t>(-1);

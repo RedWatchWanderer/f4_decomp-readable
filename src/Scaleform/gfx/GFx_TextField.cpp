@@ -5765,12 +5765,12 @@ class ConcreteFormFactory
 {
 public:
     virtual ~ConcreteFormFactory();
-    virtual void *Scaleform_HashsetCachedNodeEntry_GetCachedHash_Text();
+    virtual void *Scaleform_HashsetCachedNodeEntry_GetCachedHash_Text(unsigned __int64 maskValue);
 
     void *form;
 };
 
-void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry_GetCachedHash_Text()
+void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry_GetCachedHash_Text(unsigned __int64 maskValue)
 {
     return form;
 }

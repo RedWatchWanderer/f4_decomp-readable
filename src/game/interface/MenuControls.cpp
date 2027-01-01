@@ -46,6 +46,9 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct BGSAppPausedEvent;
+
 // @f4 0x1412a7a50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MenuControls_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -1177,7 +1180,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSAppPausedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BGSAppPausedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<BGSAppPausedEvent>*,BSTEventSink<BGSAppPausedEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -1216,10 +1220,11 @@ struct ResourceArray
     uint32_t growth;
     uint32_t count;
 
-    int32_t Find_BSInputEventUser(Resource* const& resource, uint32_t start) const;
+    int32_t Find_BSInputEventUser(Resource* const& resource, uint32_t start, const ArrayEqualFunctor<BSInputEventUser*,BSInputEventUser*>& arFunctor) const;
 };
 
-int32_t ResourceArray::Find_BSInputEventUser(Resource* const& resource, uint32_t start) const
+int32_t ResourceArray::Find_BSInputEventUser(Resource* const& resource, uint32_t start,
+    const ArrayEqualFunctor<BSInputEventUser*,BSInputEventUser*>& arFunctor) const
 {
     int32_t found = -1;
     for (uint32_t index = start; index < count && found == -1; ++index)

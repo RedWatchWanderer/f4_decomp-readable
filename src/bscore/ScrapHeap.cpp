@@ -632,7 +632,7 @@ void ScrapHeap::ScrapHeap_Clean()
 
 // @f4 0x141b14810  bscore/ScrapHeap.cpp:690
 // Does nothing (an empty override or callback).
-void ScrapHeap_SetMaxMemory()
+void ScrapHeap_SetMaxMemory(unsigned int auiMaxMemory)
 {
 }
 
@@ -1470,7 +1470,7 @@ void* ScrapHeap::ScrapHeap_scalar_deleting_dtor(uint32_t flags)
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* address, unsigned long long size, unsigned long allocationType, unsigned long protect);
 
 // src: Windows import (VirtualAlloc with MEM_COMMIT, PAGE_READWRITE); true when the pages were committed. Name unknown.
-bool BSPlatformVirtualCommit(void* apNameC, void* apPtr, unsigned long long aiCommitSize)
+bool BSPlatformVirtualCommit(void* apNameC, void* apPtr, unsigned long long aiCommitSize, unsigned int aiPageSizeFlag, bool abGPU)
 {
     return VirtualAlloc(apPtr, aiCommitSize, 0x1000, 4) != 0;
 }

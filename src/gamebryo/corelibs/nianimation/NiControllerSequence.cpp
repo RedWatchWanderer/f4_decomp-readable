@@ -1110,7 +1110,7 @@ void IDTag::SaveBinary(void* kStream)
 // @f4 0x141c14910  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2320
 uint64_t NiStream_LoadFixedString(uint64_t, uint64_t);
 
-uint64_t NiControllerSequence_IDTag_LoadBinary(uint64_t self, uint64_t kStream)
+uint64_t NiControllerSequence_IDTag_LoadBinary(uint64_t self, uint64_t kStream, void*&)
 {
     NiStream_LoadFixedString(kStream, self);
     NiStream_LoadFixedString(kStream, self + 0x8);

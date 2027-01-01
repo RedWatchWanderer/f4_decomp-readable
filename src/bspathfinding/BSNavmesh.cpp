@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSNavmesh in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -65,6 +66,8 @@
 #include "layout/BSTBTreePolicy_unsigned_short.h"
 #include "layout/BSTScatterTableBase_unsigned_short_unsigned_short.h"
 #include "layout/BSTScatterTableKernel_unsigned_short_unsigned_int.h"
+
+template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x1424ac700  bspathfinding/BSNavmesh.cpp:4064
 namespace ns_BSNavmeshWaypoint_Write {
@@ -2456,13 +2459,6 @@ void BSNavmesh::FlipTriangle(unsigned short aiTriIndex) {
 
 // @f4 0x1424b0830  bspathfinding/BSNavmesh.cpp:1154
 namespace ns_BSNavmesh_ComputeGeometricBounds {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3& operator=(const NiPoint3& p) { x = p.x; y = p.y; z = p.z; return *this; }
-};
 
 struct BSNavmeshVertex {
     NiPoint3 location;
@@ -2673,14 +2669,6 @@ NiPoint3 BSNavmesh::GetCircumCenter(uint16_t apTriangle) const
 
 // @f4 0x1424b2010  bspathfinding/BSNavmesh.cpp:2038
 namespace ns_BSNavmesh_GetCircumCenter2D {
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 struct BSNavmeshVertex {
     NiPoint3 location;
@@ -2812,17 +2800,6 @@ void BSNavmesh_IsPointInsideTriangle(unsigned __int64 auiArg0, unsigned __int64 
 // @f4 0x1424b31b0  bspathfinding/BSNavmesh.cpp:2282
 namespace ns_BSNavmesh_IsPointInsideTriangle_FindTriangleForLocationFilter {
 // src: PC_PDB_2019 0x1424b31b0
-
-class NiPoint3 {
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-	NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 
 struct BSNavmeshTriangle {
 	unsigned short Vertex0;
@@ -3361,17 +3338,6 @@ void BSNavmesh::FindNextSphereIntersectingEdge(
 
 // @f4 0x1424b5180  bspathfinding/BSNavmesh.cpp:2912
 namespace ns_BSNavmesh_FindSphereIntersectingEdge {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 struct Segment {
   NiPoint3 Start, End;
   Segment(const NiPoint3 &a, const NiPoint3 &b)
@@ -7792,7 +7758,8 @@ struct BSTArray_unsigned_short_BSScrapArrayAllocator
     uint32_t iSize;
 };
 
-bool IsInArray_ushort(BSTArray_unsigned_short_BSScrapArrayAllocator* arArray, uint16_t* arValue)
+bool IsInArray_ushort(BSTArray_unsigned_short_BSScrapArrayAllocator* arArray, uint16_t* arValue,
+    const ArrayEqualFunctor<unsigned short,unsigned short>& arFunctor)
 {
     uint32_t count = arArray->iSize;
     int found = -1;

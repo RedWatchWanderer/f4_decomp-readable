@@ -1,47 +1,14 @@
 // Functions of gamebryo/corelibs/nicollision/NiCapsuleSphereIntersector in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "types/Segment.h"
+#include "NiPoint3.h"
 
 // @f4 0x141bfea80  gamebryo/corelibs/nicollision/NiCapsuleSphereIntersector.cpp:55
 namespace ns_NiCapsuleSphereIntersector_ComputeContactInformation {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &p) { *this = p; }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator*(float s) const { return NiPoint3(x * s, y * s, z * s); }
-  NiPoint3 &operator+=(const NiPoint3 &rhs) {
-    x += rhs.x;
-    y += rhs.y;
-    z += rhs.z;
-    return *this;
-  }
-
-  NiPoint3 &operator-=(const NiPoint3 &rhs) {
-    x -= rhs.x;
-    y -= rhs.y;
-    z -= rhs.z;
-    return *this;
-  }
-
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-
-  bool operator==(const NiPoint3 &p) const {
-    return x == p.x && y == p.y && z == p.z;
-  }
-};
 
 struct NiCapsuleBV {
   virtual ~NiCapsuleBV();

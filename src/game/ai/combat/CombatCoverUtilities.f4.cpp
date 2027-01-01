@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/CombatCoverUtilities in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "AITimer.h"
 #include "BSTArray.h"
@@ -3388,27 +3391,6 @@ CombatCoverLocation* CombatCoverActorUtilities::GetCoverLocation(const Actor& ar
 
 // @f4 0x141011c00  game/ai/combat/CombatCoverUtilities.cpp:2918
 namespace ns_CombatCoverActorUtilities_CalculateMantleLocation {
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    inline NiPoint3() {}
-    inline NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    inline NiPoint3(const NiPoint3& arRhs) : x(arRhs.x), y(arRhs.y), z(arRhs.z) {}
-
-    inline NiPoint3 operator-(const NiPoint3& arRhs) const
-    {
-        return NiPoint3(x - arRhs.x, y - arRhs.y, z - arRhs.z);
-    }
-
-    inline float Dot(const NiPoint3& arRhs) const
-    {
-        return x * arRhs.x + y * arRhs.y + z * arRhs.z;
-    }
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {

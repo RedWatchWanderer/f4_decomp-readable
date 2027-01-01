@@ -2142,7 +2142,7 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSScrapArrayAllocator
 // @f4 0x1400116f0  bscore/bststatichashmap.h:46
 namespace ns_StaticAllocator_Allocate {
 // Hands the object pointer straight back.
-void* StaticAllocator_Allocate(void* object)
+void* StaticAllocator_Allocate(void* object, unsigned int auiCount)
 {
     return object;
 }

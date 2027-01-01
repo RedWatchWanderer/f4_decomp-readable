@@ -1,7 +1,10 @@
 // Functions of gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObjectNET.h"
 #include "types/NiInterpolator.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c32440  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:160
 namespace ns_NiBlendPoint3Interpolator_LoadBinary {
@@ -90,14 +93,6 @@ bool IsEqual(NiBlendPoint3Interpolator* object, NiBlendPoint3Interpolator* pkObj
 
 // @f4 0x141c327b0  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:49
 // src: PC_PDB_2019 0x141c327b0
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-    NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-};
 
 
 
@@ -144,34 +139,6 @@ bool NiBlendPoint3Interpolator::StoreSingleValue(float fTime, NiObjectNET* pkInt
 
 // @f4 0x141c32860  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:68
 namespace ns_NiBlendPoint3Interpolator_BlendValues {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 p;
-    p.x = x * scale;
-    p.y = y * scale;
-    p.z = z * scale;
-    return p;
-  }
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-};
 extern const NiPoint3 NiPoint3_ZERO;
 struct NiInterpolator;
 struct InterpolatorMethods {

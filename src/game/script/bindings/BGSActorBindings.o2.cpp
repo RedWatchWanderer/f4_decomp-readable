@@ -14,6 +14,8 @@
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "types/GameScript_DelayFunctor.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x1413a0200  bsscript/bsscripttypetraitsobject.inl:340
 namespace ns_BSScript_TypeTraits_BGSKeyword_GetFromStackFrame_BGSActorBindings {
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
@@ -260,7 +262,7 @@ struct ScriptValue
 ScriptValue* BSScript_Stack_GetStackFrameVariable(StackFrames* stack, StackFrame* frame, uint32_t index, uint32_t pageHint);
 ScriptValueType BSScript_TypeInfo_GetRawType(const ScriptValue* value);
 
-bool BSScript_TypeTraits_bool_GetFromStackFrame(StackFrame* akFrame, uint32_t auiIndex, uint32_t auiPageHint)
+bool BSScript_TypeTraits_bool_GetFromStackFrame(StackFrame* akFrame, uint32_t auiIndex, uint32_t auiPageHint, BSScript::IVirtualMachine& arVM)
 {
     if (auiIndex < akFrame->uiSize)
     {
@@ -7951,7 +7953,7 @@ public:
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
-bool BSScript_TypeTraits_BGSOutfit_TypeMatches(Self* akVar)
+bool BSScript_TypeTraits_BGSOutfit_TypeMatches(Self* akVar, BSScript::IVirtualMachine&)
 {
     bool bisObj = BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT;
     if (bisObj) {
@@ -7994,7 +7996,7 @@ struct Handler {
 };
 
 // BSScript_TypeTraits_BGSPerk_TypeMatches: checks whether the requester may dispatch an item to the handler.
-bool BSScript_TypeTraits_BGSPerk_TypeMatches(Requester* akVar) {
+bool BSScript_TypeTraits_BGSPerk_TypeMatches(Requester* akVar, BSScript::IVirtualMachine&) {
     bool permitted = BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT;
     const bool* flag = &permitted;
     if (*flag) {
@@ -8070,7 +8072,7 @@ inline bool IsObject(const ScriptValue* value)
     return BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
-bool BSScript_TypeTraits_BGSVoiceType_TypeMatches(const ScriptValue* akVar)
+bool BSScript_TypeTraits_BGSVoiceType_TypeMatches(const ScriptValue* akVar, BSScript::IVirtualMachine&)
 {
     const bool bisObj = IsObject(akVar);
     if (!bisObj)
@@ -8225,7 +8227,7 @@ ScriptObject** BSScript_Variable_AsObjectReference(void* a1);
 uint64_t BSScript_Object_GetHandle(ScriptObject* object);
 
 // Checks a VM flag, then asks the VM to validate the handle of the script object.
-bool BSScript_TypeTraits_TESForm_TypeMatches_BGSActorBindings(void* akVar)
+bool BSScript_TypeTraits_TESForm_TypeMatches_BGSActorBindings(void* akVar, BSScript::IVirtualMachine&)
 {
     bool bisObj = (BSScript_TypeInfo_GetRawType() == BSScript::TypeInfo_RawType::OBJECT);
     if (bisObj)
@@ -8314,7 +8316,7 @@ struct Item;
 
 struct Variable
 {
-    bool BSScript_TypeTraits_TESRace_TypeMatches();
+    bool BSScript_TypeTraits_TESRace_TypeMatches(BSScript::IVirtualMachine&);
     bool IsReady();
 };
 
@@ -8323,7 +8325,7 @@ Item** BSScript_Variable_AsObjectReference(Variable* self);
 void* BSScript_Object_GetHandle(Item* item);
 
 bool Variable::IsReady() { return BSScript_TypeInfo_GetRawType(this) == BSScript::TypeInfo_RawType::OBJECT; }
-bool Variable::BSScript_TypeTraits_TESRace_TypeMatches()
+bool Variable::BSScript_TypeTraits_TESRace_TypeMatches(BSScript::IVirtualMachine&)
 {
     bool bisObj = BSScript_TypeInfo_GetRawType(this) == BSScript::TypeInfo_RawType::OBJECT;
     Item** pobj = bisObj ? BSScript_Variable_AsObjectReference(this) : 0;

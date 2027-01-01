@@ -46,6 +46,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1405a9f10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -2045,7 +2047,8 @@ void Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_eb0f7f22
 
 // @f4 0x1405ac590  bscore/bstarrayalg.h:197
-int32_t Find_IDLE_ANIM_ROOT(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_IDLE_ANIM_ROOT(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<IDLE_ANIM_ROOT*,IDLE_ANIM_ROOT*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -2089,7 +2092,7 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESIdleForm(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_TESIdleForm(BSTPointerArray* array, void* const* key, uint32_t startIndex, const ArrayEqualFunctor<TESIdleForm*,TESIdleForm*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -2333,7 +2336,7 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_TESIdleForm(PointerArray* arArray, void** arValue)
+bool RemoveFirstEqual_TESIdleForm(PointerArray* arArray, void** arValue, const ArrayEqualFunctor<TESIdleForm*,TESIdleForm*>& arFunctor)
 {
     uint32_t index = 0xFFFFFFFF;
     for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {

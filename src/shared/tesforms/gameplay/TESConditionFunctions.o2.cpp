@@ -43,6 +43,8 @@
 #include "layout/EquippedItem.h"
 #include "layout/PlayerCharacter.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x1404da680  game/ai/AIProcess.h:1395
 namespace ns_TESConditionFunctions_lambda_151a48a7_operator_call {
 struct Target;
@@ -2909,7 +2911,7 @@ struct TargetObject {
     uint32_t unk_field_8;
 };
 
-int32_t BSScript_TypeTraits_int_ExtractFromVariable(TargetObject* akVar) {
+int32_t BSScript_TypeTraits_int_ExtractFromVariable(TargetObject* akVar, BSScript::IVirtualMachine&) {
     if (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::INT) {
         return (int32_t)akVar->unk_field_2;
     }
@@ -2928,7 +2930,7 @@ struct Variable {
     float unk_field_8;
 };
 
-float BSScript_TypeTraits_float_ExtractFromVariable(Variable* akVar) {
+float BSScript_TypeTraits_float_ExtractFromVariable(Variable* akVar, BSScript::IVirtualMachine&) {
     if (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::FLOAT) {
         return akVar->unk_field_8;
     }
@@ -5285,7 +5287,7 @@ ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t alignment);
 
 // src: thread scrap heap allocation with a 56-byte element stride and 8-byte alignment.
-void* AllocateScrapRecords(void*, size_t aiCount)
+void* AllocateScrapRecords(void*, size_t aiCount, const void*)
 {
     const size_t recordSize = 56;
     const size_t uiallocSizeC = aiCount * recordSize;
@@ -5307,7 +5309,7 @@ ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* allocation);
 
 // src: thread scrap heap lookup followed by deallocation through the returned heap.
-void FreeScrapRecords(void*, void* apPointer)
+void FreeScrapRecords(void*, void* apPointer, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

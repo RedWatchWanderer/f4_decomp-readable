@@ -9239,7 +9239,7 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_AllocatorBaseLH_323_Alloc(void* pheapAddr, void* size)
+void Scaleform_AllocatorBaseLH_323_Alloc(void* pheapAddr, void* size, const char*, unsigned int)
 {
     Parameters parameters;
     parameters.value = 0x143;
@@ -9309,7 +9309,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_AllocatorBaseLH_331_Alloc(void* pheapAddr, void* size)
+void Scaleform_AllocatorBaseLH_331_Alloc(void* pheapAddr, void* size, const char*, unsigned int)
 {
     Info info;
     info.unknown000 = 0x14b;
@@ -9418,7 +9418,7 @@ struct MemoryHeap {
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_AllocatorBaseLH_340_Alloc(void* pheapAddr, void* size)
+void Scaleform_AllocatorBaseLH_340_Alloc(void* pheapAddr, void* size, const char*, unsigned int)
 {
     uint32_t code[4];
     MemoryHeap* manager = Scaleform_Memory_pGlobalHeap;
@@ -18096,12 +18096,12 @@ void ConstructorMov<GFx::AS3::Value>::ConstructArray(void* p, unsigned __int64 c
 
 // @f4 0x142086960  Scaleform/kernel/sf_allocator.h:281
 // Empty stub: returns immediately without touching any state.
-void Scaleform_ConstructorPOD_unsigned_char_ConstructArray() {
+void Scaleform_ConstructorPOD_unsigned_char_ConstructArray(void*, unsigned __int64) {
 }
 
 // @f4 0x142086970  Scaleform/kernel/sf_allocator.h:281
 // Empty stub: returns immediately without touching any state.
-void Scaleform_ConstructorPOD_Scaleform_GFx_AS3_VMAbcFile_ConstructArray() {
+void Scaleform_ConstructorPOD_Scaleform_GFx_AS3_VMAbcFile_ConstructArray(void*, unsigned __int64) {
 }
 
 // @f4 0x142086980  Scaleform/kernel/sf_allocator.h:291
@@ -18113,7 +18113,7 @@ void Scaleform_ConstructorPOD_ConstructArray_GFx(void* dst, unsigned __int64 cou
 
 // @f4 0x1420869a0  Scaleform/kernel/sf_allocator.h:281
 // Empty stub: returns immediately without touching any state.
-void Scaleform_ConstructorPOD_unsigned_int64_ConstructArray_AS3_All() {
+void Scaleform_ConstructorPOD_unsigned_int64_ConstructArray_AS3_All(void*, unsigned __int64) {
 }
 
 // @f4 0x1420869b0  Scaleform/kernel/sf_allocator.h:291

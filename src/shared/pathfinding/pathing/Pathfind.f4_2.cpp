@@ -1,4 +1,7 @@
 // Functions of shared/pathfinding/pathing/Pathfind in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -17,58 +20,6 @@ namespace ns_Pathing_FindClosePointViaNavMesh {
 class BSNavmeshInfo;
 class BSPathingCell;
 class BSPathingRequest;
-
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() throw() {}
-  NiPoint3(float ax, float ay, float az) throw() : x(ax), y(ay), z(az) {}
-  NiPoint3(const NiPoint3 &o) throw() : x(o.x), y(o.y), z(o.z) {}
-  NiPoint3 &operator=(const NiPoint3 &o) throw() {
-    x = o.x;
-    y = o.y;
-    z = o.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &o) const throw() {
-    return NiPoint3(x - o.x, y - o.y, z - o.z);
-  }
-  NiPoint3 operator+(const NiPoint3 &o) const throw() {
-    return NiPoint3(x + o.x, y + o.y, z + o.z);
-  }
-  NiPoint3 operator*(float s) const throw() {
-    return NiPoint3(x * s, y * s, z * s);
-  }
-  NiPoint3 &operator+=(const NiPoint3 &o) throw() {
-    x += o.x;
-    y += o.y;
-    z += o.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float s) throw() {
-    x *= s;
-    y *= s;
-    z *= s;
-    return *this;
-  }
-  float SqrLength() const throw() { return x * x + y * y + z * z; }
-  float Length() const throw() { return sqrtf(x * x + y * y + z * z); }
-  __forceinline float Unitize() throw() {
-    float length = Length();
-    if (length > 1e-6f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      x = 0.0f;
-      y = 0.0f;
-      z = 0.0f;
-      length = 0.0f;
-    }
-    return length;
-  }
-};
 
 extern BSNavmeshInfo *BSNavmesh_QNavmeshInfo(const class BSNavmesh *) throw();
 
@@ -362,12 +313,6 @@ public:
     DoorPointer(const RefHandle& door) {
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(door, *this);
     }
-};
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& location) : x(location.x), y(location.y), z(location.z) {}
 };
 class TESWorldSpace;
 class TESObjectCELL;

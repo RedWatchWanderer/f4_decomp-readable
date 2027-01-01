@@ -1,30 +1,15 @@
 // Functions of game/interface/menus/PipboyMapMenu in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NiPoint3.h"
 
 // @f4 0x140b88720  game/interface/menus/PipboyMapMenu.cpp:170
 namespace ns_nsPipboy_LocalMap_GetLocalMapCameraExtents {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &b) : x(b.x), y(b.y), z(b.z) {}
-  NiPoint3 &operator=(const NiPoint3 &b) {
-    x = b.x;
-    y = b.y;
-    z = b.z;
-    return *this;
-  }
-  NiPoint3 operator+(const NiPoint3 &b) const {
-    return NiPoint3(x + b.x, y + b.y, z + b.z);
-  }
-  NiPoint3 operator*(float s) const { return NiPoint3(x * s, y * s, z * s); }
-  bool operator==(const NiPoint3 &b) const {
-    return x == b.x && y == b.y && z == b.z;
-  }
-};
 struct Frustum {
   float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
   bool m_bOrtho;

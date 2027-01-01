@@ -695,7 +695,7 @@ float AiFormulas_AVDeriveRegenRate(void* secondary, void* arg)
 
 extern float fVoiceRateBase_uValue_str;
 
-float AiFormulas_AVDeriveVoiceRate()
+float AiFormulas_AVDeriveVoiceRate(const ActorValueOwner* apActor, const ActorValueInfo& arInfo)
 {
     return fVoiceRateBase_uValue_str;
 }
@@ -705,7 +705,7 @@ float AiFormulas_AVDeriveVoiceRate()
 
 extern float fDefaultBowSpeedBonus_uValue_str;
 
-float AiFormulas_AVDeriveBowSpeedBonus()
+float AiFormulas_AVDeriveBowSpeedBonus(const ActorValueOwner* apActor, const ActorValueInfo& arInfo)
 {
     return fDefaultBowSpeedBonus_uValue_str;
 }

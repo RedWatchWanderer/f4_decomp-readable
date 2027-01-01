@@ -251,7 +251,7 @@ struct Object
 extern unsigned char hkSlot_vftable[];
 extern unsigned char hkSignal2_Slot_vftable_hknpBodyId[];
 
-Object* hkSignal2_Slot_ctor_hknpUniqueBodyIdHitCollector(Object* apArg1, void* _slots, void* object)
+Object* hkSignal2_Slot_ctor_hknpUniqueBodyIdHitCollector(Object* apArg1, void* _slots, void* object, const char* name)
 {
     apArg1->m0 = hkSlot_vftable;
     uintptr_t value = *(uintptr_t*)_slots;

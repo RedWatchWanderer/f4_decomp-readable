@@ -8584,7 +8584,7 @@ struct Unk {
     void* value08;
 };
 
-void* Scaleform_HashsetCachedNodeEntry_GetCachedHash_FontData(Unk* self) {
+void* Scaleform_HashsetCachedNodeEntry_GetCachedHash_FontData(Unk* self, unsigned __int64 maskValue) {
     return self->value08;
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_GetCachedHash_FontData
@@ -8596,11 +8596,11 @@ public:
     void* unk00;
     void* unk08;
 
-    void* Scaleform_HashsetCachedNodeEntry_GetCachedHash_ResourcePtr();
+    void* Scaleform_HashsetCachedNodeEntry_GetCachedHash_ResourcePtr(unsigned __int64 maskValue);
 };
 
 // Returns the pointer held at offset 8 of the object.
-void* Unk14230A460::Scaleform_HashsetCachedNodeEntry_GetCachedHash_ResourcePtr()
+void* Unk14230A460::Scaleform_HashsetCachedNodeEntry_GetCachedHash_ResourcePtr(unsigned __int64 maskValue)
 {
     return unk08;
 }

@@ -94,6 +94,9 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class MenuModeCounterChangedEvent;
+
 // @f4 0x140c8bdf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESAudio_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -838,11 +841,6 @@ void TESObjectREFR_GetHandle(void* object, uint32_t* out);
 void TESAudio_ClearAcousticSpace(void* ptr);
 
 class TESBoundObject;
-struct TESObjectREFR
-{
-    uint8_t unk000[0xe0];
-    TESBoundObject* data_pObjectReference;
-};
 
 void TESAudio_ExitAcousticSpaceBound(TESObjectREFR& arSpaceRef)
 {
@@ -853,7 +851,7 @@ void TESAudio_ExitAcousticSpaceBound(TESObjectREFR& arSpaceRef)
 
     if (hCurrentSpaceRef == hexitSpaceRef)
     {
-        void* target = arSpaceRef.data_pObjectReference;
+        void* target = arSpaceRef.data.pObjectReference;
         if (target != 0)
         {
             TESAudio_ClearAcousticSpace(target);
@@ -6198,7 +6196,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_MenuModeCounterChangedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_MenuModeCounterChangedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<MenuModeCounterChangedEvent>*,BSTEventSink<MenuModeCounterChangedEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -6229,7 +6228,7 @@ int32_t Find_BSTEventSink_MenuModeCounterChangedEvent(BSTArray_BSTEventSink_Menu
 }   // namespace ns_Find_BSTEventSink_MenuModeCounterChangedEvent
 
 // @f4 0x140c93b00  bscore/bstarrayalg.h:197
-uint32_t Find_BGSMusicType(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_BGSMusicType(uint8_t* arr, const uint64_t* key, uint32_t start, const ArrayEqualFunctor<BGSMusicType*,BGSMusicType*>& arFunctor)
 {
     uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 24);
     uint32_t idx = static_cast<uint32_t>(-1);
@@ -15172,7 +15171,7 @@ void BSTScatterTableKernel_NoOpFunctor_SnapTransitionData()
 // @f4 0x140c9c930  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSScene_float_BSTScatterTableScrapAllocator {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSScene_float_BSTScatterTableScrapAllocator()
+void BSTScatterTableKernel_NoOpFunctor_BGSScene_float_BSTScatterTableScrapAllocator(const BGSScene* const&, const float&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSScene_float_BSTScatterTableScrapAllocator

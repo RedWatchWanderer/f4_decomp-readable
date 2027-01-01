@@ -22,6 +22,8 @@
 #include "layout/StringDataPtr.h"
 #include "layout/fl_Domain.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x14219ae30  Scaleform/gfx/as3/obj/as3_obj_function.cpp:316
 namespace ns_Scaleform_GFx_AS3_Instances_FunctionBase_PushResult {
 struct Record;
@@ -191,7 +193,7 @@ void Scaleform_DelegatedFile_Read(Object* apArg1)
 namespace ns_Scaleform_AllocatorBaseLH_328_Realloc {
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_AllocatorBaseLH_328_Realloc(uint64_t p,uint64_t newSize)
+void Scaleform_AllocatorBaseLH_328_Realloc(uint64_t p,uint64_t newSize, const char*, unsigned int)
 {
                      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Realloc((void *)p, (uint64_t)(newSize));
   return;
@@ -8791,7 +8793,8 @@ struct Object
 
 void Scaleform_ArrayDataBase_Reserve_XMLParser(Scaleform_ArrayDataBase* array, void* arg, uint64_t newCapacity);
 
-void Scaleform_GFx_AS3_XMLParser_StartDoctypeDeclExpatCallback(Object* userData)
+void Scaleform_GFx_AS3_XMLParser_StartDoctypeDeclExpatCallback(Object* userData, const char* doctypeName, const char* sysid, const char* pubid,
+    int has_internal_subset)
 {
     uint64_t count = userData->entries.Size;
     void* arg = userData->arg;
@@ -17360,7 +17363,8 @@ void* Scaleform_GFx_AS3_Instances_fl_RegExp_ToString(void* source, LocalRefCount
 void Scaleform_GFx_AS3_Value_Assign_ASString(void* context, void* value);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 
-void Scaleform_GFx_AS3_Instances_fl_RegExp_toStringProto(void* ti, void* vm, Value* source, void* result)
+void Scaleform_GFx_AS3_Instances_fl_RegExp_toStringProto(void* ti, void* vm, Value* source, void* result, unsigned int argc,
+    const Scaleform::GFx::AS3::Value* argv)
 {
     LocalRefCounted* local;
     void* value = Scaleform_GFx_AS3_Instances_fl_RegExp_ToString(source->unk10, &local);

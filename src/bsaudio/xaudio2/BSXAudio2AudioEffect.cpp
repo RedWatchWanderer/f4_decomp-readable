@@ -20,6 +20,8 @@
 #include "shared/PoolOwner.h"
 #include "shared/ScatterEntry.h"
 
+class BSFixedString;
+
 // @f4 0x141b037f0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:469
 namespace ns_BSXAudio2AudioEffects_GetEffect {
 // src: PC_PDB_2019 0x141b037f0
@@ -517,7 +519,7 @@ unsigned char BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(void*, void*, int
 void BSTScatterTableBase_Rehash_BSCXAPOWrapper(void*);
 void BSCRC32_GenerateCRC_2(void*, int, int);
 
-void* AutoRegisterBSCXAPOCreator_ctor(void* apArg1, int auiID, void* apCreatorFcn)
+void* AutoRegisterBSCXAPOCreator_ctor(void* apArg1, int auiID, void* apCreatorFcn, const BSFixedString& arName)
 {
     int tmp;
     unsigned char oldVal[16];

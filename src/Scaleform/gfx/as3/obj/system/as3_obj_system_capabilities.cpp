@@ -16,6 +16,8 @@
 #include "shared/RefObject.h"
 #include "shared/ASStringNode.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x1422a7250  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_IME_2 {
 // Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Classes::fl_system::IME,2,bool>::Func
@@ -254,7 +256,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_4_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_4)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_IME(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_IME(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_4(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_4_at_8 + obj->value_VNumber, result, obj, result);
 }
@@ -562,7 +564,8 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_System_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_System)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_0(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_0(int32_t first, void* vm, Value* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_System(Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_System_at_8 + obj->value_VNumber, result, obj, result);
 }
@@ -786,7 +789,8 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_3_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_3)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_3(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_3(int32_t first, void* vm, Value* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_3(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_3_at_8 + obj->unknown010, result, obj, result);
 }
@@ -803,7 +807,8 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_4_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_4)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_4(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_4(int32_t first, void* vm, Value* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_4(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_4_at_8 + obj->unknown010, result, obj, result);
 }
@@ -820,7 +825,8 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_System_5_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_System_5)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_5(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_5(int32_t first, void* vm, Value* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_System_5(Scaleform_GFx_AS3_ThunkFunc0_Method_System_5_at_8 + obj->unknown010, result, obj, result);
 }

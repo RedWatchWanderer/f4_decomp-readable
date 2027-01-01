@@ -596,7 +596,7 @@ struct hkFreeList
     void* second;
 };
 
-int32_t hkFreeList_getSortedBlockHeads(hkFreeList* holder, void** heads)
+int32_t hkFreeList_getSortedBlockHeads(hkFreeList* holder, void** heads, int numHeads)
 {
     holder->first = hkAlgorithm_sortList_hkFreeList_Block(holder->first);
     holder->second = hkAlgorithm_sortList_hkFreeList_Block(holder->second);

@@ -7945,10 +7945,10 @@ void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, size_t alignment);
 
 struct ScratchEntryAllocator
 {
-    void* BSTThreadScrapSTLAllocator_allocate_lambda_b71d28fc(size_t count);
+    void* BSTThreadScrapSTLAllocator_allocate_lambda_b71d28fc(size_t count, const void*);
 };
 
-void* ScratchEntryAllocator::BSTThreadScrapSTLAllocator_allocate_lambda_b71d28fc(size_t aiCount)
+void* ScratchEntryAllocator::BSTThreadScrapSTLAllocator_allocate_lambda_b71d28fc(size_t aiCount, const void*)
 {
     const size_t entrySize = 48;
     const size_t entryAlignment = 8;
@@ -7976,7 +7976,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_lambda_b71d28fc(ScrapAllocator*, void* apPointer)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_b71d28fc(ScrapAllocator*, void* apPointer, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

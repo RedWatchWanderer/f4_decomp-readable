@@ -7881,7 +7881,7 @@ void Scaleform_Render_ContextImpl_ContextData_ImplMixin_Destroy_TreeRoot(Object*
 
 // @f4 0x1420ff530  Scaleform/kernel/sf_allocator.h:359
 // Does nothing (an empty override or callback).
-void Scaleform_ConstructorMov_Scaleform_GFx_DisplayObject_Destruct()
+void Scaleform_ConstructorMov_Scaleform_GFx_DisplayObject_Destruct(Scaleform::GFx::DisplayObject** p)
 {
 }
 
@@ -8673,14 +8673,14 @@ void* Scaleform_GFx_LoadStates_GetBindStates(void* self, void* a2)
 
 // @f4 0x1421003d0  Scaleform/kernel/sf_hash.h:162
 // Answers the block's secondary link.
-void* Scaleform_HashsetCachedEntry_GetCachedHash_StateBagImpl(void** block)
+void* Scaleform_HashsetCachedEntry_GetCachedHash_StateBagImpl(void** block, unsigned __int64 maskValue)
 {
     return block[1];
 }
 
 // @f4 0x1421003e0  Scaleform/kernel/sf_hash.h:162
 // Answers the block's secondary link.
-void* Scaleform_HashsetCachedEntry_GetCachedHash_Ptr(void** block)
+void* Scaleform_HashsetCachedEntry_GetCachedHash_Ptr(void** block, unsigned __int64 maskValue)
 {
     return block[1];
 }
@@ -10759,11 +10759,11 @@ public:
 class Movie
 {
 public:
-    void Scaleform_GFx_Movie_GetVariableArray(void* a, void* b, void* c, void* d);
+    void Scaleform_GFx_Movie_GetVariableArray(void* a, void* b, void* c, void* d, unsigned int count);
     char pad00[0x18];
     ASMovieRootBase* target;
 };
-void Movie::Scaleform_GFx_Movie_GetVariableArray(void* type, void* ppathToVar, void* index, void* pdata)
+void Movie::Scaleform_GFx_Movie_GetVariableArray(void* type, void* ppathToVar, void* index, void* pdata, unsigned int count)
 {
     target->Call(type, ppathToVar, index, pdata);
 }

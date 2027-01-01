@@ -48,7 +48,8 @@ struct MemoryHeap
 extern void* MemoryHeap_vftable[];
 void AbstractHeap_ctor(MemoryHeap*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned char, unsigned char);
 
-MemoryHeap* MemoryHeap_ctor_uint(MemoryHeap* apThis, unsigned __int64 aiSize, unsigned __int64 aiInitialSize, unsigned __int64 apName)
+MemoryHeap* MemoryHeap_ctor_uint(MemoryHeap* apThis, unsigned __int64 aiSize, unsigned __int64 aiInitialSize, unsigned __int64 apName,
+    unsigned int aJunk)
 {
 	AbstractHeap_ctor(apThis, aiSize, aiInitialSize, apName, 0x10000, 0, 1);
 	apThis->pVtable = MemoryHeap_vftable;

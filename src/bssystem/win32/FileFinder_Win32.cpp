@@ -11,7 +11,7 @@
 // @f4 0x141b67c80  bssystem/win32/FileFinder_Win32.cpp:90
 namespace ns_FileFinder_SearchCWD {
 // src: reasoned; true when bit 1 of the flags is clear. Name unknown.
-bool FileFinder_SearchCWD(void* unused, unsigned int aiFlags)
+bool FileFinder_SearchCWD(void* unused, unsigned int aiFlags, int)
 {
     return !((aiFlags >> 1) & 1);
 }
@@ -19,7 +19,7 @@ bool FileFinder_SearchCWD(void* unused, unsigned int aiFlags)
 
 // @f4 0x141b67ca0  bssystem/win32/FileFinder_Win32.cpp:95
 // src: reasoned; true when bit 2 of the flags is clear. Name unknown.
-bool FileFinder_SearchAlternateSubdirectories(void* unused, unsigned int aiFlags)
+bool FileFinder_SearchAlternateSubdirectories(void* unused, unsigned int aiFlags, int)
 {
     return !((aiFlags >> 2) & 1);
 }

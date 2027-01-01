@@ -9,6 +9,9 @@
 #include "NiBound.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class BSLight;
+
 // @f4 0x1428b0b80
 namespace Umbra_QueryState_ctor {
 struct BufferContext {
@@ -480,7 +483,7 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_BSLight(PointerArray* arArray, void** arValue)
+bool RemoveFirstEqual_BSLight(PointerArray* arArray, void** arValue, const ArrayEqualFunctor<BSLight*,BSLight*>& arFunctor)
 {
     uint32_t index = 0xFFFFFFFF;
     for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {

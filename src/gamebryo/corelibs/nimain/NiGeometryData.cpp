@@ -770,11 +770,11 @@ struct NiGeometryData {
     uint64_t NormalA;
     uint64_t ColorA;
     void** TextureA;
-    void CreateTextures(bool clear);
+    void CreateTextures(bool clear, unsigned short usSets);
 };
 
 // Allocates the slot table on first use (marking it owned) and optionally clears it.
-void NiGeometryData::CreateTextures(bool bInitialize) {
+void NiGeometryData::CreateTextures(bool bInitialize, unsigned short usSets) {
     if (!TextureA) {
         uint32_t size = m_usVertices * 8;
         TextureA = static_cast<void**>(GetMemoryManager().Allocate(size, 4, true));

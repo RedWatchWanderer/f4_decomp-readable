@@ -8094,43 +8094,6 @@ void* GameScript_mem_ObjectReference_GetTransitionCell(void* apVM, uint32_t auiS
 
 // @f4 0x141408110  game/script/bindings/BGSTESObjectREFRBindings.cpp:5893
 namespace ns_GameScript_mem_ObjectReference_GetWidth {
-class TESObjectREFR
-{
-public:
-    virtual ~TESObjectREFR();
-    virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void Unk05();
-    virtual void Unk06(); virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial();
-    virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
-    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame();
-    virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType();
-    virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox(); virtual void SetDelete();
-    virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform(); virtual void LoadPreviewTransform();
-    virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater(); virtual void Unk32();
-    virtual void Unk33(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
-    virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID(); virtual void IsParentForm();
-    virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate(); virtual void SetFormID();
-    virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate(); virtual void GetPreviewTransform(); virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void Predestroy(); virtual void PreModelLoaderQueueing();
-    virtual void Unk4C(); virtual void Unk4D(); virtual void IsTalking(); virtual void ForceEditorLocation(); virtual void Update3DPosition();
-    virtual void UpdateSoundCallBack(); virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC(); virtual void GetPreviousDynamicIdleCRCS(); virtual void GetFullLODRef();
-    virtual void SetFullLODRef(); virtual void GetSequencer(); virtual void QCanUpdateSync(); virtual void GetAllowPromoteToPersistent(); virtual void DoesFloat();
-    virtual void CheckForCurrentAliasPackage(); virtual void GetCurrentScene(); virtual void SetCurrentScene(); virtual void UpdateInDialogue(); virtual void GetExclusiveBranch();
-    virtual void SetExclusiveBranch(); virtual void StopCurrentDialogue(); virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue(); virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause(); virtual void GetActorCause(); virtual void GetActorWidthOrRefDiameter(); virtual void GetActorHeightOrRefBound(); virtual void GetStartingAngle();
-    virtual void GetStartingLocation(); virtual void SetStartingPosition(); virtual void UpdateRefLight(); virtual void RemoveItem(); virtual void AddWornOutfitImpl();
-    virtual void AddWornItem(); virtual void Unk70(); virtual void Unk71(); virtual void SetEquipStateLocked(); virtual void SendContainerChangedEvent();
-    virtual void UnequipArmorFromSlot(); virtual void RemoveAllObjectsWorn(); virtual void PostRemoveWornObject(); virtual void Set3DUpdateFlag(); virtual void ClearAll3DUpdateFlags();
-    virtual void AdjustItemWeight(); virtual void AddObjecttoContainer(); virtual void GetLookingAtLocation(); virtual void GetMagicCaster(); virtual void GetMagicTarget();
-    virtual void IsChild(); virtual void GetTemplateActorBase(); virtual void SetTemplateActorBase(); virtual void GetFaceNodeSkinned(); virtual void GetFaceNode();
-    virtual void ClampToGround(); virtual void DetachHavok(); virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData();
-    virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void Unk8B(); virtual void Unk8C();
-    virtual void GetFullyLoaded3D(); virtual void Is3rdPersonVisible(); virtual void PopulateGraphProjectsToLoad(); virtual void GetTESModel(); virtual void GetVisualsRace();
-    virtual void GetPhysicsTransform();
-    virtual NiPoint3 GetBoundMin() const;  // slot 0x93
-    virtual NiPoint3 GetBoundMax() const;  // slot 0x94
-};
 
 namespace BSScript
 {
@@ -10445,158 +10408,6 @@ bool ModelLoader_IsReferenceQueued(void* global, void* object);
 uint32_t TES_GetCellPriority(void* manager, void* target, uint32_t flags);
 void ModelLoader_QueueReference(void* global, void* object, uint32_t value, uint32_t extra);
 
-struct TESObjectREFR
-{
-    virtual void unk000() = 0;
-    virtual void GetFormComponentType() = 0;
-    virtual void InitializeDataComponent() = 0;
-    virtual void ClearDataComponent() = 0;
-    virtual void InitComponent() = 0;
-    virtual void unk028() = 0;
-    virtual void unk030() = 0;
-    virtual void InitializeData() = 0;
-    virtual void ClearData() = 0;
-    virtual void Load() = 0;
-    virtual void LoadPartial() = 0;
-    virtual void LoadEdit() = 0;
-    virtual void CreateDuplicateForm() = 0;
-    virtual void AddChange() = 0;
-    virtual void RemoveChange() = 0;
-    virtual void FindInFileFast() = 0;
-    virtual void CheckSaveGame() = 0;
-    virtual void SaveGame() = 0;
-    virtual void LoadGame() = 0;
-    virtual void InitLoadGame() = 0;
-    virtual void FinishLoadGame() = 0;
-    virtual void Revert() = 0;
-    virtual void InitItemImpl() = 0;
-    virtual void GetRevertFile() = 0;
-    virtual void GetDescriptionOwnerFile() = 0;
-    virtual void GetSavedFormType() = 0;
-    virtual void GetFormDetailedString() = 0;
-    virtual void GetKnown() = 0;
-    virtual void GetRandomAnim() = 0;
-    virtual void GetPlayable() = 0;
-    virtual void IsHeadingMarker() = 0;
-    virtual void IsHeadtrackMarker() = 0;
-    virtual void GetDangerous() = 0;
-    virtual void QHasCurrents() = 0;
-    virtual void GetObstacle() = 0;
-    virtual void QIsLODLandObject() = 0;
-    virtual void GetOnLocalMap() = 0;
-    virtual void GetMustUpdate() = 0;
-    virtual void SetOnLocalMap() = 0;
-    virtual void GetIgnoredBySandbox() = 0;
-    virtual void SetDelete() = 0;
-    virtual void SetAltered() = 0;
-    virtual void SaveObjectBound() = 0;
-    virtual void LoadObjectBound() = 0;
-    virtual void SavePreviewTransform() = 0;
-    virtual void LoadPreviewTransform() = 0;
-    virtual void IsBoundObject() = 0;
-    virtual void IsObject() = 0;
-    virtual void IsMagicItem() = 0;
-    virtual void IsWater() = 0;
-    virtual void unk190() = 0;
-    virtual void unk198() = 0;
-    virtual void GetRefCount() = 0;
-    virtual void GetTextForParsedSubTag() = 0;
-    virtual void Copy() = 0;
-    virtual void BelongsInGroup() = 0;
-    virtual void CreateGroupData() = 0;
-    virtual void GetFormEditorIDLength() = 0;
-    virtual void GetFormEditorID() = 0;
-    virtual void SetFormEditorID() = 0;
-    virtual void IsParentForm() = 0;
-    virtual void IsParentFormTree() = 0;
-    virtual void IsFormTypeChild() = 0;
-    virtual void LoopingActivate() = 0;
-    virtual void Activate() = 0;
-    virtual void SetFormID() = 0;
-    virtual void GetObjectTypeName() = 0;
-    virtual void QAvailableInGame() = 0;
-    virtual void GetObjectTemplate() = 0;
-    virtual void GetPreviewTransform() = 0;
-    virtual void GetSoundTagComponent() = 0;
-    virtual void GetFilledSlots() = 0;
-    virtual void GetFilledSlotsImpl() = 0;
-    virtual void GetDesirability() = 0;
-    virtual void Predestroy() = 0;
-    virtual void PreModelLoaderQueueing() = 0;
-    virtual void unk260() = 0;
-    virtual void unk268() = 0;
-    virtual void IsTalking() = 0;
-    virtual void ForceEditorLocation() = 0;
-    virtual void Update3DPosition() = 0;
-    virtual void UpdateSoundCallBack() = 0;
-    virtual void SetDialoguewithPlayer() = 0;
-    virtual void AddDynamicIdleCRC() = 0;
-    virtual void GetPreviousDynamicIdleCRCS() = 0;
-    virtual void GetFullLODRef() = 0;
-    virtual void SetFullLODRef() = 0;
-    virtual void GetSequencer() = 0;
-    virtual void QCanUpdateSync() = 0;
-    virtual void GetAllowPromoteToPersistent() = 0;
-    virtual void DoesFloat() = 0;
-    virtual void CheckForCurrentAliasPackage() = 0;
-    virtual void GetCurrentScene() = 0;
-    virtual void SetCurrentScene() = 0;
-    virtual void UpdateInDialogue() = 0;
-    virtual void GetExclusiveBranch() = 0;
-    virtual void SetExclusiveBranch() = 0;
-    virtual void StopCurrentDialogue() = 0;
-    virtual void FadeCurrentDialogue() = 0;
-    virtual void PauseCurrentDialogue() = 0;
-    virtual void ResumeCurrentDialogue() = 0;
-    virtual void SetActorCause() = 0;
-    virtual void GetActorCause() = 0;
-    virtual void GetActorWidthOrRefDiameter() = 0;
-    virtual void GetActorHeightOrRefBound() = 0;
-    virtual void GetStartingAngle() = 0;
-    virtual void GetStartingLocation() = 0;
-    virtual void SetStartingPosition() = 0;
-    virtual void UpdateRefLight() = 0;
-    virtual void RemoveItem() = 0;
-    virtual void AddWornOutfitImpl() = 0;
-    virtual void AddWornItem() = 0;
-    virtual void unk380() = 0;
-    virtual void unk388() = 0;
-    virtual void SetEquipStateLocked() = 0;
-    virtual void SendContainerChangedEvent() = 0;
-    virtual void UnequipArmorFromSlot() = 0;
-    virtual void RemoveAllObjectsWorn() = 0;
-    virtual void PostRemoveWornObject() = 0;
-    virtual void Set3DUpdateFlag(uint32_t code) = 0;
-    virtual void ClearAll3DUpdateFlags() = 0;
-    virtual void AdjustItemWeight() = 0;
-    virtual void AddObjecttoContainer() = 0;
-    virtual void GetLookingAtLocation() = 0;
-    virtual void GetMagicCaster() = 0;
-    virtual void GetMagicTarget() = 0;
-    virtual void IsChild() = 0;
-    virtual void GetTemplateActorBase() = 0;
-    virtual void SetTemplateActorBase() = 0;
-    virtual void GetFaceNodeSkinned() = 0;
-    virtual void GetFaceNode() = 0;
-    virtual void ClampToGround() = 0;
-    virtual void DetachHavok() = 0;
-    virtual void InitHavok() = 0;
-    virtual void Load3D() = 0;
-    virtual void Release3DRelatedData() = 0;
-    virtual void Set3D(uint32_t mode, uint8_t flag) = 0;
-    virtual void ShouldBackgroundClone() = 0;
-    virtual void IsReadyForAttach() = 0;
-    virtual void unk458() = 0;
-    virtual void* Get3D() = 0;
-
-    uint8_t unk08[8];
-    uint32_t iFormFlags;
-    uint8_t unk14[6];
-    uint8_t cFormType;
-    uint8_t unk1b[0x9d];
-    void* pParentCell;
-};
-
 void GameScript_A0x4e78afc4_Reload3DHelper(TESObjectREFR* arRef)
 {
     TESObjectREFR* match = (arRef->cFormType == ACHR_ID) ? arRef : nullptr;
@@ -12634,11 +12445,6 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsCreated_ObjectRe
 
 // @f4 0x141416370  game/script/bindings/BGSTESObjectREFRBindings.cpp:9364
 namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsDeleted_ObjectReference_IsDeleted {
-struct TESObjectREFR
-{
-    unsigned char unknown[0x10];
-    unsigned iFormFlags;
-};
 
 unsigned char GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsDeleted_ObjectReference_IsDeleted(void*, void*, const TESObjectREFR* apSelf)
 {
@@ -12648,11 +12454,6 @@ unsigned char GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsDeleted
 
 // @f4 0x141416380  game/script/bindings/BGSTESObjectREFRBindings.cpp:9365
 namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsDestroyed_ObjectReference_IsDestroyed {
-struct TESObjectREFR
-{
-    unsigned char unknown[0x10];
-    unsigned iFormFlags;
-};
 
 unsigned char GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsDestroyed_ObjectReference_IsDestroyed(void*, void*, const TESObjectREFR* apSelf)
 {
@@ -12662,11 +12463,6 @@ unsigned char GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsDestroy
 
 // @f4 0x141416390  game/script/bindings/BGSTESObjectREFRBindings.cpp:9366
 namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsDisabled_ObjectReference_IsDisabled {
-struct TESObjectREFR
-{
-    unsigned char unknown[0x10];
-    unsigned iFormFlags;
-};
 
 unsigned char GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsDisabled_ObjectReference_IsDisabled(void*, void*, const TESObjectREFR* apSelf)
 {
@@ -12676,11 +12472,6 @@ unsigned char GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsDisable
 
 // @f4 0x1414163a0  game/script/bindings/BGSTESObjectREFRBindings.cpp:9369
 namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsIgnoringFriendlyHits_ObjectReference_IsIg {
-struct TESObjectREFR
-{
-    unsigned char unknown[0x10];
-    unsigned iFormFlags;
-};
 
 unsigned char GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsIgnoringFriendlyHits_ObjectReference_IsIg(void*, void*, const TESObjectREFR* apSelf)
 {

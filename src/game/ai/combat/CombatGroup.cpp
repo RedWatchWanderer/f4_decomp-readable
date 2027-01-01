@@ -878,7 +878,7 @@ struct CombatFlagsT_int {
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* buffer);
 
 struct CombatMember {
-    void CombatMember_LoadGame(BGSLoadGameBuffer* buffer);
+    void CombatMember_LoadGame(BGSLoadGameBuffer* buffer, CombatGroup* apGroup);
 
     ReferenceHandle target;
     uint32_t unk04;
@@ -889,7 +889,7 @@ struct CombatMember {
 
 // Reads the record from a save. Saves from version 0x12 on store the flags before the object; older ones store a
 // second flag word after it, which goes into the upper half.
-void CombatMember::CombatMember_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
+void CombatMember::CombatMember_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer, CombatGroup* apGroup)
 {
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &target);
     LoadValue(apLoadGameBuffer, unk04);

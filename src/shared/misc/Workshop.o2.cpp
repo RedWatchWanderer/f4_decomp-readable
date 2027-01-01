@@ -13968,12 +13968,6 @@ namespace ns_PowerUtils_PowerGrid_IsPowered_TESObjectREFR {
 // addr: 0x140244a00
 // src: reasoned
 
-struct TESObjectREFR
-{
-    uint8_t  unk00[0x14];
-    uint32_t iFormID;
-};
-
 template <class T>
 struct Array : public BSTArrayHeapAllocator, public BSTArrayBase
 {

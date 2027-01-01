@@ -162,7 +162,7 @@ bool ActorMediator_DoAction(Context* context, BGSActionData& arData)
 
 // @f4 0x140e21080  game/ai/ActorMediator.cpp:52
 // Does nothing (an empty override or callback).
-void ActorMediator_SetEventTraceActorID()
+void ActorMediator_SetEventTraceActorID(unsigned int auiActorID)
 {
 }
 

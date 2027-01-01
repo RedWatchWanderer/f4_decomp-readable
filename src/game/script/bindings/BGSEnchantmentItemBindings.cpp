@@ -157,7 +157,8 @@ struct Function {
 };
 
 // Constructs a function object: base setup, vtable, callback and return type.
-Function* BSScript_NativeFunction0_EnchantmentItem_bool_ctor(Function* object, void* first, void* second, void* callback) {
+Function* BSScript_NativeFunction0_EnchantmentItem_bool_ctor(Function* object, void* first, void* second, void* callback,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM) {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
     object->callback = callback;
     object->vtable = &BSScript_NativeFunction0_EnchantmentItem_bool_vftable;
@@ -297,7 +298,7 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x93)
-void* BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable(const void* var) {
+void* BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable(const void* var, BSScript::IVirtualMachine& arVM) {
     void* result = 0;
     bool valid = IsObjectType(var);
     if (valid) {

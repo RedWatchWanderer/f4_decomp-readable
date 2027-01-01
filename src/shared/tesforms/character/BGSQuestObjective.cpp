@@ -43,6 +43,9 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace ObjectiveState { struct Event; }
+
 // @f4 0x140577150  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSQuestObjective_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -1081,7 +1084,8 @@ struct ReferenceArray
     uint32_t size;
 };
 
-uint32_t Find_ObjectiveState_Event_ArrayEqualFunctor(const ReferenceArray* references, void* const& target, uint32_t first)
+uint32_t Find_ObjectiveState_Event_ArrayEqualFunctor(const ReferenceArray* references, void* const& target, uint32_t first,
+    const ArrayEqualFunctor<BSTEventSink<ObjectiveState::Event>*,BSTEventSink<ObjectiveState::Event>*>& arFunctor)
 {
     const uint32_t missing = uint32_t(-1);
     uint32_t result = missing;
@@ -1117,7 +1121,8 @@ int32_t Find_BSTEventSink_ObjectiveState_Event(BSTArray_BSTEventSink_ObjectiveSt
 }   // namespace ns_Find_BSTEventSink_ObjectiveState_Event
 
 // @f4 0x1405781d0  bscore/bstarrayalg.h:197
-int32_t Find_TESQuestTarget_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_TESQuestTarget_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<TESQuestTarget*,TESQuestTarget*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -1138,7 +1143,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESQuestTarget_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_TESQuestTarget_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<TESQuestTarget*,TESQuestTarget*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1191,7 +1197,8 @@ struct Arr
 };
 
 // src: PDB 1.10.155
-bool IsInArray_ObjectiveState_Event_ArrayEqualFunctor(Arr* self, void** item)
+bool IsInArray_ObjectiveState_Event_ArrayEqualFunctor(Arr* self, void** item,
+    const ArrayEqualFunctor<BSTEventSink<ObjectiveState::Event>*,BSTEventSink<ObjectiveState::Event>*>& arFunctor)
 {
     unsigned int count = self->count;
     int found = -1;

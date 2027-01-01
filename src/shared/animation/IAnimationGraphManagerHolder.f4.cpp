@@ -1,4 +1,6 @@
 // Functions of shared/animation/IAnimationGraphManagerHolder in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkcdRay.h"
 #include <intrin.h>
@@ -14,6 +16,7 @@
 #include "shared/NiQuaternion.h"
 #include "types/ScrapHeap.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "NiPoint3.h"
 
 // @f4 0x14081ce00  shared/animation/IAnimationGraphManagerHolder.cpp:48
 namespace ns_IAnimationGraphManagerHolder_GetAnimationGraphProjectName {
@@ -1256,15 +1259,6 @@ public:
     ~BSFixedString();
 
     void* pData;
-};
-
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
 };
 
 class BSAnimationGraphManager {
