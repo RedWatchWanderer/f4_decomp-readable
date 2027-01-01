@@ -953,10 +953,10 @@ int hkError_messageWarning(int id, const char* description, const char* file, in
 // src: PC_PDB_2019 (class name)
 class hkbEventRaisedInfo : public hkReferencedObject {
 public:
-    hkUint64 m_characterId;  // src: reasoned name
-    hkStringPtr m_eventName; // src: reasoned name
-    hkBool m_raisedBySdk;    // src: reasoned name
-    int m_senderId;          // src: reasoned name
+    hkUint64 m_characterId;  // src: PDB 1.10.155 (name)
+    hkStringPtr m_eventName; // src: PDB 1.10.155 (name)
+    hkBool m_raisedBySdk;    // src: PDB 1.10.155 (name)
+    int m_senderId;          // src: PDB 1.10.155 (name)
 };
 
 class hkbClientCharacterState;
@@ -991,8 +991,8 @@ public:
 
     void handleEventRaisedInfo(const hkbEventRaisedInfo& info);
 
-    hkArray<hkbClientCharacterState*, hkContainerHeapAllocator> m_characters;  // src: reasoned name
-    hkArray<hkbBehaviorClientListener*, hkContainerHeapAllocator> m_listeners;      // src: reasoned name
+    hkArray<hkbClientCharacterState*, hkContainerHeapAllocator> m_characters;  // src: PDB 1.10.155 (name)
+    hkArray<hkbBehaviorClientListener*, hkContainerHeapAllocator> m_listeners;      // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x141f462c0

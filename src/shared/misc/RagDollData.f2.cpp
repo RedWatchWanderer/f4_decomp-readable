@@ -13,8 +13,8 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x1401e33b0  shared/misc/RagDollData.cpp:166
-struct Rag { unsigned char iBoneCount; char pad[7]; void* pBoneArray; float Bip01Rot_x, Bip01Rot_y, Bip01Rot_z; };
-unsigned char RagDollData_Compare(const Rag* self, const Rag* apCompare) {
+struct RagDollData { unsigned char iBoneCount; char pad[7]; void* pBoneArray; float Bip01Rot_x, Bip01Rot_y, Bip01Rot_z; };
+unsigned char RagDollData_Compare(const RagDollData* self, const RagDollData* apCompare) {
 
     if (!apCompare) return 1;
     unsigned char k = self->iBoneCount;

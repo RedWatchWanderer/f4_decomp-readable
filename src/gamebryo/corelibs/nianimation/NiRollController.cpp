@@ -333,7 +333,7 @@ void NiRollController::Update(NiUpdateData& UpdateData)
 }   // namespace ns_NiRollController_Update
 
 // @f4 0x141c44410  gamebryo/corelibs/nianimation/NiRollController.cpp:61
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiRollController::Create
 void NiRollController_CreateObject();
 
 void CreateNS_NiRollController_Create(void)

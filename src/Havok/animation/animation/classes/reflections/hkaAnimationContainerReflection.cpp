@@ -13,7 +13,7 @@
 
 // @f4 0x1418b8d20  Havok/animation/animation/classes/reflections/hkaAnimationContainerReflection.cpp:77
 namespace ns_finishLoadedObjecthkaAnimationContainer {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkaAnimationContainer_vftable;
 
@@ -28,7 +28,7 @@ void finishLoadedObjecthkaAnimationContainer(void* p)
 
 // @f4 0x1418b8d40  Havok/animation/animation/classes/reflections/hkaAnimationContainerReflection.cpp:83
 namespace ns_cleanupLoadedObjecthkaAnimationContainer {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkaAnimationContainer;
 

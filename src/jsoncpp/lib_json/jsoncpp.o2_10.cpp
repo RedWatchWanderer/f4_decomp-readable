@@ -36,9 +36,9 @@ void StyledWriter::unindent() {
 }   // namespace ns_Json_StyledWriter_unindent
 
 // @f4 0x1414a1070  VC/ios:355
-struct Record_1414a1070 { unsigned char unknown[0x18]; unsigned _Fmtfl; };
+struct std_ios_base { unsigned char unknown[0x18]; unsigned _Fmtfl; };
 
-Record_1414a1070* std_uppercase(Record_1414a1070* self)
+std_ios_base* std_uppercase(std_ios_base* self)
 {
     self->_Fmtfl |= 4;
     return self;

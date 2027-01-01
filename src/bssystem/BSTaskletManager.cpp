@@ -583,7 +583,7 @@ struct BSCountedSemaphore {
     void Signal();
 };
 
-// src: Windows import (ReleaseSemaphore); releases one unit of the semaphore and counts it. Name unknown.
+// src: Windows import (ReleaseSemaphore); releases one unit of the semaphore and counts it.
 void BSCountedSemaphore::Signal()
 {
     if (ReleaseSemaphore(hSemaphore, 1, 0)) {

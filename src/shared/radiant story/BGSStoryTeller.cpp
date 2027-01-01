@@ -244,7 +244,7 @@ struct BGSStoryTeller {
     void FindQuestsForAllEventsInQueue();
 };
 
-// BGSStoryTeller_FindQuestsForAllEventsInQueue: 79 bytes. Runs the deferred reset when the owner is marked.
+// BGSStoryTeller::FindQuestsForAllEventsInQueue: 79 bytes. Runs the deferred reset when the owner is marked.
 void BGSStoryTeller::FindQuestsForAllEventsInQueue()
 {
     if (ImmediateEventsA_iSize != 0 || StoryEventQueueA_iSize != 0)
@@ -1025,7 +1025,7 @@ int BGSStoryTeller_CompleteQuestSceneActionsforReferenceFunctor::BGSStoryTeller_
 }   // namespace ns_BGSStoryTeller_CompleteQuestSceneActionsforReferenceFunctor_operator_call
 
 // @f4 0x1407fb200  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -1036,7 +1036,7 @@ struct Owner6 {
 };
 
 // BGSStoryTeller_lambda_fbd88443_operator_call: notify the optional object, then report success.
-int BGSStoryTeller_lambda_fbd88443_operator_call(void* self, Owner6* apAlias)
+int BGSStoryTeller_lambda_fbd88443_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -2963,7 +2963,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSStoryTeller()
 // @f4 0x142bc2180
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

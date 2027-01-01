@@ -119,15 +119,15 @@ extern const void* const NiPSysFieldAttenuationCtlr_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysFieldAttenuationCtlr_ctor_char();
+    CombatInventoryItem* NiPSysFieldAttenuationCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysFieldAttenuationCtlr_ctor_char()
+CombatInventoryItem* CombatInventoryItem::NiPSysFieldAttenuationCtlr_ctor_char(const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(this);
+    NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysFieldAttenuationCtlr_vftable;
     return this;
 }

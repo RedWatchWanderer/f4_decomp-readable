@@ -157,7 +157,7 @@ void Accumulator::hclSimpleWindAction_step(float a_delta)
 }
 
 // @f4 0x141e24d50  Havok/cloth/cloth/action/simplewind/hclSimpleWindAction.cpp:47
-struct C {
+struct hclSimpleWindAction {
     long long unk00;
     long long unk08;
     long long unk10;
@@ -167,7 +167,7 @@ struct C {
     char unk30;
 };
 
-void* hclSimpleWindAction_getCurrentAirVelocity(C* self)
+void* hclSimpleWindAction_getCurrentAirVelocity(hclSimpleWindAction* self)
 {
     return &self->unk30;
 }

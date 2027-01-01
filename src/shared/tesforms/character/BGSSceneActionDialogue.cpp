@@ -703,7 +703,7 @@ void BGSSceneActionDialogue::Reset(void* apLoadGameBuffer)
 
 // @f4 0x14059a580  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -714,7 +714,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneActionDialogue_lambda_48cb9cd1_operator_call(void* self, Closable21e* apAlias)
+int BGSSceneActionDialogue_lambda_48cb9cd1_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -2010,14 +2010,14 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSc
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionDialogue(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionDialogue(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429d4f20  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -2033,8 +2033,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSc
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionDialogue;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionDialogue(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionDialogue);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionDialogue(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionDialogue);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionDialogue
 
@@ -2043,8 +2043,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSce
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionDialogue;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionDialogue(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionDialogue);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionDialogue(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionDialogue);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionDialogue
 
@@ -2052,8 +2052,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActio
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionDialogue;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionDialogue(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionDialogue);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionDialogue(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionDialogue);
 }
 
 // @f4 0x1429d4fa0  bsresource/bsresourcestreamer.h:162
@@ -2061,8 +2061,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneAction
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionDialogue;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionDialogue(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionDialogue);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionDialogue(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionDialogue);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionDialogue
 
@@ -2071,8 +2071,8 @@ namespace ns_init_BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap {
 extern uint8_t atexit_BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap;
 void* atexit_atonexit(void*);
 
-void* init_BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap(void) {
-    return atexit_atonexit(&atexit_BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap);
+void init_BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap(void) {
+    atexit_atonexit(&atexit_BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap);
 }
 }   // namespace ns_init_BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap
 
@@ -2112,10 +2112,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionDialogue {
 extern float fHk2BSScaleSC_BGSSceneActionDialogue;
 extern float fBS2HkScaleSC_BGSSceneActionDialogue;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSSceneActionDialogue()
+void init_bhkConvert_fBS2HkScaleSC_BGSSceneActionDialogue()
 {
     fBS2HkScaleSC_BGSSceneActionDialogue = 1.0f / fHk2BSScaleSC_BGSSceneActionDialogue;
-    return 1.0f / fHk2BSScaleSC_BGSSceneActionDialogue;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionDialogue
 
@@ -2236,7 +2235,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142b6dec0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionDialogue {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionDialogue()
 {
@@ -2245,7 +2244,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAct
 
 // @f4 0x142b6ded0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionDialogue {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionDialogue()
 {
@@ -2254,7 +2253,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActi
 
 // @f4 0x142b6dee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionDialogue {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionDialogue()
 {
@@ -2262,7 +2261,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionDia
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionDialogue
 
 // @f4 0x142b6def0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionDialogue()
 {
@@ -2270,7 +2269,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionDialog
 
 // @f4 0x142b6df00
 namespace ns_atexit_BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSSceneActionDialogue::PlayerDialogueFOVOverrideMap'
 
 extern char BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_at_8;
 void BSTScatterTableBase_dtor_BGSSceneActionDialogue(void *object);

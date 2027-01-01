@@ -38,13 +38,13 @@ struct LocalHkRefPtr {
 };
 
 // An object with a table of reference-counted Havok objects at +0x10.  src: reasoned
-struct HavokReferenceSlots {
+struct hknpCharacterStateManager {
     uint8_t unk00[0x10];
     LocalHkRefPtr slots[1];
 };
 
 // description (ours): (stores a reference to object in slot index)
-void hknpCharacterStateManager_registerState(HavokReferenceSlots* owner, hkReferencedObject& object, int index)
+void hknpCharacterStateManager_registerState(hknpCharacterStateManager* owner, hkReferencedObject& object, int index)
 {
     object.addReference();
     LocalHkRefPtr& slot = owner->slots[index];

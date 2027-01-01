@@ -133,19 +133,19 @@ public:
 	T* m_pObject;
 };
 
-struct LoadSource;
+struct NiStream;
 
-NiRefObject* NiStream_GetObjectFromLinkID(LoadSource* a_source);
+NiRefObject* NiStream_GetObjectFromLinkID(NiStream* a_source);
 
 class NiFloatController;
 
-void NiTimeController_LinkObject(NiFloatController* a_object, LoadSource* a_source);
+void NiTimeController_LinkObject(NiFloatController* a_object, NiStream* a_source);
 
 // Loads the first part through NiTimeController_LinkObject, then the object pointer at +0x50 from the source.
 class NiFloatController
 {
 public:
-	void NiFloatController_LinkObject(LoadSource* a_source);
+	void NiFloatController_LinkObject(NiStream* a_source);
 
 	void*                  unk00;     // 00
 	void*                  unk08;     // 08
@@ -160,7 +160,7 @@ public:
 	NiPointer<NiRefObject> m_spFloatData;  // 50
 };
 
-void NiFloatController::NiFloatController_LinkObject(LoadSource* stream)
+void NiFloatController::NiFloatController_LinkObject(NiStream* stream)
 {
 	NiTimeController_LinkObject(this, stream);
 	NiRefObject* object = NiStream_GetObjectFromLinkID(stream);
@@ -480,7 +480,7 @@ void NiFloatController::ReplaceAnim(uint32_t uiNumKeys, NiFloatKey* pkKeys, int 
 
 // @f4 0x141c56a30  gamebryo/corelibs/nianimation/NiFloatController.cpp:80
 namespace ns_NiFloatController_ProcessClone {
-struct ControllerContext;
+struct NiCloningProcess;
 
 struct NiFloatData {
     virtual void Slot0();
@@ -515,19 +515,19 @@ struct NiFloatData {
     virtual void RegisterStreamables();
     virtual void SaveBinary();
     virtual void IsEqual();
-    virtual void ProcessClone(ControllerContext* context);
+    virtual void ProcessClone(NiCloningProcess* context);
 };
 
 struct NiFloatController {
     char unknown[0x50];
     NiFloatData* m_spFloatData;
 
-    void ProcessClone(ControllerContext* context);
+    void ProcessClone(NiCloningProcess* context);
 };
 
-void NiTimeController_ProcessClone(NiFloatController* controller, ControllerContext* context);
+void NiTimeController_ProcessClone(NiFloatController* controller, NiCloningProcess* context);
 
-void NiFloatController::ProcessClone(ControllerContext* kCloning)
+void NiFloatController::ProcessClone(NiCloningProcess* kCloning)
 {
     NiTimeController_ProcessClone(this, kCloning);
     if (m_spFloatData) {

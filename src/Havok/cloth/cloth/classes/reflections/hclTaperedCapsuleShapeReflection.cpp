@@ -35,7 +35,7 @@ void finishLoadedObjecthclTaperedCapsuleShape(Object* p)
 
 // @f4 0x141e03890  Havok/cloth/cloth/classes/reflections/hclTaperedCapsuleShapeReflection.cpp:90
 namespace ns_cleanupLoadedObjecthclTaperedCapsuleShape {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclTaperedCapsuleShape;
 

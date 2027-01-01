@@ -459,7 +459,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_c70783ff()
 
 // @f4 0x140bc5450  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_c70783ff {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -513,7 +513,7 @@ void* ActorValue_QLEFT_MOBILITY_CONDITION(void* key)
 // @f4 0x140bc54b0  shared/ai/ActorValue.h:257
 namespace ns_ActorValue_QRIGHT_MOBILITY_CONDITION {
 // ActorValue_QRIGHT_MOBILITY_CONDITION: the pointer at +0x208 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -623,7 +623,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 // @f4 0x142a8bc40  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -786,7 +786,7 @@ void init_bhkConvert_vHk2BSScaleSC_StatsMenuUtils()
 // @f4 0x142bd0ab0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -801,7 +801,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd0b10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StatsMenuUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StatsMenuUtils()
 {
@@ -810,7 +810,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StatsMenuUt
 
 // @f4 0x142bd0b20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StatsMenuUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StatsMenuUtils()
 {
@@ -819,7 +819,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StatsMenuUti
 
 // @f4 0x142bd0b30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_StatsMenuUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_StatsMenuUtils()
 {
@@ -828,7 +828,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_StatsMenuUtils()
 
 // @f4 0x142bd0b40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StatsMenuUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StatsMenuUtils()
 {

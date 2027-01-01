@@ -22,6 +22,8 @@
 #include "layout/hkIstream.h"
 #include "layout/hkRefPtr_hkStreamReader.h"
 
+class Dummy;
+
 // @f4 0x1415007d0  Havok/common/serialize/util/hkSerializeUtil.cpp:397
 namespace ns_hkSerializeUtil_LoadOptions_getClassNameRegistry {
 // src: reasoned; the global at 0x145b02b90 is an object whose vtable slots 4 and 5 hand out defaults
@@ -44,7 +46,7 @@ struct LoadOptions {
     void* getClassNameRegistry() const;
 };
 
-// src: reasoned; the +8 pointer, or the global provider's slot 5 default when it is null. Name unknown.
+// src: reasoned; the +8 pointer, or the global provider's slot 5 default when it is null.
 void*LoadOptions::getClassNameRegistry() const
 {
     void* value = m_classNameReg;
@@ -78,7 +80,7 @@ struct LoadOptions {
     void* getTypeInfoRegistry() const;
 };
 
-// src: reasoned; the +0x10 pointer, or the global provider's slot 4 default when it is null. Name unknown.
+// src: reasoned; the +0x10 pointer, or the global provider's slot 4 default when it is null.
 void*LoadOptions::getTypeInfoRegistry() const
 {
     void* value = m_typeInfoReg;
@@ -2392,7 +2394,7 @@ struct hkContentPredicate {
     void* applyPredicate(const Vector4* value) const;
 };
 
-// src: reasoned; calls the stored callback with a local copy of the value. Name unknown.
+// src: reasoned; calls the stored callback with a local copy of the value.
 void* hkContentPredicate::applyPredicate(const Vector4* value) const
 {
     __m128 copy = _mm_loadu_ps(&value->x);
@@ -2670,11 +2672,11 @@ int PeekStreamReader_isSeekTellSupported()
 }
 
 // @f4 0x141504910  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_hkTypeInfo_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_hkTypeInfo_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 

@@ -468,7 +468,7 @@ void* hkUuidPseudoRandomGenerator_dtor(hkUuidPseudoRandomGenerator* apArg1)
 
 // @f4 0x141ef75f0  Havok/common/base/types/uuid/hkUuid.cpp:32
 namespace ns_hkUuidPseudoRandomGenerator_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -530,7 +530,7 @@ extern "C" Quad* hkUuid_ctor_uint(Quad* self, int32_t first, int32_t second, int
                                int32_t fourth);
 extern "C" Quad s_nilUuid;
 
-// Zeroes the shared quad.  src: reasoned name
+// Zeroes the shared quad.  Original: dynamic initializer for 's_nilUuid'. src: reasoned name
 void ResetQuad()
 {
     hkUuid_ctor_uint(&s_nilUuid, 0, 0, 0, 0);

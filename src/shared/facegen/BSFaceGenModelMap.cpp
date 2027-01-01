@@ -1141,10 +1141,10 @@ uint32_t BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(BSTScatterTableBase* obj, void* table, uint32_t hash, void* key, void** value);
 }
 
-void BSTScatterTableBase_GetAtImpl_BSFaceGenModelMap(BSTScatterTableBase* self, BSFixedString* aKey, void** aValue) {
+bool BSTScatterTableBase_GetAtImpl_BSFaceGenModelMap(BSTScatterTableBase* self, BSFixedString* aKey, void** aValue) {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
-    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(self, self->pTable, hash, aKey, aValue);
+    return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(self, self->pTable, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFaceGenModelMap
 

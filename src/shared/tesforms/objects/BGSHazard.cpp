@@ -635,13 +635,13 @@ void BGSHazard::BGSHazard_InitItemImpl(){if(IsDeleted())return;unsigned itempInt
 }   // namespace ns_BGSHazard_InitItemImpl
 
 // @f4 0x1402eeed0  shared/tesforms/objects/BGSHazard.cpp:256
-uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t);
+uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t, unsigned int);
 
-uint64_t BGSHazard_GetDecalTextureSet(uint64_t self)
+uint64_t BGSHazard_GetDecalTextureSet(uint64_t self, unsigned int aehkMatType)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe8);
     if (value1 != 0) {
-        const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(value1);
+        const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(value1, aehkMatType);
         if (callResult1 != 0) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x68);
             return value3;

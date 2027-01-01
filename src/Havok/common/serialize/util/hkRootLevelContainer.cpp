@@ -11,7 +11,7 @@
 
 // @f4 0x141748c50  Havok/common/serialize/util/hkRootLevelContainer.cpp:28
 namespace ns_hkRootLevelContainer_ctor {
-// Same code as 0x1400d9fc0 (matched). Original name unknown.
+// Same code as 0x1400d9fc0 (matched). Original: hkRootLevelContainer::hkRootLevelContainer
 void* hkRootLevelContainer_ctor(void* value)
 {
     return value;

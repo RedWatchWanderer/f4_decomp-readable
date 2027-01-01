@@ -8010,11 +8010,11 @@ void TargetList::BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray(float alp
 
 // @f4 0x140be2a90  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_BSTTuple_float_bool_ctor {
-void BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_BSTTuple_float_bool_ctor(void* apThis)
+void* BSScrapArray_BSTTuple_float_bool_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_BSTTuple_float_bool_ctor
@@ -9823,7 +9823,7 @@ extern "C" void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImp
 
 // @f4 0x140be52b0
 namespace ns_std_unique_ptr_scalar_deleting_dtor_VATSMenuPrivate {
-// src: reasoned name. An object owned outright and deleted through its virtual destructor.
+// Original: std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo,std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo.... src: reasoned name. An object owned outright and deleted through its virtual destructor.
 class FXPartInfo {
 public:
     virtual ~FXPartInfo();
@@ -9864,7 +9864,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ASFunctionHandler
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: VATSMenuPrivate::ASFunctionHandler::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *VATSMenuPrivate_ASFunctionHandler_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -10183,7 +10183,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct SWFToCodeFunctionHandler
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: SWFToCodeFunctionHandler::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *SWFToCodeFunctionHandler_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -10206,7 +10206,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct VATSMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: VATSMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *VATSMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -11970,14 +11970,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ShowingVATSCritAnim;
 class BSTEventSource_ShowingVATSCritAnim;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ShowingVATSCritAnim* source) = 0;
+    virtual int ProcessEvent(const ShowingVATSCritAnim* event, BSTEventSource_ShowingVATSCritAnim* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -11990,12 +11990,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ShowingVATSCritAnim_Notify(const UnknownEvent* event);
+    void BSTEventSource_ShowingVATSCritAnim_Notify(const ShowingVATSCritAnim* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ShowingVATSCritAnim::BSTEventSource_ShowingVATSCritAnim_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ShowingVATSCritAnim::BSTEventSource_ShowingVATSCritAnim_Notify(const ShowingVATSCritAnim* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -12112,14 +12112,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class VATSCommandTargetEvent;
 class BSTEventSource_VATSCommandTargetEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_VATSCommandTargetEvent* source) = 0;
+    virtual int ProcessEvent(const VATSCommandTargetEvent* event, BSTEventSource_VATSCommandTargetEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -12132,12 +12132,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_VATSCommandTargetEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_VATSCommandTargetEvent_Notify(const VATSCommandTargetEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_VATSCommandTargetEvent::BSTEventSource_VATSCommandTargetEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_VATSCommandTargetEvent::BSTEventSource_VATSCommandTargetEvent_Notify(const VATSCommandTargetEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -12254,14 +12254,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class VATSForcedEnemyHealthPercentEvent;
 class BSTEventSource_VATSForcedEnemyHealthPercentEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_VATSForcedEnemyHealthPercentEvent* source) = 0;
+    virtual int ProcessEvent(const VATSForcedEnemyHealthPercentEvent* event, BSTEventSource_VATSForcedEnemyHealthPercentEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -12274,12 +12274,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_VATSForcedEnemyHealthPercentEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_VATSForcedEnemyHealthPercentEvent_Notify(const VATSForcedEnemyHealthPercentEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_VATSForcedEnemyHealthPercentEvent::BSTEventSource_VATSForcedEnemyHealthPercentEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_VATSForcedEnemyHealthPercentEvent::BSTEventSource_VATSForcedEnemyHealthPercentEvent_Notify(const VATSForcedEnemyHealthPercentEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -12604,7 +12604,7 @@ bool PartInfo::ProcessOcclusionQueries() const
 // @f4 0x140be7a70  shared/ai/ActorValue.h:278
 namespace ns_ActorValue_QAP_RATE_MULT {
 // ActorValue_QAP_RATE_MULT: the pointer at +0x2B0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08

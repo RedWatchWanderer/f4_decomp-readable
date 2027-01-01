@@ -134,7 +134,7 @@ namespace BSResource {
     };
 }
 
-extern BtoDB* BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
+extern BSResource::EntryDB<BGSBtoDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 
 namespace BSResource {
     template <>

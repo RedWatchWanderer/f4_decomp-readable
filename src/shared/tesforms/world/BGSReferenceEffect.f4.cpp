@@ -31,11 +31,13 @@ struct ScrapBuffer
     }
 };
 
-struct SavedRecord
+struct BGSReferenceEffect {
+struct Data
 {
     uint64_t pArtObject;
     uint64_t pEffectShader;
     uint32_t uiFlags;
+};
 };
 
 struct RecordOwner
@@ -134,7 +136,7 @@ struct RecordOwner
     uint32_t m_actualChunkSize;
 };
 
-bool TESFile_GetChunkDataStructStream_BGSReferenceEffect_Data(RecordOwner* a_owner, SavedRecord* a_out)
+bool TESFile_GetChunkDataStructStream_BGSReferenceEffect_Data(RecordOwner* a_owner, BGSReferenceEffect::Data* a_out)
 {
     ScrapBuffer buffer(a_owner->m_actualChunkSize);
     buffer.pLoc = static_cast<const uint8_t*>(buffer.BufferA);

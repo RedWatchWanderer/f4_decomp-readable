@@ -447,7 +447,7 @@ extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
 
-// Returns the block to the engine heap.  src: reasoned name
+// Returns the block to the engine heap.  Original: BGSStoryEventMember::scalar deleting destructor. src: reasoned name
 static inline void FreeBlock(void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -860,7 +860,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bc0120
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents()
 {
@@ -869,7 +869,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEv
 
 // @f4 0x142bc0130
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents()
 {

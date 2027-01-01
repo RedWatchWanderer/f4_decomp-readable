@@ -1055,7 +1055,7 @@ struct SceneItems {
   Iterator begin() const { return empty() ? 0 : data(); }
 };
 
-struct RenderView;
+struct BSCullingProcess;
 struct ShadowSceneNode {
   char renderState[0x148];
   unsigned counts[3];
@@ -1071,8 +1071,8 @@ extern ShadowSceneNode *BSShaderManager_St[5];
 extern unsigned BSDFTiledLighting_uiNumLights[], BSDFTiledLighting_uiBuffer;
 extern void ShadowSceneNode_AddQueuedLight(ShadowSceneNode *, BSLight *);
 extern void ShadowSceneNode_RemoveQueuedLight(ShadowSceneNode *, NiPointer_BSLight &);
-extern unsigned ShadowSceneNode_UpdateLightList(ShadowSceneNode *, SceneItems &, RenderView *);
-void ShadowSceneNode_ProcessAllQueuedLights(RenderView *apCullingProcess) {
+extern unsigned ShadowSceneNode_UpdateLightList(ShadowSceneNode *, SceneItems &, BSCullingProcess *);
+void ShadowSceneNode_ProcessAllQueuedLights(BSCullingProcess *apCullingProcess) {
   BSDFTiledLighting_uiNumLights[BSDFTiledLighting_uiBuffer] = 0;
   for (unsigned n = 0; n < 5; ++n) {
     ShadowSceneNode *pass = BSShaderManager_St[n];
@@ -1239,7 +1239,7 @@ void ShadowSceneNode::UpdateLightHavokCaster(BSLight * apSSLight)
 
 // @f4 0x142810ce0  bsshader/ShadowSceneNode.cpp:2038
 namespace ns_ShadowSceneNode_UpdateQueuedDynamicLight {
-// Three single-precision components.  src: reasoned name
+// Three single-precision components.  src: PDB 1.10.155 (name)
 struct NiPoint3A {
     NiPoint3A() {}
     NiPoint3A(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -4473,7 +4473,7 @@ void init_kTempFrustum()
 
 // @f4 0x142c08fa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShadowSceneNode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ShadowSceneNode()
 {
@@ -4482,7 +4482,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_ShadowSceneNode()
 
 // @f4 0x142c08ff0
 namespace ns_atexit_kTempFrustum {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::kTempFrustum'
 
 extern char kTempFrustum;
 void BSCompoundFrustum_dtor(void *object);

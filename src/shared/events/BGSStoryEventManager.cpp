@@ -43,7 +43,7 @@ struct BSStringT_char_1
     unsigned int m_u8;    // 0x08
 };
 
-// The object being constructed.  src: reasoned name
+// The object being constructed.  src: PDB 1.10.155 (name)
 struct BGSRegisteredStoryEvent
 {
     unsigned int uiUniqueID;    // 0x00
@@ -339,7 +339,7 @@ struct BGSStoryEventManager {
     BGSRegisteredStoryEvent* GetEventData(uint32_t index);
 };
 
-// BGSStoryEventManager_GetEventData: returns the address of the record at an index.  src: reasoned name (placeholder kept)
+// BGSStoryEventManager::GetEventData: returns the address of the record at an index.  src: PDB 1.10.155 (name)
 BGSRegisteredStoryEvent* BGSStoryEventManager::GetEventData(uint32_t auiIndex)
 {
     return &RegisteredEventArray_pBuffer[auiIndex];
@@ -738,7 +738,7 @@ void BGSLoadGameBuffer_LoadDataEndian(void* stream, const char* tag, uint32_t a,
 uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* stream);
 void BGSStoryEvent_LoadGame(BGSStoryEvent* entry, void* stream);
 
-// BGSStoryEventManager_LoadGame: reads the event count and then each event entry from the stream.
+// BGSStoryEventManager::LoadGame: reads the event count and then each event entry from the stream.
 void BGSStoryEventManager::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, BGSStoryEvent_uiNextID, 4, 4);
@@ -1345,7 +1345,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryEventManager()
 // @f4 0x142bc1ec0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1360,7 +1360,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc1f20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager()
 {
@@ -1368,7 +1368,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEve
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager
 
 // @f4 0x142bc1f30
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager()
 {

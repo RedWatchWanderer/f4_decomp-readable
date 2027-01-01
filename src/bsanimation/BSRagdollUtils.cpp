@@ -9,21 +9,22 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <intrin.h>
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
 #include "shared/NoOpPreviousValueFunctor.h"
-#include "shared/BSTScatterTableEntry.h"
 #include "types/hkbRagdollInterface.h"
 #include "types/hkQsTransformf.h"
 #include "types/hkbPhysicsInterface.h"
 #include "types/hknpRagdollData.h"
 #include "types/hkbnpSerializedRagdollInterface.h"
 #include "enums/BSContainer.h"
+#include "types/ScrapHeap.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
+#include "BSTScrapHashMap.h"
 
 // @f4 0x141734a60  bsanimation/BSRagdollUtils.cpp:26
 namespace ns_hkbnpSerializedRagdollInterfaceClass_ctor {
@@ -480,281 +481,29 @@ void TraverseEntries(BSTScatterTableBase* table, void* aFunctor) {
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_short
 
 // @f4 0x141735120  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_short_BSTScatterTableHeapAllocator {
-// src: PC_PDB_2019 0x141735120
-// BSTScatterTableBase<...>::KillTable<void __cdecl(short const&, short const&)>
-
-extern "C" {
-    void MemoryManager_Deallocate(void* manager, void* block, bool release);
-    void MemoryManager_UpdateInitState(char* cbuffer, unsigned int* fence);
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
-}
-
-typedef struct
-{
-    short key;             // +0
-    short value;           // +2
-    unsigned char pad[4];  // +4 .. +7
-    void* next;            // +8
-} Entry;
-
-typedef struct
-{
-    unsigned char pad0[4];    // +0
-    unsigned int count;       // +4
-    unsigned int field8;      // +8
-    unsigned int fieldC;      // +c
-    unsigned char pad1[0x10]; // +0x10 .. +0x1f
-    Entry* pTable;            // +0x20
-    unsigned char pad2[8];    // +0x28 .. +0x2f
-} Table;
-
-typedef void (__cdecl *Functor)(short const&, short const&);
-
-void BSTScatterTableBase_KillTable_short_BSTScatterTableHeapAllocator(Table* self, Functor aFunctor, bool abFreeMemory)
-{
-    Entry* pentry = self->pTable;
-    unsigned int z = 0;
-    Functor f = aFunctor;
-    Table* s = self;
-    if (pentry)
-    {
-        for (unsigned int uisize = s->count; uisize-- != 0;)
-        {
-            if (pentry->next != (void*)z)
-            {
-                f(pentry->key, pentry->value);
-                pentry->next = (void*)z;
-            }
-            ++pentry;
-        }
-        if (abFreeMemory)
-        {
-            Entry* tbl = s->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, tbl, false);
-            s->count = z;
-            s->pTable = (Entry*)z;
-        }
-    }
-    else
-    {
-        s->count = z;
-    }
-    unsigned int c = s->count;
-    s->field8 = c;
-    s->fieldC = c;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_short_BSTScatterTableHeapAllocator
+template void BSTDefaultScatterTable<short, short>::TableBase::KillTable(void (&)(const short&, const short&), bool);
 
 // @f4 0x141735370  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_short_BSTScatterTableKernel {
-struct BSTScatterTableBase
-{
-    uint8_t unk00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* result, uint16_t key, int flags);
-bool BSTScatterTableKernel_SetAt_short_NoOpPreviousValueFunctor(BSTScatterTableBase* object, void* field, uint32_t value, uint16_t* key, void* third, void* fourth);
-void BSTScatterTableBase_Rehash_short_BSTScatterTableHeapAllocator(BSTScatterTableBase* object);
-
-void BSTScatterTableBase_SetAtImpl_short_BSTScatterTableKernel(BSTScatterTableBase* object, uint16_t* aKey, void* aValue, void* arPreviousValue)
-{
-    uint32_t computed;
-    BSCRC32_GenerateCRC_2(&computed, *aKey, 0);
-    uint32_t value = computed;
-    while (!BSTScatterTableKernel_SetAt_short_NoOpPreviousValueFunctor(object, object->pTable, value, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_short_BSTScatterTableHeapAllocator(object);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_short_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<short, short>::TableBase::SetAtImpl(const short&, const short&, BSTDefaultScatterTable<short, short>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141735400  bscore/BSTScatterTable.h:1679
 void BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(void*);
-
-void* BSTDefaultScatterTable_short_short_ctor(void* apArg1)
-{
-    BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(apArg1);
-    return apArg1;
-}
+template BSTDefaultScatterTable<short, short>::BSTDefaultScatterTable(unsigned int);
 
 // @f4 0x141735420  bscore/bsthashmap.h:455
-namespace ns_BSTHashMap_short_short_BSTDefaultScatterTable_ctor {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(void*);
-
-void* BSTHashMap_short_short_BSTDefaultScatterTable_ctor(Object* apArg1)
-{
-    BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(&apArg1->m8);
-    return apArg1;
-}
-}   // namespace ns_BSTHashMap_short_short_BSTDefaultScatterTable_ctor
+template BSTHashMap<short, short>::BSTHashMap(unsigned int);
 
 // @f4 0x141735440  bscore/bsthashmap.h:153
-namespace ns_BSTHashMapBase_ctor_short_BSTDefaultScatterTable {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(void*);
-
-void* BSTHashMapBase_ctor_short_BSTDefaultScatterTable(Object* apArg1)
-{
-    BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(&apArg1->m8);
-    return apArg1;
-}
-}   // namespace ns_BSTHashMapBase_ctor_short_BSTDefaultScatterTable
+template BSTHashMapBase<BSTHashMapTraits<short, short, BSTDefaultScatterTable<short, short>>>::BSTHashMapBase(unsigned int);
 
 // @f4 0x141735460  bscore/BSTScatterTable.h:1593
-namespace ns_BSTScatterTable_ctor_short {
-void BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(void*);
-
-void* BSTScatterTable_ctor_short(void* apArg1)
-{
-    BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(apArg1);
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTable_ctor_short
+template BSTScatterTable<short, short, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable(unsigned int);
 
 // @f4 0x141735480  bscore/BSTScatterTable.h:1012
-namespace ns_BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator {
-struct BSTScatterTableEntry_short_short
-{
-    uint64_t key;
-    BSTScatterTableEntry_short_short* pNext;
-};
-
-struct BSTScatterTableBase
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_short_short* pTerminator;
-    uint64_t field_18;
-    BSTScatterTableEntry_short_short* pTable;
-};
-
-extern char BSTScatterTableKernel_deadbeef_short_BSTScatterTableHeapAllocator;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* heap, int* state);
-extern void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
-// Initializes an empty scatter table with its capacity rounded up to a power of two and every entry marked free.
-BSTScatterTableBase* BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, uint32_t auiSize)
-{
-    uint32_t capacity;
-    if (auiSize != 0) {
-        capacity = 1;
-        int bits = 31;
-        while (capacity < auiSize) {
-            if (bits-- == 0)
-                break;
-            capacity += capacity;
-        }
-    } else {
-        capacity = 0;
-    }
-    table->uiSize = capacity;
-    table->uiFree = capacity;
-    table->uiLastFree = capacity;
-    table->pTerminator = reinterpret_cast<BSTScatterTableEntry_short_short*>(&BSTScatterTableKernel_deadbeef_short_BSTScatterTableHeapAllocator);
-    BSTScatterTableEntry_short_short* entries;
-    if (auiSize != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        entries = static_cast<BSTScatterTableEntry_short_short*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size_t(capacity) << 4, 0, false));
-    } else {
-        entries = 0;
-    }
-    table->pTable = entries;
-    if (auiSize != 0 && entries && table->uiSize) {
-        uint32_t remaining = table->uiSize;
-        for (BSTScatterTableEntry_short_short* entry = entries; remaining; --remaining, ++entry)
-            entry->pNext = 0;
-    }
-    return table;
-}
-
-}   // namespace ns_BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator
+template BSTScatterTableBase<BSTDefaultScatterTable<short, short>::TableTraits>::BSTScatterTableBase(unsigned int);
 
 // @f4 0x141735630  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_short_BSTScatterTableHeapAllocator {
-extern "C" {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void BSTScatterTableKernel_NoOpFunctor_short_BSTScatterTableHeapAllocator(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-}
-
-struct BSTScatterTableBase
-{
-    uint8_t pad0[0x4];
-    uint32_t uiSize;
-    uint8_t pad8[0x4];
-    uint32_t uiLastFree;
-    uint8_t pad10[0x10];
-    void* pTable;
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    void* m8;
-};
-
-void BSTScatterTableBase_dtor_short_BSTScatterTableHeapAllocator(BSTScatterTableBase* apArg1)
-{
-    if (apArg1->pTable != 0)
-    {
-        void* value = apArg1->pTable;
-        uint32_t count = apArg1->uiSize;
-        Object2* cur = (Object2*)value;
-
-        while (count--)
-        {
-            if (cur->m8 != 0)
-            {
-                BSTScatterTableKernel_NoOpFunctor_short_BSTScatterTableHeapAllocator(cur, (uint8_t*)cur + 2);
-                cur->m8 = 0;
-            }
-            cur = (Object2*)((uint8_t*)cur + 0x10);
-        }
-
-        void* value6 = apArg1->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            void* value5 = apArg1->pTable;
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            value6 = value5;
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value6, 0);
-
-        *(void**)((uint8_t*)apArg1 + 4) = 0;
-        apArg1->pTable = 0;
-        apArg1->uiLastFree = 0;
-        return;
-    }
-
-    *(void**)((uint8_t*)apArg1 + 4) = 0;
-    apArg1->uiLastFree = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_short_BSTScatterTableHeapAllocator
+template BSTDefaultScatterTable<short, short>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x141735740
 namespace ns_hkbnpRagdollSkeletonRemapData_dtor {
@@ -947,192 +696,37 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbnpSerializedRagdollInterface_scalar_deleting_dtor
 
 // @f4 0x1417359a0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_short {
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
-extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
-
-void BSTScatterTableHeapAllocator_Allocate_short(uint64_t self,uint32_t auiCount)
-{
-  if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
-  }
-  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)auiCount << 4, (uint64_t)(0), (uint64_t)(0));
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_short
+template BSTScatterTableEntry<short, short, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<short, short, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x141735a50  bscore/BSTScatterTable.h:1666
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
-
-void BSTScatterTableHeapAllocator_Deallocate_short(void* apArg1, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apBlock, 0);
-}
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<short, short, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<short, short, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x141735ad0  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_short_BSTScatterTableHeapAllocator {
-// Takes a free entry from a scatter table: walks the free index down through the entry array until it reaches
-// an entry with no chain link, and counts it as used. Returns null when no entry is free.
-
-typedef unsigned int uint32_t;
-
-// BSTScatterTable's bookkeeping (field names after CommonLibF4); a private stand-in until include/ has the type.
-class BSTScatterTableKernel
-{
-public:
-    struct Entry
-    {
-        unsigned char unknown000[8];
-        Entry* pNext;
-    };
-
-    Entry* BSTScatterTableKernel_GetNewEntry_short_BSTScatterTableHeapAllocator(Entry* entries);
-
-    unsigned char unknown000[4];
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-};
-
-BSTScatterTableKernel::Entry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_short_BSTScatterTableHeapAllocator(Entry* apTable)
-{
-    Entry* presult = 0;
-    if (uiFree != 0)
-    {
-        uint32_t mask = uiSize - 1;
-        do
-        {
-            uiLastFree = (uiLastFree - 1) & mask;
-            Entry* pentry = &apTable[uiLastFree];
-            if (pentry->pNext == 0)
-                presult = pentry;
-        } while (presult == 0);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_short_BSTScatterTableHeapAllocator
+template BSTDefaultScatterTable<short, short>::TableEntry* BSTDefaultScatterTable<short, short>::TableKernel::GetNewEntry(BSTDefaultScatterTable<short, short>::TableEntry*);
 
 // @f4 0x141735b20  bscore/BSTScatterTable.h:171
-// addr: 0x141735b20
-// src: reasoned first-occupied-slot scan over a slot range
-
-struct Slot
-{
-    const void* pKey;
-    const void* pNext;
-};
-
-struct SlotIter
-{
-    const Slot* p;
-    const Slot* e;
-};
-
-const Slot* BSTScatterTableKernel_GetOccupied_short(const Slot* apStart, const Slot* apEnd)
-{
-    SlotIter i = { apStart, apEnd };
-    while (true) { bool c = i.p < i.e && i.p->pNext == 0; if (!c) break; i.p++; }
-    return i.p;
-}
+template BSTDefaultScrapScatterTable<short, short>::TableEntry* BSTDefaultScrapScatterTable<short, short>::TableKernel::GetOccupied(BSTDefaultScrapScatterTable<short, short>::TableEntry*, const BSTDefaultScrapScatterTable<short, short>::TableEntry*);
 
 // @f4 0x141735b40  bscore/BSTScatterTable.h:217
-int64_t BSTScatterTableKernel_HashToEntry_short(int64_t self,int64_t apTable,uint32_t auiHashValue)
-{
-  return (uint64_t)(*(int *)(self + 4) - 1U & auiHashValue) * 0x10 + apTable;
-}
+template BSTDefaultScatterTable<short, short>::TableEntry* BSTDefaultScatterTable<short, short>::TableKernel::HashToEntry(BSTDefaultScatterTable<short, short>::TableEntry*, unsigned int);
 
 // @f4 0x141735b60  bscore/BSTScatterTable.h:701
-namespace ns_BSTScatterTableKernel_InitializeTable_short {
-struct BSTScatterTableKernel;
-struct Object2;
-struct Object3;
-
-struct BSTScatterTableKernel
-{
-    uint8_t pad0[0x4];
-    int uiSize; // +0x4
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    void* pNext; // +0x8
-};
-
-struct Object3
-{
-    void* m0; // +0x0
-};
-
-
-void BSTScatterTableKernel_InitializeTable_short(BSTScatterTableKernel* apArg1, Object2* apTable)
-{
-    if (apTable != 0 && apArg1->uiSize != 0)
-    {
-        int value = apArg1->uiSize;
-        unsigned int uisize = value;
-        Object3* cur2 = (Object3*)&apTable->pNext;
-        do
-        {
-            cur2->m0 = 0;
-            --uisize;
-            cur2 = (Object3*)((uint8_t*)cur2 + 0x10);
-        } while ((uisize) != 0);
-    }
-}
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_short
+template void BSTDefaultScatterTable<short, short>::TableKernel::InitializeTable(BSTDefaultScatterTable<short, short>::TableEntry*);
 
 // @f4 0x141735b80  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_short_BSTScatterTableHeapAllocator {
-// src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<T>)
-template <class T>
-struct BSTScatterTableDefaultHashPolicy {
-};
-
-
-// src: PC_PDB_2019 (BSTScatterTableTraits<Key,Value,Storage,HashPolicy,Allocator,MaxLoad>)
-template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int MaxLoad>
-struct BSTScatterTableTraits {
-};
-
-// src: PC_PDB_2019 (BSTScatterTableKernel<Traits>)
-template <class Traits>
-struct BSTScatterTableKernel {
-    // src: PC_PDB_2019 0x141735b80
-    static void NoOpFunctor(const short&, const short&) {}
-};
-
-// The scatter table the functor belongs to.  src: PC_PDB_2019
-typedef BSTScatterTableTraits<short, short, BSTScatterTableDefaultKVStorage,
-                              BSTScatterTableDefaultHashPolicy<short>,
-                              BSTScatterTableHeapAllocator<BSTScatterTableEntry<short, short, BSTScatterTableDefaultKVStorage> >,
-                              8> ScatterTraits;
-
-typedef BSTScatterTableKernel<ScatterTraits> ScatterKernel;
-
-// Taking the address emits the functor out of line.
-void (*g_pfnNoOpFunctor)(const short&, const short&) = &ScatterKernel::NoOpFunctor;
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_short_BSTScatterTableHeapAllocator
+template void BSTDefaultScatterTable<short, short>::TableKernel::NoOpFunctor(const short&, const short&);
 
 // @f4 0x141735b90  bscore/BSTScatterTable.h:163
 extern unsigned char BSTScatterTableKernel_deadbeef_short_BSTScatterTableHeapAllocator[];
-
-void* BSTScatterTableKernel_QTerminatorAddr_short()
-{
-    return BSTScatterTableKernel_deadbeef_short_BSTScatterTableHeapAllocator;
-}
+template BSTDefaultScatterTable<short, short>::TableEntry* BSTDefaultScatterTable<short, short>::TableKernel::QTerminatorAddr();
 
 // @f4 0x141735ba0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_short_BSTScatterTableHeapAllocator {
+struct BSTScatterTableDefaultKVStorage {};
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
 
 // The engine heap.  src: PC_PDB_2019
@@ -1281,104 +875,10 @@ template void BSTScatterTableBase<TableTraits>::Rehash();
 }   // namespace ns_BSTScatterTableBase_Rehash_short_BSTScatterTableHeapAllocator
 
 // @f4 0x141735cf0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_short_BSTScatterTableHeapAllocator {
-struct BSTScatterTableEntry_short_short {
-    uint16_t Key;
-    uint8_t val[6];
-    BSTScatterTableEntry_short_short* pNext;
-};
-
-struct ScatterTable;
-
-extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSTScatterTableEntry_short_short* sentinel;
-
-    __forceinline BSTScatterTableEntry_short_short* GetNewEntry(BSTScatterTableEntry_short_short* entries) {
-        BSTScatterTableEntry_short_short* freeEntry = 0;
-        if (freeCount) {
-            uint32_t mask = capacity - 1;
-            do {
-                lastFreeIndex = (lastFreeIndex - 1) & mask;
-                BSTScatterTableEntry_short_short* cand = &entries[lastFreeIndex];
-                if (!cand->pNext) {
-                    freeEntry = cand;
-                }
-            } while (!freeEntry);
-            --freeCount;
-        }
-        return freeEntry;
-    }
-    bool SetAt(BSTScatterTableEntry_short_short* entries, uint32_t hash, BSTScatterTableEntry_short_short* srcEntry);
-};
-
-// src: PC_PDB_2019 0x141735cf0
-bool ScatterTable::SetAt(BSTScatterTableEntry_short_short* entries, uint32_t auiHashValue, BSTScatterTableEntry_short_short* apEntry) {
-    bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_short_short* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            memcpy_s(phead, sizeof(BSTScatterTableEntry_short_short), apEntry, sizeof(BSTScatterTableEntry_short_short));
-            phead->pNext = sentinel;
-            --freeCount;
-            result = true;
-        } else {
-            BSTScatterTableEntry_short_short* freeEntry = GetNewEntry(entries);
-            uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-            BSTScatterTableEntry_short_short* pcoll = &entries[existingHash & (capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_short_short), apEntry, sizeof(BSTScatterTableEntry_short_short));
-                freeEntry->pNext = phead->pNext;
-                phead->pNext = freeEntry;
-            } else {
-                while (pcoll->pNext != phead) {
-                    pcoll = pcoll->pNext;
-                }
-                memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_short_short), phead, sizeof(BSTScatterTableEntry_short_short));
-                pcoll->pNext = freeEntry;
-                memcpy_s(phead, sizeof(BSTScatterTableEntry_short_short), apEntry, sizeof(BSTScatterTableEntry_short_short));
-                phead->pNext = sentinel;
-            }
-            result = true;
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_short_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<short, short>::TableKernel::SetAt(BSTDefaultScatterTable<short, short>::TableEntry*, unsigned int, BSTDefaultScatterTable<short, short>::TableEntry*);
 
 // @f4 0x141735e90  bscore/BSTScatterTable.h:1077
-extern "C" {
-void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t val, uint32_t seed);
-bool __fastcall BSTScatterTableKernel_SetAt_short_NoOpPreviousValueFunctor(void* self, void* entries, uint32_t hash, const void* key, const void* val, void* functor);
-void __fastcall BSTScatterTableBase_Rehash_short_BSTScatterTableHeapAllocator(void* self);
-}
-
-struct ScatterBaseNode {
-    uint8_t pad00[0x20];
-    void* pTable;
-
-    // src: PC_PDB_2019 0x141735e90
-    bool SetAtImpl(const uint16_t* key, const void* val);
-};
-
-bool ScatterBaseNode::SetAtImpl(const uint16_t* key, const void* val) {
-    uint8_t functor;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
-    uint32_t h = hash;
-    bool ok = BSTScatterTableKernel_SetAt_short_NoOpPreviousValueFunctor(this, pTable, h, key, val, &functor);
-    while (!ok) {
-        BSTScatterTableBase_Rehash_short_BSTScatterTableHeapAllocator(this);
-        ok = BSTScatterTableKernel_SetAt_short_NoOpPreviousValueFunctor(this, pTable, h, key, val, &functor);
-    }
-    return ok;
-}
+template bool BSTDefaultScatterTable<short, short>::TableBase::SetAtImpl(const short&, const short&);
 
 // @f4 0x142ae13d0  bsanimation/BSRagdollUtils.cpp:21
 namespace ns_init_hkbnpRagdollScaledSkeletonClass_sInstance {
@@ -1410,7 +910,7 @@ struct HKClassEnum;
 struct HKClassMember;
 
 // Fills in a class description in place.
-// src: reasoned name (twin of 0x142b01ea0 RegisterHkClass_hkcdPlanarGeometryPrimitivesPlane)
+// Original: dynamic initializer for 'hkbnpRagdollSkeletonRemapDataClass::sInstance'. src: reasoned name (twin of 0x142b01ea0 RegisterHkClass_hkcdPlanarGeometryPrimitivesPlane)
 extern void hkClass_ctor(HKClass* self, const char* name, const HKClass* parent, int objectSize,
                           const HKClass** interfaces, int numInterfaces,
                           const HKClassEnum* enums, int numEnums,

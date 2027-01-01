@@ -390,7 +390,7 @@ void init_ValidMidairTags()
 
 // @f4 0x142bdfeb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootstepManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootstepManager()
 {
@@ -399,7 +399,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootstepManager()
 
 // @f4 0x142bdfec0
 namespace ns_atexit_ValidFootstepTags {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ValidFootstepTags'
 
 extern char ValidFootstepTags_at_8;
 void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(void *object);
@@ -409,7 +409,7 @@ void atexit_ValidFootstepTags() { BSTScatterTableBase_dtor_BSFixedString_BSTSetK
 
 // @f4 0x142bdfed0
 namespace ns_atexit_ValidMidairTags {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ValidMidairTags'
 
 extern char ValidMidairTags_at_8;
 void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(void *object);

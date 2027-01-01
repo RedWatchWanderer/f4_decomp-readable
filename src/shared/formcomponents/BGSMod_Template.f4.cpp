@@ -175,7 +175,7 @@ struct Unknown_Functor {
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown_Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // The plugin file being read.
-class Unknown_File {
+class TESFile {
 public:
     uint32_t TESFile_GetTESChunk();
     bool TESFile_NextChunk();
@@ -231,7 +231,7 @@ struct Unknown_Item : Unknown_FullName, Unknown_Container {
         cTierStartLevel = 0;
         cAltLevelsPerTier = 0;
     }
-    void BGSMod_Template_Item_Load(Unknown_File* apFile);
+    void BGSMod_Template_Item_Load(TESFile* apFile);
 
     Unknown* pParentTemplate;
     void** pNameKeywordA;
@@ -274,7 +274,7 @@ struct Unknown_Items {
     BSTArrayBase base;
 };
 
-inline bool Unknown_IsStop(Unknown_File* file)
+inline bool Unknown_IsStop(TESFile* file)
 {
     return file->TESFile_GetTESChunk() == kUnknown_Stop;
 }
@@ -282,14 +282,14 @@ inline bool Unknown_IsStop(Unknown_File* file)
 // A template: its items.  src: RTTI (BGSMod::Template)
 class Unknown {
 public:
-    void BGSMod_Template_Items_Load(Unknown_File* file);
+    void BGSMod_Template_Items_Load(TESFile* file);
 
     uint64_t unk00;
     Unknown_Items items;
 };
 
 // Reads the items of the template from the file, up to the STOP chunk.
-void Unknown::BGSMod_Template_Items_Load(Unknown_File* file)
+void Unknown::BGSMod_Template_Items_Load(TESFile* file)
 {
     bool bstop = false;
     do {

@@ -85,7 +85,7 @@ int MovementMessageSetStaticPath_GetClassType()
 
 // @f4 0x1425385e0  bspathfinding/MovementMessageSetStaticPath.cpp:72
 // The first argument: a byte flag sits at offset 0x10.
-class FlagHolder
+class MovementMessageSetStaticPath
 {
 public:
     unsigned long long unk00;
@@ -94,7 +94,7 @@ public:
 };
 
 // The second argument: a virtual object with the setter in slot 10 (0x50).
-class VirtualTarget
+class BSPathingStreamWrite
 {
 public:
     virtual void Slot00();
@@ -111,7 +111,7 @@ public:
 };
 
 // src: reasoned name (forwards the holder's flag to the target's virtual setter).
-void MovementMessageSetStaticPath_Write(FlagHolder* self, VirtualTarget* arStream)
+void MovementMessageSetStaticPath_Write(MovementMessageSetStaticPath* self, BSPathingStreamWrite* arStream)
 {
     arStream->DoWrite(self->bStaticPath);
 }
@@ -540,7 +540,7 @@ void init_autoRegisterMovementMessageSetStaticPath()
 
 // @f4 0x142c031f0
 namespace ns_atexit_autoRegisterMovementMessageSetStaticPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessageSetStaticPath'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessageSetStaticPath;

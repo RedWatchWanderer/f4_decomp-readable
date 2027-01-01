@@ -358,7 +358,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderFlee()
 
 // @f4 0x142bbe630
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBuilderFlee {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBuilderFlee()
 {
@@ -366,7 +366,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathB
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBuilderFlee
 
 // @f4 0x142bbe640
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee()
 {
@@ -374,7 +374,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFle
 
 // @f4 0x142bbe650
 namespace ns_atexit_PathBuilderFlee_autoRegisterPathBuilderFleePath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'PathBuilderFlee::autoRegisterPathBuilderFleePath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* PathBuilderFlee_autoRegisterPathBuilderFleePath;

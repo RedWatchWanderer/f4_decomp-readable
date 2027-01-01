@@ -23,17 +23,17 @@
 #include "layout/NiBinaryStream.h"
 
 // @f4 0x141c79bc0  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:182
-struct CloneContext;
+struct NiCloningProcess;
 
 struct PhysicsObject {
     uint64_t objectState[9];
     float m_fRadius;
 
-    void NiPSysCollider_CopyMembers(PhysicsObject* target, CloneContext* context) const;
-    void NiPSysSphericalCollider_CopyMembers(PhysicsObject* pkDest, CloneContext* kCloning) const;
+    void NiPSysCollider_CopyMembers(PhysicsObject* target, NiCloningProcess* context) const;
+    void NiPSysSphericalCollider_CopyMembers(PhysicsObject* pkDest, NiCloningProcess* kCloning) const;
 };
 
-void PhysicsObject::NiPSysSphericalCollider_CopyMembers(PhysicsObject* pkDest, CloneContext* kCloning) const
+void PhysicsObject::NiPSysSphericalCollider_CopyMembers(PhysicsObject* pkDest, NiCloningProcess* kCloning) const
 {
     NiPSysCollider_CopyMembers(pkDest, kCloning);
     pkDest->m_fRadius = m_fRadius;
@@ -644,7 +644,7 @@ void NiPSysSphericalCollider_ProcessClone(NiPSysSphericalCollider* self, NiCloni
 }   // namespace ns_NiPSysSphericalCollider_ProcessClone
 
 // @f4 0x141c7ac20  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:215
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysSphericalCollider::Create
 void NiPSysSphericalCollider_CreateObject();
 
 void CreateNS_NiPSysSphericalCollider_Create(void)

@@ -697,17 +697,17 @@ struct bhkThreadMemorySource_Row_AddPage_Item {
     bhkThreadMemorySource_Row_AddPage_Item* next;
 };
 
-struct bhkThreadMemorySource_Row_AddPage_Block {
-    bhkThreadMemorySource_Row_AddPage_Block* pLeft; // here a list link: next
-    bhkThreadMemorySource_Row_AddPage_Block* pRight; // here a list link: prev
+struct bhkThreadMemorySource_BlockPage {
+    bhkThreadMemorySource_BlockPage* pLeft; // here a list link: next
+    bhkThreadMemorySource_BlockPage* pRight; // here a list link: prev
     bhkThreadMemorySource_Row_AddPage_Item* pBlocks;
     uint16_t usTotalElem;
     uint16_t usFreeElem;
 };
 
-struct bhkThreadMemorySource_Row_AddPage_Pool {
-    bhkThreadMemorySource_Row_AddPage_Block* pPageList;
-    bhkThreadMemorySource_Row_AddPage_Block* pCurrAlloc;
+struct bhkThreadMemorySource_Row {
+    bhkThreadMemorySource_BlockPage* pPageList;
+    bhkThreadMemorySource_BlockPage* pCurrAlloc;
     uint32_t iTotalFreeBlocks;
     uint32_t pad;
     uint32_t iTotalBytes;
@@ -715,7 +715,7 @@ struct bhkThreadMemorySource_Row_AddPage_Pool {
 };
 
 // Links a fresh block into the pool's block ring and threads its memory into a list of free items.
-void bhkThreadMemorySource_Row_AddPage(bhkThreadMemorySource_Row_AddPage_Pool* pool, bhkThreadMemorySource_Row_AddPage_Block* block, int bytes, bhkThreadMemorySource_Row_AddPage_Item* memory)
+void bhkThreadMemorySource_Row_AddPage(bhkThreadMemorySource_Row* pool, bhkThreadMemorySource_BlockPage* block, int bytes, bhkThreadMemorySource_Row_AddPage_Item* memory)
 {
     pool->iTotalBytes += 0x2000;
     if (pool->pPageList) {
@@ -2378,7 +2378,7 @@ void init_AllocNameC()
 
 // @f4 0x142c00aa0
 namespace ns_atexit_AllocNameC_bhkThreadMemorySource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllocNameC'
 
 extern char AllocNameC_bhkThreadMemorySource;
 void BSFixedString_dtor(void *object);

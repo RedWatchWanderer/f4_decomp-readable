@@ -22,13 +22,13 @@
 
 // @f4 0x141dced60  Havok/cloth/cloth/world/hclWorld.cpp:54
 // A small object whose first byte is a flag.
-struct FlagByte
+struct hclWorld_Options
 {
     unsigned char m_onTheFlyNotifications;
 };
 
 // src: reasoned name (sets the flag and returns the object).
-FlagByte* hclWorld_Options_ctor(FlagByte* self)
+hclWorld_Options* hclWorld_Options_ctor(hclWorld_Options* self)
 {
     self->m_onTheFlyNotifications = 1;
     return self;
@@ -857,7 +857,7 @@ extern "C" void hkArrayUtil_reserveMore(void* aTable, void* aSelf, unsigned int 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
 // A key object with a 16-bit reference count beside a flag word.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct hclAction
 {
     char pad0[8];
@@ -894,7 +894,7 @@ static __forceinline void AddRef16(volatile long* aValue)
 }
 
 // Keeps the entry alive and appends it to the owner's array.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void hclWorld::addAction(hclAction* action)
 {
     if (*(unsigned short*)((char*)action + 0x0A) != 0)
@@ -1613,7 +1613,7 @@ int popClothJob(void* unused1, void* unused2, const void* source, void* destinat
 }
 
 // @f4 0x141dd0be0  Havok/cloth/cloth/world/hclWorld.cpp:44
-// Same code as 0x142302720 (matched). Original name unknown.
+// Same code as 0x142302720 (matched). Original: _finishClothJob
 int finishClothJob(void* self) { return hkJobQueue_JobCreationStatus::NO_JOB_CREATED; }
 
 // @f4 0x141dd0d70  Havok/common/base/algorithm/sort/hkSort.inl:92

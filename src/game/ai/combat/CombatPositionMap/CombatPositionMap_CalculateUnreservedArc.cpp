@@ -60,7 +60,7 @@ struct PlayerCharacterView {
   unsigned char pad_0000[0x720];
   NiPoint3 LOFLocation; // 0x720
 };
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern PlayerCharacterView *pPlayer;
 extern const float real_3f000000;
 extern float DEG_90_CombatPositionMap;

@@ -2376,23 +2376,23 @@ struct MatchVisitor {
     MatchFlag* rFunctor;
 };
 
-class Process;
+class AIProcess;
 
 struct Actor {
     uint8_t unk00[0x48];
     IAnimationGraphManagerHolder source;
     uint8_t unk50[0x2b0];
-    Process* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 bool Actor_ShouldBeRagdolled(Actor* actor);
-bool AIProcess_GetQueuedModifyInitialAnimationPose(Process* process);
+bool AIProcess_GetQueuedModifyInitialAnimationPose(AIProcess* process);
 void BSAnimationGraphManager_VisitActiveGraph_lambda_b74c0df3(BSAnimationGraphManager* target, MatchVisitor* visitor);
 void BGSAnimationSystemUtils_InitializeActorInstant(Actor* actor, bool flag);
 
 // When the actor is not excluded and its current target reports a match, flags the actor.
 void BGSAnimationSystemUtils_CheckActorAfterLoadAndInitializeIfNecessary(Actor& actor) {
-    Process* pcurrentProcess = actor.pCurrentProcess;
+    AIProcess* pcurrentProcess = actor.pCurrentProcess;
     NiPointer<BSAnimationGraphManager> spmanager;
     if (!Actor_ShouldBeRagdolled(&actor) && pcurrentProcess && !AIProcess_GetQueuedModifyInitialAnimationPose(pcurrentProcess) && actor.source.GetAnimationGraphManagerImpl(spmanager)) {
         bool matched = false;

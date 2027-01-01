@@ -929,7 +929,7 @@ void init_bEnableLocalLogging()
 }   // namespace ns_init_bEnableLocalLogging
 
 // @f4 0x142c04b20
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;
@@ -952,7 +952,7 @@ void atexit_bEnableLocalLogging()
 }   // namespace ns_atexit_bEnableLocalLogging
 
 // @f4 0x142c04b80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::WriteLocalLogMessage::tLog'
 
 extern char tLog;
 void BSLog_dtor(void *object);

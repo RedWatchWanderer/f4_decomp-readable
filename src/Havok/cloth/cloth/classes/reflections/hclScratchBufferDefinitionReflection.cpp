@@ -40,7 +40,7 @@ extern "C" void finishLoadedObjecthclScratchBufferDefinition(void* self)
 
 // @f4 0x141dffb80  Havok/cloth/cloth/classes/reflections/hclScratchBufferDefinitionReflection.cpp:95
 namespace ns_cleanupLoadedObjecthclScratchBufferDefinition {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclScratchBufferDefinition;
 

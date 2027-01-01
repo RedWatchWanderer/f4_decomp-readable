@@ -383,8 +383,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
 
     };
     enum STATUS : int;

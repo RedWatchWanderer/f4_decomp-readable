@@ -1879,7 +1879,7 @@ void* InterfaceStrings_QBackgroundScreenModel()
 
 // @f4 0x142c00ad0
 namespace ns_atexit_InterfaceStrings_QBSOverlayMenu_BSOverlayMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QBSOverlayMenu::BSOverlayMenuStr'
 
 extern char BSOverlayMenuStr;
 void BSFixedString_dtor(void *object);
@@ -1889,7 +1889,7 @@ void atexit_InterfaceStrings_QBSOverlayMenu_BSOverlayMenuStr() { BSFixedString_d
 
 // @f4 0x142c00ae0
 namespace ns_atexit_InterfaceStrings_QBackgroundScreenModel_BackgroundScreenModelStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QBackgroundScreenModel::BackgroundScreenModelStr'
 
 extern char BackgroundScreenModelStr;
 void BSFixedString_dtor(void *object);
@@ -1899,7 +1899,7 @@ void atexit_InterfaceStrings_QBackgroundScreenModel_BackgroundScreenModelStr() {
 
 // @f4 0x142c00af0
 namespace ns_atexit_InterfaceStrings_QBarterMenu_BarterMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QBarterMenu::BarterMenuStr'
 
 extern char BarterMenuStr;
 void BSFixedString_dtor(void *object);
@@ -1909,7 +1909,7 @@ void atexit_InterfaceStrings_QBarterMenu_BarterMenuStr() { BSFixedString_dtor(&B
 
 // @f4 0x142c00b00
 namespace ns_atexit_InterfaceStrings_QBookMenu_BookMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QBookMenu::BookMenuStr'
 
 extern char BookMenuStr;
 void BSFixedString_dtor(void *object);
@@ -1919,7 +1919,7 @@ void atexit_InterfaceStrings_QBookMenu_BookMenuStr() { BSFixedString_dtor(&BookM
 
 // @f4 0x142c00b10
 namespace ns_atexit_InterfaceStrings_QButtonBarMenu_ButtonBarMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QButtonBarMenu::ButtonBarMenuStr'
 
 extern char ButtonBarMenuStr;
 void BSFixedString_dtor(void *object);
@@ -1929,7 +1929,7 @@ void atexit_InterfaceStrings_QButtonBarMenu_ButtonBarMenuStr() { BSFixedString_d
 
 // @f4 0x142c00b20
 namespace ns_atexit_InterfaceStrings_QButtonBarWidget_ButtonBarWidgetStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QButtonBarWidget::ButtonBarWidgetStr'
 
 extern char ButtonBarWidgetStr;
 void BSFixedString_dtor(void *object);
@@ -1939,7 +1939,7 @@ void atexit_InterfaceStrings_QButtonBarWidget_ButtonBarWidgetStr() { BSFixedStri
 
 // @f4 0x142c00b30
 namespace ns_atexit_InterfaceStrings_QCloseMenu_CloseMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QCloseMenu::CloseMenuStr'
 
 extern char CloseMenuStr;
 void BSFixedString_dtor(void *object);
@@ -1949,7 +1949,7 @@ void atexit_InterfaceStrings_QCloseMenu_CloseMenuStr() { BSFixedString_dtor(&Clo
 
 // @f4 0x142c00b40
 namespace ns_atexit_InterfaceStrings_QClosingAllMenus_ClosingAllMenusStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QClosingAllMenus::ClosingAllMenusStr'
 
 extern char ClosingAllMenusStr;
 void BSFixedString_dtor(void *object);
@@ -1959,7 +1959,7 @@ void atexit_InterfaceStrings_QClosingAllMenus_ClosingAllMenusStr() { BSFixedStri
 
 // @f4 0x142c00b50
 namespace ns_atexit_InterfaceStrings_QConsoleNativeUIMenu_ConsoleNativeUIMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QConsoleNativeUIMenu::ConsoleNativeUIMenuStr'
 
 extern char ConsoleNativeUIMenuStr;
 void BSFixedString_dtor(void *object);
@@ -1969,7 +1969,7 @@ void atexit_InterfaceStrings_QConsoleNativeUIMenu_ConsoleNativeUIMenuStr() { BSF
 
 // @f4 0x142c00b60
 namespace ns_atexit_InterfaceStrings_QConsole_ConsoleStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QConsole::ConsoleStr'
 
 extern char ConsoleStr;
 void BSFixedString_dtor(void *object);
@@ -1979,7 +1979,7 @@ void atexit_InterfaceStrings_QConsole_ConsoleStr() { BSFixedString_dtor(&Console
 
 // @f4 0x142c00b70
 namespace ns_atexit_InterfaceStrings_QContainerMenu_ContainerMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QContainerMenu::ContainerMenuStr'
 
 extern char ContainerMenuStr;
 void BSFixedString_dtor(void *object);
@@ -1989,7 +1989,7 @@ void atexit_InterfaceStrings_QContainerMenu_ContainerMenuStr() { BSFixedString_d
 
 // @f4 0x142c00b80
 namespace ns_atexit_InterfaceStrings_QCookingMenu_CookingMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QCookingMenu::CookingMenuStr'
 
 extern char CookingMenuStr;
 void BSFixedString_dtor(void *object);
@@ -1999,7 +1999,7 @@ void atexit_InterfaceStrings_QCookingMenu_CookingMenuStr() { BSFixedString_dtor(
 
 // @f4 0x142c00b90
 namespace ns_atexit_InterfaceStrings_QCraftingMenu_CraftingMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QCraftingMenu::CraftingMenuStr'
 
 extern char CraftingMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2009,7 +2009,7 @@ void atexit_InterfaceStrings_QCraftingMenu_CraftingMenuStr() { BSFixedString_dto
 
 // @f4 0x142c00ba0
 namespace ns_atexit_InterfaceStrings_QCreationClubMenu_CreationClubMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QCreationClubMenu::CreationClubMenuStr'
 
 extern char CreationClubMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2019,7 +2019,7 @@ void atexit_InterfaceStrings_QCreationClubMenu_CreationClubMenuStr() { BSFixedSt
 
 // @f4 0x142c00bb0
 namespace ns_atexit_InterfaceStrings_QCreditsMenu_CreditsMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QCreditsMenu::CreditsMenuStr'
 
 extern char CreditsMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2029,7 +2029,7 @@ void atexit_InterfaceStrings_QCreditsMenu_CreditsMenuStr() { BSFixedString_dtor(
 
 // @f4 0x142c00bc0
 namespace ns_atexit_InterfaceStrings_QCursorMenu_CursorMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QCursorMenu::CursorMenuStr'
 
 extern char CursorMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2039,7 +2039,7 @@ void atexit_InterfaceStrings_QCursorMenu_CursorMenuStr() { BSFixedString_dtor(&C
 
 // @f4 0x142c00bd0
 namespace ns_atexit_InterfaceStrings_QDebugTextMenu_DebugTextMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QDebugTextMenu::DebugTextMenuStr'
 
 extern char DebugTextMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2049,7 +2049,7 @@ void atexit_InterfaceStrings_QDebugTextMenu_DebugTextMenuStr() { BSFixedString_d
 
 // @f4 0x142c00be0
 namespace ns_atexit_InterfaceStrings_QDialogueHideButtons_DialogueHideButtonsStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QDialogueHideButtons::DialogueHideButtonsStr'
 
 extern char DialogueHideButtonsStr;
 void BSFixedString_dtor(void *object);
@@ -2059,7 +2059,7 @@ void atexit_InterfaceStrings_QDialogueHideButtons_DialogueHideButtonsStr() { BSF
 
 // @f4 0x142c00bf0
 namespace ns_atexit_InterfaceStrings_QDialogueInDialogueCamera_DialogueInDialogueCameraStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QDialogueInDialogueCamera::DialogueInDialogueCameraStr'
 
 extern char DialogueInDialogueCameraStr;
 void BSFixedString_dtor(void *object);
@@ -2069,7 +2069,7 @@ void atexit_InterfaceStrings_QDialogueInDialogueCamera_DialogueInDialogueCameraS
 
 // @f4 0x142c00c00
 namespace ns_atexit_InterfaceStrings_QDialogueLookingAtSpeaker_DialogueLookingAtSpeakerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QDialogueLookingAtSpeaker::DialogueLookingAtSpeakerStr'
 
 extern char DialogueLookingAtSpeakerStr;
 void BSFixedString_dtor(void *object);
@@ -2079,7 +2079,7 @@ void atexit_InterfaceStrings_QDialogueLookingAtSpeaker_DialogueLookingAtSpeakerS
 
 // @f4 0x142c00c10
 namespace ns_atexit_InterfaceStrings_QDialogueMenu_DialogueMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QDialogueMenu::DialogueMenuStr'
 
 extern char DialogueMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2089,7 +2089,7 @@ void atexit_InterfaceStrings_QDialogueMenu_DialogueMenuStr() { BSFixedString_dto
 
 // @f4 0x142c00c20
 namespace ns_atexit_InterfaceStrings_QDialogueSetButtonText_DialogueSetButtonTextStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QDialogueSetButtonText::DialogueSetButtonTextStr'
 
 extern char DialogueSetButtonTextStr;
 void BSFixedString_dtor(void *object);
@@ -2099,7 +2099,7 @@ void atexit_InterfaceStrings_QDialogueSetButtonText_DialogueSetButtonTextStr() {
 
 // @f4 0x142c00c30
 namespace ns_atexit_InterfaceStrings_QDialogueShowButtons_DialogueShowButtonsStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QDialogueShowButtons::DialogueShowButtonsStr'
 
 extern char DialogueShowButtonsStr;
 void BSFixedString_dtor(void *object);
@@ -2109,7 +2109,7 @@ void atexit_InterfaceStrings_QDialogueShowButtons_DialogueShowButtonsStr() { BSF
 
 // @f4 0x142c00c40
 namespace ns_atexit_InterfaceStrings_QDialogueShowSpeechChallenge_DialogueShowSpeechChallengeStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QDialogueShowSpeechChallenge::DialogueShowSpeechChallengeStr'
 
 extern char DialogueShowSpeechChallengeStr;
 void BSFixedString_dtor(void *object);
@@ -2119,7 +2119,7 @@ void atexit_InterfaceStrings_QDialogueShowSpeechChallenge_DialogueShowSpeechChal
 
 // @f4 0x142c00c50
 namespace ns_atexit_InterfaceStrings_QExamineConfirmMenu_ExamineConfirmMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QExamineConfirmMenu::ExamineConfirmMenuStr'
 
 extern char ExamineConfirmMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2129,7 +2129,7 @@ void atexit_InterfaceStrings_QExamineConfirmMenu_ExamineConfirmMenuStr() { BSFix
 
 // @f4 0x142c00c60
 namespace ns_atexit_InterfaceStrings_QExamineMenuItem3D_ExamineMenuItem3DStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QExamineMenuItem3D::ExamineMenuItem3DStr'
 
 extern char ExamineMenuItem3DStr;
 void BSFixedString_dtor(void *object);
@@ -2139,7 +2139,7 @@ void atexit_InterfaceStrings_QExamineMenuItem3D_ExamineMenuItem3DStr() { BSFixed
 
 // @f4 0x142c00c70
 namespace ns_atexit_InterfaceStrings_QExamineMenu_ExamineMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QExamineMenu::ExamineMenuStr'
 
 extern char ExamineMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2149,7 +2149,7 @@ void atexit_InterfaceStrings_QExamineMenu_ExamineMenuStr() { BSFixedString_dtor(
 
 // @f4 0x142c00c80
 namespace ns_atexit_InterfaceStrings_QFaderMenu_FaderMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QFaderMenu::FaderMenuStr'
 
 extern char FaderMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2159,7 +2159,7 @@ void atexit_InterfaceStrings_QFaderMenu_FaderMenuStr() { BSFixedString_dtor(&Fad
 
 // @f4 0x142c00c90
 namespace ns_atexit_InterfaceStrings_QFavoritesMenu_FavoritesMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QFavoritesMenu::FavoritesMenuStr'
 
 extern char FavoritesMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2169,7 +2169,7 @@ void atexit_InterfaceStrings_QFavoritesMenu_FavoritesMenuStr() { BSFixedString_d
 
 // @f4 0x142c00ca0
 namespace ns_atexit_InterfaceStrings_QFlatScreenModel_FlatScreenModelStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QFlatScreenModel::FlatScreenModelStr'
 
 extern char FlatScreenModelStr;
 void BSFixedString_dtor(void *object);
@@ -2179,7 +2179,7 @@ void atexit_InterfaceStrings_QFlatScreenModel_FlatScreenModelStr() { BSFixedStri
 
 // @f4 0x142c00cb0
 namespace ns_atexit_InterfaceStrings_QFloatingQuestMarkers_FloatingQuestMarkersStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QFloatingQuestMarkers::FloatingQuestMarkersStr'
 
 extern char FloatingQuestMarkersStr;
 void BSFixedString_dtor(void *object);
@@ -2189,7 +2189,7 @@ void atexit_InterfaceStrings_QFloatingQuestMarkers_FloatingQuestMarkersStr() { B
 
 // @f4 0x142c00cc0
 namespace ns_atexit_InterfaceStrings_QGenericMenu_GenericMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QGenericMenu::GenericMenuStr'
 
 extern char GenericMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2199,7 +2199,7 @@ void atexit_InterfaceStrings_QGenericMenu_GenericMenuStr() { BSFixedString_dtor(
 
 // @f4 0x142c00cd0
 namespace ns_atexit_InterfaceStrings_QGraphWidget_GraphWidgetStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QGraphWidget::GraphWidgetStr'
 
 extern char GraphWidgetStr;
 void BSFixedString_dtor(void *object);
@@ -2209,7 +2209,7 @@ void atexit_InterfaceStrings_QGraphWidget_GraphWidgetStr() { BSFixedString_dtor(
 
 // @f4 0x142c00ce0
 namespace ns_atexit_InterfaceStrings_QHUDCamData_HUDCamDataStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QHUDCamData::HUDCamDataStr'
 
 extern char HUDCamDataStr;
 void BSFixedString_dtor(void *object);
@@ -2219,7 +2219,7 @@ void atexit_InterfaceStrings_QHUDCamData_HUDCamDataStr() { BSFixedString_dtor(&H
 
 // @f4 0x142c00cf0
 namespace ns_atexit_InterfaceStrings_QHUDMenu_HUDMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QHUDMenu::HUDMenuStr'
 
 extern char HUDMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2229,7 +2229,7 @@ void atexit_InterfaceStrings_QHUDMenu_HUDMenuStr() { BSFixedString_dtor(&HUDMenu
 
 // @f4 0x142c00d00
 namespace ns_atexit_InterfaceStrings_QHUDScreenModel_HUDScreenModelStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QHUDScreenModel::HUDScreenModelStr'
 
 extern char HUDScreenModelStr;
 void BSFixedString_dtor(void *object);
@@ -2239,7 +2239,7 @@ void atexit_InterfaceStrings_QHUDScreenModel_HUDScreenModelStr() { BSFixedString
 
 // @f4 0x142c00d10
 namespace ns_atexit_InterfaceStrings_QInventoryMenu_InventoryMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QInventoryMenu::InventoryMenuStr'
 
 extern char InventoryMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2249,7 +2249,7 @@ void atexit_InterfaceStrings_QInventoryMenu_InventoryMenuStr() { BSFixedString_d
 
 // @f4 0x142c00d20
 namespace ns_atexit_InterfaceStrings_QJournalSetttingsSaved_JournalSetttingsSavedStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QJournalSetttingsSaved::JournalSetttingsSavedStr'
 
 extern char JournalSetttingsSavedStr;
 void BSFixedString_dtor(void *object);
@@ -2259,7 +2259,7 @@ void atexit_InterfaceStrings_QJournalSetttingsSaved_JournalSetttingsSavedStr() {
 
 // @f4 0x142c00d30
 namespace ns_atexit_InterfaceStrings_QKinectMenu_KinectMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QKinectMenu::KinectMenuStr'
 
 extern char KinectMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2269,7 +2269,7 @@ void atexit_InterfaceStrings_QKinectMenu_KinectMenuStr() { BSFixedString_dtor(&K
 
 // @f4 0x142c00d40
 namespace ns_atexit_InterfaceStrings_QLevelUpMenu_LevelUpMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QLevelUpMenu::LevelUpMenuStr'
 
 extern char LevelUpMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2279,7 +2279,7 @@ void atexit_InterfaceStrings_QLevelUpMenu_LevelUpMenuStr() { BSFixedString_dtor(
 
 // @f4 0x142c00d50
 namespace ns_atexit_InterfaceStrings_QLoadingMenuFadeIn_LoadingMenuFadeInStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QLoadingMenuFadeIn::LoadingMenuFadeInStr'
 
 extern char LoadingMenuFadeInStr;
 void BSFixedString_dtor(void *object);
@@ -2289,7 +2289,7 @@ void atexit_InterfaceStrings_QLoadingMenuFadeIn_LoadingMenuFadeInStr() { BSFixed
 
 // @f4 0x142c00d60
 namespace ns_atexit_InterfaceStrings_QLoadingMenuNewLocation_LoadingMenuNewLocationStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QLoadingMenuNewLocation::LoadingMenuNewLocationStr'
 
 extern char LoadingMenuNewLocationStr;
 void BSFixedString_dtor(void *object);
@@ -2299,7 +2299,7 @@ void atexit_InterfaceStrings_QLoadingMenuNewLocation_LoadingMenuNewLocationStr()
 
 // @f4 0x142c00d70
 namespace ns_atexit_InterfaceStrings_QLoadingMenu_LoadingMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QLoadingMenu::LoadingMenuStr'
 
 extern char LoadingMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2308,7 +2308,7 @@ void atexit_InterfaceStrings_QLoadingMenu_LoadingMenuStr() { BSFixedString_dtor(
 }   // namespace ns_atexit_InterfaceStrings_QLoadingMenu_LoadingMenuStr
 
 // @f4 0x142c00d80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QLockpickingMenu3D::LockpickingMenu3DStr'
 
 extern char LockpickingMenu3DStr;
 void BSFixedString_dtor(void *object);
@@ -2317,7 +2317,7 @@ void atexit_InterfaceStrings_QLockpickingMenu3D_LockpickingMenu3DStr() { BSFixed
 
 // @f4 0x142c00d90
 namespace ns_atexit_InterfaceStrings_QLockpickingMenu_LockpickingMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QLockpickingMenu::LockpickingMenuStr'
 
 extern char LockpickingMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2327,7 +2327,7 @@ void atexit_InterfaceStrings_QLockpickingMenu_LockpickingMenuStr() { BSFixedStri
 
 // @f4 0x142c00da0
 namespace ns_atexit_InterfaceStrings_QLooksMenu_LooksMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QLooksMenu::LooksMenuStr'
 
 extern char LooksMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2337,7 +2337,7 @@ void atexit_InterfaceStrings_QLooksMenu_LooksMenuStr() { BSFixedString_dtor(&Loo
 
 // @f4 0x142c00db0
 namespace ns_atexit_InterfaceStrings_QMagicMenu_MagicMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QMagicMenu::MagicMenuStr'
 
 extern char MagicMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2347,7 +2347,7 @@ void atexit_InterfaceStrings_QMagicMenu_MagicMenuStr() { BSFixedString_dtor(&Mag
 
 // @f4 0x142c00dc0
 namespace ns_atexit_InterfaceStrings_QMainMenu_MainMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QMainMenu::MainMenuStr'
 
 extern char MainMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2357,7 +2357,7 @@ void atexit_InterfaceStrings_QMainMenu_MainMenuStr() { BSFixedString_dtor(&MainM
 
 // @f4 0x142c00dd0
 namespace ns_atexit_InterfaceStrings_QMapMenu_MapMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QMapMenu::MapMenuStr'
 
 extern char MapMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2367,7 +2367,7 @@ void atexit_InterfaceStrings_QMapMenu_MapMenuStr() { BSFixedString_dtor(&MapMenu
 
 // @f4 0x142c00de0
 namespace ns_atexit_InterfaceStrings_QMenuTextureDegradeEvent_MenuTextureDegradeEventStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QMenuTextureDegradeEvent::MenuTextureDegradeEventStr'
 
 extern char MenuTextureDegradeEventStr;
 void BSFixedString_dtor(void *object);
@@ -2377,7 +2377,7 @@ void atexit_InterfaceStrings_QMenuTextureDegradeEvent_MenuTextureDegradeEventStr
 
 // @f4 0x142c00df0
 namespace ns_atexit_InterfaceStrings_QMessageBoxMenu_MessageBoxMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QMessageBoxMenu::MessageBoxMenuStr'
 
 extern char MessageBoxMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2387,7 +2387,7 @@ void atexit_InterfaceStrings_QMessageBoxMenu_MessageBoxMenuStr() { BSFixedString
 
 // @f4 0x142c00e00
 namespace ns_atexit_InterfaceStrings_QMultiActivateMenu_MultiActivateMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QMultiActivateMenu::MultiActivateMenuStr'
 
 extern char MultiActivateMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2397,7 +2397,7 @@ void atexit_InterfaceStrings_QMultiActivateMenu_MultiActivateMenuStr() { BSFixed
 
 // @f4 0x142c00e10
 namespace ns_atexit_InterfaceStrings_QNoMenu_NoMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QNoMenu::NoMenuStr'
 
 extern char NoMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2407,7 +2407,7 @@ void atexit_InterfaceStrings_QNoMenu_NoMenuStr() { BSFixedString_dtor(&NoMenuStr
 
 // @f4 0x142c00e20
 namespace ns_atexit_InterfaceStrings_QOnPipboyOpening_OnPipboyOpeningStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QOnPipboyOpening::OnPipboyOpeningStr'
 
 extern char OnPipboyOpeningStr;
 void BSFixedString_dtor(void *object);
@@ -2417,7 +2417,7 @@ void atexit_InterfaceStrings_QOnPipboyOpening_OnPipboyOpeningStr() { BSFixedStri
 
 // @f4 0x142c00e30
 namespace ns_atexit_InterfaceStrings_QPauseMenuBackOutFromLoadGame_PauseMenuBackOutFromLoadGameStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QPauseMenuBackOutFromLoadGame::PauseMenuBackOutFromLoadGameStr'
 
 extern char PauseMenuBackOutFromLoadGameStr;
 void BSFixedString_dtor(void *object);
@@ -2427,7 +2427,7 @@ void atexit_InterfaceStrings_QPauseMenuBackOutFromLoadGame_PauseMenuBackOutFromL
 
 // @f4 0x142c00e40
 namespace ns_atexit_InterfaceStrings_QPauseMenu_PauseMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QPauseMenu::PauseMenuStr'
 
 extern char PauseMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2437,7 +2437,7 @@ void atexit_InterfaceStrings_QPauseMenu_PauseMenuStr() { BSFixedString_dtor(&Pau
 
 // @f4 0x142c00e50
 namespace ns_atexit_InterfaceStrings_QPipboyHolotapeMenu_PipboyHolotapeMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QPipboyHolotapeMenu::PipboyHolotapeMenuStr'
 
 extern char PipboyHolotapeMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2447,7 +2447,7 @@ void atexit_InterfaceStrings_QPipboyHolotapeMenu_PipboyHolotapeMenuStr() { BSFix
 
 // @f4 0x142c00e60
 namespace ns_atexit_InterfaceStrings_QPipboyMenu_PipboyMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QPipboyMenu::PipboyMenuStr'
 
 extern char PipboyMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2457,7 +2457,7 @@ void atexit_InterfaceStrings_QPipboyMenu_PipboyMenuStr() { BSFixedString_dtor(&P
 
 // @f4 0x142c00e70
 namespace ns_atexit_InterfaceStrings_QPipboyOpeningSequenceMenu_PipboyOpeningSequenceMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QPipboyOpeningSequenceMenu::PipboyOpeningSequenceMenuStr'
 
 extern char PipboyOpeningSequenceMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2467,7 +2467,7 @@ void atexit_InterfaceStrings_QPipboyOpeningSequenceMenu_PipboyOpeningSequenceMen
 
 // @f4 0x142c00e80
 namespace ns_atexit_InterfaceStrings_QPlayBinkMenu_PlayBinkMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QPlayBinkMenu::PlayBinkMenuStr'
 
 extern char PlayBinkMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2477,7 +2477,7 @@ void atexit_InterfaceStrings_QPlayBinkMenu_PlayBinkMenuStr() { BSFixedString_dto
 
 // @f4 0x142c00e90
 namespace ns_atexit_InterfaceStrings_QPowerArmorHUDMenu_PowerArmorHUDMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QPowerArmorHUDMenu::PowerArmorHUDMenuStr'
 
 extern char PowerArmorHUDMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2487,7 +2487,7 @@ void atexit_InterfaceStrings_QPowerArmorHUDMenu_PowerArmorHUDMenuStr() { BSFixed
 
 // @f4 0x142c00ea0
 namespace ns_atexit_InterfaceStrings_QPowerArmorModMenu_PowerArmorModMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QPowerArmorModMenu::PowerArmorModMenuStr'
 
 extern char PowerArmorModMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2497,7 +2497,7 @@ void atexit_InterfaceStrings_QPowerArmorModMenu_PowerArmorModMenuStr() { BSFixed
 
 // @f4 0x142c00eb0
 namespace ns_atexit_InterfaceStrings_QPreviousMod_PreviousModStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QPreviousMod::PreviousModStr'
 
 extern char PreviousModStr;
 void BSFixedString_dtor(void *object);
@@ -2507,7 +2507,7 @@ void atexit_InterfaceStrings_QPreviousMod_PreviousModStr() { BSFixedString_dtor(
 
 // @f4 0x142c00ec0
 namespace ns_atexit_InterfaceStrings_QPreviousSelect_PreviousSelectStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QPreviousSelect::PreviousSelectStr'
 
 extern char PreviousSelectStr;
 void BSFixedString_dtor(void *object);
@@ -2517,7 +2517,7 @@ void atexit_InterfaceStrings_QPreviousSelect_PreviousSelectStr() { BSFixedString
 
 // @f4 0x142c00ed0
 namespace ns_atexit_InterfaceStrings_QPromptMenu_PromptMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QPromptMenu::PromptMenuStr'
 
 extern char PromptMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2527,7 +2527,7 @@ void atexit_InterfaceStrings_QPromptMenu_PromptMenuStr() { BSFixedString_dtor(&P
 
 // @f4 0x142c00ee0
 namespace ns_atexit_InterfaceStrings_QQuantityData_QuantityDataStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QQuantityData::QuantityDataStr'
 
 extern char QuantityDataStr;
 void BSFixedString_dtor(void *object);
@@ -2537,7 +2537,7 @@ void atexit_InterfaceStrings_QQuantityData_QuantityDataStr() { BSFixedString_dto
 
 // @f4 0x142c00ef0
 namespace ns_atexit_InterfaceStrings_QQuantityMenu_QuantityMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QQuantityMenu::QuantityMenuStr'
 
 extern char QuantityMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2547,7 +2547,7 @@ void atexit_InterfaceStrings_QQuantityMenu_QuantityMenuStr() { BSFixedString_dto
 
 // @f4 0x142c00f00
 namespace ns_atexit_InterfaceStrings_QRaceSexMenu_RaceSexMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QRaceSexMenu::RaceSexMenuStr'
 
 extern char RaceSexMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2557,7 +2557,7 @@ void atexit_InterfaceStrings_QRaceSexMenu_RaceSexMenuStr() { BSFixedString_dtor(
 
 // @f4 0x142c00f10
 namespace ns_atexit_InterfaceStrings_QRefreshMenu_RefreshMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QRefreshMenu::RefreshMenuStr'
 
 extern char RefreshMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2567,7 +2567,7 @@ void atexit_InterfaceStrings_QRefreshMenu_RefreshMenuStr() { BSFixedString_dtor(
 
 // @f4 0x142c00f20
 namespace ns_atexit_InterfaceStrings_QSPECIALMenu_SPECIALMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QSPECIALMenu::SPECIALMenuStr'
 
 extern char SPECIALMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2577,7 +2577,7 @@ void atexit_InterfaceStrings_QSPECIALMenu_SPECIALMenuStr() { BSFixedString_dtor(
 
 // @f4 0x142c00f30
 namespace ns_atexit_InterfaceStrings_QScopeMenu_ScopeMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QScopeMenu::ScopeMenuStr'
 
 extern char ScopeMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2587,7 +2587,7 @@ void atexit_InterfaceStrings_QScopeMenu_ScopeMenuStr() { BSFixedString_dtor(&Sco
 
 // @f4 0x142c00f40
 namespace ns_atexit_InterfaceStrings_QShowJournal_ShowJournalStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QShowJournal::ShowJournalStr'
 
 extern char ShowJournalStr;
 void BSFixedString_dtor(void *object);
@@ -2597,7 +2597,7 @@ void atexit_InterfaceStrings_QShowJournal_ShowJournalStr() { BSFixedString_dtor(
 
 // @f4 0x142c00f50
 namespace ns_atexit_InterfaceStrings_QSitWaitMenu_SitWaitMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QSitWaitMenu::SitWaitMenuStr'
 
 extern char SitWaitMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2607,7 +2607,7 @@ void atexit_InterfaceStrings_QSitWaitMenu_SitWaitMenuStr() { BSFixedString_dtor(
 
 // @f4 0x142c00f60
 namespace ns_atexit_InterfaceStrings_QSleepWaitMenu_SleepWaitMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QSleepWaitMenu::SleepWaitMenuStr'
 
 extern char SleepWaitMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2617,7 +2617,7 @@ void atexit_InterfaceStrings_QSleepWaitMenu_SleepWaitMenuStr() { BSFixedString_d
 
 // @f4 0x142c00f70
 namespace ns_atexit_InterfaceStrings_QSoundMenuCancel_SoundMenuCancelStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QSoundMenuCancel::SoundMenuCancelStr'
 
 extern char SoundMenuCancelStr;
 void BSFixedString_dtor(void *object);
@@ -2627,7 +2627,7 @@ void atexit_InterfaceStrings_QSoundMenuCancel_SoundMenuCancelStr() { BSFixedStri
 
 // @f4 0x142c00f80
 namespace ns_atexit_InterfaceStrings_QSoundMenuOK_SoundMenuOKStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QSoundMenuOK::SoundMenuOKStr'
 
 extern char SoundMenuOKStr;
 void BSFixedString_dtor(void *object);
@@ -2637,7 +2637,7 @@ void atexit_InterfaceStrings_QSoundMenuOK_SoundMenuOKStr() { BSFixedString_dtor(
 
 // @f4 0x142c00f90
 namespace ns_atexit_InterfaceStrings_QStatsMenu_StatsMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QStatsMenu::StatsMenuStr'
 
 extern char StatsMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2647,7 +2647,7 @@ void atexit_InterfaceStrings_QStatsMenu_StatsMenuStr() { BSFixedString_dtor(&Sta
 
 // @f4 0x142c00fa0
 namespace ns_atexit_InterfaceStrings_QStreamingInstallMenu_StreamingInstallMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QStreamingInstallMenu::StreamingInstallMenuStr'
 
 extern char StreamingInstallMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2657,7 +2657,7 @@ void atexit_InterfaceStrings_QStreamingInstallMenu_StreamingInstallMenuStr() { B
 
 // @f4 0x142c00fb0
 namespace ns_atexit_InterfaceStrings_QTerminalHolotapeMenu_TerminalHolotapeMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QTerminalHolotapeMenu::TerminalHolotapeMenuStr'
 
 extern char TerminalHolotapeMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2667,7 +2667,7 @@ void atexit_InterfaceStrings_QTerminalHolotapeMenu_TerminalHolotapeMenuStr() { B
 
 // @f4 0x142c00fc0
 namespace ns_atexit_InterfaceStrings_QTerminalMenu_TerminalMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QTerminalMenu::TerminalMenuStr'
 
 extern char TerminalMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2677,7 +2677,7 @@ void atexit_InterfaceStrings_QTerminalMenu_TerminalMenuStr() { BSFixedString_dto
 
 // @f4 0x142c00fd0
 namespace ns_atexit_InterfaceStrings_QTerminalRenderOverride_TerminalRenderOverrideStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QTerminalRenderOverride::TerminalRenderOverrideStr'
 
 extern char TerminalRenderOverrideStr;
 void BSFixedString_dtor(void *object);
@@ -2687,7 +2687,7 @@ void atexit_InterfaceStrings_QTerminalRenderOverride_TerminalRenderOverrideStr()
 
 // @f4 0x142c00fe0
 namespace ns_atexit_InterfaceStrings_QTextWidget_TextWidgetStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QTextWidget::TextWidgetStr'
 
 extern char TextWidgetStr;
 void BSFixedString_dtor(void *object);
@@ -2697,7 +2697,7 @@ void atexit_InterfaceStrings_QTextWidget_TextWidgetStr() { BSFixedString_dtor(&T
 
 // @f4 0x142c00ff0
 namespace ns_atexit_InterfaceStrings_QTextureWidget_TextureWidgetStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QTextureWidget::TextureWidgetStr'
 
 extern char TextureWidgetStr;
 void BSFixedString_dtor(void *object);
@@ -2707,7 +2707,7 @@ void atexit_InterfaceStrings_QTextureWidget_TextureWidgetStr() { BSFixedString_d
 
 // @f4 0x142c01000
 namespace ns_atexit_InterfaceStrings_QTitleSequenceMenu_TitleSequenceMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QTitleSequenceMenu::TitleSequenceMenuStr'
 
 extern char TitleSequenceMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2717,7 +2717,7 @@ void atexit_InterfaceStrings_QTitleSequenceMenu_TitleSequenceMenuStr() { BSFixed
 
 // @f4 0x142c01010
 namespace ns_atexit_InterfaceStrings_QTopMenu_TopMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QTopMenu::TopMenuStr'
 
 extern char TopMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2727,7 +2727,7 @@ void atexit_InterfaceStrings_QTopMenu_TopMenuStr() { BSFixedString_dtor(&TopMenu
 
 // @f4 0x142c01020
 namespace ns_atexit_InterfaceStrings_QTutorialMenu_TutorialMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QTutorialMenu::TutorialMenuStr'
 
 extern char TutorialMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2737,7 +2737,7 @@ void atexit_InterfaceStrings_QTutorialMenu_TutorialMenuStr() { BSFixedString_dto
 
 // @f4 0x142c01030
 namespace ns_atexit_InterfaceStrings_QTweenMenu_TweenMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QTweenMenu::TweenMenuStr'
 
 extern char TweenMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2747,7 +2747,7 @@ void atexit_InterfaceStrings_QTweenMenu_TweenMenuStr() { BSFixedString_dtor(&Twe
 
 // @f4 0x142c01040
 namespace ns_atexit_InterfaceStrings_QVATSMenu_VATSMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QVATSMenu::VATSMenuStr'
 
 extern char VATSMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2757,7 +2757,7 @@ void atexit_InterfaceStrings_QVATSMenu_VATSMenuStr() { BSFixedString_dtor(&VATSM
 
 // @f4 0x142c01050
 namespace ns_atexit_InterfaceStrings_QVertibirdMenu_VertibirdMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QVertibirdMenu::VertibirdMenuStr'
 
 extern char VertibirdMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2767,7 +2767,7 @@ void atexit_InterfaceStrings_QVertibirdMenu_VertibirdMenuStr() { BSFixedString_d
 
 // @f4 0x142c01060
 namespace ns_atexit_InterfaceStrings_QVignetteMenu_VignetteMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QVignetteMenu::VignetteMenuStr'
 
 extern char VignetteMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2777,7 +2777,7 @@ void atexit_InterfaceStrings_QVignetteMenu_VignetteMenuStr() { BSFixedString_dto
 
 // @f4 0x142c01070
 namespace ns_atexit_InterfaceStrings_QVoiceHolotape_VoiceHolotapeStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QVoiceHolotape::VoiceHolotapeStr'
 
 extern char VoiceHolotapeStr;
 void BSFixedString_dtor(void *object);
@@ -2787,7 +2787,7 @@ void atexit_InterfaceStrings_QVoiceHolotape_VoiceHolotapeStr() { BSFixedString_d
 
 // @f4 0x142c01080
 namespace ns_atexit_InterfaceStrings_QWorkshopMenu_WorkshopMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QWorkshopMenu::WorkshopMenuStr'
 
 extern char WorkshopMenuStr;
 void BSFixedString_dtor(void *object);
@@ -2797,7 +2797,7 @@ void atexit_InterfaceStrings_QWorkshopMenu_WorkshopMenuStr() { BSFixedString_dto
 
 // @f4 0x142c01090
 namespace ns_atexit_InterfaceStrings_QWorkshop_CaravanMenu_Workshop_CaravanMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InterfaceStrings::QWorkshop_CaravanMenu::Workshop_CaravanMenuStr'
 
 extern char Workshop_CaravanMenuStr;
 void BSFixedString_dtor(void *object);

@@ -583,12 +583,12 @@ struct InnerObject {
 };
 
 // The owner of that object.
-struct OuterObject {
+struct BSPathManager {
     InnerObject* pImpl;
 };
 
 // True when the inner object's state word equals two.
-bool BSPathManager_QPaused(OuterObject* self)
+bool BSPathManager_QPaused(BSPathManager* self)
 {
     InnerObject* inner = self->pImpl;
     return inner->eState == 2;

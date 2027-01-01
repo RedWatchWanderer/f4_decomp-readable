@@ -2209,9 +2209,9 @@ struct CompositionString
 
 unsigned __int64 Scaleform_Render_Text_Paragraph_GetLength(void*);
 
-void Scaleform_GFx_Text_CompositionString_GetLength(CompositionString* apArg1)
+unsigned __int64 Scaleform_GFx_Text_CompositionString_GetLength(CompositionString* apArg1)
 {
-    Scaleform_Render_Text_Paragraph_GetLength(apArg1->String);
+    return Scaleform_Render_Text_Paragraph_GetLength(apArg1->String);
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_GetLength
 
@@ -2845,7 +2845,10 @@ uint32_t EditorKit::Scaleform_GFx_Text_EditorKit_IsWideCursor() const
 
 // @f4 0x1423eee70  Scaleform/render/text/Text_StyledText.h:145
 // Object whose running count at 0x44 this bumps.
-struct CounterObject {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+struct Paragraph {
     uint64_t Text_pText;  // 0x00
     uint64_t Text_Size;  // 0x08
     uint64_t Text_Allocated;  // 0x10
@@ -2857,8 +2860,11 @@ struct CounterObject {
     uint32_t UniqueId;  // 0x40
     uint16_t ModCounter;  // 0x44
 };
+}
+}
+}
 
-void Scaleform_Render_Text_Paragraph_MarkToReformat(CounterObject* object)
+void Scaleform_Render_Text_Paragraph_MarkToReformat(Scaleform::Render::Text::Paragraph* object)
 {
     object->ModCounter++;
 }
@@ -5136,19 +5142,25 @@ void CompositionString::Scaleform_GFx_Text_CompositionString_SetCursorPosition(u
 
 // @f4 0x1423f0d30  Scaleform/render/text/Text_DocView.h:710
 namespace ns_Scaleform_Render_Text_DocView_SetEditorKit {
-struct RefObject;
+namespace Scaleform {
+namespace Render {
+namespace Text {
+struct EditorKitBase;
+}
+}
+}
 
-void Scaleform_RefCountImpl_AddRef(RefObject* object);
-void Scaleform_RefCountImpl_Release(RefObject* object);
+void Scaleform_RefCountImpl_AddRef(Scaleform::Render::Text::EditorKitBase* object);
+void Scaleform_RefCountImpl_Release(Scaleform::Render::Text::EditorKitBase* object);
 
 struct DocView {
     uint8_t unk00[0xd8];
-    RefObject* pEditorKit;
-    void SetEditorKit(RefObject* object);
+    Scaleform::Render::Text::EditorKitBase* pEditorKit;
+    void SetEditorKit(Scaleform::Render::Text::EditorKitBase* object);
 };
 
 // Replaces the held object, taking a reference to the new one and dropping the old one.
-void DocView::SetEditorKit(RefObject* ek)
+void DocView::SetEditorKit(Scaleform::Render::Text::EditorKitBase* ek)
 {
     if (ek)
         Scaleform_RefCountImpl_AddRef(ek);
@@ -5160,15 +5172,21 @@ void DocView::SetEditorKit(RefObject* ek)
 
 // @f4 0x1423f0df0  Scaleform/gfx/text/Text_EditorKit.cpp:1605
 namespace ns_Scaleform_GFx_Text_CompositionString_SetPosition {
-struct Owner {
+namespace Scaleform {
+namespace GFx {
+namespace Text {
+struct CompositionString {
     char pad00[0x60];
     void* String_StartIndex;
 };
+}
+}
+}
 
-void Scaleform_GFx_Text_CompositionString_Reformat(Owner* owner, void* target);
+void Scaleform_GFx_Text_CompositionString_Reformat(Scaleform::GFx::Text::CompositionString* owner, void* target);
 
 // src: reasoned name (stores the new target, then refreshes the owner with it)
-void SetTarget(Owner* owner, void* pos)
+void SetTarget(Scaleform::GFx::Text::CompositionString* owner, void* pos)
 {
     owner->String_StartIndex = pos;
     Scaleform_GFx_Text_CompositionString_Reformat(owner, pos);
@@ -5589,7 +5607,7 @@ void Scaleform::GFx::Text::EditorKit::UpdateWideCursor()
 // @f4 0x142b364b0  Scaleform/kernel/sf_hash.h:518
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

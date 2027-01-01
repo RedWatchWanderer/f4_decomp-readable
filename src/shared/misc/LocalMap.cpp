@@ -153,7 +153,7 @@ bool LocalMap_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x1401dcb10  shared/misc/LocalMap.cpp:273
 namespace ns_LocalMapCamera_Reset {
-// LocalMapCamera_Reset: calls virtual function 9 of the object held at +0x28.
+// LocalMapCamera_Reset: calls Begin of the object held at +0x28.
 // src: reasoned (name unknown)
 class TESCameraState {
 public:
@@ -2517,7 +2517,7 @@ uint64_t BSGraphics_GetRendererShadowState()
 }   // namespace ns_BSGraphics_GetRendererShadowState
 
 // @f4 0x1401e06c0  shared/camera/TESCameraState.h:40
-struct CameraRotation {
+struct NiQuaternion {
     uint32_t m_fW;
     uint32_t m_fX;
     uint32_t m_fY;
@@ -2529,7 +2529,7 @@ extern uint32_t NiQuaternion_ZERO_m_fX;
 extern uint32_t NiQuaternion_ZERO_m_fY;
 extern uint32_t NiQuaternion_ZERO_m_fZ;
 
-void TESCameraState_GetRotation(const void*, CameraRotation* arRotation)
+void TESCameraState_GetRotation(const void*, NiQuaternion* arRotation)
 {
     arRotation->m_fW = NiQuaternion_ZERO;
     arRotation->m_fX = NiQuaternion_ZERO_m_fX;
@@ -3666,7 +3666,7 @@ extern "C" float vBS2HkScaleSC_LocalMap;
 extern "C" float vBS2HkScaleSC_m128_f32_1_LocalMap;
 extern "C" float vBS2HkScaleSC_m128_f32_2_LocalMap;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_LocalMap()
 {
     float v = fBS2HkScaleSC_LocalMap;
@@ -3683,7 +3683,7 @@ extern "C" float vHk2BSScaleSC_LocalMap;
 extern "C" float vHk2BSScaleSC_m128_f32_1_LocalMap;
 extern "C" float vHk2BSScaleSC_m128_f32_2_LocalMap;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_LocalMap()
 {
     float v = fHk2BSScaleSC_LocalMap;
@@ -3711,7 +3711,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;

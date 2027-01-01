@@ -1397,7 +1397,7 @@ void BSGraphics::Renderer::SetDSTextureMode(unsigned int auiStage, BSGraphics::T
 }   // namespace ns_BSGraphics_Renderer_SetDSTextureMode
 
 // @f4 0x142b4cf70  bsshader/shaders/BSDFPrePassShader.cpp:97
-// src: reasoned name (thin registration thunk: forwards the address of a
+// Original: dynamic initializer for '(anonymous namespace)::spBoneTintingMaskTexture'. src: reasoned name (thin registration thunk: forwards the address of a
 // callback object/function to a registrar)
 void atexit_atonexit(void (*callback)());
 void atexit_spBoneTintingMaskTexture();
@@ -1455,7 +1455,7 @@ void atexit_spBoneTintingScanTexture()
 }   // namespace ns_atexit_spBoneTintingScanTexture
 
 // @f4 0x142c0a250
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSDFPrePassShader::SetupGeometry::strBoneTintingED'
 
 extern char strBoneTintingED_BSDFPrePassShader;
 void BSFixedString_dtor(void *object);

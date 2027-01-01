@@ -8,7 +8,7 @@
 
 // @f4 0x1419b6f70  Havok/behavior/behavior/classes/reflections/hkbStateListenerReflection.cpp:62
 namespace ns_finishLoadedObjecthkbStateListener {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbStateListener_vftable;
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbStateListener(void* p)
 
 // @f4 0x1419b6f90  Havok/behavior/behavior/classes/reflections/hkbStateListenerReflection.cpp:68
 namespace ns_cleanupLoadedObjecthkbStateListener {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbStateListener;
 

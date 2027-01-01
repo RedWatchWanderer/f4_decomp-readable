@@ -233,7 +233,7 @@ BSBehaviorGraphExtraData::~BSBehaviorGraphExtraData() throw()
 }   // namespace ns_BSBehaviorGraphExtraData_dtor
 
 // @f4 0x141ccb780  bsmain/BSBehaviorGraphExtraData.cpp:119
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSBehaviorGraphExtraData::Create
 void BSBehaviorGraphExtraData_CreateObject();
 
 void CreateNS_BSBehaviorGraphExtraData_Create(void)
@@ -348,7 +348,7 @@ void init_BSBehaviorGraphExtraData_ms_RTTI()
 
 // @f4 0x142bfe6a0
 namespace ns_atexit_BSBehaviorGraphExtraData_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSBehaviorGraphExtraData::TagS'
 
 extern char BSBehaviorGraphExtraData_TagS;
 void BSFixedString_dtor(void *object);

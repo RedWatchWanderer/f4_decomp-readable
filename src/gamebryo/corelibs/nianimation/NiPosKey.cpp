@@ -121,7 +121,7 @@ void NiPosKey_LoadBinary(Object* apThis, unsigned __int64 stream)
 }
 
 // @f4 0x141c2e630  gamebryo/corelibs/nianimation/NiPosKey.cpp:217
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiPosKey::SaveToStream
 
 void NiPosKey_SaveToStream()
 {
@@ -214,35 +214,35 @@ void* NiPosKeyautoloader_ctor(NiPosKeyautoloader* apArg1)
 }   // namespace ns_NiPosKeyautoloader_ctor
 
 // @f4 0x141c2ecf0  gamebryo/corelibs/nianimation/NiPosKey.inl:75
-// Same code as 0x14104dbb0 (matched). Original name unknown.
+// Same code as 0x14104dbb0 (matched). Original: NiPosKey::ComputeMaxCurvature
 float NiPosKey_ComputeMaxCurvature()
 {
     return 0.0f;
 }
 
 // @f4 0x141c2ed00  gamebryo/corelibs/nianimation/NiPosKey.inl:82
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiPosKey::Copy
 
 void NiPosKey_Copy()
 {
 }
 
 // @f4 0x141c2ed10  gamebryo/corelibs/nianimation/NiPosKey.inl:88
-// Same code as 0x1416dcfd0 (matched). Original name unknown.
+// Same code as 0x1416dcfd0 (matched). Original: NiPosKey::CreateArray
 int NiPosKey_CreateArray()
 {
     return 0;
 }
 
 // @f4 0x141c2ed20  gamebryo/corelibs/nianimation/NiPosKey.inl:95
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiPosKey::DeleteArray
 
 void NiPosKey_DeleteArray()
 {
 }
 
 // @f4 0x141c2ed30  gamebryo/corelibs/nianimation/NiPosKey.inl:69
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiPosKey::FillDerivedVals
 
 void NiPosKey_FillDerivedVals()
 {

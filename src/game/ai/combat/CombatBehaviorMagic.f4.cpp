@@ -2321,7 +2321,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -2344,8 +2344,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
 
     };
     enum STATUS : int;
@@ -2842,7 +2842,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -2865,8 +2865,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
 
         template <class T>
         T* Get() const;

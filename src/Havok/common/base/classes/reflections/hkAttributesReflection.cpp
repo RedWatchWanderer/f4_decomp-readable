@@ -328,9 +328,9 @@ void *hkClass_ctor(void *dst, const char *name, void *p3, int n4,
                     void *p11, void *p12, int n13, int n14);
 }
 
-void *init_hkRangeRealAttributeClass()
+void init_hkRangeRealAttributeClass()
 {
-    return hkClass_ctor(hkRangeRealAttributeClass, "hkRangeRealAttribute", 0, 16,
+    hkClass_ctor(hkRangeRealAttributeClass, "hkRangeRealAttribute", 0, 16,
                          0, 0, 0, 0, hkRangeRealAttributeClass_Members, 4, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkRangeRealAttributeClass

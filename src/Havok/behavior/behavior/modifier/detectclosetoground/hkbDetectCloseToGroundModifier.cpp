@@ -262,7 +262,7 @@ void hkbDetectCloseToGroundModifier::update(const hkbContext& context, float tim
 }   // namespace ns_hkbDetectCloseToGroundModifier_update
 
 // @f4 0x141ecf350  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifier.cpp:138
-struct Resolver
+struct hkbDetectCloseToGroundModifier
 {
     uint8_t unk00[0x10];
     void* m_variableBindingSet;
@@ -275,7 +275,7 @@ struct Resolver
 void* hkbVariableBindingSet_findBindingByMemberPath(void* holder, const char* name);
 void hkStringPtr_operator_assign_char(void*,const char*);
 
-bool hkbDetectCloseToGroundModifier_isValid(Resolver* object, void* unused, void* target)
+bool hkbDetectCloseToGroundModifier_isValid(hkbDetectCloseToGroundModifier* object, void* unused, void* target)
 {
     void* holder = object->m_variableBindingSet;
     bool hasBone = object->m_boneIndex >= 0
@@ -558,7 +558,7 @@ void hkbDetectCloseToGroundModifier_dtor(hkbDetectCloseToGroundModifier* apArg1)
 
 // @f4 0x141ecf6f0  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifier.h:22
 namespace ns_hkbDetectCloseToGroundModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

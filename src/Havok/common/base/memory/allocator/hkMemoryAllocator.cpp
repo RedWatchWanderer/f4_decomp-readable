@@ -34,9 +34,9 @@ struct Object2
 };
 
 
-void hkMemoryAllocator_bufAlloc(hkMemoryAllocator* apArg1, Object2* apArg2)
+void* hkMemoryAllocator_bufAlloc(hkMemoryAllocator* apArg1, Object2* apArg2)
 {
-    apArg1->blockAlloc(apArg2->m0);
+    return apArg1->blockAlloc(apArg2->m0);
 }
 
 // @f4 0x14174c9c0  Havok/common/base/memory/allocator/hkMemoryAllocator.cpp:31

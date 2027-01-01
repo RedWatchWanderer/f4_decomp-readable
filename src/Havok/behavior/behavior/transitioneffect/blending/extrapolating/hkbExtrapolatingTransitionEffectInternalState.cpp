@@ -176,7 +176,7 @@ uint64_t * hkbExtrapolatingTransitionEffectInternalState_ctor(uint64_t *self)
 
 // @f4 0x141ed7660  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffectInternalState.h:24
 namespace ns_hkbExtrapolatingTransitionEffectInternalState_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

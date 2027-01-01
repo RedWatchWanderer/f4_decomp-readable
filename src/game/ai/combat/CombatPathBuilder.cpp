@@ -3814,18 +3814,19 @@ int PathVisitor::CombatPathBuilder_lambda_f0cb45f3_operator_call(const Edge& arE
 namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray {
 struct PathData;
 
-void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_CombatPathBuilder(PathData* data);
+void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_CombatPathBuilder(PathData* data,
+    const BSTArray<BSFastNavmeshEdgeHandle,BSTArrayHeapAllocator>&);
 
 // Path data that is set up by one helper.
 struct PathData
 {
-    PathData* BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray();
+    PathData* BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray(const BSTArray<BSFastNavmeshEdgeHandle,BSTArrayHeapAllocator>& aCopy);
 };
 
 // Initialises the object and returns it.
-PathData* PathData::BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray()
+PathData* PathData::BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray(const BSTArray<BSFastNavmeshEdgeHandle,BSTArrayHeapAllocator>& aCopy)
 {
-    BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_CombatPathBuilder(this);
+    BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_CombatPathBuilder(this, aCopy);
     return this;
 }
 }   // namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray
@@ -3938,11 +3939,13 @@ Unknown* Unknown::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_Co
 
 // @f4 0x1411e80a0  bscore/BSScrapArray.inl:84
 namespace ns_BSScrapArray_BSFastNavmeshTriLocation_ctor_CombatNavmeshSearchNode {
-void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_CombatNavmeshSearchNode(void* apThis);
+void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_CombatNavmeshSearchNode(void* apThis,
+    const BSTArray<CombatNavmeshSearchNode,BSTArrayHeapAllocator>&);
 
-void* BSScrapArray_BSFastNavmeshTriLocation_ctor_CombatNavmeshSearchNode(void* apThis)
+void* BSScrapArray_BSFastNavmeshTriLocation_ctor_CombatNavmeshSearchNode(void* apThis,
+    const BSTArray<CombatNavmeshSearchNode,BSTArrayHeapAllocator>& aCopy)
 {
-	BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_CombatNavmeshSearchNode(apThis);
+	BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_CombatNavmeshSearchNode(apThis, aCopy);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_BSFastNavmeshTriLocation_ctor_CombatNavmeshSearchNode
@@ -6423,22 +6426,22 @@ struct CombatPathingSearchPolicyStandard
     uint8_t  bCanFloat; // 0x1c
 };
 
-void CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(CombatPathingSearchPolicyStandard* settings);
+void CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(CombatPathingSearchPolicyStandard* settings, CombatPathingRequest*);
 
 // src: RTTI (CheckNavmeshPathFilter, in an anonymous namespace)
 struct CheckNavmeshPathFilter
 {
-    CheckNavmeshPathFilter* CheckNavmeshPathFilter_ctor(); // constructor
+    CheckNavmeshPathFilter* CheckNavmeshPathFilter_ctor(CombatPathingRequest* apRequest); // constructor
 
     void**             vtable;   // 0x00
     CombatPathingSearchPolicyStandard settings; // 0x08
 };
 
-CheckNavmeshPathFilter* CheckNavmeshPathFilter::CheckNavmeshPathFilter_ctor()
+CheckNavmeshPathFilter* CheckNavmeshPathFilter::CheckNavmeshPathFilter_ctor(CombatPathingRequest* apRequest)
 {
     vtable = CheckNavmeshPathFilter_vftable;
     settings.Clear();
-    CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(&settings);
+    CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(&settings, apRequest);
     return this;
 }
 }   // namespace ns_CheckNavmeshPathFilter_ctor
@@ -7217,7 +7220,7 @@ public:
     }
 };
 
-// A point; the by-value copy is a float-wise member copy.  src: reasoned name
+// A point; the by-value copy is a float-wise member copy.  src: PDB 1.10.155 (name)
 struct NiPoint3 {
     float x;
     float y;
@@ -8768,7 +8771,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPathBuilder()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathBuilder {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -8783,7 +8786,7 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathBuilder
 
 // @f4 0x142bed8a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathBuilder()
 {
@@ -8791,7 +8794,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathB
 
 // @f4 0x142bed8b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathBuilder {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathBuilder()
 {
@@ -8800,7 +8803,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathBu
 
 // @f4 0x142bed8c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathBuilder {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathBuilder()
 {

@@ -611,56 +611,56 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 }
 
 // @f4 0x142bdd010
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor()
 {
 }
 
 // @f4 0x142bdd020
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Actor()
 {
 }
 
 // @f4 0x142bdd030
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor()
 {
 }
 
 // @f4 0x142bdd040
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Actor()
 {
 }
 
 // @f4 0x142bdd050
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor()
 {
 }
 
 // @f4 0x142bdd060
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Actor()
 {
 }
 
 // @f4 0x142bdd070
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Actor()
 {
 }
 
 // @f4 0x142bdd080
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Actor()
 {
@@ -668,7 +668,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Actor()
 
 // @f4 0x142bdd090
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_Actor {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationRefRadius,BGSAIWorldLocation>::TypeName'
 
 extern char BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName;
 void BSFixedString_dtor(void *object);
@@ -677,7 +677,7 @@ void atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName
 }   // namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_Actor
 
 // @f4 0x142bdd0a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_Actor;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -685,7 +685,7 @@ void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
 void atexit_BSAttachTechniques_AttachTechniqueM_Actor() { BSTScatterTableBase_dtor_BSAttachTechniques(&AttachTechniqueM_at_8_Actor); }
 
 // @f4 0x142bdd0b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AttachReference::BGSAttachReferenceEventSource'
 
 extern char AttachReference_BGSAttachReferenceEventSource;
 void BSTEventSource_AttachReference_Event_dtor(void *object);
@@ -709,7 +709,7 @@ void atexit_DefaultMovementParametersS()
 }   // namespace ns_atexit_DefaultMovementParametersS
 
 // @f4 0x142bdd0e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FXPickBoneBaseName'
 
 extern char FXPickBoneBaseName;
 void BSFixedString_dtor(void *object);
@@ -718,7 +718,7 @@ void atexit_FXPickBoneBaseName() { BSFixedString_dtor(&FXPickBoneBaseName); }
 
 // @f4 0x142bdd0f0
 namespace ns_atexit_FXPickBoneVariableName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FXPickBoneVariableName'
 
 extern char FXPickBoneVariableName;
 void BSFixedString_dtor(void *object);
@@ -728,7 +728,7 @@ void atexit_FXPickBoneVariableName() { BSFixedString_dtor(&FXPickBoneVariableNam
 
 // @f4 0x142bdd100
 namespace ns_atexit_FXPickBoneVariableType {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FXPickBoneVariableType'
 
 extern char FXPickBoneVariableType;
 void BSFixedString_dtor(void *object);
@@ -738,7 +738,7 @@ void atexit_FXPickBoneVariableType() { BSFixedString_dtor(&FXPickBoneVariableTyp
 
 // @f4 0x142bdd110
 namespace ns_atexit_FXPickEndBaseName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FXPickEndBaseName'
 
 extern char FXPickEndBaseName;
 void BSFixedString_dtor(void *object);
@@ -748,7 +748,7 @@ void atexit_FXPickEndBaseName() { BSFixedString_dtor(&FXPickEndBaseName); }
 
 // @f4 0x142bdd120
 namespace ns_atexit_ManualGraphChange {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ManualGraphChange'
 
 extern char ManualGraphChange;
 void BSFixedString_dtor(void *object);
@@ -1221,7 +1221,7 @@ void DestroyINISetting_bUseNavMeshForMovement_Actor()
 
 // @f4 0x142bdd7b0
 namespace ns_atexit_Actor_OnFreezeDirection_blendEventSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Actor::OnFreezeDirection::blendEventSC'
 
 extern char blendEventSC;
 void BSFixedString_dtor(void *object);
@@ -1231,7 +1231,7 @@ void atexit_Actor_OnFreezeDirection_blendEventSC() { BSFixedString_dtor(&blendEv
 
 // @f4 0x142bdd7c0
 namespace ns_atexit_anonymous_namespace_IsBow_bowName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IsBow::bowName'
 
 extern char bowName;
 void BSFixedString_dtor(void *object);
@@ -1241,7 +1241,7 @@ void atexit_anonymous_namespace_IsBow_bowName() { BSFixedString_dtor(&bowName); 
 
 // @f4 0x142bdd7d0
 namespace ns_atexit_Actor_Load3D_cam {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Actor::Load3D::cam'
 
 extern char cam;
 void BSFixedString_dtor(void *object);
@@ -1250,7 +1250,7 @@ void atexit_Actor_Load3D_cam() { BSFixedString_dtor(&cam); }
 }   // namespace ns_atexit_Actor_Load3D_cam
 
 // @f4 0x142bdd7e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Actor::Load3D::cc'
 
 extern char cc_Actor;
 void BSFixedString_dtor(void *object);
@@ -1259,7 +1259,7 @@ void atexit_Actor_Load3D_cc() { BSFixedString_dtor(&cc_Actor); }
 
 // @f4 0x142bdd7f0
 namespace ns_atexit_Actor_Load3D_ctp {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Actor::Load3D::ctp'
 
 extern char ctp;
 void BSFixedString_dtor(void *object);
@@ -1781,7 +1781,7 @@ void DestroyINISetting_fVisibleNavmeshMoveDist_Actor()
 
 // @f4 0x142bde510
 namespace ns_atexit_Actor_OnFreezeDirection_freezeEventSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Actor::OnFreezeDirection::freezeEventSC'
 
 extern char freezeEventSC;
 void BSFixedString_dtor(void *object);
@@ -1791,7 +1791,7 @@ void atexit_Actor_OnFreezeDirection_freezeEventSC() { BSFixedString_dtor(&freeze
 
 // @f4 0x142bde520
 namespace ns_atexit_Actor_InitiateDismountPackage_fsjumpStateSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Actor::InitiateDismountPackage::fsjumpStateSC'
 
 extern char fsjumpStateSC;
 void BSFixedString_dtor(void *object);
@@ -1945,7 +1945,7 @@ void DestroyINISetting_iMinBonesToGenerateWhileSitting_Animation()
 
 // @f4 0x142bde6f0
 namespace ns_atexit_Actor_SetWantCasting_strbWantCastLeft {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Actor::SetWantCasting::strbWantCastLeft'
 
 extern char strbWantCastLeft;
 void BSFixedString_dtor(void *object);
@@ -1955,7 +1955,7 @@ void atexit_Actor_SetWantCasting_strbWantCastLeft() { BSFixedString_dtor(&strbWa
 
 // @f4 0x142bde700
 namespace ns_atexit_Actor_SetWantCasting_strbWantCastRight {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Actor::SetWantCasting::strbWantCastRight'
 
 extern char strbWantCastRight;
 void BSFixedString_dtor(void *object);
@@ -1965,7 +1965,7 @@ void atexit_Actor_SetWantCasting_strbWantCastRight() { BSFixedString_dtor(&strbW
 
 // @f4 0x142bde710
 namespace ns_atexit_Actor_SetWantCasting_strbWantCastVoice {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Actor::SetWantCasting::strbWantCastVoice'
 
 extern char strbWantCastVoice;
 void BSFixedString_dtor(void *object);
@@ -1975,7 +1975,7 @@ void atexit_Actor_SetWantCasting_strbWantCastVoice() { BSFixedString_dtor(&strbW
 
 // @f4 0x142bde720
 namespace ns_atexit_Actor_OnFreezeDirection_syncBlendDirection {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Actor::OnFreezeDirection::syncBlendDirection'
 
 extern char syncBlendDirection;
 void BSFixedString_dtor(void *object);
@@ -1984,7 +1984,7 @@ void atexit_Actor_OnFreezeDirection_syncBlendDirection() { BSFixedString_dtor(&s
 }   // namespace ns_atexit_Actor_OnFreezeDirection_syncBlendDirection
 
 // @f4 0x142bde730
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Actor::OnFreezeDirection::syncFreezeDirection'
 
 extern char syncFreezeDirection;
 void BSFixedString_dtor(void *object);

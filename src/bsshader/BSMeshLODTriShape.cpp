@@ -96,15 +96,15 @@ struct Position
     float x, y, z;
 };
 
-struct SpatialRecord
+struct BSMeshLODTriShape
 {
     uint8_t baseRecord[0x170];
     Position uiNumPrimitivesA;
 };
 
-void BSTriShape_SaveBinary(SpatialRecord* record, SaveContext* context);
+void BSTriShape_SaveBinary(BSMeshLODTriShape* record, SaveContext* context);
 
-void BSMeshLODTriShape_SaveBinary(SpatialRecord* record, SaveContext* kStream)
+void BSMeshLODTriShape_SaveBinary(BSMeshLODTriShape* record, SaveContext* kStream)
 {
     BSTriShape_SaveBinary(record, kStream);
     kStream->m_pkOstr->WriteField(&record->uiNumPrimitivesA, sizeof(record->uiNumPrimitivesA));
@@ -328,7 +328,7 @@ unsigned int BSMeshLODTriShape::GetNumPrimitivesAtLodMode(unsigned int auiLODMod
 }   // namespace ns_BSMeshLODTriShape_GetNumPrimitivesAtLodMode
 
 // @f4 0x1428bd3d0  bsshader/BSMeshLODTriShape.cpp:48
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSMeshLODTriShape::Create
 void BSMeshLODTriShape_CreateObject();
 
 void CreateNS_BSMeshLODTriShape_Create(void)

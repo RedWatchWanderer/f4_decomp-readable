@@ -991,13 +991,15 @@ StringDataPtr* Scaleform_StringDataPtr_ctor_char(StringDataPtr* target, const ch
 
 // @f4 0x142063960  Scaleform/kernel/SF_String.h:635
 // Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
+namespace Scaleform {
+struct StringDataPtr {
     void* pStr;
     void* Size;
 };
+}
 
 // Initializes the record from the two arguments and returns it.
-PairB220* Scaleform_StringDataPtr_ctor_uint64(PairB220* self, void* first, void* second)
+Scaleform::StringDataPtr* Scaleform_StringDataPtr_ctor_uint64(Scaleform::StringDataPtr* self, void* first, void* second)
 {
     self->pStr = first;
     self->Size = second;
@@ -7737,10 +7739,16 @@ void Scaleform_GFx_ASMovieRootBase_dtor(Object* apThis)
 
 // @f4 0x14206ae60
 namespace ns_Scaleform_GFx_AS3_ASVM_dtor {
-struct ScriptObject;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ASVM;
+}
+}
+}
 struct ScriptReference;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ScriptReference*);
-extern void Scaleform_GFx_AS3_VM_dtor(ScriptObject*);
+extern void Scaleform_GFx_AS3_VM_dtor(Scaleform::GFx::AS3::ASVM*);
 
 struct ScriptReference {
     unsigned& ReferenceFlags() {
@@ -7748,7 +7756,7 @@ struct ScriptReference {
     }
 };
 
-inline ScriptReference*& Property(ScriptObject* object, size_t index)
+inline ScriptReference*& Property(Scaleform::GFx::AS3::ASVM* object, size_t index)
 {
     return *reinterpret_cast<ScriptReference**>(reinterpret_cast<char*>(object) + 0x2d8 + index * sizeof(ScriptReference*));
 }
@@ -7767,7 +7775,7 @@ static inline void ReleaseProperty(ScriptReference*& property)
     }
 }
 
-void Scaleform_GFx_AS3_ASVM_dtor(ScriptObject* object)
+void Scaleform_GFx_AS3_ASVM_dtor(Scaleform::GFx::AS3::ASVM* object)
 {
     ReleaseProperty(Property(object, 28));
     ReleaseProperty(Property(object, 27));
@@ -14153,23 +14161,27 @@ namespace ns_Scaleform_HashNode_operator_assign_ASString_Value_ASStringHashFunct
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void* self);
 extern "C" void Scaleform_GFx_AS3_Value_Assign_AS3_All(void* self, void* ptr);
 
-struct RefCounted {
-    uint64_t unk00;
+namespace Scaleform {
+namespace GFx {
+struct ASStringNode {
+    uint64_t pData;
     uint64_t unk08;
     uint64_t unk10;
     long refCount;
 };
+}
+}
 
 struct Handle {
-    RefCounted* ptr;
+    Scaleform::GFx::ASStringNode* ptr;
     void* unk08;
 };
 
 extern "C" void Scaleform_HashNode_operator_assign_ASString_Value_ASStringHashFunctor_NodeRef(Handle* self, Handle* src)
 {
-    RefCounted* obj = *reinterpret_cast<RefCounted**>(src->ptr);
+    Scaleform::GFx::ASStringNode* obj = *reinterpret_cast<Scaleform::GFx::ASStringNode**>(src->ptr);
     ++obj->refCount;
-    RefCounted* old = self->ptr;
+    Scaleform::GFx::ASStringNode* old = self->ptr;
     if (--old->refCount == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(old);
     }
@@ -15159,21 +15171,25 @@ extern "C" Scaleform_Ptr_Scaleform_Render_TreeContainer* Scaleform_Ptr_Scaleform
 
 // @f4 0x142070fb0  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_TreeNode_operator_assign_AS3_All {
-struct Scaleform_Ptr_Scaleform_Render_TreeNode_operator_assign_AS3_All_Counted {
+namespace Scaleform {
+namespace Render {
+struct TreeNode {
     uint8_t base[8];
     int64_t refCount;
 };
+}
+}
 
 struct Scaleform_Ptr_Scaleform_Render_TreeNode {
-    Scaleform_Ptr_Scaleform_Render_TreeNode_operator_assign_AS3_All_Counted* pObject;
+    Scaleform::Render::TreeNode* pObject;
 };
 
-void Scaleform_Render_ContextImpl_Entry_destroyHelper(Scaleform_Ptr_Scaleform_Render_TreeNode_operator_assign_AS3_All_Counted* object);
+void Scaleform_Render_ContextImpl_Entry_destroyHelper(Scaleform::Render::TreeNode* object);
 
 // Assigns a new object to the pointer, releasing the previous one and freeing it when its count reaches zero.
-Scaleform_Ptr_Scaleform_Render_TreeNode* Scaleform_Ptr_Scaleform_Render_TreeNode_operator_assign_AS3_All(Scaleform_Ptr_Scaleform_Render_TreeNode* pointer, Scaleform_Ptr_Scaleform_Render_TreeNode_operator_assign_AS3_All_Counted* src)
+Scaleform_Ptr_Scaleform_Render_TreeNode* Scaleform_Ptr_Scaleform_Render_TreeNode_operator_assign_AS3_All(Scaleform_Ptr_Scaleform_Render_TreeNode* pointer, Scaleform::Render::TreeNode* src)
 {
-    Scaleform_Ptr_Scaleform_Render_TreeNode_operator_assign_AS3_All_Counted* previous = pointer->pObject;
+    Scaleform::Render::TreeNode* previous = pointer->pObject;
     if (previous && --previous->refCount == 0) {
         Scaleform_Render_ContextImpl_Entry_destroyHelper(previous);
     }
@@ -15214,25 +15230,29 @@ extern "C" Scaleform_Ptr_Scaleform_Render_TreeNode* Scaleform_Ptr_Scaleform_Rend
 
 // @f4 0x142071050  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_TreeNode_operator_assign_AS3_All_3 {
-struct RefCounted
+namespace Scaleform {
+namespace Render {
+struct TreeNode
 {
     uint8_t unknown000[8];
     int64_t refCount;
 };
+}
+}
 
 struct Scaleform_Ptr_Scaleform_Render_TreeNode
 {
-    RefCounted* pObject;
+    Scaleform::Render::TreeNode* pObject;
 };
 
-void Scaleform_Render_ContextImpl_Entry_destroyHelper(RefCounted* object);
+void Scaleform_Render_ContextImpl_Entry_destroyHelper(Scaleform::Render::TreeNode* object);
 
-Scaleform_Ptr_Scaleform_Render_TreeNode* Scaleform_Ptr_Scaleform_Render_TreeNode_operator_assign_AS3_All_3(Scaleform_Ptr_Scaleform_Render_TreeNode* holder, RefCounted* psrc)
+Scaleform_Ptr_Scaleform_Render_TreeNode* Scaleform_Ptr_Scaleform_Render_TreeNode_operator_assign_AS3_All_3(Scaleform_Ptr_Scaleform_Render_TreeNode* holder, Scaleform::Render::TreeNode* psrc)
 {
     if (psrc != NULL)
         ++psrc->refCount;
 
-    RefCounted* previous = holder->pObject;
+    Scaleform::Render::TreeNode* previous = holder->pObject;
     if (previous != NULL && --previous->refCount == 0)
     {
         Scaleform_Render_ContextImpl_Entry_destroyHelper(previous);
@@ -16291,19 +16311,23 @@ namespace ns_Scaleform_GFx_ASString_operator_assign_AS3_All {
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void* aObject);
 
 // The reference-counted object.  src: reasoned name
-struct RefObject
+namespace Scaleform {
+namespace GFx {
+struct ASStringNode
 {
     char pad000[0x18];
     int RefCount;  // 0x18
 };
+}
+}
 
 // Replaces the slot's reference with the source's.
 // src: reasoned name
-void Scaleform_GFx_ASString_operator_assign_AS3_All(RefObject** slot, RefObject** src)
+void Scaleform_GFx_ASString_operator_assign_AS3_All(Scaleform::GFx::ASStringNode** slot, Scaleform::GFx::ASStringNode** src)
 {
-    RefObject* obj = *src;
+    Scaleform::GFx::ASStringNode* obj = *src;
     obj->RefCount++;
-    RefObject* old = *slot;
+    Scaleform::GFx::ASStringNode* old = *slot;
     if (--old->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(old);
     *slot = obj;
@@ -16944,20 +16968,8 @@ namespace Scaleform {
 
 // @f4 0x1420721b0
 namespace ns_Scaleform_Render_StrokeStyleType_operator_assign {
-struct Arg1;
 struct Scaleform_Render_StrokeStyleType;
 
-struct Arg1
-{
-	float Width;
-	float Units;
-	unsigned int Flags;
-	float Miter;
-	unsigned int Color;
-	char pad14[0x4];
-	unsigned __int64 pFill;
-	unsigned __int64 pDashes;
-};
 
 struct Scaleform_Render_StrokeStyleType
 {
@@ -16974,7 +16986,7 @@ struct Scaleform_Render_StrokeStyleType
 void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
-Scaleform_Render_StrokeStyleType* Scaleform_Render_StrokeStyleType_operator_assign(Scaleform_Render_StrokeStyleType* apThis, Arg1* apArg1)
+Scaleform_Render_StrokeStyleType* Scaleform_Render_StrokeStyleType_operator_assign(Scaleform_Render_StrokeStyleType* apThis, Scaleform_Render_StrokeStyleType* apArg1)
 {
 	apThis->Width = apArg1->Width;
 	apThis->Units = apArg1->Units;
@@ -17203,18 +17215,24 @@ union Flags {
 };
 
 // The object holding the flags and the validity mask.  src: reasoned name
-struct Self {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct PropRef {
     Flags m_kFlags;            // +0x00
     uint8_t m_pad08[8];
     uint8_t m_ucField10;       // +0x10
 };
+}
+}
+}
 
 // Tells whether the flags describe a valid state.  src: reasoned name
 //
 // The early-false layout comes from returning true inside the nested checks
 // and false at the end; the shared-byte union keeps the byte test, the qword
 // test, and the shifted bit test in the game's order.
-bool Scaleform_GFx_AS3_PropRef_operator_cast_bool(Self* self)
+bool Scaleform_GFx_AS3_PropRef_operator_cast_bool(Scaleform::GFx::AS3::PropRef* self)
 {
     if ((self->m_ucField10 & 0x1f) != 0) {
         if (!(self->m_kFlags.m_ucLow & 1) ||
@@ -18581,7 +18599,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::GFx::ASStringHash<Scaleform::GFx::AS3::Value>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_GFx_ASStringHash_Scaleform_GFx_AS3_Value_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -18694,7 +18712,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>,2,Scaleform::ArrayDefaultPolicy>::scalar deletin.... src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_ArrayLH_scalar_deleting_dtor_WeakPtr(unsigned int flag);
 };
 

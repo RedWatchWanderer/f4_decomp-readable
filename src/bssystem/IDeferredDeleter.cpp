@@ -20306,14 +20306,14 @@ struct Table {};
 struct IDDQueueCollection {
     char prefix[8];
     Table QueuesToPumpA;
-    void* UnregisterQueue(void* key);
+    void UnregisterQueue(void* key);
 };
 
 void* RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(Table* table, void* const* key);
 
-void* IDDQueueCollection::UnregisterQueue(void* arQueueToRemove)
+void IDDQueueCollection::UnregisterQueue(void* arQueueToRemove)
 {
-    return RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(&QueuesToPumpA, &arQueueToRemove);
+    RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(&QueuesToPumpA, &arQueueToRemove);
 }
 }   // namespace ns_IDDQueueCollection_UnregisterQueue
 

@@ -5184,7 +5184,7 @@ extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* allocator, unsigned lon
 extern "C" void* memcpy_2(void* dst, const void* src, unsigned long long size);
 
 // src: reasoned name
-void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
+void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
 {
     if (nb >= table->MaxPages) {
         if (table->Pages != 0) {
@@ -5199,8 +5199,7 @@ void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0xc00);
     table->Pages[nb] = slot;
-    ++table->NumPages;
-    return slot;
+    ++    table->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_TmpTextMeshEntry
 
@@ -5219,7 +5218,7 @@ extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* allocator, unsigned lon
 extern "C" void* memcpy_2(void* dst, const void* src, unsigned long long size);
 
 // src: reasoned name
-void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
+void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
 {
     if (nb >= table->MaxPages) {
         if (table->Pages != 0) {
@@ -5234,8 +5233,7 @@ void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x180);
     table->Pages[nb] = slot;
-    ++table->NumPages;
-    return slot;
+    ++    table->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_TmpTextMeshLayer
 
@@ -5373,7 +5371,7 @@ struct Scaleform_Render_ArrayPaged {
     TmpTextMeshEntry** Pages;
 };
 
-void* Scaleform_Render_ArrayPaged_allocPage_TmpTextMeshEntry(Scaleform_Render_ArrayPaged* table, uint64_t index);
+void Scaleform_Render_ArrayPaged_allocPage_TmpTextMeshEntry(Scaleform_Render_ArrayPaged* table, uint64_t index);
 
 void* Scaleform_Render_ArrayPaged_dataPtr_TmpTextMeshEntry(Scaleform_Render_ArrayPaged* table)
 {
@@ -5498,7 +5496,7 @@ void init_Scaleform_Render_ImageGlyphVertex_Format()
 // @f4 0x142b38070  Scaleform/kernel/SF_RefCount.h:402
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));
@@ -5509,7 +5507,7 @@ void InitIdentityMatrix()
 
 // @f4 0x142c01c00
 namespace ns_atexit_Scaleform_Render_ImageGlyphVertex_Format {
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::ImageGlyphVertex::Format'
 
 extern void* Scaleform_Render_ImageGlyphVertex_Format_pSysFormat_pObject;
 

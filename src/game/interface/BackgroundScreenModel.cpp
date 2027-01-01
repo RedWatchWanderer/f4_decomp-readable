@@ -226,14 +226,14 @@ void* InterfaceStrings_QBackgroundScreenModel();            // the top-level obj
 void* Interface3D_Renderer_GetByName(void* top);    // its part
 void Interface3D_Renderer_Disable(void* part);    // handles the part
 
-// src: reasoned name. An object with a pending flag at +0x20.
+// src: PDB 1.10.155 (name). An object with a pending flag at +0x20.
 struct BackgroundScreenModel {
     char unk00[0x20];
     bool bShowing;  // 20
     void Hide();
 };
 
-// src: reasoned name. Handles the pending work once and clears the flag.
+// src: PDB 1.10.155 (name). Handles the pending work once and clears the flag.
 void BackgroundScreenModel::Hide()
 {
     if (bShowing) {
@@ -368,7 +368,7 @@ void BackgroundScreenModel_SetAttachedArtObject(Owner* owner, Refd* arg)
 // @f4 0x142a75500  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

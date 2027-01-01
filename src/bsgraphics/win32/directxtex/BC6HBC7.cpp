@@ -674,12 +674,14 @@ void D3DX_BC6H::GeneratePaletteQuantized(const EncodeParams* pEP, const INTEndPn
 namespace ns_DirectX_D3DX_BC6H_PerturbOne {
 // src: DirectXTex BC6HBC7.cpp, D3DX_BC6H::PerturbOne.
 // BC6H uses a logarithmic endpoint search in quantized RGB space.
-struct BC6HIntegerColor {
+namespace DirectX {
+struct INTColor {
     int channels[3];
 };
+}
 struct DirectX_INTEndPntPair {
-    BC6HIntegerColor A;
-    BC6HIntegerColor B;
+    DirectX::INTColor A;
+    DirectX::INTColor B;
 };
 struct DirectX_D3DX_BC6H_EncodeParams {
     float fBestErr;
@@ -693,14 +695,16 @@ struct BC6HModeInfo {
     uint8_t indexPrecision;
     uint8_t colorPrecisions[2][2][4];
 };
-struct BC6HEncoder;
+namespace DirectX {
+struct D3DX_BC6H;
+}
 
 extern const BC6HModeInfo DirectX_D3DX_BC6H_ms_aInfo[];
-float DirectX_D3DX_BC6H_MapColorsQuantized(const BC6HEncoder*, const DirectX_D3DX_BC6H_EncodeParams*, const BC6HIntegerColor*,
+float DirectX_D3DX_BC6H_MapColorsQuantized(const DirectX::D3DX_BC6H*, const DirectX_D3DX_BC6H_EncodeParams*, const DirectX::INTColor*,
                     size_t, const DirectX_INTEndPntPair&) throw();
 
-float DirectX_D3DX_BC6H_PerturbOne(const BC6HEncoder* encoder, const DirectX_D3DX_BC6H_EncodeParams* pEP,
-                    const BC6HIntegerColor* aColors, size_t np, uint8_t ch,
+float DirectX_D3DX_BC6H_PerturbOne(const DirectX::D3DX_BC6H* encoder, const DirectX_D3DX_BC6H_EncodeParams* pEP,
+                    const DirectX::INTColor* aColors, size_t np, uint8_t ch,
                     const DirectX_INTEndPntPair& oldEndPts, DirectX_INTEndPntPair& newEndPts,
                     float fOldErr, int do_b) throw()
 {
@@ -1034,17 +1038,19 @@ struct BC6HModeInfo {
     uint8_t indexPrecision;
     uint8_t colorPrecisions[2][2][4];
 };
-struct BC6HEncoder;
+namespace DirectX {
+struct D3DX_BC6H;
+}
 
 extern const BC6HModeInfo DirectX_D3DX_BC6H_ms_aInfo[];
 extern const uint8_t g_aPartitionTable[3][64][16];
 extern void DirectX_OptimizeRGB_BC6HBC7(const BC6HHdrColor*, BC6HHdrColor*, BC6HHdrColor*,
                          uint32_t, size_t, const size_t*) throw();
 extern void DirectX_INTColor_Set(BC6HIntegerColor*, const BC6HHdrColor&, bool) throw();
-extern float DirectX_D3DX_BC6H_MapColors(const BC6HEncoder*, const DirectX_D3DX_BC6H_EncodeParams*, size_t,
+extern float DirectX_D3DX_BC6H_MapColors(const DirectX::D3DX_BC6H*, const DirectX_D3DX_BC6H_EncodeParams*, size_t,
                          size_t, const size_t*) throw();
 
-float DirectX_D3DX_BC6H_RoughMSE(const BC6HEncoder* encoder, DirectX_D3DX_BC6H_EncodeParams* pEP) throw()
+float DirectX_D3DX_BC6H_RoughMSE(const DirectX::D3DX_BC6H* encoder, DirectX_D3DX_BC6H_EncodeParams* pEP) throw()
 {
     BC6HEndpointPair* endpoints = pEP->aUnqEndPts[pEP->uShape];
     const uint8_t partitions = DirectX_D3DX_BC6H_ms_aInfo[pEP->uMode].partitions;
@@ -1661,13 +1667,15 @@ struct BC7ModePrecision {
     DirectX_LDRColorA withParity;
     uint8_t otherModeFields[11];
 };
-struct BC7Encoder;
+namespace DirectX {
+struct D3DX_BC7;
+}
 
 extern const BC7ModePrecision DirectX_D3DX_BC7_ms_aInfo_0_RGBAPrecWithP_r[];
-float DirectX_D3DX_BC7_MapColors(const BC7Encoder*, const DirectX_D3DX_BC7_EncodeParams*, const DirectX_LDRColorA*,
+float DirectX_D3DX_BC7_MapColors(const DirectX::D3DX_BC7*, const DirectX_D3DX_BC7_EncodeParams*, const DirectX_LDRColorA*,
                     size_t, size_t, const DirectX_LDREndPntPair&, float) throw();
 
-float DirectX_D3DX_BC7_PerturbOne(const BC7Encoder* encoder, const DirectX_D3DX_BC7_EncodeParams* pEP,
+float DirectX_D3DX_BC7_PerturbOne(const DirectX::D3DX_BC7* encoder, const DirectX_D3DX_BC7_EncodeParams* pEP,
                     const DirectX_LDRColorA* aColors, size_t np, size_t uIndexMode, size_t ch,
                     const DirectX_LDREndPntPair& oldEndPts, DirectX_LDREndPntPair& newEndPts,
                     float fOldErr, uint8_t do_b) throw()
@@ -2398,7 +2406,7 @@ void DirectX_D3DXDecodeBC6HS(DirectX::HDRColorA* pColor, const DirectX::D3DX_BC6
 #pragma pop_macro("F4_BC6H_DECODE_DECL")
 
 // @f4 0x141d629e0  bsgraphics/win32/directxtex/BC6HBC7.cpp:2809
-// Same code as 0x141654f60 (matched). Original name unknown.
+// Same code as 0x141654f60 (matched). Original: DirectX::D3DXDecodeBC7
 
 void DirectX_D3DX_BC7_Decode(void*, void*);
 
@@ -2408,7 +2416,7 @@ void DirectX_D3DXDecodeBC7(void* pColor, void* pBC)
 }
 
 // @f4 0x141d62a00  bsgraphics/win32/directxtex/BC6HBC7.cpp:2789
-// Same code as 0x141930290 (matched). Original name unknown.
+// Same code as 0x141930290 (matched). Original: DirectX::D3DXEncodeBC6HU
 
 void DirectX_D3DX_BC6H_Encode(void*, int, void*);
 
@@ -2428,7 +2436,7 @@ void DirectX_D3DXEncodeBC6HS(DirectX::D3DX_BC6H* pBC, const DirectX::HDRColorA* 
 }   // namespace ns_DirectX_D3DXEncodeBC6HS
 
 // @f4 0x141d62a20  bsgraphics/win32/directxtex/BC6HBC7.cpp:2816
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: DirectX::D3DXEncodeBC7
 void DirectX_D3DX_BC7_Encode();
 
 void DirectX_D3DXEncodeBC7(void)
@@ -2610,8 +2618,10 @@ DirectX_HDRColorA DirectX_HDRColorA::DirectX_HDRColorA_operator_mul_float(float 
 
 // @f4 0x141d65aa0  bsgraphics/win32/directxtex/BC.h:199
 
-struct LocalV4 { float r, g, z, w; float DirectX_HDRColorA_operator_mul_BC6HBC7(const LocalV4& c) const; };
-float LocalV4::DirectX_HDRColorA_operator_mul_BC6HBC7(const LocalV4& c) const
+namespace DirectX {
+struct HDRColorA { float r, g, z, w; float DirectX_HDRColorA_operator_mul_BC6HBC7(const HDRColorA& c) const; };
+}
+float DirectX::HDRColorA::DirectX_HDRColorA_operator_mul_BC6HBC7(const DirectX::HDRColorA& c) const
 {
     return r * c.r + g * c.g + z * c.z + w * c.w;
 }
@@ -2647,11 +2657,11 @@ DirectX_HDRColorA DirectX_HDRColorA::DirectX_HDRColorA_operator_add(const Direct
 }   // namespace ns_DirectX_HDRColorA_operator_add
 
 // @f4 0x141d65b80  bsgraphics/win32/directxtex/BC.h:223
-struct Vec4_DirectX_HDRColorA_operator_mul_assign {
+struct DirectX_HDRColorA {
     float r, g, b, a;
 };
 
-Vec4_DirectX_HDRColorA_operator_mul_assign* DirectX_HDRColorA_operator_mul_assign(Vec4_DirectX_HDRColorA_operator_mul_assign* v, float f) {
+DirectX_HDRColorA* DirectX_HDRColorA_operator_mul_assign(DirectX_HDRColorA* v, float f) {
     v->r *= f;
     v->g *= f;
     v->b *= f;
@@ -2661,24 +2671,19 @@ Vec4_DirectX_HDRColorA_operator_mul_assign* DirectX_HDRColorA_operator_mul_assig
 
 // @f4 0x141d65bc0  bsgraphics/win32/directxtex/BC.h:205
 namespace ns_DirectX_HDRColorA_operator_add_assign {
-struct Float4 { float w,x,y,z; Float4& DirectX_HDRColorA_operator_add_assign(const Float4& other); };
+namespace DirectX {
+struct HDRColorA { float w,x,y,z; HDRColorA& DirectX_HDRColorA_operator_add_assign(const HDRColorA& other); };
+}
 // Accumulates four scalar components in place.
-Float4& Float4::DirectX_HDRColorA_operator_add_assign(const Float4& c) {
+DirectX::HDRColorA& DirectX::HDRColorA::DirectX_HDRColorA_operator_add_assign(const DirectX::HDRColorA& c) {
  w=c.w+w; x+=c.x; y+=c.y; z+=c.z; return *this;
 }
 }   // namespace ns_DirectX_HDRColorA_operator_add_assign
 
 // @f4 0x141d65c00  bsgraphics/win32/directxtex/BC.h:338
 namespace ns_DirectX_INTColor_operator_add_assign {
-struct Arg1;
 struct DirectX_INTColor;
 
-struct Arg1
-{
-	unsigned int r;
-	unsigned int g;
-	unsigned int b;
-};
 
 struct DirectX_INTColor
 {
@@ -2687,7 +2692,7 @@ struct DirectX_INTColor
 	unsigned int b;
 };
 
-DirectX_INTColor* DirectX_INTColor_operator_add_assign(DirectX_INTColor* apThis, Arg1* c)
+DirectX_INTColor* DirectX_INTColor_operator_add_assign(DirectX_INTColor* apThis, DirectX_INTColor* c)
 {
 	apThis->r += c->r;
 	apThis->g += c->g;
@@ -2698,15 +2703,8 @@ DirectX_INTColor* DirectX_INTColor_operator_add_assign(DirectX_INTColor* apThis,
 
 // @f4 0x141d65c20  bsgraphics/win32/directxtex/BC.h:346
 namespace ns_DirectX_INTColor_operator_sub_assign {
-struct Arg1;
 struct DirectX_INTColor;
 
-struct Arg1
-{
-	unsigned int r;
-	unsigned int g;
-	unsigned int b;
-};
 
 struct DirectX_INTColor
 {
@@ -2715,7 +2713,7 @@ struct DirectX_INTColor
 	unsigned int b;
 };
 
-DirectX_INTColor* DirectX_INTColor_operator_sub_assign(DirectX_INTColor* apThis, Arg1* c)
+DirectX_INTColor* DirectX_INTColor_operator_sub_assign(DirectX_INTColor* apThis, DirectX_INTColor* c)
 {
 	apThis->r -= c->r;
 	apThis->g -= c->g;
@@ -2726,15 +2724,8 @@ DirectX_INTColor* DirectX_INTColor_operator_sub_assign(DirectX_INTColor* apThis,
 
 // @f4 0x141d65c40  bsgraphics/win32/directxtex/BC.h:354
 namespace ns_DirectX_INTColor_operator_and_assign {
-struct Arg1;
 struct DirectX_INTColor;
 
-struct Arg1
-{
-	unsigned int r;
-	unsigned int g;
-	unsigned int b;
-};
 
 struct DirectX_INTColor
 {
@@ -2743,7 +2734,7 @@ struct DirectX_INTColor
 	unsigned int b;
 };
 
-DirectX_INTColor* DirectX_INTColor_operator_and_assign(DirectX_INTColor* apThis, Arg1* c)
+DirectX_INTColor* DirectX_INTColor_operator_and_assign(DirectX_INTColor* apThis, DirectX_INTColor* c)
 {
 	apThis->r &= c->r;
 	apThis->g &= c->g;

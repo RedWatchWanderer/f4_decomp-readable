@@ -557,7 +557,7 @@ namespace ns_GridCellArray_RunReferenceMovement {
 struct GridNode;
 
 // The square grid: the edge count at +0x10 and the row-major cell array at
-// +0x18.  src: reasoned name
+// +0x18.  src: PDB 1.10.155 (name)
 struct GridCellArray
 {
     char pad00[0x10];
@@ -579,7 +579,7 @@ struct GridCellArray
 // Applies the grid node to the argument.  src: reasoned name
 extern "C" void TESObjectCELL_RunReferenceMovement(GridNode* pNode, void* pArg);
 
-// Visits every populated cell of the square grid.  src: reasoned name
+// Visits every populated cell of the square grid.  src: PDB 1.10.155 (name)
 void GridCellArray::RunReferenceMovement(void* arOutRefsToMoveToNewSpacesA)
 {
     for (uint32_t x = 0; x < iDimension; ++x)
@@ -597,10 +597,12 @@ void GridCellArray::RunReferenceMovement(void* arOutRefsToMoveToNewSpacesA)
 // @f4 0x1401d35d0  shared/misc/GridCell.cpp:420
 namespace ns_GridCellArray_UpdateManagedNodes {
 struct GridCell;
-struct TaskQueue;
+namespace BSJobs {
+struct JobList;
+}
 
 void TESObjectCELL_UpdateManagedNodes(GridCell* cell, float delta);
-void BSJobs_JobList_AddJob(TaskQueue* queue, void (*task)(GridCell*), GridCell* cell, void* extra);
+void BSJobs_JobList_AddJob(BSJobs::JobList* queue, void (*task)(GridCell*), GridCell* cell, void* extra);
 void UpdateManagedNodesJob_address(GridCell* cell);
 
 // Square grid of cell pointers.
@@ -616,11 +618,11 @@ struct GridCellArray
         return (row < iDimension && column < iDimension) ? &pGridCellA[row * iDimension + column] : 0;
     }
 
-    void GridCellArray_UpdateManagedNodes(float delta, TaskQueue* queue);
+    void GridCellArray_UpdateManagedNodes(float delta, BSJobs::JobList* queue);
 };
 
 // Updates every cell, either directly or by queueing the update task.
-void GridCellArray::GridCellArray_UpdateManagedNodes(float afTime, TaskQueue* apJobList)
+void GridCellArray::GridCellArray_UpdateManagedNodes(float afTime, BSJobs::JobList* apJobList)
 {
     uint32_t idim = iDimension;
     for (uint32_t x = 0; x < idim; ++x)
@@ -1685,7 +1687,7 @@ extern "C" float vBS2HkScaleSC_GridCell;
 extern "C" float vBS2HkScaleSC_m128_f32_1_GridCell;
 extern "C" float vBS2HkScaleSC_m128_f32_2_GridCell;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_GridCell()
 {
     float v = fBS2HkScaleSC_GridCell;
@@ -1702,7 +1704,7 @@ extern "C" float vHk2BSScaleSC_GridCell;
 extern "C" float vHk2BSScaleSC_m128_f32_1_GridCell;
 extern "C" float vHk2BSScaleSC_m128_f32_2_GridCell;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_GridCell()
 {
     float v = fHk2BSScaleSC_GridCell;
@@ -1714,7 +1716,7 @@ void init_bhkConvert_vHk2BSScaleSC_GridCell()
 
 // @f4 0x142b5a8f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GridCell {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GridCell()
 {
@@ -1722,7 +1724,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GridCell()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GridCell
 
 // @f4 0x142b5a900
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridCell()
 {
@@ -1730,7 +1732,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridC
 
 // @f4 0x142b5a910
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GridCell {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GridCell()
 {
@@ -1739,7 +1741,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GridCell()
 
 // @f4 0x142b5a920
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GridCell {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GridCell()
 {

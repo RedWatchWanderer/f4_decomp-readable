@@ -1600,7 +1600,7 @@ struct hknpSetBodyShapeCommand
     void* m_shape;
 };
 
-void* hkPrimaryCommandDispatcher_exec(void*, void*);
+void hkPrimaryCommandDispatcher_exec(void*, void*);
 
 bool bhkCharRigidBodyController_SetShapeImpl(bhkCharRigidBodyController* apArg1, void* apShape)
 {
@@ -2246,13 +2246,13 @@ void bhkCharRigidBodyController_GetTransformImpl(bhkCharRigidBodyController* obj
 
 // @f4 0x141dcb480  bshavok/bhkCharRigidBodyController.cpp:317
 namespace ns_bhkCharRigidBodyController_SetTransformImpl {
-struct Guarded;
+struct hknpBSWorld;
 extern __declspec(thread) char bhkAutoWorldMark_UseEmptyMarks;
 
-Guarded* bhkNPCollisionObject_GetWorld(void* self);
-void hknpBSWorld_markForWrite(Guarded* g);
-void hknpBSWorld_unmarkForWrite(Guarded* g);
-void hknpBSWorld_unmarkForRead(Guarded* g);
+hknpBSWorld* bhkNPCollisionObject_GetWorld(void* self);
+void hknpBSWorld_markForWrite(hknpBSWorld* g);
+void hknpBSWorld_unmarkForWrite(hknpBSWorld* g);
+void hknpBSWorld_unmarkForRead(hknpBSWorld* g);
 void bhkNPCollisionObject_SetTransform(void* self, void* arg);
 
 struct bhkCharRigidBodyController {
@@ -2261,7 +2261,7 @@ struct bhkCharRigidBodyController {
 
 void bhkCharRigidBodyController::SetTransformImpl(void* arTransformC)
 {
-    Guarded* guard = bhkNPCollisionObject_GetWorld(this);
+    hknpBSWorld* guard = bhkNPCollisionObject_GetWorld(this);
     int mode = 1;
     if (bhkAutoWorldMark_UseEmptyMarks == 0) {
         if (guard) {
@@ -4316,7 +4316,7 @@ template bool BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>
 namespace ns_bhkCharacterRigidBody_SetPosition {
 // src: RTTI (bhkWorld); its BSReadWriteLock sits at +0x6D8.
 class bhkWorld;
-class hkTransform;
+class hkVector4f;
 
 void hknpBSWorld_markForWrite(bhkWorld* world) throw();  // bhkWorld: lock for writing
 void hknpBSWorld_unmarkForWrite(bhkWorld* world) throw();  // bhkWorld: unlock after writing
@@ -4370,10 +4370,10 @@ struct bhkWorldBody {
     uint32_t stateWords[2];  // 70
 };
 
-void hknpCharacterRigidBody_setPosition(bhkWorldBody* body, const hkTransform& transform) throw();  // writes the transform into the table
+void hknpCharacterRigidBody_setPosition(bhkWorldBody* body, const hkVector4f& transform) throw();  // writes the transform into the table
 
 struct bhkCharacterRigidBody {
-    void bhkCharacterRigidBody_SetPosition(const hkTransform& transform);
+    void bhkCharacterRigidBody_SetPosition(const hkVector4f& transform);
 
     void* vtable;        // 00
     void* owner;         // 08
@@ -4382,7 +4382,7 @@ struct bhkCharacterRigidBody {
 
 // src: reasoned; no name is known, so the placeholder stays.
 // Moves the held body to a new transform under the world's write lock and tells the world it moved.
-void bhkCharacterRigidBody::bhkCharacterRigidBody_SetPosition(const hkTransform& arPos)
+void bhkCharacterRigidBody::bhkCharacterRigidBody_SetPosition(const hkVector4f& arPos)
 {
     bhkWorldBody* pp = this->spCharRigidObject;
     if (pp) {

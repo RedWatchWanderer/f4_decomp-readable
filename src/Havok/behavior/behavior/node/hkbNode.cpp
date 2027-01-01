@@ -334,10 +334,12 @@ namespace ns_hkAllocateChunk_void {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkAllocateChunk_void(uint32_t numberOfObjects)
+void* hkAllocateChunk_void(uint32_t numberOfObjects)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(numberOfObjects);
+  int64_t
+
+  value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     return (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(numberOfObjects);
 }
 }   // namespace ns_hkAllocateChunk_void
 

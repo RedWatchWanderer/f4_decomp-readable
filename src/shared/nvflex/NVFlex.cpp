@@ -996,21 +996,23 @@ uint64_t NVFlex_FlexThread_dtor(uint64_t self)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+namespace NVFlex {
+struct DebrisInstanceManager {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
+}
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NVFlex::DebrisInstanceManager* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisInstanceManager_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NVFlex_DebrisInstanceManager_operator_assign(RefCell42a* self, NVFlex::DebrisInstanceManager* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NVFlex::DebrisInstanceManager* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -1582,7 +1584,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVF
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVFlex() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVFlex() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1591,7 +1593,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVFlex
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVFlex);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVFlex);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVFlex
 
@@ -1599,8 +1601,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVFlex
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NVFlex(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NVFlex(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429bd860  bsresource/bsresourcestreamer.h:162
@@ -1608,8 +1610,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFle
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFlex;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFlex(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFlex);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFlex(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFlex);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFlex
 
@@ -1618,8 +1620,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NVFlex;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NVFlex(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NVFlex);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NVFlex(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NVFlex);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NVFlex
 
@@ -1628,8 +1630,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NVFlex
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NVFlex;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NVFlex(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NVFlex);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NVFlex(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NVFlex);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NVFlex
 
@@ -1638,8 +1640,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NVFlex {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NVFlex;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NVFlex(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NVFlex);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NVFlex(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NVFlex);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NVFlex
 
@@ -1648,8 +1650,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NVFlex {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NVFlex;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NVFlex(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NVFlex);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NVFlex(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NVFlex);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NVFlex
 
@@ -1658,8 +1660,8 @@ namespace ns_init_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_ins
 extern uint8_t atexit_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
 void* atexit_atonexit(void*);
 
-void* init_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance(void) {
-    return atexit_atonexit(&atexit_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance);
+void init_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance(void) {
+    atexit_atonexit(&atexit_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance);
 }
 }   // namespace ns_init_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance
 
@@ -1963,7 +1965,7 @@ extern "C" float vBS2HkScaleSC_NVFlex;
 extern "C" float vBS2HkScaleSC_m128_f32_1_NVFlex;
 extern "C" float vBS2HkScaleSC_m128_f32_2_NVFlex;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_NVFlex()
 {
     float v = fBS2HkScaleSC_NVFlex;
@@ -1980,7 +1982,7 @@ extern "C" float vHk2BSScaleSC_NVFlex;
 extern "C" float vHk2BSScaleSC_m128_f32_1_NVFlex;
 extern "C" float vHk2BSScaleSC_m128_f32_2_NVFlex;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_NVFlex()
 {
     float v = fHk2BSScaleSC_NVFlex;
@@ -2008,7 +2010,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -2025,7 +2027,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b60e10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFlex {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFlex()
 {
@@ -2034,7 +2036,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFlex()
 
 // @f4 0x142b60e20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NVFlex {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NVFlex()
 {
@@ -2043,7 +2045,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NVFle
 
 // @f4 0x142b60e30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NVFlex {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NVFlex()
 {
@@ -2052,7 +2054,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NVFlex()
 
 // @f4 0x142b60e40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NVFlex {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NVFlex()
 {
@@ -2061,7 +2063,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NVFlex()
 
 // @f4 0x142b60e50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NVFlex {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NVFlex()
 {

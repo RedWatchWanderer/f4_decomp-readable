@@ -439,7 +439,7 @@ unsigned HUDMessagesModel_ProcessEvent_ClearHUDMessagesEvent(HUDMessagesModel *m
 class ForwardedItem;
 
 // src: reasoned name. An object with a collection at +0x128.
-struct CollectionAt128 {
+struct HUDMessagesModel {
     char unk00[0x128];
     char collection[1];  // 128
 };
@@ -448,7 +448,7 @@ void HUDModes_OnHUDModesChanged(void* collection, ForwardedItem* item);  // adds
 
 // src: reasoned name (one instance of a handler template). Adds the held item to the collection at +0x128 and
 // returns 0.
-uint32_t HUDMessagesModel_ProcessEvent_HUDModeEvent(CollectionAt128* object, ForwardedItem** item)
+uint32_t HUDMessagesModel_ProcessEvent_HUDModeEvent(HUDMessagesModel* object, ForwardedItem** item)
 {
     HUDModes_OnHUDModesChanged(object->collection, *item);
     return Continue;
@@ -699,16 +699,18 @@ uint32_t BSTObjectArena_ForEach_ThrottleMessageData(BSTObjectArena_ThrottleMessa
 namespace ns_BSTSingletonSDM_InitSDM_HUDInventoryChangeMessageEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_HUDInventoryChangeMessageEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDInventoryChangeMessageEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_HUDInventoryChangeMessageEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent) {
         BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent = BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDInventoryChangeMessageEvent, aArg1);
@@ -720,16 +722,18 @@ void BSTSingletonSDM_InitSDM_HUDInventoryChangeMessageEvent(LazyArgument* aArg1)
 namespace ns_BSTSingletonSDM_InitSDM_ShowHUDMessageEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_ShowHUDMessageEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_ShowHUDMessageEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent) {
         BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent = BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent, aArg1);
@@ -741,16 +745,18 @@ void BSTSingletonSDM_InitSDM_ShowHUDMessageEvent(LazyArgument* aArg1)
 namespace ns_BSTSingletonSDMBase_InitSDM_HUDInventoryChangeMessageEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_HUDInventoryChangeMessageEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDInventoryChangeMessageEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_HUDInventoryChangeMessageEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent) {
         BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent = BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDInventoryChangeMessageEvent, aArg1);
@@ -762,16 +768,18 @@ void BSTSingletonSDMBase_InitSDM_HUDInventoryChangeMessageEvent(LazyArgument* aA
 namespace ns_BSTSingletonSDMBase_InitSDM_ShowHUDMessageEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_ShowHUDMessageEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_ShowHUDMessageEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent) {
         BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent = BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent, aArg1);
@@ -944,7 +952,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_HasHUDMessagesEvent(Item* arEven
 
 // @f4 0x140a49e40  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_HUDMessageDisplayDataEvent {
-struct EventSink;
+struct HUDMessageDisplayDataEvent;
 
 struct EventSource
 {
@@ -964,9 +972,9 @@ extern EventRegistry* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingleton
 extern EventRegistry BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDMessageDisplayDataEvent;
 
 EventRegistry* BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent_ctor(EventRegistry* storage, EventSource* shutdownEvents);
-void BSTEventSource_HUDMessageDisplayDataEvent_Notify(EventSource* source, EventSink* sink);
+void BSTEventSource_HUDMessageDisplayDataEvent_Notify(EventSource* source, HUDMessageDisplayDataEvent* sink);
 
-void BSTGlobalEvent_Notify_HUDMessageDisplayDataEvent(EventSink* arEvent)
+void BSTGlobalEvent_Notify_HUDMessageDisplayDataEvent(HUDMessageDisplayDataEvent* arEvent)
 {
     EventRegistry* registry = BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent;
     if (!registry)
@@ -3927,7 +3935,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a7abe0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -4114,7 +4122,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMessagesModel
 
 // @f4 0x142bc9670
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMessagesModel()
 {
@@ -4122,7 +4130,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMessages
 
 // @f4 0x142bc9680
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMessagesModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMessagesModel()
 {
@@ -4131,7 +4139,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMessagesM
 
 // @f4 0x142bc9690
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMessagesModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMessagesModel()
 {

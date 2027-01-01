@@ -14,7 +14,7 @@ void cleanupLoadedObjecthclCompressibleLinkConstraintSetLink()
 
 // @f4 0x141dfa3f0  Havok/cloth/cloth/classes/reflections/hclCompressibleLinkConstraintSetReflection.cpp:125
 namespace ns_cleanupLoadedObjecthclCompressibleLinkConstraintSet {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclCompressibleLinkConstraintSet;
 

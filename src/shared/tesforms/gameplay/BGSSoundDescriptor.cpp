@@ -42,9 +42,9 @@ void BGSSoundDescriptor_InitItem(uint64_t self, uint64_t apOwner)
 }
 
 // @f4 0x1404bea00  shared/tesforms/gameplay/BGSSoundDescriptor.cpp:43
-struct RecordReader;
-uint32_t TESFile_GetTESChunk(RecordReader* reader);
-bool TESFile_GetChunkData_uint(RecordReader* reader, void* destination, uint32_t bytes);
+struct TESFile;
+uint32_t TESFile_GetTESChunk(TESFile* reader);
+bool TESFile_GetChunkData_uint(TESFile* reader, void* destination, uint32_t bytes);
 
 struct BGSSoundDescriptor
 {
@@ -52,10 +52,10 @@ struct BGSSoundDescriptor
     uint64_t pCategory;
     uint32_t uiAlternateID;
 
-    void BGSSoundDescriptor_Load(RecordReader* apFile);
+    void BGSSoundDescriptor_Load(TESFile* apFile);
 };
 
-void BGSSoundDescriptor::BGSSoundDescriptor_Load(RecordReader* apFile)
+void BGSSoundDescriptor::BGSSoundDescriptor_Load(TESFile* apFile)
 {
     if (apFile)
     {

@@ -585,7 +585,7 @@ void init_bhkConvert_vHk2BSScaleSC_FootIKUtils()
 // @f4 0x142be8150
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -600,7 +600,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be81b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FootIKUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FootIKUtils()
 {
@@ -609,7 +609,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FootIKUtils
 
 // @f4 0x142be81c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FootIKUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FootIKUtils()
 {
@@ -618,7 +618,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FootIKUtils(
 
 // @f4 0x142be81d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils()
 {
@@ -627,7 +627,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils()
 
 // @f4 0x142be81e0
 namespace ns_atexit_FootIKUtils_WorldFromModelFeedbackGainSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FootIKUtils::WorldFromModelFeedbackGainSC'
 
 extern char WorldFromModelFeedbackGainSC;
 void BSFixedString_dtor(void *object);
@@ -637,7 +637,7 @@ void atexit_FootIKUtils_WorldFromModelFeedbackGainSC() { BSFixedString_dtor(&Wor
 
 // @f4 0x142be81f0
 namespace ns_atexit_FootIKUtils_alignWithGroundRotationNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FootIKUtils::alignWithGroundRotationNameSC'
 
 extern char alignWithGroundRotationNameSC;
 void BSFixedString_dtor(void *object);
@@ -667,7 +667,7 @@ void DestroyINISetting_bFootIKFeedback_Animation()
 
 // @f4 0x142be8240
 namespace ns_atexit_FootIKUtils_errorOutTranslationNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FootIKUtils::errorOutTranslationNameSC'
 
 extern char errorOutTranslationNameSC;
 void BSFixedString_dtor(void *object);
@@ -676,7 +676,7 @@ void atexit_FootIKUtils_errorOutTranslationNameSC() { BSFixedString_dtor(&errorO
 }   // namespace ns_atexit_FootIKUtils_errorOutTranslationNameSC
 
 // @f4 0x142be8250
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FootIKUtils::footIKPlantedGainSC'
 
 extern char footIKPlantedGainSC;
 void BSFixedString_dtor(void *object);
@@ -685,7 +685,7 @@ void atexit_FootIKUtils_footIKPlantedGainSC() { BSFixedString_dtor(&footIKPlante
 
 // @f4 0x142be8260
 namespace ns_atexit_FootIKUtils_humanoidFootIKDisableNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FootIKUtils::humanoidFootIKDisableNameSC'
 
 extern char humanoidFootIKDisableNameSC;
 void BSFixedString_dtor(void *object);

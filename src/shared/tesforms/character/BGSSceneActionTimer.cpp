@@ -955,7 +955,7 @@ void BGSSceneActionTimer_ScriptCallback(void* auiSceneId, uint32_t auiActionID)
 
 // @f4 0x14059d620  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -966,7 +966,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneActionTimer_lambda_ca60abbb_operator_call(void* self, Closable21e* apAlias)
+int BGSSceneActionTimer_lambda_ca60abbb_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -2570,8 +2570,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSc
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer
 
@@ -2580,8 +2580,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSce
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer
 
@@ -2606,8 +2606,8 @@ namespace ns_init_SceneActionTimerInternal_AllQuestStageDataMap {
 extern uint8_t atexit_SceneActionTimerInternal_AllQuestStageDataMap;
 void* atexit_atonexit(void*);
 
-void* init_SceneActionTimerInternal_AllQuestStageDataMap(void) {
-    return atexit_atonexit(&atexit_SceneActionTimerInternal_AllQuestStageDataMap);
+void init_SceneActionTimerInternal_AllQuestStageDataMap(void) {
+    atexit_atonexit(&atexit_SceneActionTimerInternal_AllQuestStageDataMap);
 }
 }   // namespace ns_init_SceneActionTimerInternal_AllQuestStageDataMap
 
@@ -2627,10 +2627,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionTimer {
 extern float fHk2BSScaleSC_BGSSceneActionTimer;
 extern float fBS2HkScaleSC_BGSSceneActionTimer;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSSceneActionTimer()
+void init_bhkConvert_fBS2HkScaleSC_BGSSceneActionTimer()
 {
     fBS2HkScaleSC_BGSSceneActionTimer = 1.0f / fHk2BSScaleSC_BGSSceneActionTimer;
-    return 1.0f / fHk2BSScaleSC_BGSSceneActionTimer;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionTimer
 
@@ -2705,7 +2704,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionTimer()
 
 // @f4 0x142b6dfb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer()
 {
@@ -2713,7 +2712,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAct
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer
 
 // @f4 0x142b6dfc0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer()
 {
@@ -2721,7 +2720,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActi
 
 // @f4 0x142b6dfd0
 namespace ns_atexit_SceneActionResultsCallBack_sCallbackTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SceneActionResultsCallBack::sCallbackTypeC'
 
 extern char SceneActionResultsCallBack_sCallbackTypeC;
 void BSFixedString_dtor(void *object);
@@ -2731,7 +2730,7 @@ void atexit_SceneActionResultsCallBack_sCallbackTypeC() { BSFixedString_dtor(&Sc
 
 // @f4 0x142b6dfe0
 namespace ns_atexit_SceneActionTimerInternal_AllQuestStageDataMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SceneActionTimerInternal::AllQuestStageDataMap'
 
 extern char AllQuestStageDataMap_at_8_BGSSceneActionTimer;
 void BSTScatterTableBase_dtor_BGSSceneActionTimer(void *object);

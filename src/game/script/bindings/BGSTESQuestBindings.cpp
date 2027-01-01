@@ -61,7 +61,7 @@ bool BGSTESQuestBindings_lambda_4b841932_operator_call(void* context, ManagedObj
 
 // @f4 0x141448d50  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -72,7 +72,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSTESQuestBindings_lambda_3aa5d32d_operator_call(void* self, Closable21e* apAlias)
+int BGSTESQuestBindings_lambda_3aa5d32d_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -946,7 +946,7 @@ void GameScript_BindTESQuestToScript(IVirtualMachine*& apVM)
 }   // namespace ns_GameScript_BindTESQuestToScript
 
 // @f4 0x14144aa70  game/script/bindings/BGSTESQuestBindings.cpp:428
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESQuestToScript::mem_Quest_CompleteAllObjectives::Quest_CompleteAllObjectives
 
 void TESQuest_SetAllObjectivesComplete(void*, void*, void*);
 
@@ -958,7 +958,7 @@ void GameScript_BindTESQuestToScript_mem_Quest_CompleteAllObjectives_Quest_Compl
 // @f4 0x14144aa80  game/script/bindings/BGSTESQuestBindings.cpp:430
 namespace ns_GameScript_BindTESQuestToScript_mem_Quest_FailAllObjectives_Quest_FailAllObjectives {
 class TESQuest;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESQuestToScript::mem_Quest_FailAllObjectives::Quest_FailAllObjectives
 
 void TESQuest_SetAllObjectivesFailed(void*, void*, void*);
 
@@ -992,7 +992,7 @@ BGSBaseAlias* mem_Quest_GetAlias(BSScript::IVirtualMachine*, unsigned int, TESQu
 // @f4 0x14144aab0  game/script/bindings/BGSTESQuestBindings.cpp:432
 namespace ns_GameScript_BindTESQuestToScript_mem_Quest_GetCurrentStageID_Quest_GetCurrentStageID {
 class TESQuest;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESQuestToScript::mem_Quest_GetCurrentStageID::Quest_GetCurrentStageID
 
 void TESQuest_GetCurrentStage(void*, void*, void*);
 
@@ -1005,7 +1005,7 @@ void GameScript_BindTESQuestToScript_mem_Quest_GetCurrentStageID_Quest_GetCurren
 // @f4 0x14144aac0  game/script/bindings/BGSTESQuestBindings.cpp:434
 namespace ns_GameScript_BindTESQuestToScript_mem_Quest_IsActive_Quest_IsActive {
 class TESQuest;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESQuestToScript::mem_Quest_IsActive::Quest_IsActive
 
 void TESQuest_GetActive(void*, void*, void*);
 
@@ -1190,7 +1190,7 @@ bool mem_Quest_IsStopped(BSScript::IVirtualMachine*, unsigned int, TESQuest* apS
 }   // namespace ns_GameScript_BindTESQuestToScript_mem_Quest_IsStopped_Quest_IsStopped
 
 // @f4 0x14144abb0  game/script/bindings/BGSTESQuestBindings.cpp:445
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESQuestToScript::mem_Quest_ResetSpeechChallenges::Quest_ResetSpeechChallenges
 
 void TESQuest_ResetAllSpeechChallenges(void*, void*, void*);
 
@@ -2942,7 +2942,11 @@ struct Self_14144c600;
 struct Param_14144c600;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_14144c600;
-struct VirtualMachine_14144c600;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -3012,7 +3016,7 @@ Actor* BSScript_TypeTraits_TESQuest_ExtractFromVariable(const Variable_14139e0e0
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_TESGlobal(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_14144c600*, unsigned int, Self_14144c600*, const Param_14144c600&), const Param_14144c600& p1,
-	VirtualMachine_14144c600* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_14144c600* self = reinterpret_cast<Self_14144c600*>(BSScript_TypeTraits_TESQuest_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -4349,7 +4353,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTESQuestBindings()
 // @f4 0x142bfaea0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -4364,7 +4368,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bfaf30
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESQuestBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESQuestBindings;
 void BSFixedString_dtor(void *object);
@@ -4373,7 +4377,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESQuestBindings() { BSFixedS
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESQuestBindings
 
 // @f4 0x142bfaf40
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESQuestBindings;
 void BSFixedString_dtor(void *object);
@@ -4382,7 +4386,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESQuestBindings() { BSFixedS
 
 // @f4 0x142bfaf50
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESQuestBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESQuestBindings;
 void BSFixedString_dtor(void *object);
@@ -4392,7 +4396,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESQuestBindings() { BSFixedStri
 
 // @f4 0x142bfaf60
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESQuestBindings;
 void BSFixedString_dtor(void *object);
@@ -4402,7 +4406,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings() { BSFixedStr
 
 // @f4 0x142bfaf70
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESQuestBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESQuestBindings;
 void BSFixedString_dtor(void *object);
@@ -4411,7 +4415,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESQuestBindings(
 }   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESQuestBindings
 
 // @f4 0x142bfaf80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSTESQuestBindings;
 void BSFixedString_dtor(void *object);

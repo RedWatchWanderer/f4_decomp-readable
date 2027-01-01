@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x141884740  Havok/physics/physics/extensions/actions/easeconstraints/hknpEaseConstraintsAction.cpp:180
-class hkContext;
+class hknpWorld;
 
 // Havok array header: data, size, capacity and flags.
 struct hkArrayHeader {
@@ -11,7 +11,7 @@ struct hkArrayHeader {
     int32_t m_capacityAndFlags;
 };
 
-void hknpEaseConstraintsAction_restoreLimits(hkContext* context, hkArrayHeader* first, hkArrayHeader* second);
+void hknpEaseConstraintsAction_restoreLimits(hknpWorld* context, hkArrayHeader* first, hkArrayHeader* second);
 
 class hknpBodyId;
 struct hknpEaseConstraintsAction {
@@ -25,11 +25,11 @@ struct hknpEaseConstraintsAction {
     hkArrayHeader m_constraintIds;   // +0x30
     hkArrayHeader m_originalLimits;  // +0x40
 
-    void hknpEaseConstraintsAction_restoreConstraints(hkContext* context, float newTime);
+    void hknpEaseConstraintsAction_restoreConstraints(hknpWorld* context, float newTime);
 };
 
 // Sets the time and clears the counter; at time zero both arrays are handed to the context.
-void hknpEaseConstraintsAction::hknpEaseConstraintsAction_restoreConstraints(hkContext* world, float duration) {
+void hknpEaseConstraintsAction::hknpEaseConstraintsAction_restoreConstraints(hknpWorld* world, float duration) {
     m_duration = duration;
     m_timePassed = 0;
     if (duration == 0.0f)

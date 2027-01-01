@@ -100,7 +100,7 @@ unsigned char* hclObjectSpaceSkinPNTBOperator_spuSupported(const void* context, 
 }
 
 // @f4 0x141e9e4d0  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinPNTBOperatorCpu.cpp:102
-struct SkinAccessTracker;
+struct hclBufferUsageTracker;
 template<class Entry>
 struct ClothArray
 {
@@ -133,10 +133,10 @@ struct ObjectSpaceSkinOperator
     SkinBatchLists batches;
 };
 
-void hclObjectSpaceDeformer_flagVerticesWritten(const SkinBatchLists* batches, SkinAccessTracker* tracker,
+void hclObjectSpaceDeformer_flagVerticesWritten(const SkinBatchLists* batches, hclBufferUsageTracker* tracker,
                   int32_t transformSetIndex, uint32_t channel);
 
-void hclObjectSpaceSkinPNTBOperator_getBufferUsage(const ObjectSpaceSkinOperator* skin, SkinAccessTracker* tracker)
+void hclObjectSpaceSkinPNTBOperator_getBufferUsage(const ObjectSpaceSkinOperator* skin, hclBufferUsageTracker* tracker)
 {
     hclObjectSpaceDeformer_flagVerticesWritten(&skin->batches, tracker, skin->transformSetIndex, 0);
     hclObjectSpaceDeformer_flagVerticesWritten(&skin->batches, tracker, skin->transformSetIndex, 1);

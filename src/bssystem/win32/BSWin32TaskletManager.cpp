@@ -14737,7 +14737,7 @@ struct BSWin32TaskletManager {
     void ResumeTaskletThreads();
 };
 
-// src: Windows import (ResumeThread); resumes every worker thread. Name unknown.
+// src: Windows import (ResumeThread); resumes every worker thread.
 void BSWin32TaskletManager::ResumeTaskletThreads()
 {
     for (unsigned int i = 0; i < uiNumThreadsCreated; ++i) {
@@ -14928,7 +14928,7 @@ struct BSCountedSemaphore {
     void Wait();
 };
 
-// src: Windows import (WaitForSingleObject, INFINITE); takes one unit of the semaphore and counts it. Name unknown.
+// src: Windows import (WaitForSingleObject, INFINITE); takes one unit of the semaphore and counts it.
 void BSCountedSemaphore::Wait()
 {
     if (WaitForSingleObject(hSemaphore, 0xffffffff) == 0) {

@@ -678,7 +678,7 @@ struct NiCollisionData {
     int TestCollisionProcessing(unsigned int width, unsigned int height) const;
 };
 
-// src: reasoned; 1 when forced or when both counts exceed 1. Name unknown.
+// src: reasoned; 1 when forced or when both counts exceed 1.
 int NiCollisionData::TestCollisionProcessing(unsigned int ePropagationMode1, unsigned int ePropagationMode2) const
 {
     return m_bAuxCallbacks || (ePropagationMode1 > ::NiCollisionData::PROPAGATE_ON_FAILURE && ePropagationMode2 > ::NiCollisionData::PROPAGATE_ON_FAILURE);
@@ -722,7 +722,7 @@ struct NiCollisionData {
     void DestroyOBB();
 };
 
-// src: reasoned; deletes the owned object and clears the pointer. Name unknown.
+// src: reasoned; deletes the owned object and clears the pointer.
 void NiCollisionData::DestroyOBB()
 {
     if (m_pkOBBRoot) {
@@ -753,12 +753,12 @@ struct NiCollisionData
     char pad30[0x18];
     NiOBBRoot* m_pkOBBRoot;           // 0x48
 
-    void NiCollisionData_TestOBBCollisions(float scale, NiCollisionData* other, NiAVObject* p3, char* xform2, int a, int b);
+    bool NiCollisionData_TestOBBCollisions(float scale, NiCollisionData* other, NiAVObject* p3, char* xform2, int a, int b);
 };
 
 void NiOBBRoot_Transform(NiOBBRoot* shape, void* xform);
 
-void NiCollisionData::NiCollisionData_TestOBBCollisions(float fDeltaTime, NiCollisionData* pkTestData, NiAVObject* pThisObj, char* pOtherObj, int iMaxDepth, int iTestMaxDepth)
+bool NiCollisionData::NiCollisionData_TestOBBCollisions(float fDeltaTime, NiCollisionData* pkTestData, NiAVObject* pThisObj, char* pOtherObj, int iMaxDepth, int iTestMaxDepth)
 {
     NiOBBRoot* shapeA = m_pkOBBRoot;
     char* worldA = m_pkSceneObject + 0x70;
@@ -770,7 +770,7 @@ void NiCollisionData::NiCollisionData_TestOBBCollisions(float fDeltaTime, NiColl
     shapeB->m_fDeltaTime = fDeltaTime;
     shapeB->m_velocity = pkTestData->m_kWorldVelocity;
     NiOBBRoot_Transform(shapeB, worldB);
-    m_pkOBBRoot->TestCollision(pkTestData->m_pkOBBRoot, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth);
+    return m_pkOBBRoot->TestCollision(pkTestData->m_pkOBBRoot, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth);
 }
 }   // namespace ns_NiCollisionData_TestOBBCollisions
 
@@ -808,11 +808,11 @@ struct NiCollisionData {
     float z;
     uint8_t unk30[0x18];
     NiOBBRoot* m_pkOBBRoot;
-    void FindOBBCollisions(float radius, NiCollisionData* second, NiAVObject* c, NiAVObject* d, NiAVObject* e, NiAVObject* body, int g, int h, void* i);
+    int FindOBBCollisions(float radius, NiCollisionData* second, NiAVObject* c, NiAVObject* d, NiAVObject* e, NiAVObject* body, int g, int h, void* i);
 };
 
 // Prepares both shapes and runs the collector.
-void NiCollisionData::FindOBBCollisions(float fDeltaTime, NiCollisionData* pkTestData, NiAVObject* pThisRoot, NiAVObject* pOtherRoot, NiAVObject* pThisObj, NiAVObject* pOtherObj, int iMaxDepth, int iTestMaxDepth, void* bCollision) {
+int NiCollisionData::FindOBBCollisions(float fDeltaTime, NiCollisionData* pkTestData, NiAVObject* pThisRoot, NiAVObject* pOtherRoot, NiAVObject* pThisObj, NiAVObject* pOtherObj, int iMaxDepth, int iTestMaxDepth, void* bCollision) {
     NiOBBRoot* shape = m_pkOBBRoot;
     void* transform = m_pkSceneObject->transform;
     shape->m_fDeltaTime = fDeltaTime;
@@ -826,7 +826,7 @@ void NiCollisionData::FindOBBCollisions(float fDeltaTime, NiCollisionData* pkTes
     shape->y = pkTestData->y;
     shape->z = pkTestData->z;
     NiOBBRoot_Transform(shape, pOtherObj->transform);
-    reinterpret_cast<Collector*>(m_pkOBBRoot)->FindCollisions(pkTestData->m_pkOBBRoot, pThisRoot, pOtherRoot, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth, bCollision);
+    return reinterpret_cast<Collector*>(m_pkOBBRoot)->FindCollisions(pkTestData->m_pkOBBRoot, pThisRoot, pOtherRoot, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth, bCollision);
 }
 }   // namespace ns_NiCollisionData_FindOBBCollisions
 
@@ -1108,7 +1108,7 @@ void TransferStreamWord(NiBinaryStream* os, void* value)
 
 // @f4 0x141be0fd0  gamebryo/corelibs/nimain/NiStream.inl:42
 namespace ns_NiStreamLoadEnum_NiCollisionData_CollisionMode {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -1126,7 +1126,7 @@ void NiStream::NiStreamLoadEnum_NiCollisionData_CollisionMode(void* value)
 
 // @f4 0x141be1000  gamebryo/corelibs/nimain/NiStream.inl:42
 namespace ns_NiStreamLoadEnum_NiCollisionData_PropagationMode {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -1144,7 +1144,7 @@ void NiStream::NiStreamLoadEnum_NiCollisionData_PropagationMode(void* value)
 
 // @f4 0x141be1030  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiCollisionData_CollisionMode {
-// A byte stream.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -1156,7 +1156,7 @@ struct NiBinaryStream {
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -1174,7 +1174,7 @@ void NiStream::NiStreamSaveEnum_NiCollisionData_CollisionMode(void* value)
 
 // @f4 0x141be1060  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiCollisionData_PropagationMode {
-// A byte stream.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -1186,7 +1186,7 @@ struct NiBinaryStream {
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;

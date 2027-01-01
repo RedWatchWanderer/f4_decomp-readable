@@ -374,14 +374,14 @@ uint64_t hclBufferUsageTracker::getClothData() const
 }   // namespace ns_hclBufferUsageTracker_getClothData
 
 // @f4 0x141fb0870  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:184
-struct DisplayModeTable;
-extern "C" bool* hclBufferUsageTracker_isRead(DisplayModeTable*, bool*, int, int);
-extern "C" bool* hclBufferUsageTracker_isReadBeforeWrite(DisplayModeTable*, bool*, int, int);
-extern "C" bool* hclBufferUsageTracker_isWritten(DisplayModeTable*, bool*, int, int);
-extern "C" bool* hclBufferUsageTracker_isFullyWritten(DisplayModeTable*, bool*, int, int);
-extern "C" uint8_t* hclBufferUsageTracker_areTrianglesRead(DisplayModeTable*, bool*, int);
+struct hclBufferUsageTracker;
+extern "C" bool* hclBufferUsageTracker_isRead(hclBufferUsageTracker*, bool*, int, int);
+extern "C" bool* hclBufferUsageTracker_isReadBeforeWrite(hclBufferUsageTracker*, bool*, int, int);
+extern "C" bool* hclBufferUsageTracker_isWritten(hclBufferUsageTracker*, bool*, int, int);
+extern "C" bool* hclBufferUsageTracker_isFullyWritten(hclBufferUsageTracker*, bool*, int, int);
+extern "C" uint8_t* hclBufferUsageTracker_areTrianglesRead(hclBufferUsageTracker*, bool*, int);
 
-void hclBufferUsageTracker_getBufferUsageResult(DisplayModeTable* table, int mode, uint8_t* output)
+void hclBufferUsageTracker_getBufferUsageResult(hclBufferUsageTracker* table, int mode, uint8_t* output)
 {
     uint8_t* entry = output;
     bool first;

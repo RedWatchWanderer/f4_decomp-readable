@@ -519,7 +519,9 @@ uint32_t BSTArray_Add_BSGFxShaderFXTarget_HUDFloatingQuestMarkers_QuestMarker(Po
 
 // @f4 0x140a37830  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker {
-struct ArrayEntry;
+struct HUDFloatingQuestMarkers {
+struct QuestMarker;
+};
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
 struct EntryArray;
@@ -534,21 +536,21 @@ uint32_t BSTArrayBase_AddUninitialized(ArrayCount* count, ArrayAllocatorCall* al
 
 struct EntryArray
 {
-    ArrayEntry** entries;
+    HUDFloatingQuestMarkers::QuestMarker** entries;
     uint32_t capacity;
     uint32_t allocatorFlags;
     ArrayCount count;
 
-    uint32_t BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(ArrayEntry* entry);
+    uint32_t BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(HUDFloatingQuestMarkers::QuestMarker* entry);
 };
 
-uint32_t EntryArray::BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(ArrayEntry* aP0)
+uint32_t EntryArray::BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(HUDFloatingQuestMarkers::QuestMarker* aP0)
 {
     ArrayAllocatorCall allocator = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, this };
     uint32_t iindex = BSTArrayBase_AddUninitialized(&count, &allocator, capacity, sizeof(*entries));
     if (iindex != uint32_t(-1))
     {
-        ArrayEntry** slot = entries + iindex;
+        HUDFloatingQuestMarkers::QuestMarker** slot = entries + iindex;
         if (slot)
             *slot = aP0;
     }
@@ -739,7 +741,7 @@ void PartOwnerF8::HUDFloatingQuestMarkers_dtor()
 // @f4 0x140a37e70
 namespace ns_HUDFloatingQuestMarkers_QuestMarker_dtor {
 // HUDFloatingQuestMarkers_QuestMarker_dtor: runs BSFixedStringCS_dtor on its part at +0xE8, then BSGFxShaderFXTarget_dtor on itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSFixedStringCS {
     uint64_t pData;  // 00
 
@@ -791,7 +793,7 @@ void QuestMarker::HUDFloatingQuestMarkers_QuestMarker_dtor()
 
 // @f4 0x140a37f70
 namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDFloatingQuestMarkers {
-// src: reasoned name. An object owned outright and deleted through its virtual destructor.
+// Original: std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker,std::default_delete<HUDFloatingQuestMarkers::QuestMarker> >::sca.... src: reasoned name. An object owned outright and deleted through its virtual destructor.
 class QuestMarker {
 public:
     virtual ~QuestMarker();
@@ -1104,7 +1106,7 @@ void init_bhkConvert_vHk2BSScaleSC_HUDFloatingQuestMarkers()
 // @f4 0x142bc8d10
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

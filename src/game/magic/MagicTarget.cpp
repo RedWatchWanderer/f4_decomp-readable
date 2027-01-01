@@ -69,6 +69,8 @@
 #include "BSTArray.inl"
 #include "BSHandleRefObject.h"
 
+namespace StartSpellHelpers { class SpellEffectGatherFunctor; }
+
 template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x140c6ab60  bsmain/BSQueuedResourceCollection.h:216
@@ -231,20 +233,20 @@ struct ActiveEffect
     volatile long uiRefCount;     // 0x08
 };
 
-struct Src;
+struct BGSLoadFormBuffer;
 
 struct ActiveEffectList
 {
     ActiveEffect** DataA_pBuffer;
-    void Load(Src* src);
+    void Load(BGSLoadFormBuffer* src);
 };
 
 void ActiveEffectList_Revert(ActiveEffectList* self);
-uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(Src* src);
+uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadFormBuffer* src);
 void BSTArray_SetSize_ActiveEffect(ActiveEffectList* self, uint32_t n);
-ActiveEffect* ActiveEffect_LoadActiveEffect(Src* src);
+ActiveEffect* ActiveEffect_LoadActiveEffect(BGSLoadFormBuffer* src);
 
-void ActiveEffectList::Load(Src* apLoadGameBuffer)
+void ActiveEffectList::Load(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ActiveEffectList_Revert(this);
     uint32_t saveGameArrayCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
@@ -1865,7 +1867,7 @@ extern "C" bool EffectItem_IsUsageMonitorEffect(EffectItem* effect);
 extern "C" void BSTArray_ForEach_lambda_fcde67ea(RefObject* hitManager, void** filter);
 
 // Applies the entry's effect through the hit manager unless its settings match.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool MagicTarget::IsLastEffect(void* apSpell, ActiveEffect* apLastEffect)
 {
     bool bislast = false;
@@ -4934,7 +4936,7 @@ struct EffectSetting {
     float data_fTaperDuration;          // 0xc8
 };
 
-// The object that owns the effect state.  src: reasoned name
+// The object that owns the effect state.  src: PDB 1.10.155 (name)
 struct EffectItem {
     uint8_t m_pad00[0x10];      // 0x00
     EffectSetting* pEffectSetting;      // 0x10
@@ -4947,7 +4949,7 @@ extern "C" int32_t EffectItem_GetDuration(void* self);
 extern "C" void MagicFormulas_CalcActiveEffectMagnitude(float first, float second, float third,
                               float fourth, float fifth);
 
-// Re-applies the effect with the state's current parameters.  src: reasoned name
+// Re-applies the effect with the state's current parameters.  src: PDB 1.10.155 (name)
 float CalcEffectiveMagnitude(EffectItem* apEffectItem)
 {
     // Each parameter is read from the state as it is muted, so the muted flag
@@ -9896,27 +9898,27 @@ int BSTArray_ForEach_SpellEffectGatherFunctor(ScanEntryArray* entries, SpellEffe
 namespace ns_ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor {
 class TESObjectREFR;
 
-void BSTArray_ForEach_SpellEffectGatherFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_SpellEffectGatherFunctor(TESObjectREFR* refr, StartSpellHelpers::SpellEffectGatherFunctor&);
 
 class TESObjectREFR {
 public:
-    void ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor();
+    void ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor(StartSpellHelpers::SpellEffectGatherFunctor& arFunctor);
 
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor()
+void TESObjectREFR::ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor(StartSpellHelpers::SpellEffectGatherFunctor& arFunctor)
 {
     unk18++;
-    BSTArray_ForEach_SpellEffectGatherFunctor(this);
+    BSTArray_ForEach_SpellEffectGatherFunctor(this, arFunctor);
     unk18--;
 }
 }   // namespace ns_ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor
 
 // @f4 0x140c71460  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_MagicTarget_DispelFromBoundObject {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -9951,7 +9953,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c714a0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_HasSameUsageEffect {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -9986,7 +9988,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c714e0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_ResetElapsedTimeMatchingEffects {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10021,7 +10023,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c71520  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_0269be6f {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10056,7 +10058,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c71560  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_02bc31ec {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10091,7 +10093,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c715a0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_05ee6a9e {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10126,7 +10128,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c715e0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_1b8a4bc1 {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10161,7 +10163,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c71620  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_31314e80 {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10196,7 +10198,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c71660  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_3cfa351a {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10231,7 +10233,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c716a0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_4204faf8 {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10342,7 +10344,7 @@ void MagicTarget::ForEachActiveEffect(void* arFunc)
 
 // @f4 0x140c71760  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_592734d0 {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10378,7 +10380,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c717a0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_603a3462 {
 // The object a query returns: a byte-nesting counter at +0x18.
-// src: reasoned name (call site; byte at +0x18)
+// src: PDB 1.10.155 (name) (call site; byte at +0x18)
 struct ActiveEffectList {
     uint8_t pad00[0x18];  // 0x00
     uint8_t ucIterating;      // 0x18
@@ -10413,7 +10415,7 @@ void ScriptQuery_Invoke(ScriptQuery* self, void* arFunc)
 
 // @f4 0x140c717e0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_777eb10d {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10514,7 +10516,7 @@ void MagicTarget::ForEachActiveEffect()
 
 // @f4 0x140c71890  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_871b7014 {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10549,7 +10551,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c718d0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_88b924a5 {
-struct ResolvedTarget;
+struct ActiveEffectList;
 
 struct MagicTarget
 {
@@ -10560,16 +10562,16 @@ struct MagicTarget
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ResolvedTarget* GetTarget();
+    virtual ActiveEffectList* GetTarget();
     void ForEachActiveEffect(void* arg);
 };
 
-void ActiveEffectList_ForEach_lambda_88b924a5(ResolvedTarget* target, void* arg);
+void ActiveEffectList_ForEach_lambda_88b924a5(ActiveEffectList* target, void* arg);
 
 // Forwards the argument to the source's target, if it has one.
 void MagicTarget::ForEachActiveEffect(void* arFunc)
 {
-    ResolvedTarget* target = GetTarget();
+    ActiveEffectList* target = GetTarget();
     if (target)
         ActiveEffectList_ForEach_lambda_88b924a5(target, arFunc);
 }
@@ -10577,7 +10579,7 @@ void MagicTarget::ForEachActiveEffect(void* arFunc)
 
 // @f4 0x140c71900  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_aeb720c5 {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10612,7 +10614,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c71940  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_b6c43b3c {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10647,7 +10649,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c71980  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_b810f9f5 {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10682,7 +10684,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c719c0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_cadb6cdd {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10717,7 +10719,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c71a00  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_d76a7a8e {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10752,7 +10754,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c71a40  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_eaaee81e {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10787,7 +10789,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c71a80  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_f184e560 {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10822,7 +10824,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c71ac0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_f674adc1 {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10857,7 +10859,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c71b00  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_fcde67ea {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10892,7 +10894,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c71b40  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_DispelEffectFunctor {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10927,13 +10929,15 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c71b80  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_DoneEffectGatherFunctor {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
 };
 
-struct Arg;
+namespace StartSpellHelpers {
+struct DoneEffectGatherFunctor;
+}
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -10944,13 +10948,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(StartSpellHelpers::DoneEffectGatherFunctor* arg);
 };
 
-void BSTArray_ForEach_DoneEffectGatherFunctor(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_DoneEffectGatherFunctor(ActiveEffectList* node, StartSpellHelpers::DoneEffectGatherFunctor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(StartSpellHelpers::DoneEffectGatherFunctor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;
@@ -10962,13 +10966,13 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c71bc0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_FindActiveEffectByIDFunctor {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
 };
 
-struct Arg;
+struct FindActiveEffectByIDFunctor;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -10979,13 +10983,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(FindActiveEffectByIDFunctor* arg);
 };
 
-void BSTArray_ForEach_FindActiveEffectByIDFunctor(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_FindActiveEffectByIDFunctor(ActiveEffectList* node, FindActiveEffectByIDFunctor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(FindActiveEffectByIDFunctor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;
@@ -10997,13 +11001,13 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c71c00  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_FindEffectKeywordOnTargetFunctor {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
 };
 
-struct Arg;
+struct FindEffectKeywordOnTargetFunctor;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -11014,13 +11018,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(FindEffectKeywordOnTargetFunctor* arg);
 };
 
-void BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(ActiveEffectList* node, FindEffectKeywordOnTargetFunctor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(FindEffectKeywordOnTargetFunctor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;
@@ -11080,13 +11084,13 @@ void MagicTarget::ForEachActiveEffect(IsSpellTargetFunctor& arFunc)
 
 // @f4 0x140c71c80  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_IsSpellTypeTargetFunctor {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
 };
 
-struct Arg;
+struct IsSpellTypeTargetFunctor;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -11097,13 +11101,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(IsSpellTypeTargetFunctor* arg);
 };
 
-void BSTArray_ForEach_IsSpellTypeTargetFunctor(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_IsSpellTypeTargetFunctor(ActiveEffectList* node, IsSpellTypeTargetFunctor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(IsSpellTypeTargetFunctor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;
@@ -11115,13 +11119,13 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c71cc0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_KeywordDispelFunctor {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
 };
 
-struct Arg;
+struct KeywordDispelFunctor;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -11132,13 +11136,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(KeywordDispelFunctor* arg);
 };
 
-void BSTArray_ForEach_KeywordDispelFunctor(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_KeywordDispelFunctor(ActiveEffectList* node, KeywordDispelFunctor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(KeywordDispelFunctor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;
@@ -11150,13 +11154,15 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c71d00  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_SpellEffectGatherFunctor {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
 };
 
-struct Arg;
+namespace StartSpellHelpers {
+struct SpellEffectGatherFunctor;
+}
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -11167,13 +11173,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(StartSpellHelpers::SpellEffectGatherFunctor* arg);
 };
 
-void BSTArray_ForEach_SpellEffectGatherFunctor(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_SpellEffectGatherFunctor(ActiveEffectList* node, StartSpellHelpers::SpellEffectGatherFunctor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(StartSpellHelpers::SpellEffectGatherFunctor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;
@@ -12955,7 +12961,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 // @f4 0x142a96da0  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -13130,7 +13136,7 @@ void init_bhkConvert_vHk2BSScaleSC_MagicTarget()
 // @f4 0x142bd5680
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -13145,7 +13151,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd56e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicTarget {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicTarget()
 {
@@ -13154,7 +13160,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicTarget
 
 // @f4 0x142bd56f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MagicTarget {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MagicTarget()
 {
@@ -13162,7 +13168,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Magic
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MagicTarget
 
 // @f4 0x142bd5700
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicTarget()
 {
@@ -13170,7 +13176,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicTarget(
 
 // @f4 0x142bd5710
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MagicTarget {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MagicTarget()
 {
@@ -13179,7 +13185,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MagicTarget()
 
 // @f4 0x142bd5720
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicTarget {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicTarget()
 {

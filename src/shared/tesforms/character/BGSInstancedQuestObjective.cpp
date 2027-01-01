@@ -205,7 +205,7 @@ uint64_t TESQuest_GetObjective(uint64_t, uint32_t);
 extern unsigned char TESQuest_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t BGSInstancedQuestObjective_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void BGSInstancedQuestObjective_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     uint32_t iindex = 0;
     uint32_t outputValue1 = 0;
@@ -220,8 +220,7 @@ uint64_t BGSInstancedQuestObjective_LoadGame(uint64_t self, uint64_t apLoadGameB
         *reinterpret_cast<uint64_t*>(self) = callResult1181;
     }
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x8, 4, 4);
-    const uint64_t callResult1631 = BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xc, 4, 4);
-    return callResult1631;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xc, 4, 4);
 }
 
 // @f4 0x1405686b0  shared/tesforms/character/BGSInstancedQuestObjective.cpp:96

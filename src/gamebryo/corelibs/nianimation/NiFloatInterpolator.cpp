@@ -641,7 +641,7 @@ NiInterpolator* NiFloatInterpolator::GetSequenceInterpolator(float aStartTime, f
 }   // namespace ns_NiFloatInterpolator_GetSequenceInterpolator
 
 // @f4 0x141c1e320  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:242
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiFloatInterpolator::Create
 void NiFloatInterpolator_CreateObject();
 
 void CreateNS_NiFloatInterpolator_Create(void)

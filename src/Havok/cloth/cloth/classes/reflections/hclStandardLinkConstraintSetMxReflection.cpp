@@ -17,7 +17,7 @@ void cleanupLoadedObjecthclStandardLinkConstraintSetMxSingle()
 
 // @f4 0x141e025c0  Havok/cloth/cloth/classes/reflections/hclStandardLinkConstraintSetMxReflection.cpp:176
 namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSetMx {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclStandardLinkConstraintSetMx;
 

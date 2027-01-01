@@ -1240,7 +1240,7 @@ bool Scaleform_Render_Scale9GridTess_cmpCodes(const unsigned* left, const unsign
 
 // @f4 0x14236d0b0  Scaleform/render/Render_Scale9Grid.h:140
 namespace ns_Scaleform_Render_Scale9GridTess_cmpSlopes {
-// Same code as 0x142377440 (matched). Original name unknown.
+// Same code as 0x142377440 (matched). Original: Scaleform::Render::Scale9GridTess::cmpSlopes
 
 struct TmpVertexType
 {
@@ -1448,7 +1448,7 @@ void init_Scaleform_Render_Image9GridVertex_Format()
 // @f4 0x142b31810  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));
@@ -1458,7 +1458,7 @@ void InitIdentityMatrix()
 }
 
 // @f4 0x142c01a30
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::Image9GridVertex::Format'
 
 extern void* Scaleform_Render_Image9GridVertex_Format_pSysFormat_pObject;
 

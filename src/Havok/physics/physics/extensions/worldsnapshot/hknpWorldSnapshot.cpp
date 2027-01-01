@@ -592,7 +592,7 @@ void ObjectConverter_dtor(ObjectConverter* apArg1)
 
 // @f4 0x141dd8be0  Havok/physics/physics/collide/shape/composite/mesh/extern/hknpDefaultExternMeshShapeGeometry.h:23
 namespace ns_hknpDefaultExternMeshShapeGeometry_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -622,7 +622,7 @@ void hknpDefaultExternMeshShapeGeometry_operator_new(unsigned long long nbytes)
 
 // @f4 0x141dd8c10  Havok/physics/physics/collide/shape/composite/mesh/extern/hknpExternMeshShape.h:85
 namespace ns_hknpExternMeshShape_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

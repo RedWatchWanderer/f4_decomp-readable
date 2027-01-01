@@ -337,7 +337,9 @@ struct Source
     uint64_t Granularity;
 };
 
-struct Dest
+namespace Scaleform {
+struct SysAllocPaged {
+struct Info
 {
     uint64_t MinAlign;
     uint64_t MaxAlign;
@@ -346,8 +348,10 @@ struct Dest
     uint64_t MaxHeapGranularity;
     uint8_t HasRealloc;
 };
+};
+}
 
-void Scaleform_SysAllocMapper_GetInfo(Source* source, Dest* dest)
+void Scaleform_SysAllocMapper_GetInfo(Source* source, Scaleform::SysAllocPaged::Info* dest)
 {
     dest->MinAlign = source->PageSize;
     dest->MaxAlign = 0;

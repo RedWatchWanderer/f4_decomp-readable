@@ -396,7 +396,7 @@ void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiB
 }   // namespace ns_NiBoolData_GetSequenceData
 
 // @f4 0x141c33ae0  gamebryo/corelibs/nianimation/NiBoolData.cpp:99
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBoolData::Create
 void NiBoolData_CreateObject();
 
 void CreateNS_NiBoolData_Create(void)

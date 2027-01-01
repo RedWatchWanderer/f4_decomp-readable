@@ -14,6 +14,10 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+class Actor;
+class MagicItem;
+class EffectItem;
+
 // @f4 0x140c59fc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DarknessEffect_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -64,15 +68,15 @@ extern const void* const DarknessEffect_vftable[];
 struct DarknessEffect {
     const void* const* vftable;
 
-    DarknessEffect* DarknessEffect_ctor();
+    DarknessEffect* DarknessEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 // Base class constructor.
-void ValueModifierEffect_ctor(DarknessEffect* effect);
+void ValueModifierEffect_ctor(DarknessEffect* effect, Actor*, MagicItem*, EffectItem*);
 
 // src: RTTI - DarknessEffect constructor.
-DarknessEffect* DarknessEffect::DarknessEffect_ctor()
+DarknessEffect* DarknessEffect::DarknessEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(this);
+    ValueModifierEffect_ctor(this, apCaster, apSpell, apEffect);
     vftable = DarknessEffect_vftable;
     return this;
 }
@@ -469,7 +473,7 @@ void init_bhkConvert_vHk2BSScaleSC_DarknessEffect()
 // @f4 0x142bd4d20
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -484,7 +488,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd4d80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DarknessEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DarknessEffect()
 {
@@ -492,7 +496,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DarknessEff
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DarknessEffect
 
 // @f4 0x142bd4d90
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DarknessEffect()
 {
@@ -500,7 +504,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DarknessEffe
 
 // @f4 0x142bd4da0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DarknessEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DarknessEffect()
 {

@@ -1572,7 +1572,7 @@ void ActiveEffectList::ActiveEffectList_ForEach_CountActorValueEffects(CountActo
 
 // @f4 0x140c744a0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_CountActorValueEffects {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -1845,7 +1845,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 extern "C" void atexit_atonexit(void *callback);
 extern "C" char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicUtilities;
 
-// src: reasoned name - registers the static callback with the global registrar.
+// Original: dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'. src: reasoned name - registers the static callback with the global registrar.
 void RegisterStaticCallback()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicUtilities);
@@ -1981,7 +1981,7 @@ void init_bhkConvert_vHk2BSScaleSC_MagicUtilities()
 // @f4 0x142bd5730
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1996,7 +1996,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd5790
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicUtilities()
 {
@@ -2005,7 +2005,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicUtilit
 
 // @f4 0x142bd57a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicUtilities()
 {
@@ -2014,7 +2014,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicUtiliti
 
 // @f4 0x142bd57b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicUtilities()
 {

@@ -14,7 +14,7 @@
 
 // @f4 0x141deeac0  Havok/behavior/utilities/classes/reflections/hkbPoseStoringGeneratorOutputListenerReflection.cpp:73
 namespace ns_finishLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbPoseStoringGeneratorOutputListener_StoredPose_vftable;
 
@@ -29,7 +29,7 @@ void finishLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose(void* p)
 
 // @f4 0x141deeae0  Havok/behavior/utilities/classes/reflections/hkbPoseStoringGeneratorOutputListenerReflection.cpp:79
 namespace ns_cleanupLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct StoredPose;
 

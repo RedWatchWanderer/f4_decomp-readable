@@ -396,7 +396,7 @@ void BSPSysInheritVelocityModifier::ProcessClone(NiCloningProcess& arCloning)
 }   // namespace ns_BSPSysInheritVelocityModifier_ProcessClone
 
 // @f4 0x141c5ce80  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:128
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPSysInheritVelocityModifier::Create
 void BSPSysInheritVelocityModifier_CreateObject();
 
 void CreateNS_BSPSysInheritVelocityModifier_Create(void)

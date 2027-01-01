@@ -38,12 +38,12 @@ extern "C" void NiBSplineCompTransformInterpolator_CopyMembers(NiBSplineCompTran
 // @f4 0x141c37e20  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.cpp:207
 struct SplineInterp;
 
-struct TransformInterpArg {
+struct NiStream {
     char pad00[0x398];
     SplineInterp* m_pkIstr;
 };
 
-struct TransformInterp {
+struct NiBSplineCompTransformInterpolator {
     char pad00[0x60];
     char m_afCompScalars[0x18];
 };
@@ -55,9 +55,9 @@ struct SplineInterp {
 
 typedef int64_t (*SplineFn)(SplineInterp*, void*, unsigned int);
 
-void NiBSplineTransformInterpolator_LoadBinary(TransformInterp*, TransformInterpArg*);
+void NiBSplineTransformInterpolator_LoadBinary(NiBSplineCompTransformInterpolator*, NiStream*);
 
-void NiBSplineCompTransformInterpolator_LoadBinary(TransformInterp* self, TransformInterpArg* kStream)
+void NiBSplineCompTransformInterpolator_LoadBinary(NiBSplineCompTransformInterpolator* self, NiStream* kStream)
 {
     NiBSplineTransformInterpolator_LoadBinary(self, kStream);
     SplineInterp* spline = kStream->m_pkIstr;

@@ -5975,7 +5975,7 @@ private:
 
 }
 
-// src: reasoned name (Umbra::RuntimeTomeGenerator split-plane selection on an axis, ordered between resize and store)
+// src: PDB 1.10.155 (name) (Umbra::RuntimeTomeGenerator split-plane selection on an axis, ordered between resize and store)
 bool Umbra::RuntimeTomeGenerator::selectSplit(const int* indices, int count, const AABB& bounds, int axis, float& bestSplit, bool& separated)
 {
     separated = true;

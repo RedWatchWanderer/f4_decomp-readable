@@ -69,6 +69,9 @@
 #include "layout/NiPointer_Actor.h"
 #include "BSTArray.inl"
 
+template <class T> struct IBSTCreator;
+class BSPathingRequest;
+
 // @f4 0x140dde260  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4f954974 {
 struct Node;
@@ -2158,11 +2161,11 @@ ActorPtrScrapArray* ActorPtrScrapArray::BSScrapArray(uint32_t auiReserveSize)
 
 // @f4 0x140ddfe20  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_TESBoundObject_ctor_Actor {
-void BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_uint(void* apThis);
+void BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_uint(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_TESBoundObject_ctor_uint(void* apThis)
+void* BSScrapArray_TESBoundObject_ctor_uint(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_uint(apThis);
+	BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_uint(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_TESBoundObject_ctor_Actor
@@ -4882,14 +4885,14 @@ char* FindActorsToRespondToCrimeinHighListVisitor_ctor(char* self, char* arOutAc
 }   // namespace ns_FindActorsToRespondToCrimeinHighListVisitor_ctor
 
 // @f4 0x140de24b0  shared/misc/BGSInventoryInterface.h:48
-void InventoryInterface_Handle_ConstructHandle(char*, uint32_t*);
+void InventoryInterface_Handle_ConstructHandle(char*, uint32_t*, unsigned int);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR(char* self, char* ahItemOwner)
+char* InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR(char* self, char* ahItemOwner, unsigned int auiInventoryIndex)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
-    uint32_t out1 = value1;
-    InventoryInterface_Handle_ConstructHandle(self, &out1);
+    uint32_t    out1 = value1;
+    InventoryInterface_Handle_ConstructHandle(self, &out1, auiInventoryIndex);
     return self;
 }
 
@@ -6588,7 +6591,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -6744,7 +6747,7 @@ struct BSTObjectArena {
 };
 
 // Drains remaining uint32 items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         Page* cur = pHead;
@@ -7402,21 +7405,21 @@ BSTSmartPointer_bhkRagdollPenetrationUtil* BSTSmartPointer_bhkRagdollPenetration
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct BSShaderTextureSet {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSShaderTextureSet* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSShaderTextureSet_operator_assign_Actor(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSShaderTextureSet_operator_assign_Actor(RefCell42a* self, BSShaderTextureSet* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSShaderTextureSet* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -12228,7 +12231,7 @@ template void BSTArray<TESPackage*, BSScrapArrayAllocator>::Clear(bool);
 // @f4 0x140de9550  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSPathingRequest {
 // A reference-counted object: vtable at +0x00, count at +0x08.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSPathingRequest {
     virtual void Delete(int freeMemory);
     long uiRefCount;   // +0x08
@@ -12360,7 +12363,7 @@ typedef void (*DeleteObjectFn)(void* object, int flags);
 extern "C" void BSScrapArrayAllocator_Deallocate(void* list);
 
 // Deletes every object the list still holds, then optionally releases the
-// storage and resets the count.  src: reasoned name
+// storage and resets the count.  src: PDB 1.10.155 (name)
 void BSTArray::Clear(bool abFreeMemory)
 {
     BSTTuple* entries = pBuffer;
@@ -12479,7 +12482,7 @@ void BSTArray_BGSObjectInstance_BSScrapArrayAllocator::BSTArray_BGSObjectInstanc
 
 // @f4 0x140de9820  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_Clear {
-// The reference type released through vtable slot 1.  src: reasoned name
+// The reference type released through vtable slot 1.  src: PDB 1.10.155 (name)
 class NiRefObject {
 public:
     virtual void Slot0();
@@ -12488,7 +12491,7 @@ public:
     long m_uiRefCount;  // +0x08
 };
 
-// The reference type deleted through vtable slot 0 with a flag.  src: reasoned name
+// The reference type deleted through vtable slot 0 with a flag.  src: PDB 1.10.155 (name)
 class TBO_InstanceData {
 public:
     virtual void DeleteThis(int32_t flags);  // vtable slot 0
@@ -12683,7 +12686,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining 16-byte items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -12849,7 +12852,7 @@ struct BSTObjectArena {
 };
 
 // Clears queued uint32 entries and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         Page* cur = pHead;
@@ -13816,11 +13819,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BSPathingRequest_64(void*);
+void BSTScatterTableBase_GetAtImpl_BSPathingRequest_64(void*, const unsigned int&, const IBSTCreator<BSPathingRequest>*&);
 
-void BSTHashMapBase_GetAt_BSPathingRequest(Object* apArg1)
+void BSTHashMapBase_GetAt_BSPathingRequest(Object* apArg1, const unsigned int& aKey, const IBSTCreator<BSPathingRequest>*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_BSPathingRequest_64(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BSPathingRequest_64(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSPathingRequest
 

@@ -8,7 +8,7 @@
 
 // @f4 0x141de9950  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPrimitivesCollectionReflection.cpp:71
 namespace ns_finishLoadedObjecthkcdPlanarGeometryPrimitivesCollection28 {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkcdPlanarGeometryPrimitives_Collection_28_vftable;
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkcdPlanarGeometryPrimitivesCollection28(void* p)
 
 // @f4 0x141de9970  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPrimitivesCollectionReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPrimitivesCollection28 {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct Object;
 

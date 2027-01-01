@@ -10,7 +10,7 @@
 
 // @f4 0x141de55a0  Havok/behavior/behavior/classes/reflections/hkbManualSelectorTransitionEffectInternalStateReflection.cpp:66
 namespace ns_finishLoadedObjecthkbManualSelectorTransitionEffectInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbManualSelectorTransitionEffectInternalState_vftable;
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkbManualSelectorTransitionEffectInternalState(void* p)
 
 // @f4 0x141de55c0  Havok/behavior/behavior/classes/reflections/hkbManualSelectorTransitionEffectInternalStateReflection.cpp:72
 namespace ns_cleanupLoadedObjecthkbManualSelectorTransitionEffectInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbManualSelectorTransitionEffectInternalState;
 

@@ -133,7 +133,6 @@ uint64_t * hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_bool(uint64_t *s
 // @f4 0x141fd5750  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.cpp:67
 namespace ns_hkcdConvexCellsTree3D_ctor {
 struct hkcdConvexCellsTree3D;
-struct Object2;
 
 struct hkcdConvexCellsTree3D
 {
@@ -148,22 +147,11 @@ struct hkcdConvexCellsTree3D
     unsigned char m_buildCellConnectivity; // +0x40
 };
 
-struct Object2
-{
-    uint8_t pad0[0x28];
-    int m28; // +0x28
-    int m2c; // +0x2c
-    int m30; // +0x30
-    int m34; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
-    unsigned char m_buildCellConnectivity; // +0x40
-};
 
 extern unsigned char hkcdConvexCellsTree3D_vftable[];
 void hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D(void*, void*);
 
-void* hkcdConvexCellsTree3D_ctor(hkcdConvexCellsTree3D* apArg1, Object2* other)
+void* hkcdConvexCellsTree3D_ctor(hkcdConvexCellsTree3D* apArg1, hkcdConvexCellsTree3D* other)
 {
     hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D(apArg1, other);
     apArg1->m0 = hkcdConvexCellsTree3D_vftable;
@@ -376,8 +364,8 @@ public:
         uint32_t isLeaf() const { return m_flags & LEAF_FLAG; }  // src: reasoned name
         uint8_t getLabel() const { return uint8_t(m_flags >> SOLID_BIT); }  // src: reasoned name
 
-        uint32_t m_userData;  // src: reasoned name
-        uint32_t m_flags;   // src: reasoned name
+        uint32_t m_userData;  // src: PDB 1.10.155 (name)
+        uint32_t m_flags;   // src: PDB 1.10.155 (name)
     };
 
     // src: reasoned name

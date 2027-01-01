@@ -30,6 +30,10 @@
 #include "layout/Text_TextFilter.h"
 #include "layout/WStringBuffer.h"
 
+namespace Scaleform { namespace Render { namespace Text { class ParagraphFormat; } } }
+namespace Scaleform { namespace Render { namespace Text { class TextFormat; } } }
+namespace Scaleform { namespace Render { namespace Text { struct TextFilter; } } }
+
 // @f4 0x14228e6b0  Scaleform/kernel/SF_RefCount.h:409
 void Scaleform_RefCountImpl_AddRef(void* object);
 
@@ -2245,18 +2249,24 @@ namespace Scaleform
 
 // @f4 0x142290660  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_TextField {
-class ScaleformEditorKit;
+namespace Scaleform {
+namespace GFx {
+namespace Text {
+class EditorKit;
+}
+}
+}
 
 class Scaleform_Ptr_Scaleform_GFx_Text_EditorKit
 {
 public:
-    ScaleformEditorKit* pObject; // 0x00
+    Scaleform::GFx::Text::EditorKit* pObject; // 0x00
 };
 
 void Scaleform_RefCountImpl_Release(void* apObject);
 
 // src: PC_PDB_2019 0x142290660
-Scaleform_Ptr_Scaleform_GFx_Text_EditorKit* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_TextField(Scaleform_Ptr_Scaleform_GFx_Text_EditorKit* apThis, ScaleformEditorKit& src)
+Scaleform_Ptr_Scaleform_GFx_Text_EditorKit* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_TextField(Scaleform_Ptr_Scaleform_GFx_Text_EditorKit* apThis, Scaleform::GFx::Text::EditorKit& src)
 {
     if (apThis->pObject != 0)
         Scaleform_RefCountImpl_Release(apThis->pObject);
@@ -8882,12 +8892,12 @@ struct TextField
     uint32_t slots[0x1b];
     uint8_t BlendMode;
     uint8_t AvmObjOffset;
-    void* NotifyChanged();
+    void NotifyChanged();
 };
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(Outer*);
 extern void* Scaleform_Render_TreeText_NotifyLayoutChanged(void* value);
 
-void* TextField::NotifyChanged()
+void TextField::NotifyChanged()
 {
     uint8_t selector = this->AvmObjOffset;
     if (selector != 0)
@@ -8896,7 +8906,7 @@ void* TextField::NotifyChanged()
         AvmTextFieldBase* result = child->ToAvmTextFieldBase();
         result->NotifyChanged();
     }
-    return Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode((Outer*)this));
+    Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode((Outer*)this));
 }
 }   // namespace ns_Scaleform_GFx_TextField_NotifyChanged
 
@@ -11421,20 +11431,20 @@ void TextField::SetCursorInCompositionString(void* pos)
 }   // namespace ns_Scaleform_GFx_TextField_SetCursorInCompositionString
 
 // @f4 0x142298240  Scaleform/gfx/GFx_TextField.h:559
-extern void Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(uint64_t);
+extern void Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(uint64_t, const Scaleform::Render::Text::ParagraphFormat&);
 
-void Scaleform_GFx_TextField_SetDefaultParagraphFormat(int64_t self)
+void Scaleform_GFx_TextField_SetDefaultParagraphFormat(int64_t self, const Scaleform::Render::Text::ParagraphFormat& defaultParagraphFmt)
 {
-  Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(*(uint64_t *)(*(int64_t *)(self + 0xe0) + 0x10));
+  Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat((uint64_t)(*(uint64_t *)(*(int64_t *)(self + 0xe0) + 0x10)), defaultParagraphFmt);
   *(uint32_t *)(self + 0xfc) |= 0x10000;
 }
 
 // @f4 0x142298280  Scaleform/gfx/GFx_TextField.h:564
-extern void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(uint64_t);
+extern void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(uint64_t, const Scaleform::Render::Text::TextFormat&);
 
-void Scaleform_GFx_TextField_SetDefaultTextFormat(int64_t self)
+void Scaleform_GFx_TextField_SetDefaultTextFormat(int64_t self, const Scaleform::Render::Text::TextFormat& defaultTextFmt)
 {
-  Scaleform_Render_Text_StyledText_SetDefaultTextFormat(*(uint64_t *)(*(int64_t *)(self + 0xe0) + 0x10));
+  Scaleform_Render_Text_StyledText_SetDefaultTextFormat((uint64_t)(*(uint64_t *)(*(int64_t *)(self + 0xe0) + 0x10)), defaultTextFmt);
   *(uint32_t *)(self + 0xfc) |= 0x10000;
 }
 
@@ -11963,17 +11973,17 @@ struct TextField
     uint64_t unkD0;
     uint64_t unkD8;
     void* unkE0;
-    void SetTextFilters();
+    void SetTextFilters(const Scaleform::Render::Text::TextFilter& f);
 };
 
-bool Scaleform_Render_Text_DocView_SetFilters(void* arg);
+bool Scaleform_Render_Text_DocView_SetFilters(void* arg, const Scaleform::Render::Text::TextFilter&);
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(Outer*);
 void* Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 
-void TextField::SetTextFilters()
+void TextField::SetTextFilters(const Scaleform::Render::Text::TextFilter& f)
 {
     void* child = unkE0;
-    if (child != 0 && Scaleform_Render_Text_DocView_SetFilters(child))
+    if (child != 0 && Scaleform_Render_Text_DocView_SetFilters(child, f))
         Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode((Outer*)this));
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetTextFilters

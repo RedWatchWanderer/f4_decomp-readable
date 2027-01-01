@@ -52,14 +52,14 @@ struct BSBlendTreadTransfInterpolator
 {
     uint8_t unknown000[0x48];
     uint32_t fCurrLerp;
-    void CopyMembers(BSBlendTreadTransfInterpolator* source);
+    void CopyMembers(BSBlendTreadTransfInterpolator* source, NiCloningProcess& kCloning);
 };
 
-void NiBlendInterpolator_CopyMembers(BSBlendTreadTransfInterpolator* object, BSBlendTreadTransfInterpolator* source);
+void NiBlendInterpolator_CopyMembers(BSBlendTreadTransfInterpolator* object, BSBlendTreadTransfInterpolator* source, NiCloningProcess&);
 
-void BSBlendTreadTransfInterpolator::CopyMembers(BSBlendTreadTransfInterpolator* pkDest)
+void BSBlendTreadTransfInterpolator::CopyMembers(BSBlendTreadTransfInterpolator* pkDest, NiCloningProcess& kCloning)
 {
-    NiBlendInterpolator_CopyMembers(this, pkDest);
+    NiBlendInterpolator_CopyMembers(this, pkDest, kCloning);
     pkDest->fCurrLerp = fCurrLerp;
 }
 }   // namespace ns_BSBlendTreadTransfInterpolator_CopyMembers
@@ -151,17 +151,17 @@ namespace ns_BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType {
 struct BSBlendTreadTransfInterpolator {
     uint64_t unk00;  // 00
 
-    void BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
+    bool BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
+bool BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    pkInterpolator->IsTransformValueSupported();
+    return pkInterpolator->IsTransformValueSupported();
 }
 }   // namespace ns_BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType
 
 // @f4 0x141c2bbe0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:40
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSBlendTreadTransfInterpolator::Create
 void BSBlendTreadTransfInterpolator_CreateObject();
 
 void CreateNS_BSBlendTreadTransfInterpolator_Create(void)
@@ -219,13 +219,13 @@ const NiRTTI* BSBlendTreadTransfInterpolator::GetRTTI() const
 }   // namespace ns_BSBlendTreadTransfInterpolator_GetRTTI
 
 // @f4 0x141c2bc60  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.h:74
-struct Self {
+struct BSTreadTransfInterpolator {
     void* f000; void* f008; void* f010; void* Links; void* f020;
     float fDiffLerp;
 };
 
 // src: reasoned - float accessor at offset 0x28
-float BSTreadTransfInterpolator_QDiffLerp(Self* self)
+float BSTreadTransfInterpolator_QDiffLerp(BSTreadTransfInterpolator* self)
 {
     return self->fDiffLerp;
 }

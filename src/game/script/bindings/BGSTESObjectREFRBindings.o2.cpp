@@ -11234,7 +11234,7 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
 extern "C" void MemoryManager_Deallocate(void* manager, void* object, bool unk);
 
-// One std::function implementation object.  src: reasoned name
+// One std::function implementation object.  Original: std::_Func_impl<std::_Callable_obj<<lambda>,0>,BSTThreadScrapSTLAllocator<void>,void,ExtraDataList &,std::_Nil,std::_.... src: reasoned name
 struct FuncImpl
 {
     void* m_pVtable;       // 0x00
@@ -12295,7 +12295,7 @@ struct MoveToBaseFunctor
     void BaseDataLoaded(uint32_t type, uint16_t flags);
 };
 
-// src: reasoned name — assigns the shared reference and clears the dirty byte.
+// src: PDB 1.10.155 (name) — assigns the shared reference and clears the dirty byte.
 void MoveToBaseFunctor::BaseDataLoaded(uint32_t aRefOrContainer, uint16_t aUniqueID)
 {
     RefOrContainer = aRefOrContainer;
@@ -12474,7 +12474,7 @@ namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BSFixed
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
 class Item;
-class ItemSource;
+class BSScript_Variable;
 
 class TypeInfo
 {
@@ -12536,9 +12536,9 @@ static inline const Variable& EmptyVariable()
 
 typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, void* extra, void* secondExtra);
 
-Item* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(ItemSource* source, void* context);
+Item* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Variable* source, void* context);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BSFixedString(ItemSource* arSelf, ItemCallback apStub, void* p1, void* p2, void* apVM, uint32_t auiStackID,
+bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BSFixedString(BSScript_Variable* arSelf, ItemCallback apStub, void* p1, void* p2, void* apVM, uint32_t auiStackID,
                    Variable* arRetValue)
 {
     bool found = true;

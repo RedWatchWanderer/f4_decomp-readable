@@ -141,7 +141,7 @@ void finishLoadedObjecthkSimpleLocalFrame(Object* p)
 
 // @f4 0x1419bed70  Havok/common/base/classes/reflections/hkLocalFrameReflection.cpp:174
 namespace ns_cleanupLoadedObjecthkSimpleLocalFrame {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkSimpleLocalFrame;
 

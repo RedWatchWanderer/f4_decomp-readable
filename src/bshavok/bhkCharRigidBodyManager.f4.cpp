@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include <new>
+#include "BSTScatterTable.h"
 
 // @f4 0x141dd40c0  bshavok/bhkCharRigidBodyManager.cpp:83
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -126,66 +127,5 @@ bhkCharRigidBodyManager::~bhkCharRigidBodyManager()
 }
 
 // @f4 0x141dd4ce0  bscore/BSTScatterTable.h:527
-struct ScatterEntry {
-    uint64_t Key;
-    uint32_t Value;
-    ScatterEntry* pNext;
-    ScatterEntry(const uint64_t& newKey, const uint32_t& newValue, ScatterEntry* nextEntry)
-        : Key(newKey), Value(newValue), pNext(nextEntry) {}
-};
-
-struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_bhkCharRigidBodyController(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
-    int SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const uint32_t* value);
-};
-
-// src: PC_PDB_2019 0x141dd4ce0
-int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue) {
-    int result = 0;
-    if (entries) {
-        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            new (phead) ScatterEntry(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = 1;
-        } else {
-            ScatterEntry* cur = phead;
-            do {
-                if (cur->Key == *aKey) {
-                    result = -1;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur != sentinel);
-            if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bhkCharRigidBodyController(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, phead->pNext);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
-                        pcoll->pNext = freeEntry;
-                        new (phead) ScatterEntry(*aKey, *aValue, sentinel);
-                    }
-                    result = 1;
-                }
-            }
-        }
-    }
-    return result;
-}
+class bhkCharRigidBodyController;
+template int BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableKernel::SetAtIfNotPresent(BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableEntry*, unsigned int, bhkCharRigidBodyController* const&, const unsigned int&, BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);

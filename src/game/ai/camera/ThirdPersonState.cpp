@@ -2135,7 +2135,7 @@ void init_bhkConvert_vHk2BSScaleSC_ThirdPersonState()
 // @f4 0x142bef810
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2149,7 +2149,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bef870
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ThirdPersonState()
 {
@@ -2157,7 +2157,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ThirdPerson
 
 // @f4 0x142bef880
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ThirdPersonState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ThirdPersonState()
 {
@@ -2166,7 +2166,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Third
 
 // @f4 0x142bef890
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ThirdPersonState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ThirdPersonState()
 {
@@ -2175,7 +2175,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ThirdPersonS
 
 // @f4 0x142bef8a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ThirdPersonState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ThirdPersonState()
 {
@@ -2184,7 +2184,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ThirdPersonState(
 
 // @f4 0x142bef8b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ThirdPersonState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ThirdPersonState()
 {
@@ -2193,7 +2193,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ThirdPersonSta
 
 // @f4 0x142bef8c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ThirdPersonState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ThirdPersonState()
 {
@@ -2201,7 +2201,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ThirdPersonState()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ThirdPersonState
 
 // @f4 0x142bef950
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ThirdPersonState::Update::camTarget'
 
 extern char camTarget_ThirdPersonState;
 void BSFixedString_dtor(void *object);

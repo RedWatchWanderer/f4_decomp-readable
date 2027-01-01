@@ -268,7 +268,7 @@ void hknpDummyShape_castRayImpl() {
 
 // @f4 0x141e25370  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.h:51
 // An object whose word at 0x50 is handed out by address.
-struct Word50Holder
+struct hknpDummyShape
 {
     uint64_t unk00; // 000
     uint64_t unk08; // 008
@@ -283,7 +283,7 @@ struct Word50Holder
     uint64_t unk50; // 050
 };
 
-uint64_t* hknpDummyShape_getMutationSignals(Word50Holder* object)
+uint64_t* hknpDummyShape_getMutationSignals(hknpDummyShape* object)
 {
     return &object->unk50;
 }

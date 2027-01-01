@@ -34,7 +34,7 @@ void finishLoadedObjecthkbBindable(void* p, int finishing)
 }
 
 // @f4 0x141a789b0  Havok/behavior/behavior/classes/reflections/hkbBindableReflection.cpp:78
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct Object;
 

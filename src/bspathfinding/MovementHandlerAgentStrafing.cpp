@@ -451,7 +451,7 @@ void BSTDerivedCreator_MovementHandlerAgentStrafing_MovementAgent_Destroy(void*,
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142c03a40
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentStrafing'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentStrafing;
@@ -463,7 +463,7 @@ void atexit_autoRegisterMovementHandlerAgentStrafing()
 
 // @f4 0x142c03a50
 namespace ns_atexit_MovementHandlerAgentStrafing_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentStrafing::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentStrafing;
 void BSFixedString_dtor(void *object);

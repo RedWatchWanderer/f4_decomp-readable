@@ -62,10 +62,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderHUDGlassCopy;
 
 // Describes the "COPY" entry.  src: STRING "COPY"
-Descriptor* BSImagespaceShaderHUDGlassCopy_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderHUDGlassCopy_GetImagespaceFXMacros(BSImagespaceShaderHUDGlassCopy* describer, Descriptor* apMacros)
 {
     apMacros->name = "COPY";
     apMacros->table = &str_empty;
@@ -88,10 +88,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderHUDGlassDropShadow;
 
 // Describes the "DROPSHADOW" entry.  src: STRING "DROPSHADOW"
-Descriptor* BSImagespaceShaderHUDGlassDropShadow_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderHUDGlassDropShadow_GetImagespaceFXMacros(BSImagespaceShaderHUDGlassDropShadow* describer, Descriptor* apMacros)
 {
     apMacros->name = "DROPSHADOW";
     apMacros->table = &str_empty;
@@ -114,10 +114,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderHUDGlassMarkers;
 
 // Describes the "MARKERS" entry.  src: STRING "MARKERS"
-Descriptor* BSImagespaceShaderHUDGlassMarkers_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderHUDGlassMarkers_GetImagespaceFXMacros(BSImagespaceShaderHUDGlassMarkers* describer, Descriptor* apMacros)
 {
     apMacros->name = "MARKERS";
     apMacros->table = &str_empty;
@@ -143,10 +143,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderLocalMapCompanion;
 
 // Describes the "SINGLE_CHANNEL" entry.  src: STRING "SINGLE_CHANNEL"
-Descriptor* BSImagespaceShaderLocalMapCompanion_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderLocalMapCompanion_GetImagespaceFXMacros(BSImagespaceShaderLocalMapCompanion* describer, Descriptor* apMacros)
 {
     apMacros->name = "SINGLE_CHANNEL";
     apMacros->table = &str_empty;
@@ -181,10 +181,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderNoiseNormalmap;
 
 // Describes the "NORMALMAP" entry.  src: STRING "NORMALMAP"
-Descriptor* BSImagespaceShaderNoiseNormalmap_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderNoiseNormalmap_GetImagespaceFXMacros(BSImagespaceShaderNoiseNormalmap* describer, Descriptor* apMacros)
 {
     apMacros->name = "NORMALMAP";
     apMacros->table = &str_empty;
@@ -207,10 +207,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderNoiseScrollAndBlend;
 
 // Describes the "SCROLL_AND_BLEND" entry.  src: STRING "SCROLL_AND_BLEND"
-Descriptor* BSImagespaceShaderNoiseScrollAndBlend_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderNoiseScrollAndBlend_GetImagespaceFXMacros(BSImagespaceShaderNoiseScrollAndBlend* describer, Descriptor* apMacros)
 {
     apMacros->name = "SCROLL_AND_BLEND";
     apMacros->table = &str_empty;
@@ -233,10 +233,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderNonHDRBlur11;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderNonHDRBlur11_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderNonHDRBlur11_GetImagespaceFXMacros(BSImagespaceShaderNonHDRBlur11* describer, Descriptor* apMacros)
 {
     apMacros->name = "TEXTAP";
     apMacros->table = &str_11;
@@ -259,10 +259,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderNonHDRBlur13;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderNonHDRBlur13_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderNonHDRBlur13_GetImagespaceFXMacros(BSImagespaceShaderNonHDRBlur13* describer, Descriptor* apMacros)
 {
     apMacros->name = "TEXTAP";
     apMacros->table = &str_13;
@@ -285,10 +285,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderNonHDRBlur15;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderNonHDRBlur15_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderNonHDRBlur15_GetImagespaceFXMacros(BSImagespaceShaderNonHDRBlur15* describer, Descriptor* apMacros)
 {
     apMacros->name = "TEXTAP";
     apMacros->table = &str_15;
@@ -311,10 +311,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderNonHDRBlur3;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderNonHDRBlur3_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderNonHDRBlur3_GetImagespaceFXMacros(BSImagespaceShaderNonHDRBlur3* describer, Descriptor* apMacros)
 {
     apMacros->name = "TEXTAP";
     apMacros->table = &str_3;
@@ -337,10 +337,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderNonHDRBlur5;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderNonHDRBlur5_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderNonHDRBlur5_GetImagespaceFXMacros(BSImagespaceShaderNonHDRBlur5* describer, Descriptor* apMacros)
 {
     apMacros->name = "TEXTAP";
     apMacros->table = &str_5;
@@ -363,10 +363,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderNonHDRBlur7;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderNonHDRBlur7_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderNonHDRBlur7_GetImagespaceFXMacros(BSImagespaceShaderNonHDRBlur7* describer, Descriptor* apMacros)
 {
     apMacros->name = "TEXTAP";
     apMacros->table = &str_7;
@@ -389,10 +389,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderNonHDRBlur9;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderNonHDRBlur9_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderNonHDRBlur9_GetImagespaceFXMacros(BSImagespaceShaderNonHDRBlur9* describer, Descriptor* apMacros)
 {
     apMacros->name = "TEXTAP";
     apMacros->table = &str_9;
@@ -418,10 +418,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderRadialBlur;
 
 // Describes the "NUM_STEPS" entry.  src: STRING "NUM_STEPS"
-Descriptor* BSImagespaceShaderRadialBlur_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderRadialBlur_GetImagespaceFXMacros(BSImagespaceShaderRadialBlur* describer, Descriptor* apMacros)
 {
     apMacros->name = "NUM_STEPS";
     apMacros->table = &str_2;
@@ -444,10 +444,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderRadialBlurHigh;
 
 // Describes the "NUM_STEPS" entry.  src: STRING "NUM_STEPS"
-Descriptor* BSImagespaceShaderRadialBlurHigh_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderRadialBlurHigh_GetImagespaceFXMacros(BSImagespaceShaderRadialBlurHigh* describer, Descriptor* apMacros)
 {
     apMacros->name = "NUM_STEPS";
     apMacros->table = &str_10;
@@ -470,10 +470,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderRadialBlurMedium;
 
 // Describes the "NUM_STEPS" entry.  src: STRING "NUM_STEPS"
-Descriptor* BSImagespaceShaderRadialBlurMedium_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderRadialBlurMedium_GetImagespaceFXMacros(BSImagespaceShaderRadialBlurMedium* describer, Descriptor* apMacros)
 {
     apMacros->name = "NUM_STEPS";
     apMacros->table = &str_6;
@@ -508,10 +508,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderSAOBlurH;
 
 // Describes the "AXIS_H" entry.  src: STRING "AXIS_H"
-Descriptor* BSImagespaceShaderSAOBlurH_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderSAOBlurH_GetImagespaceFXMacros(BSImagespaceShaderSAOBlurH* describer, Descriptor* apMacros)
 {
     apMacros->name = "AXIS_H";
     apMacros->table = &str_empty;
@@ -549,10 +549,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderSAOBlurV;
 
 // Describes the "AXIS_V" entry.  src: STRING "AXIS_V"
-Descriptor* BSImagespaceShaderSAOBlurV_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderSAOBlurV_GetImagespaceFXMacros(BSImagespaceShaderSAOBlurV* describer, Descriptor* apMacros)
 {
     apMacros->name = "AXIS_V";
     apMacros->table = &str_empty;
@@ -608,10 +608,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderSAORawAO;
 
 // Describes the "MOTION_VECTORS" entry.  src: STRING "MOTION_VECTORS"
-Descriptor* BSImagespaceShaderSAORawAO_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderSAORawAO_GetImagespaceFXMacros(BSImagespaceShaderSAORawAO* describer, Descriptor* apMacros)
 {
     apMacros->name = "MOTION_VECTORS";
     apMacros->table = &str_empty;
@@ -634,10 +634,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderSAORawAOCS;
 
 // Describes the "MOTION_VECTORS" entry.  src: STRING "MOTION_VECTORS"
-Descriptor* BSImagespaceShaderSAORawAOCS_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderSAORawAOCS_GetImagespaceFXMacros(BSImagespaceShaderSAORawAOCS* describer, Descriptor* apMacros)
 {
     apMacros->name = "MOTION_VECTORS";
     apMacros->table = &str_empty;
@@ -682,10 +682,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderSSLRBlurH;
 
 // Describes the "HORIZONTAL" entry.  src: STRING "HORIZONTAL"
-Descriptor* BSImagespaceShaderSSLRBlurH_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderSSLRBlurH_GetImagespaceFXMacros(BSImagespaceShaderSSLRBlurH* describer, Descriptor* apMacros)
 {
     apMacros->name = "HORIZONTAL";
     apMacros->table = &str_empty;
@@ -708,10 +708,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderSSLRBlurV;
 
 // Describes the "VERTICAL" entry.  src: STRING "VERTICAL"
-Descriptor* BSImagespaceShaderSSLRBlurV_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderSSLRBlurV_GetImagespaceFXMacros(BSImagespaceShaderSSLRBlurV* describer, Descriptor* apMacros)
 {
     apMacros->name = "VERTICAL";
     apMacros->table = &str_empty;
@@ -737,10 +737,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderTemporalAAPowerArmorPipboy;
 
 // Describes the "POWERARMOR_PIPBOY" entry.  src: STRING "POWERARMOR_PIPBOY"
-Descriptor* BSImagespaceShaderTemporalAAPowerArmorPipboy_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderTemporalAAPowerArmorPipboy_GetImagespaceFXMacros(BSImagespaceShaderTemporalAAPowerArmorPipboy* describer, Descriptor* apMacros)
 {
     apMacros->name = "POWERARMOR_PIPBOY";
     apMacros->table = &str_empty;
@@ -763,10 +763,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderTextureMask;
 
 // Describes the "MASK" entry.  src: STRING "MASK"
-Descriptor* BSImagespaceShaderTextureMask_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderTextureMask_GetImagespaceFXMacros(BSImagespaceShaderTextureMask* describer, Descriptor* apMacros)
 {
     apMacros->name = "MASK";
     apMacros->table = &str_empty;
@@ -792,10 +792,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderVLSApplication;
 
 // Describes the "APPLICATION" entry.  src: STRING "APPLICATION"
-Descriptor* BSImagespaceShaderVLSApplication_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderVLSApplication_GetImagespaceFXMacros(BSImagespaceShaderVLSApplication* describer, Descriptor* apMacros)
 {
     apMacros->name = "APPLICATION";
     apMacros->table = &str_empty;
@@ -818,10 +818,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderVLSComposite;
 
 // Describes the "COMPOSITE" entry.  src: STRING "COMPOSITE"
-Descriptor* BSImagespaceShaderVLSComposite_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderVLSComposite_GetImagespaceFXMacros(BSImagespaceShaderVLSComposite* describer, Descriptor* apMacros)
 {
     apMacros->name = "COMPOSITE";
     apMacros->table = &str_empty;
@@ -895,10 +895,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderVLSSliceScatterInterp;
 
 // Describes the "VLS_SLICE_SCATTER_INTERP" entry.  src: STRING "VLS_SLICE_SCATTER_INTERP"
-Descriptor* BSImagespaceShaderVLSSliceScatterInterp_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderVLSSliceScatterInterp_GetImagespaceFXMacros(BSImagespaceShaderVLSSliceScatterInterp* describer, Descriptor* apMacros)
 {
     apMacros->name = "VLS_SLICE_SCATTER_INTERP";
     apMacros->table = &str_empty;
@@ -921,10 +921,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderVLSSliceScatterRay;
 
 // Describes the "VLS_SLICE_SCATTER_RAY" entry.  src: STRING "VLS_SLICE_SCATTER_RAY"
-Descriptor* BSImagespaceShaderVLSSliceScatterRay_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderVLSSliceScatterRay_GetImagespaceFXMacros(BSImagespaceShaderVLSSliceScatterRay* describer, Descriptor* apMacros)
 {
     apMacros->name = "VLS_SLICE_SCATTER_RAY";
     apMacros->table = &str_empty;
@@ -947,10 +947,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderVLSSliceStencil;
 
 // Describes the "SLICE_STENCIL" entry.  src: STRING "SLICE_STENCIL"
-Descriptor* BSImagespaceShaderVLSSliceStencil_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderVLSSliceStencil_GetImagespaceFXMacros(BSImagespaceShaderVLSSliceStencil* describer, Descriptor* apMacros)
 {
     apMacros->name = "SLICE_STENCIL";
     apMacros->table = &str_empty;
@@ -973,10 +973,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderVLSSpotLight;
 
 // Describes the "VLS_LIGHT" entry.  src: STRING "VLS_LIGHT"
-Descriptor* BSImagespaceShaderVLSSpotLight_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderVLSSpotLight_GetImagespaceFXMacros(BSImagespaceShaderVLSSpotLight* describer, Descriptor* apMacros)
 {
     apMacros->name = "VLS_LIGHT";
     apMacros->table = &str_empty;
@@ -1002,10 +1002,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderVatsTargetDebug;
 
 // Describes the "VATS_DEBUG_COLOR" entry.  src: STRING "VATS_DEBUG_COLOR"
-Descriptor* BSImagespaceShaderVatsTargetDebug_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderVatsTargetDebug_GetImagespaceFXMacros(BSImagespaceShaderVatsTargetDebug* describer, Descriptor* apMacros)
 {
     apMacros->name = "VATS_DEBUG_COLOR";
     apMacros->table = &str_empty;
@@ -1050,10 +1050,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderWaterDisplacementClearSimulation;
 
 // Describes the "CLEAR_SIMULATION" entry.  src: STRING "CLEAR_SIMULATION"
-Descriptor* BSImagespaceShaderWaterDisplacementClearSimulation_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderWaterDisplacementClearSimulation_GetImagespaceFXMacros(BSImagespaceShaderWaterDisplacementClearSimulation* describer, Descriptor* apMacros)
 {
     apMacros->name = "CLEAR_SIMULATION";
     apMacros->table = &str_empty;
@@ -1076,10 +1076,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderWaterDisplacementNormals;
 
 // Describes the "NORMALS" entry.  src: STRING "NORMALS"
-Descriptor* BSImagespaceShaderWaterDisplacementNormals_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderWaterDisplacementNormals_GetImagespaceFXMacros(BSImagespaceShaderWaterDisplacementNormals* describer, Descriptor* apMacros)
 {
     apMacros->name = "NORMALS";
     apMacros->table = &str_empty;
@@ -1102,10 +1102,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderWaterDisplacementRainRipple;
 
 // Describes the "RIPPLE_MAKER_RAIN" entry.  src: STRING "RIPPLE_MAKER_RAIN"
-Descriptor* BSImagespaceShaderWaterDisplacementRainRipple_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderWaterDisplacementRainRipple_GetImagespaceFXMacros(BSImagespaceShaderWaterDisplacementRainRipple* describer, Descriptor* apMacros)
 {
     apMacros->name = "RIPPLE_MAKER_RAIN";
     apMacros->table = &str_empty;
@@ -1128,10 +1128,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderWaterDisplacementTexOffset;
 
 // Describes the "TEXCOORD_OFFSET" entry.  src: STRING "TEXCOORD_OFFSET"
-Descriptor* BSImagespaceShaderWaterDisplacementTexOffset_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderWaterDisplacementTexOffset_GetImagespaceFXMacros(BSImagespaceShaderWaterDisplacementTexOffset* describer, Descriptor* apMacros)
 {
     apMacros->name = "TEXCOORD_OFFSET";
     apMacros->table = &str_empty;
@@ -1154,10 +1154,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderWaterDisplacementWadingRipple;
 
 // Describes the "RIPPLE_MAKER_WADING" entry.  src: STRING "RIPPLE_MAKER_WADING"
-Descriptor* BSImagespaceShaderWaterDisplacementWadingRipple_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderWaterDisplacementWadingRipple_GetImagespaceFXMacros(BSImagespaceShaderWaterDisplacementWadingRipple* describer, Descriptor* apMacros)
 {
     apMacros->name = "RIPPLE_MAKER_WADING";
     apMacros->table = &str_empty;
@@ -1180,10 +1180,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderWaterRainHeightmap;
 
 // Describes the "HEIGHTMAP_RAIN" entry.  src: STRING "HEIGHTMAP_RAIN"
-Descriptor* BSImagespaceShaderWaterRainHeightmap_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderWaterRainHeightmap_GetImagespaceFXMacros(BSImagespaceShaderWaterRainHeightmap* describer, Descriptor* apMacros)
 {
     apMacros->name = "HEIGHTMAP_RAIN";
     apMacros->table = &str_empty;
@@ -1206,10 +1206,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderWaterSmoothHeightmap;
 
 // Describes the "HEIGHTMAP_SMOOTH" entry.  src: STRING "HEIGHTMAP_SMOOTH"
-Descriptor* BSImagespaceShaderWaterSmoothHeightmap_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderWaterSmoothHeightmap_GetImagespaceFXMacros(BSImagespaceShaderWaterSmoothHeightmap* describer, Descriptor* apMacros)
 {
     apMacros->name = "HEIGHTMAP_SMOOTH";
     apMacros->table = &str_empty;
@@ -1232,10 +1232,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderWaterWadingHeightmap;
 
 // Describes the "HEIGHTMAP_WADING" entry.  src: STRING "HEIGHTMAP_WADING"
-Descriptor* BSImagespaceShaderWaterWadingHeightmap_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderWaterWadingHeightmap_GetImagespaceFXMacros(BSImagespaceShaderWaterWadingHeightmap* describer, Descriptor* apMacros)
 {
     apMacros->name = "HEIGHTMAP_WADING";
     apMacros->table = &str_empty;
@@ -1283,7 +1283,7 @@ struct ContextVtable {
 };
 
 // The value the context writes; the first word is what the caller keeps.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct D3D11_MAPPED_SUBRESOURCE {
     void* pData;   // +0x00
     void* unused;  // +0x08
@@ -1837,7 +1837,7 @@ void NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_RemoveAll(Ent
 // @f4 0x1428042b0  bsshader/shaders/BSImagespaceShaderCopy.h:465
 namespace ns_BSImagespaceShaderCopyShadowMapToArray_Render {
 struct RenderPipeline;
-struct RenderGeometry;
+struct BSTriShape;
 class BSImagespaceShader;
 struct RenderPass {
     unsigned char state[0x60];
@@ -1913,7 +1913,7 @@ unsigned BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(RenderPipeli
 void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(RenderPipeline*, unsigned, unsigned, unsigned, bool);
 void BSGraphics_RenderTargetManager_SetCurrentViewportDefault(RenderPipeline*);
 void BSGraphics_RenderTargetManager_SetCurrentRenderTarget(RenderPipeline*, unsigned, int, unsigned);
-void BSRenderPass_ctor_BSShader(RenderPass*, BSImagespaceShader*, void*, RenderGeometry*, unsigned, bool, void*);
+void BSRenderPass_ctor_BSShader(RenderPass*, BSImagespaceShader*, void*, BSTriShape*, unsigned, bool, void*);
 void BSBatchRenderer_RenderPassImmediately(RenderPass*, unsigned, unsigned);
 void BSRenderPass_dtor(RenderPass*);
 
@@ -1930,7 +1930,7 @@ struct ShadowArrayDestination {
 
 class CopyShadowMapEffect {
 public:
-    void CopyShadowMapToArray(RenderGeometry*, const ShadowArrayDestination*);
+    void CopyShadowMapToArray(BSTriShape*, const ShadowArrayDestination*);
 };
 
 struct CopyShadowMapShaderView {
@@ -1939,7 +1939,7 @@ struct CopyShadowMapShaderView {
 };
 
 // src: RTTI (BSImagespaceShaderCopyShadowMapToArray), selected slice and render-state bindings.
-void CopyShadowMapEffect::CopyShadowMapToArray(RenderGeometry* apGeometry,
+void CopyShadowMapEffect::CopyShadowMapToArray(BSTriShape* apGeometry,
                                        const ShadowArrayDestination* apParam)
 {
     BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0, 5);
@@ -1969,7 +1969,7 @@ void CopyShadowMapEffect::CopyShadowMapToArray(RenderGeometry* apGeometry,
 // @f4 0x142804530  bsshader/shaders/BSImagespaceShaderCopy.h:307
 namespace ns_BSImagespaceShaderCopyStencil_Render {
 struct RenderPipeline;
-struct RenderGeometry;
+struct BSTriShape;
 class BSImagespaceShader;
 struct RenderPass {
     unsigned char state[0x60];
@@ -2045,7 +2045,7 @@ void BSGraphics_RenderTargetManager_SetTextureStencil(RenderPipeline*, unsigned,
 void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(RenderPipeline*, unsigned, unsigned, unsigned, bool);
 void BSGraphics_RenderTargetManager_SetCurrentViewportDefault(RenderPipeline*);
 void BSGraphics_RenderTargetManager_SetCurrentRenderTarget(RenderPipeline*, unsigned, int, unsigned);
-void BSRenderPass_ctor_BSShader(RenderPass*, BSImagespaceShader*, void*, RenderGeometry*, unsigned, bool, void*);
+void BSRenderPass_ctor_BSShader(RenderPass*, BSImagespaceShader*, void*, BSTriShape*, unsigned, bool, void*);
 void BSBatchRenderer_RenderPassImmediately(RenderPass*, unsigned, unsigned);
 void BSRenderPass_dtor(RenderPass*);
 
@@ -2056,7 +2056,7 @@ static inline RenderState& ActiveState() {
 
 class BSImagespaceShaderCopyStencil {
 public:
-    void BSImagespaceShaderCopyStencil_Render(RenderGeometry*);
+    void BSImagespaceShaderCopyStencil_Render(BSTriShape*);
 };
 
 struct CopyStencilShaderView {
@@ -2065,7 +2065,7 @@ struct CopyStencilShaderView {
 };
 
 // src: RTTI (BSImagespaceShaderCopyStencil effect virtual function)
-void BSImagespaceShaderCopyStencil::BSImagespaceShaderCopyStencil_Render(RenderGeometry* apGeometry) {
+void BSImagespaceShaderCopyStencil::BSImagespaceShaderCopyStencil_Render(BSTriShape* apGeometry) {
     BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0, 1, 0);
     BSGraphics_RenderTargetManager_SetTextureStencil(&BSGraphics_gRenderTargetManager, 1, 1);
     ActiveState().SetSampler(0, 0, 1);
@@ -2372,22 +2372,22 @@ void Unknown::BSImagespaceShaderFXAA_Render(Unknown_Arg* arg)
 // @f4 0x142804cd0  bsshader/shaders/bsimagespaceshadersslrblur.h:121
 namespace ns_BSImagespaceShaderSSLRBlurH_Render {
 struct ShaderState;
-struct ShaderArgument;
+struct BSTriShape;
 struct ShaderObject;
 
 extern ShaderState BSGraphics_gRenderTargetManager;
 extern void BSGraphics_RenderTargetManager_SetCurrentRenderTarget(ShaderState*, unsigned, unsigned, unsigned);
 extern void BSGraphics_RenderTargetManager_SetCurrentViewportDefault(ShaderState*);
-extern void BSRenderPass_ctor_BSShader(void*, ShaderObject*, unsigned, ShaderArgument*, unsigned, bool, void*);
+extern void BSRenderPass_ctor_BSShader(void*, ShaderObject*, unsigned, BSTriShape*, unsigned, bool, void*);
 extern void BSBatchRenderer_RenderPassImmediately(void*, unsigned, unsigned);
 extern void BSRenderPass_dtor(void*);
 
 class BSImagespaceShaderSSLRBlurH {
 public:
-    void Render(ShaderArgument* argument);
+    void Render(BSTriShape* argument);
 };
 
-void BSImagespaceShaderSSLRBlurH::Render(ShaderArgument* apGeometry)
+void BSImagespaceShaderSSLRBlurH::Render(BSTriShape* apGeometry)
 {
     BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 6, BSGraphics::SRTM_NO_CLEAR);
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
@@ -2443,7 +2443,7 @@ void BSImagespaceShaderSSLRPrepass_Render(char* part, void* apGeometry)
 // @f4 0x142804e40  bsshader/shaders/BSImagespaceShaderSSLRRaytracing.h:172
 namespace ns_BSImagespaceShaderSSLRRaytracing_Render {
 struct RenderPipeline;
-struct RenderGeometry;
+struct BSTriShape;
 class BSImagespaceShader;
 struct RenderPass {
     unsigned char state[0x60];
@@ -2453,13 +2453,13 @@ extern RenderPipeline BSGraphics_gRenderTargetManager;
 
 void BSGraphics_RenderTargetManager_SetCurrentViewportDefault(RenderPipeline*);
 void BSGraphics_RenderTargetManager_SetCurrentRenderTarget(RenderPipeline*, unsigned, int, unsigned);
-void BSRenderPass_ctor_BSShader(RenderPass*, BSImagespaceShader*, void*, RenderGeometry*, unsigned, bool, void*);
+void BSRenderPass_ctor_BSShader(RenderPass*, BSImagespaceShader*, void*, BSTriShape*, unsigned, bool, void*);
 void BSBatchRenderer_RenderPassImmediately(RenderPass*, unsigned, unsigned);
 void BSRenderPass_dtor(RenderPass*);
 
 class BSImagespaceShaderSSLRRaytracing {
 public:
-    void BSImagespaceShaderSSLRRaytracing_Render(RenderGeometry*);
+    void BSImagespaceShaderSSLRRaytracing_Render(BSTriShape*);
 };
 
 struct SSLRShaderView {
@@ -2467,7 +2467,7 @@ struct SSLRShaderView {
     BSImagespaceShaderSSLRRaytracing effect;
 };
 
-void BSImagespaceShaderSSLRRaytracing::BSImagespaceShaderSSLRRaytracing_Render(RenderGeometry* apGeometry) {
+void BSImagespaceShaderSSLRRaytracing::BSImagespaceShaderSSLRRaytracing_Render(BSTriShape* apGeometry) {
     BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 5, BSGraphics::SRTM_NO_CLEAR);
     BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, -1, BSGraphics::SRTM_NO_CLEAR);
     BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
@@ -3736,7 +3736,7 @@ struct BSImagespaceShaderGammaCorrectLUT {
     void SetupGeometry(uint32_t technique);
 };
 
-struct ShaderBufferLayout {
+struct BSGraphics_PixelShader {
     uint8_t GetParameterIndex(uint32_t parameter) const
     {
         const size_t parameterOffset = 0x58;
@@ -3785,12 +3785,12 @@ struct GraphicsDevice {
 
 extern __declspec(thread) GraphicsDevice* BSGraphics_pContext;
 extern LutManager* ImageSpaceManager_pInstance;
-extern ShaderBufferLayout* BSShader_pCurrentPixelShader;
+extern BSGraphics_PixelShader* BSShader_pCurrentPixelShader;
 extern Float4 BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
 extern float BSGraphics_gRenderTargetManager_fDynamicWidthRatio;
 extern float BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
 
-BSGraphics_ConstantGroup* BSGraphics_Context_GetConstantBuffer_PixelShader(RenderContext* context, const ShaderBufferLayout* layout, int32_t bank);
+BSGraphics_ConstantGroup* BSGraphics_Context_GetConstantBuffer_PixelShader(RenderContext* context, const BSGraphics_PixelShader* layout, int32_t bank);
 void BSGraphics_CheckCurrentThread();
 void ImageSpaceTexture_GetDimensions(ImageResource* image, int32_t& width, int32_t& height);
 void ImageSpaceTexture_SetToDevice(ImageResource* image, uint32_t slot);
@@ -3826,7 +3826,7 @@ void BSImagespaceShaderGammaCorrectLUT::SetupGeometry(uint32_t)
     GetTextureStage().SetAddressMode(6, 0);
     GetTextureStage().SetFilterMode(6, 1);
 
-    ShaderBufferLayout* layout = BSShader_pCurrentPixelShader;
+    BSGraphics_PixelShader* layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
     BSGraphics_ConstantGroup* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     if (slot->pBuffer) {
@@ -3902,7 +3902,7 @@ struct BSImagespaceShaderGammaCorrectResize {
     void SetupGeometry(uint32_t technique);
 };
 
-struct ShaderBufferLayout {
+struct BSGraphics_PixelShader {
     uint8_t GetParameterIndex(uint32_t parameter) const
     {
         const size_t parameterOffset = 0x58;
@@ -3964,13 +3964,13 @@ struct GraphicsDevice {
 };
 
 extern __declspec(thread) GraphicsDevice* BSGraphics_pContext;
-extern ShaderBufferLayout* BSShader_pCurrentPixelShader;
+extern BSGraphics_PixelShader* BSShader_pCurrentPixelShader;
 extern Float4 BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
 extern float BSGraphics_gRenderTargetManager_fDynamicWidthRatio;
 extern float BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
 void ImageSpaceTexture_SetToDevice(ImageResource* image, uint32_t slot);
 
-BSGraphics_ConstantGroup* BSGraphics_Context_GetConstantBuffer_PixelShader(RenderContext* context, const ShaderBufferLayout* layout, int32_t bank);
+BSGraphics_ConstantGroup* BSGraphics_Context_GetConstantBuffer_PixelShader(RenderContext* context, const BSGraphics_PixelShader* layout, int32_t bank);
 void BSGraphics_CheckCurrentThread();
 
 void BSImagespaceShaderGammaCorrectResize::SetupGeometry(uint32_t)
@@ -3980,7 +3980,7 @@ void BSImagespaceShaderGammaCorrectResize::SetupGeometry(uint32_t)
     if (pimagespacetex)
         ImageSpaceTexture_SetToDevice(pimagespacetex, 0);
 
-    ShaderBufferLayout* layout = BSShader_pCurrentPixelShader;
+    BSGraphics_PixelShader* layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
     BSGraphics_ConstantGroup* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     if (slot->pBuffer) {
@@ -4510,7 +4510,7 @@ struct BSImagespaceShaderVLSSliceScatterInterp {
     void SetupGeometry(uint32_t technique);
 };
 
-struct ShaderBufferLayout {
+struct BSGraphics_PixelShader {
     uint8_t GetParameterIndex(uint32_t parameter) const
     {
         const size_t parameterOffset = 0x58;
@@ -4553,14 +4553,14 @@ struct GraphicsDevice {
 };
 
 extern __declspec(thread) GraphicsDevice* BSGraphics_pContext;
-extern ShaderBufferLayout* BSShader_pCurrentPixelShader;
+extern BSGraphics_PixelShader* BSShader_pCurrentPixelShader;
 
-BSGraphics_ConstantGroup* BSGraphics_Context_GetConstantBuffer_PixelShader(RenderContext* context, const ShaderBufferLayout* layout, int32_t bank);
+BSGraphics_ConstantGroup* BSGraphics_Context_GetConstantBuffer_PixelShader(RenderContext* context, const BSGraphics_PixelShader* layout, int32_t bank);
 void BSGraphics_CheckCurrentThread();
 
 void BSImagespaceShaderVLSSliceScatterInterp::SetupGeometry(uint32_t)
 {
-    ShaderBufferLayout* layout = BSShader_pCurrentPixelShader;
+    BSGraphics_PixelShader* layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
     BSGraphics_ConstantGroup* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     if (slot->pBuffer) {
@@ -4905,7 +4905,7 @@ struct BSImagespaceShaderVLSSliceStencil {
     void SetupGeometry(uint32_t technique);
 };
 
-struct ShaderBufferLayout {
+struct BSGraphics_PixelShader {
     uint8_t GetParameterIndex(uint32_t parameter) const
     {
         const size_t parameterOffset = 0x58;
@@ -4948,14 +4948,14 @@ struct GraphicsDevice {
 };
 
 extern __declspec(thread) GraphicsDevice* BSGraphics_pContext;
-extern ShaderBufferLayout* BSShader_pCurrentPixelShader;
+extern BSGraphics_PixelShader* BSShader_pCurrentPixelShader;
 
-BSGraphics_ConstantGroup* BSGraphics_Context_GetConstantBuffer_PixelShader(RenderContext* context, const ShaderBufferLayout* layout, int32_t bank);
+BSGraphics_ConstantGroup* BSGraphics_Context_GetConstantBuffer_PixelShader(RenderContext* context, const BSGraphics_PixelShader* layout, int32_t bank);
 void BSGraphics_CheckCurrentThread();
 
 void BSImagespaceShaderVLSSliceStencil::SetupGeometry(uint32_t)
 {
-    ShaderBufferLayout* layout = BSShader_pCurrentPixelShader;
+    BSGraphics_PixelShader* layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
     BSGraphics_ConstantGroup* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     if (slot->pBuffer) {

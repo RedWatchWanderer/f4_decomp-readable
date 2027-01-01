@@ -696,26 +696,26 @@ void CombatBehaviorContextBow::LowerBow()
 // CombatBehaviorContextBow_SaveGame: saves the record: the base part, the member at +8, then registers the object
 // at +0 with the stream.
 
-struct SaveStream
+struct BGSSaveFormBuffer
 {
     void CombatObjectT_Save_CombatObject(void* a_object);
 };
 
 struct SavedMember
 {
-    void BGSEquipIndex_SaveGame(SaveStream* a_stream);
+    void BGSEquipIndex_SaveGame(BGSSaveFormBuffer* a_stream);
 };
 
 struct SavedRecord
 {
-    void CombatBehaviorContextBow_SaveGame(SaveStream* apSaveGameBuffer);
-    void CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow(SaveStream* a_stream);
+    void CombatBehaviorContextBow_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+    void CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow(BGSSaveFormBuffer* a_stream);
 
     void* spAimController;
     SavedMember member;
 };
 
-void SavedRecord::CombatBehaviorContextBow_SaveGame(SaveStream* apSaveGameBuffer)
+void SavedRecord::CombatBehaviorContextBow_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow(apSaveGameBuffer);
     member.BGSEquipIndex_SaveGame(apSaveGameBuffer);
@@ -779,7 +779,7 @@ void CombatBehaviorBowAttack_LoadGame(char* apThis, BGSLoadFormBuffer* apLoadGam
 
 // @f4 0x141189250  game/ai/combat/CombatBehaviorRangedBow.cpp:41
 namespace ns_CombatBehaviorTreeBow_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeBow;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -811,7 +811,7 @@ TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranc
 TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
 TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeBow*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -843,7 +843,7 @@ extern const char CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFallbackSel
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorRepeat_vftable;
 extern const char CombatBehaviorTreeCreateContextNode1_vftable_CombatBehaviorContextBow;
 
-void CombatBehaviorTreeBow_Initialize(BehaviorTree* tree)
+void CombatBehaviorTreeBow_Initialize(CombatBehaviorTreeBow* tree)
 {
     IdleNode* idle;
     if (IdleNode* storage = AllocateNode<IdleNode>()) {
@@ -1800,7 +1800,7 @@ void* CombatBehaviorContextBow_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14118a3d0  game/ai/combat/CombatBehaviorContext.inl:23
 namespace ns_CombatBehaviorContext_CombatBehaviorContextBow_Abort {
-// Per-thread state with a pending mode and its parent's state.  src: reasoned name
+// Per-thread state with a pending mode and its parent's state.  src: PDB 1.10.155 (name)
 struct CombatBehaviorThread {
     void ClearAborted() { Flags &= ~8u; }
     char unknown000[0x148];
@@ -2958,7 +2958,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142becec0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedBow {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedBow()
 {
@@ -2966,7 +2966,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedBow
 
 // @f4 0x142beced0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedBow()
 {
@@ -2974,7 +2974,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142becee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedBow {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedBow()
 {
@@ -2983,7 +2983,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRanged
 
 // @f4 0x142becef0
 namespace ns_atexit_BowTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BowTree'
 
 extern char BowTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -3020,7 +3020,7 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextBow()
 
 // @f4 0x142becf60
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBowAttack {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBowAttack;
 void BSFixedString_dtor(void *object);

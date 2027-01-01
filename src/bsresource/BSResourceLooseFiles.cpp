@@ -2699,7 +2699,7 @@ struct LooseFileStream {
     bool DoQTaggedPrioritizedReadSupported() const;
 };
 
-// src: reasoned; true when the object has a handle (BSSystemFileStreamer_ID_dtor runs on a scratch -1 first). Name unknown.
+// src: reasoned; true when the object has a handle (BSSystemFileStreamer_ID_dtor runs on a scratch -1 first).
 bool LooseFileStream::DoQTaggedPrioritizedReadSupported() const
 {
     int handle = this->PathID;
@@ -3152,7 +3152,11 @@ ErrorCode LooseFileStream::DoSetEndOfStream()
 
 // @f4 0x141b867a0  bsresource/BSResourceLooseFiles.cpp:630
 namespace ns_BSResource_LooseFileAsyncStream_DoStartPacketAlignedBufferedRead {
-struct ReadRequest;
+namespace BSResource {
+struct AsyncStream {
+struct PacketAlignedBuffer;
+};
+}
 struct ReadCompletion
 {
     void* callback;
@@ -3176,13 +3180,13 @@ struct LooseFileAsyncStream
     void* FileName;
     ReadCompletion File;
     FunctorType Functor;
-    uint32_t DoStartPacketAlignedBufferedRead(ReadRequest* request, uint32_t length, uint64_t offset);
+    uint32_t DoStartPacketAlignedBufferedRead(BSResource::AsyncStream::PacketAlignedBuffer* request, uint32_t length, uint64_t offset);
 };
 
-uint32_t BSResource_LooseFileAsyncBase_StartPacketAlignedBufferedRead(FunctorType* reader, ReadRequest* request, uint32_t length,
+uint32_t BSResource_LooseFileAsyncBase_StartPacketAlignedBufferedRead(FunctorType* reader, BSResource::AsyncStream::PacketAlignedBuffer* request, uint32_t length,
                        uint64_t offset, ReadCompletion* completion, uint32_t alignment);
 
-uint32_t LooseFileAsyncStream::DoStartPacketAlignedBufferedRead(ReadRequest* apBuffer, uint32_t auiBytes, uint64_t auiOffset)
+uint32_t LooseFileAsyncStream::DoStartPacketAlignedBufferedRead(BSResource::AsyncStream::PacketAlignedBuffer* apBuffer, uint32_t auiBytes, uint64_t auiOffset)
 {
     return BSResource_LooseFileAsyncBase_StartPacketAlignedBufferedRead(&Functor, apBuffer, auiBytes, auiOffset,
                          &File, uiMinPacketSize);
@@ -3304,7 +3308,7 @@ struct LooseFileAsyncStream {
 extern "C" uint32_t BSSystemFile_DoTruncate(BSSystemFile* state);
 
 // Updates the state's flag word and maps the value to its result code.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t LooseFileAsyncStream::DoTruncate()
 {
     uint32_t value = BSSystemFile_DoTruncate(&File);
@@ -3899,13 +3903,15 @@ uint32_t BSResource_LooseFileSBTraits_MovePosition(BSSystemFile& arStream, void*
 
 // @f4 0x141b87410  bsresource/BSResourceLooseFiles.cpp:434
 namespace ns_BSResource_LooseFileAsyncBase_PrefetchAt {
-struct RequestQueue;
+namespace BSSystemFileStreamer {
+struct ID;
+}
 struct RequestContext;
 struct RequestSource;
 struct RequestTarget;
 struct RequestOptions;
 
-bool BSSystemFileStreamer_RequestAt(RequestContext* context, RequestQueue* queue, RequestSource* source,
+bool BSSystemFileStreamer_RequestAt(RequestContext* context, BSSystemFileStreamer::ID* queue, RequestSource* source,
                    RequestTarget* target, uint32_t flags, const RequestOptions* options);
 void BSSystemFileStreamer_Signal();
 
@@ -3915,7 +3921,7 @@ extern __declspec(thread) uint32_t BSResource_PrefetchedWhileDisabled;
 struct LooseFileAsyncBase
 {
     unsigned char ownerState[0x58];
-    RequestQueue* queueStorage;
+    BSSystemFileStreamer::ID* queueStorage;
 
     uint32_t BSResource_LooseFileAsyncBase_PrefetchAt(RequestSource* source, RequestTarget* target, uint32_t flags,
                            RequestContext* context);
@@ -3924,7 +3930,7 @@ struct LooseFileAsyncBase
 uint32_t LooseFileAsyncBase::BSResource_LooseFileAsyncBase_PrefetchAt(RequestSource* auiBytes, RequestTarget* auiOffset, uint32_t auiPriority,
                                     RequestContext* arFile)
 {
-    RequestQueue* queue = reinterpret_cast<RequestQueue*>(&queueStorage);
+    BSSystemFileStreamer::ID* queue = reinterpret_cast<BSSystemFileStreamer::ID*>(&queueStorage);
     if (BSSystemFileStreamer_RequestAt(arFile, queue, auiBytes, auiOffset, auiPriority, 0))
     {
         if (BSResource_bEnableSignalOnPrefetch)
@@ -3961,11 +3967,11 @@ bool LooseFileStream::QUsingFileStreamer()
 // @f4 0x141b87530  bsresource/BSResourceLooseFiles.cpp:208
 namespace ns_BSResource_LooseFileSBTraits_Read {
 
-uint32_t BSSystemFile_DoRead();
+uint32_t BSSystemFile_DoRead(BSSystemFile*, void*, unsigned __int64, unsigned __int64&);
 
-uint32_t BSResource_LooseFileSBTraits_Read(BSSystemFile* arStream)
+uint32_t BSResource_LooseFileSBTraits_Read(BSSystemFile* arStream, void* apBuffer, unsigned __int64 auiBytes, unsigned __int64& auiRead)
 {
-    uint32_t result = BSSystemFile_DoRead();
+    uint32_t result = BSSystemFile_DoRead(arStream, apBuffer, auiBytes, auiRead);
     arStream->uiFlags &= 0x80000000;
     arStream->uiFlags |= result;
     switch (result)
@@ -4400,11 +4406,11 @@ void BSResource_TranslatedPath_TranslatePath(const char* apPath, char* apDest, c
 // @f4 0x141b87b70  bssystem/BSSystemFile.h:148
 extern "C" {
 
-    int32_t BSSystemFile_DoTruncate();
+    int32_t BSSystemFile_DoTruncate(int32_t*, unsigned __int64);
 }
 
-void BSSystemFile_Truncate(int32_t* out_val) {
-    int32_t result = BSSystemFile_DoTruncate();
+void BSSystemFile_Truncate(int32_t* out_val, unsigned __int64 auiBytes) {
+    int32_t result = BSSystemFile_DoTruncate(out_val, auiBytes);
 
 
     out_val[0] &= 0x80000000;

@@ -7457,7 +7457,7 @@ struct FixedString {
     FixedString(const FixedString& arOther);
 };
 
-// src: reasoned name (bnet FixedString copy constructor)
+// src: PDB 1.10.155 (name) (bnet FixedString copy constructor)
 FixedString::FixedString(const FixedString& arOther) : kHeap(), uiLength(0) {
     cInlineBuf[0] = 0;
     kHeap.Clear();

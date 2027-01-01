@@ -14451,13 +14451,13 @@ struct EntryMatch {
     void*** arFunctor;
 };
 
-struct EntryOwner;
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(EntryOwner* owner);
-EntryList* AIProcess_GetEquippedItemArray(EntryOwner* owner);
+struct AIProcess;
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+EntryList* AIProcess_GetEquippedItemArray(AIProcess* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ffecb75a(EntryList* list, EntryMatch* match);
 
 // Visits the owner's entries of type 0x2b for the key, under the owner's lock.
-uint32_t AIProcess_ForEachMuzzleFlash_lambda_e76a39da(EntryOwner* owner, void* key) {
+uint32_t AIProcess_ForEachMuzzleFlash_lambda_e76a39da(AIProcess* owner, void* key) {
     void* keyCopy = key;
     void** keyRef = &keyCopy;
     uint8_t type = 0x2b;

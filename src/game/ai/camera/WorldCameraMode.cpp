@@ -578,7 +578,7 @@ extern "C" uint64_t BSTimer_GetHighPrecisionTime(void* timer);
 // Updates the frame timer with the elapsed time.  src: reasoned name
 extern "C" void BSTimer_Update_uint(void* timer, uint64_t elapsed);
 
-// The per-frame parameters handed to the renderer.  src: reasoned name
+// The per-frame parameters handed to the renderer.  src: PDB 1.10.155 (name)
 struct NiUpdateData {
     float fTime;         // 0x00
     uint64_t pCamera;  // 0x08
@@ -1051,7 +1051,7 @@ struct CullCellNodeFunctor
 
 extern void* pPlayer;
 extern void* tes_2;
-extern void* BGSTerrainManager_pActiveManager;
+extern BGSTerrainManager* BGSTerrainManager_pActiveManager;
 extern uint32_t WorldCameraMode_CulledCellNodes;
 
 void* WorldCameraMode_DetermineMapWorld();
@@ -1087,7 +1087,7 @@ void WorldCameraMode::ReturnWorldToNormal()
         pnonMapworld = TESWorldSpace_GetParentWorldSimple(pnonMapworld);
     }
 
-    BGSTerrainManager* pactiveManager = (BGSTerrainManager*)BGSTerrainManager_pActiveManager;
+    BGSTerrainManager* pactiveManager = BGSTerrainManager_pActiveManager;
     if (pactiveManager != 0 && pworld != 0)
     {
         if (pactiveManager != TESWorldSpace_GetTerrainManager(pworld, false))
@@ -1654,7 +1654,7 @@ int MoveMapRefFunctor_operator_call(Mgr* self, TESObjectREFR* apRef)
 namespace ns_BSTimer_GetHighPrecisionTickCount {
 extern uint64_t BSTimer_uiFrequency;  // the tick frequency
 
-// src: reasoned name. A timer holding its 64-bit start tick at +0.
+// src: PDB 1.10.155 (name). A timer holding its 64-bit start tick at +0.
 class BSTimer {
 public:
     uint64_t BSTimer_GetHighPrecisionTime();  // the current tick
@@ -1945,7 +1945,7 @@ void init_bhkConvert_vHk2BSScaleSC_WorldCameraMode()
 // @f4 0x142bc42b0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1959,7 +1959,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bc4310
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCameraMode()
 {
@@ -1967,7 +1967,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCamera
 
 // @f4 0x142bc4320
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCameraMode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTrait...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCameraMode()
 {
@@ -1976,7 +1976,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCam
 
 // @f4 0x142bc4330
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode()
 {
@@ -1985,7 +1985,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCamer
 
 // @f4 0x142bc4340
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSB...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMode()
 {
@@ -1994,7 +1994,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMod
 
 // @f4 0x142bc4350
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_WorldCameraMode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_WorldCameraMode()
 {
@@ -2003,7 +2003,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_World
 
 // @f4 0x142bc4360
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraMode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraMode()
 {
@@ -2012,7 +2012,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraM
 
 // @f4 0x142bc4370
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMode()
 {
@@ -2021,7 +2021,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMod
 
 // @f4 0x142bc4380
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_WorldCameraMode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_WorldCameraMode()
 {

@@ -2382,7 +2382,7 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint32_t m_id_m_value;
-    hknpBodyId m_nextAttachedBodyId;  // src: reasoned name
+    hknpBodyId m_nextAttachedBodyId;  // src: PDB 1.10.155 (name)
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
@@ -2395,7 +2395,7 @@ class hknpBodyManager {
 public:
     uint64_t m_world;
     uint64_t m_motionManager;
-    hkArray<hknpBody> m_bodies;  // src: reasoned name
+    hkArray<hknpBody> m_bodies;  // src: PDB 1.10.155 (name)
     uint64_t unk20;
     uint64_t m_previousAabbs_m_data;
     uint64_t unk30;
@@ -2407,7 +2407,7 @@ public:
     uint64_t unk60;
     uint64_t m_activeBodyIds_m_data;
     uint64_t unk70;
-    hkArray<hkUint8> m_bodyIdToCellIndexMap;  // src: reasoned name
+    hkArray<hkUint8> m_bodyIdToCellIndexMap;  // src: PDB 1.10.155 (name)
 };
 
 
@@ -2419,12 +2419,12 @@ public:
     uint64_t unk10;
     uint64_t unk18;
     uint64_t m_inverseInertia;
-    hknpBodyId m_firstAttachedBodyId;  // src: reasoned name
-    hkUint32 m_solverId;               // src: reasoned name
+    hknpBodyId m_firstAttachedBodyId;  // src: PDB 1.10.155 (name)
+    hkUint32 m_solverId;               // src: PDB 1.10.155 (name)
     uint64_t unk30;
     uint32_t unk38;
     uint16_t m_maxRotationToPreventTunneling_m_value;
-    hkUint8 m_cellIndex;  // src: reasoned name
+    hkUint8 m_cellIndex;  // src: PDB 1.10.155 (name)
     hkUint8 m_spaceSplitterWeight;
 };
 

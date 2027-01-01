@@ -2727,13 +2727,19 @@ void* Obj::Scaleform_List_GetLast_ContextImpl()
 }   // namespace ns_Scaleform_List_GetLast_ContextImpl
 
 // @f4 0x14213fa40  Scaleform/render/Render_Context.h:303
-struct UnkObject {
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+struct Entry {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t pNative;
 };
+}
+}
+}
 
-uint64_t Scaleform_Render_ContextImpl_Entry_GetNative(UnkObject* obj)
+uint64_t Scaleform_Render_ContextImpl_Entry_GetNative(Scaleform::Render::ContextImpl::Entry* obj)
 {
     return obj->pNative & ~(uint64_t)1;
 }
@@ -3348,16 +3354,22 @@ bool PagedItemBuffer::IsEmpty() const
 // @f4 0x14213fc50  Scaleform/render/Render_Context.h:466
 // One flag of the object state word at 0x08: this accessor reads only the
 // highest bit of the word.
-class FlaggedObject
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+class EntryChange
 {
 public:
     void* pNode;               // 0x00
     unsigned int Settings : 31;   // 0x08
     unsigned int HighBit : 1;     // bit 31 of the word at 0x08
 };
+}
+}
+}
 
 // src: unknown (this address has no name in the shared symbol map)
-bool Scaleform_Render_ContextImpl_EntryChange_IsNewNode(FlaggedObject* pObject)
+bool Scaleform_Render_ContextImpl_EntryChange_IsNewNode(Scaleform::Render::ContextImpl::EntryChange* pObject)
 {
     return pObject->HighBit;
 }
@@ -4789,7 +4801,10 @@ void Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit(EntryRef* se
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit
 
 // @f4 0x142140ee0  Scaleform/render/Render_Context.h:657
-struct FlagsArray
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+struct SnapshotPage
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -4798,8 +4813,11 @@ struct FlagsArray
     uint64_t pNewerSnapshotPage;
     uint64_t flags[1];
 };
+}
+}
+}
 
-void Scaleform_Render_ContextImpl_SnapshotPage_SetData_KeepDestroyedBit(FlagsArray* obj, uint32_t index, uint64_t value)
+void Scaleform_Render_ContextImpl_SnapshotPage_SetData_KeepDestroyedBit(Scaleform::Render::ContextImpl::SnapshotPage* obj, uint32_t index, uint64_t value)
 {
     obj->flags[index] &= 1;
     obj->flags[index] |= value;
@@ -4814,7 +4832,7 @@ void Scaleform_List2_SetNext(BSSimpleList<void*>* self, BSSimpleList<void*>* wha
 // @f4 0x142140f00  Scaleform/render/Render_Context.h:339
 // An entry in the context's doubly linked list. The list link occupies the
 // first two pointer-sized words, with the forward link at offset 8.
-struct FUN_Entry {
+struct Scaleform_Render_ContextImpl_Entry {
     void* pPrev;
     void* pNext;
     void* pNative;
@@ -4825,7 +4843,7 @@ struct FUN_Entry {
 };
 
 // Point the entry's forward link at the supplied entry.
-void Scaleform_Render_ContextImpl_EntryListAccessor_SetNext(FUN_Entry* self, FUN_Entry* what)
+void Scaleform_Render_ContextImpl_EntryListAccessor_SetNext(Scaleform_Render_ContextImpl_Entry* self, Scaleform_Render_ContextImpl_Entry* what)
 {
     self->pNext = what;
 }

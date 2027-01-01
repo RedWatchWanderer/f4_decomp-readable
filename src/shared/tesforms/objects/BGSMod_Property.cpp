@@ -286,7 +286,8 @@ void BGSMod::Property::Mod::Save(BSStreamer::ScrapStreamer& arStream) const
 
 // @f4 0x1402fc160  shared/tesforms/objects/BGSMod_Property.cpp:268
 // A buffer a saved game is read from.  src: reasoned
-struct LoadBuffer {
+namespace BSStreamer {
+struct ScrapStreamer {
     uint64_t BufferA;
     uint64_t unknown08;
     const uint8_t* pLoc;
@@ -301,6 +302,7 @@ struct LoadBuffer {
             bytes[i] = *pLoc++;
     }
 };
+}
 
 // src: reasoned
 struct SavedState {
@@ -312,7 +314,7 @@ struct SavedState {
     int16_t sStep;
 };
 
-void BGSMod_Property_Mod_Load(SavedState* state, LoadBuffer* buffer)
+void BGSMod_Property_Mod_Load(SavedState* state, BSStreamer::ScrapStreamer* buffer)
 {
     float fraction = 0.0f;
     uint32_t etype;

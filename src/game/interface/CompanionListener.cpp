@@ -619,16 +619,18 @@ int32_t EntryList::Find_BSTEventSink_CompanionMenuEnabled(ListEntry* const& entr
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CompanionMenuEnabled {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CompanionMenuEnabled(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CompanionMenuEnabled(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled) {
         BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled, aArg1);
@@ -640,16 +642,18 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CompanionMenuEnabled(LazyArgument* a
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CompanionMenuEnabled {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_CompanionMenuEnabled(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_CompanionMenuEnabled(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled) {
         BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled, aArg1);
@@ -1111,7 +1115,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 // @f4 0x142a77590  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1306,7 +1310,7 @@ void init_bhkConvert_vHk2BSScaleSC_CompanionListener()
 // @f4 0x142bc7a30
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1321,7 +1325,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc7a90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CompanionListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CompanionListener()
 {
@@ -1330,7 +1334,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CompanionLi
 
 // @f4 0x142bc7aa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CompanionListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CompanionListener()
 {
@@ -1339,7 +1343,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CompanionLis
 
 // @f4 0x142bc7ab0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CompanionListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CompanionListener()
 {
@@ -1348,7 +1352,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CompanionListener
 
 // @f4 0x142bc7ac0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CompanionListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CompanionListener()
 {
@@ -1357,7 +1361,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CompanionListener
 
 // @f4 0x142bc7ad0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CompanionListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CompanionListener()
 {
@@ -1366,7 +1370,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CompanionList
 
 // @f4 0x142bc7ae0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CompanionListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CompanionListener()
 {

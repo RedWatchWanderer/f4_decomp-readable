@@ -6457,7 +6457,7 @@ extern "C" void Scaleform_GFx_AS3_VM_constructBuiltinObject(void* object, void* 
                               int count, Scaleform_GFx_AS3_Value* values);
 
 // Looks the point up on the script object and leaves the result in the caller's
-// out value.  src: reasoned name
+// out value.  src: PDB 1.10.155 (name)
 void Rectangle::topLeftGet(void* result)
 {
     Scaleform_GFx_AS3_Value args[2];

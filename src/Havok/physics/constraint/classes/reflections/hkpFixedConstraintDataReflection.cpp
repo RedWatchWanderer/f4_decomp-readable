@@ -26,7 +26,7 @@ void finishLoadedObjecthkpFixedConstraintData(uint64_t *p)
 
 // @f4 0x141df2070  Havok/physics/constraint/classes/reflections/hkpFixedConstraintDataReflection.cpp:135
 namespace ns_cleanupLoadedObjecthkpFixedConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpFixedConstraintData;
 

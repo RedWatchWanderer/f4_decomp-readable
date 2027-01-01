@@ -218,7 +218,9 @@ extern "C" uint64_t Scaleform_ArrayPagedBase_GetNumBytes_RectType(Scaleform_Arra
 
 // @f4 0x142451450  Scaleform/render/Render_RectPacker.cpp:35
 // The object whose element counts determine the total size.  src: reasoned name
-struct SizedObject {
+namespace Scaleform {
+namespace Render {
+struct RectPacker {
     unsigned char pad00[0x28];  // 0x028
     uint64_t SrcRects_NumPages;               // 0x028
     uint64_t SrcRects_MaxPages;               // 0x030
@@ -235,9 +237,11 @@ struct SizedObject {
     uint64_t Failed_NumPages;               // 0x0c8
     uint64_t Failed_MaxPages;               // 0x0d0
 };
+}
+}
 
 // Total size of the object's arrays.  src: reasoned name
-uint64_t Scaleform_Render_RectPacker_GetNumBytes(SizedObject* self)
+uint64_t Scaleform_Render_RectPacker_GetNumBytes(Scaleform::Render::RectPacker* self)
 {
     return (16 * (self->Packs_NumPages + 2 * (self->Failed_NumPages + 28 * self->PackTree_NumPages + 12 * (self->SrcRects_NumPages + self->PackedRects_NumPages)))
             + self->Failed_MaxPages + self->PackTree_MaxPages + self->Packs_MaxPages + self->PackedRects_MaxPages + self->SrcRects_MaxPages) * 8;

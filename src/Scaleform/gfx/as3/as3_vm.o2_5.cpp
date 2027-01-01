@@ -3671,11 +3671,17 @@ namespace Scaleform { namespace GFx { namespace AS3
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_IsNumberType
 
 // @f4 0x1420b4720  Scaleform/gfx/as3/as3_tracer.cpp:9121
-struct NodeA
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Tracer
 {
     uint8_t unk00[0x20];
     void* CF;
 };
+}
+}
+}
 
 struct NodeB
 {
@@ -3703,7 +3709,7 @@ struct NodeE
     NodeD* TraitsUint;
 };
 
-bool Scaleform_GFx_AS3_Tracer_IsNumericType(NodeA* root, void* value)
+bool Scaleform_GFx_AS3_Tracer_IsNumericType(Scaleform::GFx::AS3::Tracer* root, void* value)
 {
     NodeB* b = static_cast<NodeB*>(root->CF);
     NodeC* c = static_cast<NodeC*>(b->unk28);
@@ -3738,7 +3744,7 @@ struct VM {
     bool IsNumericType(Traits* ref);
 };
 
-// Whether the ref is one of the holder's three slots (or their refs).  src: reasoned name
+// Whether the ref is one of the holder's three slots (or their refs).  src: PDB 1.10.155 (name)
 bool VM::IsNumericType(Traits* tr)
 {
     bool indirect = !((tr->flags >> 5) & 1);
@@ -8424,16 +8430,26 @@ struct Owner_1420b7040 {
     Manager_1420b7040* MHeap;
 };
 
-struct Context_1420b7040 {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace InstanceTraits {
+namespace fl {
+struct Catch {
     uint8_t unk00[0x68];
     uint32_t MemSize;
     uint8_t unk6c[0x14];
     Owner_1420b7040* pVM;
 };
+}
+}
+}
+}
+}
 
-void* Scaleform_GFx_AS3_Instances_fl_Catch_ctor(void* object, Context_1420b7040* context);
+void* Scaleform_GFx_AS3_Instances_fl_Catch_ctor(void* object, Scaleform::GFx::AS3::InstanceTraits::fl::Catch* context);
 
-void** Scaleform_GFx_AS3_InstanceTraits_fl_Catch_MakeInstance(void** slot, Context_1420b7040* context)
+void** Scaleform_GFx_AS3_InstanceTraits_fl_Catch_MakeInstance(void** slot, Scaleform::GFx::AS3::InstanceTraits::fl::Catch* context)
 {
     uint32_t type = 0x151;
     void* found = context->pVM->MHeap->unk50(context->MemSize, &type);
@@ -9729,13 +9745,15 @@ struct Object3
     MemoryHeap* MHeap;
 };
 
-struct Object2
+namespace InstanceTraits {
+struct Traits
 {
     uint8_t pad0[0x68];
     int MemSize;
     uint8_t pad6c[0x14];
     Object3* pVM;
 };
+}
 
 class XMLSupportImpl
 {
@@ -9753,14 +9771,14 @@ public:
     virtual void vf10() const;
     virtual void vf11() const;
     virtual void vf12() const;
-    virtual Object2* vf13() const;
+    virtual InstanceTraits::Traits* vf13() const;
     Pickable<Instances::fl::XMLList> MakeXMLList() const;
 };
 }
 }
 }
 
-Scaleform::GFx::AS3::Instances::fl::XMLList* Scaleform_GFx_AS3_Instances_fl_XMLList_ctor(void*, Scaleform::GFx::AS3::Object2*);
+Scaleform::GFx::AS3::Instances::fl::XMLList* Scaleform_GFx_AS3_Instances_fl_XMLList_ctor(void*, Scaleform::GFx::AS3::InstanceTraits::Traits*);
 
 namespace Scaleform {
 namespace GFx {
@@ -9768,7 +9786,7 @@ namespace AS3 {
 // src: PC_PDB_2019 0x1420b7b80
 Pickable<Instances::fl::XMLList> XMLSupportImpl::MakeXMLList() const
 {
-    Object2* traits = vf13();
+    InstanceTraits::Traits* traits = vf13();
     AllocInfo info(0x151);
     void* mem = traits->pVM->MHeap->vf10(traits->MemSize, &info);
     if (mem != 0)

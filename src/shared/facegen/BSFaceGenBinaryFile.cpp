@@ -553,14 +553,14 @@ struct Object
 	char* _Mylast;
 	char* _Myend;
 };
-void std_vector_char_std_allocator_char_resize(Object* apThis);
+void std_vector_char_std_allocator_char_resize(Object* apThis, unsigned __int64);
 
-Object* std_vector_char_std_allocator_char_ctor_uint64(Object* apThis)
+Object* std_vector_char_std_allocator_char_ctor_uint64(Object* apThis, unsigned __int64 _Count)
 {
 	apThis->_Myfirst = 0;
 	apThis->_Mylast = 0;
 	apThis->_Myend = 0;
-	std_vector_char_std_allocator_char_resize(apThis);
+	std_vector_char_std_allocator_char_resize(apThis, _Count);
 	return apThis;
 }
 }   // namespace ns_std_vector_char_std_allocator_char_ctor_uint64
@@ -1129,7 +1129,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenBinaryFile()
 }
 
 // @f4 0x142bb6f20
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile()
 {
@@ -1137,7 +1137,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBin
 
 // @f4 0x142bb6f30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile()
 {

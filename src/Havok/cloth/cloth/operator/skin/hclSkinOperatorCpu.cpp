@@ -1060,7 +1060,7 @@ struct Second {
     char unknown000[1];
 };
 
-// An object with members at +0x20 and +0x130.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct hclSkinningParameters {
     char unknown000[0x20];
     hclBuffer m_bufferIn;
@@ -1545,47 +1545,32 @@ void hclSkinOperator::buildDualQuaternions(hkArray<hclDualQuaternion, hkContaine
 // @f4 0x141e5fad0  Havok/cloth/cloth/buffer/utils/hclBufferUtils.inl:225
 namespace ns_hclBufferUtils_clampBuffer {
 struct hclBuffer;
-struct Object2;
 
 struct hclBuffer
 {
-    uint8_t pad0[0x10];
-    void* m_positions_m_bufferStart; // +0x10
-    uint8_t pad18[0x4];
-    unsigned char m_positions_m_stride; // +0x1c
-    uint8_t pad1d[0x1b];
-    void* m_normals_m_bufferStart; // +0x38
-    uint8_t pad40[0x4];
-    unsigned char m_normals_m_stride; // +0x44
-    uint8_t pad45[0xb];
-    void* m_tangents_m_bufferStart; // +0x50
-    uint8_t pad58[0x4];
-    unsigned char m_tangents_m_stride; // +0x5c
-    uint8_t pad5d[0xb];
-    void* m_biTangents_m_bufferStart; // +0x68
-    uint8_t pad70[0x4];
-    unsigned char m_biTangents_m_stride; // +0x74
+    char pad00[0x10];
+    void* m_positions_m_bufferStart;
+    int m_positions_m_numElements;
+    unsigned char m_positions_m_stride;
+    char pad1d[0x1b];
+    void* m_normals_m_bufferStart;
+    int m_normals_m_numElements;
+    unsigned char m_normals_m_stride;
+    char pad45[0xb];
+    void* m_tangents_m_bufferStart;
+    int m_tangents_m_numElements;
+    unsigned char m_tangents_m_stride;
+    char pad5d[0xb];
+    void* m_biTangents_m_bufferStart;
+    int m_biTangents_m_numElements;
+    unsigned char m_biTangents_m_stride;
+    char pad75[0x3];
 };
 
-struct Object2
-{
-    uint8_t pad0[0x10];
-    void* m_positions_m_bufferStart; // +0x10
-    int m_positions_m_numElements; // +0x18
-    uint8_t pad1c[0x1c];
-    void* m_normals_m_bufferStart; // +0x38
-    int m_normals_m_numElements; // +0x40
-    uint8_t pad44[0xc];
-    void* m_tangents_m_bufferStart; // +0x50
-    int m_tangents_m_numElements; // +0x58
-    uint8_t pad5c[0xc];
-    void* m_biTangents_m_bufferStart; // +0x68
-    int m_biTangents_m_numElements; // +0x70
-};
 
 void hclBuffer_operator_assign(void*, void*, int, void*);
 
-void hclBufferUtils_clampBuffer(hclBuffer* original, unsigned int startElement, unsigned int numVertices, Object2* bufferInOut)
+void hclBufferUtils_clampBuffer(hclBuffer* original, unsigned int startElement, unsigned int numVertices, hclBuffer* bufferInOut)
 {
     hclBuffer_operator_assign(bufferInOut, original, numVertices, bufferInOut);
     bufferInOut->m_positions_m_bufferStart = ((uint8_t*)original->m_positions_m_bufferStart + ((unsigned __int64)(original->m_positions_m_stride * startElement)));

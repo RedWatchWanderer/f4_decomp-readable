@@ -12064,13 +12064,17 @@ bool Scaleform_Render_DICommand_Scroll_GetRequireSourceRead()
 }
 
 // @f4 0x1422da270  Scaleform/render/Render_DrawableImage_Queue.h:1074
-struct Obj
+namespace Scaleform {
+namespace Render {
+struct DICommand_Threshold
 {
     char pad[64];
     unsigned char CopySource;
 };
+}
+}
 
-unsigned char Scaleform_Render_DICommand_Threshold_GetRequireSourceRead(Obj* p)
+unsigned char Scaleform_Render_DICommand_Threshold_GetRequireSourceRead(Scaleform::Render::DICommand_Threshold* p)
 {
     return p->CopySource;
 }

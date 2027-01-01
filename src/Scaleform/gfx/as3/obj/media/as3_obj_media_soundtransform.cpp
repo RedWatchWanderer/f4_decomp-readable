@@ -30,6 +30,9 @@
 #include "shared/ASStringNode.h"
 #include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { class ASString; } }
 
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
@@ -1118,16 +1121,22 @@ void Scaleform_GFx_AS3_Value_Pick_SoundChannel(void* a_first, void* v, Less a_pr
 
 // @f4 0x1423ba420  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_SoundLoaderContext {
-struct ScriptValue;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value;
+}
+}
+}
 struct ScriptObject;
 struct Scaleform_Pickable {
     ScriptObject* pV;
     explicit Scaleform_Pickable(ScriptObject* source) : pV(source) {}
 };
 
-extern void Scaleform_GFx_AS3_Value_Pick_Object(ScriptValue* value, ScriptObject* object);
+extern void Scaleform_GFx_AS3_Value_Pick_Object(Scaleform::GFx::AS3::Value* value, ScriptObject* object);
 
-void Scaleform_GFx_AS3_Value_Pick_SoundLoaderContext(ScriptValue* value, Scaleform_Pickable v) {
+void Scaleform_GFx_AS3_Value_Pick_SoundLoaderContext(Scaleform::GFx::AS3::Value* value, Scaleform_Pickable v) {
     Scaleform_GFx_AS3_Value_Pick_Object(value, v.pV);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_SoundLoaderContext
@@ -1195,17 +1204,17 @@ struct Var
     bool IsHeap() const { return (type >> 9) & 1; }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(void* a, void* table, Var* out);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(void* a, void* table, Var* out, const Scaleform::GFx::AS3::Value&);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Var* v);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Var* v);
 extern char Scaleform_GFx_AS3_fl_media_SoundLoaderContextTI;
 
-void* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_media(void* self, void* vm, uint64_t* to)
+void* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_media(void* self, void* vm, uint64_t* to, const Scaleform::GFx::AS3::Value& from)
 {
     Var r;
     r.type = 0;
     r.value = 0;
-    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_media_SoundLoaderContextTI, &r);
+    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_media_SoundLoaderContextTI, &r, from);
     *to = r.result;
     if ((int)(r.type & 0x1f) > 9)
     {
@@ -1730,15 +1739,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_media_Camera_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_media_Camera_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_media_Camera_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_media_Camera_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_media_Camera_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_media_Camera_vftable;
     return this;
 }
@@ -1900,15 +1909,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_media_Microphone_vftable[]
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_media_Microphone_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_media_Microphone_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_media_Microphone_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_media_Microphone_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_media_Microphone_vftable;
     return this;
 }
@@ -1966,15 +1975,15 @@ extern const void* const Scaleform_GFx_AS3_Instances_fl_media_Sound_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Instances_fl_media_Sound_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Instances_fl_media_Sound_ctor(Scaleform::GFx::AS3::InstanceTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_media_Sound_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_media_Sound_ctor(Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(this);
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Instances_fl_media_Sound_vftable;
     return this;
 }
@@ -2032,15 +2041,15 @@ extern const void* const Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_vftab
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_ctor(Scaleform::GFx::AS3::InstanceTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_ctor(Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(this);
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_vftable;
     return this;
 }
@@ -2142,15 +2151,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_media_SoundMixer_vftable[]
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_media_SoundMixer_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_media_SoundMixer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_media_SoundMixer_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_media_SoundMixer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_media_SoundMixer_vftable;
     return this;
 }
@@ -2820,7 +2829,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_media::ID3Info::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -3021,7 +3030,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_media::Sound::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -3039,7 +3048,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::GFx::AS3::Instances::fl_media::Sound::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Destroy(unsigned int flag);
 };
 
@@ -3150,7 +3159,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_media::SoundChannel::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -3164,7 +3173,7 @@ void* Owner_Destroy(Owner* object, unsigned int flags)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_scalar_deleting_dtor {
 struct Deletable;
 
-// The allocator singleton: a virtual interface whose Free slot the deleting destructor uses.  src: reasoned name
+// The allocator singleton: a virtual interface whose Free slot the deleting destructor uses.  Original: Scaleform::GFx::AS3::Instances::fl_media::SoundChannel::scalar deleting destructor. src: reasoned name
 class MemoryHeap {
 public:
     virtual void unknown00();
@@ -3273,7 +3282,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_media::SoundLoaderContext::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -3424,7 +3433,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_media::SoundTransform::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -4275,7 +4284,7 @@ void SoundTransform::volumeSet() const
 // @f4 0x142b335b0  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));
@@ -4667,7 +4676,7 @@ public:
 };
 
 // Handler-table entry initialized here: the callback and its zero adjustment.
-// src: reasoned name (a handler-table entry whose callback is Scaleform_GFx_AS3_Instances_fl_media_Sound_load)
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc2<Scaleform::GFx::AS3::Instances::fl_media::Sound,7,Scaleform::GFx::AS3::Value const ,S...'. src: reasoned name (a handler-table entry whose callback is Scaleform_GFx_AS3_Instances_fl_media_Sound_load)
 extern void (Handler::*Scaleform_GFx_AS3_ThunkFunc2_Method_fl_media)();
 
 void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_media()

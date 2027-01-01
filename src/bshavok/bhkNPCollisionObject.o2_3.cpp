@@ -47,7 +47,7 @@ struct bhkNPCollisionObject
     bool GetAabb(void* argument);
 };
 
-// src: reasoned name — looks the value up and applies it.
+// src: PDB 1.10.155 (name) — looks the value up and applies it.
 bool bhkNPCollisionObject::GetAabb(void* arAabbOut)
 {
     if (bhkPhysicsSystem_getWorld(spSystem))
@@ -694,7 +694,7 @@ void bhkNPCollisionProxyObject::LockMotionImpl() {
 }   // namespace ns_bhkNPCollisionProxyObject_LockMotionImpl
 
 // @f4 0x141d81f90  bshavok/bhkNPCollisionObject.cpp:141
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_bhkNPCollisionObject::Create
 void bhkNPCollisionObject_CreateObject();
 
 void CreateNS_bhkNPCollisionObject_Create(void)

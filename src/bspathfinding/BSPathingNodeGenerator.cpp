@@ -311,16 +311,16 @@ extern "C" GroundPathPathingNodeGenerator* GroundPathPathingNodeGenerator_ctor(G
 
 // @f4 0x142558190  bspathfinding/BSPathingNodeGenerator.cpp:705
 namespace ns_GroundPathPathingNodeGenerator_GenerateNodesForArc {
-struct A;
-struct B;
-struct C;
+struct AngleSinCosArc;
+struct BSPathSmootherPOV;
+struct BSFastNavmeshEdgeLocation;
 struct D;
 struct Inner;
 
 // src: reasoned name
 struct Tag {};
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct GroundPathPathingNodeGenerator {
     void* unknown000;
     Inner* rOutNodes;
@@ -333,10 +333,10 @@ struct Pack {
     Tag* rModifyFunctor;
 };
 
-void GenerateNodesForArc_GroundNodeAndTangentModifyFunctor(A* a, B* b, C* c, D* d, Extra* extra, Pack* pack);
+void GenerateNodesForArc_GroundNodeAndTangentModifyFunctor(AngleSinCosArc* a, BSPathSmootherPOV* b, BSFastNavmeshEdgeLocation* c, D* d, Extra* extra, Pack* pack);
 
 // Runs the worker with the context's parts captured.
-void GroundPathPathingNodeGenerator_GenerateNodesForArc(GroundPathPathingNodeGenerator* context, A* arArc, B* arPOV, C* arEntryLocation, D* arExitLocation)
+void GroundPathPathingNodeGenerator_GenerateNodesForArc(GroundPathPathingNodeGenerator* context, AngleSinCosArc* arArc, BSPathSmootherPOV* arPOV, BSFastNavmeshEdgeLocation* arEntryLocation, D* arExitLocation)
 {
     Tag groundModifier;
     Pack nodeAndTangentFunctor = { context->rOutNodes, &groundModifier };

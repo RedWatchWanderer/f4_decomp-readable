@@ -499,7 +499,7 @@ struct QueuedFile {
 
 void QueuedFile_CheckFinished(QueuedFile* object);
 
-// src: reasoned; counts one more job, then QueuedFile_CheckFinished. Name unknown.
+// src: reasoned; counts one more job, then QueuedFile_CheckFinished.
 void QueuedFile::NotifyChildFinished()
 {
     _InterlockedIncrement(&pChildren->iNumChildrenFinished);
@@ -519,7 +519,7 @@ struct QueuedFile {
     unsigned int GetChildCountFinished() const;
 };
 
-// src: reasoned; the counter value, or 0 without a counter. Name unknown.
+// src: reasoned; the counter value, or 0 without a counter.
 unsigned int QueuedFile::GetChildCountFinished() const
 {
     QueuedChildren* counter = pChildren;

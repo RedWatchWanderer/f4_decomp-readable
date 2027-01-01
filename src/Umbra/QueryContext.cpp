@@ -208,7 +208,7 @@ public:
 };
 }
 
-// src: reasoned name (constructor of the context torn down at 0x142902c00)
+// src: PDB 1.10.155 (name) (constructor of the context torn down at 0x142902c00)
 Umbra::QueryContext::QueryContext(QueryState* pState, uint32_t uiFlags) :
     state(pState),
     allocator(pState->allocator),
@@ -1071,7 +1071,7 @@ public:
     StackAlloc m_stackAlloc;
 };
 
-// src: reasoned name (unknown; finds the index of the tome tree leaf that holds a point, with a point locator taken
+// src: PDB 1.10.155 (name) (finds the index of the tome tree leaf that holds a point, with a point locator taken
 // from the query's stack allocator)
 int QueryContext::findSlot(const Vector3& point)
 {

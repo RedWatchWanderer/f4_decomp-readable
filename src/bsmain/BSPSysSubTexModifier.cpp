@@ -240,7 +240,7 @@ CombatInventoryItem* CombatInventoryItem::BSPSysSubTexModifier_ctor()
 }   // namespace ns_BSPSysSubTexModifier_ctor
 
 // @f4 0x141cfe100  bsmain/BSPSysSubTexModifier.cpp:117
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPSysSubTexModifier::Create
 void BSPSysSubTexModifier_CreateObject();
 
 void CreateNS_BSPSysSubTexModifier_Create(void)

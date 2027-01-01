@@ -1768,14 +1768,14 @@ struct Projectile {
     NiRefObject handleRef;  // 20
 };
 
-// src: reasoned name. An object holding a reference at +0x60.
+// src: PDB 1.10.155 (name). An object holding a reference at +0x60.
 struct VATS {
     char unk000[0x60];
     Projectile* spLastProjectile;  // 60
     void SetLastProjectile(Projectile* const* source);
 };
 
-// src: reasoned name (an NiPointer<TESObjectREFR> assignment, written out). Takes a reference to the new object,
+// src: PDB 1.10.155 (name) (an NiPointer<TESObjectREFR> assignment, written out). Takes a reference to the new object,
 // stores it and drops the old one's reference.
 void VATS::SetLastProjectile(Projectile* const* aspProjectile)
 {
@@ -2668,13 +2668,13 @@ void VATS::VATS_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }   // namespace ns_VATS_SaveGame
 
 // @f4 0x140fe5ce0  game/ai/combat/VATS.cpp:3076
-struct LoadStream;
+struct BGSLoadGameBuffer;
 struct Component;
 
-void BGSLoadGameBuffer_LoadDataEndian(LoadStream* stream, void* destination, uint32_t size, uint32_t elementSize);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* stream, void* destination, uint32_t size, uint32_t elementSize);
 void VATS_SetMagicTimeSlowdown(Component* component, float value, float scale);
 
-void VATS_LoadGame(Component* component, LoadStream* apLoadGameBuffer)
+void VATS_LoadGame(Component* component, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     float scale = 1.0f;
     float value;
@@ -6250,15 +6250,15 @@ void BSTEventSource_VATSCommand::BSTEventSource_VATSCommand_dtor()
 
 // @f4 0x140feb080  game/ai/combat/VATS.cpp:442
 namespace ns_VATSCameraContext_dtor {
-struct CameraNode;
-void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(CameraNode* node);
+struct VATSCommand;
+void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(VATSCommand* node);
 void UIUtils_PlayMenuSound_char(const char* eventName);
 
 struct VATSCameraContext
 {
     char cameraState[0x38];
-    CameraNode* spCameraCommand;
-    CameraNode* spPreviousCommand;
+    VATSCommand* spCameraCommand;
+    VATSCommand* spPreviousCommand;
     char trackingState[0x24];
     bool bCalculateHitFrame;
     char transitionState[0x1c];
@@ -6269,9 +6269,9 @@ struct VATSCameraContext
 
 void VATSCameraContext_ClearContext(VATSCameraContext* camera);
 
-inline void ClearCameraNode(CameraNode*& node)
+inline void ClearCameraNode(VATSCommand*& node)
 {
-    if (CameraNode* previous = node)
+    if (VATSCommand* previous = node)
     {
         node = 0;
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(previous);
@@ -7990,7 +7990,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
 // @f4 0x142ab62a0  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -8355,7 +8355,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VAT
 
 // @f4 0x142be91e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS()
 {
@@ -8364,7 +8364,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS()
 
 // @f4 0x142be91f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS()
 {
@@ -8373,7 +8373,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS(
 
 // @f4 0x142be9200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS()
 {
@@ -8381,7 +8381,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS
 
 // @f4 0x142be9210
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS()
 {
@@ -8389,7 +8389,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS()
 
 // @f4 0x142be9220
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS()
 {
@@ -8398,7 +8398,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS()
 
 // @f4 0x142be9230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS()
 {
@@ -8407,7 +8407,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS()
 
 // @f4 0x142be9240
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_VATS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_VATS;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -8488,7 +8488,7 @@ extern "C" void atexit_VATSUtils_DeferredPathHelper()
 
 // @f4 0x142be9330
 namespace ns_atexit_VATSFillCrit {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VATSFillCrit'
 
 extern char VATSFillCrit;
 void BSFixedString_dtor(void *object);

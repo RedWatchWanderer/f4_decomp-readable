@@ -242,12 +242,12 @@ namespace ns_NiPSysModifierBoolCtlr_InterpolatorIsCorrectType {
 struct NiPSysModifierBoolCtlr {
     uint64_t unk00;  // 00
 
-    void NiPSysModifierBoolCtlr_InterpolatorIsCorrectType(NiInterpolator* a_object);
+    bool NiPSysModifierBoolCtlr_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void NiPSysModifierBoolCtlr::NiPSysModifierBoolCtlr_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
+bool NiPSysModifierBoolCtlr::NiPSysModifierBoolCtlr_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    pkInterpolator->IsBoolValueSupported();
+    return pkInterpolator->IsBoolValueSupported();
 }
 }   // namespace ns_NiPSysModifierBoolCtlr_InterpolatorIsCorrectType
 

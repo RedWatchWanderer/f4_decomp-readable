@@ -534,7 +534,7 @@ bool CombatDialogueManager::CheckDialogueTimer(CombatController* apCombatControl
 
 // @f4 0x141023410  game/ai/combat/CombatDialogueManager.cpp:410
 namespace ns_CombatDialogueManager_SetDialogueTimer_CombatController_int {
-struct EffectTarget;
+struct CombatController;
 
 struct EffectData
 {
@@ -547,11 +547,11 @@ extern EffectData DetectionDialogueTopicDataArray[];  // type 5 entries (ids 0x3
 class CombatDialogueManager
 {
 public:
-	void CombatDialogueManager_SetDialogueTimer_CombatDialogueTopicData(EffectTarget* a_target, EffectData* a_data, bool a_useA, float a_value);
-	void CombatDialogueManager_SetDialogueTimer_int(EffectTarget* a_target, int32_t a_type, int32_t a_id, bool a_useA, float a_value);
+	void CombatDialogueManager_SetDialogueTimer_CombatDialogueTopicData(CombatController* a_target, EffectData* a_data, bool a_useA, float a_value);
+	void CombatDialogueManager_SetDialogueTimer_int(CombatController* a_target, int32_t a_type, int32_t a_id, bool a_useA, float a_value);
 };
 
-void CombatDialogueManager::CombatDialogueManager_SetDialogueTimer_int(EffectTarget* apCombatController, int32_t aiDialogueType, int32_t aiDialogueTopic, bool abResult, float afTime)
+void CombatDialogueManager::CombatDialogueManager_SetDialogueTimer_int(CombatController* apCombatController, int32_t aiDialogueType, int32_t aiDialogueTopic, bool abResult, float afTime)
 {
 	EffectData* data = 0;
 	switch (aiDialogueType) {
@@ -1640,7 +1640,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bea2c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDialogueManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDialogueManager()
 {
@@ -1649,7 +1649,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDialo
 
 // @f4 0x142bea2d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDialogueManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDialogueManager()
 {
@@ -1658,7 +1658,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDialog
 
 // @f4 0x142bea2e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatDialogueManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatDialogueManager()
 {
@@ -1667,7 +1667,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatDialogueMan
 
 // @f4 0x142bea2f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDialogueManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDialogueManager()
 {
@@ -1676,7 +1676,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDialogueManage
 
 // @f4 0x142bea300
 namespace ns_atexit_CombatDialogueAllyKilledTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CombatDialogueAllyKilledTimerKey'
 
 extern char CombatDialogueAllyKilledTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -1686,7 +1686,7 @@ void atexit_CombatDialogueAllyKilledTimerKey() { CombatBlackboardMemberBase_dtor
 
 // @f4 0x142bea310
 namespace ns_atexit_CombatDialogueAttackTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CombatDialogueAttackTimerKey'
 
 extern char CombatDialogueAttackTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -1696,7 +1696,7 @@ void atexit_CombatDialogueAttackTimerKey() { CombatBlackboardMemberBase_dtor(&Co
 
 // @f4 0x142bea320
 namespace ns_atexit_CombatDialogueAvoidThreatTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CombatDialogueAvoidThreatTimerKey'
 
 extern char CombatDialogueAvoidThreatTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -1706,7 +1706,7 @@ void atexit_CombatDialogueAvoidThreatTimerKey() { CombatBlackboardMemberBase_dto
 
 // @f4 0x142bea330
 namespace ns_atexit_CombatDialogueBleedoutTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CombatDialogueBleedoutTimerKey'
 
 extern char CombatDialogueBleedoutTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -1716,7 +1716,7 @@ void atexit_CombatDialogueBleedoutTimerKey() { CombatBlackboardMemberBase_dtor(&
 
 // @f4 0x142bea340
 namespace ns_atexit_CombatDialogueFleeTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CombatDialogueFleeTimerKey'
 
 extern char CombatDialogueFleeTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -1726,7 +1726,7 @@ void atexit_CombatDialogueFleeTimerKey() { CombatBlackboardMemberBase_dtor(&Comb
 
 // @f4 0x142bea350
 namespace ns_atexit_CombatDialogueOrderTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CombatDialogueOrderTimerKey'
 
 extern char CombatDialogueOrderTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -1736,7 +1736,7 @@ void atexit_CombatDialogueOrderTimerKey() { CombatBlackboardMemberBase_dtor(&Com
 
 // @f4 0x142bea360
 namespace ns_atexit_CombatDialogueProvideSupportTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CombatDialogueProvideSupportTimerKey'
 
 extern char CombatDialogueProvideSupportTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -1746,7 +1746,7 @@ void atexit_CombatDialogueProvideSupportTimerKey() { CombatBlackboardMemberBase_
 
 // @f4 0x142bea370
 namespace ns_atexit_CombatDialogueRequestSupportTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CombatDialogueRequestSupportTimerKey'
 
 extern char CombatDialogueRequestSupportTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -1756,7 +1756,7 @@ void atexit_CombatDialogueRequestSupportTimerKey() { CombatBlackboardMemberBase_
 
 // @f4 0x142bea380
 namespace ns_atexit_CombatDialogueTauntTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CombatDialogueTauntTimerKey'
 
 extern char CombatDialogueTauntTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -1766,7 +1766,7 @@ void atexit_CombatDialogueTauntTimerKey() { CombatBlackboardMemberBase_dtor(&Com
 
 // @f4 0x142bea390
 namespace ns_atexit_DetectionDialogueEndTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DetectionDialogueEndTimerKey'
 
 extern char DetectionDialogueEndTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -1775,7 +1775,7 @@ void atexit_DetectionDialogueEndTimerKey() { CombatBlackboardMemberBase_dtor(&De
 }   // namespace ns_atexit_DetectionDialogueEndTimerKey
 
 // @f4 0x142bea3a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DetectionDialogueIdleTimerKey'
 
 extern char DetectionDialogueIdleTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -1784,7 +1784,7 @@ void atexit_DetectionDialogueIdleTimerKey() { CombatBlackboardMemberBase_dtor(&D
 
 // @f4 0x142bea3b0
 namespace ns_atexit_DetectionDialogueStartTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DetectionDialogueStartTimerKey'
 
 extern char DetectionDialogueStartTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -1794,7 +1794,7 @@ void atexit_DetectionDialogueStartTimerKey() { CombatBlackboardMemberBase_dtor(&
 
 // @f4 0x142bea3c0
 namespace ns_atexit_DetectionDialogueTransitionTimerKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DetectionDialogueTransitionTimerKey'
 
 extern char DetectionDialogueTransitionTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);

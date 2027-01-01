@@ -494,7 +494,7 @@ void init_ImageSpaceEffectHDR_spAdaptedLight()
 
 // @f4 0x142c0a260
 namespace ns_atexit_ImageSpaceEffectHDR_spAdaptedLight {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ImageSpaceEffectHDR::spAdaptedLight'
 
 extern char ImageSpaceEffectHDR_spAdaptedLight;
 void ImageSpaceTexture_dtor(void *object);

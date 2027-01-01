@@ -176,7 +176,7 @@ void init_PerkGrenadeTrajectoryShader_DO()
 
 // @f4 0x142bb7fe0
 namespace ns_atexit_ActionGunChange {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ActionGunChange'
 
 extern char ActionGunChange;
 void BGSDefaultObject_dtor(void *object);
@@ -186,7 +186,7 @@ void atexit_ActionGunChange() { BGSDefaultObject_dtor(&ActionGunChange); }
 
 // @f4 0x142bb7ff0
 namespace ns_atexit_ActionSwimStart {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ActionSwimStart'
 
 extern char ActionSwimStart;
 void BGSDefaultObject_dtor(void *object);
@@ -196,7 +196,7 @@ void atexit_ActionSwimStart() { BGSDefaultObject_dtor(&ActionSwimStart); }
 
 // @f4 0x142bb8000
 namespace ns_atexit_ActionSwimStop {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ActionSwimStop'
 
 extern char ActionSwimStop;
 void BGSDefaultObject_dtor(void *object);
@@ -205,7 +205,7 @@ void atexit_ActionSwimStop() { BGSDefaultObject_dtor(&ActionSwimStop); }
 }   // namespace ns_atexit_ActionSwimStop
 
 // @f4 0x142bb8010
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Chargen3rdPersonCamera'
 
 extern char Chargen3rdPersonCamera;
 void BGSDefaultObject_dtor(void *object);
@@ -214,7 +214,7 @@ void atexit_Chargen3rdPersonCamera() { BGSDefaultObject_dtor(&Chargen3rdPersonCa
 
 // @f4 0x142bb8020
 namespace ns_atexit_JumpHeightModifyingActorValueDO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'JumpHeightModifyingActorValueDO'
 
 extern char JumpHeightModifyingActorValueDO;
 void BGSDefaultObject_dtor(void *object);
@@ -224,7 +224,7 @@ void atexit_JumpHeightModifyingActorValueDO() { BGSDefaultObject_dtor(&JumpHeigh
 
 // @f4 0x142bb8030
 namespace ns_atexit_KeywordActorTypeDogDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordActorTypeDogDO_SC'
 
 extern char KeywordActorTypeDogDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -234,7 +234,7 @@ void atexit_KeywordActorTypeDogDO_SC() { BGSDefaultObject_dtor(&KeywordActorType
 
 // @f4 0x142bb8040
 namespace ns_atexit_KeywordPlayerCanStimpak {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordPlayerCanStimpak'
 
 extern char KeywordPlayerCanStimpak;
 void BGSDefaultObject_dtor(void *object);
@@ -244,7 +244,7 @@ void atexit_KeywordPlayerCanStimpak() { BGSDefaultObject_dtor(&KeywordPlayerCanS
 
 // @f4 0x142bb8050
 namespace ns_atexit_KeywordRoboticsExpertCommandMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordRoboticsExpertCommandMode'
 
 extern char KeywordRoboticsExpertCommandMode;
 void BGSDefaultObject_dtor(void *object);
@@ -254,7 +254,7 @@ void atexit_KeywordRoboticsExpertCommandMode() { BGSDefaultObject_dtor(&KeywordR
 
 // @f4 0x142bb8060
 namespace ns_atexit_NoPathFailureWarpingKeyword_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NoPathFailureWarpingKeyword_SC'
 
 extern char NoPathFailureWarpingKeyword_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -264,7 +264,7 @@ void atexit_NoPathFailureWarpingKeyword_SC() { BGSDefaultObject_dtor(&NoPathFail
 
 // @f4 0x142bb8070
 namespace ns_atexit_PerkGrenadeTrajectoryObject_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PerkGrenadeTrajectoryObject_DO'
 
 extern char PerkGrenadeTrajectoryObject_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -274,7 +274,7 @@ void atexit_PerkGrenadeTrajectoryObject_DO() { BGSDefaultObject_dtor(&PerkGrenad
 
 // @f4 0x142bb8080
 namespace ns_atexit_PerkGrenadeTrajectoryShader_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PerkGrenadeTrajectoryShader_DO'
 
 extern char PerkGrenadeTrajectoryShader_DO;
 void BGSDefaultObject_dtor(void *object);

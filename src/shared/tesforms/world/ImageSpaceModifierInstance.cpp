@@ -28,19 +28,18 @@
 extern float appTimer_fDelta;
 extern float appTimer_fRealTimeDelta;
 
-uint32_t ImageSpaceModifierInstance_UpdateAge(ImageSpaceModifierInstance* self)
+void ImageSpaceModifierInstance_UpdateAge(ImageSpaceModifierInstance* self)
 {
     const uint32_t value1 = self->uiFlags;
     if ((static_cast<uint8_t>((value1 >> 3)) & 1) != 0) {
         const float value2 = appTimer_fRealTimeDelta;
         const float value3 = self->fAge;
         self->fAge = (value2 + value3);
-        return (value1 >> 3);
+        return;
     }
     const float value2 = appTimer_fDelta;
     const float value3 = self->fAge;
     self->fAge = (value2 + value3);
-    return (value1 >> 3);
 }
 
 // @f4 0x140396340  shared/tesforms/world/ImageSpaceModifierInstance.cpp:46
@@ -1207,9 +1206,9 @@ struct ImageSpaceModifierInstanceRB {
     float x58;              // +0x58
 };
 
-int ImageSpaceModifierInstanceRB_PrintInfo(ImageSpaceModifierInstanceRB* info, char* apBuffer)
+void ImageSpaceModifierInstanceRB_PrintInfo(ImageSpaceModifierInstanceRB* info, char* apBuffer)
 {
-    return FormatTextBuffer(apBuffer, 0x800, "  RB  Rampup: %f  Start: %f  Rampdown: %f  DownStart: %f  Str: %f", info->x4c, info->x50, info->x54, info->x58, info->fStrength);
+    FormatTextBuffer(apBuffer, 0x800, "  RB  Rampup: %f  Start: %f  Rampdown: %f  DownStart: %f  Str: %f", info->x4c, info->x50, info->x54, info->x58, info->fStrength);
 }
 }   // namespace ns_ImageSpaceModifierInstanceRB_PrintInfo
 

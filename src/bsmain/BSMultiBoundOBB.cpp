@@ -107,7 +107,7 @@ void BSMultiBoundOBB::CopyMembers(BSMultiBoundOBB* pDest) const {
 }   // namespace ns_BSMultiBoundOBB_CopyMembers
 
 // @f4 0x141cacaf0  bsmain/BSMultiBoundOBB.cpp:72
-struct Arg;
+struct NiStream;
 
 // src: reasoned name
 struct Member {
@@ -119,14 +119,14 @@ struct Owner {
     char unknown000[0x40];
     Member member;
 
-    void BSMultiBoundOBB_LoadBinary(Arg* arStream);
+    void BSMultiBoundOBB_LoadBinary(NiStream* arStream);
 };
 
-void BSMultiBoundAABB_LoadBinary(Owner* owner, Arg* arg);
-void NiMatrix3_LoadBinary(Member* member, Arg* arg);
+void BSMultiBoundAABB_LoadBinary(Owner* owner, NiStream* arg);
+void NiMatrix3_LoadBinary(Member* member, NiStream* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::BSMultiBoundOBB_LoadBinary(Arg* arStream)
+void Owner::BSMultiBoundOBB_LoadBinary(NiStream* arStream)
 {
     BSMultiBoundAABB_LoadBinary(this, arStream);
     NiMatrix3_LoadBinary(&member, arStream);

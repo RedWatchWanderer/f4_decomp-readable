@@ -1167,13 +1167,13 @@ void Actor_IsInCombatWithGuard(char* self)
 
 // @f4 0x140dfe4a0  game/ai/Actor_Combat.cpp:3160
 namespace ns_Actor_GetCombatGroup {
-// The part's value at +0x40.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x40];
     CombatGroup* pCombatGroup;
 };
 
-// An object with an optional part at +0x328.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x328];
     CombatController* pCombatController;
@@ -1197,7 +1197,7 @@ struct CombatController {
     void* pCombatGroup;
 };
 
-// An object with an optional part at +0x328.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x328];
     CombatController* pCombatController;
@@ -2015,7 +2015,7 @@ struct Actor {
 
 char* BSTSingletonImplicit_ActorValue_QInstance(Actor* self);
 
-// Actor_GetArmorRating: passes the pointer at +0xa8 of a looked-up object to the receiver.  src: reasoned name (placeholder kept)
+// Actor::GetArmorRating: passes the pointer at +0xa8 of a looked-up object to the receiver.  src: PDB 1.10.155 (name)
 float Actor::GetArmorRating()
 {
     char* source = BSTSingletonImplicit_ActorValue_QInstance(this);
@@ -2571,7 +2571,7 @@ extern "C" bool Actor_GetCurrentEquipmentArray(Actor* self, BSScrapArray_IKeywor
 
 // @f4 0x140e00340  game/ai/Actor_Combat.cpp:4335
 namespace ns_Actor_GetAttackArray {
-struct ActorProcess;
+struct AIProcess;
 struct ActorBase;
 struct InventoryFilter;
 
@@ -2588,16 +2588,16 @@ struct Actor
     static const size_t ProcessOffset = 0x300;
     const GetBase* vtable;
 
-    ActorProcess* GetProcess()
+    AIProcess* GetProcess()
     {
         char* storage = reinterpret_cast<char*>(this);
-        return *reinterpret_cast<ActorProcess**>(storage + ProcessOffset);
+        return *reinterpret_cast<AIProcess**>(storage + ProcessOffset);
     }
 
     bool GetAttackArray(InventoryFilter* filter);
 };
 
-struct ActorProcess
+struct AIProcess
 {
     SubgraphIdentifier AIProcess_GetWeaponSubgraphID();
 };
@@ -2608,7 +2608,7 @@ bool InteractionUtils_CollectCombatData_SubgraphIdentifier(ActorBase* base, uint
 
 bool Actor::GetAttackArray(InventoryFilter* arAttackAnimationArray)
 {
-    ActorProcess* process = GetProcess();
+    AIProcess* process = GetProcess();
     SubgraphIdentifier selection = process ? process->AIProcess_GetWeaponSubgraphID() : SubgraphIdentifier_ctor_BSSubGraphDataTypes();
     uint32_t mode = Actor_GetAnimationSex(this);
     ActorBase* base = vtable[GetBaseSlot](this);
@@ -2619,7 +2619,7 @@ bool Actor::GetAttackArray(InventoryFilter* arAttackAnimationArray)
 // @f4 0x140e004d0  game/ai/Actor_Combat.cpp:771
 namespace ns_Actor_HasBeenAttacked {
 // Actor_HasBeenAttacked: passes the call on to the object held at +0x300.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct AIProcess {
     uint64_t pMiddleLow;  // 00
 
@@ -2737,7 +2737,7 @@ void Actor::Actor_HasBeenAttacked()
 // @f4 0x140e004f0  game/ai/Actor_Combat.cpp:779
 namespace ns_Actor_SetBeenAttacked {
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -2776,7 +2776,7 @@ void* AIProcess_GetLastHitData(Part* part)
 int AIProcess_GetLastHitData(Part* part);
 #endif
 
-// An object with an optional part at +0x300.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -4698,7 +4698,7 @@ uint8_t Actor_InKillMove(const Actor* object)
 namespace ns_Actor_StartDeferredKill {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -4853,7 +4853,7 @@ namespace ns_Actor_IsDeferredKill {
 struct Part;
 bool AIProcess_IsDeferredKill(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -5474,18 +5474,18 @@ struct EquippedWeapon {
 };
 
 
-struct LocalAIProcess;
+struct AIProcess;
 
 struct Actor {
     char pad00[0x300];
-    LocalAIProcess* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     float GetFireLocationVerticalOffset(BGSEquipIndex aEquipIndex, const ActorStance& arStance) const;
 };
 
 // BGSObjectInstance::BGSObjectInstance
 BGSObjectInstance* BGSObjectInstance_ctor_TESForm(BGSObjectInstance* self, TESForm* apObject, TBO_InstanceData* apInstanceData) throw();
 // AIProcess::GetEquippedWeapon
-bool AIProcess_GetEquippedWeapon(const LocalAIProcess* self, BGSEquipIndex aEquipIndex, EquippedWeapon& arWeapon) throw();
+bool AIProcess_GetEquippedWeapon(const AIProcess* self, BGSEquipIndex aEquipIndex, EquippedWeapon& arWeapon) throw();
 // GetStanceKey
 unsigned int GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(unsigned int aeStance, unsigned int aeModifier) throw();
 // EquippedWeaponData::GetFireLocationData
@@ -5498,7 +5498,7 @@ float Actor::GetFireLocationVerticalOffset(BGSEquipIndex aEquipIndex, const Acto
     equippedWeapon.pEquipSlot = 0;
     equippedWeapon.EquipIndex = 0xffffffff;
     equippedWeapon.spData = 0;
-    LocalAIProcess* process = pCurrentProcess;
+    AIProcess* process = pCurrentProcess;
     if (process && AIProcess_GetEquippedWeapon(process, aEquipIndex, equippedWeapon)) {
         unsigned int key = GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(arStance.ucStance, arStance.ucStanceModifier);
         const AnimationStanceFireLocationData_NiPoint3* pfireLocationData = EquippedWeaponData_GetFireLocationData(equippedWeapon.spData, key);
@@ -6201,7 +6201,7 @@ void Actor::HandleBleedoutHealthModification(float afOriginalHealth, float afDel
 namespace ns_Actor_SetBleedoutRate {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -6244,7 +6244,7 @@ float Actor::GetBleedoutRate()
 namespace ns_Actor_SetBleedoutMaxHealth {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -12015,7 +12015,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 // @f4 0x142aa6ca0  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -12252,7 +12252,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Combat
 
 // @f4 0x142bdea00
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Combat()
 {
@@ -12260,7 +12260,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Comba
 
 // @f4 0x142bdea10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Actor_Combat {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Actor_Combat()
 {
@@ -12269,7 +12269,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Actor
 
 // @f4 0x142bdea20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Combat {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Combat()
 {
@@ -12278,7 +12278,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Combat
 
 // @f4 0x142bdea30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Combat {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Combat()
 {
@@ -12287,7 +12287,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Combat()
 
 // @f4 0x142bdea40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Actor_Combat {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Actor_Combat()
 {
@@ -12296,7 +12296,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Actor_Combat()
 
 // @f4 0x142bdea50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_Combat {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_Combat()
 {

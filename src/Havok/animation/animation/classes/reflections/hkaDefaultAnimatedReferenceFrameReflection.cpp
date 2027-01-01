@@ -39,7 +39,7 @@ void finishLoadedObjecthkaDefaultAnimatedReferenceFrame(Object* p)
 
 // @f4 0x141e12850  Havok/animation/animation/classes/reflections/hkaDefaultAnimatedReferenceFrameReflection.cpp:79
 namespace ns_cleanupLoadedObjecthkaDefaultAnimatedReferenceFrame {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkaDefaultAnimatedReferenceFrame;
 

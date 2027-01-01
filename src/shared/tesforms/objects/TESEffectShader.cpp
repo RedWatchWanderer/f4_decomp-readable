@@ -171,7 +171,8 @@ struct ShaderData {
     uint8_t ucBoneDepth;
 };
 
-struct ShaderRecordReader {
+namespace BSStreamer {
+struct ScrapStreamer {
     const uint8_t* BufferA;
     uint32_t uiSize;
     const uint8_t* pLoc;
@@ -192,8 +193,9 @@ struct ShaderRecordReader {
         pLoc += size;
     }
 };
+}
 
-void EffectShaderData_LoadFrom(ShaderData* shader, ShaderRecordReader& reader)
+void EffectShaderData_LoadFrom(ShaderData* shader, BSStreamer::ScrapStreamer& reader)
 {
     uint32_t ambientSoundId = 0;
     if (reader.usVersion >= 106) {
@@ -403,11 +405,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -489,7 +495,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -622,7 +628,7 @@ bool TESEffectShader::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -1865,7 +1871,7 @@ void BSEffectShaderData::SetAlphaTestRef(bool auiRef) { ucAlphaTestRef = auiRef;
 
 // @f4 0x140313350  bsshader/shaders/BSEffectShaderData.h:150
 namespace ns_BSEffectShaderData_SetBaseFillAlpha {
-// BSEffectShaderData_SetBaseFillAlpha: float setter at offset 0x50.
+// BSEffectShaderData::SetBaseFillAlpha: float setter at offset 0x50.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -1887,7 +1893,7 @@ void BSEffectShaderData::SetBaseFillAlpha(float afAlpha) { fBaseFillAlpha = afAl
 
 // @f4 0x140313360  bsshader/shaders/BSEffectShaderData.h:130
 namespace ns_BSEffectShaderData_SetBaseFillScale {
-// BSEffectShaderData_SetBaseFillScale: float setter at offset 0x4c.
+// BSEffectShaderData::SetBaseFillScale: float setter at offset 0x4c.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -1909,7 +1915,7 @@ void BSEffectShaderData::SetBaseFillScale(float afBaseFillScale) { fBaseFillScal
 
 // @f4 0x140313370  bsshader/shaders/BSEffectShaderData.h:180
 namespace ns_BSEffectShaderData_SetBaseRimAlpha {
-// BSEffectShaderData_SetBaseRimAlpha: float setter at offset 0x54.
+// BSEffectShaderData::SetBaseRimAlpha: float setter at offset 0x54.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -1985,7 +1991,7 @@ extern "C" void BSEffectShaderData_SetBlockOutTexture(RefObject* rcx, RefObject*
 
 // @f4 0x1403133c0  bsshader/shaders/BSEffectShaderData.h:240
 namespace ns_BSEffectShaderData_SetBoundDiameter {
-// BSEffectShaderData_SetBoundDiameter: float setter at offset 0x6c.
+// BSEffectShaderData::SetBoundDiameter: float setter at offset 0x6c.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -2011,7 +2017,7 @@ void BSEffectShaderData::SetBoundDiameter(float afBoundDiameter) { fBoundDiamete
 
 // @f4 0x1403133d0  bsshader/shaders/BSEffectShaderData.h:230
 namespace ns_BSEffectShaderData_SetEdgeExponent {
-// BSEffectShaderData_SetEdgeExponent: float setter at offset 0x68.
+// BSEffectShaderData::SetEdgeExponent: float setter at offset 0x68.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -2036,7 +2042,7 @@ void BSEffectShaderData::SetEdgeExponent(float afEdgeExponent) { fEdgeExponent =
 
 // @f4 0x1403133e0  bsshader/shaders/BSEffectShaderData.h:140
 namespace ns_BSEffectShaderData_SetFillAlpha {
-// BSEffectShaderData_SetFillAlpha: float setter at offset 0x38.
+// BSEffectShaderData::SetFillAlpha: float setter at offset 0x38.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -2116,14 +2122,14 @@ void BSEffectShaderData::SetLighting(bool abLit) { bLighting = abLit; }
 
 // @f4 0x140313440  bsshader/shaders/BSEffectShaderData.h:89
 namespace ns_BSEffectShaderData_SetPaletteTexture {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct NiTexture {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x18.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSEffectShaderData {
     char unknown000[0x18];
     NiTexture* spPaletteTexture;
@@ -2147,7 +2153,7 @@ void BSEffectShaderData::BSEffectShaderData_SetPaletteTexture(NiTexture* apTex)
 
 // @f4 0x140313470  bsshader/shaders/BSEffectShaderData.h:170
 namespace ns_BSEffectShaderData_SetRimAlpha {
-// BSEffectShaderData_SetRimAlpha: float setter at offset 0x48.
+// BSEffectShaderData::SetRimAlpha: float setter at offset 0x48.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -2177,7 +2183,7 @@ void BSEffectShaderData_SetRimColor(uint32_t* dest, const uint32_t* aColor) {
 
 // @f4 0x1403134a0  bsshader/shaders/BSEffectShaderData.h:190
 namespace ns_BSEffectShaderData_SetUOffset {
-// BSEffectShaderData_SetUOffset: float setter at offset 0x58.
+// BSEffectShaderData::SetUOffset: float setter at offset 0x58.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -2200,7 +2206,7 @@ void BSEffectShaderData::SetUOffset(float afOffset) { fUOffset = afOffset; }
 
 // @f4 0x1403134b0  bsshader/shaders/BSEffectShaderData.h:210
 namespace ns_BSEffectShaderData_SetUScale {
-// BSEffectShaderData_SetUScale: float setter at offset 0x60.
+// BSEffectShaderData::SetUScale: float setter at offset 0x60.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -2224,7 +2230,7 @@ void BSEffectShaderData::SetUScale(float afScale) { fUScale = afScale; }
 
 // @f4 0x1403134c0  bsshader/shaders/BSEffectShaderData.h:200
 namespace ns_BSEffectShaderData_SetVOffset {
-// BSEffectShaderData_SetVOffset: float setter at offset 0x5c.
+// BSEffectShaderData::SetVOffset: float setter at offset 0x5c.
 // src: reasoned â€” movss setter shape.
 class NiTexture;
 struct BSEffectShaderData {
@@ -2308,7 +2314,7 @@ void init_sEffectShaderFactory()
 
 // @f4 0x142b63cf0
 namespace ns_atexit_TESEffectShader_StartEffectShader_screenDustGeomName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESEffectShader::StartEffectShader::screenDustGeomName'
 
 extern char screenDustGeomName_TESEffectShader;
 void BSFixedString_dtor(void *object);
@@ -2317,7 +2323,7 @@ void atexit_TESEffectShader_StartEffectShader_screenDustGeomName() { BSFixedStri
 }   // namespace ns_atexit_TESEffectShader_StartEffectShader_screenDustGeomName
 
 // @f4 0x142b63d00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESEffectShader::StartEffectShader::screenGeomName'
 
 extern char screenGeomName;
 void BSFixedString_dtor(void *object);

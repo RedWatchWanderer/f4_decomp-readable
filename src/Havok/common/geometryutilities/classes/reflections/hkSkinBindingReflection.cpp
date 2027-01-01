@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 // @f4 0x141df0e10  Havok/common/geometryutilities/classes/reflections/hkSkinBindingReflection.cpp:73
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkSkinBinding_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -16,7 +16,7 @@ void finishLoadedObjecthkSkinBinding(void* apThis)
 
 // @f4 0x141df0e30  Havok/common/geometryutilities/classes/reflections/hkSkinBindingReflection.cpp:79
 namespace ns_cleanupLoadedObjecthkSkinBinding {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkSkinBinding;
 

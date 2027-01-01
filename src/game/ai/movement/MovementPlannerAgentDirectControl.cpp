@@ -203,7 +203,7 @@ struct MovementPlannerAgentDirectControl
     uint8_t* GetTargetDirection();
 };
 
-// Locks the object and returns the field at +0x40.  src: reasoned name
+// Locks the object and returns the field at +0x40.  src: PDB 1.10.155 (name)
 uint8_t* MovementPlannerAgentDirectControl::GetTargetDirection()
 {
     LockGuard guard(lock30);
@@ -1082,7 +1082,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentDirectControl
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentDirectControl
 
 // @f4 0x142be54c0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementPlannerAgentDirectControl'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementPlannerAgentDirectControl;
@@ -1094,7 +1094,7 @@ void atexit_autoRegisterMovementPlannerAgentDirectControl()
 
 // @f4 0x142be54d0
 namespace ns_atexit_MovementPlannerAgentDirectControl_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementPlannerAgentDirectControl::QClassAgentType::typeString'
 
 extern char typeString_MovementPlannerAgentDirectControl;
 void BSFixedString_dtor(void *object);

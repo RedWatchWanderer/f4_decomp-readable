@@ -19,7 +19,7 @@ struct ResetTarget {
     uint8_t reset;         // 0x19c
 };
 
-// The controller being updated.  src: reasoned name
+// The controller being updated.  src: PDB 1.10.155 (name)
 struct NiPSysResetOnLoopCtlr {
     uint8_t pad00[0x10];  // 0x010
     uint16_t m_uFlags;       // 0x010

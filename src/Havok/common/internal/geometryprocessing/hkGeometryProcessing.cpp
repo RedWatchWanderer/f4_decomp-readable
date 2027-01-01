@@ -8406,7 +8406,7 @@ template void hkArray<hkVector4f, hkContainerHeapAllocator>::setSize(int, const 
 
 // @f4 0x142bfcac0
 namespace ns_atexit_hkGeometryProcessing_generateUniformDistribution_unityFunction {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'hkGeometryProcessing::generateUniformDistribution::unityFunction'
 
 extern char hkGeometryProcessing_IFunction_hkVector4f_float_vftable;
 extern void* unityFunction;

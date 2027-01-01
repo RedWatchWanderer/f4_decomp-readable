@@ -981,19 +981,21 @@ struct ObstacleKey {
     ObstacleKey(const ObstacleKey &key) : index(key.index), detail(key.detail) {}
 };
 
-struct AvoidanceRecord {
+struct IMovementAvoidanceManager {
+struct AvoidanceData {
     AvoidancePoint Location;
     AvoidancePoint MovementDirection;
     ObstacleKey Priority;
     unsigned ActorID;
     float ActorRadius, MovementSpeed;
 };
+};
 
 struct BSTTuple_IMovementAvoidanceManager_AvoidanceData_float {
-    AvoidanceRecord First;
+    IMovementAvoidanceManager::AvoidanceData First;
     float Second;
 
-    BSTTuple_IMovementAvoidanceManager_AvoidanceData_float(const AvoidanceRecord& value, float weight)
+    BSTTuple_IMovementAvoidanceManager_AvoidanceData_float(const IMovementAvoidanceManager::AvoidanceData& value, float weight)
         : First(value), Second(weight) {}
 };
 
@@ -1005,7 +1007,7 @@ struct BSTArray {
 
 // src: reasoned from the neighboring avoidance record constructor
 void ConstructWeightedAvoidanceRecords(BSTArray* storage, unsigned aiStartIndex, unsigned aiCount,
-                                      const AvoidanceRecord& aP0, float aP1)
+                                      const IMovementAvoidanceManager::AvoidanceData& aP0, float aP1)
 {
     BSTTuple_IMovementAvoidanceManager_AvoidanceData_float* ploc = storage->pBuffer + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++ploc)
@@ -1743,7 +1745,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char IMovementAvoidanceManager_vftable[];
 extern char* BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// Original: IMovementAvoidanceManager::scalar deleting destructor. src: reasoned name (a short helper written out from its behaviour).
 char* IMovementAvoidanceManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     *reinterpret_cast<char**>(arg0) = IMovementAvoidanceManager_vftable;
@@ -2246,7 +2248,7 @@ void init_bhkConvert_vHk2BSScaleSC_MovementAvoidanceManager()
 // @f4 0x142be4fc0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2261,7 +2263,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be5020
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementAvoidanceManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementAvoidanceManager()
 {
@@ -2269,7 +2271,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementAvo
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementAvoidanceManager
 
 // @f4 0x142be5030
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementAvoidanceManager()
 {
@@ -2277,7 +2279,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementAvoi
 
 // @f4 0x142be5040
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementAvoidanceManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementAvoidanceManager()
 {

@@ -37,6 +37,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTScrapHashMap.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140ce4470  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadGlobalData_lambda_3917b636_operator_call {
@@ -78,7 +80,7 @@ namespace ns_BGSSaveLoadGlobalData_SaveGlobalDataRange {
 // src: string "Unknown global data type %u in SaveGlobalData()" (the step it calls): writes the global data of each
 // type in [first, last) to the save file and returns how many types were written.
 
-struct SaveFile;
+struct BGSSaveLoadFile;
 
 struct SaveBuffer {
     void* vtbl;
@@ -89,15 +91,15 @@ struct SaveBuffer {
 };
 void BGSSaveGameBuffer_ctor(SaveBuffer* buffer);
 void BGSSaveGameBuffer_dtor(SaveBuffer* buffer);
-void BGSSaveGameBuffer_Save(SaveBuffer* buffer, SaveFile* file);
+void BGSSaveGameBuffer_Save(SaveBuffer* buffer, BGSSaveLoadFile* file);
 
 bool BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveGameBuffer(uint32_t type, SaveBuffer* buffer);
-void BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveLoadFile(uint32_t type, SaveFile* file);
-void SaveGameDataToFileFunction(SaveFile* file, const void* value, uint32_t size);
-uint32_t BGSSaveLoadFile_GetFilePosition(SaveFile* file);
-void BGSSaveLoadFile_SeekSet(SaveFile* file, uint32_t offset);
+void BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveLoadFile(uint32_t type, BGSSaveLoadFile* file);
+void SaveGameDataToFileFunction(BGSSaveLoadFile* file, const void* value, uint32_t size);
+uint32_t BGSSaveLoadFile_GetFilePosition(BGSSaveLoadFile* file);
+void BGSSaveLoadFile_SeekSet(BGSSaveLoadFile* file, uint32_t offset);
 
-uint32_t BGSSaveLoadGlobalData_SaveGlobalDataRange(SaveFile* apFile, uint32_t first, uint32_t last)
+uint32_t BGSSaveLoadGlobalData_SaveGlobalDataRange(BGSSaveLoadFile* apFile, uint32_t first, uint32_t last)
 {
     uint32_t uicount = 0;
     SaveBuffer saveGameBuffer;
@@ -307,12 +309,12 @@ namespace ns_BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveLoadFile {
 // src: string "Unknown global data type %u in SaveGlobalData()": saves global data types 9 and 1001 through a sized
 // sub-stream of the save file; returns whether the data was written.
 
-struct SaveFile;
+struct BGSSaveLoadFile;
 
 struct SaveStream {
     char pad00[0x30];
 };
-void SaveStorageWrapper_ctor(SaveStream* stream, SaveFile* file);
+void SaveStorageWrapper_ctor(SaveStream* stream, BGSSaveLoadFile* file);
 void SaveStorageWrapper_dtor(SaveStream* stream);
 
 bool BSInputEnableManager_SaveGame(void* system, SaveStream* stream);
@@ -322,7 +324,7 @@ void SaveGameWarning_char(const char* format, ...);
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
-bool BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveLoadFile(uint32_t auiGlobalDataType, SaveFile* apFile)
+bool BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveLoadFile(uint32_t auiGlobalDataType, BGSSaveLoadFile* apFile)
 {
     SaveStream kstorage;
     SaveStorageWrapper_ctor(&kstorage, apFile);
@@ -350,25 +352,25 @@ namespace ns_BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile {
 // src: string "Unknown global data type %u in LoadGlobalData()": reads count global data records from the save file;
 // most types load through a work context, types 9 and 1001 through a sized sub-stream.
 
-struct SaveFile;
+struct BGSSaveLoadFile;
 
 struct BGSLoadGameBuffer {
     char pad00[0x28];
 };
 void BGSLoadGameBuffer_ctor(BGSLoadGameBuffer* context);
 void BGSLoadGameBuffer_dtor(BGSLoadGameBuffer* context);
-void BGSLoadGameBuffer_Load(BGSLoadGameBuffer* context, SaveFile* file);
+void BGSLoadGameBuffer_Load(BGSLoadGameBuffer* context, BGSSaveLoadFile* file);
 
 struct LoadStream {
     char pad00[0x38];
 };
-void LoadStorageWrapper_ctor(LoadStream* stream, SaveFile* file);
+void LoadStorageWrapper_ctor(LoadStream* stream, BGSSaveLoadFile* file);
 void BSStorage_dtor(LoadStream* stream);
 
 void BGSSaveLoadGlobalData_LoadGlobalData_BGSLoadGameBuffer(uint32_t type, BGSLoadGameBuffer* context);
-void LoadGameDataFromFileFunction(SaveFile* file, void* value, uint32_t size);
-uint32_t BGSSaveLoadFile_GetFilePosition(SaveFile* file);
-void BGSSaveLoadFile_SeekSet(SaveFile* file, uint32_t offset);
+void LoadGameDataFromFileFunction(BGSSaveLoadFile* file, void* value, uint32_t size);
+uint32_t BGSSaveLoadFile_GetFilePosition(BGSSaveLoadFile* file);
+void BGSSaveLoadFile_SeekSet(BGSSaveLoadFile* file, uint32_t offset);
 void SaveGameWarning_char(const char* format, ...);
 void GameVM_LoadGame(void* system, LoadStream* stream);
 void BSInputEnableManager_LoadGame(void* system, LoadStream* stream);
@@ -376,7 +378,7 @@ void BSInputEnableManager_LoadGame(void* system, LoadStream* stream);
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
-static inline void LoadSizedData(uint32_t type, SaveFile* file)
+static inline void LoadSizedData(uint32_t type, BGSSaveLoadFile* file)
 {
     LoadStream stream;
     LoadStorageWrapper_ctor(&stream, file);
@@ -394,7 +396,7 @@ static inline void LoadSizedData(uint32_t type, SaveFile* file)
     BSStorage_dtor(&stream);
 }
 
-void BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile(SaveFile* apFile, uint32_t count)
+void BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile(BGSSaveLoadFile* apFile, uint32_t count)
 {
     for (uint32_t i = 0; i < count; ++i) {
         BGSLoadGameBuffer loadGameBuffer;
@@ -1241,7 +1243,7 @@ struct BGSPlayerMusicChanger {
     virtual void Destroy();
     virtual void ProcessEvent(CellEvent* event, unsigned flags);
 };
-struct LoadBuffer;
+struct BGSLoadGameBuffer;
 struct DataHandler;
 struct LocationManager;
 extern TES* tes;
@@ -1253,8 +1255,8 @@ extern bool bEnableBorderRegion_uValue_str;
 extern const char* sSaveGameSafeMarkerID_uValue_str;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 
-void BGSLoadGameBuffer_LoadDataEndian(LoadBuffer*, void*, unsigned size, unsigned alignment);
-void BGSLoadGameBuffer_LoadFormID(LoadBuffer*, unsigned* id);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer*, void*, unsigned size, unsigned alignment);
+void BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer*, unsigned* id);
 TESForm* TESForm_GetFormByNumericID(unsigned id);
 void TES_SetWorldSpace(TES*, TESWorldSpace*, bool);
 void PlayerCharacter_PositionPlayer(TESObjectREFR*, Position*, Position*, TESObjectCELL*, bool);
@@ -1280,7 +1282,7 @@ void DeferredDeleter_DeleteAll();
 void NiObjectGarbage_ClearAll(unsigned);
 void BGSDynamicPersistenceManager_RunQueuedTasks(LocationManager*);
 
-static inline TESForm* ReadForm(LoadBuffer* buffer) {
+static inline TESForm* ReadForm(BGSLoadGameBuffer* buffer) {
     unsigned id = 0;
     BGSLoadGameBuffer_LoadFormID(buffer, &id);
     return TESForm_GetFormByNumericID(id);
@@ -1293,7 +1295,7 @@ static inline short GridCoordinate(float component) {
     return static_cast<short>(static_cast<int>(whole) >> 12);
 }
 
-void BGSSaveLoadGlobalData_LoadLocationData(LoadBuffer* apLoadGameBuffer)
+void BGSSaveLoadGlobalData_LoadLocationData(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     unsigned uinextID;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uinextID, 4, 4);
@@ -1691,7 +1693,7 @@ void BGSSaveLoadGlobalData_LoadEffects(BGSLoadGameBuffer* apLoadGameBuffer)
 }   // namespace ns_BGSSaveLoadGlobalData_LoadEffects
 
 // @f4 0x140ce6d70  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -1702,7 +1704,7 @@ struct Owner6 {
 };
 
 // BGSSaveLoadGlobalData_lambda_1f14cd2c_operator_call: notify the optional object, then report success.
-int BGSSaveLoadGlobalData_lambda_1f14cd2c_operator_call(void* self, Owner6* apAlias)
+int BGSSaveLoadGlobalData_lambda_1f14cd2c_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -1913,56 +1915,7 @@ uint32_t BSCRC32_CRC_TESGlobal_BSIntToType(uint64_t* aData, uint32_t aInitialVal
 }   // namespace ns_BSCRC32_CRC_TESGlobal_BSIntToType
 
 // @f4 0x140ce71c0  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESGlobal_BSTScatterTableScrapAllocator {
-// Bucket of a scatter table keyed by an 8-byte value.
-struct BSTScatterTableEntry_TESGlobal_ptr_bool {
-    uint64_t Key;
-    uint64_t value;
-    BSTScatterTableEntry_TESGlobal_ptr_bool* pNext;
-};
-
-// Scatter table header; the entry storage is passed separately.
-struct ScatterTable64 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0C;
-    BSTScatterTableEntry_TESGlobal_ptr_bool* sentinel;
-};
-
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, BSTScatterTableEntry_TESGlobal_ptr_bool* apTable, uint32_t auiHashValue, const uint64_t* arKey)
-{
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry_TESGlobal_ptr_bool* pentry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry_TESGlobal_ptr_bool* pprev = 0;
-            do {
-                if (pentry->Key == *arKey) {
-                    BSTScatterTableEntry_TESGlobal_ptr_bool* pfree = pentry->pNext;
-                    removed = true;
-                    if (pfree == table->sentinel) {
-                        if (pprev) {
-                            pprev->pNext = table->sentinel;
-                        }
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_TESGlobal_ptr_bool), pfree, sizeof(BSTScatterTableEntry_TESGlobal_ptr_bool));
-                        pfree->pNext = 0;
-                    }
-                    ++table->freeCount;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESGlobal_BSTScatterTableScrapAllocator
+template bool BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableKernel::ConditionalRemoveAt(BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableEntry*, unsigned int, TESGlobal* const&, BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x140ce7290  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_AddToGlobalsMapFunctor {
@@ -2208,47 +2161,7 @@ template void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID, SaveGlobalsFunctor
 }   // namespace ns_TESDataHandler_ForEachFormOfType_SaveGlobalsFunctor
 
 // @f4 0x140ce7430  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_TESGlobal_BSTScatterTableScrapAllocator {
-extern "C" void ScrapHeap_Deallocate(void* alloc, void* ptr);
-struct BSTScatterTableEntry_TESGlobal_ptr_bool {
-    uint64_t key;
-    uint64_t val;
-    BSTScatterTableEntry_TESGlobal_ptr_bool* pNext;
-};
-struct BSTScatterTableBase {
-    uint32_t u0;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    uint64_t pTerminator;
-    void* pThreadScrapHeap;
-    BSTScatterTableEntry_TESGlobal_ptr_bool* pTable;
-};
-typedef void (*DestroyFn)(void*, void*);
-void BSTScatterTableBase_KillTable_TESGlobal_BSTScatterTableScrapAllocator(BSTScatterTableBase* m, DestroyFn aFunctor, bool abFreeMemory) {
-    BSTScatterTableEntry_TESGlobal_ptr_bool* pentry = m->pTable;
-    if (pentry) {
-        uint32_t uisize = m->uiSize;
-        while (uisize) {
-            --uisize;
-            if (pentry->pNext) {
-                aFunctor(&pentry->key, &pentry->val);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            ScrapHeap_Deallocate(m->pThreadScrapHeap, m->pTable);
-            m->uiSize = 0;
-            m->pTable = 0;
-        }
-    } else {
-        m->uiSize = 0;
-    }
-    m->uiFree = m->uiSize;
-    m->uiLastFree = m->uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_TESGlobal_BSTScatterTableScrapAllocator
+template void BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableBase::KillTable(void (&)(TESGlobal* const&, const bool&), bool);
 
 // @f4 0x140ce74d0  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESImageSpaceModifier {
@@ -2271,101 +2184,13 @@ bool BGSLoadGameBuffer_LoadFormID_TESImageSpaceModifier(Reader* reader, TESImage
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESImageSpaceModifier
 
 // @f4 0x140ce7530  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_TESGlobal_ptr_bool
-{
-    uint64_t Key;
-    uint8_t Value;
-    BSTScatterTableEntry_TESGlobal_ptr_bool* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_TESGlobal_ptr_bool* pTerminator;
-};
-
-extern BSTScatterTableEntry_TESGlobal_ptr_bool* BSTScatterTableKernel_GetNewEntry_TESGlobal_bool(BSTScatterTableKernel* table, BSTScatterTableEntry_TESGlobal_ptr_bool* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline void Fill(BSTScatterTableEntry_TESGlobal_ptr_bool* entry, BSTScatterTableEntry_TESGlobal_ptr_bool* next, const uint64_t* key, const uint8_t* value)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry_TESGlobal_ptr_bool* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_TESGlobal_ptr_bool* start, const uint64_t* key)
-{
-    BSTScatterTableEntry_TESGlobal_ptr_bool* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_TESGlobal_ptr_bool* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint8_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_TESGlobal_ptr_bool* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Fill(phead, table->pTerminator, aKey, aValue);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry_TESGlobal_ptr_bool* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry_TESGlobal_ptr_bool* pentry = BSTScatterTableKernel_GetNewEntry_TESGlobal_bool(table, entries);
-                if (pentry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_TESGlobal_ptr_bool* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Fill(pentry, phead->pNext, aKey, aValue);
-                        phead->pNext = pentry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        pcoll->pNext = pentry;
-                        Fill(phead, table->pTerminator, aKey, aValue);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor
+template bool BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableKernel::SetAt(BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableEntry*, unsigned int, TESGlobal* const&, const bool&, BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140ce76a0  bscore/BSTScatterTable.h:1058
 void BSTScatterTableBase_Rehash_TESGlobal_bool(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_TESGlobal_bool_BSTScatterTableScrapAllocator_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_TESGlobal_bool(table);
-    }
-}
+template bool BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableBase::SetAtImpl(TESGlobal* const&, const bool&, BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140ce7730  bscore/bstscraphashmap.h:61
 namespace ns_BSTDefaultScrapScatterTable_TESGlobal_bool_ctor {
@@ -2405,154 +2230,19 @@ BSTDefaultScrapScatterTable_TESGlobal_ptr_bool* BSTDefaultScrapScatterTable_TESG
 }   // namespace ns_BSTDefaultScrapScatterTable_TESGlobal_bool_ctor
 
 // @f4 0x140ce7790  bscore/bsthashmap.h:151
-namespace ns_BSTHashMapBase_ctor_TESGlobal {
-struct MemoryManager;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_deadbeef_TESGlobal_bool;
-void MemoryManager_UpdateInitState(MemoryManager*,int*);
-uint64_t MemoryManager_GetThreadScrapHeap(void*);
-
-// Initializes the object and takes its database handle.
-InitObject* BSTHashMapBase_ctor_TESGlobal(InitObject* self)
-{
-    self->vtable = &BSTScatterTableKernel_deadbeef_TESGlobal_bool;
-    self->unk0c = 0;
-    self->unk10 = 0;
-    self->uiLastFree = 0;
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    DatabaseHandles handles;
-    handles.handle = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    handles.unk08 = 0;
-    self->handles = handles;
-    return self;
-}
-}   // namespace ns_BSTHashMapBase_ctor_TESGlobal
+template BSTHashMapBase<BSTHashMapTraits<TESGlobal*, bool, BSTDefaultScrapScatterTable<TESGlobal*, bool>>>::BSTHashMapBase();
 
 // @f4 0x140ce77f0  bscore/BSTScatterTable.h:1004
-namespace ns_BSTScatterTableBase_ctor_TESGlobal {
-extern const char BSTScatterTableKernel_deadbeef_TESGlobal_bool[];
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(char* storage, int* flag);
-uint64_t MemoryManager_GetThreadScrapHeap(char* storage);
-
-struct Handle {
-    uint64_t pThreadScrapHeap;
-    uint64_t pTable;
-};
-
-struct BSTScatterTableBase {
-    int field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    const void* pTerminator;
-    Handle handle;
-};
-
-BSTScatterTableBase* BSTScatterTableBase_ctor_TESGlobal(BSTScatterTableBase* entry)
-{
-    entry->pTerminator = BSTScatterTableKernel_deadbeef_TESGlobal_bool;
-    entry->uiSize = 0;
-    entry->uiFree = 0;
-    entry->uiLastFree = 0;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handle handle = {MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), 0};
-    entry->handle = handle;
-    return entry;
-}
-}   // namespace ns_BSTScatterTableBase_ctor_TESGlobal
+template BSTScatterTableBase<BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableTraits>::BSTScatterTableBase();
 
 // @f4 0x140ce78c0  bscore/bstscraphashmap.h:32
-namespace ns_BSTScatterTableScrapAllocator_ctor_TESGlobal {
-struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
-
-void* BSTScatterTableScrapAllocator_ctor_TESGlobal(BSTScatterTableScrapAllocator* apArg1)
-{
-    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableScrapAllocator_ctor_TESGlobal
+template BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESGlobal*, bool, BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
 
 // @f4 0x140ce7900  bscore/bstscraphashmap.h:81
-namespace ns_BSTScrapHashMap_TESGlobal_bool_ctor {
-struct MemoryManager;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_deadbeef_TESGlobal_bool;
-void MemoryManager_UpdateInitState(MemoryManager*,int*);
-uint64_t MemoryManager_GetThreadScrapHeap(void*);
-
-// Initializes the object and takes its database handle.
-InitObject* BSTScrapHashMap_TESGlobal_bool_ctor(InitObject* self)
-{
-    self->vtable = &BSTScatterTableKernel_deadbeef_TESGlobal_bool;
-    self->unk0c = 0;
-    self->unk10 = 0;
-    self->uiLastFree = 0;
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    DatabaseHandles handles;
-    handles.handle = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    handles.unk08 = 0;
-    self->handles = handles;
-    return self;
-}
-}   // namespace ns_BSTScrapHashMap_TESGlobal_bool_ctor
+template BSTScrapHashMap<TESGlobal*, bool>::BSTScrapHashMap();
 
 // @f4 0x140ce79f0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_TESGlobal_bool {
-struct Entry {
-    void* field_00;
-    void* field_08;
-    void* field_10;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    void* pThreadScrapHeap;
-    Entry* pTable;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool(void* entry, void* field);
-void ScrapHeap_Deallocate(void* allocator, void* memory);
-
-// Generic: releases the entries of a table and its storage, then clears the table.
-void BSTScatterTableBase_dtor_TESGlobal_bool(BSTScatterTableBase* table)
-{
-    Entry* entry = table->pTable;
-    if (entry) {
-        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool(entry, &entry->field_08);
-                entry->field_10 = 0;
-            }
-            ++entry;
-        }
-        ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
-        table->uiSize = 0;
-        table->uiFree = 0;
-        table->pTable = 0;
-        table->uiLastFree = 0;
-        return;
-    }
-    table->uiSize = 0;
-    table->uiFree = 0;
-    table->uiLastFree = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_TESGlobal_bool
+template BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140ce7b50  game/savegame/BGSSaveLoadGlobalData.cpp:831
 namespace ns_AddToGlobalsMapFunctor_operator_call {
@@ -2702,62 +2392,13 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESGlobal_bool(void** self, uint
 }
 
 // @f4 0x140ce7ea0  bscore/BSTScatterTable.h:236
-// BSTScatterTableEntry<TESGlobal*, bool>: one slot of the hash table.
-struct TESGlobalBoolEntry {
-    void* Key;
-    bool Value;
-    TESGlobalBoolEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys TESGlobal* and values bool: the counts of a hash table.
-struct TESGlobalBoolEntryKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    TESGlobalBoolEntry* GetNewEntry(TESGlobalBoolEntry* apTable);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-TESGlobalBoolEntry* TESGlobalBoolEntryKernel::GetNewEntry(TESGlobalBoolEntry* apTable)
-{
-    TESGlobalBoolEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
+template BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableEntry* BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableKernel::GetNewEntry(BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableEntry*);
 
 // @f4 0x140ce7f40  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_TESGlobal_Hash {
-// Hashes one 64-bit value and stores the result through the first pointer.
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-// Hashes the value the caller points at, starting from a zero seed.
-uint32_t BSTScatterTableDefaultHashPolicy_TESGlobal_Hash(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_TESGlobal_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<TESGlobal*>::Hash(TESGlobal* const&) const;
 
 // @f4 0x140ce7fb0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool(TESGlobal* const&, const bool&)
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool
+template void BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableKernel::NoOpFunctor(TESGlobal* const&, const bool&);
 
 // @f4 0x140ce7fc0  shared/tesforms/world/ImageSpaceModifierInstance.h:72
 struct C {
@@ -2793,17 +2434,10 @@ int ImageSpaceModifierInstance_QFlags(const UnknownRecord* record)
 }
 
 // @f4 0x140ce7fe0  bscore/BSTScatterTable.h:1615
-// Returns its argument unchanged; the identity accessor.
-void* BSTScatterTableDefaultKVStorage_TESGlobal_bool_QKey(void* object)
-{
-    return object;
-}
+template TESGlobal* const& BSTScatterTableDefaultKVStorage<TESGlobal*, bool>::QKey() const;
 
 // @f4 0x140ce7ff0  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_TESGlobal_bool_BSTScatterTableDefaultKVStorage_QKey(void* value)
-{
-    return value;
-}
+template TESGlobal* const& BSTScatterTableEntry<TESGlobal*, bool, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140ce8000  shared/tesforms/world/ImageSpaceModifierInstance.h:95
 struct Record
@@ -2864,233 +2498,31 @@ float ImageSpaceModifierInstance_QStrength(Self* self)
 }
 
 // @f4 0x140ce8020  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESGlobal_bool {
-extern char BSTScatterTableKernel_deadbeef_TESGlobal_bool;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_TESGlobal_bool() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_TESGlobal_bool() const
-{
-    return &BSTScatterTableKernel_deadbeef_TESGlobal_bool;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESGlobal_bool
+template BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableEntry* BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableKernel::QTerminatorAddr();
 
 // @f4 0x140ce8030  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_TESGlobal_bool_QValue {
-struct BSTScatterTableDefaultKVStorage_TESGlobal_ptr_bool {
-    uint64_t Key;
-    uint8_t Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_TESGlobal_bool_QValue(BSTScatterTableDefaultKVStorage_TESGlobal_ptr_bool* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_TESGlobal_bool_QValue
+template const bool& BSTScatterTableDefaultKVStorage<TESGlobal*, bool>::QValue() const;
 
 // @f4 0x140ce8040  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_TESGlobal_bool {
-struct BSTScatterTableEntry_TESGlobal_ptr_bool {
-    uint64_t Key;
-    uint8_t Value;
-};
-
-void* BSTScatterTableEntry_QValue_TESGlobal_bool(BSTScatterTableEntry_TESGlobal_ptr_bool* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_TESGlobal_bool
+template const bool& BSTScatterTableEntry<TESGlobal*, bool, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140ce8050  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_TESGlobal_bool {
-// Element of the hashed array (0x18 bytes).
-struct BSTScatterTableEntry_TESGlobal_ptr_bool {
-    void* Key;
-    void* f08;
-    void* pNext;
-};
-
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTScatterTableBase {
-public:
-    uint32_t unk00;         // +0x00
-    uint32_t uiSize;           // +0x04 count
-    uint32_t uiFree;           // +0x08
-    uint32_t uiLastFree;           // +0x0c
-    uint32_t unk10;         // +0x10
-    uint32_t unk14;         // +0x14
-    void* pThreadScrapHeap;              // +0x18 allocator context
-    BSTScatterTableEntry_TESGlobal_ptr_bool* pTable;     // +0x20 data
-
-    void BSTScatterTableBase_Rehash_TESGlobal_bool();
-};
-
-extern void* ScrapHeap_Allocate(void*, uint64_t, int);
-extern void BSCRC32_GenerateCRC_uint64(int*, void*, int);
-extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESGlobal(BSTScatterTableBase*, BSTScatterTableEntry_TESGlobal_ptr_bool*, int, BSTScatterTableEntry_TESGlobal_ptr_bool*);
-extern void ScrapHeap_Deallocate(void*, void*);
-
-void BSTScatterTableBase::BSTScatterTableBase_Rehash_TESGlobal_bool()
-{
-    uint32_t count = uiSize;
-    BSTScatterTableEntry_TESGlobal_ptr_bool* poldTable = pTable;
-    uint32_t uinewsize = count ? count * 2 : 8;
-    BSTScatterTableEntry_TESGlobal_ptr_bool* data = (BSTScatterTableEntry_TESGlobal_ptr_bool*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)uinewsize * sizeof(BSTScatterTableEntry_TESGlobal_ptr_bool), 16);
-    uiSize = uinewsize;
-    uiFree = uinewsize;
-    pTable = data;
-    uiLastFree = uinewsize;
-    if (data) {
-        BSTScatterTableEntry_TESGlobal_ptr_bool* q = data;
-        for (uint32_t i = uinewsize; i != 0; --i) {
-            q->pNext = 0;
-            ++q;
-        }
-    }
-    if (poldTable) {
-        BSTScatterTableEntry_TESGlobal_ptr_bool* pentry = poldTable;
-        uint32_t uioldsize = count;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->pNext) {
-                int h;
-                BSCRC32_GenerateCRC_uint64(&h, pentry->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESGlobal(this, pTable, h, pentry);
-            }
-            ++pentry;
-        }
-        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_TESGlobal_bool
+template void BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableBase::Rehash();
 
 // @f4 0x140ce8120  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_TESGlobal_BSTDefaultScrapScatterTable {
-struct UnkTable
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* pTable;
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkTable table;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_TESGlobal_BSTScatterTableScrapAllocator(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove_TESGlobal_BSTDefaultScrapScatterTable(UnkOwner* owner, uint64_t* aKey)
-{
-    UnkTable* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_TESGlobal_BSTScatterTableScrapAllocator(table, table->pTable, hash, aKey, &result);
-}
-}   // namespace ns_BSTHashMapBase_Remove_TESGlobal_BSTDefaultScrapScatterTable
+template bool BSTScrapHashMap<TESGlobal*, bool>::MapBase::Remove(TESGlobal* const&);
 
 // @f4 0x140ce8170  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_TESGlobal_BSTScatterTableScrapAllocator {
-struct ScatterTable64;
-struct ScatterTableEntry64;
-
-bool BSTScatterTableKernel_ConditionalRemoveAt_TESGlobal_BSTScatterTableScrapAllocator(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
-
-// Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_TESGlobal_BSTScatterTableScrapAllocator(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
-{
-    RemovedEntry functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESGlobal_BSTScatterTableScrapAllocator(table, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_TESGlobal_BSTScatterTableScrapAllocator
+template bool BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableKernel::Remove(BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableEntry*, unsigned int, TESGlobal* const&);
 
 // @f4 0x140ce8190  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_TESGlobal_BSTScatterTableScrapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_TESGlobal_BSTScatterTableScrapAllocator(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
-
-bool BSTScatterTableBase_RemoveImpl_TESGlobal_BSTScatterTableScrapAllocator(HashMap* a_map, void** aKey)
-{
-	uint32_t hash;
-	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_TESGlobal_BSTScatterTableScrapAllocator(a_map, a_map->entries, hash, aKey, &result);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_TESGlobal_BSTScatterTableScrapAllocator
+template bool BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableBase::RemoveImpl(TESGlobal* const&);
 
 // @f4 0x140ce8200  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESGlobal {
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_TESGlobal_bool(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESGlobal(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESGlobal_bool(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESGlobal
+template bool BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableKernel::SetAt(BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableEntry*, unsigned int, BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableEntry*);
 
 // @f4 0x140ce8350  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESGlobal {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_TESGlobal_bool(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESGlobal(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_TESGlobal_bool(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESGlobal
+template bool BSTDefaultScrapScatterTable<TESGlobal*, bool>::TableBase::SetAtImpl(TESGlobal* const&, const bool&);
 
 // @f4 0x142a9c560  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadGlobalData {
@@ -3564,7 +2996,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadGlobalData
 
 // @f4 0x142bd8040
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadGlobalData()
 {
@@ -3572,7 +3004,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoad
 
 // @f4 0x142bd8050
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadGlobalData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadGlobalData()
 {
@@ -3581,7 +3013,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSa
 
 // @f4 0x142bd8060
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadGlobalData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadGlobalData()
 {
@@ -3590,7 +3022,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadG
 
 // @f4 0x142bd8070
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadGlobalData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadGlobalData()
 {
@@ -3599,7 +3031,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadGlo
 
 // @f4 0x142bd8080
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadGlobalData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadGlobalData()
 {
@@ -3608,7 +3040,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadGlobalDat
 
 // @f4 0x142bd8090
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
 void BSFixedString_dtor(void *object);
@@ -3618,7 +3050,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSSave
 
 // @f4 0x142bd80a0
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes;
 void BSFixedString_dtor(void *object);
@@ -3628,7 +3060,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSSav
 
 // @f4 0x142bd80b0
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3638,7 +3070,7 @@ void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeN
 
 // @f4 0x142bd80c0
 namespace ns_atexit_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureRangeExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3648,7 +3080,7 @@ void atexit_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_Type
 
 // @f4 0x142bd80d0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
 void BSFixedString_dtor(void *object);
@@ -3658,7 +3090,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSSaveLoadGlobalDat
 
 // @f4 0x142bd80e0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandom,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3668,7 +3100,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 
 // @f4 0x142bd80f0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandomExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 void BSFixedString_dtor(void *object);
@@ -3678,7 +3110,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSSaveLoadGlo
 
 // @f4 0x142bd8100
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequence,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3688,7 +3120,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeNam
 
 // @f4 0x142bd8110
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequenceExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState;
 void BSFixedString_dtor(void *object);
@@ -3698,7 +3130,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSSaveLoadG
 
 // @f4 0x142bd8120
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneous,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;
 void BSFixedString_dtor(void *object);
@@ -3708,7 +3140,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSSaveLoadGlobal
 
 // @f4 0x142bd8130
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneousExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_dtor(void *object);
@@ -3717,7 +3149,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSSaveL
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSSaveLoadGlobalData
 
 // @f4 0x142bd8140
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStacked,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3726,7 +3158,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 
 // @f4 0x142bd8150
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStackedExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
 void BSFixedString_dtor(void *object);
@@ -3736,7 +3168,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSSaveLoadGl
 
 // @f4 0x142bd8160
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSSaveLoadGlobalData;
 void BSFixedString_dtor(void *object);
@@ -3746,7 +3178,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSSaveLoadGlobalData() { BSFixe
 
 // @f4 0x142bd8170
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSSaveLoadGlobalData;
 void BSFixedString_dtor(void *object);
@@ -3756,7 +3188,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadGlobalData() { BSFixe
 
 // @f4 0x142bd8180
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSSaveLoadGlobalData;
 void BSFixedString_dtor(void *object);
@@ -3766,7 +3198,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSSaveLoadGlobalData() { BSFixedSt
 
 // @f4 0x142bd8190
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSSaveLoadGlobalData;
 void BSFixedString_dtor(void *object);
@@ -3776,7 +3208,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSSaveLoadGlobalData() { BSFixedS
 
 // @f4 0x142bd81a0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSaveLoadGlobalData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSSaveLoadGlobalData;
 void BSFixedString_dtor(void *object);

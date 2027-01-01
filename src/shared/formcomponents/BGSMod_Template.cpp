@@ -2056,7 +2056,10 @@ template void BSTArray<BGSMod::Template::Item*, BSTArrayHeapAllocator>::Destruct
 extern void BGSMod_Container_GetData(void*);
 
 struct S { char pad[0x34]; uint8_t cKeywords; char rest[0x20]; };
-struct D {
+namespace BGSMod {
+namespace Template {
+struct Item {
+struct Data {
     char pad[0x18];
     uint64_t pNameKeywordA;
     uint16_t usLevelMin;
@@ -2068,8 +2071,11 @@ struct D {
     uint8_t bDefault;
     uint8_t bFullNameEditorOnly;
 };
+};
+}
+}
 
-D* BGSMod_Template_Item_GetData(S* self, D* arDest)
+BGSMod::Template::Item::Data* BGSMod_Template_Item_GetData(S* self, BGSMod::Template::Item::Data* arDest)
 {
     char* src = (char*)self + 0x10;
     arDest->cKeywords = self->cKeywords;
@@ -2256,7 +2262,7 @@ uint32_t BSStreamer_ScrapAllocator_QMaxSize(uint32_t const* self)
 }
 
 // @f4 0x140052a70  shared/formcomponents/BGSMod_Template.h:241
-struct UnkObject {
+struct BGSMod_Template_Item {
     uint64_t unk00;
     uint64_t strFullName;
     uint64_t pBuffer;
@@ -2266,7 +2272,7 @@ struct UnkObject {
     uint16_t usParent;
 };
 
-unsigned int BGSMod_Template_Item_QParent(UnkObject* self) {
+unsigned int BGSMod_Template_Item_QParent(BGSMod_Template_Item* self) {
     return self->usParent;
 }
 

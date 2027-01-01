@@ -236,7 +236,7 @@ namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESLevSpell {
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
 class Item;
-class ItemSource;
+class BSScript_Variable;
 
 class TypeInfo
 {
@@ -298,9 +298,9 @@ static inline const Variable& EmptyVariable()
 
 typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item);
 
-Item* BSScript_TypeTraits_TESLevSpell_ExtractFromVariable(ItemSource* source, void* context);
+Item* BSScript_TypeTraits_TESLevSpell_ExtractFromVariable(BSScript_Variable* source, void* context);
 
-bool BSScript_NativeFunction0_StubHandler_CallStub_TESLevSpell(ItemSource* arSelf, ItemCallback apStub, void* apVM, uint32_t auiStackID, Variable* arRetValue)
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESLevSpell(BSScript_Variable* arSelf, ItemCallback apStub, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool found = true;
     Item* self = BSScript_TypeTraits_TESLevSpell_ExtractFromVariable(arSelf, apVM);
@@ -752,7 +752,7 @@ void init_ScriptShared_sUserFlagConditional_BGSTESLevSpellBindings()
 
 // @f4 0x142bfa2e0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESLevSpellBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESLevSpellBindings;
 void BSFixedString_dtor(void *object);
@@ -762,7 +762,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESLevSpellBindings() { BSFix
 
 // @f4 0x142bfa2f0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESLevSpellBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESLevSpellBindings;
 void BSFixedString_dtor(void *object);
@@ -772,7 +772,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESLevSpellBindings() { BSFix
 
 // @f4 0x142bfa300
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESLevSpellBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESLevSpellBindings;
 void BSFixedString_dtor(void *object);
@@ -782,7 +782,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESLevSpellBindings() { BSFixedS
 
 // @f4 0x142bfa310
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESLevSpellBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESLevSpellBindings;
 void BSFixedString_dtor(void *object);
@@ -792,7 +792,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESLevSpellBindings() { BSFixed
 
 // @f4 0x142bfa320
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevSpellBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESLevSpellBindings;
 void BSFixedString_dtor(void *object);
@@ -802,7 +802,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevSpellBindin
 
 // @f4 0x142bfa330
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSTESLevSpellBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSTESLevSpellBindings;
 void BSFixedString_dtor(void *object);

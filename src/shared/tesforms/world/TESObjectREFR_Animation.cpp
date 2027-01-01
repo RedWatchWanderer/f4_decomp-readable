@@ -1587,7 +1587,7 @@ extern "C" void BSFixedString_ctor(void* pString);
 // Initialises a smart pointer to null.  src: traced callee
 extern "C" void SubgraphIdentifier_ctor_BSSubGraphDataTypes(void* pPointer);
 
-// The object with two fixed strings, a pointer and a flag.  src: reasoned name
+// The object with two fixed strings, a pointer and a flag.  src: PDB 1.10.155 (name)
 struct BGSBehaviorRootData {
     uint8_t IdleManagerRootToUse[0x08];   // +0x00
     uint8_t BehaviorRootFilename[0x08];   // +0x08
@@ -2424,12 +2424,12 @@ namespace ns_BipedAnim_ForEachBipedObject_UpdateAnimationBIPObjectVisitor {
 struct BipedAnim {
     char pad[0x10];
     BIPOBJECT object[0x2c];
-    bool ForEachBipedObject(void* dest);
+    void ForEachBipedObject(void* dest);
 };
 
 bool UpdateAnimationBIPObjectVisitor_operator_call(void* dest, uint32_t* index, BIPOBJECT* item);
 
-bool BipedAnim::ForEachBipedObject(void* visitor)
+void BipedAnim::ForEachBipedObject(void* visitor)
 {
     bool ok = true;
     for (uint32_t i = 0; i < 0x2c; ++i) {
@@ -2438,7 +2438,6 @@ bool BipedAnim::ForEachBipedObject(void* visitor)
         uint32_t index = i;
         ok = UpdateAnimationBIPObjectVisitor_operator_call(visitor, &index, &object[i]);
     }
-    return ok;
 }
 }   // namespace ns_BipedAnim_ForEachBipedObject_UpdateAnimationBIPObjectVisitor
 
@@ -3220,7 +3219,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Animation() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Animation() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3229,7 +3228,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Animation);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Animation);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Animation
 
@@ -3326,10 +3325,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_Animation {
 extern float fHk2BSScaleSC_TESObjectREFR_Animation;
 extern float fBS2HkScaleSC_TESObjectREFR_Animation;
 
-float init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_Animation()
+void init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_Animation()
 {
     fBS2HkScaleSC_TESObjectREFR_Animation = 1.0f / fHk2BSScaleSC_TESObjectREFR_Animation;
-    return 1.0f / fHk2BSScaleSC_TESObjectREFR_Animation;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_Animation
 
@@ -3340,7 +3338,7 @@ extern "C" float vBS2HkScaleSC_TESObjectREFR_Animation;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectREFR_Animation;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESObjectREFR_Animation;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESObjectREFR_Animation()
 {
     float v = fBS2HkScaleSC_TESObjectREFR_Animation;
@@ -3357,7 +3355,7 @@ extern "C" float vHk2BSScaleSC_TESObjectREFR_Animation;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectREFR_Animation;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESObjectREFR_Animation;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESObjectREFR_Animation()
 {
     float v = fHk2BSScaleSC_TESObjectREFR_Animation;
@@ -3370,7 +3368,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectREFR_Animation()
 // @f4 0x142b6a340
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3384,7 +3382,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b6a3a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Animation()
 {
@@ -3392,7 +3390,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectRE
 
 // @f4 0x142b6a3b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectREFR_Animation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectREFR_Animation()
 {
@@ -3401,7 +3399,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESOb
 
 // @f4 0x142b6a3c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Animation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Animation()
 {
@@ -3410,7 +3408,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREF
 
 // @f4 0x142b6a3d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR_Animation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR_Animation()
 {
@@ -3419,7 +3417,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR_Ani
 
 // @f4 0x142b6a3e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR_Animation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR_Animation()
 {
@@ -3428,7 +3426,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR_
 
 // @f4 0x142b6a3f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Animation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Animation()
 {

@@ -839,7 +839,7 @@ public:
     void Stop();
 };
 
-// src: reasoned; clears flag 0x2000 and calls vtable slot 20. Name unknown.
+// src: reasoned; clears flag 0x2000 and calls vtable slot 20.
 void BSGameSound::Stop()
 {
     uiStateFlags &= ~0x2000u;
@@ -1077,7 +1077,7 @@ public:
     void SetEmitterPosition(const NiPoint3& position);
 };
 
-// src: reasoned; stores the position and calls vtable slot 27 to apply it. Name unknown.
+// src: reasoned; stores the position and calls vtable slot 27 to apply it.
 void BSGameSound::SetEmitterPosition(const NiPoint3& arPosition)
 {
     BackupPosition = arPosition;
@@ -1629,10 +1629,10 @@ struct BSISoundOutputModel {
 };
 
 
-void BSISoundOutputModel_GetAttenuatesWithDistance(__int64 self)
+bool BSISoundOutputModel_GetAttenuatesWithDistance(__int64 self)
 {
     (*(__int64*)((char*)(self)));
-    ((BSISoundOutputModel*)(self))->DoGetAttenuatesWithDistance();
+    return ((BSISoundOutputModel*)(self))->DoGetAttenuatesWithDistance();
 }
 }   // namespace ns_BSISoundOutputModel_GetAttenuatesWithDistance
 
@@ -1707,10 +1707,10 @@ struct BSISoundOutputModel {
 };
 
 
-void BSISoundOutputModel_GetStaticAttenuation(__int64 self)
+unsigned short BSISoundOutputModel_GetStaticAttenuation(__int64 self)
 {
     (*(__int64*)((char*)(self)));
-    ((BSISoundOutputModel*)(self))->DoGetStaticAttenuation();
+    return ((BSISoundOutputModel*)(self))->DoGetStaticAttenuation();
 }
 }   // namespace ns_BSISoundOutputModel_GetStaticAttenuation
 
@@ -1722,10 +1722,10 @@ struct BSISoundOutputModel {
 };
 
 
-void BSISoundOutputModel_GetUsesHRTF(__int64 self)
+bool BSISoundOutputModel_GetUsesHRTF(__int64 self)
 {
     (*(__int64*)((char*)(self)));
-    ((BSISoundOutputModel*)(self))->DoGetUsesHRTF();
+    return ((BSISoundOutputModel*)(self))->DoGetUsesHRTF();
 }
 }   // namespace ns_BSISoundOutputModel_GetUsesHRTF
 

@@ -12,7 +12,7 @@ void cleanupLoadedObjecthclSkinOperatorBoneInfluence()
 
 // @f4 0x141e01550  Havok/cloth/cloth/classes/reflections/hclSkinOperatorReflection.cpp:153
 namespace ns_cleanupLoadedObjecthclSkinOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclSkinOperator;
 

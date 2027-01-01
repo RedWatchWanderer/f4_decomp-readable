@@ -555,13 +555,13 @@ hkGeometryUtils::Node::Node(unsigned int vertexIndex)
 }   // namespace ns_hkGeometryUtils_Node_ctor_uint
 
 // @f4 0x1418348f0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:111
-struct SortTriple
+struct hkGeometryUtils_Node_Triangle
 {
     unsigned int m_indices[3]; // +0x0
     unsigned int m_sortedIndices[3]; // +0xC
 };
 
-SortTriple* hkGeometryUtils_Node_Triangle_ctor(SortTriple* state, uint32_t a, uint32_t b, uint32_t c)
+hkGeometryUtils_Node_Triangle* hkGeometryUtils_Node_Triangle_ctor(hkGeometryUtils_Node_Triangle* state, uint32_t a, uint32_t b, uint32_t c)
 {
     state->m_indices[0] = a;
     state->m_sortedIndices[0] = a;

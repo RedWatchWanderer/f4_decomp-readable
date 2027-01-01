@@ -32,6 +32,8 @@
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x141c95c20  bsmain/BSTextureDB.cpp:143
 namespace ns_BSTextureDB_DBTraits_IsReleasable {
 struct NiPointer_NiTexture;
@@ -2716,7 +2718,7 @@ void* BSTSmallArray_ctor_BSTextureDB_2(Object* obj)
 
 // @f4 0x141c993a0  bsresource/bsresourceentry.h:146
 namespace ns_BSResource_Entry_ctor_NiTexture_BSTextureDB_uint {
-void BSResource_EntryBase_ctor_uint(void*);
+void BSResource_EntryBase_ctor_uint(void*, const BSResource::ID&, unsigned int);
 
 struct Object
 {
@@ -2726,9 +2728,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_NiTexture_BSTextureDB_uint(void* apArg1)
+void* BSResource_Entry_ctor_NiTexture_BSTextureDB_uint(void* apArg1, const BSResource::ID& arNameID, unsigned int aInitialCtrl)
 {
-    BSResource_EntryBase_ctor_uint(apArg1);
+    BSResource_EntryBase_ctor_uint(apArg1, arNameID, aInitialCtrl);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -4363,7 +4365,7 @@ void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases(void* base)
 // @f4 0x141c9b130  bsresource/BSResourceEntryDB.h:768
 namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB_NiPointer_NiTexture_IEntryDB {
 struct Resource;
-struct ResourceRequest;
+struct BSResource_IEntryDB;
 struct ResourceRegistry;
 
 struct FixedString
@@ -4403,18 +4405,18 @@ struct ResourcePool
         return *reinterpret_cast<ReleaseRing*>(reinterpret_cast<char*>(this) + 0x22600);
     }
 
-    void BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB_NiPointer_NiTexture_IEntryDB(Resource* resource, ResourceRequest* request);
+    void BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB_NiPointer_NiTexture_IEntryDB(Resource* resource, BSResource_IEntryDB* request);
 };
 
 void BSFixedString_ctor(FixedString* text);
 void BSFixedString_dtor(FixedString* text);
 void* BSResource_Streamer_PopMatchingEntry_NiTexture(ResourceRegistry* registry, Resource* resource, LookupResult* result);
 void BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(ResourcePool* pool, Resource* resource, LookupResult* result, bool immediate);
-uint32_t BSResource_EntryDBBaseUtil_ForceWaitAction(Resource* resource, ResourceRequest* request);
+uint32_t BSResource_EntryDBBaseUtil_ForceWaitAction(Resource* resource, BSResource_IEntryDB* request);
 void BSResource_EntryQueue_Push_NiTexture(DeferredQueue* queue, Resource* resource);
 
 // BSResource::EntryDBBase<...>::ForceLoadEntry  // src: PDB 1.10.155
-void ResourcePool::BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB_NiPointer_NiTexture_IEntryDB(Resource* apEntry, ResourceRequest* arIEntryDB)
+void ResourcePool::BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB_NiPointer_NiTexture_IEntryDB(Resource* apEntry, BSResource_IEntryDB* arIEntryDB)
 {
     LookupResult cargs;
     cargs.entry = 0;
@@ -5239,7 +5241,7 @@ BSResource::Entry<NiPointer<NiTexture>,
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Request_ID {
 struct ResourceManager;
 struct ResourceLoader;
-struct ResourceName;
+struct BSResource_ID;
 struct ResourceHandle;
 struct LoadContext;
 
@@ -5250,10 +5252,10 @@ enum LoadResult
 
 extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 
-LoadResult BSResource_EntryDBBase_Request_BSTextureDB_char(ResourceLoader* loader, void* owner, const ResourceName* name,
+LoadResult BSResource_EntryDBBase_Request_BSTextureDB_char(ResourceLoader* loader, void* owner, const BSResource_ID* name,
                         ResourceHandle* result, bool create, uint32_t flags, LoadContext* context);
 
-LoadResult BSResource_EntryDB_BSTextureDB_DBTraits_Request_ID(ResourceManager* manager, const ResourceName* arNameID, ResourceHandle* arResult,
+LoadResult BSResource_EntryDB_BSTextureDB_DBTraits_Request_ID(ResourceManager* manager, const BSResource_ID* arNameID, ResourceHandle* arResult,
                         bool abCreateIfNotExist, uint32_t aPriority, LoadContext* aArgs)
 {
     ResourceLoader* loader = reinterpret_cast<ResourceLoader*>(reinterpret_cast<char*>(manager) + 0x100);

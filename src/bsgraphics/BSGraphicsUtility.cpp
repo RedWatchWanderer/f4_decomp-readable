@@ -1453,7 +1453,7 @@ extern "C" void BSGraphics_Renderer_SetClearColor(void* aLog, float aX, float aY
 // The log channel.  src: reasoned name
 extern "C" char BSGraphics_gRenderer[];
 
-// The four-float point.  src: reasoned name
+// The four-float point.  src: PDB 1.10.155 (name)
 struct NiColorA
 {
     float r;  // 0x00
@@ -6992,7 +6992,7 @@ void InitializeCustomizationRemapNewBonesDataFixedString()
 }   // namespace ns_init_BSGraphics_Utility_CustomizationRemapNewBonesExtraDataKey
 
 // @f4 0x142bff6c0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGraphics::Utility::CustomizationRemapExtraDataKey'
 
 extern char CustomizationRemapExtraDataKey;
 void BSFixedString_dtor(void *object);
@@ -7001,7 +7001,7 @@ void atexit_BSGraphics_Utility_CustomizationRemapExtraDataKey() { BSFixedString_
 
 // @f4 0x142bff6d0
 namespace ns_atexit_BSGraphics_Utility_CustomizationRemapNewBonesExtraDataKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGraphics::Utility::CustomizationRemapNewBonesExtraDataKey'
 
 extern char CustomizationRemapNewBonesExtraDataKey;
 void BSFixedString_dtor(void *object);

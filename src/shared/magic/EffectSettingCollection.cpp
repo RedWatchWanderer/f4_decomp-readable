@@ -59,10 +59,9 @@ template <class T> struct BSSimpleList {
 };
 typedef BSSimpleList<EffectSetting *> RecordList;
 extern RecordList EffectSettingCollection_Instance;
-struct EffectFilter;
-bool EffectSetting_FilterCompare(EffectSetting *, const EffectFilter *, bool, unsigned);
+bool EffectSetting_FilterCompare(EffectSetting *, const EffectSetting *, bool, unsigned);
 
-RecordList *EffectSettingCollection_GetEffectSettings(const EffectFilter *apFilter, bool abAnyFlags,
+RecordList *EffectSettingCollection_GetEffectSettings(const EffectSetting *apFilter, bool abAnyFlags,
                           unsigned aiFlagsNotSet, bool abSortByEffectName) {
   RecordList *presult = new RecordList;
   for (RecordList *source = &EffectSettingCollection_Instance; source; source = source->m_pkNext) {
@@ -593,12 +592,12 @@ void* EffectSettingCollection_ctor(void* storage)
 
 // @f4 0x140072d10  shared/magic/EffectSettingCollection.cpp:64
 // src: PDB 1.10.155 name EffectSettingCollection::~EffectSettingCollection.
-struct EffectCollection;
-extern void EffectSettingCollection_ClearData(EffectCollection* collection);
-extern void BSSimpleList_EffectSetting_dtor(EffectCollection* collection);
+struct EffectSettingCollection;
+extern void EffectSettingCollection_ClearData(EffectSettingCollection* collection);
+extern void BSSimpleList_EffectSetting_dtor(EffectSettingCollection* collection);
 
 // description (ours): performs both stages of collection cleanup.
-void EffectSettingCollection_dtor(EffectCollection* collection)
+void EffectSettingCollection_dtor(EffectSettingCollection* collection)
 {
     EffectSettingCollection_ClearData(collection);
     BSSimpleList_EffectSetting_dtor(collection);
@@ -877,7 +876,7 @@ void atexit_EffectSettingCollection_Instance()
 
 // @f4 0x142b530f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection()
 {
@@ -885,7 +884,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetti
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection
 
 // @f4 0x142b53100
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSettingCollection()
 {

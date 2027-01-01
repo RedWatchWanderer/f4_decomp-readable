@@ -2725,11 +2725,13 @@ namespace ns_BSScriptInternalCodeTasklet_lambda_a448cbea_operator_call {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
-struct BSScriptVariable;
+namespace BSScript {
+struct Variable;
+}
 struct BSScript_Array;
 struct BSScriptArrayPtr;
 
-const BSScriptArrayPtr& BSScript_Variable_AsArrayReference(const BSScriptVariable* apVar);
+const BSScriptArrayPtr& BSScript_Variable_AsArrayReference(const BSScript::Variable* apVar);
 void BSScript_Array_dtor(BSScript_Array* apArray);
 void MemoryManager_UpdateInitState(void* apManager, int32_t* apInitState);
 void MemoryManager_Deallocate(void* apManager, void* apMemory, bool abAligned);
@@ -2765,7 +2767,7 @@ struct BSScriptArrayPtr {
     }
 };
 
-void BSScriptInternalCodeTasklet_lambda_a448cbea_operator_call(void* apSelf, const BSScriptVariable& arLockVar)
+void BSScriptInternalCodeTasklet_lambda_a448cbea_operator_call(void* apSelf, const BSScript::Variable& arLockVar)
 {
     (void)apSelf;
     BSScriptArrayPtr spArray(BSScript_Variable_AsArrayReference(&arLockVar));
@@ -4043,7 +4045,9 @@ void BSScript_ErrorLogger_PostError_lambda_0036e789(void* logger, void* aFunctor
 
 // @f4 0x14277da30  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_03f40d5b {
-struct ScriptLog;
+namespace BSScript {
+struct ErrorLogger;
+}
 
 struct CachedErrorMessage
 {
@@ -4058,9 +4062,9 @@ void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* error);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* error);
 void BSFixedString_ctor(FixedString* text);
 void BSFixedString_dtor(FixedString* text);
-void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ScriptLog* log, CachedErrorMessage* error, uint32_t severity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger* log, CachedErrorMessage* error, uint32_t severity);
 
-void BSScript_ErrorLogger_PostError_lambda_03f40d5b(ScriptLog* log, const char* aFunctorOrString, uint32_t aSeverity)
+void BSScript_ErrorLogger_PostError_lambda_03f40d5b(BSScript::ErrorLogger* log, const char* aFunctorOrString, uint32_t aSeverity)
 {
     CachedErrorMessage error;
     BSScript_ICachedErrorMessage_ctor(&error);
@@ -4191,7 +4195,9 @@ void BSScript_ErrorLogger_PostError_lambda_135c095b(void* logger, void* aFunctor
 
 // @f4 0x14277dcb0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_1f3d803f {
-struct ScriptLog;
+namespace BSScript {
+struct ErrorLogger;
+}
 
 struct CachedErrorMessage
 {
@@ -4206,9 +4212,9 @@ CachedErrorMessage* BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* error)
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* error);
 FixedString* BSFixedString_ctor(FixedString* text);
 void BSFixedString_dtor(FixedString* text);
-void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ScriptLog* log, CachedErrorMessage* error, uint32_t severity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger* log, CachedErrorMessage* error, uint32_t severity);
 
-void BSScript_ErrorLogger_PostError_lambda_1f3d803f(ScriptLog* log, const char* aFunctorOrString, uint32_t aSeverity)
+void BSScript_ErrorLogger_PostError_lambda_1f3d803f(BSScript::ErrorLogger* log, const char* aFunctorOrString, uint32_t aSeverity)
 {
     CachedErrorMessage error;
     BSScript_ICachedErrorMessage_ctor(&error);
@@ -4767,7 +4773,9 @@ void BSScript_ErrorLogger_PostError_lambda_6cc2429a(void* logger, void* aFunctor
 
 // @f4 0x14277e630  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_713d9943 {
-struct ScriptLog;
+namespace BSScript {
+struct ErrorLogger;
+}
 
 struct CachedErrorMessage
 {
@@ -4782,9 +4790,9 @@ void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* error);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* error);
 void BSFixedString_ctor(FixedString* text);
 void BSFixedString_dtor(FixedString* text);
-void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ScriptLog* log, CachedErrorMessage* error, uint32_t severity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger* log, CachedErrorMessage* error, uint32_t severity);
 
-void BSScript_ErrorLogger_PostError_lambda_713d9943(ScriptLog* log, const char* aFunctorOrString, uint32_t aSeverity)
+void BSScript_ErrorLogger_PostError_lambda_713d9943(BSScript::ErrorLogger* log, const char* aFunctorOrString, uint32_t aSeverity)
 {
     CachedErrorMessage error;
     BSScript_ICachedErrorMessage_ctor(&error);
@@ -4828,7 +4836,9 @@ void BSScript_ErrorLogger_PostError_lambda_71627b81(void* logger, void* aFunctor
 
 // @f4 0x14277e730  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_732bf4c6 {
-struct ScriptLog;
+namespace BSScript {
+struct ErrorLogger;
+}
 
 struct CachedErrorMessage
 {
@@ -4843,9 +4853,9 @@ void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* error);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* error);
 void BSFixedString_ctor(FixedString* text);
 void BSFixedString_dtor(FixedString* text);
-void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ScriptLog* log, CachedErrorMessage* error, uint32_t severity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger* log, CachedErrorMessage* error, uint32_t severity);
 
-void BSScript_ErrorLogger_PostError_lambda_732bf4c6(ScriptLog* log, const char* aFunctorOrString, uint32_t aSeverity)
+void BSScript_ErrorLogger_PostError_lambda_732bf4c6(BSScript::ErrorLogger* log, const char* aFunctorOrString, uint32_t aSeverity)
 {
     CachedErrorMessage error;
     BSScript_ICachedErrorMessage_ctor(&error);
@@ -5239,7 +5249,9 @@ void BSScript_ErrorLogger_PostError_lambda_ab282576(void* logger, void* aFunctor
 
 // @f4 0x14277ee30  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_b223b0b0 {
-struct ScriptLog;
+namespace BSScript {
+struct ErrorLogger;
+}
 
 struct CachedErrorMessage
 {
@@ -5254,9 +5266,9 @@ CachedErrorMessage* BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* error)
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* error);
 FixedString* BSFixedString_ctor(FixedString* text);
 void BSFixedString_dtor(FixedString* text);
-void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ScriptLog* log, CachedErrorMessage* error, uint32_t severity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger* log, CachedErrorMessage* error, uint32_t severity);
 
-void BSScript_ErrorLogger_PostError_lambda_b223b0b0(ScriptLog* log, const char* aFunctorOrString, uint32_t aSeverity)
+void BSScript_ErrorLogger_PostError_lambda_b223b0b0(BSScript::ErrorLogger* log, const char* aFunctorOrString, uint32_t aSeverity)
 {
     CachedErrorMessage error;
     BSScript_ICachedErrorMessage_ctor(&error);
@@ -11955,7 +11967,7 @@ CachedErrorMessageImpl_ea75c84e* CachedErrorMessageImpl_ea75c84e::ScalarDeleting
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_eaaf9a1e {
 // Deleting destructor: releases the fixed string at +0x10, runs the base destructor and frees the object on the
 // engine heap when asked.
-// src: reasoned name unknown; kept as the placeholder.
+// Original: BSScript::Internal::CachedErrorMessageImpl<<lambda> >::scalar deleting destructor. src: reasoned name: a placeholder.
 
 struct Object {
     uint8_t unk00[0x10];

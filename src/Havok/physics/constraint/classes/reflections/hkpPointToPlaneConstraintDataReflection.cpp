@@ -26,7 +26,7 @@ void finishLoadedObjecthkpPointToPlaneConstraintData(uint64_t *p)
 
 // @f4 0x141df2af0  Havok/physics/constraint/classes/reflections/hkpPointToPlaneConstraintDataReflection.cpp:131
 namespace ns_cleanupLoadedObjecthkpPointToPlaneConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpPointToPlaneConstraintData;
 

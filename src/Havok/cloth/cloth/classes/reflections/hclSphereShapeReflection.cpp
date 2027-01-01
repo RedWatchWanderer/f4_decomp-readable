@@ -31,7 +31,7 @@ void finishLoadedObjecthclSphereShape(Object* p)
 
 // @f4 0x141e01880  Havok/cloth/cloth/classes/reflections/hclSphereShapeReflection.cpp:76
 namespace ns_cleanupLoadedObjecthclSphereShape {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclSphereShape;
 

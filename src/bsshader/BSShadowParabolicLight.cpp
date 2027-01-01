@@ -289,13 +289,13 @@ void* BSShadowParabolicLight_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x1428db930  bsshader/BSShadowParabolicLight.h:55
-struct Light
+struct BSShadowParabolicLight
 {
     char pad[0x190];
     int uiShadowMapCount;
 };
 
-bool BSShadowParabolicLight_GetIsDualParabolicLight(Light* self)
+bool BSShadowParabolicLight_GetIsDualParabolicLight(BSShadowParabolicLight* self)
 {
     return self->uiShadowMapCount == 2;
 }
@@ -341,7 +341,7 @@ int BSShadowParabolicLight_GetPassExtraParam(const BSShadowParabolicLight*)
 }   // namespace ns_BSShadowParabolicLight_GetPassExtraParam
 
 // @f4 0x142c0bc10
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSShadowParabolicLight::Accumulate::kpbculler'
 
 extern char kpbculler;
 void BSParabolicCullingProcess_dtor(void *object);

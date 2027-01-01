@@ -424,7 +424,7 @@ extern "C" MemoryBufferImage* Scaleform_Render_PNG_MemoryBufferImage_scalar_dele
 
 // @f4 0x142421620
 namespace ns_Scaleform_Render_PNG_PNGFileImageSource_scalar_deleting_dtor {
-// src: reasoned name unknown; kept as the placeholder.
+// Original: Scaleform::Render::PNG::PNGFileImageSource::scalar deleting destructor. src: reasoned name: a placeholder.
 // Scalar deleting destructor shape: resets the vtable, destroys the owned
 // object at +0x40, runs the base teardown and optionally returns the memory
 // to the allocator singleton.
@@ -691,13 +691,19 @@ bool Scaleform_Render_ImageFileWriter_IsWriter()
 // The callee operates on a stored object at offset +8 of the receiver.
 extern "C" void png_read_image(void* object);
 
-struct OwnerHolder {
+namespace Scaleform {
+namespace Render {
+namespace PNG {
+struct LibPNGInput {
     void* reserved; // +0x00
     void* object;   // +0x08
 };
+}
+}
+}
 
 // src: reasoned name — passes the held object to png_read_image and reports success.
-int Scaleform_Render_PNG_LibPNGInput_ReadData(OwnerHolder* self)
+int Scaleform_Render_PNG_LibPNGInput_ReadData(Scaleform::Render::PNG::LibPNGInput* self)
 {
     png_read_image(self->object);
     return true;
@@ -956,7 +962,7 @@ void init_Scaleform_Render_PNG_FileWriter_Instance()
 
 // @f4 0x142c01bb0
 namespace ns_atexit_Scaleform_Render_PNG_FileReader_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::PNG::FileReader::Instance'
 
 extern char Scaleform_Render_ImageFileHandler_vftable;
 extern void* Scaleform_Render_PNG_FileReader_Instance;
@@ -969,7 +975,7 @@ void atexit_Scaleform_Render_PNG_FileReader_Instance()
 
 // @f4 0x142c01bc0
 namespace ns_atexit_Scaleform_Render_PNG_FileWriter_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::PNG::FileWriter::Instance'
 
 extern char Scaleform_Render_ImageFileHandler_vftable;
 extern void* Scaleform_Render_PNG_FileWriter_Instance;

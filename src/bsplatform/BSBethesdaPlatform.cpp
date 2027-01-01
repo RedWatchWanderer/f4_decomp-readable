@@ -218,7 +218,7 @@ namespace BSPlatform
 
 // @f4 0x1425772d0  bsplatform/BSBethesdaPlatform.cpp:65
 namespace ns_OnBDKError {
-// Same code as 0x141085560 (matched). Original name unknown.
+// Same code as 0x141085560 (matched).
 
 void BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetErrorResult(void*, void*, void*);
 
@@ -3813,17 +3813,19 @@ void* bnet_CallbackWrapper_scalar_deleting_dtor_BNetErrorResult(void** self, uin
 
 // @f4 0x142579f20
 namespace ns_BSPlatform_BSBNetAccountManager_scalar_deleting_dtor {
-struct CallbackOwner;
+namespace BSPlatform {
+struct BSBNetAccountManager;
+}
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void BSPlatform_BSBNetAccountManager_dtor(CallbackOwner* object);
+void BSPlatform_BSBNetAccountManager_dtor(BSPlatform::BSBNetAccountManager* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-CallbackOwner* BSPlatform_BSBNetAccountManager_scalar_deleting_dtor(CallbackOwner* object, unsigned flags)
+BSPlatform::BSBNetAccountManager* BSPlatform_BSBNetAccountManager_scalar_deleting_dtor(BSPlatform::BSBNetAccountManager* object, unsigned flags)
 {
     BSPlatform_BSBNetAccountManager_dtor(object);
     if (flags & 1)
@@ -3988,7 +3990,7 @@ void* bnet_BaseCallback_scalar_deleting_dtor(void** self, uint32_t flags) {
 }   // namespace ns_bnet_BaseCallback_scalar_deleting_dtor
 
 // @f4 0x14257a1b0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:56
-// Same code as 0x140011710 (matched). Original name unknown.
+// Same code as 0x140011710 (matched). Original: bnet::_impl::Memory::Allocate
 extern void (*bnet_impl_Memory_s_allocator)(void);
 
 void bnet_impl_Memory_Allocate(void)
@@ -4500,7 +4502,7 @@ BSPlatform::BSBethesdaPlatform* BSTSingletonSDMOpStaticBuffer<BSPlatform::BSBeth
 
 // @f4 0x14257ab30  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:63
 namespace ns_bnet_impl_Memory_Deallocate {
-// Same code as 0x140011710 (matched). Original name unknown.
+// Same code as 0x140011710 (matched). Original: bnet::_impl::Memory::Deallocate
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void);
 
 void bnet_impl_Memory_Deallocate(void)
@@ -7020,7 +7022,7 @@ void init_sBNetEnvironment()
 
 // @f4 0x142c04140
 namespace ns_atexit_std_Error_objects_int_Iostream_object_BSBethesdaPlatform {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;

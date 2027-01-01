@@ -34,15 +34,15 @@ void BSTArrayBase_MoveItems(uint64_t self, uint64_t apBuffer, uint32_t auiDestIn
 }
 
 // @f4 0x141b10d50  bscore/BSTArray.cpp:531
-class Arg1;
+class BSTArrayBase_IAllocatorFunctor;
 
-class Arg1
+class BSTArrayBase_IAllocatorFunctor
 {
 public:
 	virtual bool Allocate(unsigned int, unsigned int);
 };
 
-unsigned char BSTArrayBase_InitialReserve(void*, Arg1* arFunctor, unsigned int auiReserveSize, unsigned int auiElemSize)
+unsigned char BSTArrayBase_InitialReserve(void*, BSTArrayBase_IAllocatorFunctor* arFunctor, unsigned int auiReserveSize, unsigned int auiElemSize)
 {
 	if (auiReserveSize)
 	{

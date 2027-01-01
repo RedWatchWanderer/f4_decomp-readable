@@ -485,7 +485,7 @@ void init_s_malloc()
 
 // @f4 0x142bfcb30
 namespace ns_atexit_s_malloc {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 's_malloc'
 
 extern char s_malloc;
 void hkMemoryAllocator_dtor(void *object);

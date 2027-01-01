@@ -155,17 +155,19 @@ Result BSDFLightShaderSamplers_GetString(uint64_t auiIndex)
 // One keyword pair the light-keyword builder appends: a shader keyword and its
 // value (the value is empty for boolean flags).  description (ours): from the
 // keyword strings the builder emits.
-struct LightKeyword {
+namespace BSGraphics {
+struct ShaderMacro {
     const char* Name;
     const char* Definition;
 };
+}
 
 extern unsigned char BSShaderManager_St_bDeferredRGBSpec;  // rgb specular keyword enabled
 
 // Appends one keyword pair to the caller's list.  description (ours): .
-inline void AddKeyword(LightKeyword* out, unsigned int& count, const char* keyword, const char* value)
+inline void AddKeyword(BSGraphics::ShaderMacro* out, unsigned int& count, const char* keyword, const char* value)
 {
-    LightKeyword& slot = out[count++];
+    BSGraphics::ShaderMacro& slot = out[count++];
     slot.Name = keyword;
     slot.Definition = value;
 }
@@ -173,7 +175,7 @@ inline void AddKeyword(LightKeyword* out, unsigned int& count, const char* keywo
 // Fills the caller's list with the shader keywords selected by a light's flag
 // word and returns it.  description (ours): from the keyword strings it writes
 // and the caller-supplied list it returns.
-LightKeyword* BSDFLightShaderMacros_Get(unsigned int auiTechniqueID, LightKeyword* apMacros)
+BSGraphics::ShaderMacro* BSDFLightShaderMacros_Get(unsigned int auiTechniqueID, BSGraphics::ShaderMacro* apMacros)
 {
     unsigned int uicurrentMacro = 0;
 

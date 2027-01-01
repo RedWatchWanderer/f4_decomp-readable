@@ -162,7 +162,7 @@ void hkSocketCreate(void)
 
 // @f4 0x1419979a0  Havok/common/base/system/io/platform/bsd/hkBsdSocket.h:17
 namespace ns_hkBsdSocket_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

@@ -181,7 +181,7 @@ uint8_t MovementHandlerAgentStairsHelper_QClassAgentSaveType()
 }
 
 // @f4 0x140f3a9d0  game/ai/movement/MovementHandlerAgentStairsHelper.cpp:83
-struct UnkObject {
+struct MovementHandlerAgentStairsHelper {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t pMovementState;
@@ -190,7 +190,7 @@ struct UnkObject {
     void* pRegisterInterface;
 };
 
-void MovementHandlerAgentStairsHelper_RegisterWithController(UnkObject* self, void* arRegisterInterface) {
+void MovementHandlerAgentStairsHelper_RegisterWithController(MovementHandlerAgentStairsHelper* self, void* arRegisterInterface) {
     self->pRegisterInterface = arRegisterInterface;
 }
 
@@ -1128,7 +1128,7 @@ void init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentStairsHelper()
 // @f4 0x142be53c0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1143,7 +1143,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be5420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentStairsHelper {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentStairsHelper()
 {
@@ -1152,7 +1152,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHan
 
 // @f4 0x142be5430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentStairsHelper {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentStairsHelper()
 {
@@ -1161,7 +1161,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHand
 
 // @f4 0x142be5440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentStairsHelper {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentStairsHelper()
 {
@@ -1169,7 +1169,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgent
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentStairsHelper
 
 // @f4 0x142be5450
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentStairsHelper'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentStairsHelper;
@@ -1181,7 +1181,7 @@ void atexit_autoRegisterMovementHandlerAgentStairsHelper()
 
 // @f4 0x142be54a0
 namespace ns_atexit_MovementHandlerAgentStairsHelper_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentStairsHelper::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentStairsHelper;
 void BSFixedString_dtor(void *object);

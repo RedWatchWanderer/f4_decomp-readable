@@ -309,7 +309,7 @@ void NiPSysAirFieldModifier_ProcessClone(NiPSysAirFieldModifier* self, NiCloning
 }   // namespace ns_NiPSysAirFieldModifier_ProcessClone
 
 // @f4 0x141c699a0  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:348
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysAirFieldModifier::Create
 void NiPSysAirFieldModifier_CreateObject();
 
 void CreateNS_NiPSysAirFieldModifier_Create(void)

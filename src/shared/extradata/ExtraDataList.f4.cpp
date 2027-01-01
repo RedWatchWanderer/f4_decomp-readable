@@ -3340,9 +3340,9 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    BSExtraData* pNext; // src: reasoned name
-    uint16_t usFlags; // src: reasoned name
-    uint8_t cEtype; // src: reasoned name
+    BSExtraData* pNext; // src: PDB 1.10.155 (name)
+    uint16_t usFlags; // src: PDB 1.10.155 (name)
+    uint8_t cEtype; // src: PDB 1.10.155 (name)
 };
 
 // src: RTTI
@@ -3391,9 +3391,9 @@ public:
         return false;
     }
 
-    BSExtraData* pHead; // src: reasoned name
-    BSExtraData** ppTail; // src: reasoned name
-    ExtraPresence* pFlags; // src: reasoned name
+    BSExtraData* pHead; // src: PDB 1.10.155 (name)
+    BSExtraData** ppTail; // src: PDB 1.10.155 (name)
+    ExtraPresence* pFlags; // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x140089b00
@@ -5284,11 +5284,11 @@ struct ObjectExtra {
     BSMultiBoundRoom* object;
 };
 
-struct ExtraList;
-ObjectExtra* ExtraDataList_GetExtraData(ExtraList* list, uint8_t type) throw();
+struct ExtraDataList;
+ObjectExtra* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type) throw();
 
 // The object of the list's extra of type 0x75, or null when the list has no such extra.
-BSMultiBoundRoom* ExtraDataList_GetRoom(ExtraList* list)
+BSMultiBoundRoom* ExtraDataList_GetRoom(ExtraDataList* list)
 {
     ObjectExtra* pextra = ExtraDataList_GetExtraData(list, EXTRA_ROOM);
     return pextra ? CountedPointer(pextra->object) : CountedPointer();

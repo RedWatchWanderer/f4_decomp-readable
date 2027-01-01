@@ -38,7 +38,7 @@ void finishLoadedObjecthkbTestIdSelector(Object* p)
 
 // @f4 0x141def540  Havok/behavior/utilities/classes/reflections/hkbTestIdSelectorReflection.cpp:74
 namespace ns_cleanupLoadedObjecthkbTestIdSelector {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbTestIdSelector;
 

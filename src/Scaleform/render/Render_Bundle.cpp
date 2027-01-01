@@ -1043,12 +1043,16 @@ struct TrackNode {
     TrackInfo* pSourceNode;        // +0x38
 };
 
-struct TrackList {
+namespace Scaleform {
+namespace Render {
+struct BundleEntryRange {
     TrackNode* pFirst;        // +0
     TrackNode* pLast;        // +8
 };
+}
+}
 
-void Scaleform_Render_BundleEntryRange_StripChainsByDepth(TrackList* list, uint32_t offset)
+void Scaleform_Render_BundleEntryRange_StripChainsByDepth(Scaleform::Render::BundleEntryRange* list, uint32_t offset)
 {
     TrackNode* node = list->pFirst;
     if (!node)
@@ -1228,13 +1232,13 @@ struct Node
     Node* pChain;
 };
 
-struct Wrapper
+struct Scaleform_Render_BundleEntryRange
 {
     Node* pFirst;
     Node* pLast;
 };
 
-void Scaleform_Render_BundleEntryRange_VerifyValidChildDepth(Wrapper* wrapper)
+void Scaleform_Render_BundleEntryRange_VerifyValidChildDepth(Scaleform_Render_BundleEntryRange* wrapper)
 {
     Node* node = wrapper->pFirst;
     Node* end = wrapper->pLast;
@@ -1299,15 +1303,19 @@ void* Scaleform_Render_BundleEntryRangeMatcher_getLastEntry_List::Scaleform_Rend
 }
 
 // @f4 0x14239c7a0  Scaleform/render/Render_Bundle.cpp:150
-struct SlotArray {
+namespace Scaleform {
+namespace Render {
+struct BundleEntryRangeMatcher {
     uint64_t pFirst;
     uint64_t pLast;
     uint64_t unk10;
     uint64_t pLastEntries[8];
     uint64_t LastEntryCount;
 };
+}
+}
 
-void Scaleform_Render_BundleEntryRangeMatcher_setLastEntry(SlotArray* array, uint64_t index, uint64_t value)
+void Scaleform_Render_BundleEntryRangeMatcher_setLastEntry(Scaleform::Render::BundleEntryRangeMatcher* array, uint64_t index, uint64_t value)
 {
     uint64_t count = array->LastEntryCount;
 
@@ -1336,7 +1344,7 @@ void Scaleform_Render_BundleEntryRangeMatcher_setLastEntry(SlotArray* array, uin
 // @f4 0x142b319f0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));
@@ -1356,7 +1364,7 @@ void init_Scaleform_Render_SortKeyInterface_NullInterface()
 }
 
 // @f4 0x142c01b70
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SortKeyInterface::NullInterface'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SortKeyInterface_NullInterface;

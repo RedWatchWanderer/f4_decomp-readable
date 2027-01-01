@@ -222,7 +222,7 @@ extern "C" NiBlendColorInterpolator* NiBlendColorInterpolator_ctor(NiBlendColorI
 }   // namespace ns_NiBlendColorInterpolator_ctor
 
 // @f4 0x141c31e60  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:43
-// NiBlendColorInterpolator_InterpolatorIsCorrectType: calls virtual function 50 of the given object (this object is not used).
+// NiBlendColorInterpolator_InterpolatorIsCorrectType: calls IsColorAValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner_141c31e60 {
 public:
@@ -282,16 +282,16 @@ public:
 struct Object_141c31e60 {
     uint64_t unk00;  // 00
 
-    void NiBlendColorInterpolator_InterpolatorIsCorrectType(Inner_141c31e60* a_object);
+    bool NiBlendColorInterpolator_InterpolatorIsCorrectType(Inner_141c31e60* a_object);
 };
 
-void Object_141c31e60::NiBlendColorInterpolator_InterpolatorIsCorrectType(Inner_141c31e60* a_object)
+bool Object_141c31e60::NiBlendColorInterpolator_InterpolatorIsCorrectType(Inner_141c31e60* a_object)
 {
-    a_object->IsColorAValueSupported();
+    return a_object->IsColorAValueSupported();
 }
 
 // @f4 0x141c32190  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:156
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBlendColorInterpolator::Create
 void NiBlendColorInterpolator_CreateObject();
 
 void CreateNS_NiBlendColorInterpolator_Create(void)

@@ -224,7 +224,7 @@ void BGSProcedureUseIdleMarkerExecState::ProcessLow(BGSProcessContext& context) 
 
 // @f4 0x14070b530  bspathfinding/MovementDefines.h:287
 
-// src: reasoned name — wraps an angle into [-pi, pi].
+// src: PDB 1.10.155 (name) — wraps an angle into [-pi, pi].
 float BSAngleWrapAndAbs(float aAngle)
 {
     if (aAngle > 3.1415927f)

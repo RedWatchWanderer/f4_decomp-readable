@@ -108,7 +108,7 @@ uint8_t* hclTriangleBuffer_ctor(uint8_t* fields) {
 // @f4 0x141e18b70  Havok/cloth/cloth/buffer/hclVectorBuffer.inl:19
 namespace ns_hclVectorBuffer_ctor {
 // A small state block cleared by its constructor: an object pointer, a count,
-// a flag byte and a second count.  src: reasoned name
+// a flag byte and a second count.  src: PDB 1.10.155 (name)
 struct hclVectorBuffer {
     void* m_bufferStart;      // 0x00
     uint32_t m_numElements;    // 0x08

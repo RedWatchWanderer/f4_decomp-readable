@@ -798,7 +798,7 @@ void* hkMapBase_operator_new_hkDataObject_Handle_hkMapOperations()
 
 // @f4 0x1417dcae0  Havok/common/serialize/resource/hkObjectResource.h:20
 namespace ns_hkObjectResource_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -828,7 +828,7 @@ void hkObjectResource_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417dcb10  Havok/common/serialize/packfile/hkPackfileData.h:21
 namespace ns_hkPackfileData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

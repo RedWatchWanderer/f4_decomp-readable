@@ -75,7 +75,7 @@ void cleanupLoadedObjecthkbCharacterStringDataFileNameMeshNamePair(Object* p)
 
 // @f4 0x1419b4510  Havok/behavior/behavior/classes/reflections/hkbCharacterStringDataReflection.cpp:138
 namespace ns_finishLoadedObjecthkbCharacterStringData {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbCharacterStringData_ctor(void* apThis);
 
@@ -88,7 +88,7 @@ void finishLoadedObjecthkbCharacterStringData(void* p)
 
 // @f4 0x1419b4530  Havok/behavior/behavior/classes/reflections/hkbCharacterStringDataReflection.cpp:144
 namespace ns_cleanupLoadedObjecthkbCharacterStringData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbCharacterStringData;
 

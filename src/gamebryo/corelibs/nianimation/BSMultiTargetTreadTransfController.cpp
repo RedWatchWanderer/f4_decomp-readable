@@ -83,7 +83,7 @@ struct ContextSave {
     uint32_t old;
 };
 
-class NiObjectCopyInfo;
+class NiCloningProcess;
 
 class NiTimeController_NiInterpController_ctor {
 public:
@@ -112,9 +112,9 @@ public:
     uint16_t usNumLinks;
 };
 
-void NiInterpController_CopyMembers(BSMultiTargetTreadTransfController* source, BSMultiTargetTreadTransfController* clone, NiObjectCopyInfo* info);
+void NiInterpController_CopyMembers(BSMultiTargetTreadTransfController* source, BSMultiTargetTreadTransfController* clone, NiCloningProcess* info);
 
-BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_CreateClone(BSMultiTargetTreadTransfController* source, NiObjectCopyInfo* kCloning)
+BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_CreateClone(BSMultiTargetTreadTransfController* source, NiCloningProcess* kCloning)
 {
     ContextSave context(0x74);
     BSMultiTargetTreadTransfController* pkObject = new BSMultiTargetTreadTransfController();

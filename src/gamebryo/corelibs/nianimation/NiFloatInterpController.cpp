@@ -197,7 +197,7 @@ CombatInventoryItem* CombatInventoryItem::NiFloatInterpController_ctor()
 }
 
 // @f4 0x141c56610  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:68
-// NiFloatInterpController_InterpolatorIsCorrectType: calls virtual function 47 of the given object (this object is not used).
+// NiFloatInterpController_InterpolatorIsCorrectType: calls IsFloatValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
 public:
@@ -254,12 +254,12 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiFloatInterpController_InterpolatorIsCorrectType(Inner* a_object);
+    bool NiFloatInterpController_InterpolatorIsCorrectType(Inner* a_object);
 };
 
-void Object::NiFloatInterpController_InterpolatorIsCorrectType(Inner* a_object)
+bool Object::NiFloatInterpController_InterpolatorIsCorrectType(Inner* a_object)
 {
-    a_object->IsFloatValueSupported();
+    return a_object->IsFloatValueSupported();
 }
 
 // @f4 0x141c56620

@@ -52,11 +52,15 @@ struct RenderImage
     const RenderImageDispatch* dispatch;
 };
 
-struct TextureImageRef
+namespace Scaleform {
+namespace Render {
+struct DICommand_CreateTexture
 {
     const void* dispatch;
     TextureImage* pImage;
 };
+}
+}
 
 struct RenderImageRef
 {
@@ -66,7 +70,7 @@ struct RenderImageRef
 
 bool Scaleform_Render_DrawableImage_createTextureFromManager(TextureImage* destination, RenderImage* source, TextureManager* manager);
 
-void Scaleform_Render_DICommand_CreateTexture_ExecuteHW(TextureImageRef* destination, RenderImageRef* source)
+void Scaleform_Render_DICommand_CreateTexture_ExecuteHW(Scaleform::Render::DICommand_CreateTexture* destination, RenderImageRef* source)
 {
     TextureManager* manager = source->pHAL->dispatch->GetTextureManager(source->pHAL);
     Scaleform_Render_DrawableImage_createTextureFromManager(destination->pImage, source->pHAL, manager);
@@ -568,13 +572,17 @@ void DICommand_CopyPixels::ExecuteHWGetImages( DrawableImage** images, Size<floa
 }   // namespace ns_Scaleform_Render_DICommand_CopyPixels_ExecuteHWGetImages
 
 // @f4 0x1423fb3d0  Scaleform/render/Renderer2D.h:66
-struct UnkObject {
+namespace Scaleform {
+namespace Render {
+struct Renderer2D {
     uint64_t unk00;
     uint64_t unk08;
     void* pImpl;
 };
+}
+}
 
-void* Scaleform_Render_Renderer2D_GetImpl(UnkObject* self) {
+void* Scaleform_Render_Renderer2D_GetImpl(Scaleform::Render::Renderer2D* self) {
     return self->pImpl;
 }
 
@@ -625,7 +633,7 @@ void Scaleform_Render_Size_float_SetWidth(FloatHolder* object, float value)
 // @f4 0x142b36570  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

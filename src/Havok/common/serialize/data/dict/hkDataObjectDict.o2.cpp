@@ -24,6 +24,8 @@
 #include "types/hkDataRefCounted.h"
 #include "types/ArrayOfTuplesImplementation.h"
 
+class Dummy;
+
 // @f4 0x1417d4c70  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1663
 namespace ns_ArrayOfTuplesImplementation_View_getType {
 // src: RTTI (ArrayOfTuplesImplementation::View, virtual function slot 1)
@@ -427,7 +429,7 @@ void* VecArrayImplementation_getWorld(const VecArrayImplementation* self) {
 
 // @f4 0x1417d4e50  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1667
 namespace ns_ArrayOfTuplesImplementation_View_getWorld {
-// ArrayOfTuplesImplementation_View_getWorld: calls virtual function 7 of the object held at +0x10.
+// ArrayOfTuplesImplementation_View_getWorld: calls getWorld of the object held at +0x10.
 // src: reasoned (name unknown)
 class ArrayOfTuplesImplementation {
 public:
@@ -883,7 +885,7 @@ struct hkDataClassDict {
 
 void hkDataWorldDict_ObjectTracker_intern(void* data, void* result);
 
-// src: reasoned; hkDataWorldDict_ObjectTracker_intern on the inner object +0x10 data into *result; returns result. Name unknown.
+// src: reasoned; hkDataWorldDict_ObjectTracker_intern on the inner object +0x10 data into *result; returns result.
 void* hkDataClassDict::intern(void* result) const
 {
     hkDataWorldDict_ObjectTracker_intern(m_world->m_tracker, result);
@@ -1032,7 +1034,7 @@ struct hkDataClassDict {
 
 void hkDataWorldDict_ObjectTracker_internClassNameHandle(void* data, void* result);
 
-// src: reasoned; hkDataWorldDict_ObjectTracker_internClassNameHandle on the inner object +0x10 data into *result; returns result. Name unknown.
+// src: reasoned; hkDataWorldDict_ObjectTracker_internClassNameHandle on the inner object +0x10 data into *result; returns result.
 void* hkDataClassDict::internClassNameHandle(void* result) const
 {
     hkDataWorldDict_ObjectTracker_internClassNameHandle(m_world->m_tracker, result);
@@ -1227,11 +1229,11 @@ hkBool hkDataClassDict::isSuperClass(const hkDataClassImpl* k) const
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1417d55b0  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_char_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_char_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 
@@ -1247,11 +1249,11 @@ void* hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_isValid(void
 }   // namespace ns_hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_isValid
 
 // @f4 0x1417d55f0  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_hkDataClassDict_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_hkDataClassDict_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 
@@ -1857,7 +1859,7 @@ template void hkSerializeMultiMap<hkDataClassDict*, hkDataObjectDict*, hkPointer
 // @f4 0x1417d6000  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2362
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_StructArrayImplementation_removeMember {
-// StructArrayImplementation_removeMember: 156 bytes.
+// StructArrayImplementation::removeMember: 156 bytes.
 // Real name (PC_PDB_2019): StructArrayImplementation::removeMember
 // Declaration: void StructArrayImplementation::removeMember(`anonymous namespace'::InternedString s)
 // Original source file: Havok/Common/Serialize/Data/Dict/hkDataObjectDict.cpp
@@ -4088,7 +4090,7 @@ public:
 };
 
 // The implementation object behind a tuple view; its +0x18 member is the sink.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ArrayOfTuplesImplementation {
     uint8_t m_pad[0x18];
     hkDataArrayImpl* m_impl;  // +0x18
@@ -4682,7 +4684,7 @@ void ByteArrayImplementation_setInt64(ByteArrayImplementation* array, int i, uns
 }   // namespace ns_ByteArrayImplementation_setInt64
 
 // @f4 0x1417d7700  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1524
-struct IndexedPointerTable {
+struct VariableIntArrayImplementation {
     uint8_t unk00[0x18];
     int32_t m_arrayType;
     uint8_t unk1C[0x14];
@@ -4691,11 +4693,11 @@ struct IndexedPointerTable {
     uint8_t m_assigned;
 };
 
-void VariableIntArrayImplementation_reallocateArray(IndexedPointerTable* table);
+void VariableIntArrayImplementation_reallocateArray(VariableIntArrayImplementation* table);
 
-void VariableIntArrayImplementation_setInt64(IndexedPointerTable* table, int index, void* value)
+void VariableIntArrayImplementation_setInt64(VariableIntArrayImplementation* table, int index, void* value)
 {
-    IndexedPointerTable& ref = *table;
+    VariableIntArrayImplementation& ref = *table;
     if (ref.m_arrayType != 1)
         VariableIntArrayImplementation_reallocateArray(table);
     ref.m_assigned = 1;
@@ -6319,7 +6321,7 @@ void init_InternedNullRefCounted()
 
 // @f4 0x142bfca90
 namespace ns_atexit_InternedNullRefCounted {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::InternedNullRefCounted'
 
 extern char hkBaseObject_vftable;
 extern void* InternedNullRefCounted;

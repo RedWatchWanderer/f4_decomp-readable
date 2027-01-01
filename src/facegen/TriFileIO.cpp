@@ -547,20 +547,20 @@ const BSFixedString& FffTriFileDataS::GetSMName(unsigned int auiIndex) const
 }   // namespace ns_FffTriFileDataS_GetSMName
 
 // @f4 0x1429359e0  bscore/BSScrapArray.inl:48
-void BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO(void* apThis);
+void BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_char_ctor_TriFileIO(void* apThis)
+void* BSScrapArray_char_ctor_TriFileIO(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO(apThis);
+	BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
 // @f4 0x142935a00  bscore/BSScrapArray.inl:48
-void BSTArray_ShortVert_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_ShortVert_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_ShortVert_ctor(void* apThis)
+void* BSScrapArray_ShortVert_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_ShortVert_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_ShortVert_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
@@ -1491,7 +1491,7 @@ void init_DEG_90_TriFileIO()
 }
 
 // @f4 0x142c0bee0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Generic_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Generic_object;
@@ -1502,7 +1502,7 @@ void atexit_std_Error_objects_int_Generic_object_TriFileIO()
 }
 
 // @f4 0x142c0bef0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;
@@ -1513,7 +1513,7 @@ void atexit_std_Error_objects_int_Iostream_object_TriFileIO()
 }
 
 // @f4 0x142c0bf00
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_System_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_System_object;

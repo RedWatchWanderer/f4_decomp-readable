@@ -18,7 +18,7 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers the fMinDistToJog:Pathing INI setting under TLS context 0x63.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fMinDistToJogC'. src: reasoned name
 void init_fMinDistToJogC() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -46,7 +46,7 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fRangingRetainCurrentWaypointTimeoutSC'. src: reasoned name
 void init_fRangingRetainCurrentWaypointTimeoutSC() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

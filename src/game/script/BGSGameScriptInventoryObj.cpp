@@ -13,6 +13,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x1412c64a0  game/script/BGSGameScriptInventoryObj.cpp:20
 namespace ns_GameScript_FormOrInventoryObj_ctor_BGSGameScriptInventoryObj {
 struct FormOrInventoryObj
@@ -55,12 +57,14 @@ FormOrInventoryObj* GameScript_FormOrInventoryObj_ctor_uint64(FormOrInventoryObj
 }   // namespace ns_GameScript_FormOrInventoryObj_ctor_uint64
 
 // @f4 0x1412c6520  game/script/BGSGameScriptInventoryObj.cpp:40
-struct Obj {
+namespace GameScript {
+struct FormOrInventoryObj {
     void* pFormOrContainer;
     unsigned short usUniqueID;
 };
+}
 
-void* GameScript_FormOrInventoryObj_GetForm(Obj* self) { return self->usUniqueID == 0 ? self->pFormOrContainer : 0; }
+void* GameScript_FormOrInventoryObj_GetForm(GameScript::FormOrInventoryObj* self) { return self->usUniqueID == 0 ? self->pFormOrContainer : 0; }
 
 // @f4 0x1412c6540  game/script/BGSGameScriptInventoryObj.cpp:48
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
@@ -75,12 +79,12 @@ void* GameScript_FormOrInventoryObj_GetContainer(char* self)
 }
 
 // @f4 0x1412c6560  game/script/BGSGameScriptInventoryObj.cpp:56
-struct UnkObject {
+struct GameScript_FormOrInventoryObj {
     uint64_t pFormOrContainer;
     uint16_t usUniqueID;
 };
 
-unsigned int GameScript_FormOrInventoryObj_GetUniqueID(UnkObject* self) {
+unsigned int GameScript_FormOrInventoryObj_GetUniqueID(GameScript_FormOrInventoryObj* self) {
     return self->usUniqueID;
 }
 
@@ -558,20 +562,21 @@ bool BGSGameScriptInventoryObj_lambda_e1a4e420_helper_func_cdecl(void* aHandle)
 }   // namespace ns_BGSGameScriptInventoryObj_lambda_e1a4e420_helper_func_cdecl
 
 // @f4 0x1412c75f0  bsscript/bsscripttypetraitsobject.inl:433
-void BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(void* apThis);
+void BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(void* apThis, const TESForm*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_TESForm_CreateVarFromValue_BGSGameScriptInventoryObj(void* apThis)
+void* BSScript_TypeTraits_TESForm_CreateVarFromValue_BGSGameScriptInventoryObj(void* apThis, const TESForm* akValue, BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(apThis);
+	BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(apThis, akValue, arVM);
 	return apThis;
 }
 
 // @f4 0x1412c7610  bsscript/bsscripttypetraitsobject.inl:433
-void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(void* apThis);
+void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(void* apThis, const TESObjectREFR*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptInventoryObj(void* apThis)
+void* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptInventoryObj(void* apThis, const TESObjectREFR* akValue,
+    BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(apThis);
+	BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(apThis, akValue, arVM);
 	return apThis;
 }
 
@@ -835,7 +840,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptInventoryObj()
 
 // @f4 0x142bf6bf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryObj {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryObj()
 {
@@ -843,7 +848,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScri
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryObj
 
 // @f4 0x142bf6c00
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryObj()
 {
@@ -851,7 +856,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScrip
 
 // @f4 0x142bf6c10
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptInventoryObj;
 void BSFixedString_dtor(void *object);
@@ -861,7 +866,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj() { BS
 
 // @f4 0x142bf6c20
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryObj {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptInventoryObj;
 void BSFixedString_dtor(void *object);
@@ -871,7 +876,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryObj() { BS
 
 // @f4 0x142bf6c30
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryObj {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptInventoryObj;
 void BSFixedString_dtor(void *object);
@@ -881,7 +886,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryObj() { BSFix
 
 // @f4 0x142bf6c40
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptInventoryObj;
 void BSFixedString_dtor(void *object);
@@ -891,7 +896,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj() { BSFi
 
 // @f4 0x142bf6c50
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj;
 void BSFixedString_dtor(void *object);

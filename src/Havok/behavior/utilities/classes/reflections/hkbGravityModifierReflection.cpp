@@ -8,7 +8,7 @@
 
 // @f4 0x141dee590  Havok/behavior/utilities/classes/reflections/hkbGravityModifierReflection.cpp:115
 namespace ns_finishLoadedObjecthkbGravityModifier {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbGravityModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbGravityModifier(void* p)
 
 // @f4 0x141dee5b0  Havok/behavior/utilities/classes/reflections/hkbGravityModifierReflection.cpp:121
 namespace ns_cleanupLoadedObjecthkbGravityModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbGravityModifier;
 

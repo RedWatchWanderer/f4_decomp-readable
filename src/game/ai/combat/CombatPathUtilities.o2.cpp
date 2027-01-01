@@ -1385,7 +1385,7 @@ namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlyi
 extern "C" void CombatSharedPathT_CombatPath_ctor_Actor(void* self, void* arg2, void* arg4);
 extern "C" uint8_t CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack[];
 
-// A reference-counted object: vtable at 0x00, refcount at 0x08.  src: reasoned name
+// A reference-counted object: vtable at 0x00, refcount at 0x08.  src: PDB 1.10.155 (name)
 struct CombatPathingRequest
 {
     virtual void Unused();
@@ -1407,7 +1407,7 @@ struct BSTSmartPointer_CombatPathingRequest
     }
 };
 
-// The object the members are copied from.  src: reasoned name
+// The object the members are copied from.  src: PDB 1.10.155 (name)
 struct CombatPathRequestFlyingAttack
 {
     BSTSmartPointer_CombatPathingRequest spRequest;    // 0x00
@@ -11203,7 +11203,7 @@ void CombatPathT_dtor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDe
 // @f4 0x1412118b0
 namespace ns_CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyFollow {
 // CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyFollow: runs CombatPathingGoalPolicyFollow_dtor on its part at +0x168, then CombatPathingRequest_dtor on itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct CombatPathingGoalPolicyFollow {
     uint64_t pSearch;  // 00
 

@@ -239,7 +239,7 @@ void SpecificItemCollector::addHit(const hknpCollisionResult& hit)
 
 // @f4 0x14063b420  shared/havok/SpecificItemCollector.cpp:62
 struct Object;
-struct Arg1;
+struct CFilter;
 
 struct Object
 {
@@ -248,12 +248,12 @@ struct Object
 	float fMinHitFraction;
 };
 
-struct Arg1
+struct CFilter
 {
 	unsigned int uiFilter;
 };
 
-void SpecificItemCollector_Init(Object* apThis, Arg1* arFilter)
+void SpecificItemCollector_Init(Object* apThis, CFilter* arFilter)
 {
 	apThis->fMinHitFraction = 0;
 	unsigned int v0 = arFilter->uiFilter;
@@ -554,7 +554,7 @@ void init_bhkConvert_vHk2BSScaleSC_SpecificItemCollector()
 // @f4 0x142b70570
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -569,7 +569,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b705d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpecificItemCollector {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpecificItemCollector()
 {
@@ -577,7 +577,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpecificIte
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpecificItemCollector
 
 // @f4 0x142b705e0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SpecificItemCollector()
 {
@@ -585,7 +585,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SpecificItem
 
 // @f4 0x142b705f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpecificItemCollector {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpecificItemCollector()
 {

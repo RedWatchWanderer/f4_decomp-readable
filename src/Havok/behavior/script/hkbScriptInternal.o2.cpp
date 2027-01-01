@@ -13178,7 +13178,7 @@ int hkbInternal::vm_intern_next(hkbInternal::lua_State* s) {
 }   // namespace ns_hkbInternal_vm_intern_next
 
 // @f4 0x141a2ddb0  Havok/script/vm/virtualmachine/vm-core.cpp:164
-// Same code as 0x1416dcfd0 (matched). Original name unknown.
+// Same code as 0x1416dcfd0 (matched). Original: hkbInternal::hks_next_placeholder
 int hkbInternal_hks_next_placeholder(hkbInternal::lua_State*)
 {
     return 0;
@@ -22309,7 +22309,11 @@ void hkbInternal_hks_Visitor_visit_children_UserData(uint64_t target, UserData* 
 // @f4 0x141a34c30  Havok/script/vm/virtualmachine/visitors/HeapVisitor.cpp:138
 namespace ns_hkbInternal_hks_Visitor_visit_children_cclosure {
 struct cclosure;
-struct Object2;
+namespace hkbInternal {
+namespace hks {
+struct Visitor;
+}
+}
 
 struct cclosure
 {
@@ -22322,7 +22326,9 @@ struct cclosure
     uint32_t m30; // +0x30
 };
 
-struct Object2
+namespace hkbInternal {
+namespace hks {
+struct Visitor
 {
     virtual void vf0();
     virtual void vf1();
@@ -22466,10 +22472,12 @@ struct Object2
     virtual void vf139();
     virtual void post(void*);
 };
+}
+}
 
 void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_HashTable(void*, void*);
 
-void hkbInternal_hks_Visitor_visit_children_cclosure(Object2* apArg1, cclosure* obj)
+void hkbInternal_hks_Visitor_visit_children_cclosure(hkbInternal::hks::Visitor* apArg1, cclosure* obj)
 {
     hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_HashTable(apArg1, obj->m_env);
     int value8 = 0;
@@ -29072,15 +29080,17 @@ struct StackEntry
     void* v;
 };
 
-struct StackOwner
+namespace hkbInternal {
+struct lua_State
 {
     char pad0[0x10];
     Node200* m_global;
     char pad1[0x30];
     StackEntry* m_apistack_top;
 };
+}
 
-int hkbInternal_hks_coroutine_running(StackOwner* self)
+int hkbInternal_hks_coroutine_running(hkbInternal::lua_State* self)
 {
     StackEntry* entry = self->m_apistack_top;
     entry->v = self;

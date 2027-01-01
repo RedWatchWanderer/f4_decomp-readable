@@ -16,6 +16,8 @@
 #include "layout/hkbInternal_lua_State.h"
 #include "layout/hks_ApiStack.h"
 
+namespace hkbInternal { struct lua_State; }
+
 // @f4 0x141a130a0  Havok/script/vm/debugger/Debugger.cpp:201
 struct vc0 {
     virtual void s0();
@@ -3991,14 +3993,14 @@ struct LuaStateOutFile
 };
 
 extern unsigned char hkbInternal_LuaPlus_LuaStateOutFile_vftable[];
-void hkbInternal_LuaPlus_LuaStateOutFile_Open(LuaStateOutFile*);
+void hkbInternal_LuaPlus_LuaStateOutFile_Open(LuaStateOutFile*, hkbInternal::lua_State*, const char*);
 
-void* hkbInternal_LuaPlus_LuaStateOutFile_ctor_lua_State(LuaStateOutFile* apArg1)
+void* hkbInternal_LuaPlus_LuaStateOutFile_ctor_lua_State(LuaStateOutFile* apArg1, hkbInternal::lua_State* s, const char* fileName)
 {
     apArg1->m8 = 0;
     apArg1->m0 = hkbInternal_LuaPlus_LuaStateOutFile_vftable;
     apArg1->m10 = 0;
-    hkbInternal_LuaPlus_LuaStateOutFile_Open(apArg1);
+    hkbInternal_LuaPlus_LuaStateOutFile_Open(apArg1, s, fileName);
     return apArg1;
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaStateOutFile_ctor_lua_State

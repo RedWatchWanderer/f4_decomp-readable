@@ -25,7 +25,7 @@ struct BSSmallBlockAllocator {
     void RequestDecommit();
 };
 
-// src: Windows import (Enter/LeaveCriticalSection); runs BSSmallBlockAllocator_PopUnusedBlockPages under the heap lock. Name unknown.
+// src: Windows import (Enter/LeaveCriticalSection); runs BSSmallBlockAllocator_PopUnusedBlockPages under the heap lock.
 void BSSmallBlockAllocator::RequestDecommit()
 {
     SectionLock lock(Lock);

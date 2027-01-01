@@ -162,7 +162,7 @@ struct PackageEventAction {
     char unknown000[1];
 };
 
-// A count, then a member at +0x8.  src: reasoned name
+// A count, then a member at +0x8.  src: PDB 1.10.155 (name)
 struct PatrolRefData {
     uint32_t fTimeAtRef;
     char unknown004[0x4];
@@ -279,14 +279,14 @@ struct PatrolRefData
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
-    void GetOnPatrolTopicInfo();
+    void GetOnPatrolTopicInfo(TESObjectREFR* apSpeaker);
 };
 
-void PackageEventAction_GetTopicInfo(void*);
+void PackageEventAction_GetTopicInfo(void*, TESObjectREFR*);
 
-void PatrolRefData::GetOnPatrolTopicInfo()
+void PatrolRefData::GetOnPatrolTopicInfo(TESObjectREFR* apSpeaker)
 {
-    PackageEventAction_GetTopicInfo(&m8);
+    PackageEventAction_GetTopicInfo(&m8, apSpeaker);
 }
 
 // @f4 0x140723bd0

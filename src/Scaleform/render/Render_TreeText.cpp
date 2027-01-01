@@ -404,16 +404,8 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_Tre
 
 // @f4 0x1423f1c60
 namespace ns_Scaleform_Render_TreeText_NodeData_operator_assign {
-struct Arg1;
 struct Scaleform_Render_TreeText_NodeData;
 
-struct Arg1
-{
-	char pad00[0x90];
-	unsigned __int64 pDocView;
-	unsigned __int64 pLayout;
-	unsigned char TextFlags;
-};
 
 struct Scaleform_Render_TreeText_NodeData
 {
@@ -427,7 +419,7 @@ void Scaleform_Render_TreeNode_NodeData_operator_assign();
 void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
-Scaleform_Render_TreeText_NodeData* Scaleform_Render_TreeText_NodeData_operator_assign(Scaleform_Render_TreeText_NodeData* apThis, Arg1* apArg1)
+Scaleform_Render_TreeText_NodeData* Scaleform_Render_TreeText_NodeData_operator_assign(Scaleform_Render_TreeText_NodeData* apThis, Scaleform_Render_TreeText_NodeData* apArg1)
 {
 	Scaleform_Render_TreeNode_NodeData_operator_assign();
 	unsigned __int64 u902 = apArg1->pDocView;
@@ -2393,7 +2385,7 @@ extern "C" void Scaleform_Render_TreeText_UpdateDefaultTextFormat(void* self, Do
 // @f4 0x142b364f0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

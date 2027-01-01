@@ -6,7 +6,7 @@
 
 // @f4 0x141de5a70  Havok/behavior/behavior/classes/reflections/hkbMoveCharacterModifierReflection.cpp:99
 namespace ns_finishLoadedObjecthkbMoveCharacterModifier {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbMoveCharacterModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthkbMoveCharacterModifier(void* p)
 
 // @f4 0x141de5a90  Havok/behavior/behavior/classes/reflections/hkbMoveCharacterModifierReflection.cpp:105
 namespace ns_cleanupLoadedObjecthkbMoveCharacterModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbMoveCharacterModifier;
 

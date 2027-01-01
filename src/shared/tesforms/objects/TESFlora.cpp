@@ -224,7 +224,7 @@ TESObjectACTI_ClearData();vtable148=BaseFormComponent_vftable;TESObjectACTI_dtor
 
 // @f4 0x1403137a0  shared/tesforms/objects/TESFlora.cpp:86
 namespace ns_TESFlora_Load {
-struct PluginFile;
+struct TESFile;
 
 struct TESFlora
 {
@@ -274,15 +274,15 @@ struct TESFlora
     uintptr_t pProduceItem;
     uint32_t iProduceChance;
 
-    bool Load(PluginFile* file);
+    bool Load(TESFile* file);
 };
 
-void TESForm_LoadForm(TESFlora* flora, PluginFile* file);
+void TESForm_LoadForm(TESFlora* flora, TESFile* file);
 void TESForm_SetInitialized(TESFlora* flora, bool enabled);
-uint32_t TESFile_GetTESChunk(PluginFile* file);
-bool TESFile_NextChunk(PluginFile* file);
-void TESFile_GetChunkData_uint(PluginFile* file, void* data, uint32_t size);
-void TESObjectACTI_LoadActivatorData(TESFlora* flora, PluginFile* file);
+uint32_t TESFile_GetTESChunk(TESFile* file);
+bool TESFile_NextChunk(TESFile* file);
+void TESFile_GetChunkData_uint(TESFile* file, void* data, uint32_t size);
+void TESObjectACTI_LoadActivatorData(TESFlora* flora, TESFile* file);
 
 enum FloraChunk
 {
@@ -291,14 +291,14 @@ enum FloraChunk
     HarvestSound = 0x4d414e53
 };
 
-inline uintptr_t ReadFormId(PluginFile* file)
+inline uintptr_t ReadFormId(TESFile* file)
 {
     uint32_t formId = 0;
     TESFile_GetChunkData_uint(file, &formId, sizeof(formId));
     return formId;
 }
 
-bool TESFlora::Load(PluginFile* apFile)
+bool TESFlora::Load(TESFile* apFile)
 {
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, false);
@@ -952,10 +952,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESFlora {
 extern float fHk2BSScaleSC_TESFlora;
 extern float fBS2HkScaleSC_TESFlora;
 
-float init_bhkConvert_fBS2HkScaleSC_TESFlora()
+void init_bhkConvert_fBS2HkScaleSC_TESFlora()
 {
     fBS2HkScaleSC_TESFlora = 1.0f / fHk2BSScaleSC_TESFlora;
-    return 1.0f / fHk2BSScaleSC_TESFlora;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESFlora
 
@@ -1026,7 +1025,7 @@ extern "C" float vBS2HkScaleSC_TESFlora;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESFlora;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESFlora;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESFlora()
 {
     float v = fBS2HkScaleSC_TESFlora;
@@ -1042,7 +1041,7 @@ extern "C" float vHk2BSScaleSC_TESFlora;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESFlora;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESFlora;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESFlora()
 {
     float v = fHk2BSScaleSC_TESFlora;

@@ -33,7 +33,7 @@ void finishLoadedObjecthkpPrismaticConstraintData(uint64_t *p,uint32_t finishing
 
 // @f4 0x141de87d0  Havok/physics/constraint/classes/reflections/hkpPrismaticConstraintDataReflection.cpp:153
 namespace ns_cleanupLoadedObjecthkpPrismaticConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpPrismaticConstraintData;
 

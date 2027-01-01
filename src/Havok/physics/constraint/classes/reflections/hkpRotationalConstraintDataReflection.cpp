@@ -30,7 +30,7 @@ void finishLoadedObjecthkpRotationalConstraintData(uint64_t *p)
 
 // @f4 0x141df31a0  Havok/physics/constraint/classes/reflections/hkpRotationalConstraintDataReflection.cpp:131
 namespace ns_cleanupLoadedObjecthkpRotationalConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpRotationalConstraintData;
 

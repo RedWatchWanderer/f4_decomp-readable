@@ -918,10 +918,10 @@ void BSTransformSet::ScaleSkinBones(
 
 // @f4 0x141dada00  bshavok/BSClothUtils.cpp:1834
 namespace ns_BSClothUtils_BSTransformSet_TransformUnparentedBones {
-struct TransformSource;
+struct hkQsTransformf;
 
 
-NiTransform* HK2NINS_NiTransform(NiTransform* out, const TransformSource* source);
+NiTransform* HK2NINS_NiTransform(NiTransform* out, const hkQsTransformf* source);
 int BSVisit_TraverseScenegraphNodes_lambda_2fc68331(Visitor* target, NiTransform** transform);
 
 struct BSTransformSet
@@ -935,11 +935,11 @@ struct BSTransformSet
     void* spSkeleton;
     Visitor* spUnparentedClothNode;
 
-    void BSClothUtils_BSTransformSet_TransformUnparentedBones(const TransformSource* source);
+    void BSClothUtils_BSTransformSet_TransformUnparentedBones(const hkQsTransformf* source);
 };
 
 // Builds a transform from the source and passes it to the attached object, if there is one.
-void BSTransformSet::BSClothUtils_BSTransformSet_TransformUnparentedBones(const TransformSource* arTransform)
+void BSTransformSet::BSClothUtils_BSTransformSet_TransformUnparentedBones(const hkQsTransformf* arTransform)
 {
     if (spUnparentedClothNode) {
 #ifdef __clang__
@@ -2186,11 +2186,11 @@ int BSClothUtils_lambda_a1d1e4a7_operator_call(uint8_t** holder, void* apObj)
 
 // @f4 0x141db0300  bshavok/BSClothUtils.cpp:2632
 namespace ns_BSClothUtils_lambda_fbc51225_operator_call {
-struct Arg1;
+struct hkaSkeleton;
 struct Object;
 struct Type2_0;
 
-struct Arg1
+struct hkaSkeleton
 {
 	char pad00[0x10];
 	unsigned __int64 u10;
@@ -2204,13 +2204,13 @@ struct Object
 
 struct Type2_0
 {
-	Arg1* p0;
+	hkaSkeleton* p0;
 };
 
 unsigned int hkStringPtr_getLength(void*);
 extern "C" __declspec(dllimport) int __cdecl strncmp(const char*, const char*, size_t);
 
-unsigned int BSClothUtils_lambda_fbc51225_operator_call(Object* apThis, Arg1* apSkeleton)
+unsigned int BSClothUtils_lambda_fbc51225_operator_call(Object* apThis, hkaSkeleton* apSkeleton)
 {
 	unsigned __int64 v0 = apSkeleton->u10 & 0xfffffffffffffffe;
 	unsigned int u102 = hkStringPtr_getLength(&apSkeleton->u10);
@@ -2230,7 +2230,11 @@ unsigned int BSClothUtils_lambda_fbc51225_operator_call(Object* apThis, Arg1* ap
 namespace ns_BSClothUtils_lambda_0e919126_operator_call {
 struct Object;
 struct Type1_8;
-struct Arg1;
+namespace BSClothUtils {
+struct BSInstantiationUtil {
+struct Mesh;
+};
+}
 struct Type3_0;
 
 struct Object
@@ -2245,20 +2249,20 @@ struct Type1_8
 	unsigned __int64 m_name;
 };
 
-struct Arg1
+struct BSClothUtils::BSInstantiationUtil::Mesh
 {
 	unsigned __int64 u0;
 };
 
 struct Type3_0
 {
-	Arg1* p0;
+	BSClothUtils::BSInstantiationUtil::Mesh* p0;
 };
 
 unsigned int hkStringPtr_getLength(void*);
 extern "C" __declspec(dllimport) int __cdecl strncmp(const char*, const char*, size_t);
 
-unsigned int BSClothUtils_lambda_0e919126_operator_call(Object* apThis, Arg1* arMesh)
+unsigned int BSClothUtils_lambda_0e919126_operator_call(Object* apThis, BSClothUtils::BSInstantiationUtil::Mesh* arMesh)
 {
 	unsigned __int64 v0 = apThis->apBufferDefinition->m_name & 0xfffffffffffffffe;
 	unsigned int u102 = hkStringPtr_getLength(&apThis->apBufferDefinition->m_name);
@@ -5151,7 +5155,7 @@ void init_bhkConvert_vBS2HkScaleSC_BSClothUtils()
 
 // @f4 0x142c00120
 namespace ns_atexit_CachedNameExtraDataNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CachedNameExtraDataNameSC'
 
 extern char CachedNameExtraDataNameSC;
 void BSFixedString_dtor(void *object);

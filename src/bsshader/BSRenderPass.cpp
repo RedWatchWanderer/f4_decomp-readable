@@ -210,7 +210,7 @@ public:
     unsigned char ucNumLights;  // +0x50
 };
 
-// src: reasoned name (Skyrim/Fallout 4 BSRenderPass keeps its scene light list at this spot; the
+// src: PDB 1.10.155 (name) (Skyrim/Fallout 4 BSRenderPass keeps its scene light list at this spot; the
 // render pass setup function stores its light count argument here).
 // Reuses the light list when it is big enough, otherwise frees it and allocates one for numLights.
 void BSRenderPass::SetLights(unsigned char aucNumLights, BSLight** appSceneLights)

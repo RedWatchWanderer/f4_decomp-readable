@@ -12,10 +12,12 @@ namespace ns_hkContainerHeapAllocator_Allocator_getAllocatedSize {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkContainerHeapAllocator_Allocator_getAllocatedSize(uint64_t self,uint64_t obj,uint32_t nbytes)
+int hkContainerHeapAllocator_Allocator_getAllocatedSize(uint64_t self,uint64_t obj,uint32_t nbytes)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->getAllocatedSize((const void *)obj, nbytes);
+  int64_t
+
+  value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     return (*(hkMemoryAllocator **)(value1 + 0x58))->getAllocatedSize((const void *)obj, nbytes);
 }
 }   // namespace ns_hkContainerHeapAllocator_Allocator_getAllocatedSize
 
@@ -48,10 +50,12 @@ namespace ns_hkContainerDebugAllocator_Allocator_bufAlloc {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkContainerDebugAllocator_Allocator_bufAlloc(uint64_t self,uint64_t reqNumBytesInOut)
+void* hkContainerDebugAllocator_Allocator_bufAlloc(uint64_t self,uint64_t reqNumBytesInOut)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x60))->bufAlloc(*(int *)reqNumBytesInOut);
+  int64_t
+
+  value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     return (*(hkMemoryAllocator **)(value1 + 0x60))->bufAlloc(*(int *)reqNumBytesInOut);
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_bufAlloc
 
@@ -114,10 +118,12 @@ namespace ns_hkContainerDebugAllocator_Allocator_getAllocatedSize {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkContainerDebugAllocator_Allocator_getAllocatedSize(uint64_t self,uint64_t obj,uint32_t nbytes)
+int hkContainerDebugAllocator_Allocator_getAllocatedSize(uint64_t self,uint64_t obj,uint32_t nbytes)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x60))->getAllocatedSize((const void *)obj, nbytes);
+  int64_t
+
+  value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     return (*(hkMemoryAllocator **)(value1 + 0x60))->getAllocatedSize((const void *)obj, nbytes);
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_getAllocatedSize
 

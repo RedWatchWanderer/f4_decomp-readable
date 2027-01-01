@@ -637,10 +637,10 @@ template<class T, class A> class BSTArray {
 public:
     template<class U> unsigned int Add(U);
 };
-struct Arg {};
+struct ActorValueInfo {};
 class Cond { void* vptr; public:
     float get() { return ((float(*)(Cond*))(*(void***)this)[3])(this); }
-    float check(Arg* a) { return ((float(*)(Cond*, Arg*))(*(void***)this)[1])(this, a); }
+    float check(ActorValueInfo* a) { return ((float(*)(Cond*, ActorValueInfo*))(*(void***)this)[1])(this, a); }
 };
 class TESObjectREFR {
 public:
@@ -662,7 +662,7 @@ public:
 struct WC { int* p; };
 
 // src: PC_PDB_2019 0x141407cc0
-int BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call(Lambda* self, Arg* arInfo)
+int BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call(Lambda* self, ActorValueInfo* arInfo)
 {
     Holder* holder = self->spitem;
     WC c1w = { self->uinonzeroResourceCount };

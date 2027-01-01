@@ -111,9 +111,9 @@ struct ExtraDataList
     BSReadWriteLock ExtraRWLock;     // 0x20
 };
 
-struct Found;
-Found* BaseExtraList_GetExtraData(void* entries, uint8_t kind);
-Result* ExtraInitActions_Find(Found* found, int arg);
+struct BSExtraData;
+BSExtraData* BaseExtraList_GetExtraData(void* entries, uint8_t kind);
+Result* ExtraInitActions_Find(BSExtraData* found, int arg);
 
 struct TESObjectREFR
 {
@@ -126,7 +126,7 @@ struct TESObjectREFR
 bool TESObjectREFR::BGSMotorAction_IsOn()
 {
     ExtraDataList* t = spExtraList;
-    Found* pextra;
+    BSExtraData* pextra;
     {
         BSAutoWriteLock guard(&t->ExtraRWLock);
         pextra = BaseExtraList_GetExtraData(t->ExtraData, EXTRA_INITACTIONS);

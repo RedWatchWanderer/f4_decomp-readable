@@ -306,7 +306,7 @@ typedef struct tWAVEFORMATEX
 namespace XAPOBaseWaveHlpNameSpace
 {
 
-// src: reasoned name (sits next to IsValidXmaWaveFormat and checks the XMA2 fields)
+// src: PDB 1.10.155 (name) (sits next to IsValidXmaWaveFormat and checks the XMA2 fields)
 BOOL IsValidXma2WaveFormat(const WAVEFORMATEX* pFormat)
 {
     const XMA2WAVEFORMATEX* pXma2 = reinterpret_cast<const XMA2WAVEFORMATEX*>(pFormat);
@@ -441,7 +441,7 @@ extern const short g_pAdpcmCoefficients2[7];
 namespace XAPOBaseWaveHlpNameSpace
 {
 
-// src: reasoned name (sits among the wave format helpers and checks the ADPCM fields)
+// src: PDB 1.10.155 (name) (sits among the wave format helpers and checks the ADPCM fields)
 BOOL IsValidAdpcmWaveFormat(const WAVEFORMATEX* pFormat)
 {
     const ADPCMWAVEFORMAT* pAdpcm = reinterpret_cast<const ADPCMWAVEFORMAT*>(pFormat);
@@ -526,7 +526,7 @@ struct WAVEFORMATEXTENSIBLE
 namespace XAPOBaseWaveHlpNameSpace
 {
 
-// src: reasoned name (sits among the wave format helpers of this namespace)
+// src: PDB 1.10.155 (name) (sits among the wave format helpers of this namespace)
 BOOL IsValidFloatWaveFormat(const WAVEFORMATEX* pFormat)
 {
     BOOL isValid = TRUE;
@@ -596,7 +596,7 @@ struct WAVEFORMATEXTENSIBLE
 namespace XAPOBaseWaveHlpNameSpace
 {
 
-// src: reasoned name (sits among the wave format helpers of this namespace)
+// src: PDB 1.10.155 (name) (sits among the wave format helpers of this namespace)
 BOOL IsValidPcmWaveFormat(const WAVEFORMATEX* pFormat)
 {
     BOOL isValid = TRUE;

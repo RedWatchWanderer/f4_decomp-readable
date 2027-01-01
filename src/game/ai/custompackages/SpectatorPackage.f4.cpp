@@ -589,8 +589,8 @@ public:
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorHandleManager;
 class SpectatorThreatInfo {
 public:
-    ActorHandle hSource;   // 00  src: reasoned name (the actor making the threat)
-    ActorHandle hTarget;   // 04  src: reasoned name (the actor it threatens)
+    ActorHandle hSource;   // 00  src: PDB 1.10.155 (name) (the actor making the threat)
+    ActorHandle hTarget;   // 04  src: PDB 1.10.155 (name) (the actor it threatens)
     int32_t eThreatLevel; // meaning unknown
     uint64_t iLastPerceivedTime; // meaning unknown
     float fRadius; // meaning unknown

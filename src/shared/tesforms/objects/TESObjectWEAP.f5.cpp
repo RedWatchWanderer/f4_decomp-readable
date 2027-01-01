@@ -19,14 +19,14 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
-int init_f3PArrowTiltUpAngle() {
+// Original: dynamic initializer for 'f3PArrowTiltUpAngle'. src: reasoned name
+void init_f3PArrowTiltUpAngle() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&f3PArrowTiltUpAngle);
     etMemContextS = prev;
-    return atexit_atonexit(atexit_f3PArrowTiltUpAngle);
+    atexit_atonexit(atexit_f3PArrowTiltUpAngle);
 }
 }   // namespace ns_init_f3PArrowTiltUpAngle
 
@@ -57,14 +57,14 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
-int init_WeaponProperties_fPropModScaleWeapcAccuracyBonus() {
+// Original: dynamic initializer for 'WeaponProperties::fPropModScaleWeapcAccuracyBonus'. src: reasoned name
+void init_WeaponProperties_fPropModScaleWeapcAccuracyBonus() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(&WeaponProperties_fPropModScaleWeapcAccuracyBonus);
     etMemContextS = prev;
-    return atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapcAccuracyBonus);
+    atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapcAccuracyBonus);
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapcAccuracyBonus
 
@@ -85,14 +85,14 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
-int init_WeaponProperties_fPropModScaleWeapeStaggerValue() {
+// Original: dynamic initializer for 'WeaponProperties::fPropModScaleWeapeStaggerValue'. src: reasoned name
+void init_WeaponProperties_fPropModScaleWeapeStaggerValue() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(&WeaponProperties_fPropModScaleWeapeStaggerValue);
     etMemContextS = prev;
-    return atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapeStaggerValue);
+    atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapeStaggerValue);
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapeStaggerValue
 
@@ -113,14 +113,14 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
-int init_WeaponProperties_fPropModScaleWeapfAimModelMinConeDegrees() {
+// Original: dynamic initializer for 'WeaponProperties::fPropModScaleWeapfAimModelMinConeDegrees'. src: reasoned name
+void init_WeaponProperties_fPropModScaleWeapfAimModelMinConeDegrees() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(&WeaponProperties_fPropModScaleWeapfAimModelMinConeDegrees);
     etMemContextS = prev;
-    return atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapfAimModelMinConeDegrees);
+    atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapfAimModelMinConeDegrees);
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelMinConeDegrees
 
@@ -141,14 +141,14 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
-int init_WeaponProperties_fPropModScaleWeapfDamageToWeaponMult() {
+// Original: dynamic initializer for 'WeaponProperties::fPropModScaleWeapfDamageToWeaponMult'. src: reasoned name
+void init_WeaponProperties_fPropModScaleWeapfDamageToWeaponMult() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(&WeaponProperties_fPropModScaleWeapfDamageToWeaponMult);
     etMemContextS = prev;
-    return atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapfDamageToWeaponMult);
+    atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapfDamageToWeaponMult);
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfDamageToWeaponMult
 
@@ -169,14 +169,14 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
-int init_WeaponProperties_fPropModScaleWeapfSecondaryDamage() {
+// Original: dynamic initializer for 'WeaponProperties::fPropModScaleWeapfSecondaryDamage'. src: reasoned name
+void init_WeaponProperties_fPropModScaleWeapfSecondaryDamage() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(&WeaponProperties_fPropModScaleWeapfSecondaryDamage);
     etMemContextS = prev;
-    return atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapfSecondaryDamage);
+    atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapfSecondaryDamage);
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfSecondaryDamage
 
@@ -197,14 +197,14 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
-int init_WeaponProperties_fPropModScaleWeappNPCAddAmmoList() {
+// Original: dynamic initializer for 'WeaponProperties::fPropModScaleWeappNPCAddAmmoList'. src: reasoned name
+void init_WeaponProperties_fPropModScaleWeappNPCAddAmmoList() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(&WeaponProperties_fPropModScaleWeappNPCAddAmmoList);
     etMemContextS = prev;
-    return atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeappNPCAddAmmoList);
+    atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeappNPCAddAmmoList);
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeappNPCAddAmmoList
 
@@ -225,13 +225,13 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
-int init_WeaponProperties_fPropModScaleWeapuiValue() {
+// Original: dynamic initializer for 'WeaponProperties::fPropModScaleWeapuiValue'. src: reasoned name
+void init_WeaponProperties_fPropModScaleWeapuiValue() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(&WeaponProperties_fPropModScaleWeapuiValue);
     etMemContextS = prev;
-    return atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapuiValue);
+    atexit_atonexit(atexit_WeaponProperties_fPropModScaleWeapuiValue);
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapuiValue

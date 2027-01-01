@@ -823,14 +823,14 @@ extern "C" void NiCamera_WorldPtToScreenPt3(void* pTarget, void* pSource, void* 
                               void* pField4, void* pField8, float fConstant);
 
 
-// The owner holding the target.  src: reasoned name
+// The owner holding the target.  src: PDB 1.10.155 (name)
 struct UI3DSceneManager {
     uint8_t m_pad00[0x18];
     NiCamera* spUICamera;   // +0x18
     void GetScreenPointFromWorldPoint(NiPoint3& pRecord, void* pSource);
 };
 
-// Forwards the record to the interpolation routine.  src: reasoned name
+// Forwards the record to the interpolation routine.  src: PDB 1.10.155 (name)
 void UI3DSceneManager::GetScreenPointFromWorldPoint(NiPoint3& arOutPoint, void* arWorldLocation)
 {
     NiCamera_WorldPtToScreenPt3(spUICamera, arWorldLocation, &arOutPoint,
@@ -908,7 +908,7 @@ struct UI3DSceneManager
 };
 
 // Updates the active sub-object and runs the shared update.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void UI3DSceneManager::RefreshSchemeLights()
 {
     unsigned int n = eLightScheme;

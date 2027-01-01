@@ -400,12 +400,16 @@ bool Scaleform_GFx_ZLibFile_Flush()
 }
 
 // @f4 0x1423fff90  Scaleform/gfx/GFx_ZLibFile.cpp:464
-struct Obj {
+namespace Scaleform {
+namespace GFx {
+struct ZLibFile {
     char m_pad_0x0[0x10];
     char* pImpl;
 };
+}
+}
 
-int Scaleform_GFx_ZLibFile_GetErrorCode(Obj* self) { return self->pImpl ? *(int*)(self->pImpl + 0x6c) : 0; }
+int Scaleform_GFx_ZLibFile_GetErrorCode(Scaleform::GFx::ZLibFile* self) { return self->pImpl ? *(int*)(self->pImpl + 0x6c) : 0; }
 
 // @f4 0x1423fffa0  Scaleform/gfx/GFx_ZLibFile.cpp:424
 class Scaleform_GFx_ZLibFile_GetFilePath_Object

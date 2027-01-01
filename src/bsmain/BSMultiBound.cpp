@@ -382,7 +382,7 @@ struct BSMultiBound {
     bool GetPointWithin() const;
 };
 
-// src: reasoned; slot 47 of the target, or false without one. Name unknown.
+// src: reasoned; slot 47 of the target, or false without one.
 bool BSMultiBound::GetPointWithin() const
 {
     BSMultiBoundShape* target = spShape;

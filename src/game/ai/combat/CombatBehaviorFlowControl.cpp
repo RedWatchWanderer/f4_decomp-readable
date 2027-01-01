@@ -527,20 +527,20 @@ unsigned int ConditionalChildSelector::SelectChild(CombatBehaviorTreeNode const*
 }   // namespace ns_ConditionalChildSelector_SelectChild
 
 // @f4 0x1410c3fb0  game/ai/combat/CombatBehaviorFlowControl.cpp:336
-struct BehaviorNodeGroup;
+struct CombatBehaviorTreeNode;
 struct FixedString;
 
 const FixedString* CombatBehaviorTreeValueNode_unsigned_int_GetClassType();
-bool ChildSelectorBase_ValidateChildren(const BehaviorNodeGroup* group, const FixedString* nodeType);
+bool ChildSelectorBase_ValidateChildren(const CombatBehaviorTreeNode* group, const FixedString* nodeType);
 
-bool ConditionalChildSelector_Validate(const BehaviorNodeGroup* apNode)
+bool ConditionalChildSelector_Validate(const CombatBehaviorTreeNode* apNode)
 {
     return ChildSelectorBase_ValidateChildren(apNode, CombatBehaviorTreeValueNode_unsigned_int_GetClassType());
 }
 
 // @f4 0x1410c3fe0  game/ai/combat/CombatBehaviorFlowControl.cpp:345
 namespace ns_IndexChildSelector_SelectChild {
-// IndexChildSelector_SelectChild: calls virtual function 10 of the given object (this object is not used).
+// IndexChildSelector_SelectChild: calls GetValue of the given object (this object is not used).
 // src: reasoned (name unknown)
 class CombatBehaviorTreeNode {
 public:
@@ -623,7 +623,7 @@ struct RandomChoiceChildSelector
     int SelectChild(CombatBehaviorTreeNode* object);
 };
 
-// src: reasoned name — compares the object's value with the global one.
+// src: PDB 1.10.155 (name) — compares the object's value with the global one.
 int RandomChoiceChildSelector::SelectChild(CombatBehaviorTreeNode* apNode)
 {
     float fchance = ((VFunc*)*(void***)apNode)[10](apNode);
@@ -1534,7 +1534,7 @@ bool check_v48(CombatBehaviorTreeNode* apNode) {
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_Validate
 
 // @f4 0x1410c4f10  game/ai/combat/CombatBehaviorFlowControl.cpp:745
-struct SaveBuffer
+struct BGSSaveFormBuffer
 {
     void* unk00;
     uint8_t* Buffer;
@@ -1556,14 +1556,14 @@ struct SaveBuffer
 
 struct SavedState
 {
-    void AITimer_SaveGame(SaveBuffer* buffer);
+    void AITimer_SaveGame(BGSSaveFormBuffer* buffer);
 };
 
 struct SavedBase
 {
     uint32_t unk00;
 
-    void CombatFlagsT_int_SaveGame(SaveBuffer* buffer);
+    void CombatFlagsT_int_SaveGame(BGSSaveFormBuffer* buffer);
 };
 
 struct SavedValue : SavedBase
@@ -1571,10 +1571,10 @@ struct SavedValue : SavedBase
     float fRepeatTime;
     SavedState unk08;
 
-    void CombatBehaviorRepeat_SaveGame(SaveBuffer* apSaveGameBuffer);
+    void CombatBehaviorRepeat_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
-void SavedValue::CombatBehaviorRepeat_SaveGame(SaveBuffer* apSaveGameBuffer)
+void SavedValue::CombatBehaviorRepeat_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatFlagsT_int_SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->WriteValue(fRepeatTime);
@@ -1625,7 +1625,7 @@ struct SubObject {
     SubVTable* m_pVTable;   // +0x00
 };
 
-// The holder.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatBehaviorThread {
     uint8_t m_pad000[0x138];
     SubObject* pCurrentNode;   // +0x138
@@ -2066,7 +2066,7 @@ extern float DEG_1_CombatBehaviorFlowControl;
 extern float fSmallAngleSpeedS_CombatBehaviorFlowControl;
 
 // Copies one float setting into its dependent global
-// src: reasoned name (static initializer)
+// Original: dynamic initializer for 'Movement::Constants::fSmallAngleSpeedS'. src: reasoned name (static initializer)
 void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorFlowControl()
 {
     fSmallAngleSpeedS_CombatBehaviorFlowControl = DEG_1_CombatBehaviorFlowControl;
@@ -2140,7 +2140,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142beb430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlowControl {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlowControl()
 {
@@ -2149,7 +2149,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142beb440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl()
 {
@@ -2158,7 +2158,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142beb450
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlowControl {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlowControl()
 {

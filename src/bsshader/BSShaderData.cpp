@@ -3580,7 +3580,7 @@ struct Value
     intptr_t limit_;
 };
 
-struct MaterialTextureSet;
+struct BSShaderTextureSet;
 
 struct BSShaderData {
     uint8_t materialStateBeforeBaseColorRed[0x1c];
@@ -3608,7 +3608,7 @@ struct BSShaderData {
     uint8_t materialStateBeforeBGrayscaleToPaletteAlpha[0x11];
     bool bGrayscaleToPaletteAlpha;
     uint8_t materialStateBeforeTextureSet[0x12];
-    MaterialTextureSet* spTextureSet;
+    BSShaderTextureSet* spTextureSet;
 };
 
 extern const char* NORMAL_TEXTURE_JSON_NAME;
@@ -3639,7 +3639,7 @@ extern const char* SOFT_DEPTH_JSON_NAME;
 
 
 void BSShader_Util_BSShader_CollectValues(Value* root, const BSShaderData* material);
-void BSShader_Util_SetJSONTextureName(Value* root, const char* textureKey, const char* enableKey, MaterialTextureSet* textures, int32_t slot);
+void BSShader_Util_SetJSONTextureName(Value* root, const char* textureKey, const char* enableKey, BSShaderTextureSet* textures, int32_t slot);
 Value* Json_Value_ctor_char_jsoncpp_2(Value* value, const char* text);
 Value* Json_Value_ctor_double(Value* value, double number);
 Value* Json_Value_ctor_bool(Value* value, bool flag);
@@ -3668,7 +3668,7 @@ static inline void FormatColor(char* text, float red, float green, float blue)
 void BSShader_Util_BSEffectShader_CollectValues(Value* arRoot, const BSShaderData& material) {
     Value value;
     char color[8];
-    if (MaterialTextureSet* rset = material.spTextureSet) {
+    if (BSShaderTextureSet* rset = material.spTextureSet) {
         BSShader_Util_SetJSONTextureName(arRoot, BASE_TEXTURE_JSON_NAME, HAS_BASE_TEXTURE_JSON_NAME, rset, BSShaderProperty::TEXTYPE_DIFFUSE);
         BSShader_Util_SetJSONTextureName(arRoot, GRAYSCALE_TEXTURE_JSON_NAME, HAS_GRAYSCALE_TEXTURE_JSON_NAME, rset, BSShaderProperty::TEXTYPE_NORMAL);
         BSShader_Util_SetJSONTextureName(arRoot, ENVIRONMENT_MAP_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_TEXTURE_JSON_NAME, rset, BSShaderProperty::TEXTYPE_GLOW);
@@ -4232,14 +4232,14 @@ struct MaterialReader {
   const uint8_t *cursor;
 };
 
-struct MaterialColor {
+struct NiColor {
   float r, g, b;
 };
 
 // src: the lighting material reader uses this routine to deserialize its
 // specular RGB color.
 MaterialReader &ReadMaterialColor(MaterialReader &reader,
-                                  MaterialColor &arValue) {
+                                  NiColor &arValue) {
   uint8_t *destination = reinterpret_cast<uint8_t *>(&arValue);
   for (uint32_t i = 0; i < sizeof(arValue); ++i) {
     *destination++ = *reader.cursor;
@@ -4796,7 +4796,7 @@ void SetNestedDwordAt58Offset70(uint32_t* const* fields, uint32_t aeClampMode) {
 // @f4 0x1427ca060  gamebryo/corelibs/nimain/NiAlphaProperty.inl:115
 namespace ns_NiAlphaProperty_SetEnableEditorAlphaRef {
 // NiAlphaProperty_SetEnableEditorAlphaRef: sets or clears flag 0x8000 of the 16-bit flags at +0x28.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiAlphaProperty {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -5472,7 +5472,7 @@ void init_ALPHA_MODE_BLEND_NAMES()
 
 // @f4 0x142c07fe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSShaderData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSShaderData()
 {
@@ -5481,7 +5481,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSShaderData()
 
 // @f4 0x142c07ff0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSShaderData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSShaderData()
 {

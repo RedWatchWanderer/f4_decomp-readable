@@ -8,7 +8,7 @@
 
 // @f4 0x141dfb880  Havok/cloth/cloth/classes/reflections/hclGatherAllVerticesOperatorReflection.cpp:77
 namespace ns_cleanupLoadedObjecthclGatherAllVerticesOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclGatherAllVerticesOperator;
 

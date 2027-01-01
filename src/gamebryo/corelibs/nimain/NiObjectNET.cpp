@@ -68,7 +68,7 @@ struct NiTimeController
 };
 
 
-struct Stream_141b97500;
+struct NiStream;
 struct NiObjectNET
 {
     char pad00[0x18];
@@ -76,13 +76,13 @@ struct NiObjectNET
     NiExtraDataContainer* pExtra;     // 0x20
 };
 
-void NiObject_LinkObject(NiObjectNET* self, Stream_141b97500* stream) throw();
-uint32_t NiStream_GetNumberOfLinkIDs(Stream_141b97500* stream) throw();
+void NiObject_LinkObject(NiObjectNET* self, NiStream* stream) throw();
+uint32_t NiStream_GetNumberOfLinkIDs(NiStream* stream) throw();
 NiExtraDataContainer* NiExtraDataContainer_ctor(void* memory, uint32_t count) throw();
-void NiExtraDataContainer_LinkObject(NiExtraDataContainer* extra, Stream_141b97500* stream, uint32_t count) throw();
-NiTimeController* NiStream_GetObjectFromLinkID(Stream_141b97500* stream) throw();
+void NiExtraDataContainer_LinkObject(NiExtraDataContainer* extra, NiStream* stream, uint32_t count) throw();
+NiTimeController* NiStream_GetObjectFromLinkID(NiStream* stream) throw();
 
-void NiObjectNET_LinkObject(NiObjectNET* self, Stream_141b97500* kStream)
+void NiObjectNET_LinkObject(NiObjectNET* self, NiStream* kStream)
 {
     NiObject_LinkObject(self, kStream);
     uint32_t uiSize = NiStream_GetNumberOfLinkIDs(kStream);
@@ -367,7 +367,7 @@ extern "C" uint8_t NiObjectNET_vftable[];
 extern "C" uint8_t NiRefObject_vftable[];
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
-// A reference-counted object.  src: reasoned name
+// A reference-counted object.  src: PDB 1.10.155 (name)
 struct NiRefObject
 {
     virtual void m_vfunc00();
@@ -721,14 +721,14 @@ void NiObjectNET::NiObjectNET_PrependController(NiTimeController* pkControl, voi
 
 // @f4 0x141b97bf0  gamebryo/corelibs/nimain/NiObjectNET.cpp:277
 namespace ns_NiObjectNET_SetControllers {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct NiTimeController {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x18.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiObjectNET {
     char unknown000[0x18];
     NiTimeController* m_spControllers;
@@ -877,7 +877,7 @@ void NiObjectNET_PostLinkObject(void)
 }
 
 // @f4 0x141b97e70  gamebryo/corelibs/nimain/NiObjectNET.cpp:85
-class Cloning_141b97e70;
+class NiCloningProcess;
 
 class Child_141b97e70
 {
@@ -914,10 +914,10 @@ public:
     virtual void Unknown0E8();
     virtual void Unknown0F0();
     virtual void Unknown0F8();
-    virtual void ProcessClone(Cloning_141b97e70* cloning);   // 0x100
+    virtual void ProcessClone(NiCloningProcess* cloning);   // 0x100
 };
 
-class Cloning_141b97e70;
+class NiCloningProcess;
 struct Other_141b97e70;
 
 // src: RTTI (NiProperty, virtual slot 32: ProcessClone)
@@ -928,13 +928,13 @@ public:
     Child_141b97e70* m_spControllers;       // 0x18
     Other_141b97e70* pExtra;       // 0x20
 
-    void NiObjectNET_ProcessClone(Cloning_141b97e70* cloning);
+    void NiObjectNET_ProcessClone(NiCloningProcess* cloning);
 };
 
-void NiObject_ProcessClone(NiProperty* self, Cloning_141b97e70* cloning);
-void NiExtraDataContainer_ProcessClone(Other_141b97e70* other, Cloning_141b97e70* cloning);
+void NiObject_ProcessClone(NiProperty* self, NiCloningProcess* cloning);
+void NiExtraDataContainer_ProcessClone(Other_141b97e70* other, NiCloningProcess* cloning);
 
-void NiProperty::NiObjectNET_ProcessClone(Cloning_141b97e70* cloning)
+void NiProperty::NiObjectNET_ProcessClone(NiCloningProcess* cloning)
 {
     NiObject_ProcessClone(this, cloning);
     if (pExtra)

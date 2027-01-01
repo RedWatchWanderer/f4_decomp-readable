@@ -222,7 +222,7 @@ struct hkMatrix3f {
     void setMul(const __m128* scale, const hkMatrix3f& m);
 };
 
-// src: reasoned; scales each column of the matrix by the vector into the result. Name unknown.
+// src: reasoned; scales each column of the matrix by the vector into the result.
 void hkMatrix3f::setMul(const __m128* scale, const hkMatrix3f& a)
 {
     m_col0 = _mm_mul_ps(*scale, a.m_col0);
@@ -233,14 +233,14 @@ void hkMatrix3f::setMul(const __m128* scale, const hkMatrix3f& a)
 
 // @f4 0x14169cd60  Havok/common/base/math/matrix/hkMatrix3f.cpp:129
 namespace ns_hkMatrix3f_addMul {
-struct PackedVector3 {
+struct hkMatrix3f {
     __m128 m_col0;
     __m128 m_col1;
     __m128 m_col2;
 };
 
 // src: reasoned name from accumulating three packed components after scaling them lane by lane.
-void AccumulateScaledPackedVector3(PackedVector3* sum, const __m128* scale, const PackedVector3* a)
+void AccumulateScaledPackedVector3(hkMatrix3f* sum, const __m128* scale, const hkMatrix3f* a)
 {
     sum->m_col0 = _mm_add_ps(_mm_mul_ps(*scale, a->m_col0), sum->m_col0);
     sum->m_col1 = _mm_add_ps(_mm_mul_ps(*scale, a->m_col1), sum->m_col1);
@@ -763,14 +763,14 @@ bool IsLowComponentLessOrEqual(const __m128* left, const __m128* right)
 
 // @f4 0x14169e0d0  Havok/common/base/math/matrix/hkMatrix3f.inl:351
 namespace ns_hkMatrix3f_addMul_2 {
-struct PackedVector3 {
+struct hkMatrix3f {
     __m128 m_col0;
     __m128 m_col1;
     __m128 m_col2;
 };
 
 // src: reasoned name from accumulating three packed components after scaling them lane by lane.
-void AccumulateScaledPackedVector3(PackedVector3* sum, const __m128* scale, const PackedVector3* a)
+void AccumulateScaledPackedVector3(hkMatrix3f* sum, const __m128* scale, const hkMatrix3f* a)
 {
     sum->m_col0 = _mm_add_ps(_mm_mul_ps(*scale, a->m_col0), sum->m_col0);
     sum->m_col1 = _mm_add_ps(_mm_mul_ps(*scale, a->m_col1), sum->m_col1);

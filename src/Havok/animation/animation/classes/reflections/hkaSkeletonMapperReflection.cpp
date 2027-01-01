@@ -6,7 +6,7 @@
 
 // @f4 0x1418ba8a0  Havok/animation/animation/classes/reflections/hkaSkeletonMapperReflection.cpp:83
 namespace ns_finishLoadedObjecthkaSkeletonMapper {
-// Same code as 0x141df8ec0 (matched). Original name unknown.
+// Same code as 0x141df8ec0 (matched).
 
 uint64_t hkaSkeletonMapperData_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkaSkeletonMapper(uint64_t p)
 
 // @f4 0x1418ba8d0  Havok/animation/animation/classes/reflections/hkaSkeletonMapperReflection.cpp:89
 namespace ns_cleanupLoadedObjecthkaSkeletonMapper {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkaSkeletonMapper;
 

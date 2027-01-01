@@ -3120,11 +3120,13 @@ bool BSArchive::IsFileEntryInArchive(BSFileEntry* apFileEntry) const {
 }
 
 // @f4 0x141b69ad0  bssystem/BSArchive.h:269
-struct Integer {
+struct BSArchiveHeader {
+struct ArchiveFlag {
     int uiFlag;
 };
+};
 
-Integer* BSArchiveHeader_ArchiveFlag_ctor(Integer* integer)
+BSArchiveHeader::ArchiveFlag* BSArchiveHeader_ArchiveFlag_ctor(BSArchiveHeader::ArchiveFlag* integer)
 {
     integer->uiFlag = 0;
     return integer;

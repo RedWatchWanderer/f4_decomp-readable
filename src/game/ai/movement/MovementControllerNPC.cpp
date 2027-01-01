@@ -2494,7 +2494,7 @@ struct MovementControllerNPC
     void DoSetNodeFollowing();
 };
 
-// src: reasoned name — enters the movement state when the update succeeds.
+// src: PDB 1.10.155 (name) — enters the movement state when the update succeeds.
 void MovementControllerNPC::DoSetNodeFollowing()
 {
     if (MovementControllerAI_ActivateSet(this, BSTSingletonExplicit_pInstanceS_ActiveSetForNodeFollowingActorDescription))
@@ -3679,12 +3679,12 @@ unsigned char MovementControllerNPC_GetGraphMovementDelta(const MovementControll
 // @f4 0x140f2b220  game/ai/movement/MovementControllerNPC.cpp:1818
 namespace ns_MovementControllerNPC_GetGraphRotationDelta {
 
-struct PositionSource;
+struct AIProcess;
 
 struct ActorState
 {
     std::aligned_storage<0x300, 8>::type processState;
-    PositionSource* positionSource;
+    AIProcess* positionSource;
 };
 
 struct MovementControllerNPC
@@ -3696,14 +3696,14 @@ struct MovementControllerNPC
 };
 
 extern NiPoint3 NiPoint3_ZERO;
-const NiPoint3& AIProcess_QAnimationGraphAngleMod(PositionSource* source);
+const NiPoint3& AIProcess_QAnimationGraphAngleMod(AIProcess* source);
 
 bool MovementControllerNPC::MovementControllerNPC_GetGraphRotationDelta(NiPoint3& arOutRotationDelta)
 {
     arOutRotationDelta.x = NiPoint3_ZERO.x;
     arOutRotationDelta.y = NiPoint3_ZERO.y;
     arOutRotationDelta.z = NiPoint3_ZERO.z;
-    PositionSource* pprocess = actor->positionSource;
+    AIProcess* pprocess = actor->positionSource;
     const bool bret = pprocess != 0;
     if (bret)
         arOutRotationDelta = AIProcess_QAnimationGraphAngleMod(pprocess);
@@ -6467,7 +6467,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object seen only as the parts its destructor destroys.
+// src: PDB 1.10.155 (name). An object seen only as the parts its destructor destroys.
 struct IdleResultMovementData {
     char unk000[0xd0];
     char DynamicAnimationFilename[8];  // D0
@@ -6475,7 +6475,7 @@ struct IdleResultMovementData {
 
 void BSFixedString_dtor(void* part);  // destroys a member
 
-// src: reasoned name (a scalar deleting destructor, written out). Destroys the member at +0xd0,
+// Original: IdleResultMovementData::scalar deleting destructor. src: reasoned name (a scalar deleting destructor, written out). Destroys the member at +0xd0,
 // then returns the memory to the engine heap when bit 0 of flags is set.
 void* IdleResultMovementData_scalar_deleting_dtor(IdleResultMovementData* object, unsigned int flags)
 {
@@ -9633,7 +9633,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mov
 
 // @f4 0x142be50f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementControllerNPC {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementControllerNPC()
 {
@@ -9642,7 +9642,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementCon
 
 // @f4 0x142be5100
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementControllerNPC {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementControllerNPC()
 {
@@ -9650,7 +9650,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementCont
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementControllerNPC
 
 // @f4 0x142be5110
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MovementControllerNPC()
 {
@@ -9658,7 +9658,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MovementControlle
 
 // @f4 0x142be5120
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementControllerNPC {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementControllerNPC()
 {
@@ -9667,7 +9667,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementControllerNP
 
 // @f4 0x142be5130
 namespace ns_atexit_IMovementDirectControl_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementDirectControl::TypeString'
 
 extern char IMovementDirectControl_TypeString;
 void BSFixedString_dtor(void *object);
@@ -9677,7 +9677,7 @@ void atexit_IMovementDirectControl_TypeString() { BSFixedString_dtor(&IMovementD
 
 // @f4 0x142be5140
 namespace ns_atexit_IMovementPlannerDirectControl_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementPlannerDirectControl::TypeString'
 
 extern char IMovementPlannerDirectControl_TypeString;
 void BSFixedString_dtor(void *object);
@@ -9687,7 +9687,7 @@ void atexit_IMovementPlannerDirectControl_TypeString() { BSFixedString_dtor(&IMo
 
 // @f4 0x142be5150
 namespace ns_atexit_BSTSingletonImplicit_instance_MovementMessage {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<MovementMessage>,64,BSTSingletonImplicit> >::QInstanc...'
 
 extern char instance_at_8_MovementControllerNPC_2;
 void BSTScatterTableBase_dtor_MovementMessage(void *object);
@@ -9697,7 +9697,7 @@ void atexit_BSTSingletonImplicit_instance_MovementMessage() { BSTScatterTableBas
 
 // @f4 0x142be5160
 namespace ns_atexit_BSTSingletonImplicit_instance_MovementArbiter {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<MovementArbiter>,32,BSTSingletonImplicit> >::QInstan...'
 
 extern char instance_at_8_MovementControllerNPC;
 void BSTScatterTableBase_dtor_MovementArbiter(void *object);
@@ -9707,7 +9707,7 @@ void atexit_BSTSingletonImplicit_instance_MovementArbiter() { BSTScatterTableBas
 
 // @f4 0x142be5170
 namespace ns_atexit_IMovementSetSprinting_QClassType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSetSprinting::QClassType::typeString'
 
 extern char IMovementSetSprinting_QClassType_typeString;
 void BSFixedString_dtor(void *object);

@@ -1322,13 +1322,13 @@ struct MeshKeySet
 	void* pManager;                  // 18
 	MeshProvider_KeySupport* pDelegate;  // 20
 
-	void Scaleform_Render_MeshKeySet_GetLayerCount();
+	unsigned int Scaleform_Render_MeshKeySet_GetLayerCount();
 };
 
 // Forwards to slot 9 of the shared part's interface.
-void MeshKeySet::Scaleform_Render_MeshKeySet_GetLayerCount()
+unsigned int MeshKeySet::Scaleform_Render_MeshKeySet_GetLayerCount()
 {
-	pDelegate->m_interface.GetLayerCount();
+	return pDelegate->m_interface.GetLayerCount();
 }
 }   // namespace ns_Scaleform_Render_MeshKeySet_GetLayerCount
 
@@ -2530,7 +2530,7 @@ void Scaleform_Render_MeshKeySet_releaseDelegate_RenderThread(uint64_t self)
 // @f4 0x142b31850  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

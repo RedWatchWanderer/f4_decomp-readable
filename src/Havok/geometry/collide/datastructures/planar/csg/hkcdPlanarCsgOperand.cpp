@@ -1578,7 +1578,7 @@ void* hkcdConvexCellsCollection::operator new(size_t nbytes)
 
 // @f4 0x141f01a20  Havok/geometry/collide/datastructures/planar/memory/hkcdConvexCellsCollection.h:22
 namespace ns_hkcdConvexCellsCollection_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1608,7 +1608,7 @@ void hkcdConvexCellsCollection_operator_new(unsigned long long nbytes)
 
 // @f4 0x141f01a50  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.h:21
 namespace ns_hkcdConvexCellsTree3D_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1638,7 +1638,7 @@ void hkcdConvexCellsTree3D_operator_new(unsigned long long nbytes)
 
 // @f4 0x141f01a80  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.h:21
 namespace ns_hkcdPlanarCsgOperand_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1668,7 +1668,7 @@ void hkcdPlanarCsgOperand_operator_new(unsigned long long nbytes)
 
 // @f4 0x141f01ab0  Havok/geometry/collide/datastructures/planar/geometry/hkcdPlanarGeometry.h:22
 namespace ns_hkcdPlanarGeometry_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1719,7 +1719,7 @@ void* hkcdPlanarGeometryPlanesCollection::operator new(unsigned __int64 nbytes)
 
 // @f4 0x141f01b10  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPolygonCollection.h:21
 namespace ns_hkcdPlanarGeometryPolygonCollection_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1749,7 +1749,7 @@ void hkcdPlanarGeometryPolygonCollection_operator_new(unsigned long long nbytes)
 
 // @f4 0x141f01b40  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.h:25
 namespace ns_hkcdPlanarSolid_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

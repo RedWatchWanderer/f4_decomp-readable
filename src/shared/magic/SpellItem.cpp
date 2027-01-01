@@ -2382,7 +2382,7 @@ float Data::QChargeTime()
 // @f4 0x14007e8c0  shared/magic/SpellItem.h:277
 // src: reasoned name (reads a float member). A small object that keeps a float
 // at offset 0x1c.
-struct FloatValueAt1c {
+struct SpellItem_Data {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -2391,7 +2391,7 @@ struct FloatValueAt1c {
 };
 
 // Returns the float at offset 0x1c.
-float SpellItem_Data_QRange(FloatValueAt1c* self)
+float SpellItem_Data_QRange(SpellItem_Data* self)
 {
     return self->fRange;
 }
@@ -2614,7 +2614,7 @@ extern "C" float vBS2HkScaleSC_SpellItem;
 extern "C" float vBS2HkScaleSC_m128_f32_1_SpellItem;
 extern "C" float vBS2HkScaleSC_m128_f32_2_SpellItem;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_SpellItem()
 {
     float v = fBS2HkScaleSC_SpellItem;
@@ -2631,7 +2631,7 @@ extern "C" float vHk2BSScaleSC_SpellItem;
 extern "C" float vHk2BSScaleSC_m128_f32_1_SpellItem;
 extern "C" float vHk2BSScaleSC_m128_f32_2_SpellItem;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_SpellItem()
 {
     float v = fHk2BSScaleSC_SpellItem;
@@ -2659,7 +2659,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -2676,7 +2676,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b542c0
 namespace ns_atexit_NukaColaSpell_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NukaColaSpell_DO'
 
 extern char NukaColaSpell_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2685,7 +2685,7 @@ void atexit_NukaColaSpell_DO() { BGSDefaultObject_dtor(&NukaColaSpell_DO); }
 }   // namespace ns_atexit_NukaColaSpell_DO
 
 // @f4 0x142b542d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SpellEquipSlot'
 
 extern char SpellEquipSlot;
 void BGSDefaultObject_dtor(void *object);

@@ -282,7 +282,7 @@ void HeapBlockFreeHead_TreeRemove(FreeListBlock *entry) {
 }   // namespace ns_HeapBlockFreeHead_TreeRemove
 
 // @f4 0x141b1f9f0  bscore/HeapBlocks.cpp:830
-// A node of the free-block tree.  src: reasoned name
+// A node of the free-block tree.  src: PDB 1.10.155 (name)
 class HeapBlockFreeHead {
 public:
     // Finds the smallest block whose key is at least `key`.  src: PC_PDB_2019 0x141b1f9f0
@@ -323,11 +323,11 @@ HeapBlockFreeHead* HeapBlockFreeHead::TreeSearch(HeapBlockFreeHead* node, uint64
 }
 
 // @f4 0x141b1fa50  bscore/HeapBlocks.cpp:861
-void Iterate_RightLeft();
+void Iterate_RightLeft(HeapBlockFreeHead*);
 
-void HeapBlockFreeHead_GetPredecessor(void)
+void HeapBlockFreeHead_GetPredecessor(HeapBlockFreeHead* apNode)
 {
-    Iterate_RightLeft();
+    Iterate_RightLeft(apNode);
 }
 
 // @f4 0x141b1fa60  bscore/HeapBlocks.cpp:870

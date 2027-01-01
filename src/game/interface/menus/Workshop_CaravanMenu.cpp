@@ -104,7 +104,7 @@ void Workshop_CaravanMenu_MapCodeObjectFunctions(void* apArg1)
 }
 
 // @f4 0x140c01420  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -115,7 +115,7 @@ struct Owner6 {
 };
 
 // Workshop_CaravanMenu_lambda_2f8dd3ac_operator_call: notify the optional object, then report success.
-int Workshop_CaravanMenu_lambda_2f8dd3ac_operator_call(void* self, Owner6* apAlias)
+int Workshop_CaravanMenu_lambda_2f8dd3ac_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -2398,7 +2398,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Wor
 
 // @f4 0x142bd2370
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Workshop_CaravanMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Workshop_CaravanMenu()
 {
@@ -2407,7 +2407,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Workshop_Ca
 
 // @f4 0x142bd2380
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Workshop_CaravanMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Workshop_CaravanMenu()
 {
@@ -2416,7 +2416,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Works
 
 // @f4 0x142bd2390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Workshop_CaravanMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Workshop_CaravanMenu()
 {
@@ -2424,7 +2424,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Workshop_Car
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Workshop_CaravanMenu
 
 // @f4 0x142bd23a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Workshop_CaravanMenu()
 {
@@ -2432,7 +2432,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Workshop_Carav
 
 // @f4 0x142bd23b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Workshop_CaravanMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Workshop_CaravanMenu()
 {
@@ -2441,7 +2441,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Workshop_CaravanMenu
 
 // @f4 0x142bd23c0
 namespace ns_atexit_BSScript_Variable_QNoneValue_noneVar {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Variable::QNoneValue::noneVar'
 
 extern char BSScript_Variable_QNoneValue_noneVar;
 void BSScript_Variable_Cleanup(void *object);
@@ -2451,7 +2451,7 @@ void atexit_BSScript_Variable_QNoneValue_noneVar() { BSScript_Variable_Cleanup(&
 
 // @f4 0x142bd23d0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_Workshop_CaravanMenu {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_Workshop_CaravanMenu;
 void BSFixedString_dtor(void *object);
@@ -2461,7 +2461,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_Workshop_CaravanMenu() { BSFixed
 
 // @f4 0x142bd23e0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_Workshop_CaravanMenu {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_Workshop_CaravanMenu;
 void BSFixedString_dtor(void *object);
@@ -2471,7 +2471,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_Workshop_CaravanMenu() { BSFixed
 
 // @f4 0x142bd23f0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_Workshop_CaravanMenu {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_Workshop_CaravanMenu;
 void BSFixedString_dtor(void *object);
@@ -2481,7 +2481,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_Workshop_CaravanMenu() { BSFixedStr
 
 // @f4 0x142bd2400
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_Workshop_CaravanMenu {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_Workshop_CaravanMenu;
 void BSFixedString_dtor(void *object);
@@ -2491,7 +2491,7 @@ void atexit_BSScript_Constants_sStateVarNameC_Workshop_CaravanMenu() { BSFixedSt
 
 // @f4 0x142bd2410
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_Workshop_CaravanMenu {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_Workshop_CaravanMenu;
 void BSFixedString_dtor(void *object);

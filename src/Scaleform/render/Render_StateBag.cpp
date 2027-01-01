@@ -972,19 +972,18 @@ struct PairObject
     virtual void AddRef(void* other, int flags) = 0;
 };
 
-struct SrcPair
+
+namespace Scaleform {
+namespace Render {
+struct State
 {
     PairObject* first;
     void* second;
 };
+}
+}
 
-struct DestPair
-{
-    PairObject* first;
-    void* second;
-};
-
-void Scaleform_Render_StateBag_copyArrayAddRef(DestPair* dest, SrcPair* src, uint64_t count)
+void Scaleform_Render_StateBag_copyArrayAddRef(Scaleform::Render::State* dest, Scaleform::Render::State* src, uint64_t count)
 {
     for (; count; --count)
     {

@@ -15,7 +15,7 @@ struct Object
 // Reports a fatal writer error.  src: reasoned name
 extern "C" __declspec(noreturn) void png_error(Object* self, const char* message);
 
-// Calls the object's write function, or reports a missing one.  src: reasoned name
+// Calls the object's write function, or reports a missing one.  src: PDB 1.10.155 (name)
 void png_write_data(Object* self)
 {
     void (*fn)(Object*) = self->field120;
@@ -62,7 +62,7 @@ struct Arg2
 // The C runtime flush.  src: symbol
 extern "C" int fflush(void* stream);
 
-// Flushes the object's stream.  src: reasoned name
+// Flushes the object's stream.  src: PDB 1.10.155 (name)
 void png_default_flush(Object* self, Arg2 arg2)
 {
     if (self == NULL)

@@ -448,7 +448,7 @@ NiPSysData* NiPSysData_ctor(NiPSysData* apThis)
 
 // @f4 0x141c645e0  gamebryo/corelibs/niparticle/NiPSysData.cpp:266
 namespace ns_CreateNS_NiPSysData_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysData::Create
 void NiPSysData_CreateObject();
 
 void CreateNS_NiPSysData_Create(void)

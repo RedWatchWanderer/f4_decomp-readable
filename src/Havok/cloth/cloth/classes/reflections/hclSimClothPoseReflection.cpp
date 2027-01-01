@@ -9,7 +9,7 @@
 
 // @f4 0x141e00b30  Havok/cloth/cloth/classes/reflections/hclSimClothPoseReflection.cpp:71
 namespace ns_finishLoadedObjecthclSimClothPose {
-// Same code as 0x141df8ec0 (matched). Original name unknown.
+// Same code as 0x141df8ec0 (matched).
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthclSimClothPose(uint64_t p)
 
 // @f4 0x141e00b60  Havok/cloth/cloth/classes/reflections/hclSimClothPoseReflection.cpp:77
 namespace ns_cleanupLoadedObjecthclSimClothPose {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclSimClothPose;
 

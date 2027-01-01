@@ -73,7 +73,7 @@ void SettingT_INISettingCollection_InitCollection();
 void atexit_bUseUnsupportedCastS();
 int atexit_atonexit(void (*func)());
 
-// src: reasoned name (static initializer: registers an entry under a scoped thread context, then queues its cleanup)
+// Original: dynamic initializer for '(anonymous namespace)::bUseUnsupportedCastS'. src: reasoned name (static initializer: registers an entry under a scoped thread context, then queues its cleanup)
 void RegisterStaticEntry()
 {
     uint32_t savedContext = etMemContextS;

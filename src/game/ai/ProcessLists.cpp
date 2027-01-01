@@ -827,7 +827,7 @@ struct ProcessLists {
 };
 
 // Removes the first occurrence of a value from one of the owner's indexed
-// arrays, under the global lock.  src: reasoned name
+// arrays, under the global lock.  src: PDB 1.10.155 (name)
 void ProcessLists::RemoveReference(const layout::BSPointerHandle_Actor* ahActor, int aWhichList)
 {
     BSSpinLock_Lock(&ProcessArraysLock, 0);
@@ -4108,7 +4108,7 @@ struct PointerArray
 };
 
 // The owner of the pointer array and the spin lock that guards it.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ProcessLists
 {
     char pad00[0x138];   // +0x000
@@ -5429,7 +5429,7 @@ struct ReferenceArray
     }
 };
 
-struct ReferenceSearch;
+struct ProcessLists;
 struct Point3;
 struct ReferenceFilter;
 struct CollectReferences
@@ -5438,10 +5438,10 @@ struct CollectReferences
     ReferenceFilter* rFilter;
 };
 
-void ProcessLists_GetActorsWithinRangeOfPoint_GetActorsAsREFRsbyPtrFunctorFilter(ReferenceSearch* search, const Point3& center, float radius,
+void ProcessLists_GetActorsWithinRangeOfPoint_GetActorsAsREFRsbyPtrFunctorFilter(ProcessLists* search, const Point3& center, float radius,
                   const CollectReferences& visitor);
 
-void ProcessLists_GetActorsWithinRangeOfPointFilter_TESObjectREFR(ReferenceSearch* search, const Point3& arCenter, float afRadius,
+void ProcessLists_GetActorsWithinRangeOfPointFilter_TESObjectREFR(ProcessLists* search, const Point3& arCenter, float afRadius,
                   ReferenceArray* aRetArray, ReferenceFilter* arFilter)
 {
     aRetArray->Clear();
@@ -9971,7 +9971,7 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t pController;
-    uint32_t hTarget;  // src: reasoned name
+    uint32_t hTarget;  // src: PDB 1.10.155 (name)
 };
 
 
@@ -10238,7 +10238,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_4ce17ca0(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -10532,7 +10532,7 @@ BSContainer::ForEachResult BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocat
 // @f4 0x140f167a0  game/ai/ProcessLists.h:504
 namespace ns_ProcessLists_ForEachGlobalEffect_lambda_3d53259c {
 // The guarded body of the owner, immediately before its spin lock.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ProcessLists {
     unsigned char unknown000[0xf8];
     unsigned char GlobalTempEffectA[0x18];  // 0xf8
@@ -10581,7 +10581,7 @@ struct ScopedLock
     BSSpinLock* m_pLock;
 };
 
-// Reloads the owner's body under its lock.  src: reasoned name
+// Reloads the owner's body under its lock.  src: PDB 1.10.155 (name)
 void ProcessLists::ForEachGlobalEffect(void* aVisitor)
 {
     ScopedLock guard(&GlobalEffectsLock);
@@ -10757,7 +10757,7 @@ void LoadedReferenceMap::LoadedReferenceMap_ForEachRef_lambda_8375d86d(EntryVisi
 
 // @f4 0x140f16cb0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_918b3694 {
-class LockedKeyCollection;
+class LoadedReferenceMap;
 class KeyTable;
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -10765,7 +10765,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_d8eb4181(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
+void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t arFunctor)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);
@@ -12683,7 +12683,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char IMovementFormIDManager_vftable[];
 extern char* BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// Original: IMovementFormIDManager::scalar deleting destructor. src: reasoned name (a short helper written out from its behaviour).
 char* IMovementFormIDManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     *reinterpret_cast<char**>(arg0) = IMovementFormIDManager_vftable;
@@ -13899,11 +13899,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTLocklessQueue_PtrMultiProdCons_Add_Actor(void*);
+void BSTLocklessQueue_PtrMultiProdCons_Add_Actor(void*, BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >*);
 
-void BSTLocklessQueue_ObjQueueBase_FreeObject_BSPointerHandle(Object* apArg1)
+void BSTLocklessQueue_ObjQueueBase_FreeObject_BSPointerHandle(Object* apArg1, BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >* apObj)
 {
-    BSTLocklessQueue_PtrMultiProdCons_Add_Actor(&apArg1->m8);
+    BSTLocklessQueue_PtrMultiProdCons_Add_Actor(&apArg1->m8, apObj);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_FreeObject_BSPointerHandle
 
@@ -14162,7 +14162,7 @@ struct ActorProcessData
 	Actor* spActor;
 	float fDelta;
 	unsigned char bRunMovement;
-    Actor* Process(unsigned int auiArg1);
+    void Process(unsigned int auiArg1);
 };
 
 class Actor
@@ -14339,7 +14339,7 @@ void Actor_UpdatePickNodes(Actor*);
 void ProcessLists_RunActorUpdate(unsigned __int64, Actor*, unsigned int, float);
 Actor* Actor_UpdateMagic(Actor*, float);
 
-Actor*ActorProcessData::Process(unsigned int auiArg1)
+void ActorProcessData::Process(unsigned int auiArg1)
 {
 	Actor* v0 = spActor;
 	if (v0)
@@ -14355,10 +14355,10 @@ Actor*ActorProcessData::Process(unsigned int auiArg1)
 	spActor->UpdateAnimation(fDelta);
 	Actor_UpdatePickNodes(spActor);
 	ProcessLists_RunActorUpdate(BSTSingletonSDMBase_pinstanceS_ProcessLists, spActor, 0, 0.0f);
-	return Actor_UpdateMagic(spActor, 0.0f);
+	Actor_UpdateMagic(spActor, 0.0f);
+	return;
 	}
 	}
-	return v0;
 }
 }   // namespace ns_ProcessListJobs_ActorProcessData_Process
 
@@ -15839,7 +15839,7 @@ void atexit_LowListIndex_EndEvent()
 // @f4 0x142be44c0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -15922,7 +15922,7 @@ void DestroyActorProcessDataA()
 
 // @f4 0x142be4620
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_ProcessLists {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_ProcessLists;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

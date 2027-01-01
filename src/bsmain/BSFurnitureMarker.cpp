@@ -660,7 +660,7 @@ extern "C" void init_BSFurnitureMarkerUtils_FurnitureAnimationFilterNames()
 
 // @f4 0x142bfe5d0
 namespace ns_atexit_BSFurnitureMarkerNode_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSFurnitureMarkerNode::TagS'
 
 extern char BSFurnitureMarkerNode_TagS;
 void BSFixedString_dtor(void *object);

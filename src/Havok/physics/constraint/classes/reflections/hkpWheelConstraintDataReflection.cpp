@@ -32,7 +32,7 @@ void finishLoadedObjecthkpWheelConstraintData(uint64_t *p)
 
 // @f4 0x141dedb00  Havok/physics/constraint/classes/reflections/hkpWheelConstraintDataReflection.cpp:157
 namespace ns_cleanupLoadedObjecthkpWheelConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpWheelConstraintData;
 

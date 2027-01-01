@@ -79,7 +79,7 @@ L_a7:
 // @f4 0x1409bbb90  game/ai/AITimer.h:49
 
 
-// src: reasoned name. Whether the value lies between real_ff7fffff and 0.
+// src: PDB 1.10.155 (name). Whether the value lies between real_ff7fffff and 0.
 bool AITimer::IsForced() const
 {
     float value = fTargetTime;

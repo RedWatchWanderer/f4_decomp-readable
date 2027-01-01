@@ -230,11 +230,17 @@ void BSGFxFunctionHandler::ClearFunctionHandler()
 }   // namespace ns_BSGFxFunctionHandler_ClearFunctionHandler
 
 // @f4 0x1420f0470  bsmenu/components/BSGFxFunctionHandler.cpp:71
-struct Arg;
+namespace Scaleform {
+namespace GFx {
+struct FunctionHandler {
+struct Params;
+};
+}
+}
 // Takes the forwarded argument.  src: reasoned name
 struct Part {
     virtual void Unknown00();
-    virtual void CallFlashFunction(Arg* arg) = 0;  // vtable +0x8
+    virtual void CallFlashFunction(Scaleform::GFx::FunctionHandler::Params* arg) = 0;  // vtable +0x8
 };
 
 // An object with an optional part at +0x58.  src: reasoned name
@@ -242,11 +248,11 @@ struct Owner {
     char unknown000[0x58];
     Part* pOwner;
 
-    void BSGFxFunctionHandler_Call(Arg* arg);
+    void BSGFxFunctionHandler_Call(Scaleform::GFx::FunctionHandler::Params* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::BSGFxFunctionHandler_Call(Arg* arg)
+void Owner::BSGFxFunctionHandler_Call(Scaleform::GFx::FunctionHandler::Params* arg)
 {
     if (pOwner)
         pOwner->CallFlashFunction(arg);
@@ -383,7 +389,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct BSGFxFunctionHandler
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: BSGFxFunctionHandler::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *BSGFxFunctionHandler_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -401,7 +407,7 @@ void *BSGFxFunctionHandler::BSGFxFunctionHandler_scalar_deleting_dtor(unsigned i
 // @f4 0x142b151d0  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

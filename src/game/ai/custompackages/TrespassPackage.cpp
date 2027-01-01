@@ -332,13 +332,13 @@ extern "C" void TrespassPackage_SaveGame(Src* src, Dst* dst)
 }
 
 // @f4 0x140f5bf70  game/ai/custompackages/TrespassPackage.cpp:111
-class TrespassPackageLoadBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(TrespassPackageLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
-void BGSLoadGameBuffer_LoadFormID(TrespassPackageLoadBuffer* buffer, uint32_t* formID);                                  // reads a form ID
+class BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* buffer, uint32_t* formID);                                  // reads a form ID
 void* TESForm_GetFormByNumericID(uint32_t formID);                                                                     // TESForm::GetFormByID (modding-community name)
 
 // src: RTTI (.?AVTrespassPackage@@, a TESPackage); fields from this function
-struct TrespassPackageLoadView {
+struct TrespassPackage {
     uint8_t unk00[0xc8];
     float fwarningtimer;   // C8
     uint32_t iwarning;   // CC
@@ -348,11 +348,11 @@ struct TrespassPackageLoadView {
     uint32_t iNumberActors;   // E0
 };
 
-void TESPackage_LoadGame(TrespassPackageLoadView* package, TrespassPackageLoadBuffer* buffer);  // TESPackage's load
+void TESPackage_LoadGame(TrespassPackage* package, BGSLoadFormBuffer* buffer);  // TESPackage's load
 
 // src: RTTI (slot 18 of TrespassPackage's vtable). Loads the base package, the
 // 4-byte fields at +0xC8, +0xCC, +0xD8, +0xDC and +0xE0, then the form at +0xD0 (read as a form ID).
-void TrespassPackage_LoadGame(TrespassPackageLoadView* package, TrespassPackageLoadBuffer* buffer)
+void TrespassPackage_LoadGame(TrespassPackage* package, BGSLoadFormBuffer* buffer)
 {
     TESPackage_LoadGame(package, buffer);
     BGSLoadGameBuffer_LoadDataEndian(buffer, &package->fwarningtimer, 4, 4);
@@ -963,7 +963,7 @@ void init_bhkConvert_vHk2BSScaleSC_TrespassPackage()
 // @f4 0x142be6a90
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -978,7 +978,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be6af0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TrespassPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TrespassPackage()
 {
@@ -987,7 +987,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TrespassPac
 
 // @f4 0x142be6b00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TrespassPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TrespassPackage()
 {
@@ -996,7 +996,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TrespassPack
 
 // @f4 0x142be6b10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage()
 {
@@ -1004,7 +1004,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage
 
 // @f4 0x142be6b20
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage()
 {

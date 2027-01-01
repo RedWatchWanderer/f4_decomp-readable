@@ -2633,7 +2633,7 @@ struct JobData {
 
 extern "C" void BSDynamicObjectQueryManager_DeferredTasks_Kill(void* self);
 
-// Frees the owner's record arrays.  src: reasoned name
+// Frees the owner's record arrays.  src: PDB 1.10.155 (name)
 void JobData::Kill()
 {
     HeapArray* primary = &DynamicObjectA;
@@ -3159,7 +3159,7 @@ void init_BSDynamicObjectQueryManager_QueriesA()
 
 // @f4 0x142c0a460
 namespace ns_atexit_BSDynamicObjectQueryManager_Data {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSDynamicObjectQueryManager::Data'
 
 extern char BSDynamicObjectQueryManager_Data;
 void BSDynamicObjectQueryManager_JobData_dtor(void *object);
@@ -3256,7 +3256,7 @@ void atexit_BSDynamicObjectQueryManager_JobDataA()
 
 // @f4 0x142c0a540
 namespace ns_atexit_BSDynamicObjectQueryManager_JobListNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSDynamicObjectQueryManager::JobListNameC'
 
 extern char JobListNameC_BSDynamicObjectQueryManager;
 void BSFixedString_dtor(void *object);

@@ -295,7 +295,7 @@ struct NiFloatsExtraData {
     bool SetValue(unsigned int i, float value);
 };
 
-// src: reasoned; stores value i when it is in range; true on success. Name unknown.
+// src: reasoned; stores value i when it is in range; true on success.
 bool NiFloatsExtraData::SetValue(unsigned int uiIndex, float fValue)
 {
     if (uiIndex < m_uiSize) {
@@ -316,7 +316,7 @@ struct NiFloatsExtraData {
     float GetValue(unsigned int i) const;
 };
 
-// src: reasoned; value i, or 0 out of range. Name unknown.
+// src: reasoned; value i, or 0 out of range.
 float NiFloatsExtraData::GetValue(unsigned int uiIndex) const
 {
     if (uiIndex < m_uiSize) {

@@ -536,7 +536,7 @@ struct BSDynamicTriShape {
     void* LockDynamicDataForRead();
 };
 
-// Takes the object's lock and reads its value.  src: reasoned name
+// Takes the object's lock and reads its value.  src: PDB 1.10.155 (name)
 void* BSDynamicTriShape::LockDynamicDataForRead()
 {
     BSSpinLock_Lock(&DynamicDataAccessSpinLock_OwningThread, false);
@@ -545,14 +545,14 @@ void* BSDynamicTriShape::LockDynamicDataForRead()
 }   // namespace ns_BSDynamicTriShape_LockDynamicDataForRead
 
 // @f4 0x141bc3490  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:93
-struct RefCounted
+struct BSDynamicTriShape
 {
     uint8_t unknown000[0x178];
     long DynamicDataAccessSpinLock_OwningThread;
     long DynamicDataAccessSpinLock_uiLockCount;
 };
 
-void BSDynamicTriShape_UnlockDynamicData(RefCounted* object)
+void BSDynamicTriShape_UnlockDynamicData(BSDynamicTriShape* object)
 {
     long count = object->DynamicDataAccessSpinLock_uiLockCount;
     long remaining = count - 1;

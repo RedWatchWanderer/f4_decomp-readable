@@ -252,7 +252,7 @@ unsigned int InventoryUserUIInterfaceEntry::InventoryUserUIInterfaceEntry_GetEnt
 namespace ns_InventoryUserUIInterfaceEntry_GetIsStolen {
 class InventoryUserUIInterfaceEntry;
 struct LookupHost;
-struct VisitTarget;
+struct BGSInventoryItem;
 
 struct InnerCapture {
     void** source;
@@ -268,15 +268,15 @@ struct OuterCapture {
 };
 
 extern LookupHost* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-VisitTarget* BGSInventoryInterface_RequestInventoryItem(LookupHost* host, void* key);
-void BGSInventoryItem_ForEachStack_lambda_8e1ca40c(VisitTarget* target, OuterCapture* capture);
+BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(LookupHost* host, void* key);
+void BGSInventoryItem_ForEachStack_lambda_8e1ca40c(BGSInventoryItem* target, OuterCapture* capture);
 
 bool InventoryUserUIInterfaceEntry_GetIsStolen(void* owner, void** source, int aiItemValue)
 {
     bool found = false;
     if (*source != 0) {
         InnerCapture inner = { source, &found, &aiItemValue };
-        VisitTarget* target = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, owner);
+        BGSInventoryItem* target = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, owner);
         if (target) {
             int first = 0;
             int second = 0;
@@ -339,7 +339,7 @@ struct InventoryUserUIInterfaceEntry {
     bool GetIsFavorite();
 };
 
-// Invokes the handler on the first word.  src: reasoned name
+// Invokes the handler on the first word.  src: PDB 1.10.155 (name)
 bool InventoryUserUIInterfaceEntry::GetIsFavorite()
 {
     bool result = false;
@@ -370,7 +370,7 @@ extern Owner* FeaturedItem_DO_pForm;
 
 struct ItemObject;
 
-struct InventoryItem
+struct BGSInventoryItem
 {
     ItemObject* pObject;   // 00
 };
@@ -401,13 +401,13 @@ struct InventoryUserUIInterfaceEntry
     bool GetIsFeaturedItem();
 };
 
-InventoryItem* BGSInventoryInterface_RequestInventoryItem(InventoryList* list, InventoryUserUIInterfaceEntry* entry);
-Stack* BGSInventoryItem_GetInstanceData(InventoryItem* item, uint16_t stackID);
+BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(InventoryList* list, InventoryUserUIInterfaceEntry* entry);
+Stack* BGSInventoryItem_GetInstanceData(BGSInventoryItem* item, uint16_t stackID);
 HandlerHolder* BGSKeywordForm_GetFormAsKeywordForm(ItemObject* object);
 
 bool InventoryUserUIInterfaceEntry::GetIsFeaturedItem()
 {
-    InventoryItem* item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, this);
+    BGSInventoryItem* item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, this);
     if (item) {
         Stack* pinstance = BGSInventoryItem_GetInstanceData(item, GetIDs()[0]);
         HandlerHolder* pbaseKeywords = BGSKeywordForm_GetFormAsKeywordForm(item->pObject);
@@ -502,20 +502,8 @@ InventoryItemDisplayData* InventoryItemDisplayData_ctor_InventoryUserUIInterface
 
 // @f4 0x140aece30  game/interface/InventoryUserUIInterface.cpp:430
 namespace ns_InventoryItemDisplayData_ctor_InventoryUserUIInterface_2 {
-struct Arg1;
 struct InventoryItemDisplayData;
 
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned int ItemCount;
-	unsigned int EquipState;
-	unsigned int FilterFlag;
-	unsigned char IsLegendary;
-	unsigned char IsFavorite;
-	unsigned char IsTaggedForSearch;
-	unsigned char IsBetterThanEquippedItem;
-};
 
 struct InventoryItemDisplayData
 {
@@ -531,7 +519,7 @@ struct InventoryItemDisplayData
 
 void BSFixedStringCS_ctor_2();
 
-InventoryItemDisplayData* InventoryItemDisplayData_ctor_InventoryUserUIInterface_2(InventoryItemDisplayData* apThis, Arg1* arRHS)
+InventoryItemDisplayData* InventoryItemDisplayData_ctor_InventoryUserUIInterface_2(InventoryItemDisplayData* apThis, InventoryItemDisplayData* arRHS)
 {
 	BSFixedStringCS_ctor_2();
 	apThis->ItemCount = arRHS->ItemCount;
@@ -1004,7 +992,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the default value
 
 void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear(void* part, bool flag);  // works on the part
 
-// src: reasoned name. Resets the value, works on the part at +0x60 with true and sets the flag at +0x78.
+// src: PDB 1.10.155 (name). Resets the value, works on the part at +0x60 with true and sets the flag at +0x78.
 void InventoryUserUIInterface::Reset()
 {
     hInventoryRef = BSUntypedPointerHandle_21_5_hNull;
@@ -2585,7 +2573,7 @@ uint32_t InventoryUserUIInterface_lambda_b2a4f8bf_operator_call(CallFunctorBE0* 
 namespace ns_InventoryUserUIInterface_lambda_e104b686_operator_call {
 class PairCheckValue;
 
-// src: reasoned name. An object with two pointers that must both be set.
+// src: PDB 1.10.155 (name). An object with two pointers that must both be set.
 struct BGSInventoryItem {
     void* pObject;   // 00
     void* spStackData;  // 08
@@ -2662,7 +2650,7 @@ uint32_t NotInSetVisitor::InventoryUserUIInterface_lambda_1a0c8668_operator_call
 namespace ns_InventoryUserUIInterface_lambda_05892305_operator_call {
 class PairCheckValue;
 
-// src: reasoned name. An object with two pointers that must both be set.
+// src: PDB 1.10.155 (name). An object with two pointers that must both be set.
 struct BGSInventoryItem {
     void* pObject;   // 00
     void* spStackData;  // 08
@@ -2708,7 +2696,7 @@ bool BGSInventoryItem::InventoryUserUIInterface_lambda_05892305_helper_func_cdec
 
 // @f4 0x140af1da0  game/interface/InventoryUserUIInterface.cpp:498
 namespace ns_GetComparisonItems {
-struct Form;
+struct TESBoundObject;
 struct FormMatch;
 struct InventoryEntries;
 struct FormIndex;
@@ -2725,7 +2713,7 @@ struct FormMatches
 
 struct FormMatchVisitor
 {
-    Form* const& apObject;
+    TESBoundObject* const& apObject;
     FormMatches* aComparisonItems;
 };
 
@@ -2790,7 +2778,7 @@ MatchAllocator* BGSInventoryItem_GetScratchItem();
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0c8daead(InventoryEntries* entries, FormMatchVisitor* visitor);
 void TESContainer_ForEachContainerObject_lambda_5ea149dd(FormIndex* index, IndexedFormVisitor* visitor);
 
-void GetComparisonItems(Form* apObject, FormMatches& aComparisonItems)
+void GetComparisonItems(TESBoundObject* apObject, FormMatches& aComparisonItems)
 {
     if (!apObject)
     {
@@ -3012,7 +3000,7 @@ struct Stack
     void* spExtra;   // 0x18
 };
 
-// The owner.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSInventoryItem
 {
     TESBoundObject* pObject;   // 0x00
@@ -4347,7 +4335,9 @@ uint32_t InventoryUserUIInterface_lambda_8e1ca40c_operator_call(IndexListVisitor
 
 // @f4 0x140af36e0  game/interface/InventoryUserUIInterface.h:105
 namespace ns_InventoryUserUIInterface_lambda_fcae2324_operator_call {
-struct IndexedItem;
+struct BGSInventoryItem {
+struct Stack;
+};
 struct ItemVisitor;
 
 struct InventoryUserUIInterfaceEntry
@@ -4375,9 +4365,9 @@ struct SelectionVisitor
     ItemVisitor* arFunctor;
 };
 
-uint32_t InventoryUserUIInterface_lambda_900fde0c_operator_call(ItemVisitor* visitor, IndexedItem* item, uint32_t index);
+uint32_t InventoryUserUIInterface_lambda_900fde0c_operator_call(ItemVisitor* visitor, BGSInventoryItem::Stack* item, uint32_t index);
 
-uint32_t InventoryUserUIInterface_lambda_fcae2324_operator_call(SelectionVisitor* selection, IndexedItem* arStack)
+uint32_t InventoryUserUIInterface_lambda_fcae2324_operator_call(SelectionVisitor* selection, BGSInventoryItem::Stack* arStack)
 {
     uint32_t status = 1;
     const uint16_t* indices = selection->__this->Data();
@@ -5107,7 +5097,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -5154,7 +5144,7 @@ int BSTArray_EffectItem_BSTArrayHeapAllocator_ForEach_lambda_396d5779(PtrArray* 
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3e9f394c {
 bool BGSInventoryItem_IsEquipped(const void* item, unsigned int index);
 
-struct ElementPair
+struct BGSInventoryItem
 {
     void* pObject;
     uint64_t spStackData;
@@ -5162,7 +5152,7 @@ struct ElementPair
 
 struct BSTArray_BGSInventoryItem
 {
-    ElementPair* pBuffer;
+    BGSInventoryItem* pBuffer;
     uint8_t unk08[8];
     uint32_t iSize;
 };
@@ -5184,14 +5174,14 @@ void PipboyInventoryUtils_FillDamageTypeInfo(void* object, void* arg1, void* arg
 
 int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3e9f394c(BSTArray_BGSInventoryItem* array, void** functor)
 {
-    ElementPair* end = 0;
-    ElementPair* begin = 0;
+    BGSInventoryItem* end = 0;
+    BGSInventoryItem* begin = 0;
     if (array->iSize != 0)
     {
         begin = array->pBuffer;
         end = begin + array->iSize;
     }
-    for (ElementPair* pair = begin; pair != end; ++pair)
+    for (BGSInventoryItem* pair = begin; pair != end; ++pair)
     {
         if (BGSInventoryItem_IsEquipped(pair, 0))
         {
@@ -5243,7 +5233,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -5317,7 +5307,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -5359,7 +5349,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -5481,7 +5471,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -6687,7 +6677,7 @@ struct CountContext {
 
 void BSTArray_ConditionalRemove_lambda_af13aa08(void* list, CountContext* context, uint32_t start);  // the walk
 
-// src: reasoned name. Walks the owner's list for the subject, counting into a local.
+// src: PDB 1.10.155 (name). Walks the owner's list for the subject, counting into a local.
 void InventoryUserUIInterface::RemoveEntries(void* arRemovalFunc)
 {
     uint32_t uiremoveIndex = 0;
@@ -8535,7 +8525,7 @@ void init_bhkConvert_vHk2BSScaleSC_InventoryUserUIInterface()
 // @f4 0x142bcb710
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

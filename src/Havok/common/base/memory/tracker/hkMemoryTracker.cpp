@@ -205,7 +205,7 @@ void hkDummyMemoryTrackerImpl_onNewReferencedObject() {
 
 // @f4 0x142bfcb40
 namespace ns_atexit_hkMemoryTracker_getInstance_dummy {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'hkMemoryTracker::getInstance::dummy'
 
 extern char hkMemoryTracker_vftable;
 extern void* dummy;

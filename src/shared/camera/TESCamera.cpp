@@ -151,13 +151,13 @@ extern "C" bool TESCamera_GetCameraRoot(RefCounted* self, RefCounted** aspRoot)
 
 // @f4 0x14082e810  shared/camera/TESCamera.cpp:100
 // src: reasoned name. An object with a uint8_t field at +0x30.
-struct FieldHolder_u8_30 {
+struct TESCamera {
     char unk00[0x30];
     uint8_t bEnabled;  // 30
 };
 
 // src: reasoned name (one instance of a field setter). Stores the value into the field.
-void TESCamera_SetEnabled(FieldHolder_u8_30* holder, uint8_t abEnabled)
+void TESCamera_SetEnabled(TESCamera* holder, uint8_t abEnabled)
 {
     holder->bEnabled = abEnabled;
 }

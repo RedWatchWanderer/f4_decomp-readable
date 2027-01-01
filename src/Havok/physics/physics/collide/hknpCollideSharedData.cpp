@@ -35,7 +35,7 @@ void hknpModifierSharedData_initSt(Result* result, Source* source)
 
 // @f4 0x1418f22c0  Havok/physics/physics/collide/hknpCollideSharedData.cpp:16
 struct Object;
-struct Object2;
+struct hknpInternalCollideSharedData;
 
 struct Object
 {
@@ -57,7 +57,7 @@ struct Object
     unsigned char m_solverInfo[0x140]; // +0x330
 };
 
-struct Object2
+struct hknpInternalCollideSharedData
 {
     void* m_lastFrameContactData; // +0x0
     void* m_spaceSplitter; // +0x8
@@ -72,7 +72,7 @@ struct Object2
     int m_enableRebuildCollisionCaches2; // +0x6c
 };
 
-Object2* hknpInternalCollideSharedData_ctor(Object2* apArg1, Object* __restrict apArg2)
+hknpInternalCollideSharedData* hknpInternalCollideSharedData_ctor(hknpInternalCollideSharedData* apArg1, Object* __restrict apArg2)
 {
     __m128 value = apArg2->m_collisionTolerance;
     apArg1->m_solverInfo = apArg2->m_solverInfo;

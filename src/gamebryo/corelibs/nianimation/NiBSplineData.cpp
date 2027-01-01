@@ -604,7 +604,7 @@ void NiBSplineData::GetCompactedValueDegree3(float fTime, float* afPos,
 }   // namespace ns_NiBSplineData_GetCompactedValueDegree3
 
 // @f4 0x141c35c50  gamebryo/corelibs/nianimation/NiBSplineData.cpp:206
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBSplineData::Create
 void NiBSplineData_CreateObject();
 
 void CreateNS_NiBSplineData_Create(void)

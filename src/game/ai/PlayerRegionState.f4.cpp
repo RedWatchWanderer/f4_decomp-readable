@@ -540,7 +540,7 @@ struct ArgPair {
     uint8_t bInsideARegion;
 };
 
-struct Obj0f01c70 {
+struct PlayerRegionState {
     uint8_t unk00[0x30];
     uint8_t sub30[0x31];
     uint8_t b61;
@@ -552,7 +552,7 @@ extern void TESRegionPoint_ctor_NiPoint3(uint32_t* out);
 extern void BSTArray_ForEach_TESRegion(void* sub, ArgPair* pair);
 
 // src: PC_PDB_2019 0x140f01c70
-uint8_t LocalFn(Obj0f01c70* self) {
+uint8_t LocalFn(PlayerRegionState* self) {
     uint32_t tmp;
     TESRegionPoint_ctor_NiPoint3(&tmp);
     ArgPair isectTest;

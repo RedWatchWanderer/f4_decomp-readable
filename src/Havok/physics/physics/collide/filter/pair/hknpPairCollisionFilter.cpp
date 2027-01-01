@@ -742,11 +742,11 @@ hkMap* hkMap_ctor_hknpPairCollisionFilter(hkMap* self, uint32_t nelem)
 }   // namespace ns_hkMap_ctor_hknpPairCollisionFilter
 
 // @f4 0x1418ec060  Havok/common/base/container/pointermap/hkMap.cxx:33
-void hkMapBase_init_hknpPairCollisionFilter(void*);
+void hkMapBase_init_hknpPairCollisionFilter(void*, void*, int);
 
-void* hkMapBase_ctor_hknpPairCollisionFilter(void* apArg1)
+void* hkMapBase_ctor_hknpPairCollisionFilter(void* apArg1, void* ptr, int sizeInBytes)
 {
-    hkMapBase_init_hknpPairCollisionFilter(apArg1);
+    hkMapBase_init_hknpPairCollisionFilter(apArg1, ptr, sizeInBytes);
     return apArg1;
 }
 

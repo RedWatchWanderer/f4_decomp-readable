@@ -175,13 +175,13 @@ struct hkMemoryAllocator {
     virtual void* blockAlloc(int size);
 };
 
-struct LocalBSAssignVariablesModifier;
+struct BSAssignVariablesModifier;
 
-void* BSAssignVariablesModifier_ctor_2(void* memory, const LocalBSAssignVariablesModifier* source);
+void* BSAssignVariablesModifier_ctor_2(void* memory, const BSAssignVariablesModifier* source);
 
 // src: RTTI (slot 15 of BSAssignVariablesModifier's vtable). Clones the modifier: a
 // 0x118-byte block from the thread's heap, copy-constructed with BSAssignVariablesModifier_ctor_2 (null when out of memory).
-void* BSAssignVariablesModifier_cloneNode(const LocalBSAssignVariablesModifier* object)
+void* BSAssignVariablesModifier_cloneNode(const BSAssignVariablesModifier* object)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->blockAlloc(0x118);

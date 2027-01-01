@@ -427,13 +427,13 @@ const char* NiPSysEmitterCtlr::GetInterpolatorID(uint16_t usIndex)
 }   // namespace ns_NiPSysEmitterCtlr_GetInterpolatorID
 
 // @f4 0x141c5dfc0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:781
-struct NameResolver;
+struct NiPSysEmitterCtlr;
 
 extern const char* NiPSysEmitterCtlr_ms_pcBirthRate;
 extern const char* NiPSysEmitterCtlr_ms_pcEmitterActive;
 extern const uint16_t NiInterpController_INVALID_INDEX;
 
-uint16_t NiPSysEmitterCtlr_GetInterpolatorIndex(NameResolver* resolver, const char* pcID)
+uint16_t NiPSysEmitterCtlr_GetInterpolatorIndex(NiPSysEmitterCtlr* resolver, const char* pcID)
 {
     const int comparison = _stricmp(pcID, NiPSysEmitterCtlr_ms_pcBirthRate);
     if (comparison == 0)
@@ -1263,7 +1263,7 @@ static NiBlendBoolInterpolator* AsTable(NiInterpolator* object)
     return isTable ? (NiBlendBoolInterpolator*)object : nullptr;
 }
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void* NiPSysEmitterCtlr::GetEmitterActiveInterpolator()
 {
     void* pkBoolInterp = m_spEmitterActiveInterpolator->IsNiBoolInterpolator();

@@ -11023,7 +11023,7 @@ void* BasicArrayImplementation_hkDataObjectImpl_ptr::BasicArrayImplementation_hk
 // @f4 0x1417d3dd0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2204
 namespace ns_StructArrayImplementation_getAllocator {
 // StructArrayImplementation_getAllocator: returns the pointer at +0x18 of the object held at +0x38.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct hkDataWorldDict {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -11053,7 +11053,7 @@ void* StructArrayImplementation::StructArrayImplementation_getAllocator()
 // @f4 0x1417d3de0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1985
 namespace ns_VecArrayImplementation_getAllocator {
 // VecArrayImplementation_getAllocator: returns the pointer at +0x18 of the object held at +0x20.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct hkDataWorldDict {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -11080,7 +11080,7 @@ void* VecArrayImplementation::VecArrayImplementation_getAllocator()
 // @f4 0x1417d3df0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:354
 namespace ns_hkDataClassDict_getAllocator {
 // hkDataClassDict_getAllocator: returns the pointer at +0x18 of the object held at +0x10.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct hkDataWorldDict {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -11337,12 +11337,12 @@ struct Object {
     uint64_t unk08;  // 08
     StructArrayImplementation* m_impl;  // 10
 
-    void StructArrayImplementation_Object_getClass();
+    const hkDataClassImpl* StructArrayImplementation_Object_getClass();
 };
 
-void Object::StructArrayImplementation_Object_getClass()
+const hkDataClassImpl* Object::StructArrayImplementation_Object_getClass()
 {
-    m_impl->getClass();
+    return m_impl->getClass();
 }
 }   // namespace ns_StructArrayImplementation_Object_getClass
 
@@ -12556,7 +12556,7 @@ hkDataClass hkDataClass::getParent() const
 
 // @f4 0x1417d47b0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:457
 // An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
+struct hkDataClassDict
 {
     uint64_t unk00; // 000
     uint64_t unk08; // 008
@@ -12566,7 +12566,7 @@ struct Word28Holder
     uint64_t m_parent; // 028
 };
 
-uint64_t hkDataClassDict_getParent(Word28Holder* object)
+uint64_t hkDataClassDict_getParent(hkDataClassDict* object)
 {
     return object->m_parent;
 }

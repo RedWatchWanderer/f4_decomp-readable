@@ -42,13 +42,13 @@ void NiBSplineCompColorInterpolator::CopyMembers(Arg1* pkDest)
 
 // @f4 0x141c36be0  gamebryo/corelibs/nianimation/NiBSplineCompColorInterpolator.cpp:150
 namespace ns_NiBSplineCompColorInterpolator_LoadBinary {
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 8-byte field at +0x48.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiBSplineCompColorInterpolator {
     char unknown000[0x48];
     uint64_t m_afCompScalars;
@@ -86,13 +86,13 @@ bool NiBSplineCompColorInterpolator_RegisterStreamables()
 
 // @f4 0x141c36c60  gamebryo/corelibs/nianimation/NiBSplineCompColorInterpolator.cpp:170
 namespace ns_NiBSplineCompColorInterpolator_SaveBinary {
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 8-byte field at +0x48.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiBSplineCompColorInterpolator {
     char unknown000[0x48];
     uint64_t m_afCompScalars;
@@ -224,12 +224,13 @@ struct NiBSplineCompColorInterpolator
 	char pad08[0x40];
 	unsigned __int64 m_afCompScalars;
 };
-void NiBSplineColorInterpolator_ctor_NiBSplineData(NiBSplineCompColorInterpolator* apThis);
+void NiBSplineColorInterpolator_ctor_NiBSplineData(NiBSplineCompColorInterpolator* apThis, NiBSplineData*, unsigned int, NiBSplineBasisData*);
 extern void* NiBSplineCompColorInterpolator_vftable[];
 
-NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator_ctor_NiBSplineData(NiBSplineCompColorInterpolator* apThis)
+NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator_ctor_NiBSplineData(NiBSplineCompColorInterpolator* apThis, NiBSplineData* pkData,
+    unsigned int kColorCPHandle, NiBSplineBasisData* pkBasisData)
 {
-	NiBSplineColorInterpolator_ctor_NiBSplineData(apThis);
+	NiBSplineColorInterpolator_ctor_NiBSplineData(apThis, pkData, kColorCPHandle, pkBasisData);
 	apThis->pVtable = NiBSplineCompColorInterpolator_vftable;
 	apThis->m_afCompScalars = 0x7f7fffff7f7fffff;
 	return apThis;

@@ -8,7 +8,7 @@
 
 // @f4 0x141cc7270  bsmain/BSMultiBoundSphere.cpp:46
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
-struct Clone;struct Vector {float x,y,z;};
+struct NiCloningProcess;struct Vector {float x,y,z;};
 struct __declspec(novtable) Base_BSMultiBoundShape_ctor {
 virtual void slot0();
 virtual void DeleteThis();
@@ -60,5 +60,5 @@ virtual void GetNiBound();
 virtual void GetPointWithin();
 virtual void SetCenter(const Vector*);void* field8;void* field10;Base_BSMultiBoundShape_ctor();};
 // src: RTTI BSMultiBoundSphere in original vtable installation.
-struct BSMultiBoundSphere:Base_BSMultiBoundShape_ctor {Vector center;unsigned radius;BSMultiBoundSphere(){};void BSMultiBoundShape_CopyMembers(BSMultiBoundSphere*,Clone*);BSMultiBoundSphere* CreateClone(Clone*);};
-BSMultiBoundSphere* BSMultiBoundSphere::CreateClone(Clone* arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* storage=MemoryManager_Instance_cbuffer.Allocate(sizeof(BSMultiBoundSphere),0,false);BSMultiBoundSphere* result=storage?new(storage)BSMultiBoundSphere:0;BSMultiBoundShape_CopyMembers(result,arCloneData);result->SetCenter(&center);result->radius=radius;return result;}
+struct BSMultiBoundSphere:Base_BSMultiBoundShape_ctor {Vector center;unsigned radius;BSMultiBoundSphere(){};void BSMultiBoundShape_CopyMembers(BSMultiBoundSphere*,NiCloningProcess*);BSMultiBoundSphere* CreateClone(NiCloningProcess*);};
+BSMultiBoundSphere* BSMultiBoundSphere::CreateClone(NiCloningProcess* arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* storage=MemoryManager_Instance_cbuffer.Allocate(sizeof(BSMultiBoundSphere),0,false);BSMultiBoundSphere* result=storage?new(storage)BSMultiBoundSphere:0;BSMultiBoundShape_CopyMembers(result,arCloneData);result->SetCenter(&center);result->radius=radius;return result;}

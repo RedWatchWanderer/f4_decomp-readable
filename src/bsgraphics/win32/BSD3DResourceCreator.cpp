@@ -3997,7 +3997,7 @@ namespace ns_WaitPresentBarrier {
 extern "C" volatile uint32_t BSGraphics_PresentBarrier;
 extern "C" __declspec(dllimport) void Sleep(uint32_t milliseconds);
 
-// src: reasoned name — waits for the global flag to clear.
+// src: PDB 1.10.155 (name) — waits for the global flag to clear.
 void WaitPresentBarrier()
 {
     while (BSGraphics_PresentBarrier)
@@ -4127,15 +4127,17 @@ struct EventSource
     int64_t CurrentEventFlagIndex;
 };
 
-struct EventSlot
+namespace BSGraphics {
+struct Buffer
 {
     uint8_t unknown000[0x28];
     HANDLE* pRequestEventToWait;
     uint8_t unknown030[0x14];
     long PendingRequests;
 };
+}
 
-void BSD3DResourceCreator_AddRequestToObject_BSGraphics_Buffer(EventSource* object, EventSlot* output)
+void BSD3DResourceCreator_AddRequestToObject_BSGraphics_Buffer(EventSource* object, BSGraphics::Buffer* output)
 {
     uint64_t index = _InterlockedIncrement64(&object->CurrentEventFlagIndex);
     index &= 0xfff;
@@ -4176,7 +4178,7 @@ extern "C" void BSD3DResourceCreator_AddRequestToObject_BSGraphics_StructuredBuf
 }   // namespace ns_BSD3DResourceCreator_AddRequestToObject_BSGraphics_StructuredBuffer
 
 // @f4 0x141d4bb80  bsgraphics/win32/BSD3DResourceCreator.cpp:795
-struct Engine {
+struct BSD3DResourceCreator {
     uint8_t unknown000[0x99128];
     HANDLE* pEventFlagsA;
     uint8_t unknown99130[0x28];
@@ -4190,7 +4192,7 @@ struct Result {
     long PendingRequests;
 };
 
-void BSD3DResourceCreator_AddRequestToObject_BSGraphics_Texture(Engine* engine, Result* result)
+void BSD3DResourceCreator_AddRequestToObject_BSGraphics_Texture(BSD3DResourceCreator* engine, Result* result)
 {
     unsigned __int64 eventIndexToUse = InterlockedIncrement64(&engine->CurrentEventFlagIndex);
     HANDLE* slot = &engine->pEventFlagsA[eventIndexToUse & 0xfff];
@@ -7362,7 +7364,7 @@ struct Node {
     unsigned int Size; // 0x54
 };
 
-struct Heap {
+struct BSD3DResourceCreator_BufferAllocator_D3DBufferHeap {
     Node* pSmallBlockA[16]; // 0x00..0x80
     char f80[0x88];
     Node* pFreeList;        // 0x108
@@ -7386,7 +7388,7 @@ static __forceinline Node* findTreeCand(Node* tree, unsigned int sizeAndBucket) 
     return cand;
 }
 
-Node* BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_FindBestBlock(Heap* self, unsigned int alignMask, unsigned int alignAdd, unsigned int sizeAndBucket) {
+Node* BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_FindBestBlock(BSD3DResourceCreator_BufferAllocator_D3DBufferHeap* self, unsigned int alignMask, unsigned int alignAdd, unsigned int sizeAndBucket) {
     unsigned int bucketIdx = (sizeAndBucket >> 8) - 1;
     Node* best = 0;
     if (bucketIdx < 16) {
@@ -8360,7 +8362,7 @@ struct D3DBufferHeap {
 extern "C" void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Insert(ScatterTree* tree, StoreBlock* node, StoreBlock** found);
 
 // Adds an entry to its bucket, or to the overflow tree when its key has no
-// direct bucket.  src: reasoned name
+// direct bucket.  src: PDB 1.10.155 (name)
 void D3DBufferHeap::InsertFreeBlock(StoreBlock* node)
 {
     uint32_t list = ((node->Size >> 8) & 0x1FFFFF) - 1;
@@ -9483,7 +9485,7 @@ void atexit_iMaxNumberOfCopiesPerFrame()
 
 // @f4 0x142bff950
 namespace ns_atexit_pDeviceProxy {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::pDeviceProxy'
 
 void atexit_pDeviceProxy()
 {

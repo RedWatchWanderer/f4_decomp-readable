@@ -1452,13 +1452,17 @@ void CompilerLexer::readToken()
 }   // namespace ns_hkbInternal_hks_CompilerLexer_readToken
 
 // @f4 0x141a1ecf0  Havok/script/vm/virtualmachine/compiler/CompilerLexer.cpp:380
-struct Obj
+namespace hkbInternal {
+namespace hks {
+struct CompilerLexer
 {
     char pad[96];
     unsigned char m_curToken[0x10];
 };
+}
+}
 
-void* hkbInternal_hks_CompilerLexer_getCurrentToken(Obj* p)
+void* hkbInternal_hks_CompilerLexer_getCurrentToken(hkbInternal::hks::CompilerLexer* p)
 {
     return p->m_curToken;
 }

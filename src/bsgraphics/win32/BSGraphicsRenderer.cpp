@@ -21,7 +21,6 @@
 #include "BSSpinLock.h"
 #include <dxgiformat.h>
 #include "BSTArray.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/Bucket.h"
 #include "shared/HandleOwner.h"
 #include "shared/HashMap.h"
@@ -43,7 +42,6 @@
 #include "shared/BSTAtomicValue.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/VirtualObject.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/Texture.h"
 #include "shared/NiColorA.h"
 #include "types/NiSearchPath.h"
@@ -64,6 +62,7 @@
 #include "layout/BSGraphics_RendererWindow.h"
 #include "layout/BSGraphics_Texture.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x141d097b0  bsgraphics/win32/BSGraphicsRenderer.cpp:4431
 namespace ns_BSGraphics_WaitBufferUntilReady_bool {
@@ -4146,15 +4145,17 @@ void BSGraphics::Renderer::DrawInstancedTriShape(TriShape* apTriShape, unsigned 
 
 // @f4 0x141d0c5c0  bsgraphics/win32/BSGraphicsRenderer.cpp:3996
 // Object whose reference count is bumped; only the count field is known.
-struct RefCountTarget {
+namespace BSGraphics {
+struct TriShape {
     void* uiVertexDesc;
     void* pVB;
     void* pIB;
     volatile long uiRefCount; // 0x18
 };
+}
 
 // src: reasoned name -- atomically increments the second argument's reference count
-void BSGraphics_Renderer_IncRef_TriShape(void* context, RefCountTarget* apTriShape)
+void BSGraphics_Renderer_IncRef_TriShape(void* context, BSGraphics::TriShape* apTriShape)
 {
     _InterlockedIncrement(&apTriShape->uiRefCount);
 }
@@ -4847,15 +4848,17 @@ void BSGraphics_Renderer_DrawParticleShaderTriShape(void *, const QuadVertex *ap
 }   // namespace ns_BSGraphics_Renderer_DrawParticleShaderTriShape
 
 // @f4 0x141d0ce60  bsgraphics/win32/BSGraphicsRenderer.cpp:4004
-struct CounterContext
+namespace BSGraphics {
+struct DynamicTriShape
 {
     long* Count()
     {
         return reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(this) + 0x18);
     }
 };
+}
 
-void BSGraphics_Renderer_IncRef_DynamicTriShape(void*, CounterContext* apTriShape)
+void BSGraphics_Renderer_IncRef_DynamicTriShape(void*, BSGraphics::DynamicTriShape* apTriShape)
 {
     _InterlockedIncrement(apTriShape->Count());
 }
@@ -5498,15 +5501,17 @@ void BSGraphics::Renderer::DrawDynamicLineShape(DynamicLineShape* apLineShape, u
 // @f4 0x141d0d4b0  bsgraphics/win32/BSGraphicsRenderer.cpp:4017
 struct ReferencePolicy;
 
-struct SharedState
+namespace BSGraphics {
+struct DynamicLineShape
 {
     uintptr_t uiVertexDesc;
     uintptr_t pVB;
     uintptr_t pIB;
     volatile long uiRefCount;
 };
+}
 
-void BSGraphics_Renderer_IncRef_DynamicLineShape(ReferencePolicy*, SharedState* apLineShape)
+void BSGraphics_Renderer_IncRef_DynamicLineShape(ReferencePolicy*, BSGraphics::DynamicLineShape* apLineShape)
 {
     _InterlockedIncrement(&apLineShape->uiRefCount);
 }
@@ -6022,18 +6027,22 @@ void BSGraphics_Renderer_ClearBufferUAVSRV_IndexBuffer(void* source, BSGraphics_
 
 // @f4 0x141d0dd30  bsgraphics/win32/BSGraphicsRenderer.cpp:8755
 namespace ns_BSGraphics_Renderer_GetTriShapeDataAccess_TriShape {
-struct Arg1;
+namespace BSGraphics {
+struct TriShape;
+}
 
-struct Arg1
+namespace BSGraphics {
+struct TriShape
 {
 	char pad00[0x8];
 	unsigned __int64 pVB;
 	unsigned __int64 pIB;
 };
+}
 
 void BSGraphics_CreateTriShapeDataAccess(unsigned __int64, unsigned __int64);
 
-void BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(void*, Arg1* apTriShape)
+void BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(void*, BSGraphics::TriShape* apTriShape)
 {
 	BSGraphics_CreateTriShapeDataAccess(apTriShape->pVB, apTriShape->pIB);
 }
@@ -6041,18 +6050,22 @@ void BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(void*, Arg1* apTriShape)
 
 // @f4 0x141d0dd50  bsgraphics/win32/BSGraphicsRenderer.cpp:8760
 namespace ns_BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess {
-struct Arg1;
+namespace BSGraphics {
+struct DynamicTriShape;
+}
 
-struct Arg1
+namespace BSGraphics {
+struct DynamicTriShape
 {
 	char pad00[0x8];
 	unsigned __int64 pVB;
 	unsigned __int64 pIB;
 };
+}
 
 void BSGraphics_CreateTriShapeDataAccess(unsigned __int64, unsigned __int64);
 
-void BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess(void*, Arg1* apTriShape)
+void BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess(void*, BSGraphics::DynamicTriShape* apTriShape)
 {
 	BSGraphics_CreateTriShapeDataAccess(apTriShape->pVB, apTriShape->pIB);
 }
@@ -6328,14 +6341,14 @@ namespace BSGraphics
 
 // @f4 0x141d0e000  bsgraphics/win32/BSGraphicsRenderer.cpp:4747
 struct InstanceBatch;
-struct RenderGeometry
+struct BSMultiStreamInstanceTriShape
 {
     uint8_t geometryState[0x160];
     uint32_t TriangleCount;
     uint16_t VertexCount;
 };
 
-uint32_t BSGraphics_Renderer_UpdateIndexBufferForInstancing(const InstanceBatch*, const RenderGeometry* apTrishape)
+uint32_t BSGraphics_Renderer_UpdateIndexBufferForInstancing(const InstanceBatch*, const BSMultiStreamInstanceTriShape* apTrishape)
 {
     const uint32_t maxIndexCount = UINT16_MAX;
     const uint32_t indexLimit = maxIndexCount / (apTrishape->TriangleCount * 3);
@@ -8254,14 +8267,18 @@ extern "C" char BSGraphics_Renderer_GetTextureInfoFromFile(void* renderer, const
 
 // @f4 0x141d0f2f0  bsgraphics/win32/BSGraphicsRenderer.cpp:5158
 namespace ns_BSGraphics_Renderer_MapTexture {
-struct Arg1;
+namespace BSGraphics {
+struct Texture;
+}
 class ID3D11DeviceContext;
 
-struct Arg1
+namespace BSGraphics {
+struct Texture
 {
 	char pad00[0x8];
 	unsigned __int64 pTexture2D;
 };
+}
 
 class ID3D11DeviceContext
 {
@@ -8285,7 +8302,7 @@ public:
 
 extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
 
-unsigned char BSGraphics_Renderer_MapTexture(void*, Arg1* apTexture, unsigned int aeMap, unsigned __int64 arTextureAccess)
+unsigned char BSGraphics_Renderer_MapTexture(void*, BSGraphics::Texture* apTexture, unsigned int aeMap, unsigned __int64 arTextureAccess)
 {
 	if (apTexture)
 	{
@@ -10460,15 +10477,19 @@ void BSGraphics_Renderer_RemoveTextureArraySlice()
 
 // @f4 0x141d100e0  bsgraphics/win32/BSGraphicsRenderer.cpp:7643
 namespace ns_BSGraphics_Renderer_RunComputeShader {
-struct Arg1;
+namespace BSGraphics {
+struct ComputeShader;
+}
 class ID3D11DeviceContext;
 struct LocalType;
 
-struct Arg1
+namespace BSGraphics {
+struct ComputeShader
 {
 	char pad00[0x8];
 	unsigned __int64 pShader;
 };
+}
 
 class ID3D11DeviceContext
 {
@@ -10562,7 +10583,7 @@ extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
 extern __declspec(thread) LocalType* BSGraphics_pCurContext;
 void BSGraphics_SetDirtyStates(unsigned int, unsigned char);
 
-void BSGraphics_Renderer_RunComputeShader(void*, Arg1* apShader, unsigned int auiThreadGroupsX, unsigned int auiThreadGroupsY, unsigned int auiThreadGroupsZ)
+void BSGraphics_Renderer_RunComputeShader(void*, BSGraphics::ComputeShader* apShader, unsigned int auiThreadGroupsX, unsigned int auiThreadGroupsY, unsigned int auiThreadGroupsZ)
 {
 	BSGraphics_SetDirtyStates(0, 1);
 	BSGraphics_pContext->CSSetShader(apShader->pShader, 0, 0);
@@ -12821,7 +12842,7 @@ struct Renderer {
     void* GetScaleformTextureTypeFromRenderTarget(unsigned int i) const;
 };
 
-// src: reasoned; the first pointer of 48-byte entry i. Name unknown.
+// src: reasoned; the first pointer of 48-byte entry i.
 void* Renderer::GetScaleformTextureTypeFromRenderTarget(unsigned int auiTarget) const
 {
     return entries[auiTarget].value;
@@ -12844,7 +12865,7 @@ struct Renderer {
     void* GetScaleformSurfaceType(unsigned int i) const;
 };
 
-// src: reasoned; the third pointer of 48-byte entry i. Name unknown.
+// src: reasoned; the third pointer of 48-byte entry i.
 void* Renderer::GetScaleformSurfaceType(unsigned int auiTarget) const
 {
     return entries[auiTarget].value;
@@ -12865,7 +12886,7 @@ struct Renderer {
     void* GetScaleformDepthSurfaceType(unsigned int i) const;
 };
 
-// src: reasoned; the first pointer of 0x98-byte entry i. Name unknown.
+// src: reasoned; the first pointer of 0x98-byte entry i.
 void* Renderer::GetScaleformDepthSurfaceType(unsigned int auiTarget) const
 {
     return entries[auiTarget].value;
@@ -13765,6 +13786,8 @@ void BSGraphics_Renderer_BuildPSBufferSRCommandBuffer_IndexBuffer(uint32_t value
 
 // @f4 0x141d146b0  bsgraphics/win32/BSGraphicsRenderer.cpp:9136
 namespace ns_BSGraphics_Renderer_BuildDrawCommandBuffer {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x141d146b0
 
 // Private stand-ins until include/ has the types. Layouts are from the
@@ -20579,83 +20602,12 @@ uint32_t AcquireTarget_128(uint64_t arCount, uint64_t arFreeTarget)
 }   // namespace ns_AcquireTarget_128
 
 // @f4 0x141d1c2d0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLayout_BSGraphicsRenderer {
-struct BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr {
-    uint64_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* pTerminator;
-
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLayout_BSGraphicsRenderer(BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
-};
-
-bool BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLayout_BSGraphicsRenderer(BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
-    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* found = 0;
-    if (apTable) {
-        BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* nd = &apTable[(uiSize - 1) & auiHashValue];
-        if (nd && nd->pNext) {
-            do {
-                if (nd->Key == *aKey) {
-                    found = nd;
-                    break;
-                }
-                nd = nd->pNext;
-            } while (nd && nd != pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *aValue = found->Value;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLayout_BSGraphicsRenderer
+struct ID3D11InputLayout;
+template bool BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableEntry*, unsigned int, const unsigned __int64&, ID3D11InputLayout*&) const;
 
 // @f4 0x141d1c340  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator
+struct ID3D11InputLayout;
+template void BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableBase::KillTable(void (&)(const unsigned __int64&, ID3D11InputLayout* const&), bool);
 
 // @f4 0x141d1c400  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSContainer {
@@ -20786,93 +20738,12 @@ void ReleaseTarget_128(uint32_t aTarget, ValueQueue* arFreeTarget) {
 }   // namespace ns_ReleaseTarget_128
 
 // @f4 0x141d1c580  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr {
-    uint64_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* pNext;
-
-    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr(const uint64_t& newKey, const uint64_t& newValue, BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* nextEntry)
-        : Key(newKey), Value(newValue), pNext(nextEntry) {}
-};
-
-struct ScatterTable;
-extern BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout(ScatterTable* table, BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* sentinel;
-
-    bool SetAt(BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* entries, uint32_t hash, const uint64_t* key, const uint64_t* value);
-};
-
-// src: PC_PDB_2019 0x141d1c580
-bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint64_t* aValue) {
-    bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            new (phead) BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* cur = phead;
-            do {
-                if (cur->Key == *aKey) {
-                    cur->Value = *aValue;
-                    result = true;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur != sentinel);
-
-            if (!result) {
-                BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        new (freeEntry) BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr(*aKey, *aValue, phead->pNext);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr), phead, sizeof(BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr));
-                        pcoll->pNext = freeEntry;
-                        new (phead) BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor
+struct ID3D11InputLayout;
+template bool BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableEntry*, unsigned int, const unsigned __int64&, ID3D11InputLayout* const&, BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141d1c6f0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_uint64_ID3D11InputLayout_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_ID3D11InputLayout(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_uint64_ID3D11InputLayout_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_ID3D11InputLayout(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_ID3D11InputLayout_BSTScatterTableKernel
+struct ID3D11InputLayout;
+template bool BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableBase::SetAtImpl(const unsigned __int64&, ID3D11InputLayout* const&, BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141d1c970
 namespace ns_BSTLocklessQueue_ObjMultiProdCons_unsigned_int_2_0_ctor {
@@ -21593,70 +21464,8 @@ void BSTObjectArena::BSTObjectArena_dtor_BSGraphics() {
 }   // namespace ns_BSTObjectArena_dtor_BSGraphics
 
 // @f4 0x141d1db00  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_ID3D11InputLayout {
-struct EntryValue;
-
-struct BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr
-{
-    uintptr_t Key;
-    EntryValue* Value;
-    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* pNext;
-};
-
-struct HashTable
-{
-    uint32_t state;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* end;
-    void* allocator;
-    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* entries;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void BSTScatterTableKernel_NoOpFunctor_ID3D11InputLayout(uintptr_t& key, EntryValue*& value);
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager*, void* allocation, bool aligned);
-
-inline void FreeEntries(BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* entries)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entries, false);
-}
-
-void BSTScatterTableBase_dtor_ID3D11InputLayout(HashTable* table)
-{
-    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* entry = table->entries;
-    if (entry)
-    {
-        uint32_t remaining = table->capacity;
-        while (remaining)
-        {
-            --remaining;
-            if (entry->pNext)
-            {
-                BSTScatterTableKernel_NoOpFunctor_ID3D11InputLayout(entry->Key, entry->Value);
-                entry->pNext = nullptr;
-            }
-            ++entry;
-        }
-        FreeEntries(table->entries);
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->entries = nullptr;
-    }
-    else
-    {
-        table->capacity = 0;
-        table->freeCount = 0;
-    }
-    table->freeCursor = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_ID3D11InputLayout
+struct ID3D11InputLayout;
+template BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x141d1dc50  bsgraphics/win32/directxtex/directxtex.h:179
 void DirectX_ScratchImage_Release();
@@ -22434,25 +22243,8 @@ extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_uint_16(Cls* self,
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_uint_16
 
 // @f4 0x141d1e570  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_ID3D11InputLayout {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_ID3D11InputLayout(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ID3D11InputLayout
+struct ID3D11InputLayout;
+template BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x141d1e5c0  bscore/BSSmallBlockAllocator.h:412
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_32_BSGraphics {
@@ -23381,23 +23173,8 @@ void PopFrontPage(BSTObjectArena* q, bool abFreeMemory)
 }   // namespace ns_BSTObjectArena_ClearFront_BSGraphics
 
 // @f4 0x141d1ef20  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_ID3D11InputLayout {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_ID3D11InputLayout(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ID3D11InputLayout
+struct ID3D11InputLayout;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x141d1ef60  bscore/BSSmallBlockAllocator.h:419
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics {
@@ -24179,87 +23956,12 @@ TriShape* BSGraphics_ResourceCache_BSGraphics_TriShape::BSGraphics_ResourceCache
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_TriShape_Get
 
 // @f4 0x141d1f7a0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLayout_BSGraphicsRenderer_2 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLayout_BSGraphicsRenderer_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLayout_BSGraphicsRenderer_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLayout_BSGraphicsRenderer_2
+struct ID3D11InputLayout;
+template const BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableEntry* BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableEntry*, unsigned int, const unsigned __int64&) const;
 
 // @f4 0x141d1f800  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_ID3D11InputLayout {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_ID3D11InputLayout(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-
-    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr *found = 0;
-    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_ID3D11InputLayout
+struct ID3D11InputLayout;
+template bool BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableBase::GetAtImpl(const unsigned __int64&, ID3D11InputLayout*&) const;
 
 // @f4 0x141d1f9a0  bsgraphics/win32/BSGraphicsRenderer.inl:1524
 namespace ns_BSGraphics_Renderer_GetCustomShaderConstantGroup {
@@ -24345,43 +24047,8 @@ ConstantGroup* Renderer::GetCustomShaderConstantGroup(unsigned int auiNumRegiste
 }   // namespace ns_BSGraphics_Renderer_GetCustomShaderConstantGroup
 
 // @f4 0x141d1fb70  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout {
-// Scatter-table entry: key, value, and the next free entry. // src: PDB 1.10.155
-struct BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr
-{
-    unsigned __int64 Key;          // 0x00 // src: PDB 1.10.155
-    void* Value;                   // 0x08 // src: PDB 1.10.155
-    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* pNext;           // 0x10 // src: PDB 1.10.155
-};
-
-// Kernel counters: table size, free-slot count and the last slot probed. // src: PDB 1.10.155
-struct BSTScatterTableKernel
-{
-    unsigned int reserved;         // 0x00
-    unsigned int uiSize;           // 0x04 // src: PDB 1.10.155
-    unsigned int uiFree;           // 0x08 // src: PDB 1.10.155
-    unsigned int uiLastFree;       // 0x0c // src: PDB 1.10.155
-};
-
-// BSTScatterTableKernel<...>::GetNewEntry // src: PDB 1.10.155
-BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout(BSTScatterTableKernel* apKernel, BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* apTable)
-{
-    unsigned int uiFree = apKernel->uiFree;
-    BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* presult = nullptr;
-    if (uiFree != 0)
-    {
-        unsigned int uimask = apKernel->uiSize - 1;
-        do
-        {
-            apKernel->uiLastFree = uimask & (apKernel->uiLastFree - 1);
-            if (apTable[apKernel->uiLastFree].pNext == nullptr)
-                presult = &apTable[apKernel->uiLastFree];
-        } while (presult == nullptr);
-        apKernel->uiFree = uiFree - 1;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout
+struct ID3D11InputLayout;
+template BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableEntry* BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableEntry*);
 
 // @f4 0x141d1fd30  bsgraphics/bsgraphicsresourcecache.h:59
 namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Init {
@@ -25000,12 +24667,8 @@ void* BSTLocklessQueue_PtrMultiProdCons_OcclusionQuery_512_Next(RingQueue* q)
 }
 
 // @f4 0x141d20480  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_ID3D11InputLayout {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_ID3D11InputLayout()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ID3D11InputLayout
+struct ID3D11InputLayout;
+template void BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableKernel::NoOpFunctor(const unsigned __int64&, ID3D11InputLayout* const&);
 
 // @f4 0x141d20490  bscore/BSTObjectArena.h:66
 void* BSTObjectArena_PageEnd_BSGraphics(void* apPage)
@@ -25029,11 +24692,11 @@ struct Object
     unsigned char m80; // +0x80
 };
 
-void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(void*);
+void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(void*, unsigned int*);
 
-void BSTLocklessQueue_ObjQueueBase_Produce_4_2(Object* apArg1)
+void BSTLocklessQueue_ObjQueueBase_Produce_4_2(Object* apArg1, unsigned int* apObj)
 {
-    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(&apArg1->m80);
+    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(&apArg1->m80, apObj);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_4_2
 
@@ -25047,11 +24710,11 @@ struct Object
     unsigned char m200; // +0x200
 };
 
-void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(void*);
+void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(void*, unsigned int*);
 
-void BSTLocklessQueue_ObjQueueBase_Produce_uint_256(Object* apArg1)
+void BSTLocklessQueue_ObjQueueBase_Produce_uint_256(Object* apArg1, unsigned int* apObj)
 {
-    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(&apArg1->m200);
+    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(&apArg1->m200, apObj);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_uint_256
 
@@ -25065,11 +24728,11 @@ struct Object
     unsigned char m80; // +0x80
 };
 
-void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(void*);
+void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(void*, unsigned int*);
 
-void BSTLocklessQueue_ObjQueueBase_Produce_32_16(Object* apArg1)
+void BSTLocklessQueue_ObjQueueBase_Produce_32_16(Object* apArg1, unsigned int* apObj)
 {
-    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(&apArg1->m80);
+    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(&apArg1->m80, apObj);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_32_16
 
@@ -25134,16 +24797,12 @@ bool BSTObjectArena::BSTObjectArena_QEmpty_BSGraphics()
 }   // namespace ns_BSTObjectArena_QEmpty_BSGraphics
 
 // @f4 0x141d20530  bscore/BSTScatterTable.h:1615
-void* BSTScatterTableDefaultKVStorage_unsigned_int64_ID3D11InputLayout_QKey(void* value)
-{
-    return value;
-}
+struct ID3D11InputLayout;
+template const unsigned __int64& BSTScatterTableDefaultKVStorage<unsigned __int64, ID3D11InputLayout*>::QKey() const;
 
 // @f4 0x141d20540  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_QKey_ID3D11InputLayout(void* value)
-{
-    return value;
-}
+struct ID3D11InputLayout;
+template const unsigned __int64& BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x141d20550  bsmain/BSMergeInstancedTriShape.h:76
 struct BSMergeInstancedTriShape {
@@ -25324,77 +24983,8 @@ void BSGraphics_RenderTargetManager_RecreateRenderTargets_Owner::BSGraphics_Rend
 }
 
 // @f4 0x141d20930  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_ID3D11InputLayout {
-struct BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr
-{
-	void* Key;
-	void* Value;
-	BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* pNext;
-};
-
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-	uint32_t uiLastFree;
-	BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* pTerminator;
-	void* unk18;
-	BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* pTable;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* entries, uint32_t hash, BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* entry);
-
-// Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_ID3D11InputLayout(BSTScatterTableBase* table)
-{
-	uint32_t oldCapacity = table->uiSize;
-	BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* poldTable = table->pTable;
-	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* entries = static_cast<BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr), 0, false));
-	table->uiSize = uinewsize;
-	table->uiFree = uinewsize;
-	table->pTable = entries;
-	table->uiLastFree = uinewsize;
-	if (entries)
-	{
-		BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* slot = entries;
-		for (uint32_t n = uinewsize; n != 0; --n)
-		{
-			slot->pNext = NULL;
-			++slot;
-		}
-	}
-	if (!poldTable)
-		return;
-	BSTScatterTableEntry_unsigned___int64_ID3D11InputLayout_ptr* pentry = poldTable;
-	uint32_t uioldsize = oldCapacity;
-	while (uioldsize)
-	{
-		--uioldsize;
-		if (pentry->pNext)
-		{
-			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
-			BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
-		}
-		++pentry;
-	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_ID3D11InputLayout
+struct ID3D11InputLayout;
+template void BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableBase::Rehash();
 
 // @f4 0x141d20a40  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BSGraphics {
@@ -25547,71 +25137,12 @@ HRESULT SaveToDDSFile(const Image& image, DWORD flags, LPCWSTR szFile)
 }   // namespace ns_DirectX_SaveToDDSFile_BSGraphicsRenderer
 
 // @f4 0x141d20c10  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator {
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator
+struct ID3D11InputLayout;
+template bool BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableEntry*);
 
 // @f4 0x141d20d60  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_ID3D11InputLayout(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_ID3D11InputLayout(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator
+struct ID3D11InputLayout;
+template bool BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableBase::SetAtImpl(const unsigned __int64&, ID3D11InputLayout* const&);
 
 // @f4 0x141d20e30  bsgraphics/win32/BSGraphicsRenderer.inl:593
 namespace ns_BSGraphics_Renderer_SetTextureMode {

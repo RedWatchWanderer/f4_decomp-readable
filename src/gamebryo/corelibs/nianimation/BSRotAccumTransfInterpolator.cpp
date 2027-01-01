@@ -359,7 +359,7 @@ void BSRotAccumTransfInterpolator_dtor(BSRotAccumTransfInterpolator* apThis)
 }   // namespace ns_BSRotAccumTransfInterpolator_dtor
 
 // @f4 0x141c499b0  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:54
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSRotAccumTransfInterpolator::Create
 void BSRotAccumTransfInterpolator_CreateObject();
 
 void CreateNS_BSRotAccumTransfInterpolator_Create(void)

@@ -676,12 +676,14 @@ bool Debris_lambda_dd4abb8e_helper_func_cdecl(void** handle)
 
 // @f4 0x140260520  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes {
-struct TraversalVisitor;
+namespace NVFlex {
+struct CollectMeshes;
+}
 
-int NVFlex_CollectMeshes_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int NVFlex_CollectMeshes_operator_call(NVFlex::CollectMeshes* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(TraversalNode* apAVObject, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(TraversalNode* apAVObject, NVFlex::CollectMeshes* visitor)
 {
     unsigned int i = 0;
     int result = 0;
@@ -983,14 +985,14 @@ struct Object
 	volatile unsigned __int64 _Mysize;
 	volatile unsigned __int64 _Myres;
 };
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2(Object* apThis);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2(Object* apThis, unsigned __int64, char);
 
-Object* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_uint64_Debris(Object* apThis)
+Object* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_uint64_Debris(Object* apThis, unsigned __int64 _Count, char _Ch)
 {
 	apThis->_Myres = 0xf;
 	apThis->_Mysize = 0;
 	apThis->u0 = 0;
-	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2(apThis);
+	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2(apThis, _Count, _Ch);
 	return apThis;
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_uint64_Debris
@@ -2616,13 +2618,13 @@ bool std_char_traits_char_eq_int_type(const int *first, const int *second)
 
 // @f4 0x140262b80  VC/system_error:415
 // A lookup key: an owning object and an id.
-struct QueryKey {
+struct std_error_code {
     uint32_t _Myval;
     const void* _Mycat;
 };
 
 // Tells whether the key belongs to `owner` and carries `id`.
-bool std_error_category_equivalent_error_code(const void* owner, const QueryKey* key, uint32_t id)
+bool std_error_category_equivalent_error_code(const void* owner, const std_error_code* key, uint32_t id)
 {
     return owner == key->_Mycat && key->_Myval == id;
 }
@@ -3003,8 +3005,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debri
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris
 
@@ -3013,8 +3015,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris
 
@@ -3025,9 +3027,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object std_Error_objects_int_Iostream_object is statically initialised with the std::_Iostream_error_category vtable)
 // Registers the exit-time destructor of that std::_Iostream_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Iostream_error_category()
+void RegisterExitDestructor_std_Iostream_error_category()
 {
-    return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_Debris);
+    atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_Debris);
 }
 }   // namespace ns_init_std_Error_objects_int_Iostream_object_Debris
 
@@ -3158,10 +3160,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_Debris {
 extern float fHk2BSScaleSC_Debris;
 extern float fBS2HkScaleSC_Debris;
 
-float init_bhkConvert_fBS2HkScaleSC_Debris()
+void init_bhkConvert_fBS2HkScaleSC_Debris()
 {
     fBS2HkScaleSC_Debris = 1.0f / fHk2BSScaleSC_Debris;
-    return 1.0f / fHk2BSScaleSC_Debris;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Debris
 
@@ -3172,7 +3173,7 @@ extern "C" float vBS2HkScaleSC_Debris;
 extern "C" float vBS2HkScaleSC_m128_f32_1_Debris;
 extern "C" float vBS2HkScaleSC_m128_f32_2_Debris;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_Debris()
 {
     float v = fBS2HkScaleSC_Debris;
@@ -3189,7 +3190,7 @@ extern "C" float vHk2BSScaleSC_Debris;
 extern "C" float vHk2BSScaleSC_m128_f32_1_Debris;
 extern "C" float vHk2BSScaleSC_m128_f32_2_Debris;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_Debris()
 {
     float v = fHk2BSScaleSC_Debris;
@@ -3201,7 +3202,7 @@ void init_bhkConvert_vHk2BSScaleSC_Debris()
 
 // @f4 0x142b60bd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris()
 {
@@ -3210,7 +3211,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris()
 
 // @f4 0x142b60be0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris()
 {
@@ -3219,7 +3220,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris()
 
 // @f4 0x142b60bf0
 namespace ns_atexit_std_Error_objects_int_Iostream_object_Debris {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;
@@ -3259,7 +3260,7 @@ void atexit_NVFlex_creatureTemplates()
 
 // @f4 0x142b60c60
 namespace ns_atexit_NVFlex_debrisTemplates {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NVFlex::debrisTemplates'
 
 extern char NVFlex_debrisTemplates;
 void BSTArray_dtor_DebrisTemplate(void *object);

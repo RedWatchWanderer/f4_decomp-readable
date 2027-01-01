@@ -17,12 +17,12 @@ struct Inner {
     float z;
 };
 
-struct Holder {
+struct FirstPersonState {
     uint8_t pad0[0x50];
     Inner* p1stPersonCameraObj;
 };
 
-float FirstPersonState_GetCameraPitchFromNode(Holder* self)
+float FirstPersonState_GetCameraPitchFromNode(FirstPersonState* self)
 {
     Inner* obj = self->p1stPersonCameraObj;
     float x = obj->x;

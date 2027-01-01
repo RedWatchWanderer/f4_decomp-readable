@@ -371,14 +371,14 @@ struct HashTable {
 
 // The object looked up in the table; only the two pointer fields the function
 // touches are modelled.
-struct TableObject {
+struct NiPSysModifierCtlr {
     unsigned char unknown00[0x38];  // 0x00
-    TableObject* linked;            // 0x38
+    NiPSysModifierCtlr* linked;            // 0x38
     unsigned char unknown40[0x18];  // 0x40
-    TableObject* owner;             // 0x58
+    NiPSysModifierCtlr* owner;             // 0x58
 };
 
-extern "C" void NiSingleInterpController_ProcessClone(TableObject* object, HashTable* table);
+extern "C" void NiSingleInterpController_ProcessClone(NiPSysModifierCtlr* object, HashTable* table);
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 // Finds the entry with the key inside the bucket the hash selects.
@@ -402,7 +402,7 @@ static inline HashEntry* HashTable_Find(HashTable* table, uint64_t key, uint32_t
 
 // Points the object's owner at the object registered for it, or at itself.
 // src: RTTI (NiPSysModifierCtlr vtable slot 32), reasoned name
-void NiPSysModifierCtlr_ProcessClone(TableObject* object, HashTable* table)
+void NiPSysModifierCtlr_ProcessClone(NiPSysModifierCtlr* object, HashTable* table)
 {
     NiSingleInterpController_ProcessClone(object, table);
 
@@ -414,14 +414,14 @@ void NiPSysModifierCtlr_ProcessClone(TableObject* object, HashTable* table)
     if (entry != 0)
         value = entry->value;
 
-    TableObject* owner = (TableObject*)value;
+    NiPSysModifierCtlr* owner = (NiPSysModifierCtlr*)value;
     if (object->linked != 0 && owner->linked != 0) {
         uint64_t ownerKey = (uint64_t)object->owner;
         BSCRC32_GenerateCRC_uint64(&hash, ownerKey, 0);
         HashEntry* ownerEntry = HashTable_Find(table, ownerKey, hash);
         if (ownerEntry != 0)
             value = ownerEntry->value;
-        owner->owner = (TableObject*)value;
+        owner->owner = (NiPSysModifierCtlr*)value;
     }
 }
 

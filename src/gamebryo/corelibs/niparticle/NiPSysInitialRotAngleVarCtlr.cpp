@@ -97,11 +97,11 @@ void NiPSysInitialRotAngleVarCtlr_IsEqual(void)
 
 // @f4 0x141c744d0  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleVarCtlr.cpp:25
 extern const char NiPSysInitialRotAngleVarCtlr_vftable[];
-void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
+void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self, const char*);
 
-DispatchObject* NiPSysInitialRotAngleVarCtlr_ctor_char(DispatchObject* self)
+DispatchObject* NiPSysInitialRotAngleVarCtlr_ctor_char(DispatchObject* self, const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(self);
+    NiPSysModifierFloatCtlr_ctor_char(self, pcModifierName);
     self->dispatch = NiPSysInitialRotAngleVarCtlr_vftable;
     return self;
 }

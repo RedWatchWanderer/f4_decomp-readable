@@ -63,14 +63,12 @@
 #include "hkcdRay.h"
 #include "shared/BGSLocalizedString.h"
 #include "NiPointer.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSTEventSink.h"
 #include "BSExtraData.h"
 #include "shared/Visitor.h"
 #include "IKeywordFormBase.h"
 #include "shared/HandleRefObject.h"
 #include "ENUM_FORM_ID.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "BSTArray_inst.h"
 #include "shared/hknpShapeQueryInfo.h"
 #include "shared/HashEntry.h"
@@ -119,6 +117,9 @@
 #include "layout/BSTScrapSet_TESObjectREFR.h"
 #include "layout/PowerUtils_GridAdjacencyMapNode.h"
 #include "layout/hknpBodyId.h"
+#include "PowerUtils_GridConnection.h"
+#include "BSTSet.h"
+#include "BSTScatterTable.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace PowerUtils { struct GridConnection; }
@@ -2000,113 +2001,11 @@ void ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator(OwnedEntryArray*
 }   // namespace ns_ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator
 
 // @f4 0x14021f8e0  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTSet {
-struct BSTScatterTableEntry
-{
-    uint32_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct ScatterTable
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    BSTScatterTableEntry* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey)
-{
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry* pprev = 0;
-            do {
-                if (pentry->Key == *arKey) {
-                    removed = true;
-                    BSTScatterTableEntry* pfree = pentry->pNext;
-                    if (pfree == table->sentinel) {
-                        if (pprev)
-                            pprev->pNext = table->sentinel;
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->pNext = 0;
-                    }
-                    ++table->free;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTSet
+namespace PowerUtils { struct GridConnection; }
+template bool BSTDefaultScatterTable<unsigned int, BSTSet<PowerUtils::GridConnection>*>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<unsigned int, BSTSet<PowerUtils::GridConnection>*>::TableEntry*, unsigned int, const unsigned int&, BSTDefaultScatterTable<unsigned int, BSTSet<PowerUtils::GridConnection>*>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x14021f9b0  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PowerUtils_GridConnection {
-// Two-part key: equal when both halves are equal.  src: reasoned (compare from use)
-struct PowerUtils_GridConnection
-{
-    uint32_t uiConnection;
-    uint32_t uiConnector;
-    bool operator==(const PowerUtils_GridConnection& other) const { return uiConnection == other.uiConnection && uiConnector == other.uiConnector; }
-};
-
-struct BSTScatterTableEntry
-{
-    PowerUtils_GridConnection Item;
-    BSTScatterTableEntry* pNext;
-};
-
-struct ScatterTable
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    BSTScatterTableEntry* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const PowerUtils_GridConnection* arKey)
-{
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry* previous = 0;
-            do {
-                if (pentry->Item == *arKey) {
-                    removed = true;
-                    BSTScatterTableEntry* pfree = pentry->pNext;
-                    if (pfree == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->pNext = 0;
-                    }
-                    ++table->free;
-                } else {
-                    previous = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PowerUtils_GridConnection
+template bool BSTSet<PowerUtils::GridConnection>::TableKernel::ConditionalRemoveAt(BSTSet<PowerUtils::GridConnection>::TableEntry*, unsigned int, const PowerUtils::GridConnection&, BSTSet<PowerUtils::GridConnection>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x140220020  bscore/BSTArray.inl:1380
 namespace ns_BSTArray_ConstructItems_BSTTuple3_int {
@@ -4392,7 +4291,7 @@ struct BSTSetBase {
     BSTScatterTableEntry* pTable;      // +0x28
 };
 
-// The object whose key is looked up.  src: reasoned name
+// The object whose key is looked up.  src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     char pad00[0x14];
     uint32_t iFormID;     // +0x14
@@ -4671,7 +4570,7 @@ struct BSTSetBase {
 };
 
 extern int Workshop_lambda_5067e6c8_operator_call(void* context, Slot* slot);
-int BSTSetBase_ForEach_lambda_5067e6c8(BSTSetBase* table, void* arFunctor) {
+void BSTSetBase_ForEach_lambda_5067e6c8(BSTSetBase* table, void* arFunctor) {
     Slot* begin = table->pTable;
     Slot* current = nullptr;
     Slot* end = nullptr;
@@ -4692,7 +4591,6 @@ int BSTSetBase_ForEach_lambda_5067e6c8(BSTSetBase* table, void* arFunctor) {
             ++current;
         } while (current < end && current->key == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_5067e6c8
 
@@ -7966,6 +7864,8 @@ void TESDataHandler_ForEachFormOfType_lambda_ef5863bb(TESDataHandler* owner, int
 
 // @f4 0x140224e50  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_BSTSet {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSContainer {
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
@@ -8078,7 +7978,7 @@ static bool IsEmpty(const BSTScatterTableEntry* current, const BSTScatterTableEn
 }
 
 // Calls a function on every key and value of a hash table while the result stays 1.
-int BSTScatterTableBase_ForEachImpl_BSTTuple3(BSTScatterTableBase* table, Target* aFunctor)
+void BSTScatterTableBase_ForEachImpl_BSTTuple3(BSTScatterTableBase* table, Target* aFunctor)
 {
     BSTScatterTableEntry* begin = 0;
     BSTScatterTableEntry* end = 0;
@@ -8097,7 +7997,6 @@ int BSTScatterTableBase_ForEachImpl_BSTTuple3(BSTScatterTableBase* table, Target
             ++begin;
         } while (begin < end && begin->pNext == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_BSTTuple3
 
@@ -9263,21 +9162,21 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
-    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell);
 };
 
 extern "C" void* tes;
-extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(void* apGrid, ForEachReferenceFunc& arFunc);
+extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(void* apGrid, ForEachReferenceFunc& arFunc, TESObjectCELL*);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_0d86108d(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell) {
     int result;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         result = TESObjectCELL_ForEachReference_lambda_0d86108d(pInterior, arFunc);
     } else {
-        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(pGridCellA, arFunc);
+        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(pGridCellA, arFunc, apStartCell);
         if (result == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -9301,21 +9200,21 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
-    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell);
 };
 
 extern "C" void* tes;
-extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(void* apGrid, ForEachReferenceFunc& arFunc);
+extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(void* apGrid, ForEachReferenceFunc& arFunc, TESObjectCELL*);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_e6d372fb(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell) {
     int iResult;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         iResult = TESObjectCELL_ForEachReference_lambda_e6d372fb(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(pGridCellA, arFunc);
+        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(pGridCellA, arFunc, apStartCell);
         if (iResult == 1) {
             TESObjectCELL* pSky = TES_GetSkyCell(this);
             if (pSky && pSky->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -9328,6 +9227,7 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
 
 // @f4 0x140226b60  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_lambda_1b331e43 {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSContainer {
     enum ForEachResult { Stop, Continue };
 }
@@ -11454,132 +11354,16 @@ void Workshop_ForEachStackedItem_lambda_fa8d5452(TESObjectREFR* apParent, void* 
 }   // namespace ns_Workshop_ForEachStackedItem_lambda_fa8d5452
 
 // @f4 0x140228800  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop {
-// Hash lookup: walks one bucket chain of 24-byte entries and hands back the
-// value of the entry whose key matches.
-// src: reasoned name (hash bucket lookup)
-
-struct BSTScatterTableEntry {
-    void* Key;        // 0x00
-    void* Value;      // 0x08
-    BSTScatterTableEntry* pNext;  // 0x10
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;       // 0x00
-    uint32_t uiSize; // 0x04
-    uint32_t uiFree;       // 0x08
-    uint32_t uiLastFree;       // 0x0c
-    BSTScatterTableEntry* pTerminator;       // 0x10
-};
-
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, void** aKey, void** aValue)
-{
-    BSTScatterTableEntry* found = 0;
-    if (apTable != 0) {
-        BSTScatterTableEntry* entry = &apTable[(table->uiSize - 1) & auiHashValue];
-        if (entry != 0 && entry->pNext != 0) {
-            void* wanted = *aKey;
-            do {
-                if (entry->Key == wanted) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry != 0 && entry != table->pTerminator);
-        }
-    }
-    bool ok = found != 0;
-    if (ok)
-        *aValue = found->Value;
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop
+template<class T0, class T1, class T2> struct BSTTuple3;
+template bool BSTDefaultScatterTable<TESObjectREFR*, BSTArray<BSTTuple3<TESObjectREFR*, float, unsigned int>, BSTArrayHeapAllocator>*>::TableKernel::GetAt(const BSTDefaultScatterTable<TESObjectREFR*, BSTArray<BSTTuple3<TESObjectREFR*, float, unsigned int>, BSTArrayHeapAllocator>*>::TableEntry*, unsigned int, TESObjectREFR* const&, BSTArray<BSTTuple3<TESObjectREFR*, float, unsigned int>, BSTArrayHeapAllocator>*&) const;
 
 // @f4 0x140228870  bscore/BSTScatterTable.h:342
-struct TableEntry
-{
-	uint32_t Key;
-	void* Value;
-	TableEntry* pNext;
-};
-
-struct TableHeader
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint64_t unk08;
-	TableEntry* pTerminator;
-};
-
-// Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSet_PowerUtils_Workshop(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
-{
-	TableEntry* found = NULL;
-	if (entries)
-	{
-		TableEntry* entry = &entries[hash & (table->uiSize - 1)];
-		if (entry && entry->pNext)
-		{
-			do
-			{
-				if (entry->Key == *key)
-				{
-					found = entry;
-					break;
-				}
-				entry = entry->pNext;
-			} while (entry && entry != table->pTerminator);
-		}
-	}
-	bool ok = found != NULL;
-	if (ok)
-		*value = found->Value;
-	return ok;
-}
+namespace PowerUtils { struct GridConnection; }
+template bool BSTDefaultScatterTable<unsigned int, BSTSet<PowerUtils::GridConnection>*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, BSTSet<PowerUtils::GridConnection>*>::TableEntry*, unsigned int, const unsigned int&, BSTSet<PowerUtils::GridConnection>*&) const;
 
 // @f4 0x140228990  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry
-{
-    uint32_t Key;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct ScatterTable
-{
-    uint32_t growth;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t nextFree;
-    BSTScatterTableEntry* sentinel;
-};
-
-bool BSTScatterTableKernel_GetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor(const ScatterTable* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t& aKey)
-{
-    BSTScatterTableEntry* found = 0;
-    if (apTable)
-    {
-        const size_t bucket = size_t(table->capacity - 1) & auiHashValue;
-        BSTScatterTableEntry* entry = apTable + bucket;
-        if (entry && entry->pNext)
-        {
-            const uint32_t searchKey = aKey;
-            do
-            {
-                if (entry->Key == searchKey)
-                {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != table->sentinel);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor
+namespace PowerUtils { struct GridConnection; }
+template bool BSTDefaultScatterTable<unsigned int, BSTSet<PowerUtils::GridConnection>*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, BSTSet<PowerUtils::GridConnection>*>::TableEntry*, unsigned int, const unsigned int&, BSTDefaultScatterTable<unsigned int, BSTSet<PowerUtils::GridConnection>*>::TableKernel::NoOpPreviousValueFunctor&) const;
 
 // @f4 0x140228aa0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_Workshop_BuildableAreaEvent_ArrayEqualFunctor {
@@ -12851,158 +12635,18 @@ int BSTBTreePolicy_IterateNode_lambda_e48c2df3(Node* apNode, void** arFunctor)
 
 // @f4 0x140229af0  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_uint_BSTSet_PowerUtils_GridConnection {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-void BSTScatterTableBase_KillTable_uint_BSTSet_PowerUtils_GridConnection(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
-{
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
-    if (entries) {
-        unsigned char* entry = entries;
-        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
-            void*& next = *reinterpret_cast<void**>(entry + 16);
-            if (next) {
-                aFunctor(entry, entry + 8);
-                next = nullptr;
-            }
-        }
-        if (abFreeMemory) {
-            unsigned char* storage = entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, storage, false);
-            counts.capacity = 0;
-            entries = nullptr;
-        }
-    } else {
-        counts.capacity = 0;
-    }
-    counts.freeCount = counts.capacity;
-    counts.freeOffset = counts.capacity;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_uint_BSTSet_PowerUtils_GridConnection
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+namespace PowerUtils { struct GridConnection; }
+template void BSTDefaultScatterTable<unsigned int, BSTSet<PowerUtils::GridConnection>*>::TableBase::KillTable(void (&)(const unsigned int&, BSTSet<PowerUtils::GridConnection>* const&), bool);
 
 // @f4 0x140229bb0  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_BSTTuple3 {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-void BSTScatterTableBase_KillTable_BSTTuple3(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
-{
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
-    if (entries) {
-        unsigned char* entry = entries;
-        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
-            void*& next = *reinterpret_cast<void**>(entry + 16);
-            if (next) {
-                aFunctor(entry, entry + 8);
-                next = nullptr;
-            }
-        }
-        if (abFreeMemory) {
-            unsigned char* storage = entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, storage, false);
-            counts.capacity = 0;
-            entries = nullptr;
-        }
-    } else {
-        counts.capacity = 0;
-    }
-    counts.freeCount = counts.capacity;
-    counts.freeOffset = counts.capacity;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSTTuple3
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+template<class T0, class T1, class T2> struct BSTTuple3;
+template void BSTDefaultScatterTable<TESObjectREFR*, BSTArray<BSTTuple3<TESObjectREFR*, float, unsigned int>, BSTArrayHeapAllocator>*>::TableBase::KillTable(void (&)(TESObjectREFR* const&, BSTArray<BSTTuple3<TESObjectREFR*, float, unsigned int>, BSTArrayHeapAllocator>* const&), bool);
 
 // @f4 0x140229c70  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_PowerUtils_GridConnection {
-struct BSTScatterTableEntry
-{
-    void* value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct ScatterTable
-{
-    uint32_t allocatorFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeHint;
-    BSTScatterTableEntry* chainEnd;
-    void* allocator;
-    BSTScatterTableEntry* entries;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
-inline void FreeEntries(BSTScatterTableEntry* entries)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entries, false);
-}
-
-void BSTScatterTableBase_KillTable_PowerUtils_GridConnection(ScatterTable* table, void (*aFunctor)(BSTScatterTableEntry* target, BSTScatterTableEntry* source), bool abFreeMemory)
-{
-    BSTScatterTableEntry* pentry = table->entries;
-    if (pentry)
-    {
-        uint32_t uisize = table->capacity;
-        while (uisize)
-        {
-            --uisize;
-            if (pentry->pNext)
-            {
-                aFunctor(pentry, pentry);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-
-        if (abFreeMemory)
-        {
-            FreeEntries(table->entries);
-            table->capacity = 0;
-            table->entries = 0;
-        }
-    }
-    else
-    {
-        table->capacity = 0;
-    }
-
-    const uint32_t capacity = table->capacity;
-    table->freeCount = capacity;
-    table->freeHint = capacity;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_PowerUtils_GridConnection
+template void BSTSet<PowerUtils::GridConnection>::TableBase::KillTable(void (&)(const PowerUtils::GridConnection&, const PowerUtils::GridConnection&), bool);
 
 // @f4 0x140229d30  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSTSet_PowerUtils_GridConnection_BSContainer {
@@ -14268,96 +13912,17 @@ void BSTBTreePolicy_SetAtImpl_uint_NoOpFunctor(Arg* a, Arg* arKey, Arg* arValue,
 }
 
 // @f4 0x14022ac40  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSet_Workshop {
-struct FormMapEntry
-{
-    uint32_t Key;
-    void* Value;
-    FormMapEntry* pNext;
-};
-
-struct FormMap
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeSearchIndex;
-    FormMapEntry* chainEnd;
-    void* allocator;
-    FormMapEntry* entries;
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t formId, uint32_t seed);
-void BSTScatterTableBase_Rehash_BSTSet(FormMap* map);
-bool BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor(FormMap* map, FormMapEntry* entries, uint32_t hash,
-                  const uint32_t* formId, void* const* value, void* insertionContext);
-
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSet_Workshop(FormMap* map, const uint32_t* aKey, void* const* aValue,
-                   void* arPreviousValue)
-{
-    uint32_t computedHash;
-    BSCRC32_GenerateCRC_2(&computedHash, *aKey, 0);
-    const uint32_t hash = computedHash;
-
-    while (!BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_BSTSet(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSet_Workshop
+namespace PowerUtils { struct GridConnection; }
+template bool BSTDefaultScatterTable<unsigned int, BSTSet<PowerUtils::GridConnection>*>::TableBase::SetAtImpl(const unsigned int&, BSTSet<PowerUtils::GridConnection>* const&, BSTDefaultScatterTable<unsigned int, BSTSet<PowerUtils::GridConnection>*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14022acd0  bscore/BSTScatterTable.h:1058
-void BSTScatterTableBase_Rehash_BSTTuple3(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BSTTuple3(table);
-    }
-}
+template<class T0, class T1, class T2> struct BSTTuple3;
+template bool BSTDefaultScatterTable<TESObjectREFR*, BSTArray<BSTTuple3<TESObjectREFR*, float, unsigned int>, BSTArrayHeapAllocator>*>::TableBase::SetAtImpl(TESObjectREFR* const&, BSTArray<BSTTuple3<TESObjectREFR*, float, unsigned int>, BSTArrayHeapAllocator>* const&, BSTDefaultScatterTable<TESObjectREFR*, BSTArray<BSTTuple3<TESObjectREFR*, float, unsigned int>, BSTArrayHeapAllocator>*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14022ad60  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_PowerUtils_GridConnection_BSTSetKeyValuePolicy_BSTScatterTableKernel {
-struct InsertPolicy;
-
-struct HashTable
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
-    HashEntry* chainEnd;
-    void* allocator;
-    HashEntry* entries;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_PowerUtils_GridConnection_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash,
-                   const uint64_t* key, const InsertPolicy* policy, bool* inserted);
-void BSTScatterTableBase_Rehash_PowerUtils_GridConnection(HashTable* table);
-
-inline uint32_t HashKey(uint64_t key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_PowerUtils_GridConnection_BSTSetKeyValuePolicy_BSTScatterTableKernel(HashTable* table, const uint64_t* aKey,
-                   const InsertPolicy* aValue, bool* arPreviousValue)
-{
-    const uint32_t hash = HashKey(*aKey);
-
-    while (!BSTScatterTableKernel_SetAt_PowerUtils_GridConnection_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(table, table->entries, hash, aKey, aValue, arPreviousValue))
-    {
-        BSTScatterTableBase_Rehash_PowerUtils_GridConnection(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_PowerUtils_GridConnection_BSTSetKeyValuePolicy_BSTScatterTableKernel
+template bool BSTSet<PowerUtils::GridConnection>::TableBase::SetAtImpl(const PowerUtils::GridConnection&, const PowerUtils::GridConnection&, BSTSet<PowerUtils::GridConnection>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14022adf0  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_Workshop {
@@ -16120,9 +15685,9 @@ void hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_Workshop(void* ob
 void* hknpExternMeshShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a7, void* a8, void* a9);
 
 // Forwards to the full form, dropping the seventh argument.
-void* hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* unused, bool queryAndTargetSwapped, void* collector, void* startCollector)
+void hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* unused, bool queryAndTargetSwapped, void* collector, void* startCollector)
 {
-    return hknpExternMeshShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
+    hknpExternMeshShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 
 // @f4 0x14022e2d0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:771

@@ -591,22 +591,22 @@ RenderPassArray *BSInstanceGroup::GetRenderPasses(unsigned auiRenderMode,
 }   // namespace ns_BSInstanceGroup_GetRenderPasses
 
 // @f4 0x1428a2020  bsshader/BSInstanceGroup.cpp:347
-struct Payload;
+struct BSRenderPass;
 
-void BSRenderPass_dtor(Payload* payload);
+void BSRenderPass_dtor(BSRenderPass* payload);
 void BSRenderPass_operator_delete(void* memory, size_t size);
 
 // Owner of a 0x58-byte payload at 0x08.
 struct PayloadOwner
 {
     void* pGroup;
-    Payload* pRenderPass;  // 0x08
+    BSRenderPass* pRenderPass;  // 0x08
 };
 
 // Destroys and frees the payload, then clears the current pointer.
 void BSInstanceGroupPass_dtor(PayloadOwner* owner)
 {
-    Payload* payload = owner->pRenderPass;
+    BSRenderPass* payload = owner->pRenderPass;
     if (payload) {
         BSRenderPass_dtor(payload);
         BSRenderPass_operator_delete(payload, 0x58);

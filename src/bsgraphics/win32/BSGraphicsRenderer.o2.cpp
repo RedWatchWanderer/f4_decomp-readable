@@ -445,7 +445,7 @@ void init_BSGraphics_strShaderIDPath()
 }   // namespace ns_init_BSGraphics_strShaderIDPath
 
 // @f4 0x142bfec70
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSGraphicsRenderer()
 {

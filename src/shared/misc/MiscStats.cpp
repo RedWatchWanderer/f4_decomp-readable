@@ -654,7 +654,7 @@ NamedEntry* NamedEntry::MiscStat_ctor_MiscStats(const NamedEntry& other)
 // @f4 0x1401e1c10
 namespace ns_MiscStat_ctor_MiscStats_2 {
 // MiscStat_ctor_MiscStats_2: runs BSFixedString_ctor on itself and BSFixedString_ctor on its part at +0x08; returns itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSFixedString {
     uint64_t pData;  // 00
 
@@ -996,7 +996,7 @@ extern "C" float vBS2HkScaleSC_MiscStats;
 extern "C" float vBS2HkScaleSC_m128_f32_1_MiscStats;
 extern "C" float vBS2HkScaleSC_m128_f32_2_MiscStats;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_MiscStats()
 {
     float v = fBS2HkScaleSC_MiscStats;
@@ -1013,7 +1013,7 @@ extern "C" float vHk2BSScaleSC_MiscStats;
 extern "C" float vHk2BSScaleSC_m128_f32_1_MiscStats;
 extern "C" float vHk2BSScaleSC_m128_f32_2_MiscStats;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_MiscStats()
 {
     float v = fHk2BSScaleSC_MiscStats;
@@ -1025,7 +1025,7 @@ void init_bhkConvert_vHk2BSScaleSC_MiscStats()
 
 // @f4 0x142b5af70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats()
 {
@@ -1034,7 +1034,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats()
 
 // @f4 0x142b5af80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats()
 {

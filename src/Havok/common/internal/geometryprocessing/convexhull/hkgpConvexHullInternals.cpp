@@ -57,14 +57,14 @@ struct HullVertexNodeBase {
     __forceinline void operator=(const HullVertexNodeBase&) {}
 };
 
-struct HullVertex : public HullVertexNodeBase {
+struct Vertex : public HullVertexNodeBase {
     hkVector4f m_source;
     int m_x[3];
     float m_scratch;
     int m_refs;
     int m_index;
 
-    __forceinline int operator<(const HullVertex& o) const {
+    __forceinline int operator<(const Vertex& o) const {
         for (int k = 0; k < 3; ++k) {
             if (m_x[k] < o.m_x[k]) return 1;
             if (m_x[k] > o.m_x[k]) return 0;
@@ -86,13 +86,13 @@ template <typename T, typename L>
 void quickSortRecursive(T* pArr, int d, int h, L cmpLess);
 }
 
-typedef hkAlgorithm::less<hkgpConvexHullImpl::HullVertex> CmpFn_t;
+typedef hkAlgorithm::less<hkgpConvexHullImpl::Vertex> CmpFn_t;
 
 template <>
-void hkAlgorithm::quickSortRecursive<hkgpConvexHullImpl::HullVertex, CmpFn_t>(
-    hkgpConvexHullImpl::HullVertex* pArr, int d, int h, CmpFn_t cmpLess) {
+void hkAlgorithm::quickSortRecursive<hkgpConvexHullImpl::Vertex, CmpFn_t>(
+    hkgpConvexHullImpl::Vertex* pArr, int d, int h, CmpFn_t cmpLess) {
     int i, j;
-    __declspec(align(16)) hkgpConvexHullImpl::HullVertex str;
+    __declspec(align(16)) hkgpConvexHullImpl::Vertex str;
 begin:
     i = h;
     j = d;
@@ -102,9 +102,9 @@ begin:
         while (cmpLess(str, pArr[i])) { i--; }
         if (i >= j) {
             if (i != j) {
-                hkgpConvexHullImpl::HullVertex* pi = pArr + i;
-                hkgpConvexHullImpl::HullVertex* pj = pArr + j;
-                __declspec(align(16)) hkgpConvexHullImpl::HullVertex zal;
+                hkgpConvexHullImpl::Vertex* pi = pArr + i;
+                hkgpConvexHullImpl::Vertex* pj = pArr + j;
+                __declspec(align(16)) hkgpConvexHullImpl::Vertex zal;
                 zal = *pi;
                 *pi = *pj;
                 *pj = zal;

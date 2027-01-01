@@ -4781,7 +4781,7 @@ void mem_ObjectReference_FanMotorOn(BSScript::IVirtualMachine*, unsigned int, TE
 }   // namespace ns_GameScript_mem_ObjectReference_FanMotorOn
 
 // @f4 0x141403630  game/script/bindings/BGSTESObjectREFRBindings.cpp:3877
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_IsFanMotorOn
 
 void BGSMotorAction_IsOn(void*, void*, void*);
 
@@ -4824,7 +4824,7 @@ void GameScript_mem_ObjectReference_ConveyorBeltOn(void*, void*, void* apSelf, b
 }
 
 // @f4 0x1414036c0  game/script/bindings/BGSTESObjectREFRBindings.cpp:3919
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_IsConveyorBeltOn
 
 void BGSConveyorBelt_IsOn(void*, void*, void*);
 
@@ -5188,7 +5188,7 @@ bool GameScript_mem_ObjectReference_CanFastTravelToMarker(char* apVM, uint32_t a
 }   // namespace ns_GameScript_mem_ObjectReference_CanFastTravelToMarker
 
 // @f4 0x141403f90  game/script/bindings/BGSTESObjectREFRBindings.cpp:4202
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_CanProduceForWorkshop
 
 void Workshop_CanProduce(void*, void*, void*);
 
@@ -6885,7 +6885,7 @@ void BGSTESObjectREFRBindings_lambda_1bf5c43d_operator_call(lambda_1bf5c43d* sel
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_1bf5c43d_operator_call
 
 // @f4 0x1414068e0  game/script/bindings/BGSTESObjectREFRBindings.cpp:5167
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_GetCurrentDestructionStage
 
 void BGSDestructibleObjectForm_CalcDestructionStage(void*, void*, void*);
 
@@ -7410,7 +7410,7 @@ ObjectReference* GameScript_mem_ObjectReference_GetNthLinkedRef(VirtualMachine* 
 }   // namespace ns_GameScript_mem_ObjectReference_GetNthLinkedRef
 
 // @f4 0x1414072f0  game/script/bindings/BGSTESObjectREFRBindings.cpp:5450
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_GetOpenState
 
 void BGSOpenCloseForm_GetOpenState(void*, void*, void*);
 
@@ -8417,7 +8417,7 @@ bool mem_ObjectReference_IsActivateChild(BSScript::IVirtualMachine*, unsigned in
 }   // namespace ns_GameScript_mem_ObjectReference_IsActivateChild
 
 // @f4 0x141408be0  game/script/bindings/BGSTESObjectREFRBindings.cpp:6181
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_IsActivationBlocked
 
 void TESObjectREFR_IsActivationBlocked(void*, void*, void*);
 
@@ -8712,7 +8712,7 @@ bool mem_ObjectReference_IsOwnedBy(BSScript::IVirtualMachine*, unsigned int, TES
 }   // namespace ns_GameScript_mem_ObjectReference_IsOwnedBy
 
 // @f4 0x141408f30  game/script/bindings/BGSTESObjectREFRBindings.cpp:6351
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_IsPowered
 
 void Workshop_IsPowered(void*, void*, void*);
 
@@ -10431,7 +10431,7 @@ void GameScript_mem_ObjectReference_RemoveModFromInventoryItem(unsigned __int64 
 }   // namespace ns_GameScript_mem_ObjectReference_RemoveModFromInventoryItem
 
 // @f4 0x14140db90  game/script/bindings/BGSTESObjectREFRBindings.cpp:7977
-// Same code as 0x1413b11e0 (matched). Original name unknown.
+// Same code as 0x1413b11e0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_Repair
 
 class TaskQueueInterface;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
@@ -12197,7 +12197,7 @@ void GameScript_BindTESObjectREFRTypeToScript(void** owner)
 }
 
 // @f4 0x141416250  game/script/bindings/BGSTESObjectREFRBindings.cpp:9304
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetCurrentLocation::ObjectReference_GetCurrentLocation
 
 void TESObjectREFR_GetCurrentLocation(void*, void*, void*);
 
@@ -12239,7 +12239,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEditorLocation_
 }   // namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEditorLocation_ObjectReference_GetEditorLocation
 
 // @f4 0x1414162a0  game/script/bindings/BGSTESObjectREFRBindings.cpp:9308
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetEncounterZone::ObjectReference_GetEncounterZone
 
 void TESObjectREFR_GetEncounterZone(void*, void*, void*);
 
@@ -12249,7 +12249,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEncounterZone_O
 }
 
 // @f4 0x1414162b0  game/script/bindings/BGSTESObjectREFRBindings.cpp:9312
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetInventoryValue::ObjectReference_GetInventoryValue
 
 void TESObjectREFR_GetInventoryValue(void*, void*, void*);
 
@@ -12259,7 +12259,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetInventoryValue_
 }
 
 // @f4 0x1414162c0  game/script/bindings/BGSTESObjectREFRBindings.cpp:9316
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetItemHealthPercent::ObjectReference_GetItemHealthPercent
 
 void TESObjectREFR_GetItemHealthPercent(void*, void*, void*);
 
@@ -12298,7 +12298,7 @@ unsigned __int64 GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetPar
 }   // namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetParentCell_ObjectReference_GetParentCell
 
 // @f4 0x141416300  game/script/bindings/BGSTESObjectREFRBindings.cpp:9339
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetScale::ObjectReference_GetScale
 
 void TESObjectREFR_GetScale(void*, void*, void*);
 
@@ -12308,7 +12308,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetScale_ObjectRef
 }
 
 // @f4 0x141416310  game/script/bindings/BGSTESObjectREFRBindings.cpp:9340
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetTriggerObjectCount::ObjectReference_GetTriggerObjectCount
 
 void TESObjectREFR_GetObjectsInZone(void*, void*, void*);
 
@@ -12318,7 +12318,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetTriggerObjectCo
 }
 
 // @f4 0x141416320  game/script/bindings/BGSTESObjectREFRBindings.cpp:9346
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetVoiceType::ObjectReference_GetVoiceType
 
 void TESObjectREFR_GetVoiceType(void*, void*, void*);
 
@@ -12330,7 +12330,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetVoiceType_Objec
 // @f4 0x141416330  game/script/bindings/BGSTESObjectREFRBindings.cpp:9348
 namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetWorldSpace_ObjectReference_GetWorldSpace {
 class TESObjectREFR;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetWorldSpace::ObjectReference_GetWorldSpace
 
 void TESObjectREFR_GetWorldSpace(void*, void*, void*);
 
@@ -12349,7 +12349,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_HasEffectKeyword_O
 }
 
 // @f4 0x141416360  game/script/bindings/BGSTESObjectREFRBindings.cpp:9363
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_IsCreated::ObjectReference_IsCreated
 
 void TESForm_IsCreated(void*, void*, void*);
 
@@ -18553,7 +18553,7 @@ void BGSListForm::ForEachInList(void* arFunc)
 
 // @f4 0x14141df50  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_4843f1a1 {
-// The inner object whose members are updated under a spin lock.  src: reasoned name
+// The inner object whose members are updated under a spin lock.  src: PDB 1.10.155 (name)
 struct BGSInventoryList
 {
     unsigned char unknown00[0x58];  // 0x00

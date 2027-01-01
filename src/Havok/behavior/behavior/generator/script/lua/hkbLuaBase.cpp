@@ -2598,12 +2598,12 @@ void* hkbLuaBase_accessGeneratorOutput(void* L, LuaOptions* options)
 namespace ns_hkbLuaBase_getLocalPose {
 // src: symbol map
 class hkQsTransformf;
-class GeneratorOutput;
+class hkbGeneratorOutput;
 namespace hkbInternal { struct lua_State; }
 
 class lua_State {
 private:
-    static hkQsTransformf* getLocalPose(hkbInternal::lua_State* L, GeneratorOutput* output);
+    static hkQsTransformf* getLocalPose(hkbInternal::lua_State* L, hkbGeneratorOutput* output);
 };
 
 struct TrackHeader {
@@ -2626,7 +2626,7 @@ struct Tracks {
     TrackHeader m_trackHeaders[1];
 };
 
-class GeneratorOutput {
+class hkbGeneratorOutput {
 public:
     Tracks* m_tracks;
 };
@@ -2645,7 +2645,7 @@ inline PoseView getPose(Tracks* tracks)
 }
 
 // src: PC_PDB_2019 0x1419fb380
-hkQsTransformf* lua_State::getLocalPose(hkbInternal::lua_State*, GeneratorOutput* output)
+hkQsTransformf* lua_State::getLocalPose(hkbInternal::lua_State*, hkbGeneratorOutput* output)
 {
     Tracks* tracks = output->m_tracks;
     if (tracks->m_masterHeader_m_numTracks > 2 && !(tracks->m_trackHeaders[2].m_flags & 0x10)) {
@@ -6010,14 +6010,16 @@ int hkbLuaBase_hkQuaternion_setInverseMul(void* L)
 namespace ns_hkbLuaBase_hkQuaternion_setAxisAngle {
 struct Quaternion;
 
-struct LocalQuaternion;
+namespace hkbInternal {
+struct lua_State;
+}
 void* hkbLuaBase_checkNumArgs(void*,int,const char*);
-float hkbLuaBase_hkReal_check(LocalQuaternion* self, int axis);
+float hkbLuaBase_hkReal_check(hkbInternal::lua_State* self, int axis);
 void* hkbLuaBase_hkVector4_check(void*,int);
 Quaternion* hkbLuaBase_hkQuaternion_check(void*,int);
 void hkQuaternionf_setAxisAngle_float(void* a, void* b, float angle);
 
-int hkbLuaBase_hkQuaternion_setAxisAngle(LocalQuaternion* L)
+int hkbLuaBase_hkQuaternion_setAxisAngle(hkbInternal::lua_State* L)
 {
     hkbLuaBase_checkNumArgs(L, 3, "hkQuaternion:setAxisAngle");
     float angle = hkbLuaBase_hkReal_check(L, 3);
@@ -6050,13 +6052,15 @@ namespace ns_hkbLuaBase_hkQuaternion_setSlerp {
 struct Quaternion;
 struct LocalQuaternion;
 
-struct ScriptRegistrar;
+namespace hkbInternal {
+struct lua_State;
+}
 void* hkbLuaBase_checkNumArgs(void*,int,const char*);
 float hkbLuaBase_hkReal_check(LocalQuaternion*,int);
 Quaternion* hkbLuaBase_hkQuaternion_check(void*,int);
 void hkQuaternionf_setSlerp(void* first, void* second, void* third, const __m128* values);
 
-int hkbLuaBase_hkQuaternion_setSlerp(ScriptRegistrar* L)
+int hkbLuaBase_hkQuaternion_setSlerp(hkbInternal::lua_State* L)
 {
     hkbLuaBase_checkNumArgs(L, 4, "hkQuaternion:setSlerp");
     float scalar = hkbLuaBase_hkReal_check((LocalQuaternion*)L, 4);
@@ -7684,7 +7688,7 @@ int hkbLuaBase::hkQsTransform___div(hkbInternal::lua_State* L)
 
 // @f4 0x141a01610  Havok/behavior/behavior/generator/script/lua/hkbdebugdisplay.cxx:25
 namespace ns_hkbLuaBase_hkDebugDisplay_showPoint {
-// hkbLuaBase_hkDebugDisplay_showPoint: 306 bytes.
+// hkbLuaBase::hkDebugDisplay_showPoint: 306 bytes.
 // Real name (PC_PDB_2019): hkbLuaBase::hkDebugDisplay_showPoint
 // Declaration: static int hkbLuaBase::hkDebugDisplay_showPoint(hkbInternal::lua_State* L)
 // Decorated: ?hkDebugDisplay_showPoint@hkbLuaBase@@CAHPEAUlua_State@hkbInternal@@@Z
@@ -7820,7 +7824,7 @@ int hkbLuaBase_hkDebugDisplay_showLine(void* L)
 
 // @f4 0x141a01c00  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.inl:74
 namespace ns_hkbBehaviorGraph_setVariableValueQuad_hkQuaternionf {
-// hkbBehaviorGraph_setVariableValueQuad_hkQuaternionf: 72 bytes.
+// hkbBehaviorGraph::setVariableValueQuad: 72 bytes.
 // Real name (PC_PDB_2019): hkbBehaviorGraph::setVariableValueQuad<hkQuaternionf>
 // Declaration: void hkbBehaviorGraph::setVariableValueQuad<hkQuaternionf>(int externalVariableIndex, hkQuaternionf const& value)
 // Decorated: ??$setVariableValueQuad@VhkQuaternionf@@@hkbBehaviorGraph@@QEAAXHAEBVhkQuaternionf@@@Z
@@ -8235,7 +8239,7 @@ void* hkVector4f_operator_new()
 
 // @f4 0x141a02190  Havok/behavior/behavior/driver/docking/target/line/hkbLineDockingTarget.h:20
 namespace ns_hkbLineDockingTarget_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -8265,7 +8269,7 @@ void hkbLineDockingTarget_operator_new(unsigned long long nbytes)
 
 // @f4 0x141a021c0  Havok/behavior/behavior/driver/docking/target/plane/hkbPlaneDockingTarget.h:19
 namespace ns_hkbPlaneDockingTarget_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

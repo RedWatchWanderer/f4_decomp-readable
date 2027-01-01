@@ -2150,7 +2150,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bedb00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathUtilities()
 {
@@ -2159,7 +2159,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathU
 
 // @f4 0x142bedb10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathUtilities()
 {
@@ -2167,7 +2167,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathUt
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathUtilities
 
 // @f4 0x142bedb20
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathUtilities()
 {
@@ -2175,7 +2175,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathUtilities(
 
 // @f4 0x142bedb30
 namespace ns_atexit_autoRegisterCombatPathMovementMessageTeleportEvent {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathMovementMessageTeleportEvent'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterCombatPathMovementMessageTeleportEvent;
@@ -2248,7 +2248,7 @@ void atexit_autoRegisterCombatPathingRequestRetreat()
 
 // @f4 0x142bedc00
 namespace ns_atexit_registerCombatApproachTargetPathController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatApproachTargetPathController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatApproachTargetPathController;
@@ -2261,7 +2261,7 @@ void atexit_registerCombatApproachTargetPathController()
 
 // @f4 0x142bedc10
 namespace ns_atexit_registerCombatFollowTargetPathController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatFollowTargetPathController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatFollowTargetPathController;
@@ -2583,7 +2583,7 @@ void atexit_registerCombatPath_WeightedMulti_Refs()
 
 // @f4 0x142bedf20
 namespace ns_atexit_registerCombatPathingTweener {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatPathingTweener'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatPathingTweener;

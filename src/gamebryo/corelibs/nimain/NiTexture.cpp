@@ -294,7 +294,7 @@ struct NiTexture {
     void* GetMemorySize() const;
 };
 
-// src: reasoned; BSGraphics_Renderer_GetTextureDataSize in the global table for the object key, or null without a key. Name unknown.
+// src: reasoned; BSGraphics_Renderer_GetTextureDataSize in the global table for the object key, or null without a key.
 void* NiTexture::GetMemorySize() const
 {
     void* key = pRendererTexture;
@@ -317,7 +317,7 @@ struct NiTexture {
     void* GetTotalSize() const;
 };
 
-// src: reasoned; BSGraphics_Renderer_GetTextureTotalSize in the global table for the object key, or null without a key. Name unknown.
+// src: reasoned; BSGraphics_Renderer_GetTextureTotalSize in the global table for the object key, or null without a key.
 void* NiTexture::GetTotalSize() const
 {
     void* key = pRendererTexture;

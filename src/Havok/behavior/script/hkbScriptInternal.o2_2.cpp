@@ -604,7 +604,7 @@ const char* hksi_lua_pushfstring(lua_State* s, const char* fmt, ...);
 
 namespace hks {
 struct HkValue { uint64_t lo; uint64_t v; };
-struct HkStack { uint8_t pad[0x30]; HkValue* constants_data; };
+struct Method { uint8_t pad[0x30]; HkValue* constants_data; };
 }
 }
 
@@ -614,7 +614,7 @@ void hkbInternal_hks_inspectPrintConstant(hkbInternal::lua_State* s, hkbInternal
 namespace hkbInternal { namespace hks {
 
 // src: PC_PDB_2019 0x141a3a1b0
-void inspectPrintRK(lua_State* s, HkStack* m, uint32_t val, unsigned __int64& sc)
+void inspectPrintRK(lua_State* s, Method* m, uint32_t val, unsigned __int64& sc)
 {
     hksi_lua_pushlstring(s, ", ", 2);
     ++sc;
@@ -5844,17 +5844,21 @@ int hkbInternal_hks_parse_predefined_character_set(uint8_t p)
 }   // namespace ns_hkbInternal_hks_parse_predefined_character_set
 
 // @f4 0x141a3fb40  Havok/script/vm/virtualmachine/lib/lib-string-regex.cpp:346
-struct LinkedNode {
+namespace hkbInternal {
+namespace hks {
+struct rg_state {
     void* unk00;
     void* r;
-    LinkedNode* out0; // here a list link: next
+    rg_state* out0; // here a list link: next
 };
+}
+}
 
-LinkedNode* hkbInternal_hks_findPrevious(LinkedNode* node, LinkedNode* target)
+hkbInternal::hks::rg_state* hkbInternal_hks_findPrevious(hkbInternal::hks::rg_state* node, hkbInternal::hks::rg_state* target)
 {
-    LinkedNode* current = node;
+    hkbInternal::hks::rg_state* current = node;
     for (;;) {
-        LinkedNode* next = current->out0;
+        hkbInternal::hks::rg_state* next = current->out0;
         if (next == target)
             return current;
         current = next;
@@ -6534,11 +6538,13 @@ struct lua_State
 };
 struct luaL_Buffer;
 // A pattern capture: its start offset and end offset, or end -1 for a position capture.
-struct HksRange
+namespace hks {
+struct RegexCapture
 {
     int startp;
     int endp;
 };
+}
 extern "C" void hkbInternal_hksi_lua_pushlstring(  // hksi_lua_pushlstring
     lua_State* s, const char* str, unsigned long long len);
 extern "C" HksObject hkbInternal_hks_obj_gettable(  // hks_obj_gettable
@@ -6551,7 +6557,7 @@ namespace hks {
 // src: PC_PDB_2019 0x141a40b90
 // gsub replacement through a table: looks up the capture (or the whole match) and appends the value,
 // or the original text when the value is not a string or number.
-void addTableRepl(lua_State* s, const char* str, luaL_Buffer* b, const HksRange* c, unsigned long long init, unsigned long long end)
+void addTableRepl(lua_State* s, const char* str, luaL_Buffer* b, const hks::RegexCapture* c, unsigned long long init, unsigned long long end)
 {
     if (!c)
         hkbInternal_hksi_lua_pushlstring(s, str + init, end - init);
@@ -7270,7 +7276,7 @@ int hkbInternal_hks_stringChangeCase(void* apArg1, void* apArg2)
 
 // @f4 0x141a41580  Havok/script/vm/virtualmachine/lib/lib-string.cpp:718
 namespace ns_hkbInternal_hks_toUpperWrapper {
-// Same code as 0x140011710 (matched). Original name unknown.
+// Same code as 0x140011710 (matched). Original: hkbInternal::hks::toUpperWrapper
 extern void (*imp_toupper)(void);
 
 void hkbInternal_hks_toUpperWrapper(void)
@@ -7309,13 +7315,15 @@ void hkbInternal_hks_string_lower(void* apArg1)
 
 // @f4 0x141a415e0  Havok/script/vm/virtualmachine/lib/lib-string.cpp:738
 namespace ns_hkbInternal_hks_string_reverse {
-struct HksLuaState;
+namespace hkbInternal {
+struct lua_State;
+}
 struct HksLuaBuffer {
     char data[0x220];
 };
 
-extern "C" const char* hkbInternal_luaL_checklstring(HksLuaState* L, int arg, uint64_t* len);
-extern "C" void hkbInternal_luaL_buffinit(HksLuaState* L, HksLuaBuffer* B);
+extern "C" const char* hkbInternal_luaL_checklstring(hkbInternal::lua_State* L, int arg, uint64_t* len);
+extern "C" void hkbInternal_luaL_buffinit(hkbInternal::lua_State* L, HksLuaBuffer* B);
 extern "C" void hkbInternal_luaL_addchar(HksLuaBuffer* B, char c);
 extern "C" int hkbInternal_luaL_pushresult(HksLuaBuffer* B);
 
@@ -7323,7 +7331,7 @@ namespace hkbInternal {
 namespace hks {
 
 // src: PC_PDB_2019 0x141a415e0
-int string_reverse(HksLuaState* s)
+int string_reverse(hkbInternal::lua_State* s)
 {
     uint64_t len = 0;
     HksLuaBuffer b;
@@ -8675,7 +8683,7 @@ extern "C" void hkbInternal_hksi_lua_pushlstring(lua_State* state, const char* s
 
 namespace hkbInternal
 {
-struct HksBuffer
+struct luaL_Buffer
 {
     char* p;
     int lvl;
@@ -8685,7 +8693,7 @@ struct HksBuffer
 };
 
 // src: PC_PDB_2019 0x141a429b0
-void hksi_bufferToStack(HksBuffer* buffer)
+void hksi_bufferToStack(luaL_Buffer* buffer)
 {
     if (buffer->lvl > 1)
     {
@@ -8967,7 +8975,7 @@ void hkbInternal_hksI_openlib(lua_State *s, const char *libname, const luaL_Reg 
 }   // namespace ns_hkbInternal_hksI_openlib
 
 // @f4 0x141a42f50  Havok/script/vm/virtualmachine/vm-core.cpp:117
-// Same code as 0x141b15ec0 (matched). Original name unknown.
+// Same code as 0x141b15ec0 (matched). Original: hkbInternal::hksDefaultLogger
 
 void hkbInternal_hksDefaultLogger(void* context, const char* format, ...)
 {
@@ -9101,7 +9109,7 @@ int hkbInternal::hksDefaultPanic(lua_State* s)
 }   // namespace ns_hkbInternal_hksDefaultPanic
 
 // @f4 0x141a43180  Havok/script/vm/virtualmachine/vm-core.cpp:317
-// Same code as 0x1428ca780 (matched). Original name unknown.
+// Same code as 0x1428ca780 (matched). Original: hkbInternal::hks_identity_map
 
 int hkbInternal_hks_identity_map(int handle, int value)
 {
@@ -9110,7 +9118,7 @@ int hkbInternal_hks_identity_map(int handle, int value)
 }
 
 // @f4 0x141a43190  Havok/script/vm/virtualmachine/vm-core.cpp:401
-// Same code as 0x142302720 (matched). Original name unknown.
+// Same code as 0x142302720 (matched). Original: hkbInternal::gcDisabledPolicy
 int hkbInternal_gcDisabledPolicy(void* self) { return 1; }
 
 // @f4 0x141a431e0  Havok/script/vm/virtualmachine/vm-core.cpp:1256
@@ -25475,13 +25483,15 @@ struct Delegate {
     void* m_memory_m_allocatorUd;
 };
 
-struct Arg {
+namespace hkbInternal {
+struct lua_State {
     uint64_t m_flags;
     uint64_t m_next;
     Delegate* m_global;
 };
+}
 
-void hkbInternal_hks_Visitor_Node_destroy(Self* self, Arg* arg)
+void hkbInternal_hks_Visitor_Node_destroy(Self* self, hkbInternal::lua_State* arg)
 {
     if (self->left) {
         hkbInternal_hks_Visitor_Node_destroy(self->left, arg);

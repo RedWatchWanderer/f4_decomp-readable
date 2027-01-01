@@ -552,7 +552,7 @@ void NiPoint3Interpolator_GuaranteeTimeRange(Record* record, float fStartTime, f
 }
 
 // @f4 0x141c43230  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:246
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPoint3Interpolator::Create
 void NiPoint3Interpolator_CreateObject();
 
 void CreateNS_NiPoint3Interpolator_Create(void)

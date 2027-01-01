@@ -17,8 +17,8 @@
 
 // @f4 0x141c393a0  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:240
 // src: FNV derived clone member-copy reference; target eleven dword fields with unresolved semantic types.
-struct Clone;struct Object{void* field0;void* field8;void* field10;void* field18;void* m_spData;void* m_spBasisData;float m_kTransformValue_m_kTranslate_x;float m_kTransformValue_m_kTranslate_y;float m_kTransformValue_m_kTranslate_z;float m_kTransformValue_m_kRotate_m_fW;float m_kTransformValue_m_kRotate_m_fX;float m_kTransformValue_m_kRotate_m_fY;float m_kTransformValue_m_kRotate_m_fZ;float m_kTransformValue_m_fScale;unsigned m_kTransCPHandle;unsigned m_kRotCPHandle;unsigned m_kScaleCPHandle;void NiBSplineInterpolator_CopyMembers(Object*,Clone&);void NiBSplineTransformInterpolator_CopyMembers(Object*,Clone&);};
-void Object::NiBSplineTransformInterpolator_CopyMembers(Object* pkDest,Clone& kCloning){NiBSplineInterpolator_CopyMembers(pkDest,kCloning);pkDest->m_kTransformValue_m_kTranslate_x=m_kTransformValue_m_kTranslate_x;pkDest->m_kTransformValue_m_kTranslate_y=m_kTransformValue_m_kTranslate_y;pkDest->m_kTransformValue_m_kTranslate_z=m_kTransformValue_m_kTranslate_z;pkDest->m_kTransformValue_m_kRotate_m_fW=m_kTransformValue_m_kRotate_m_fW;pkDest->m_kTransformValue_m_kRotate_m_fX=m_kTransformValue_m_kRotate_m_fX;pkDest->m_kTransformValue_m_kRotate_m_fY=m_kTransformValue_m_kRotate_m_fY;pkDest->m_kTransformValue_m_kRotate_m_fZ=m_kTransformValue_m_kRotate_m_fZ;pkDest->m_kTransformValue_m_fScale=m_kTransformValue_m_fScale;pkDest->m_kTransCPHandle=m_kTransCPHandle;pkDest->m_kRotCPHandle=m_kRotCPHandle;pkDest->m_kScaleCPHandle=m_kScaleCPHandle;}
+struct NiCloningProcess;struct Object{void* field0;void* field8;void* field10;void* field18;void* m_spData;void* m_spBasisData;float m_kTransformValue_m_kTranslate_x;float m_kTransformValue_m_kTranslate_y;float m_kTransformValue_m_kTranslate_z;float m_kTransformValue_m_kRotate_m_fW;float m_kTransformValue_m_kRotate_m_fX;float m_kTransformValue_m_kRotate_m_fY;float m_kTransformValue_m_kRotate_m_fZ;float m_kTransformValue_m_fScale;unsigned m_kTransCPHandle;unsigned m_kRotCPHandle;unsigned m_kScaleCPHandle;void NiBSplineInterpolator_CopyMembers(Object*,NiCloningProcess&);void NiBSplineTransformInterpolator_CopyMembers(Object*,NiCloningProcess&);};
+void Object::NiBSplineTransformInterpolator_CopyMembers(Object* pkDest,NiCloningProcess& kCloning){NiBSplineInterpolator_CopyMembers(pkDest,kCloning);pkDest->m_kTransformValue_m_kTranslate_x=m_kTransformValue_m_kTranslate_x;pkDest->m_kTransformValue_m_kTranslate_y=m_kTransformValue_m_kTranslate_y;pkDest->m_kTransformValue_m_kTranslate_z=m_kTransformValue_m_kTranslate_z;pkDest->m_kTransformValue_m_kRotate_m_fW=m_kTransformValue_m_kRotate_m_fW;pkDest->m_kTransformValue_m_kRotate_m_fX=m_kTransformValue_m_kRotate_m_fX;pkDest->m_kTransformValue_m_kRotate_m_fY=m_kTransformValue_m_kRotate_m_fY;pkDest->m_kTransformValue_m_kRotate_m_fZ=m_kTransformValue_m_kRotate_m_fZ;pkDest->m_kTransformValue_m_fScale=m_kTransformValue_m_fScale;pkDest->m_kTransCPHandle=m_kTransCPHandle;pkDest->m_kRotCPHandle=m_kRotCPHandle;pkDest->m_kScaleCPHandle=m_kScaleCPHandle;}
 
 // @f4 0x141c39410  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:257
 extern "C" void NiBSplineInterpolator_LoadBinary(void* self);
@@ -347,7 +347,7 @@ struct NiBSplineTransformInterpolator {
     void SetPoseTranslate(const NiQuatTransform* value);
 };
 
-// src: reasoned; stores the pose point and invalidates the cache when there is key data. Name unknown.
+// src: reasoned; stores the pose point and invalidates the cache when there is key data.
 void NiBSplineTransformInterpolator::SetPoseTranslate(const NiQuatTransform* kTranslate)
 {
     m_kTransformValue = *kTranslate;
@@ -385,7 +385,7 @@ struct NiBSplineTransformInterpolator {
     void SetPoseRotate(const NiQuaternion* value);
 };
 
-// src: reasoned; stores the pose colour and invalidates the cache when there is key data. Name unknown.
+// src: reasoned; stores the pose colour and invalidates the cache when there is key data.
 void NiBSplineTransformInterpolator::SetPoseRotate(const NiQuaternion* kRotate)
 {
     m_kTransformValue_m_kRotate = *kRotate;

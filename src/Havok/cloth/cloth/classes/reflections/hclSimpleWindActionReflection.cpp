@@ -7,7 +7,7 @@
 
 // @f4 0x141e01110  Havok/cloth/cloth/classes/reflections/hclSimpleWindActionReflection.cpp:73
 namespace ns_finishLoadedObjecthclSimpleWindAction {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hclSimpleWindAction_vftable;
 
@@ -22,7 +22,7 @@ void finishLoadedObjecthclSimpleWindAction(void* p)
 
 // @f4 0x141e01130  Havok/cloth/cloth/classes/reflections/hclSimpleWindActionReflection.cpp:79
 namespace ns_cleanupLoadedObjecthclSimpleWindAction {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclSimpleWindAction;
 

@@ -1510,7 +1510,7 @@ void ValueModifierEffect_Instantiate();
 void ValueModifierEffect_CheckTarget();
 }
 
-// src: reasoned name -- registers a handler table with the runtime.
+// Original: dynamic initializer for '(anonymous namespace)::valueModifierRegistrar'. src: reasoned name -- registers a handler table with the runtime.
 void RegisterHandlerTable()
 {
     ActiveEffectFactory_AutoAERegistrar_ctor(&valueModifierRegistrar, EffectArchetypes::VALUE_MODIFIER, (void*)&ValueModifierEffect_Instantiate, 0, (void*)&ValueModifierEffect_CheckTarget);
@@ -1519,7 +1519,7 @@ void RegisterHandlerTable()
 // @f4 0x142bd6480
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1534,7 +1534,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd64e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ValueModifierEffect()
 {
@@ -1543,7 +1543,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ValueModifi
 
 // @f4 0x142bd64f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ValueModifierEffect()
 {
@@ -1552,7 +1552,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ValueModifie
 
 // @f4 0x142bd6500
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffect()
 {
@@ -1560,7 +1560,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffect
 
 // @f4 0x142bd6510
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ValueModifierEffect()
 {

@@ -4612,7 +4612,7 @@ void hknpWorldSignals_ConstraintDestroyedSignal_implicitSubscribe(void* first, v
 
 // @f4 0x1418d89d0  Havok/common/serialize/util/hkSerializeUtil.inl:11
 namespace ns_hkSerializeUtil_loadObject_hkLocalFrame {
-struct StreamReader;
+struct hkStreamReader;
 struct ErrorDetails;
 struct Class;
 struct LocalFrame;
@@ -4664,12 +4664,12 @@ struct GlobalObject {
 
 extern GlobalObject* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
-hkObjectResource* hkSerializeUtil_loadOnHeap_hkStreamReader(StreamReader* reader, ErrorDetails* errorOut, LoadOptions options);
+hkObjectResource* hkSerializeUtil_loadOnHeap_hkStreamReader(hkStreamReader* reader, ErrorDetails* errorOut, LoadOptions options);
 Class const& hkLocalFrame_staticClass();
 char const* hkClass_getName(Class const* cls);
 
 // src: PC_PDB_2019 0x1418d89d0
-LocalFrame* hkSerializeUtil_loadObject_hkLocalFrame(StreamReader* reader, ErrorDetails* errorOut)
+LocalFrame* hkSerializeUtil_loadObject_hkLocalFrame(hkStreamReader* reader, ErrorDetails* errorOut)
 {
     LocalFrame* object = 0;
     LoadOptions options;
@@ -5608,7 +5608,7 @@ void hkSignal2_MemberSlot_operator_new_hknpBodyId_hkbnpPhysicsInterface(void)
 
 // @f4 0x1418d9910  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:29
 namespace ns_hkbnpRefCountedId_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5638,7 +5638,7 @@ void hkbnpRefCountedId_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d9940  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:29
 namespace ns_hkbnpRefCountedId_hknpBodyId_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5668,7 +5668,7 @@ void hkbnpRefCountedId_hknpBodyId_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d9970  Havok/common/base/container/blockstream/allocator/fixed/hkFixedBlockStreamAllocator.h:21
 namespace ns_hkFixedBlockStreamAllocator_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5698,7 +5698,7 @@ void hkFixedBlockStreamAllocator_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d99a0  Havok/behavior/physicsbridge/charactercontroller/proxy/hkbnpCharacterProxyController.h:20
 namespace ns_hkbnpCharacterProxyController_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5728,7 +5728,7 @@ void hkbnpCharacterProxyController_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d99d0  Havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpCharacterRigidBodyController.h:20
 namespace ns_hkbnpCharacterRigidBodyController_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5758,7 +5758,7 @@ void hkbnpCharacterRigidBodyController_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d9a00  Havok/behavior/physicsbridge/ragdollcontroller/powered/hkbnpRagdollPoweredConstraintController.h:25
 namespace ns_hkbnpRagdollPoweredConstraintController_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5788,7 +5788,7 @@ void hkbnpRagdollPoweredConstraintController_operator_new(unsigned long long nby
 
 // @f4 0x1418d9a30  Havok/behavior/physicsbridge/ragdollcontroller/rigidbody/hkbnpRagdollRigidBodyController.h:23
 namespace ns_hkbnpRagdollRigidBodyController_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5818,7 +5818,7 @@ void hkbnpRagdollRigidBodyController_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418d9a60  Havok/physics/physics/collide/filter/group/hknpGroupCollisionFilter.h:162
 namespace ns_hknpGroupCollisionFilter_operator_new_hkbnpPhysicsInterface {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -5848,7 +5848,7 @@ void hknpGroupCollisionFilter_operator_new_hkbnpPhysicsInterface(unsigned long l
 
 // @f4 0x1418d9a90  Havok/physics/physics/dynamics/world/hknpWorld.h:137
 namespace ns_hknpWorld_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

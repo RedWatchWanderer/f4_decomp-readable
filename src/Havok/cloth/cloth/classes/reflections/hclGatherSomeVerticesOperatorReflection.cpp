@@ -14,7 +14,7 @@ void cleanupLoadedObjecthclGatherSomeVerticesOperatorVertexPair()
 
 // @f4 0x141dfbab0  Havok/cloth/cloth/classes/reflections/hclGatherSomeVerticesOperatorReflection.cpp:125
 namespace ns_cleanupLoadedObjecthclGatherSomeVerticesOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclGatherSomeVerticesOperator;
 

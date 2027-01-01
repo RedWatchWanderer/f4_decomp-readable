@@ -1362,7 +1362,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 m_origin;
     __m128 m_direction;
     __m128 m_invDirection;
@@ -1371,14 +1371,14 @@ struct Ray {
 struct hkcdTreeQueries_AabbCastWrapperExternal {
     void* m_query;
     uint64_t pad08;
-    Ray m_ray;
+    hkcdRay m_ray;
     __m128 m_halfExtent;
     uint32_t pad50;
 };
 
 // Allocates a LIFO-backed traversal stack and runs an AABB cast tree query.
 // src: PC_PDB_2019 0x141661650
-void hkcdTreeQueries_aabbCast(const void* tree, const Ray& ray, const __m128& halfExtents, void* query) {
+void hkcdTreeQueries_aabbCast(const void* tree, const hkcdRay& ray, const __m128& halfExtents, void* query) {
     hkcdTreeQueries_AabbCastWrapperExternal masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_ray = ray;
@@ -11942,7 +11942,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 m_origin;
     __m128 m_direction;
     __m128 m_invDirection;
@@ -11951,13 +11951,13 @@ struct Ray {
 struct hkcdTreeQueries_RayCastWrapperExternal {
     void* m_query;
     uint64_t pad08;
-    Ray m_ray;
+    hkcdRay m_ray;
     uint32_t pad40;
 };
 
 // Allocates a LIFO-backed traversal stack and runs a ray cast tree query.
 // src: PC_PDB_2019 0x141684850
-void hkcdTreeQueries_rayCast(const void* tree, const Ray& ray, void* query) {
+void hkcdTreeQueries_rayCast(const void* tree, const hkcdRay& ray, void* query) {
     hkcdTreeQueries_RayCastWrapperExternal masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_ray = ray;
@@ -17716,7 +17716,7 @@ void hknpExternMeshShapeBuildContext_operator_new(void)
 
 // @f4 0x14168ddf0  Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShapeInternals.h:45
 namespace ns_hknpExternMeshShapeData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -19376,8 +19376,10 @@ void hkcdSimdTree::BuildContext::onBuildHierarchy(bool multithreaded, int numBra
 
 // @f4 0x141690030  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:479
 // src: reasoned
-struct Boxes4 {
+struct hkcdSimdTree {
+struct TransposedAabb {
     __m128 m_lx, m_hx, m_ly, m_hy, m_lz, m_hz;  // src: reasoned
+};
 };
 
 // src: reasoned
@@ -19386,7 +19388,7 @@ struct Mask4 {
 };
 
 // src: reasoned
-Mask4 hkcdSimdTreeUtils_overlaps_aabb_1v4(const Boxes4& a, const Boxes4& b) {
+Mask4 hkcdSimdTreeUtils_overlaps_aabb_1v4(const hkcdSimdTree::TransposedAabb& a, const hkcdSimdTree::TransposedAabb& b) {
     __m128 cx = _mm_and_ps(_mm_cmple_ps(a.m_lx,b.m_hx), _mm_cmple_ps(b.m_lx,a.m_hx));
     __m128 cy = _mm_and_ps(_mm_cmple_ps(a.m_ly,b.m_hy), _mm_cmpge_ps(a.m_hy,b.m_ly));
     __m128 cz = _mm_and_ps(_mm_cmple_ps(a.m_lz,b.m_hz), _mm_cmpge_ps(a.m_hz,b.m_lz));

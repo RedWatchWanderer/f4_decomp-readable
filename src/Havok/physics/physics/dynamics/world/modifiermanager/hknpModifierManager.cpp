@@ -233,7 +233,7 @@ struct hknpModifierManager {
     void setSolver(int i, hknpConstraintSolver* value);
 };
 
-// src: reasoned; stores slot i, breaking into the debugger when i is out of range. Name unknown.
+// src: reasoned; stores slot i, breaking into the debugger when i is out of range.
 void hknpModifierManager::setSolver(int solverType, hknpConstraintSolver* solver)
 {
     if (solverType >= hknpConstraintSolverType::NUM_TYPES) {
@@ -252,7 +252,7 @@ struct hknpModifierManager {
     void setCollisionDetector(int i, hknpCollisionDetector* value);
 };
 
-// src: reasoned; stores slot i, breaking into the debugger when i is out of range. Name unknown.
+// src: reasoned; stores slot i, breaking into the debugger when i is out of range.
 void hknpModifierManager::setCollisionDetector(int collisionType, hknpCollisionDetector* detector)
 {
     if (collisionType >= hknpCollisionCacheType::NUM_TYPES) {

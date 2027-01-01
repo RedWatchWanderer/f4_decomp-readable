@@ -95,11 +95,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -182,7 +186,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -333,7 +337,7 @@ bool BGSMusicTrackFormWrapper::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -535,7 +539,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_ClearData()
 
 // @f4 0x1404baae0  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:117
 namespace ns_BGSMusicTrackFormWrapper_DoUpdate {
-// BGSMusicTrackFormWrapper_DoUpdate: calls virtual function 1 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_DoUpdate: calls DoUpdate of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -559,7 +563,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoUpdate()
 
 // @f4 0x1404bab00  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:123
 namespace ns_BGSMusicTrackFormWrapper_DoPlay {
-// BGSMusicTrackFormWrapper_DoPlay: calls virtual function 2 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_DoPlay: calls DoPlay of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -584,7 +588,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoPlay()
 
 // @f4 0x1404bab20  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:129
 namespace ns_BGSMusicTrackFormWrapper_DoPause {
-// BGSMusicTrackFormWrapper_DoPause: calls virtual function 3 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_DoPause: calls DoPause of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -610,7 +614,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoPause()
 
 // @f4 0x1404bab40  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:135
 namespace ns_BGSMusicTrackFormWrapper_DoFinish {
-// BGSMusicTrackFormWrapper_DoFinish: calls virtual function 4 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_DoFinish: calls DoFinish of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -637,7 +641,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoFinish()
 
 // @f4 0x1404bab60  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:141
 namespace ns_BGSMusicTrackFormWrapper_GetDurationImpl {
-// BGSMusicTrackFormWrapper_GetDurationImpl: calls virtual function 5 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_GetDurationImpl: calls GetDurationImpl of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -665,7 +669,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetDurationImpl()
 
 // @f4 0x1404bab80  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:147
 namespace ns_BGSMusicTrackFormWrapper_GetType {
-// BGSMusicTrackFormWrapper_GetType: calls virtual function 6 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_GetType: calls GetType of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -694,7 +698,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetType()
 
 // @f4 0x1404baba0  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:153
 namespace ns_BGSMusicTrackFormWrapper_TestCanPlay {
-// BGSMusicTrackFormWrapper_TestCanPlay: calls virtual function 7 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_TestCanPlay: calls TestCanPlay of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -724,7 +728,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_TestCanPlay()
 
 // @f4 0x1404babc0  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:159
 namespace ns_BGSMusicTrackFormWrapper_GetMusicStatus {
-// BGSMusicTrackFormWrapper_GetMusicStatus: calls virtual function 8 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_GetMusicStatus: calls GetMusicStatus of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -755,7 +759,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetMusicStatus()
 
 // @f4 0x1404babe0  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:165
 namespace ns_BGSMusicTrackFormWrapper_DoSetDuckingAttenuation {
-// BGSMusicTrackFormWrapper_DoSetDuckingAttenuation: calls virtual function 9 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_DoSetDuckingAttenuation: calls DoSetDuckingAttenuation of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -787,7 +791,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoSetDuckingAttenuation(
 
 // @f4 0x1404bac00  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:171
 namespace ns_BGSMusicTrackFormWrapper_DoClearDucking {
-// BGSMusicTrackFormWrapper_DoClearDucking: calls virtual function 10 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_DoClearDucking: calls DoClearDucking of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:

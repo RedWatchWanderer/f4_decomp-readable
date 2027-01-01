@@ -230,9 +230,9 @@ void NiFloatData::ReplaceAnim(NiFloatKey * pkKeys, unsigned int uiNumKeys, NiAni
 
 // @f4 0x141c1d640  gamebryo/corelibs/nianimation/NiFloatData.cpp:51
 namespace ns_NiFloatData_SetAnim {
-// NiFloatData_SetAnim: conditionally initializes fields at +0x10, +0x18, +0x20, +0x24.
+// NiFloatData::SetAnim: conditionally initializes fields at +0x10, +0x18, +0x20, +0x24.
 // If any of rdx, r8d, r9d is zero, zero all four fields; otherwise set them from the args.
-// field24 is looked up from a byte table at NiAnimationKey_ms_keysizes using r9d as index.
+// m_ucKeySize is looked up from the byte table NiAnimationKey_ms_keysizes with eType as index.
 // src: reasoned from the conditional field stores (test/je pattern) and the table lookup.
 
 struct NiFloatData {
@@ -400,7 +400,7 @@ void NiFloatData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_Ni
 }   // namespace ns_NiFloatData_GetSequenceData
 
 // @f4 0x141c1d810  gamebryo/corelibs/nianimation/NiFloatData.cpp:105
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiFloatData::Create
 void NiFloatData_CreateObject();
 
 void CreateNS_NiFloatData_Create(void)

@@ -1887,13 +1887,13 @@ uint32_t * hkServerDebugDisplayHandler_useGeometryForHash(int64_t argument1,uint
 }
 
 // @f4 0x141a94830  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:846
-struct LookupTable {
+struct hkServerDebugDisplayHandler {
     uint8_t unk00[0x50];
     uint8_t* m_geometriesAwaitingRequests_m_data;
     int32_t m_geometriesAwaitingRequests_m_size;
 };
 
-int32_t hkServerDebugDisplayHandler_findIndexForGeometryAwaitingRequest(LookupTable* table, void** key)
+int32_t hkServerDebugDisplayHandler_findIndexForGeometryAwaitingRequest(hkServerDebugDisplayHandler* table, void** key)
 {
     int64_t count = table->m_geometriesAwaitingRequests_m_size;
     int32_t index = 0;

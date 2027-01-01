@@ -77,7 +77,7 @@ bool GuideEffect_lambda_4b841932_operator_call(void* context, ManagedObject* con
 }   // namespace ns_GuideEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c5d9f0  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -88,7 +88,7 @@ struct Owner6 {
 };
 
 // GuideEffect_lambda_3b7089d2_operator_call: notify the optional object, then report success.
-int GuideEffect_lambda_3b7089d2_operator_call(void* self, Owner6* apAlias)
+int GuideEffect_lambda_3b7089d2_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -471,12 +471,12 @@ struct LocalHazard {
     NiRefObject handleRefObject; // 0x20
 };
 
-struct LocalBGSSaveGameBuffer;
+struct BGSSaveGameBuffer;
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(uint32_t* handle, LocalHazard** smartPointer) throw();
-void BGSSaveGameBuffer_SaveFormID_TESForm(LocalBGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
 
-void BGSSaveGameBuffer_SaveFormID_Hazard_BSUntypedPointerHandle_21_5(LocalBGSSaveGameBuffer* buffer, uint32_t* ahHandle, uint32_t aiUnusuedMetaDataArg)
+void BGSSaveGameBuffer_SaveFormID_Hazard_BSUntypedPointerHandle_21_5(BGSSaveGameBuffer* buffer, uint32_t* ahHandle, uint32_t aiUnusuedMetaDataArg)
 {
     LocalHazard* spForm = 0;
     BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(ahHandle, &spForm);
@@ -1399,7 +1399,7 @@ void init_bhkConvert_vHk2BSScaleSC_GuideEffect()
 // @f4 0x142bd5110
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1414,7 +1414,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd5170
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect()
 {
@@ -1423,7 +1423,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect
 
 // @f4 0x142bd5180
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect()
 {
@@ -1432,7 +1432,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect(
 
 // @f4 0x142bd5190
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuideEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuideEffect()
 {

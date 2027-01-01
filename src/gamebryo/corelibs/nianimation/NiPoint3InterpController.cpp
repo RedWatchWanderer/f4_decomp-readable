@@ -361,7 +361,7 @@ CombatInventoryItem* CombatInventoryItem::NiPoint3InterpController_ctor()
 }
 
 // @f4 0x141c56380  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:68
-// NiPoint3InterpController_InterpolatorIsCorrectType: calls virtual function 49 of the given object (this object is not used).
+// NiPoint3InterpController_InterpolatorIsCorrectType: calls IsPoint3ValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
 public:
@@ -420,12 +420,12 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPoint3InterpController_InterpolatorIsCorrectType(Inner* a_object);
+    bool NiPoint3InterpController_InterpolatorIsCorrectType(Inner* a_object);
 };
 
-void Object::NiPoint3InterpController_InterpolatorIsCorrectType(Inner* a_object)
+bool Object::NiPoint3InterpController_InterpolatorIsCorrectType(Inner* a_object)
 {
-    a_object->IsPoint3ValueSupported();
+    return a_object->IsPoint3ValueSupported();
 }
 
 // @f4 0x141c56390

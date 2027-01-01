@@ -738,7 +738,7 @@ extern "C" float Actor_GetAlphaMult(Actor* self)
 namespace ns_Actor_SetAlphaMult {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -3185,7 +3185,7 @@ bool Actor::CheckCast(MagicItem* apSpell, bool abDualCast, MagicSystem::CannotCa
 
 // @f4 0x140e13750  game/ai/Actor_Magic.cpp:2482
 namespace ns_Actor_IsCasting {
-struct Owner;
+struct MagicItem;
 
 class ActorMagicCaster
 {
@@ -3214,17 +3214,17 @@ public:
     virtual void SetCastingTimerForCharge();
     virtual uint32_t GetCastingSource();     // 0xb0
     char pad[0x28 - 8];
-    Owner* pCurrentSpell;           // 0x28
+    MagicItem* pCurrentSpell;           // 0x28
 };
 
 struct Actor
 {
     char pad[0x3c8];
     ActorMagicCaster* pMagicCastersA[4];         // 0x3c8
-    bool IsCasting(Owner* target);
+    bool IsCasting(MagicItem* target);
 };
 
-bool Actor::IsCasting(Owner* apSpell)
+bool Actor::IsCasting(MagicItem* apSpell)
 {
     uint8_t mask = 0;
     bool keepGoing = true;
@@ -3232,7 +3232,7 @@ bool Actor::IsCasting(Owner* apSpell)
         ActorMagicCaster* slot = pMagicCastersA[i];
         if (slot) {
             uint32_t index = slot->GetCastingSource();
-            Owner* o = slot->pCurrentSpell;
+            MagicItem* o = slot->pCurrentSpell;
             if (o && (!apSpell || o == apSpell))
                 mask |= (uint8_t)(1 << index);
         }
@@ -4004,7 +4004,7 @@ namespace ns_Actor_ReAddCasterLights {
 extern "C" void ActorMagicCaster_ReAddLight(void* item, void* argument);
 
 // The object keeps four notification slots starting at +0x3c8.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char pad0[0x3c8];
     void* pMagicCastersA[4];  // +0x3c8
@@ -4530,7 +4530,7 @@ namespace ns_Actor_GetWardState {
 struct Part;
 int AIProcess_GetWardState(Part* part);
 
-// An object with an optional part at +0x300.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -4551,7 +4551,7 @@ int Actor::Actor_GetWardState()
 namespace ns_Actor_SetWardState {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -4685,7 +4685,7 @@ float Actor_GetMaxWardPower(SelectableObject* object) {
 namespace ns_Actor_SetMaxWardPower {
 struct Part;
 
-// An object holding an optional part at +0x300.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Actor {
     char unknown000[0x300];
     Part* pCurrentProcess;
@@ -6012,7 +6012,7 @@ struct Actor
     void UpdateCastPowers(float amount);
 };
 
-// src: reasoned name — advances the schedule times, dropping expired entries.
+// src: PDB 1.10.155 (name) — advances the schedule times, dropping expired entries.
 void Actor::UpdateCastPowers(float afElapsedTime)
 {
     ThreadFlagGuard guard;
@@ -6242,7 +6242,7 @@ int Actor_Magic_lambda_443a6c42_operator_call(Target** slot)
 }   // namespace ns_Actor_Magic_lambda_443a6c42_operator_call
 
 // @f4 0x140e15f60  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -6253,7 +6253,7 @@ struct Owner6 {
 };
 
 // Actor_Magic_lambda_b6bbf88c_operator_call: notify the optional object, then report success.
-int Actor_Magic_lambda_b6bbf88c_operator_call(void* self, Owner6* apAlias)
+int Actor_Magic_lambda_b6bbf88c_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -6442,7 +6442,7 @@ uint64_t Actor_Magic_lambda_e732fd04_operator_call(lambda_e732fd04* self, uint64
 namespace ns_GetEnchantmentFromInventoryItem {
 class ExtraDataList;
 class TESForm;
-struct ObjectInstance
+struct BGSObjectInstance
 {
     TESForm* pObject;            // 0x00
     void* spInstanceData;         // 0x08
@@ -6461,7 +6461,7 @@ public:
 };
 
 // Used by Actor::GetCurrentWeaponEnchantment for the equipped stack of the weapon.
-EnchantmentItem* GetEnchantmentFromInventoryItem(const ObjectInstance& arItem, const BGSInventoryItem_Stack& arStack)
+EnchantmentItem* GetEnchantmentFromInventoryItem(const BGSObjectInstance& arItem, const BGSInventoryItem_Stack& arStack)
 {
     return TESEnchantableForm::GetFormEnchanting(arItem.pObject, arStack.spExtra);
 }
@@ -7875,7 +7875,7 @@ struct BGSInventoryItem_Stack {
     void* spExtra;   // +0x18
 };
 
-// The owner.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSInventoryItem {
     void* pObject;    // +0x00
     BGSInventoryItem_Stack* spStackData;    // +0x08
@@ -10014,7 +10014,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_FindEquippedExtraFunctor(void* a
 
 // @f4 0x140e180a0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_CanCastWornEnchantmentVisitor {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -10049,7 +10049,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140e180e0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_CheckSummonedActorEffect {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -11190,7 +11190,7 @@ namespace ns_FindEquippedExtraFunctor_ctor {
 // Initialises the base object.  src: reasoned name
 extern "C" void BGSObjectInstance_ctor(void* aSelf, void* a2);
 
-// The value passed by value.  src: reasoned name
+// The value passed by value.  src: PDB 1.10.155 (name)
 struct BGSInventoryEquipSlotIndex
 {
     int uiSlotIndex;
@@ -11965,16 +11965,16 @@ extern "C" bool FindEquippedWeaponMagicItemFunctor_operator_call_Stack(Cls* self
 }   // namespace ns_FindEquippedWeaponMagicItemFunctor_operator_call_Stack
 
 // @f4 0x140e19dd0  game/ai/Actor_Magic.cpp:1276
-struct HasSpellVisitor_operator_call_Item;
+struct SpellItem;
 
-struct HasSpellVisitor_operator_call_Visitor {
+struct HasSpellVisitor {
     uint8_t base[8];
-    HasSpellVisitor_operator_call_Item* pSearch;
+    SpellItem* pSearch;
     bool bFound;
 };
 
 // Visitor callback: records whether the item is the target and asks to continue while it has not been found.
-int HasSpellVisitor_operator_call(HasSpellVisitor_operator_call_Visitor* visitor, HasSpellVisitor_operator_call_Item* arSpell)
+int HasSpellVisitor_operator_call(HasSpellVisitor* visitor, SpellItem* arSpell)
 {
     bool found = arSpell == visitor->pSearch;
     visitor->bFound = found;
@@ -12939,14 +12939,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ActorCPMEvent;
 class BSTEventSource_ActorCPMEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ActorCPMEvent* source) = 0;
+    virtual int ProcessEvent(const ActorCPMEvent* event, BSTEventSource_ActorCPMEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -12959,12 +12959,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ActorCPMEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ActorCPMEvent_Notify(const ActorCPMEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ActorCPMEvent::BSTEventSource_ActorCPMEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ActorCPMEvent::BSTEventSource_ActorCPMEvent_Notify(const ActorCPMEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -13081,14 +13081,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace SoulsTrapped {
+class Event;
+}
 class BSTEventSource_SoulsTrapped_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_SoulsTrapped_Event* source) = 0;
+    virtual int ProcessEvent(const SoulsTrapped::Event* event, BSTEventSource_SoulsTrapped_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -13101,12 +13103,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_SoulsTrapped_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_SoulsTrapped_Event_Notify(const SoulsTrapped::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_SoulsTrapped_Event::BSTEventSource_SoulsTrapped_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_SoulsTrapped_Event::BSTEventSource_SoulsTrapped_Event_Notify(const SoulsTrapped::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -13223,14 +13225,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace SpellsLearned {
+class Event;
+}
 class BSTEventSource_SpellsLearned_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_SpellsLearned_Event* source) = 0;
+    virtual int ProcessEvent(const SpellsLearned::Event* event, BSTEventSource_SpellsLearned_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -13243,12 +13247,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_SpellsLearned_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_SpellsLearned_Event_Notify(const SpellsLearned::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_SpellsLearned_Event::BSTEventSource_SpellsLearned_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_SpellsLearned_Event::BSTEventSource_SpellsLearned_Event_Notify(const SpellsLearned::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -13907,7 +13911,7 @@ void init_bhkConvert_vHk2BSScaleSC_Actor_Magic()
 // @f4 0x142bded80
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -13922,7 +13926,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bdede0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Magic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Magic()
 {
@@ -13931,7 +13935,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Magic
 
 // @f4 0x142bdedf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Magic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Magic()
 {
@@ -13940,7 +13944,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Magic(
 
 // @f4 0x142bdee00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Magic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Magic()
 {
@@ -13949,7 +13953,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Magic()
 
 // @f4 0x142bdee10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_Magic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_Magic()
 {
@@ -13958,7 +13962,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_Magic()
 
 // @f4 0x142bdee20
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_Actor_Magic {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_Actor_Magic;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -14042,7 +14046,7 @@ void atexit_SpellsLearned_anonymous_namespace_QEventSource_evtSource()
 
 // @f4 0x142bdf010
 namespace ns_atexit_Actor_SetWeaponMagicDrawn_imagicEquipped {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Actor::SetWeaponMagicDrawn::imagicEquipped'
 
 extern char imagicEquipped;
 void BSFixedString_dtor(void *object);

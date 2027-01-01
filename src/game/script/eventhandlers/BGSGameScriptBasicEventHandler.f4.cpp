@@ -1657,7 +1657,7 @@ struct BasicEventHandler {
 };
 
 // Dispatches a Papyrus basic event with a single object handle argument.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t BasicEventHandler::ProcessEvent(const TESFurnitureEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
@@ -2257,7 +2257,7 @@ struct BasicEventHandler {
 };
 
 // Dispatches a Papyrus basic event with a single object handle argument.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t BasicEventHandler::ProcessEvent(const TESOpenCloseEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
@@ -3909,7 +3909,7 @@ struct BasicEventHandler {
 };
 
 // Dispatches a Papyrus basic event with a single object handle argument.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t BasicEventHandler::ProcessEvent(const PowerOnEvent& ev, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
@@ -5509,7 +5509,7 @@ struct ItemArray {
     BSTArrayBase base;
 };
 
-struct LockedContainer {
+struct TESObjectCELL {
     char field_00[0x70];
     ItemArray ReferencesA;
     char field_88[0x38];
@@ -5532,7 +5532,7 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_lambda_cf63525a(LockedContainer* container, void* context)
+int TESObjectCELL_ForEachReference_lambda_cf63525a(TESObjectCELL* container, void* context)
 {
     SpinLockGuard guard(&container->kSpinLock);
     int result = 1;

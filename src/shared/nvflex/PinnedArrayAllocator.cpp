@@ -22,7 +22,7 @@ struct PinnedArrayAllocator
 };
 
 // Allocates the element buffer and records its stride.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool PinnedArrayAllocator::Allocate(unsigned int auiMinNewSize, unsigned int auiElemSize)
 {
     pBuffer = flexAlloc(auiMinNewSize * auiElemSize);
@@ -129,17 +129,16 @@ struct PinnedArrayAllocator { void* pBuffer; unsigned int uiAllocSize; };   // t
 
 uint64_t flexFree_2(uint64_t);
 
-uint32_t NVFlex_PinnedArrayAllocator_Deallocate(PinnedArrayAllocator* self)
+void NVFlex_PinnedArrayAllocator_Deallocate(PinnedArrayAllocator* self)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(self->pBuffer);
     if (value1 != 0) {
         flexFree_2(value1);
         self->pBuffer = 0;
         self->uiAllocSize = 0;
-        return 0;
+        return;
     }
     self->uiAllocSize = 0;
-    return 0;
 }
 }   // namespace ns_NVFlex_PinnedArrayAllocator_Deallocate
 
@@ -244,8 +243,8 @@ bool PinnedArrayAllocator_lambda_3ee16899_helper_func_cdecl(void** aHandle)
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator);
 }
 
 // @f4 0x1429bdce0  bsresource/bsresourcestreamer.h:162
@@ -253,8 +252,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Pinned
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator
 
@@ -269,7 +268,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PinnedArrayAllocator()
 
 // @f4 0x142b61070
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator()
 {
@@ -277,7 +276,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArray
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator
 
 // @f4 0x142b61080
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator()
 {

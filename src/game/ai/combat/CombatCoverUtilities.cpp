@@ -569,17 +569,17 @@ struct CombatCoverEdge;
 struct CombatCoverEdge
 {
 	unsigned __int64 hEdge_pNavMeshInfo;
-    unsigned char GetNavMesh();
+    unsigned char GetNavMesh(BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>& arspRetNavmesh);
 };
 
-unsigned char BSNavmeshInfo_GetNavMesh_BSTSmartPointer(unsigned __int64);
+unsigned char BSNavmeshInfo_GetNavMesh_BSTSmartPointer(unsigned __int64, BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>&);
 
-unsigned char CombatCoverEdge::GetNavMesh()
+unsigned char CombatCoverEdge::GetNavMesh(BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>& arspRetNavmesh)
 {
 	unsigned __int64 v0 = hEdge_pNavMeshInfo;
 	if (v0)
 	{
-	unsigned char bSTSmartPointer = BSNavmeshInfo_GetNavMesh_BSTSmartPointer(v0);
+	unsigned char bSTSmartPointer = BSNavmeshInfo_GetNavMesh_BSTSmartPointer(v0, arspRetNavmesh);
 	unsigned __int64 v1 = bSTSmartPointer;
 	if ((unsigned char)v1)
 	{
@@ -1429,7 +1429,7 @@ struct CombatCoverSearchData
     void* SecondaryThreatArray_pBuffer; // +0x58
     uint8_t pad60[0x10];
     CombatAimController* spAimController; // +0x70
-    CombatObject* LoadGame(BGSLoadGameBuffer* apArg2);
+    void LoadGame(BGSLoadGameBuffer* apArg2);
 };
 
 struct CombatObject
@@ -1454,7 +1454,7 @@ int BGSLoadGameBuffer_LoadVariableSizedValue(void*);
 void* BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
 CombatObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void*);
 
-CombatObject*CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
+void CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, this);
     CombatFlagsT_int_LoadGame(&m4, apLoadGameBuffer);
@@ -1506,11 +1506,11 @@ CombatObject*CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer
             long count0 = _InterlockedDecrement((long*)&value28->m_uiRefCount);
             if (count0 == 0)
             {
-                return value28->DeleteThis();
+                value28->DeleteThis();
+                return;
             }
         }
     }
-    return result23;
 }
 }   // namespace ns_CombatCoverSearchData_LoadGame
 
@@ -2030,7 +2030,7 @@ struct CombatCoverSearch {
     void SetSearchArea(CombatPathingSearchArea* newPtr);
 };
 
-// CombatCoverSearch_SetSearchArea: replace the owner's referenced object, retaining the new one
+// CombatCoverSearch::SetSearchArea: replace the owner's referenced object, retaining the new one
 // and releasing the old one (disposing it through vtable slot 1 at zero refs).
 void CombatCoverSearch::SetSearchArea(CombatPathingSearchArea* apSearchArea)
 {
@@ -2231,7 +2231,7 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 void* BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
-void* CombatCoverSearchData_LoadGame(void*, void*);
+void CombatCoverSearchData_LoadGame(void*, void*);
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void*);
 void* CombatObjectT_LoadGame_CombatObject(void*, void*);
 
@@ -3079,7 +3079,7 @@ float CombatCoverUtilities::CalculateReservationWidth(float afActorWidth)
 
 // @f4 0x14100d770  game/ai/combat/CombatCoverUtilities.cpp:2410
 namespace ns_CombatCoverUtilities_GetCoverHeight_uchar {
-// CombatCoverUtilities_GetCoverHeight: 480 bytes.
+// CombatCoverUtilities::GetCoverHeight: 480 bytes.
 // Real name (PC_PDB_2019): CombatCoverUtilities::GetCoverHeight
 // Declaration: static void CombatCoverUtilities::GetCoverHeight(CombatCoverEdge const& arCoverEdge, float afStartOffset, float afEndOffset, unsigned char& arucMinHeight, unsigned char& arucMaxHeight)
 // Decorated: ?GetCoverHeight@CombatCoverUtilities@@SAXAEBVCombatCoverEdge@@MMAEAE1@Z
@@ -4739,7 +4739,7 @@ extern "C" void CombatEnterCoverPathController_SetDisableAimController(RefObject
 
 // @f4 0x141012a10  game/ai/combat/CombatCoverUtilities.cpp:3255
 namespace ns_CombatEnterCoverPathController_SaveGame {
-// The byte buffer the record is written into.  src: reasoned name
+// The byte buffer the record is written into.  src: PDB 1.10.155 (name)
 struct BGSSaveGameBuffer
 {
     char pad0[8];
@@ -5149,10 +5149,10 @@ public:
         {
         };
 
-        Segment VertexArray;           // 00 src: reasoned name
-        float fHeight;           // 18 src: reasoned name
-        uint32_t uiCoverType;       // 1c src: reasoned name
-        RESULT eResult;         // 20 src: reasoned name
+        Segment VertexArray;           // 00 src: PDB 1.10.155 (name)
+        float fHeight;           // 18 src: PDB 1.10.155 (name)
+        uint32_t uiCoverType;       // 1c src: PDB 1.10.155 (name)
+        RESULT eResult;         // 20 src: PDB 1.10.155 (name)
     };
 
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
@@ -9076,7 +9076,7 @@ void CombatBlackboard::Set<NiPointer<CombatCoverLocation> >(const CombatBlackboa
 
 // @f4 0x141016a50  game/ai/combat/CombatBlackboard.h:101
 namespace ns_CombatBlackboard_Set_NiPointer_CombatCoverLocation_CombatCoverLocation {
-struct RequestContext;
+struct CombatBlackboard;
 struct Request;
 
 struct NiRefObject
@@ -9091,9 +9091,9 @@ struct DataReference
     NiRefObject* data;
 };
 
-void CombatBlackboard_Set_NiPointer_CombatCoverLocation(RequestContext* context, Request* request, const DataReference& reference);
+void CombatBlackboard_Set_NiPointer_CombatCoverLocation(CombatBlackboard* context, Request* request, const DataReference& reference);
 
-void CombatBlackboard_Set_NiPointer_CombatCoverLocation_CombatCoverLocation(RequestContext* context, Request* arKey, const DataReference& reference)
+void CombatBlackboard_Set_NiPointer_CombatCoverLocation_CombatCoverLocation(CombatBlackboard* context, Request* arKey, const DataReference& reference)
 {
     NiRefObject* data = reference.data;
     {
@@ -11591,15 +11591,18 @@ extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPoli
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindCover();
+    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindCover(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest);
 };
 // Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindCover()
+CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindCover(CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel(this);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel(this, apBuilder, arspRequest);
     vftable = CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFindCover;
     return this;
 }
@@ -11613,15 +11616,20 @@ extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicyFindC
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindCover();
+    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindCover(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
 };
 // Base class constructor.
-void CombatPathBuilderOpen_ctor(CombatInventoryItem* item);
+void CombatPathBuilderOpen_ctor(CombatInventoryItem* item, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindCover()
+CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindCover(
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(this);
+    CombatPathBuilderOpen_ctor(this, arspRequest, arspSolution);
     vftable = CombatPathBuilderT_vftable_CombatPathingGoalPolicyFindCover;
     return this;
 }
@@ -17181,11 +17189,11 @@ void* ScalarDeletingDestructor(CombatMantlePathController* object, unsigned int 
 
 // @f4 0x14101b2d0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Add {
-struct ArrayRecord;
+struct CombatCoverEdge;
 
 struct HeapArrayAllocator
 {
-    ArrayRecord* pBuffer;
+    CombatCoverEdge* pBuffer;
     uint32_t iAllocSize;
 };
 
@@ -17200,15 +17208,15 @@ struct BSTArray_CombatCoverEdge
     HeapArrayAllocator allocator;
     uint32_t count;
 
-    uint32_t BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Add(const ArrayRecord& record);
+    uint32_t BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Add(const CombatCoverEdge& record);
 };
 
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 uint32_t BSTArrayBase_AddUninitialized(uint32_t* count, AllocatorFunctor* allocator,
                       uint32_t capacity, uint32_t elementSize);
-void BSTArray_ConstructItems_CombatCoverEdge(BSTArray_CombatCoverEdge* array, uint32_t index, uint32_t count, const ArrayRecord& record);
+void BSTArray_ConstructItems_CombatCoverEdge(BSTArray_CombatCoverEdge* array, uint32_t index, uint32_t count, const CombatCoverEdge& record);
 
-uint32_t BSTArray_CombatCoverEdge::BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Add(const ArrayRecord& aValue)
+uint32_t BSTArray_CombatCoverEdge::BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Add(const CombatCoverEdge& aValue)
 {
     const uint32_t recordSize = 0x58;
     AllocatorFunctor allocatorFunctor = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, &allocator };
@@ -19936,7 +19944,7 @@ namespace ns_CombatCoverEdge_GetHeading {
 // Applies the vector.  src: reasoned name
 extern "C" void NiPoint3_GetZAngleFromVector(void* aVec);
 
-// The vector.  src: reasoned name
+// The vector.  src: PDB 1.10.155 (name)
 struct NiPoint3
 {
     float x;   // 0x00
@@ -19955,7 +19963,7 @@ struct CombatCoverEdge
 };
 
 // Applies the negated position.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void CombatCoverEdge::GetHeading()
 {
     NiPoint3 v;

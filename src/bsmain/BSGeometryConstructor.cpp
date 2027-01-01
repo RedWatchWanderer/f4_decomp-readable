@@ -254,7 +254,7 @@ void BSGeometryConstructor::AddRoundedCone(float afAngle, float afHeight,
 
 // @f4 0x141ce2520  bsmain/BSGeometryConstructor.cpp:144
 namespace ns_BSGeometryConstructor_AddCapsule_NiMatrix3 {
-struct ShapeMesh;
+struct BSGeometryConstructor;
 struct ShapeTransform;
 struct ShapeColor;
 struct ShapeMaterial;
@@ -268,11 +268,11 @@ struct BSCapsuleConstructor
 };
 
 extern const void* BSCapsuleConstructor_vftable[];
-void BSGeometryConstructor_AddShape(ShapeMesh* mesh, BSCapsuleConstructor* builder,
+void BSGeometryConstructor_AddShape(BSGeometryConstructor* mesh, BSCapsuleConstructor* builder,
     const ShapeTransform* transform, const ShapeColor* color, const ShapeMaterial* material);
 void BSShapeConstructor_dtor(BSCapsuleConstructor* builder);
 
-void BSGeometryConstructor_AddCapsule(ShapeMesh* mesh, float afRadius, float afHeight,
+void BSGeometryConstructor_AddCapsule(BSGeometryConstructor* mesh, float afRadius, float afHeight,
     const ShapeTransform* arCenter, const ShapeColor* arColor, const ShapeMaterial* arOrientation)
 {
     BSCapsuleConstructor capsuleConstructor;

@@ -508,7 +508,7 @@ extern TaskManager* pPlayer;  // the object the event is sent to
 
 void BGSEntryPoint_HandleEntryPoint(uint32_t event, TaskManager* target, void* subject, void* result);  // sends the event
 
-// src: reasoned name. Asks for a float about the subject with event 0x4a (zero when unanswered).
+// src: PDB 1.10.155 (name). Asks for a float about the subject with event 0x4a (zero when unanswered).
 float EntryPoint_FilterActivation(void* arPickRefInstance)
 {
     float entryPointResult = 0.0f;
@@ -530,7 +530,7 @@ struct BSStringT_char_1 {
     uint32_t value;  // 08
 };
 
-// src: reasoned name (a getter returning a small struct). Asks for the answer about the subject with event 0x51.
+// src: PDB 1.10.155 (name) (a getter returning a small struct). Asks for the answer about the subject with event 0x51.
 BSStringT_char_1* EntryPoint_GetPerkActivateText(BSStringT_char_1* answer, void* arPickRefInstance)
 {
     answer->pString = 0;
@@ -725,7 +725,7 @@ ViewCasterData* HUDRolloverModel_lambda_e27444fe_operator_call(Object* apThis, V
 namespace ns_HUDRolloverModel_lambda_cd9435bf_operator_call {
 class LookupGetterKey;
 
-// src: reasoned name. The record the lookup returns; the getter reads its 32-bit field at +0x0.
+// src: PDB 1.10.155 (name). The record the lookup returns; the getter reads its 32-bit field at +0x0.
 struct ViewCasterData {
     uint32_t hActivatePickRef;  // 0
 };
@@ -9899,7 +9899,7 @@ OptionalCopiedF8* BSTOptional_BGSLocalizedString_ctor(OptionalCopiedF8* optional
 // @f4 0x140ac1db0  bscore/BSTOptional.h:155
 namespace ns_BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel {
 extern "C" {
-    void ShowRolloverParameters_ctor_HUDRollover(void* param);
+    void ShowRolloverParameters_ctor_HUDRollover(void* param, const ShowRolloverParameters&);
 }
 
 struct TargetObject {
@@ -9920,9 +9920,9 @@ struct TargetObject {
     uint8_t unk_field_14;
 };
 
-TargetObject* BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel(TargetObject* self) {
+TargetObject* BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel(TargetObject* self, const ShowRolloverParameters& arValue) {
     ((uint8_t*)self)[0x28] = 0;
-    ShowRolloverParameters_ctor_HUDRollover(self);
+    ShowRolloverParameters_ctor_HUDRollover(self, arValue);
     ((uint8_t*)self)[0x28] = 1;
     return self;
 }
@@ -9931,7 +9931,7 @@ TargetObject* BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel(TargetObj
 // @f4 0x140ac2420  bscore/BSTValueEvent.h:133
 namespace ns_BSTValueEvent_ShowRolloverParameters_ctor {
 extern "C" {
-    void ShowRolloverParameters_ctor_HUDRollover(void* param);
+    void ShowRolloverParameters_ctor_HUDRollover(void* param, const ShowRolloverParameters&);
 }
 
 struct TargetObject {
@@ -9952,9 +9952,9 @@ struct TargetObject {
     uint8_t unk_field_14;
 };
 
-TargetObject* BSTValueEvent_ShowRolloverParameters_ctor(TargetObject* self) {
+TargetObject* BSTValueEvent_ShowRolloverParameters_ctor(TargetObject* self, const ShowRolloverParameters& arEventValue) {
     ((uint8_t*)self)[0x28] = 0;
-    ShowRolloverParameters_ctor_HUDRollover(self);
+    ShowRolloverParameters_ctor_HUDRollover(self, arEventValue);
     ((uint8_t*)self)[0x28] = 1;
     return self;
 }
@@ -10761,7 +10761,7 @@ extern "C" BSTValueEventSink_AutoLoadDoorRolloverEvent_BSTEventValueData* BSTVal
 // @f4 0x140ac3720  game/interface/hud/HUDEvents.h:306
 namespace ns_HUDRolloverStateEvent_ctor {
 extern "C" {
-    void ShowRolloverParameters_ctor_HUDRollover(void* param);
+    void ShowRolloverParameters_ctor_HUDRollover(void* param, const ShowRolloverParameters&);
 }
 
 struct TargetObject {
@@ -10782,9 +10782,9 @@ struct TargetObject {
     uint8_t unk_field_14;
 };
 
-TargetObject* HUDRolloverStateEvent_ctor(TargetObject* self) {
+TargetObject* HUDRolloverStateEvent_ctor(TargetObject* self, const ShowRolloverParameters& arValue) {
     ((uint8_t*)self)[0x28] = 0;
-    ShowRolloverParameters_ctor_HUDRollover(self);
+    ShowRolloverParameters_ctor_HUDRollover(self, arValue);
     ((uint8_t*)self)[0x28] = 1;
     return self;
 }

@@ -14,7 +14,7 @@ void cleanupLoadedObjecthclBendStiffnessConstraintSetLink()
 
 // @f4 0x141df4d60  Havok/cloth/cloth/classes/reflections/hclBendStiffnessConstraintSetReflection.cpp:131
 namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSet {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclBendStiffnessConstraintSet;
 
@@ -149,7 +149,7 @@ extern "C" char hkContainerHeapAllocator_s_alloc[];
 // Continues the base class destruction.  src: reasoned name
 extern "C" void hclConstraintSet_dtor(void* self);
 
-// An object holding the array at +0x20.  src: reasoned name
+// An object holding the array at +0x20.  src: PDB 1.10.155 (name)
 struct hclBendStiffnessConstraintSet {
     char pad00[0x20];
     hkArray_hclBendStiffnessConstraintSet_Link m_links;  // +0x20

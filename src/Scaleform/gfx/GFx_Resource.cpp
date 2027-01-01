@@ -4148,7 +4148,7 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
 namespace ns_Scaleform_HashSetBase_setRawCapacity_ResourceWeakLib {
 namespace Scaleform {
 
-// src: reasoned name (Scaleform Kernel AllocInfo; release build keeps only the stat id)
+// src: PDB 1.10.155 (name) (Scaleform Kernel AllocInfo; release build keeps only the stat id)
 struct AllocInfo
 {
     unsigned StatId;
