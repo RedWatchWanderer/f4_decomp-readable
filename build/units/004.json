@@ -92504,6 +92504,7 @@
 "symbols":{
 "??0BSTObjectArenaScrapAllocBase@@QEAA@XZ":"0x141b13830",
 "??0CombatDisableAimController@@QEAA@PEAXIUCommandOptions@@@Z":"0x140ff4bc0",
+"??1?$DoorArena@PEAVTESObjectREFR@@@@QEAA@XZ":"0x1402394e0",
 "?AITimer_fTimer@@3MA":"0x145ac7a08",
 "?Actor_DoesSwim@@YA_NPEBVActor@@@Z":"0x140d719e0",
 "?Actor_GetRadius@@YAMPEBVActor@@@Z":"0x140d864d0",
@@ -92512,7 +92513,6 @@
 "?BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2@@YA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z":"0x14000ac90",
 "?BSRandom_Float0To1@@YAMXZ":"0x141b12ec0",
 "?BSTObjectArenaScrapAllocBase_ctor@BSTObjectArenaScrapAllocBase@@QEAAXXZ":"0x141b13830",
-"?BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_dtor_Workshop@?$DoorArena@PEAVTESObjectREFR@@@@QEAAXXZ":"0x1402394e0",
 "?BSTSingletonSDMBase_pinstanceS_CombatThreatMap@@3PEAVCombatThreatMap@@EA":"0x1458d3478",
 "?BSTSingletonSDMBase_pinstanceS_Pathing@@3PEAVPathing@@EA":"0x1458cd038",
 "?BSUntypedPointerHandle_21_5_hNull@@3V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@B":"0x1438cce04",

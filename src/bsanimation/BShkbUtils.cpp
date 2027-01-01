@@ -1477,7 +1477,6 @@ public:
 };
 
 
-extern "C" void BSTObjectArena_dtor_BSResourceAssetLoader(void* apArena) throw();
 
 template <class T, class Alloc, uint32_t PageCount>
 class BSTObjectArena {
@@ -1525,10 +1524,7 @@ public:
         }
     };
 
-    ~BSTObjectArena() throw()
-    {
-        BSTObjectArena_dtor_BSResourceAssetLoader(this);
-    }
+    ~BSTObjectArena() throw();
 
     iterator begin()
     {

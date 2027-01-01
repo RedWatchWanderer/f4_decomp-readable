@@ -80,7 +80,7 @@ struct MeshArena : BSTObjectArenaScrapAlloc {
     if (slot)
       new (slot) MeshPointer(mesh);
   }
-  void BSTObjectArena_dtor_BSNavmesh();
+    ~MeshArena();
 };
 struct GridTable {
   struct Entry {
@@ -165,7 +165,6 @@ bool BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(
     } while (it.p < bound && !it.p->next);
   }
   BSReadWriteLock_UnlockRead(&Lock);
-  loadedNavMeshes.BSTObjectArena_dtor_BSNavmesh();
   return true;
 }
 }   // namespace ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles

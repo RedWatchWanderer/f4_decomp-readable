@@ -183024,6 +183024,7 @@
 "??1?$BSTBTreePolicy@PEAVhkbNode@ns_SetupIDToStateMachineTemplateMap@@PEAV12@UEntry@?$BSTScrapSet@PEAVhkbNode@ns_SetupIDToStateMachineTemplateMap@@@2@UBSTObjectArenaScrapAlloc@@$0IA@$0A@@ns_SetupIDToStateMachineTemplateMap@@QEAA@XZ":"0x1416351a0",
 "??1?$BSTObjectArena@PEAVhkbNode@ns_SetupIDToStateMachineTemplateMap@@UBSTObjectArenaScrapAlloc@2@$0CA@@ns_SetupIDToStateMachineTemplateMap@@QEAA@XZ":"0x141635740",
 "??1?$BSTObjectArena@PEAVhkbNode@ns_SetupIDToStateMachineTemplateMap@@UBSTObjectArenaScrapAlloc@@$0CA@@ns_SetupIDToStateMachineTemplateMap@@QEAA@XZ":"0x141635740",
+"??1?$BSTObjectArena@UEntry@BSResourceAssetLoader@?A0x@ns_BSResourceAssetLoader_dtor@@UBSTObjectArenaScrapAlloc@@$0CA@@ns_BSResourceAssetLoader_dtor@@QEAA@XZ":"0x14170bf90",
 "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ":"0x141b0ed40",
 "??1BSFixedString@ns_BSTScatterTableBase_KillTable_BShkbUtils@@QEAA@XZ":"0x141b41e60",
 "??1BSTArrayBase_dtor_@ns_BSSubBehaviorGraphSingleton_dtor@@QEAA@XZ":"0x141b10fc0",

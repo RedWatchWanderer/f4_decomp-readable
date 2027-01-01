@@ -211507,7 +211507,6 @@
 "/O2",
 "/GS-",
 "/MD",
-"/EHsc",
 "/GR",
 "/fp:fast"
 ],
@@ -211556,6 +211555,7 @@
 "symbols":{
 "??0BSTObjectArenaScrapAllocBase@@QEAA@XZ":"0x141b13830",
 "??0BSTObjectArenaScrapAllocBase@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@QEAA@XZ":"0x141b13830",
+"??1?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@UBSTSmartPointerIntrusiveRefCount@2@@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@UBSTObjectArenaScrapAlloc@@$0CA@@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@QEAA@XZ":"0x14001fe60",
 "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@":"0x142c4a948",
 "?AITimer_fTimer@ns_RangeLeaderInfo_AddFollower@@3MA":"0x145ac7a08",
 "?Actor_GetActorHandle@RangeActor@ns_CalculateRangingSpeed@@QEBA?AUActorHandle@2@XZ":"0x140d89690",
@@ -211571,7 +211571,6 @@
 "?BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@3PAPEBXA":"0x142c4a948",
 "?BSTArrayBase_IAllocatorFunctor_vftable@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@3PAPEBXA":"0x142c496c8",
 "?BSTObjectArena_dtor_BSNavmesh@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@YAXPEAV?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@UBSTSmartPointerIntrusiveRefCount@2@@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@UBSTObjectArenaScrapAlloc@2@$0CA@@1@@Z":"0x14001fe60",
-"?BSTObjectArena_dtor_BSNavmesh@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@YAXPEAV?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@UBSTSmartPointerIntrusiveRefCount@2@@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@UBSTObjectArenaScrapAlloc@@$0CA@@1@@Z":"0x14001fe60",
 "?BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton@ns_CalculateRangingSpeed@@3PEAURangeOverrides@1@EA":"0x1458ceb20",
 "?BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton@ns_RangeLeaderInfo_AddFollower@@3PEAVBGSRangeFormationsSingleton@1@EA":"0x1458ceb20",
 "?BSTSingletonSDMBase_pinstanceS_Pathing@ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor@@3PEAVPathing@1@EA":"0x1458cd038",

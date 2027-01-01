@@ -1485,8 +1485,6 @@ typedef NiPointer<CellLoaderTask> TaskPtr;
 typedef BSTObjectArena<TaskPtr, BSTObjectArenaScrapAlloc, 64> TaskArena;
 // Both arena destructors call the same cleanup with the arena as the sole
 // argument.
-extern void BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_dtor(TaskArena *);
-template <> inline TaskArena::~BSTObjectArena() { BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_dtor(this); }
 struct QueuedCellTable {
   void *policyData;
   unsigned policy, capacity, freeCount, lastFree;

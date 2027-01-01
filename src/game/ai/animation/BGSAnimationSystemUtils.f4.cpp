@@ -756,7 +756,6 @@ struct EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor {
 
 
 EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArenaScrapAlloc* allocator, size_t size);
-void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArenaScrapAlloc* allocator);
 
 struct BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32 {
     BSTObjectArenaScrapAlloc allocator;
@@ -803,7 +802,6 @@ void BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectAren
 inline BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32::~BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32()
 {
     BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Clear(this, true);
-    BSTObjectArenaScrapAllocBase_dtor(&allocator);
 }
 
 

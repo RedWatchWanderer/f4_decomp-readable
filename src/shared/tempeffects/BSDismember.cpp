@@ -1657,7 +1657,6 @@ struct BoneMapNode {
   unsigned char arenaTail[20];
 };
 class BoneMap;
-extern void BSTBTreePolicy_dtor_BSDismember(BoneMap *);
 class BoneMap : public BSTObjectArenaScrapAlloc {
 public:
   BoneMapNode *root;
@@ -1668,7 +1667,7 @@ public:
     node->children[0] = 0;
     root = node;
   }
-  ~BoneMap() { BSTBTreePolicy_dtor_BSDismember(this); }
+  ~BoneMap();
 };
 class ActorValueInfo;
 struct DISMEMBERMENT_CREATION_DATA {
@@ -1950,7 +1949,6 @@ struct CollisionTreeNode {
   unsigned char arenaTail[20];
 };
 class CollisionSet;
-extern void BSTBTreePolicy_dtor_NiPointer(CollisionSet *);
 class CollisionSet : public BSTObjectArenaScrapAlloc {
 public:
   CollisionTreeNode *root;
@@ -1961,7 +1959,7 @@ public:
     node->children[0] = 0;
     root = node;
   }
-  ~CollisionSet() { BSTBTreePolicy_dtor_NiPointer(this); }
+  ~CollisionSet();
 };
 template <class T> class NiPointer {
 public:

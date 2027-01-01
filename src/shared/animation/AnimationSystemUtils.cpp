@@ -1752,7 +1752,6 @@ struct BTreeNode {
   unsigned int uiCount;
 };
 extern void BSTBTreePolicy_IterateNode_SubgraphIdentifier(BTreeNode *apNode, void *apVisitor) throw();
-extern void BSTBTreePolicy_dtor_SubgraphIdentifier(void *self) throw();
 
 template <class T> class BSTScrapSet : public BSTObjectArenaScrapAlloc {
 public:
@@ -1762,7 +1761,7 @@ public:
     pNode->pChild = 0;
     pRoot = pNode;
   }
-  ~BSTScrapSet() { BSTBTreePolicy_dtor_SubgraphIdentifier(this); }
+  ~BSTScrapSet();
   template <class F> void ForEach(F &arFunctor) {
     struct Visitor {
       F *pFunctor;

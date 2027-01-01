@@ -234,6 +234,7 @@ public:
     unsigned int Map_uiAllocatedSize;
     RagdollSetNode* Map_pRoot;
     RagdollSetNode* Map_pAvailNodes;
+    ~BSTScrapSet();
 };
 
 // One registered contact listener.  src: PC_PDB_2019 (element stride 0x58)
@@ -245,7 +246,6 @@ struct ContactListenerData {
 // Helpers of this translation unit that the shared map does not bind yet.
 bool BSVisit_TraverseScenegraphNPCollision_lambda_79390127(NiAVObject* apObject, void* apFunctor);
 bool BSTArray_ConditionalRemove_lambda_fc862017(void* apArray, void* apPredicate, bool abMoveUp);
-void BSTBTreePolicy_dtor_bhkPhysicsSystem(void* apSet);
 
 // Visitor that files one ragdoll physics system into the set being released.
 struct CollectPhysicsSystem {
@@ -302,7 +302,6 @@ bool BSRagdollContactListenerModifierInterface::ReleaseRagdoll(NiAVObject* ap3d)
         QueueLock.Unlock();
     }
 
-    BSTBTreePolicy_dtor_bhkPhysicsSystem(&physicsSystemSet);
     return bReleasedRagdoll;
 }
 }   // namespace ns_BSRagdollContactListenerModifierInterface_ReleaseRagdoll

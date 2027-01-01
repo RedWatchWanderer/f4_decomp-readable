@@ -347,6 +347,7 @@ public:
     char* pCurrAddPos;
     char* pCurrHeadPos;
     uint32_t Size;
+    ~BSTObjectArena() throw();
 };
 
 typedef BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32> Unknown_NavmeshArena;
@@ -365,7 +366,6 @@ public:
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 // The navmesh arena's destructor.  src: f4decomp_symbols.json (BSTObjectArena<BSTSmartPointer<BSNavmesh>,...>::~BSTObjectArena)
-void BSTObjectArena_dtor_BSNavmesh(Unknown_NavmeshArena* apArena) throw();
 extern uint64_t appTimer_uiLastTime;
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -456,7 +456,6 @@ void BGSProcedureRangeExecState::EnumerateWaypointsWithinCylinderForActor(const 
             }
         }
     }
-    BSTObjectArena_dtor_BSNavmesh(&loadedNavmeshes);
 }
 }   // namespace ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor
 

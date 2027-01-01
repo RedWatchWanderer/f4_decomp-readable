@@ -120,7 +120,6 @@ return iterator(!size ? 0 : GetData() + size);
 class ScrapHeap;
 
 // The arena destructor for the scrap instance has no map name; its kept copy is 0x140a1eb00.
-extern void BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_dtor(void *apArena);
 
 template <class T, class Alloc, int N> class BSTObjectArena : public Alloc {
 public:
@@ -153,7 +152,7 @@ public:
     pCurrHeadPos = 0;
     Size = 0;
   }
-  ~BSTObjectArena() { BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_dtor(this); }
+  ~BSTObjectArena();
 
   template <class DestAlloc, int DestN>
   void CopyTo(BSTObjectArena<T, DestAlloc, DestN> &arDestObjectArena) const;

@@ -5219,7 +5219,6 @@ extern unsigned TESObjectCELL_iHoursToClearCorpses_uValue_str;
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
 };
-extern void BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_dtor(void *self);
 template <class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc {
 public:
@@ -5285,6 +5284,7 @@ public:
     if (slot)
       new (slot) T(value);
   }
+    ~BSTObjectArena();
 };
 
 struct LOADED_CELL_DATA {
@@ -5518,7 +5518,6 @@ void TESObjectCELL::HandleExpiredReferences() {
     NiPointer<Actor> spActor(pActor);
     BGSSaveLoadGame_QueueMoveToEditorLocation(pSaveLoadGame, *pActor);
   }
-  BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_dtor(&editordeadresetA);
 }
 }   // namespace ns_TESObjectCELL_HandleExpiredReferences
 
@@ -7215,8 +7214,6 @@ struct RoomSet {
     root = node;
   }
 };
-extern void BSTBTreePolicy_dtor_BSPointerHandle(RoomSet *);
-inline RoomSet::~RoomSet() { BSTBTreePolicy_dtor_BSPointerHandle(this); }
 struct MultiboundMap {
   void *traits;
   char table[40];

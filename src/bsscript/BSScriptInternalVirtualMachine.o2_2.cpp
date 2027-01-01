@@ -2542,6 +2542,14 @@ private:
 };
 
 
+// BSTObjectArenaScrapAlloc without its destructor: the tree is destroyed by the call at the end, and the game's function has no unwind data.
+struct ScrapAllocOfTree
+{
+    ScrapAllocOfTree();
+    void* Allocate(unsigned int auiSize) const;
+    void* pScrapHeap;
+};
+
 // src: PC_PDB_2019 0x14024c670
 template <class Key, class Value, class Entry, class Allocator, unsigned int NodeSize, unsigned int Options>
 class BSTBTreePolicy : private Allocator {
@@ -2582,7 +2590,7 @@ public:
     void Insert(const Key& key) { tree.SetAtImpl(key, key); }
 
 private:
-    BSTBTreePolicy<Key, Key, Entry, BSTObjectArenaScrapAlloc, 128, 0> tree;
+    BSTBTreePolicy<Key, Key, Entry, ScrapAllocOfTree, 128, 0> tree;
 };
 
 // src: PC_PDB_2019 0x1427053e0

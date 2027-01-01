@@ -132,7 +132,6 @@ struct Node {
 };
 
 // The two trees call the same policy destructor on their headers.
-extern void BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(RefSet *);
 struct RefSet : BSTObjectArenaScrapAlloc {
   unsigned uiActiveEntry, uiAllocatedSize;
   Node *root, *freeNodes;
@@ -146,7 +145,7 @@ struct RefSet : BSTObjectArenaScrapAlloc {
     node->pNodes[0] = 0;
     root = node;
   }
-  ~RefSet() { BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(this); }
+  ~RefSet();
 };
 extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
 extern void BSTScatterTableBase_ForEachImpl_lambda_b5d9fab4(PowerUtils::ConnectionSet::Table *, ConnectionArray **const &);

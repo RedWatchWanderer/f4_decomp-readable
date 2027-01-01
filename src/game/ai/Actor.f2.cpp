@@ -6641,7 +6641,6 @@ public:
   bool GetFurnitureEntryLeftFootFirst() const;
 };
 struct BSTObjectArena;
-extern void BSTObjectArena_dtor_BSFixedString_float(BSTObjectArena *);
 struct BSTObjectArena : BSTObjectArenaScrapAllocBase {
   struct Page;
   Page *pHead, **ppTail, *pCurr, *pAvail;
@@ -6650,7 +6649,7 @@ struct BSTObjectArena : BSTObjectArenaScrapAllocBase {
   BSTObjectArena()
       : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0),
         pCurrHeadPos(0), Size(0) {}
-  ~BSTObjectArena() { BSTObjectArena_dtor_BSFixedString_float(this); }
+  ~BSTObjectArena();
 };
 enum SyncPointTypes { LeftFoot, RightFoot };
 namespace AnimationSystemUtils {

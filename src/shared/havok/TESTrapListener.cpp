@@ -698,6 +698,8 @@ public:
 
     Node* Map_pRoot;
     Node* Map_pAvailNodes;
+
+    ~BSTBTreePolicy();
 };
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
@@ -715,7 +717,6 @@ struct TriggerVisitor {
 };
 
 void BSTBTreePolicy_IterateNode_BSPointerHandle(TriggerSet::Node* node, const void* visitor);
-void BSTBTreePolicy_dtor_BSPointerHandle(TriggerSet* set);
 
 // src: PC_PDB_2019 0x140641510
 class TESTrapListener {
@@ -734,6 +735,7 @@ void TESTrapListener::onBodyRemovedSignalImpl(hknpBSWorld* apWorld, hknpBodyId a
     }
 
     ActiveTriggers_TriggerDataLock.Lock();
+    {
     TriggerSet triggerSet;
     auto entry = ActiveTriggers_ActiveTriggersA.begin();
     const auto end = ActiveTriggers_ActiveTriggersA.end();
@@ -746,7 +748,7 @@ void TESTrapListener::onBodyRemovedSignalImpl(hknpBSWorld* apWorld, hknpBodyId a
     TriggerVisitor<RemoveBodyFromTrigger> visitor = {removeBody};
     if (triggerSet.Map_pRoot)
         BSTBTreePolicy_IterateNode_BSPointerHandle(triggerSet.Map_pRoot, &visitor);
-    BSTBTreePolicy_dtor_BSPointerHandle(&triggerSet);
+    }
     ActiveTriggers_TriggerDataLock.Unlock();
 }
 }   // namespace ns_TESTrapListener_onBodyRemovedSignalImpl
