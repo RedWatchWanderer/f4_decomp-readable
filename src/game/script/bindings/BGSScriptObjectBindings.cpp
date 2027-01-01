@@ -7306,6 +7306,8 @@ public:
 
 class StackFrame {
 public:
+    Variable& GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const;
+public:
     Stack* rkParent;
     void* pPreviousFrame;
     void* pOwningFunction;
@@ -7322,6 +7324,7 @@ public:
 extern "C" {
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
+inline BSScript::Variable& BSScript::StackFrame::GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const { return *BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint); }
 BSScript::Object** BSScript_Variable_AsObjectReference(const BSScript::Variable* var);
 bool BSScript_NativeFunction1_StubHandler_CallStub_Object_0_BGSScriptObjectBindings_2(BSScript::Variable& baseValue, void* callback, BSScript::Object* arg1, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 }
@@ -7349,7 +7352,7 @@ bool BSScript::NativeFunction1<BSScript::Object, void, BSScript::Object*>::Marsh
     const BSScript::StackFrame& arStackFrame) const
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
-    BSScript::Object* p1 = 0 < arStackFrame.uiSize ? *BSScript_Variable_AsObjectReference(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint)) : nullptr;
+    BSScript::Object* p1 = 0 < arStackFrame.uiSize ? *BSScript_Variable_AsObjectReference(&arStackFrame.GetVariable(0, uipageHint)) : nullptr;
     return BSScript_NativeFunction1_StubHandler_CallStub_Object_0_BGSScriptObjectBindings_2(arSelf, pStub, p1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_Object_BGSScriptObjectBindings_2
@@ -7369,6 +7372,7 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
+    Variable& GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const;
     Stack* rkParent;
     StackFrame* pPreviousFrame;
     void* pOwningFunction;
@@ -7405,6 +7409,7 @@ public:
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
+inline BSScript::Variable& BSScript::StackFrame::GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const { return *BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint); }
 TESForm* BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(BSScript::Variable* variable, BSScript::IVirtualMachine& vm);
 bool BSScript_NativeFunction1_StubHandler_CallStub_Object_TESForm(BSScript::Variable& baseValue, BSScript::NativeFunction1<BSScript::Object, void, TESForm*>::Callback callback, TESForm* arg1,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
@@ -7417,7 +7422,7 @@ bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtua
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
-    A1 p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    A1 p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(&arStackFrame.GetVariable(0, uipageHint), arVM) : A1();
     return BSScript_NativeFunction1_StubHandler_CallStub_Object_TESForm(arSelf, pStub, p1, arVM, auiStackID, arRetVal);
 }
 
@@ -7988,6 +7993,8 @@ public:
 
 class StackFrame {
 public:
+    Variable& GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const;
+public:
     Stack* rkParent;
     void* pPreviousFrame;
     void* pOwningFunction;
@@ -8004,6 +8011,7 @@ public:
 extern "C" {
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
+inline BSScript::Variable& BSScript::StackFrame::GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const { return *BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint); }
 BSScript::Object** BSScript_Variable_AsObjectReference(const BSScript::Variable* var);
 bool BSScript_NativeFunction2_StubHandler_CallStub_Object_0(BSScript::Variable& baseValue, void* callback, BSScript::Object* arg1, BSScript::Object* arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 }
@@ -8031,8 +8039,8 @@ bool BSScript::NativeFunction2<BSScript::Object, void, BSScript::Object*, BSScri
     const BSScript::StackFrame& arStackFrame) const
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
-    BSScript::Object* p1 = 0 < arStackFrame.uiSize ? *BSScript_Variable_AsObjectReference(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint)) : nullptr;
-    BSScript::Object* p2 = 1 < arStackFrame.uiSize ? *BSScript_Variable_AsObjectReference(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 1, uipageHint)) : nullptr;
+    BSScript::Object* p1 = 0 < arStackFrame.uiSize ? *BSScript_Variable_AsObjectReference(&arStackFrame.GetVariable(0, uipageHint)) : nullptr;
+    BSScript::Object* p2 = 1 < arStackFrame.uiSize ? *BSScript_Variable_AsObjectReference(&arStackFrame.GetVariable(1, uipageHint)) : nullptr;
     return BSScript_NativeFunction2_StubHandler_CallStub_Object_0(arSelf, pStub, p1, p2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_Object_BGSScriptObjectBindings
@@ -8531,6 +8539,8 @@ public:
 
 class StackFrame {
 public:
+    Variable& GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const;
+public:
     Stack* rkParent;
     void* pPreviousFrame;
     void* pOwningFunction;
@@ -8547,6 +8557,7 @@ public:
 extern "C" {
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
+inline BSScript::Variable& BSScript::StackFrame::GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const { return *BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint); }
 int32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* var);
 BSScript::Object** BSScript_Variable_AsObjectReference(const BSScript::Variable* var);
 bool BSScript_NativeFunction3_StubHandler_CallStub_Object(BSScript::Variable& baseValue, void* callback, BSScript::Object* arg1, BSScript::Object* arg2, float arg3, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
@@ -8579,9 +8590,9 @@ bool BSScript::NativeFunction3<BSScript::Object, void, BSScript::Object*, BSScri
     const BSScript::StackFrame& arStackFrame) const
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
-    BSScript::Object* p1 = 0 < arStackFrame.uiSize ? *BSScript_Variable_AsObjectReference(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint)) : nullptr;
-    BSScript::Object* p2 = 1 < arStackFrame.uiSize ? *BSScript_Variable_AsObjectReference(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 1, uipageHint)) : nullptr;
-    float p3 = 2 < arStackFrame.uiSize ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 2, uipageHint)) : 0.0f;
+    BSScript::Object* p1 = 0 < arStackFrame.uiSize ? *BSScript_Variable_AsObjectReference(&arStackFrame.GetVariable(0, uipageHint)) : nullptr;
+    BSScript::Object* p2 = 1 < arStackFrame.uiSize ? *BSScript_Variable_AsObjectReference(&arStackFrame.GetVariable(1, uipageHint)) : nullptr;
+    float p3 = 2 < arStackFrame.uiSize ? UnpackFloat(&arStackFrame.GetVariable(2, uipageHint)) : 0.0f;
     return BSScript_NativeFunction3_StubHandler_CallStub_Object(arSelf, pStub, p1, p2, p3, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_Object

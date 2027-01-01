@@ -272,7 +272,7 @@ namespace VelocityObstacle
 bool VelocityObstacle::ObstacleMovingSphere::CheckVelocity(const NiPoint3& arActorPos, const NiPoint3& arVector, float& arfRetFirstIntersection, float& arfRetLastIntersection) const
 {
     bool bClear = false;
-    if (arVector.x * arVector.x + arVector.y * arVector.y + arVector.z * arVector.z > 0.010000001f)
+    if (arVector.SqrXYLength() + arVector.z * arVector.z > 0.010000001f)
     {
         const NiPoint3 kRelative = arActorPos + arVector - SphereData.Velocity - arActorPos;
         bClear = BSNavmeshMath::RaySphereIntersection(arActorPos, kRelative, SphereData.Center, SphereData.fRadius, arfRetFirstIntersection, arfRetLastIntersection) == 0;
