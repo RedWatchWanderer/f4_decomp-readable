@@ -10886,16 +10886,16 @@ Shader* Renderer::CreateShaderFromStream(BSIStream* apStream) {
         uint32_t uicheck;
         BSIOStreamTraits_Read(traits, &uicheck, 4);
         if (uicheck == 0x11223344) {
-            uint32_t size;
-            BSIOStreamTraits_Read(traits, &size, 4);
-            pshader = BSGraphics_AllocateUCodeBuffer(size + 0x88);
-            pshader->size = size;
+            uint32_t uibcSize;
+            BSIOStreamTraits_Read(traits, &uibcSize, 4);
+            pshader = BSGraphics_AllocateUCodeBuffer(uibcSize + 0x88);
+            pshader->size = uibcSize;
             BSIOStreamTraits_Read(traits, pshader, 4);
             BSIOStreamTraits_Read(traits, &pshader->f60, 8);
             BSIOStreamTraits_Read(traits, pshader->f68, 0x20);
             uint8_t constantBuffers[4];
             BSIOStreamTraits_Read(traits, constantBuffers, 4);
-            BSIOStreamTraits_Read(traits, pshader->bytecode, size);
+            BSIOStreamTraits_Read(traits, pshader->bytecode, uibcSize);
             if (constantBuffers[0]) {
                 pshader->f18 = constantBuffers[0];
             } else {
@@ -10915,7 +10915,7 @@ Shader* Renderer::CreateShaderFromStream(BSIStream* apStream) {
                 pshader->f50 = VS_CB_SCRATCH;
             }
             typedef void (__fastcall *CreateShaderFn)(void* dev, void* bc, uint32_t sz, void* linkage, void** out);
-            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[12]))(BSGraphics_pDevice, pshader->bytecode, size, 0, &pshader->dxShader);
+            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[12]))(BSGraphics_pDevice, pshader->bytecode, uibcSize, 0, &pshader->dxShader);
         }
     }
     return pshader;
@@ -11056,16 +11056,16 @@ Shader* Renderer::CreateShaderFromStream(BSIStream* apStream) {
         uint32_t uicheck;
         BSIOStreamTraits_Read(traits, &uicheck, 4);
         if (uicheck == 0x11223344) {
-            uint32_t size;
-            BSIOStreamTraits_Read(traits, &size, 4);
-            pshader = BSGraphics_AllocateUCodeBuffer(size + 0x88);
-            pshader->size = size;
+            uint32_t uibcSize;
+            BSIOStreamTraits_Read(traits, &uibcSize, 4);
+            pshader = BSGraphics_AllocateUCodeBuffer(uibcSize + 0x88);
+            pshader->size = uibcSize;
             BSIOStreamTraits_Read(traits, pshader, 4);
             BSIOStreamTraits_Read(traits, &pshader->f60, 8);
             BSIOStreamTraits_Read(traits, pshader->f68, 0x20);
             uint8_t constantBuffers[4];
             BSIOStreamTraits_Read(traits, constantBuffers, 4);
-            BSIOStreamTraits_Read(traits, pshader->bytecode, size);
+            BSIOStreamTraits_Read(traits, pshader->bytecode, uibcSize);
             if (constantBuffers[0]) {
                 pshader->f18 = constantBuffers[0];
             } else {
@@ -11085,7 +11085,7 @@ Shader* Renderer::CreateShaderFromStream(BSIStream* apStream) {
                 pshader->f50 = SCRATCH_BSGraphicsRenderer;
             }
             typedef void (__fastcall *CreateShaderFn)(void* dev, void* bc, uint32_t sz, void* linkage, void** out);
-            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[16]))(BSGraphics_pDevice, pshader->bytecode, size, 0, &pshader->dxShader);
+            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[16]))(BSGraphics_pDevice, pshader->bytecode, uibcSize, 0, &pshader->dxShader);
         }
     }
     return pshader;
@@ -11141,16 +11141,16 @@ Shader* Renderer::CreateShaderFromStream(BSIStream* apStream) {
         uint32_t uicheck;
         BSIOStreamTraits_Read(traits, &uicheck, 4);
         if (uicheck == 0x11223344) {
-            uint32_t size;
-            BSIOStreamTraits_Read(traits, &size, 4);
-            pshader = BSGraphics_AllocateUCodeBuffer(size + 0x88);
-            pshader->size = size;
+            uint32_t uibcSize;
+            BSIOStreamTraits_Read(traits, &uibcSize, 4);
+            pshader = BSGraphics_AllocateUCodeBuffer(uibcSize + 0x88);
+            pshader->size = uibcSize;
             BSIOStreamTraits_Read(traits, pshader, 4);
             BSIOStreamTraits_Read(traits, &pshader->f60, 8);
             BSIOStreamTraits_Read(traits, pshader->f68, 0x20);
             uint8_t constantBuffers[4];
             BSIOStreamTraits_Read(traits, constantBuffers, 4);
-            BSIOStreamTraits_Read(traits, pshader->bytecode, size);
+            BSIOStreamTraits_Read(traits, pshader->bytecode, uibcSize);
             if (constantBuffers[0]) {
                 pshader->f18 = constantBuffers[0];
             } else {
@@ -11170,7 +11170,7 @@ Shader* Renderer::CreateShaderFromStream(BSIStream* apStream) {
                 pshader->f50 = SCRATCH_BSGraphicsRenderer_2;
             }
             typedef void (__fastcall *CreateShaderFn)(void* dev, void* bc, uint32_t sz, void* linkage, void** out);
-            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[17]))(BSGraphics_pDevice, pshader->bytecode, size, 0, &pshader->dxShader);
+            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[17]))(BSGraphics_pDevice, pshader->bytecode, uibcSize, 0, &pshader->dxShader);
         }
     }
     return pshader;
@@ -11530,16 +11530,16 @@ Shader* Renderer::CreateShaderFromStream(BSIStream* apStream) {
         uint32_t uicheck;
         BSIOStreamTraits_Read(traits, &uicheck, 4);
         if (uicheck == 0x11223344) {
-            uint32_t size;
-            BSIOStreamTraits_Read(traits, &size, 4);
-            pshader = BSGraphics_AllocateUCodeBuffer(size + 0x88);
-            pshader->size = size;
+            uint32_t uibcSize;
+            BSIOStreamTraits_Read(traits, &uibcSize, 4);
+            pshader = BSGraphics_AllocateUCodeBuffer(uibcSize + 0x88);
+            pshader->size = uibcSize;
             BSIOStreamTraits_Read(traits, pshader, 4);
             BSIOStreamTraits_Read(traits, &pshader->f60, 8);
             BSIOStreamTraits_Read(traits, pshader->f68, 0x20);
             uint8_t constantBuffers[4];
             BSIOStreamTraits_Read(traits, constantBuffers, 4);
-            BSIOStreamTraits_Read(traits, pshader->bytecode, size);
+            BSIOStreamTraits_Read(traits, pshader->bytecode, uibcSize);
             if (constantBuffers[0]) {
                 pshader->f18 = constantBuffers[0];
             } else {
@@ -11559,7 +11559,7 @@ Shader* Renderer::CreateShaderFromStream(BSIStream* apStream) {
                 pshader->f50 = SCRATCH_BSGraphicsRenderer_3;
             }
             typedef void (__fastcall *CreateShaderFn)(void* dev, void* bc, uint32_t sz, void* linkage, void** out);
-            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[18]))(BSGraphics_pDevice, pshader->bytecode, size, 0, &pshader->dxShader);
+            ((CreateShaderFn)(BSGraphics_pDevice->vtbl[18]))(BSGraphics_pDevice, pshader->bytecode, uibcSize, 0, &pshader->dxShader);
         }
     }
     return pshader;
@@ -18449,12 +18449,12 @@ unsigned __int64 BSGraphics_GetShaderDesc(ID3D11ShaderReflection* apReflect, con
 
     if (bhasattrib[7])
         bhasattrib[8] = false;
-    unsigned __int64 mask = 0xff;
+    unsigned __int64 uishaderDesc = 0xff;
     for (unsigned int attr = 0; attr < 10; ++attr) {
         if (bhasattrib[attr])
-            mask |= semantics[attr].mask;
+            uishaderDesc |= semantics[attr].mask;
     }
-    return mask;
+    return uishaderDesc;
 }
 }   // namespace ns_BSGraphics_GetShaderDesc
 

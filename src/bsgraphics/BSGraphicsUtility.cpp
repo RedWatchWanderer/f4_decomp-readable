@@ -225,7 +225,7 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
     uint64_t uiDesc=0;
     unsigned uistride[2];
     unsigned uiPositionsOffset=0;
-    unsigned uiTexCoords0Offset=0;
+    unsigned uitexcoord0_offset=0;
     unsigned uitexcoord1_offset=0;
     unsigned uinormal_offset=0;
     unsigned uibinormal_offset=0;
@@ -236,7 +236,7 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
     uistride[0]=0;
     uistride[1]=0;
     PackVertexData_ProcessAttribute(apPositions,uiPositionsOffset,uistride,uiDesc,Position,8,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apTexCoords0,uiTexCoords0Offset,uistride,uiDesc,TexCoord0,4,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apTexCoords0,uitexcoord0_offset,uistride,uiDesc,TexCoord0,4,auiDynamicFlags);
     PackVertexData_ProcessAttribute(apTexCoords1,uitexcoord1_offset,uistride,uiDesc,TexCoord1,8,auiDynamicFlags);
     PackVertexData_ProcessAttribute(apNormals,uinormal_offset,uistride,uiDesc,Normal,4,auiDynamicFlags);
     PackVertexData_ProcessAttribute(apBinormals,uibinormal_offset,uistride,uiDesc,Binormal,4,auiDynamicFlags);
@@ -267,7 +267,7 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
 
         if (apTexCoords0 && !((auiDynamicFlags >> 1) & 1))
         {
-            unsigned short* pDst = (unsigned short*)(apBuffer + uiTexCoords0Offset);
+            unsigned short* pDst = (unsigned short*)(apBuffer + uitexcoord0_offset);
             ConvertFloatToHalfStream(pDst, uistride[0], (float*)apTexCoords0, 8, auiNumVertices, apVertexMap);
             ConvertFloatToHalfStream(pDst + 1, uistride[0], (float*)apTexCoords0 + 1, 8, auiNumVertices, apVertexMap);
         }
