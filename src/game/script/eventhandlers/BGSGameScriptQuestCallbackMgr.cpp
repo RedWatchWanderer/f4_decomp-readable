@@ -12,6 +12,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HandleOwner.h"
 #include "shared/HashMap.h"
 #include "shared/ManagedObject.h"
@@ -2094,7 +2095,7 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_WaitingOnProcessEventScripts(B
                 if (rbx != nullptr) {
                     if (_InterlockedDecrement(&reinterpret_cast<Ref*>(rbx)->refCount) == 0) {
                         BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(rbx) + 8);
-                        MemoryManager::Instance().Deallocate(rbx, false);
+                        operator delete(rbx);
                     }
                 }
             }
@@ -2102,7 +2103,7 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_WaitingOnProcessEventScripts(B
         }
         if (r12 != 0) {
             void* rbx = self->pTable;
-            MemoryManager::Instance().Deallocate(rbx, false);
+            ourFree(rbx);
             self->uiSize = r14;
             self->pTable = nullptr;
         }
@@ -2219,7 +2220,7 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_WaitingOnQuestStartScripts(BST
                 if (rbx != nullptr) {
                     if (_InterlockedDecrement(&reinterpret_cast<Ref*>(rbx)->refCount) == 0) {
                         BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(rbx) + 8);
-                        MemoryManager::Instance().Deallocate(rbx, false);
+                        operator delete(rbx);
                     }
                 }
             }
@@ -2227,7 +2228,7 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_WaitingOnQuestStartScripts(BST
         }
         if (r12 != 0) {
             void* rbx = self->pTable;
-            MemoryManager::Instance().Deallocate(rbx, false);
+            ourFree(rbx);
             self->uiSize = r14;
             self->pTable = nullptr;
         }
@@ -3816,7 +3817,7 @@ void* BSTEventSink<TESQuestStartStopEvent>::BSTEventSink_TESQuestStartStopEvent_
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3867,7 +3868,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_WaitingOnQuestStageItemScripts(v
     BSTScatterTableEntry_dtor_WaitingOnQuestStageItemScripts(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3886,7 +3887,7 @@ ValueHandle* ValueHandle::BSTScatterTableEntry_scalar_deleting_dtor_WaitingOnQue
     BSTScatterTableEntry_dtor_WaitingOnQuestStageScripts();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3937,7 +3938,7 @@ void* GameScript_QuestCallbackMgr_scalar_deleting_dtor(void* apArg1, int apArg2)
     GameScript_QuestCallbackMgr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3965,7 +3966,7 @@ extern "C" ScriptWithStage* GameScript_ScriptWithStage_scalar_deleting_dtor(Scri
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3995,7 +3996,7 @@ SuspendedScript* GameScript_SuspendedScript_scalar_deleting_dtor(SuspendedScript
         delete vm;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -4024,7 +4025,7 @@ WaitingOnProcessEventScripts* WaitingOnProcessEventScripts::GameScript_QuestMgrI
     member.BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4057,7 +4058,7 @@ WaitingOnQuestStageItemScripts* GameScript_WaitingOnQuestStageItemScripts_scalar
 	BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(&apThis->kScripts);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -4077,7 +4078,7 @@ void* GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_scalar_deleting_dto
 {
     BSTScatterTableBase_KillTable_WaitingOnQuestStageItemScripts(object->members, BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageItemScripts, true);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4110,7 +4111,7 @@ WaitingOnQuestStartScripts* WaitingOnQuestStartScripts::GameScript_QuestMgrInter
     BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(&entries);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4548,7 +4549,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_WaitingOnQuestStageItemScripts(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_WaitingOnQuestStageItemScripts
 
@@ -4669,7 +4670,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BS
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_WaitingOnQuestStageItemScripts {
 void BSTScatterTableHeapAllocator_Deallocate_WaitingOnQuestStageItemScripts(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_WaitingOnQuestStageItemScripts
 
@@ -5396,7 +5397,7 @@ void BSTScatterTableBase_Rehash_WaitingOnQuestStageItemScripts(Table_BSTScatterT
     Entry_BSTScatterTableBase_Rehash_WaitingOnQuestStageItemScripts* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    Entry_BSTScatterTableBase_Rehash_WaitingOnQuestStageItemScripts* entries = (Entry_BSTScatterTableBase_Rehash_WaitingOnQuestStageItemScripts*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(Entry_BSTScatterTableBase_Rehash_WaitingOnQuestStageItemScripts), 0, false);
+    Entry_BSTScatterTableBase_Rehash_WaitingOnQuestStageItemScripts* entries = (Entry_BSTScatterTableBase_Rehash_WaitingOnQuestStageItemScripts*)ourMalloc((size_t)uinewsize * sizeof(Entry_BSTScatterTableBase_Rehash_WaitingOnQuestStageItemScripts));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -5425,7 +5426,7 @@ void BSTScatterTableBase_Rehash_WaitingOnQuestStageItemScripts(Table_BSTScatterT
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_WaitingOnQuestStageItemScripts
@@ -5481,7 +5482,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_WaitingOnQuestStageItemScripts(Wai
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSTScatterTableBase_dtor_uint_bool(apPtr->second);
         BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(apPtr->first);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_WaitingOnQuestStageItemScripts

@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <new>
 #include <stddef.h>
@@ -66,7 +67,7 @@ void BSMultiTargetTreadTransfController_IsEqual(void)
 // @f4 0x141c1a840  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:124
 namespace ns_BSMultiTargetTreadTransfController_CreateClone {
 static inline void* HeapAllocate(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -220,14 +221,14 @@ void BSMultiTargetTreadTransfController_dtor(BSMultiTargetTreadTransfController*
         else
         {
             AllocHeader* header = &((AllocHeader*)blend)[-1];
-            MemoryManager::Instance().Deallocate(header, false);
+            operator delete[](header);
         }
     }
 
     for (unsigned short i = 0; i < controller->usNumLinks; ++i)
     {
         void* link = controller->pLinksA[i];
-        MemoryManager::Instance().Deallocate(link, false);
+        operator delete(link);
     }
     NiFree_NiMemoryDefines(controller->pLinksA);
 
@@ -867,7 +868,7 @@ void* BSMultiTargetTreadTransfController_scalar_deleting_dtor(void* apArg1, int 
     BSMultiTargetTreadTransfController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

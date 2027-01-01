@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nicollision/NiBoxBV in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <new>
@@ -49,9 +49,6 @@ public:
 
 class NiBoundingVolume {
 public:
-    static void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 
     virtual void LoadBinary(NiStream& kStream);
 };
@@ -239,7 +236,7 @@ void NiBoxBV_ctor(void*, void*);
 
 void NiBoxBV_Clone(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(72, 0, false);
+    void* result = operator new(72);
     if (result != 0) {
         NiBoxBV_ctor(result, object);
     }
@@ -709,7 +706,7 @@ void* NiBoundingVolume::NiBoundingVolume_scalar_deleting_dtor(unsigned int flags
 {
 	this->NiBoundingVolume::~NiBoundingVolume();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -726,7 +723,7 @@ void *NiBoxBV_ScalarDeletingDestructor(void *thisPtr, int shouldDeallocate)
 
     if (shouldDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -802,8 +799,7 @@ private:
 // src: PC_PDB_2019 0x141bec740
 NiBoundingVolume* NiBoxBV::Create() const
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(NiBoxBV), 0, false);
-    return storage ? new (storage) NiBoxBV : 0;
+    return new NiBoxBV;
 }
 }   // namespace ns_NiBoxBV_Create
 

@@ -3,7 +3,7 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <float.h>
 #include "layout/NiPointer_NiInterpolator.h"
@@ -508,7 +508,7 @@ void* ScalarDeletingDestructor(NiVisController* object, unsigned int flags)
     }
     NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

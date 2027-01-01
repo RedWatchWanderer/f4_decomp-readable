@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "shared/Sink.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14144e9b0  game/script/bindings/BGSTESTopicBindings.cpp:25
 struct Data { unsigned char unknown[0x20]; unsigned uiFlags; };
@@ -89,7 +89,7 @@ NativeScriptFunction* BSScript_NativeFunction0_TESTopic_void_scalar_deleting_dto
     BSScript_NF_util_NativeFunctionBase_dtor(function);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(function, false);
+        operator delete(function);
     }
     return function;
 }

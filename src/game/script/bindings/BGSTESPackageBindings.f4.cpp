@@ -6,7 +6,7 @@
 #include <utility>
 #include <stdint.h>
 #include "shared/VarType.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141447f70  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESPackageBindings {
@@ -77,7 +77,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -205,7 +205,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };

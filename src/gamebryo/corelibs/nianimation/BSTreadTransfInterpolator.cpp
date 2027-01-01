@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <math.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "shared/Pointer.h"
 #include "fields/BSTreadTransfInterpolator.h"
@@ -666,7 +667,7 @@ void* BSTreadTransfInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTreadTransfInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

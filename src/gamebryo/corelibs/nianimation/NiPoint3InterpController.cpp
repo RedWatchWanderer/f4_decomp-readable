@@ -3,7 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -66,7 +66,7 @@ public:
 };
 
 __forceinline NiInterpolator* NewPositionedObject(const NiPoint3& position) {
-    void* memory = MemoryManager::Instance().Allocate(0x38, 0, false);
+    void* memory = operator new(0x38);
     return memory ? static_cast<NiInterpolator*>(memory)->NiPoint3Interpolator_ctor_NiPoint3(position) : 0;
 }
 
@@ -305,10 +305,6 @@ class NiPoint3InterpController;
 
 struct NiBlendInterpolator
 {
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     char data[0x58];
 };
 
@@ -450,7 +446,7 @@ void* ScalarDeletingDestructor(NiPoint3InterpController* object, unsigned int fl
     }
     NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

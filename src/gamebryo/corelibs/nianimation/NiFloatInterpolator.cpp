@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiObject.h"
@@ -209,7 +209,7 @@ void NiFloatInterpolator::NiFloatInterpolator_SaveBinary(NiStream& kStream)
 // @f4 0x141c1de10  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:242
 namespace ns_NiFloatInterpolator_CreateObject {
 static inline void* HeapAllocate(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -733,7 +733,7 @@ void* ScalarDeletingDestructor(NiFloatInterpolator* object, unsigned int flags)
     }
     NiKeyBasedInterpolator_dtor(reinterpret_cast<NiKeyBasedInterpolator*>(object));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

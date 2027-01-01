@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "NiObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiAVObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiBlendTransformInterpolator.h"
@@ -11,12 +11,6 @@
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-
-// src: PDB 1.10.155 (the game's global new over the memory manager, and its parameter)
-inline void* operator new(unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PDB 1.10.155 (the memory context this function uses, with its literal value)
 enum MEM_CONTEXT

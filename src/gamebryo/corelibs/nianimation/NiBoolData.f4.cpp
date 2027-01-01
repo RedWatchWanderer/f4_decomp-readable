@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiBoolData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 
@@ -22,7 +22,7 @@ public:
     __forceinline virtual ~NiBoolData() {
         if (m_pkKeys) {
             void* block = m_pkKeys - 4;
-            MemoryManager::Instance().Deallocate(block, false);
+            operator delete[](block);
         }
     }
 

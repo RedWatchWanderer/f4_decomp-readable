@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "shared/DispatchObject.h"
@@ -124,7 +124,7 @@ NiAlphaAccumulator* NiAlphaAccumulator_CreateObject()
     AllocationContext allocation;
     allocation.Enter(0x3b);
 
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiAlphaAccumulator), 0, false);
+    void* memory = operator new(sizeof(NiAlphaAccumulator));
     NiAlphaAccumulator* result = memory ? CreateAccumulator(memory) : 0;
     allocation.Leave();
     return result;
@@ -212,7 +212,7 @@ void* NiAlphaAccumulator::NiAlphaAccumulator_scalar_deleting_dtor(unsigned int f
 {
 	this->NiAlphaAccumulator::~NiAlphaAccumulator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

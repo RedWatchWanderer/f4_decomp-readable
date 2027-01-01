@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "types/NiInterpolator.h"
 #include "types/NiInterpController.h"
@@ -79,8 +79,6 @@ public:
     public:
         InterpArrayItem() : m_pkBlendInterp(0), m_ucBlendIdx(NiBlendInterpolator_INVALID_INDEX), m_ucPriority(0xff) {}
 
-        static void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-        static void operator delete[](void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
         NiPointer<NiInterpolator> m_spInterpolator;
         NiPointer<NiInterpController> m_spInterpCtlr;
@@ -93,8 +91,6 @@ public:
     public:
         IDTag();   // the game calls the closure that gives all five strings their default
 
-        static void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-        static void operator delete[](void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
         BSFixedString m_kAVObjectName;
         BSFixedString m_kPropertyType;

@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "NiObject.h"
@@ -70,7 +71,7 @@ void* NiControllerManager_CreateClone(NiControllerManager* self, void* kCloning)
     guard.saved = etMemContextS;
     etMemContextS = 0x74;
 
-    void* memory = MemoryManager::Instance().Allocate(0xc8, 0, false);
+    void* memory = operator new(0xc8);
     void* pkObject = memory ? NiControllerManager_ctor(memory) : NULL;
 
     NiControllerManager_CopyMembers(self, pkObject, kCloning);
@@ -424,7 +425,7 @@ struct AutoTag {
 void* AllocWithTag()
 {
     AutoTag guard(0x74);
-    void* obj = MemoryManager::Instance().Allocate(0xc8, 0, false);
+    void* obj = operator new(0xc8);
     if (obj) {
         return NiControllerManager_ctor(obj);
     }
@@ -3572,7 +3573,7 @@ NiControllerManager* __fastcall NiControllerManager_ctor(NiControllerManager* th
     thisObj->m_kTempBlendSeqs.Construct();
     thisObj->m_spObjectPalette = nullptr;
 
-    BSAnimNoteListener* listener = (BSAnimNoteListener*)MemoryManager::Instance().Allocate(0x18, 0, false);
+    BSAnimNoteListener* listener = (BSAnimNoteListener*)operator new(0x18);
     if (listener != nullptr)
         thisObj->pListener = BSAnimNoteListener_ctor(listener);
     else
@@ -4141,7 +4142,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiControllerSequence(void* apArg
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4165,7 +4166,7 @@ void* NiTArray_scalar_deleting_dtor_NiControllerSequence(NiTArray* self, uint32_
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -4191,7 +4192,7 @@ void* NiTObjectArray_NiPointer_NiControllerSequence_scalar_deleting_dtor(NiTObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -4207,7 +4208,7 @@ void* BSAnimNoteListener_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSAnimNoteListener_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4224,7 +4225,7 @@ void* NiControllerManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiControllerManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4493,7 +4494,7 @@ void NiTNewInterface_NiPointer_NiControllerSequence_Deallocate(NiRefObject** ite
                     object->DeleteThis();
             }
         }
-        MemoryManager::Instance().Deallocate(header, false);
+        operator delete[](header);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiControllerSequence_Deallocate

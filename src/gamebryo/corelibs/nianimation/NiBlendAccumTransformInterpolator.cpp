@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <atomic>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "NiObject.h"
@@ -278,7 +279,7 @@ void NiBlendAccumTransformInterpolator_dtor(NiBlendAccumTransformInterpolator* a
 {
 	unsigned __int64 u682 = apThis->m_pkAccumArray;
 	apThis->pVtable = NiBlendAccumTransformInterpolator_vftable;
-	MemoryManager::Instance().Deallocate((void*)u682, false);
+	operator delete[]((void*)u682);
 	NiBlendInterpolator_dtor(apThis);
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_dtor

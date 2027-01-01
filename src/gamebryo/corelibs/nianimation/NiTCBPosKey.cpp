@@ -11,6 +11,7 @@
 #include "types/NiPosKey.h"
 #include "shared/NiBinaryStream.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c52d50  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:20
 
@@ -262,7 +263,7 @@ void NiTCBPosKey_DeleteArray(void* apArg1)
     if (apArg1 != 0)
     {
         void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
     }
 }
 

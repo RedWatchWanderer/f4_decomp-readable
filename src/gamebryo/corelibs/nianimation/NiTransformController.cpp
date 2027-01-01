@@ -3,7 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <float.h>
@@ -347,14 +347,14 @@ unsigned int NiTransformController_CreateBlendInterpolator(void*, void*, bool bM
 {
 	if ((unsigned char)bAccumulateAnimations)
 	{
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x78, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x78);
 	if (!r1)
 	{
 	return 0;
 	}
 	return NiBlendAccumTransformInterpolator_ctor_bool(r1, (unsigned char)bManagerControlled, fWeightThreshold, ucArraySize);
 	}
-	unsigned __int64 r4 = (unsigned __int64)MemoryManager::Instance().Allocate(0x48, 0, false);
+	unsigned __int64 r4 = (unsigned __int64)operator new(0x48);
 	if (r4)
 	{
 	return NiBlendTransformInterpolator_ctor_bool(r4, (unsigned char)bManagerControlled, fWeightThreshold, ucArraySize);
@@ -510,7 +510,7 @@ void* NiBlendAccumTransformInterpolator_scalar_deleting_dtor(void* apArg1, int a
     NiBlendAccumTransformInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -554,7 +554,7 @@ void* ScalarDeletingDestructor(NiTransformController* object, unsigned int flags
     }
     NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

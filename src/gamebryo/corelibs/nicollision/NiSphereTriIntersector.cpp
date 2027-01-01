@@ -3,7 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiBoundingVolume.h"
 #include "types/NiSphereBV.h"
 #include "NiPoint3.h"
@@ -201,7 +201,7 @@ void* ScalarDeletingDestructor(NiSphereTriIntersector* object, unsigned int flag
 {
     NiIntersector_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

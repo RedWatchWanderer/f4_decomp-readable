@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c2c970  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:100
 void NiInterpolator_CopyMembers();
@@ -514,7 +514,7 @@ void VertexSource::NiKeyBasedInterpolator_GetChannelTimeRange(uint16_t channel, 
 namespace ns_NiKeyBasedInterpolator_scalar_deleting_dtor {
 inline void FreeAllocation(void* allocation)
 {
-    MemoryManager::Instance().Deallocate(allocation, false);
+    operator delete(allocation);
 }
 
 extern const void* NiKeyBasedInterpolator_vftable[];

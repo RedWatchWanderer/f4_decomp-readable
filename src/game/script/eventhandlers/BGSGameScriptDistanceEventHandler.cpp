@@ -11,6 +11,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <functional>
 #include <utility>
 #include <atomic>
@@ -1182,7 +1183,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 
@@ -2698,7 +2699,7 @@ void DistanceEventData::GameScript_Internal_DistanceEventData_dtor() {
     BSScript::Object* held = pObject;
     if (held && BSScript_Object_DecRef(held) == 0) {
         BSScript_Object_dtor(held);
-        MemoryManager::Instance().Deallocate(held, false);
+        ourFree(held);
     }
 }
 }   // namespace ns_GameScript_Internal_DistanceEventData_dtor
@@ -2810,7 +2811,7 @@ extern "C" BSTSmartPointer_GameScript_Internal_DistanceEventData* BSTSmartPointe
         }
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2836,7 +2837,7 @@ CachedErrorMessageImpl_403c2f17* CachedErrorMessageImpl_403c2f17::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2862,7 +2863,7 @@ CachedErrorMessageImpl_47fb9cba* CachedErrorMessageImpl_47fb9cba::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2888,7 +2889,7 @@ CachedErrorMessageImpl_6706071d* CachedErrorMessageImpl_6706071d::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2914,7 +2915,7 @@ CachedErrorMessageImpl_7bc3597f* CachedErrorMessageImpl_7bc3597f::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2927,7 +2928,7 @@ extern uint8_t std_Func_base_vftable_DistanceEventData[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_DistanceEventData(void** self, uint32_t flags) {
@@ -3058,7 +3059,7 @@ DistanceEventHandler* Destroy(DistanceEventHandler* self, unsigned int flags)
     BSTSingletonSDMBase_pinstanceS_DistanceEventHandler = 0;
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

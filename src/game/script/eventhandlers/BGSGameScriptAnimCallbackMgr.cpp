@@ -15,6 +15,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTEventSink.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/AlwaysMatch.h"
 #include "shared/BlockPool.h"
 #include "shared/ChainNode.h"
@@ -614,7 +615,7 @@ void AnimationCallbacks::RemoveAllEvents(const BSTSmartPointer_BSScript_Object* 
     {
         BSScript_Object_dtor(pPtr);
 
-        MemoryManager::Instance().Deallocate(pPtr, false);
+        ourFree(pPtr);
     }
 }
 }   // namespace ns_GameScript_Internal_AnimationCallbacks_RemoveAllEvents
@@ -3484,7 +3485,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_AnimationCallbacks(Entry
 		}
 		if (abFreeMemory) {
 			BSTScatterTableEntry* storage = pTable;
-			MemoryManager::Instance().Deallocate(storage, false);
+			ourFree(storage);
 			uiSize = 0;
 			pTable = 0;
 		}
@@ -3541,7 +3542,7 @@ void BSTScatterTableBase_KillTable_AnimationEventCallback(BSTScatterTableBase* l
                 if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
                 {
                     GameScript_Internal_AnimationEventCallback_dtor(holder);
-                    MemoryManager::Instance().Deallocate(holder, false);
+                    operator delete(holder);
                 }
             }
             ++pentry;
@@ -3549,7 +3550,7 @@ void BSTScatterTableBase_KillTable_AnimationEventCallback(BSTScatterTableBase* l
         if (abFreeMemory)
         {
             BSTScatterTableEntry* storage = list->pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             list->uiSize = 0;
             list->pTable = 0;
         }
@@ -3616,7 +3617,7 @@ void BSTScatterTableBase_KillTable_CallbackList(BSTScatterTableBase* self, Entry
         if (abFreeMemory)
         {
             BSTScatterTableEntry* released = self->pTable;
-            MemoryManager::Instance().Deallocate(released, false);
+            ourFree(released);
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -5104,7 +5105,7 @@ void ReleaseSharedObjectHolder(GameScript_Internal_AnimationEventCallback* holde
     BSScript::Object* object = holder->pTargetObj;
     if (object && BSScript_Object_DecRef(object) == 0) {
         BSScript_Object_dtor(object);
-        MemoryManager::Instance().Deallocate(object, false);
+        ourFree(object);
     }
 }
 }   // namespace ns_GameScript_Internal_AnimationEventCallback_dtor
@@ -5178,7 +5179,7 @@ extern "C" void GameScript_CleanupListFunctor_dtor(CleanupListFunctor* self)
         return;
     }
     BSScript_Object_dtor(ptr);
-    MemoryManager::Instance().Deallocate(ptr, false);
+    ourFree(ptr);
 }
 }   // namespace ns_GameScript_CleanupListFunctor_dtor
 
@@ -5786,7 +5787,7 @@ extern "C" BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_Anima
         }
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -5857,7 +5858,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CallbackList(BSTScatterTableEntr
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5866,7 +5867,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CallbackList(BSTScatterTableEntr
 // @f4 0x1412d1070
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_AnimationCallbacks {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_AnimationCallbacks(void** self, uint32_t flags) {
@@ -5890,7 +5891,7 @@ void* BSTSmartPointer_scalar_deleting_dtor_LatentAnimationCallback(void* apArg1,
     BSTSmartPointer_dtor_LatentAnimationCallback(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5916,7 +5917,7 @@ BSScript_Internal_CachedErrorMessageImpl_char_ptr* BSScript_Internal_CachedError
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5942,7 +5943,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5968,7 +5969,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5996,7 +5997,7 @@ void* std_Func_impl_scalar_deleting_dtor_AnimationEventArguments(Object* apArg1,
     apArg1->m0 = std_Func_base_vftable_BSScrapArray;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6011,7 +6012,7 @@ void* GameScript_AnimCallbackMgr_AnimEvent_scalar_deleting_dtor(void* apArg1, in
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6026,7 +6027,7 @@ void* GameScript_Internal_AnimationCallbacks_scalar_deleting_dtor(void* apArg1, 
     GameScript_Internal_AnimationCallbacks_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6042,7 +6043,7 @@ void* GameScript_Internal_AnimationEventCallback_scalar_deleting_dtor(void* obje
     GameScript_Internal_AnimationEventCallback_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6080,7 +6081,7 @@ void* GameScript_Internal_CallbackList_scalar_deleting_dtor(CallbackList* apArg1
     BSFixedString_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6108,7 +6109,7 @@ extern "C" LatentAnimationCallback* GameScript_Internal_LatentAnimationCallback_
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6332,7 +6333,7 @@ void NodeArray::BSTArray_Clear_LatentAnimationCallback(bool abFreeMemory) {
                 if (node && _InterlockedDecrement(&node->refs) == 0) {
                     IVirtualMachine* o = node->obj;
                     if (o && _InterlockedDecrement(&o->refs) == 0) o->Delete(1);
-                    MemoryManager::Instance().Deallocate(node, false);
+                    operator delete(node);
                 }
                 ++items;
             } while (--count);
@@ -6562,9 +6563,6 @@ public:
     unsigned uiRemainingEvents;
     unsigned uiStackID;
     BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
-    static void operator delete(void* memory) throw() {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 } }
 
@@ -7045,7 +7043,7 @@ void ReleaseReferencedResourceStorage(AnimationEventCallback* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         GameScript_Internal_AnimationEventCallback_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_AnimationEventCallback

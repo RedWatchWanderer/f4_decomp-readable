@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <new>
 #include <stdint.h>
@@ -634,7 +635,7 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_SoundMgrInternal(BSTScatterTab
                 if (rbx != nullptr) {
                     if (_InterlockedDecrement(&reinterpret_cast<Ref*>(rbx)->refCount) == 0) {
                         BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(rbx) + 8);
-                        MemoryManager::Instance().Deallocate(rbx, false);
+                        operator delete(rbx);
                     }
                 }
             }
@@ -642,7 +643,7 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_SoundMgrInternal(BSTScatterTab
         }
         if (r12 != 0) {
             void* rbx = self->pTable;
-            MemoryManager::Instance().Deallocate(rbx, false);
+            ourFree(rbx);
             self->uiSize = r14;
             self->pTable = nullptr;
         }
@@ -1111,7 +1112,7 @@ void* GameScript_SoundCallbackMgr_scalar_deleting_dtor(SoundCallbackMgr* apArg1,
     BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1126,7 +1127,7 @@ void* GameScript_SoundMgrInternal_WaitingOnSoundScripts_scalar_deleting_dtor(voi
     BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1364,10 +1365,6 @@ void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(void* member
 class WaitingOnSoundScripts
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     volatile long uiRefCount;     // 0x00
     char pad04[4];

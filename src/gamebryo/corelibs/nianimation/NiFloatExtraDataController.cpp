@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "types/NiRTTI.h"
 #include "types/NiFloatExtraData.h"
@@ -296,7 +297,7 @@ void NiFloatInterpolator_ctor_float(unsigned __int64, float);
 
 void NiFloatExtraDataController_CreatePoseInterpolator(NiFloatExtraDataController* apThis)
 {
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x30, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x30);
 	if (r1)
 	{
 	NiFloatInterpolator_ctor_float(r1, apThis->m_spExtraData->f18);
@@ -369,7 +370,7 @@ void NiBlendFloatInterpolator_ctor_bool(void* slot, uint8_t flag, float value, u
 
 void NiFloatExtraDataController_CreateBlendInterpolator(void* object, uint32_t index, uint8_t flag, void* context, float value, uint8_t extra)
 {
-    void* slot = MemoryManager::Instance().Allocate(0x50, 0, false);
+    void* slot = operator new(0x50);
     if (slot != NULL)
         NiBlendFloatInterpolator_ctor_bool(slot, flag, value, extra);
 }
@@ -489,7 +490,7 @@ void* NiFloatExtraDataController_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiExtraDataController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

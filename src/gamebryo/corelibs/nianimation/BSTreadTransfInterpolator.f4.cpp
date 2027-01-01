@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stddef.h>
 #include <new>
@@ -43,9 +43,6 @@ class BSTreadTransfInterpolator : public NiKeyBasedInterpolator {
     struct LinkInfo {
         LinkInfo();
         ~LinkInfo();
-        static void* operator new[](size_t size) {
-            return MemoryManager::Instance().Allocate(size, 0, false);
-        }
         NiQuatTransform Start, End;
         BSFixedString Name;
     };
@@ -119,11 +116,7 @@ public:
 NiObject* BSTreadTransfInterpolator::CreateObject()
 {
     MemoryContextScope context(0x74);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(BSTreadTransfInterpolator), 0, false);
-    if (memory) {
-        return new (memory) BSTreadTransfInterpolator;
-    }
-    return 0;
+    return new BSTreadTransfInterpolator;
 }
 }   // namespace ns_BSTreadTransfInterpolator_CreateObject
 
@@ -144,7 +137,6 @@ class NiRefObject {
 public:
     virtual void* DeleteThis(uint32_t flags);
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* p);
 
     uint32_t m_uiRefCount; // +0x08

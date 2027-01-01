@@ -3,10 +3,10 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c3c120  gamebryo/corelibs/nianimation/NiLightColorController.cpp:132
 // src: checked FO4 clone template; target RTTI identifies NiLightColorController. Field defaults, base constructor/copy bindings and TLS category recovered independently.
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 struct NiCloningProcess;struct Ctor_NiPoint3InterpController_ctor{virtual ~Ctor_NiPoint3InterpController_ctor();void* f8;void* f10;void* f18;void* f20;void* f28;void* f30;void* f38;void* f40;void* f48;Ctor_NiPoint3InterpController_ctor();void NiPoint3InterpController_CopyMembers(Ctor_NiPoint3InterpController_ctor*,NiCloningProcess*);};struct NiLightColorController:Ctor_NiPoint3InterpController_ctor{unsigned short value;NiLightColorController():value(0){}virtual ~NiLightColorController();NiLightColorController* CreateClone(NiCloningProcess&);};
-NiLightColorController* NiLightColorController::CreateClone(NiCloningProcess& kCloning){Tag tag(0x74);void* memory=MemoryManager::Instance().Allocate(sizeof(NiLightColorController),0,false);NiLightColorController* result=memory?new(memory)NiLightColorController:0;NiPoint3InterpController_CopyMembers(result,&kCloning);result->value=value;return result;}
+NiLightColorController* NiLightColorController::CreateClone(NiCloningProcess& kCloning){Tag tag(0x74);void* memory=operator new(sizeof(NiLightColorController));NiLightColorController* result=memory?new(memory)NiLightColorController:0;NiPoint3InterpController_CopyMembers(result,&kCloning);result->value=value;return result;}

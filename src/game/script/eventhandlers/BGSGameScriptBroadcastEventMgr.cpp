@@ -16,6 +16,7 @@
 #include "types/BSScript_IStackCallbackFunctor.h"
 #include "types/BSScript_IVMSaveLoadInterface.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1412e8940  game/script/eventhandlers/BGSGameScriptBroadcastEventMgr.cpp:30
 namespace ns_GameScript_Internal_BroadcastEventManager_ctor {
@@ -1221,7 +1222,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1247,7 +1248,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

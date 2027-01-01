@@ -31,7 +31,7 @@
 #include "types/NiControllerManager.h"
 #include "types/NiQuatTransform.h"
 #include "types/NiObjectGroup.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c3e0b0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:315
 namespace ns_NiLookAtInterpolator_CopyMembers {
@@ -894,7 +894,7 @@ void* NiLookAtInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiLookAtInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

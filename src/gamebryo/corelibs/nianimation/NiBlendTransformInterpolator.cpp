@@ -3,7 +3,7 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/ConstructedObject.h"
 #include "NiObjectNET.h"
@@ -126,7 +126,7 @@ NiBlendTransformInterpolator* NiBlendTransformInterpolator_CreateObject()
     Holder holder;
     holder.saved = etMemContextS[0];
     etMemContextS[0] = 0x74;
-    void* mem = MemoryManager::Instance().Allocate(0x48, 0, false);
+    void* mem = operator new(0x48);
     if (mem != 0)
     {
         NiBlendInterpolator_ctor(mem);
@@ -318,7 +318,7 @@ void* NiBlendTransformInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2
     NiBlendInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

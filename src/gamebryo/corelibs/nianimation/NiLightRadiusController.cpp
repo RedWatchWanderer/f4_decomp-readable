@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <stddef.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 
 // @f4 0x141c3cd70  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:14
@@ -266,7 +266,7 @@ NiLightRadiusController* NiLightRadiusController_scalar_deleting_dtor(NiLightRad
 	NiTimeController_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

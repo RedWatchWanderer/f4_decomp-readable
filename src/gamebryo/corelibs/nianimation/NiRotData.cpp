@@ -9,7 +9,7 @@
 #include "shared/NiAnimationKey.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c44600  gamebryo/corelibs/nianimation/NiRotData.cpp:111
 namespace ns_NiRotData_LoadBinary {
@@ -469,7 +469,7 @@ void* NiRotData_scalar_deleting_dtor(NiRotData* object, uint32_t flags)
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

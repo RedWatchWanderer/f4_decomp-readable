@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiBinaryStream.h"
 #include "shared/VirtualObject.h"
 #include "types/NiStream.h"
@@ -216,10 +216,6 @@ void NiStream_ReadLinkID(NiStream* stream);
 struct ArrayItem
 {
     void* value;
-    static void* operator new[](size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
@@ -573,7 +569,7 @@ BSAnimNotes::~BSAnimNotes() throw()
             delete note;
     }
     BSAnimNote** data = NoteA;
-    MemoryManager::Instance().Deallocate(data, false);
+    operator delete[](data);
 }
 }   // namespace ns_BSAnimNotes_dtor
 
@@ -696,7 +692,7 @@ void* BSAnimNotes_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSAnimNotes_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

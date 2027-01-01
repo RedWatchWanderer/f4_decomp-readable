@@ -11,6 +11,7 @@
 #include "NiPoint4.h"
 #include "NiTransform.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
@@ -464,7 +465,7 @@ BSFlattenedBoneTree::~BSFlattenedBoneTree() throw()
             FlattenedBone* array = pBoneA;
             if (array)
             {
-                MemoryManager::Instance().Deallocate(array, true);
+                ourMemalignFree(array);
             }
         }
     }
@@ -1924,7 +1925,7 @@ void* BSFlattenedBoneTree_FlattenedBone_scalar_deleting_dtor(FlattenedBone* apAr
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

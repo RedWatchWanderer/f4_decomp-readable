@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <math.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "shared/NiFrustum.h"
 #include "types/NiStream.h"
@@ -356,7 +356,7 @@ void* ScalarDeletingDestructor(BSFrustumFOVController* object, unsigned int flag
     }
     NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
