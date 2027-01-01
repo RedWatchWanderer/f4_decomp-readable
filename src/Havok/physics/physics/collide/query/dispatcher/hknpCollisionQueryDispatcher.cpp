@@ -2285,8 +2285,17 @@ void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::Dispatc
 }   // namespace ns_dispatchClosestPointsQuery_hknpCollisionQueryDispatcher
 
 // @f4 0x14157acc0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:129
+struct hknpShapeCastQuery
+{
+    char pad0[0x10];
+    int64_t m_filterData_m_userData; // +0x10
+    char pad18[0x8];
+    int64_t m_shape; // +0x20
+};
+
 void dispatchShapeCastQuery_hknpCollisionQueryDispatcher(int64_t a1,int64_t *a2,int64_t *a3,uint64_t *a4, int64_t *a5,uint16_t *a6,uint64_t *a7,uint64_t a8, char a9,uint64_t a10,uint64_t a11)
 {
+    hknpShapeCastQuery* query = reinterpret_cast<hknpShapeCastQuery*>(a3);
     char v3;
     struct { uint16_t f0 [2]; uint32_t f1; uint64_t f2; uint64_t f3; uint64_t f4; uint64_t f5; uint32_t f6; int64_t *f7; } m_s98;
     struct { uint16_t f0 [2]; uint32_t f1; int64_t f2; uint64_t f3; uint64_t f4; uint64_t f5; uint32_t f6; int64_t f7; } m_s60;
@@ -2295,15 +2304,15 @@ void dispatchShapeCastQuery_hknpCollisionQueryDispatcher(int64_t a1,int64_t *a2,
     if (v2 != nullptr) {
         m_s60.f0[0] = (uint16_t)a3[1];
         m_s60.f1 = *(uint32_t *)((int64_t)a3 + 0xc);
-        m_s60.f2 = a3[2];
+        m_s60.f2 = query->m_filterData_m_userData;
         m_s60.f3 = *a4;
         m_s60.f4 = a4[1];
         m_s60.f5 = a4[2];
         m_s60.f6 = *(uint32_t *)(a4 + 3);
-        m_s60.f7 = a3[4];
+        m_s60.f7 = query->m_shape;
         m_s98.f0[0] = *a6;
-        m_s98.f1 = *(uint32_t *)(a6 + 2);
-        m_s98.f2 = *(uint64_t *)(a6 + 4);
+        m_s98.f1 = reinterpret_cast<uint32_t&>(reinterpret_cast<hknpQueryFilterData*>(a6)->m_collisionFilterInfo);
+        m_s98.f2 = reinterpret_cast<uint64_t&>(reinterpret_cast<hknpQueryFilterData*>(a6)->m_userData);
         m_s98.f3 = *a7;
         m_s98.f4 = a7[1];
         m_s98.f5 = a7[2];
@@ -2314,7 +2323,7 @@ void dispatchShapeCastQuery_hknpCollisionQueryDispatcher(int64_t a1,int64_t *a2,
             return;
         }
     }
-    uint64_t v5 = (*(uint64_t (**)(int64_t *))(*(int64_t *)a3[4] + 0x20))((int64_t *)a3[4]);
+    uint64_t v5 = (*(uint64_t (**)(int64_t *))(*(int64_t *)query->m_shape + 0x20))((int64_t *)query->m_shape);
     int v1 = *(int *)(*a2 + (int64_t)(int)v5 * 4);
     int v4 = ((hknpShape *)a5)->getType();
     (*(void (**)(int64_t *, int64_t *, uint64_t *, int64_t *, uint16_t *, uint64_t *, uint64_t, char, uint64_t, uint64_t))(a1 + ((int64_t)*(int *)(*a2 + (int64_t)v4 * 4) + (int64_t)v1 * 0xb) * 8))(a2,a3,a4,a5,a6,a7,a8,a9,a10,a11);

@@ -105,14 +105,15 @@ extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(
 
 void hkaMirroredSkeleton_dtor(uint64_t *self)
 {
-  uint64_t value1 = self[3];
+  hkaMirroredSkeleton* pThis = reinterpret_cast<hkaMirroredSkeleton*>(self);
+  uint64_t value1 = reinterpret_cast<uint64_t&>(pThis->m_partitionPairMap);
   *self = reinterpret_cast<uint64_t>(hkaMirroredSkeleton_vftable);
   int64_t value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   hkMemoryRouter_alignedFree(*(uint64_t *)(value2 + 0x58), value1);
-  value1 = self[2];
+  value1 = reinterpret_cast<uint64_t&>(pThis->m_bonePairMap);
   value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   hkMemoryRouter_alignedFree(*(uint64_t *)(value2 + 0x58), value1);
-  value1 = self[7];
+  value1 = reinterpret_cast<uint64_t&>(pThis->m_boneInvariants);
   value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   hkMemoryRouter_alignedFree(*(uint64_t *)(value2 + 0x58), value1);
   hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor((uint64_t)(self + 8));

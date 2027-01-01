@@ -565,6 +565,18 @@ MovieImageLoadTask::MovieImageLoadTask(MovieDataDef* pdef, MovieDefImpl* pdefImp
 }   // namespace ns_Scaleform_GFx_MovieImageLoadTask_ctor
 
 // @f4 0x14212ad20  Scaleform/gfx/GFx_LoaderImpl.h:178
+namespace Scaleform
+{
+namespace GFx
+{
+struct SWFProcessInfo
+{
+    char pad0[0x300];
+    unsigned short FileAttributes; // +0x300
+};
+}
+}
+
 extern void Scaleform_GFx_MovieHeaderData_ctor(uint64_t);
 extern void Scaleform_GFx_Stream_ctor_File(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -572,7 +584,7 @@ int64_t Scaleform_GFx_SWFProcessInfo_ctor(int64_t self,uint64_t pheap)
 {
   Scaleform_GFx_Stream_ctor_File((uint64_t)(self), (uint64_t)(0), pheap, (uint64_t)(0), (uint64_t)(0));
   Scaleform_GFx_MovieHeaderData_ctor((uint64_t)(self + 0x280));
-  *(uint16_t *)(self + 0x300) = 0;
+  reinterpret_cast<Scaleform::GFx::SWFProcessInfo*>(self)->FileAttributes = 0;
   return self;
 }
 

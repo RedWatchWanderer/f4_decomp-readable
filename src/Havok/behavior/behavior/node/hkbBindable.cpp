@@ -260,12 +260,13 @@ extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 void hkbBindable_CacheBindablesCollector_collectBindable(int64_t self,int64_t bindable)
 {
   int64_t value1 = *(int64_t *)(self + 8);
+  fields::hkbBindable* pHkbBindable = reinterpret_cast<fields::hkbBindable*>(value1);
   if ((bindable != value1) && (*(int64_t *)&((fields::hkbBindable *)bindable)->m_variableBindingSet_m_pntr != 0)) {
-    if (*(uint32_t *)(value1 + 0x20) == (*(uint32_t *)(value1 + 0x24) & 0x3fffffff)) {
+    if (pHkbBindable->m_cachedBindables_m_size == (pHkbBindable->m_cachedBindables_m_capacityAndFlags & 0x3fffffff)) {
       hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(value1 + 0x18), (uint64_t)(8));
     }
-    *(int64_t *)(*(int64_t *)(value1 + 0x18) + (int64_t)*(int *)(value1 + 0x20) * 8) = bindable;
-    ++*(int *)(value1 + 0x20);
+    *(int64_t *)(reinterpret_cast<int64_t&>(pHkbBindable->m_cachedBindables_m_data) + (int64_t)pHkbBindable->m_cachedBindables_m_size * 8) = bindable;
+    ++pHkbBindable->m_cachedBindables_m_size;
   }
 }
 
@@ -390,16 +391,17 @@ extern void hkbVariableBindingSet_initMemberOffsetsInternal(uint64_t, uint64_t, 
 
 void hkbBindable_copyVariableToEnableInternal(uint64_t bindable,uint64_t syncVariableSetup,int64_t variableBindingSet,uint64_t rootBehavior)
 {
+  fields::hkbVariableBindingSet* pHkbVariableBindingSet = reinterpret_cast<fields::hkbVariableBindingSet*>(variableBindingSet);
   uint64_t value1;
   int64_t index;
 
-  if (*(int *)(variableBindingSet + 0x20) != -1) {
+  if (pHkbVariableBindingSet->m_indexOfBindingToEnable != -1) {
     if (*(char *)(variableBindingSet + 0x25) == '\0') {
-      if (0 < (int)*(uint32_t *)(variableBindingSet + 0x18)) {
+      if (0 < (int)reinterpret_cast<uint32_t&>(pHkbVariableBindingSet->m_bindings_m_size)) {
         index = 0;
-        value1 = (uint64_t)*(uint32_t *)(variableBindingSet + 0x18);
+        value1 = (uint64_t)reinterpret_cast<uint32_t&>(pHkbVariableBindingSet->m_bindings_m_size);
         do {
-          hkbVariableBindingSet_initMemberOffsetsInternal((uint64_t)(variableBindingSet), (uint64_t)(*(int64_t *)(variableBindingSet + 0x10) + index), bindable);
+          hkbVariableBindingSet_initMemberOffsetsInternal((uint64_t)(variableBindingSet), (uint64_t)(reinterpret_cast<int64_t&>(pHkbVariableBindingSet->m_bindings_m_data) + index), bindable);
           index += 0x28;
           --value1;
         } while (value1 != 0);

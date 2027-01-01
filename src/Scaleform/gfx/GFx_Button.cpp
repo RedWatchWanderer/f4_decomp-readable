@@ -2287,12 +2287,24 @@ void Scaleform_GFx_Button_OnEventLoad(int64_t self)
 }   // namespace ns_Scaleform_GFx_Button_OnEventLoad
 
 // @f4 0x1422745f0  Scaleform/gfx/GFx_Button.cpp:283
+namespace Scaleform
+{
+namespace GFx
+{
+struct Button
+{
+    char pad0[0x6A];
+    unsigned short Flags; // +0x6A
+};
+}
+}
+
 extern void Scaleform_GFx_InteractiveObject_OnEventUnload(uint64_t);
 extern void Scaleform_GFx_Button_UnloadCharactersForState(uint64_t, uint64_t);
 
 void Scaleform_GFx_Button_OnEventUnload(int64_t self)
 {
-  *(uint16_t *)(self + 0x6a) |= 0x1000;
+  reinterpret_cast<Scaleform::GFx::Button*>(self)->Flags |= 0x1000;
   Scaleform_GFx_Button_UnloadCharactersForState((uint64_t)(self), (uint64_t)(0));
   Scaleform_GFx_Button_UnloadCharactersForState((uint64_t)(self), (uint64_t)(1));
   Scaleform_GFx_Button_UnloadCharactersForState((uint64_t)(self), (uint64_t)(2));

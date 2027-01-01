@@ -4158,6 +4158,12 @@ int hknpWorld::areConsistencyChecksEnabled()
 namespace ns_hknpMotionUtil_calcStaticBodyAabb {
 // addr: 0x1414b8780
 // src: reasoned name
+struct hkAabb
+{
+    __m128 m_min; // +0x0
+    __m128 m_max; // +0x10
+};
+
 
 class hknpShape
 {
@@ -4181,12 +4187,13 @@ extern "C" __m128 g_vectorfConstants_18_m128_f32_0;
 
 void hknpMotionUtil_calcStaticBodyAabb(hknpBody* body, const __m128* collisionTolance, __m128* aabbOut)
 {
+    hkAabb* pHkAabb = reinterpret_cast<hkAabb*>(aabbOut);
     body->m_shape->Prepare(body);
     __m128 delta = _mm_mul_ps(*collisionTolance, g_vectorfConstants_18_m128_f32_0);
-    __m128 upper = _mm_add_ps(aabbOut[1], delta);
-    __m128 lower = _mm_sub_ps(aabbOut[0], delta);
-    aabbOut[1] = upper;
-    aabbOut[0] = lower;
+    __m128 upper = _mm_add_ps(pHkAabb->m_max, delta);
+    __m128 lower = _mm_sub_ps(pHkAabb->m_min, delta);
+    pHkAabb->m_max = upper;
+    pHkAabb->m_min = lower;
 }
 }   // namespace ns_hknpMotionUtil_calcStaticBodyAabb
 

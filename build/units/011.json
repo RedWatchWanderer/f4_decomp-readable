@@ -60417,7 +60417,7 @@
 },
 {
 "address":"0x14151a8f0",
-"symbol":"?hkcdGsk_Vector4Shape_getSupportingVertex@@YAX_J00@Z",
+"symbol":"?hkcdGsk_Vector4Shape_getSupportingVertex@@YAXPEAUhkcdGsk_Vector4Shape@@_JPEAVhkcdVertex@@@Z",
 "size":132
 },
 {

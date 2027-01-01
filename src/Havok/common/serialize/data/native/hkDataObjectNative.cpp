@@ -920,20 +920,27 @@ hkDataArrayNative* hkDataArrayNative_ctor(hkDataArrayNative* apArg1, hkDataWorld
 
 // @f4 0x1417d94d0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:461
 namespace ns_hkDataObjectNative_ctor_hkDataObject_Handle {
+struct hkDataObject_Handle
+{
+    char pad0[0x8];
+    uint64_t p1; // +0x8
+};
+
 extern uint8_t hkDataObjectNative_vftable[];
 extern void hkClassAccessor_ctor_hkClass(uint64_t, uint64_t, uint64_t);
 
 uint64_t * hkDataObjectNative_ctor(uint64_t *self,uint64_t *h,int64_t world)
 {
-  *(uint32_t *)(self + 1) = 0xffff0000;
+  fields::hkDataObjectNative* pThis = reinterpret_cast<fields::hkDataObjectNative*>(self);
+  pThis->m_memSizeAndExternalCount = 0xffff0000;
   *(uint32_t *)&((fields::hkDataObjectNative *)self)->m_count = 0;
   *self = reinterpret_cast<uint64_t>(hkDataObjectNative_vftable);
-  int64_t value1 = h[1];
+  int64_t value1 = reinterpret_cast<hkDataObject_Handle*>(h)->p1;
   if (value1 == 0) {
     value1 = (uint64_t)((hkVtableClassRegistry *)(*(int64_t * *)&((fields::hkDataWorldNative *)world)->m_vtable_m_pntr))->getClassFromVirtualInstance((const void *)*h);
   }
   hkClassAccessor_ctor_hkClass((uint64_t)(self + 2), *h, (uint64_t)(value1));
-  self[4] = world;
+  reinterpret_cast<uint64_t&>(pThis->m_world) = world;
   *(uint8_t *)(self + 5) = 0;
   return self;
 }

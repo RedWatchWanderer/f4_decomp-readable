@@ -10,6 +10,7 @@
 #include "fields/hkbBehaviorGraph.h"
 #include "types/hkClass.h"
 #include "hkbGeneratorOutput.h"
+#include "hkbContext.h"
 
 // @f4 0x141743750  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefVariant {
@@ -575,7 +576,7 @@ void hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_0(uint8_t *self,uint
         v2 = *(int64_t *)(**(int64_t * *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + v4 * 8);
         if (bit_1((uint32_t)(int)*(char *)(v2 + 0x3c))) {
             v3 = *(int64_t **)(v2 + 8);
-            *(uint64_t *)(context + 0x10) = *(uint64_t *)(v2 + 0x10);
+            reinterpret_cast<uint64_t&>(reinterpret_cast<hkbContext*>(context)->m_behavior) = *(uint64_t *)(v2 + 0x10);
             (*(void (**)(int64_t *, uint8_t *))(*v3 + 200))(v3,context);
         }
     }

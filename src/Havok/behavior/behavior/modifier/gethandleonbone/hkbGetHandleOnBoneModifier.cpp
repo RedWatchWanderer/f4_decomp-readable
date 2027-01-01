@@ -65,14 +65,16 @@ extern void hkbNode_ctor(void);
 
 uint64_t * hkbGetHandleOnBoneModifier_ctor(uint64_t *self,int64_t mod)
 {
+  fields::hkbGetHandleOnBoneModifier* pThis = reinterpret_cast<fields::hkbGetHandleOnBoneModifier*>(self);
+  fields::hkbGetHandleOnBoneModifier* pHkbGetHandleOnBoneModifier = reinterpret_cast<fields::hkbGetHandleOnBoneModifier*>(mod);
   hkbNode_ctor();
   *self = reinterpret_cast<uint64_t>(hkbModifier_vftable);
   *(uint8_t *)(self + 10) = *(uint8_t *)(mod + 0x50);
   *self = reinterpret_cast<uint64_t>(hkbGetHandleOnBoneModifier_vftable);
   self[0xb] = 0;
   hkStringPtr_ctor_2((uint64_t)(self + 0xc), (uint64_t)(mod + 0x60));
-  *(uint16_t *)(self + 0xd) = *(uint16_t *)(mod + 0x68);
-  *(uint16_t *)&((fields::hkbGetHandleOnBoneModifier *)self)->m_animationBoneIndex = *(uint16_t *)(mod + 0x6a);
+  pThis->m_ragdollBoneIndex = pHkbGetHandleOnBoneModifier->m_ragdollBoneIndex;
+  *(uint16_t *)&((fields::hkbGetHandleOnBoneModifier *)self)->m_animationBoneIndex = pHkbGetHandleOnBoneModifier->m_animationBoneIndex;
   return self;
 }
 

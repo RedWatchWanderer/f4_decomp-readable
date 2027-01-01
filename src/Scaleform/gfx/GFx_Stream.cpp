@@ -48,6 +48,34 @@ void* Scaleform_GFx_Stream_ctor_File(Stream* apThis, void* pinput, void* pheap, 
 
 namespace Scaleform
 {
+namespace GFx
+{
+struct Stream
+{
+    char pad0[0x8];
+    uint64_t pLog; // +0x8
+    uint64_t pParseControl; // +0x10
+    unsigned int ParseFlags; // +0x18
+    char pad1C[0x4];
+    uint64_t pInput; // +0x20
+    char pad28[0x1];
+    unsigned char UnusedBits; // +0x29
+    char pad2A[0x16];
+    int TagStack_0; // +0x40
+    char pad44[0x8];
+    unsigned int Pos; // +0x4C
+    unsigned int DataSize; // +0x50
+    unsigned int FilePos; // +0x54
+    uint8_t ResyncFile; // +0x58
+    char pad59[0x7];
+    uint64_t pBuffer; // +0x60
+    unsigned int BufferSize; // +0x68
+};
+}
+}
+
+namespace Scaleform
+{
     namespace GFx
     {
         struct ParseControl
@@ -65,26 +93,27 @@ void Scaleform_String_Clear(uint8_t*);
 
 uint8_t* Scaleform_GFx_Stream_ctor_uchar(uint8_t* self, uint64_t pbuffer, uint32_t bufSize, uint64_t pheap, uint64_t plog, uint64_t pparseControl)
 {
+    Scaleform::GFx::Stream* pThis = reinterpret_cast<Scaleform::GFx::Stream*>(self);
     uint64_t v0;
     uint32_t v1;
     uint64_t v2;
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_Stream_vftable;
     *(uint64_t*)((self + 0x30) - 0x10) = (uint64_t)0;
     Scaleform_StringDH_ctor_MemoryHeap_SF_String((self + 0x30), (uint8_t*)pheap);
-    *(uint64_t*)(self + 0x60) = pbuffer;
+    pThis->pBuffer = pbuffer;
     if (pbuffer != (uint64_t)0) {
-        *(uint32_t*)(self + 0x68) = bufSize;
+        pThis->BufferSize = bufSize;
         v0 = pbuffer;
     } else {
-        *(uint32_t*)(self + 0x68) = 0;
+        pThis->BufferSize = 0;
         v0 = (uint64_t)0;
     }
-    if (*(uint64_t*)(self + 0x20) != (uint64_t)0) {
-        Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)(self + 0x20));
+    if (pThis->pInput != (uint64_t)0) {
+        Scaleform_RefCountImpl_Release((uint8_t*)pThis->pInput);
     }
-    *(uint64_t*)(self + 0x20) = (uint64_t)0;
-    *(uint64_t*)(self + 0x8) = plog;
-    *(uint64_t*)(self + 0x10) = pparseControl;
+    pThis->pInput = (uint64_t)0;
+    pThis->pLog = plog;
+    pThis->pParseControl = pparseControl;
     if (pparseControl != (uint64_t)0) {
         v1 = ((Scaleform::GFx::ParseControl*)pparseControl)->ParseFlags;
         v2 = pparseControl;
@@ -92,16 +121,16 @@ uint8_t* Scaleform_GFx_Stream_ctor_uchar(uint8_t* self, uint64_t pbuffer, uint32
         v1 = 0;
         v2 = (uint64_t)0;
     }
-    *(uint32_t*)(self + 0x18) = v1;
+    pThis->ParseFlags = v1;
     *(uint16_t*)(self + 0x28) = (uint16_t)0x0;
     Scaleform_String_Clear((self + 0x30));
     *(uint64_t*)(self + 0x44) = (uint64_t)0;
-    *(uint32_t*)(self + 0x40) = 0;
+    pThis->TagStack_0 = 0;
     uint32_t t0 = ((uint32_t*)(self + 0x68))[0];
-    *(uint32_t*)(self + 0x4c) = 0;
-    *(self + 0x58) = (uint8_t)0x0;
-    *(uint32_t*)(self + 0x50) = t0;
-    *(uint32_t*)(self + 0x54) = t0;
+    pThis->Pos = 0;
+    pThis->ResyncFile = (uint8_t)0x0;
+    pThis->DataSize = t0;
+    pThis->FilePos = t0;
     return self;
 }
 
@@ -2051,6 +2080,20 @@ void Scaleform::GFx::Stream::ReadRect(Render::Rect<float>* pr)
 
 // @f4 0x1422fb440  Scaleform/gfx/GFx_Stream.cpp:669
 namespace ns_Scaleform_GFx_Stream_ReadRgb {
+namespace Scaleform
+{
+namespace Render
+{
+struct Color
+{
+    char pad0[0x1];
+    unsigned char Channels_Green; // +0x1
+    unsigned char Channels_Red; // +0x2
+    unsigned char Channels_Alpha; // +0x3
+};
+}
+}
+
 struct Stream   // the members used here
 {
     char pad00[0x29];
@@ -2066,20 +2109,21 @@ extern void Scaleform_GFx_Stream_PopulateBuffer(uint64_t, uint64_t);
 
 void Scaleform_GFx_Stream_ReadRgb(Stream* self,uint8_t *pc)
 {
+  Scaleform::Render::Color* pColor = reinterpret_cast<Scaleform::Render::Color*>(pc);
   self->UnusedBits = 0;
   if (static_cast<int>(self->DataSize) - static_cast<int>(self->Pos) < 1) {
     Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(self), (uint64_t)(1));
   }
   uint8_t value1 = *(uint8_t *)((uint64_t)self->Pos + reinterpret_cast<int64_t>(self->pBuffer));
   ++self->Pos;
-  pc[2] = value1;
+  pColor->Channels_Red = value1;
   self->UnusedBits = 0;
   if (static_cast<int>(self->DataSize) - static_cast<int>(self->Pos) < 1) {
     Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(self), (uint64_t)(1));
   }
   value1 = *(uint8_t *)((uint64_t)self->Pos + reinterpret_cast<int64_t>(self->pBuffer));
   ++self->Pos;
-  pc[1] = value1;
+  pColor->Channels_Green = value1;
   self->UnusedBits = 0;
   if (static_cast<int>(self->DataSize) - static_cast<int>(self->Pos) < 1) {
     Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(self), (uint64_t)(1));
@@ -2087,24 +2131,37 @@ void Scaleform_GFx_Stream_ReadRgb(Stream* self,uint8_t *pc)
   value1 = *(uint8_t *)((uint64_t)self->Pos + reinterpret_cast<int64_t>(self->pBuffer));
   ++self->Pos;
   *pc = value1;
-  pc[3] = 0xff;
+  pColor->Channels_Alpha = 0xff;
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadRgb
 
 // @f4 0x1422fb4f0  Scaleform/gfx/GFx_Stream.cpp:678
+namespace Scaleform
+{
+namespace Render
+{
+struct Color
+{
+    char pad0[0x3];
+    unsigned char Channels_Alpha; // +0x3
+};
+}
+}
+
 extern void Scaleform_GFx_Stream_PopulateBuffer(uint64_t, uint64_t);
 extern void Scaleform_GFx_Stream_ReadRgb(void);
 
 void Scaleform_GFx_Stream_ReadRgba(int64_t self,int64_t pc)
 {
+  Scaleform::GFx::Stream* pThis = reinterpret_cast<Scaleform::GFx::Stream*>(self);
   Scaleform_GFx_Stream_ReadRgb();
-  *(uint8_t *)(self + 0x29) = 0;
-  if (*(int *)(self + 0x50) - *(int *)(self + 0x4c) < 1) {
+  reinterpret_cast<uint8_t&>(pThis->UnusedBits) = 0;
+  if (reinterpret_cast<int&>(pThis->DataSize) - reinterpret_cast<int&>(pThis->Pos) < 1) {
     Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(self), (uint64_t)(1));
   }
-  uint8_t value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(self + 0x4c) + *(int64_t *)(self + 0x60));
-  ++*(uint32_t *)(self + 0x4c);
-  *(uint8_t *)(pc + 3) = value1;
+  uint8_t value1 = *(uint8_t *)((uint64_t)reinterpret_cast<uint32_t&>(pThis->Pos) + reinterpret_cast<int64_t&>(pThis->pBuffer));
+  ++reinterpret_cast<uint32_t&>(pThis->Pos);
+  reinterpret_cast<Scaleform::Render::Color*>(pc)->Channels_Alpha = value1;
 }
 
 // @f4 0x1422fb540  Scaleform/gfx/GFx_Stream.h:325

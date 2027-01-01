@@ -34200,7 +34200,7 @@
 },
 {
 "address":"0x141eef460",
-"symbol":"?hkbMirrorModifier_modify@@YAXPEAE00@Z",
+"symbol":"?hkbMirrorModifier_modify@@YAXPEAEPEAVhkbContext@@0@Z",
 "size":117
 },
 {
@@ -62835,7 +62835,7 @@
 },
 {
 "address":"0x141f72d40",
-"symbol":"?BSRetargetBodyBlend_isValid@@YA_N_K00@Z",
+"symbol":"?BSRetargetBodyBlend_isValid@@YA_NPEAVBSRetargetBodyBlend@@_K1@Z",
 "size":90
 },
 {
@@ -64995,12 +64995,12 @@
 },
 {
 "address":"0x141f652e0",
-"symbol":"?BSDirectAtCapturePoseModifier_getActiveEvents@@YAXPEAVBSDirectAtCapturePoseModifier@@PEAX@Z",
+"symbol":"?BSDirectAtCapturePoseModifier_getActiveEvents@@YAXPEAUBSDirectAtCapturePoseModifier@@PEAX@Z",
 "size":37
 },
 {
 "address":"0x141f65310",
-"symbol":"?BSDirectAtCapturePoseModifier_handleEvent@@YAXPEAVBSDirectAtCapturePoseModifier@@PEADPEBH@Z",
+"symbol":"?BSDirectAtCapturePoseModifier_handleEvent@@YAXPEAUBSDirectAtCapturePoseModifier@@PEAVhkbContext@@PEBH@Z",
 "size":29
 },
 {
@@ -67872,12 +67872,12 @@
 },
 {
 "address":"0x141f6c270",
-"symbol":"?BSLookAtCapturePoseModifier_getActiveEvents@@YAXPEAVBSLookAtCapturePoseModifier@@PEAX@Z",
+"symbol":"?BSLookAtCapturePoseModifier_getActiveEvents@@YAXPEAUBSLookAtCapturePoseModifier@@PEAX@Z",
 "size":37
 },
 {
 "address":"0x141f6c2a0",
-"symbol":"?BSLookAtCapturePoseModifier_handleEvent@@YAXPEAVBSLookAtCapturePoseModifier@@PEADPEBH@Z",
+"symbol":"?BSLookAtCapturePoseModifier_handleEvent@@YAXPEAUBSLookAtCapturePoseModifier@@PEAVhkbContext@@PEBH@Z",
 "size":29
 },
 {

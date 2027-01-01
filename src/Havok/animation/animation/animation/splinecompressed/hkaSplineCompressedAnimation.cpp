@@ -2217,7 +2217,7 @@ void hkaSplineCompressedAnimation_sampleTranslation_1(hkaSplineCompressedAnimati
     __m128 l18;
     float t0;
     if (mask == (uint8_t)0x0) {
-        *(__m128*)(out) = _mm_setzero_ps();
+        reinterpret_cast<hkVector4f*>(out)->m_quad = _mm_setzero_ps();
     } else {
         t0 = self->m_frameDuration;
         l18 = _mm_setzero_ps();

@@ -659,11 +659,23 @@ void DisplayList::AddDisplayObject(DisplayObjectBase* owner, const CharPosInfo& 
 }   // namespace ns_Scaleform_GFx_DisplayList_AddDisplayObject_CharPosInfo
 
 // @f4 0x1422053e0  Scaleform/gfx/GFx_DisplayList.cpp:339
+namespace Scaleform
+{
+namespace GFx
+{
+struct DisplayList
+{
+    char pad0[0x28];
+    unsigned short ModId; // +0x28
+};
+}
+}
+
 extern void Scaleform_GFx_DisplayList_AddEntryAtIndex(void);
 
 void Scaleform_GFx_DisplayList_AddDisplayObject(int64_t self,uint64_t owner,uint64_t index,int64_t *ch)
 {
-  ++*(short *)(self + 0x28);
+  ++reinterpret_cast<Scaleform::GFx::DisplayList*>(self)->ModId;
   Scaleform_GFx_DisplayList_AddEntryAtIndex();
   *(uint16_t *)((int64_t)ch + 0x6a) &= 0xefef;
                      ((Scaleform::GFx::DisplayObjectBase *)ch)->OnEventLoad();

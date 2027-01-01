@@ -9,6 +9,7 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "havok_base.h"
 #include "types/hkbAttachmentManager.h"
+#include "fields/hkbCharacter.h"
 
 // @f4 0x141720420  Havok/behavior/behavior/context/hkbContext.cpp:41
 namespace ns_hkbContext_ctor {
@@ -252,14 +253,21 @@ extern "C" void hkbContext_dtor(hkbContext* self)
 }   // namespace ns_hkbContext_dtor
 
 // @f4 0x141720620  Havok/behavior/behavior/context/hkbContext.cpp:98
+struct hkbWorld
+{
+    char pad0[0xF0];
+    uint64_t m_attachmentManager; // +0xF0
+    uint64_t m_physicsInterface; // +0xF8
+};
+
 uint64_t hkbContext_getPhysicsInterface(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (value1 == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0xa0);
+        const uint64_t value3 = reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::hkbCharacter*>(value2)->m_world);
         if (value3 != 0) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0xf8);
+            const uint64_t value4 = reinterpret_cast<hkbWorld*>(value3)->m_physicsInterface;
             return value4;
         }
         return value3;
@@ -307,9 +315,9 @@ uint64_t hkbContext_getAttachmentManager(uint64_t self)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
     if (value1 == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0xa0);
+        const uint64_t value3 = reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::hkbCharacter*>(value2)->m_world);
         if (value3 != 0) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0xf0);
+            const uint64_t value4 = reinterpret_cast<hkbWorld*>(value3)->m_attachmentManager;
             return value4;
         }
         return value3;

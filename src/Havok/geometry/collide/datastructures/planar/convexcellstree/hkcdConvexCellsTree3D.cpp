@@ -116,13 +116,19 @@ void* hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_hkcdPlanarGeometry(hk
 }   // namespace ns_hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_hkcdPlanarGeometry
 
 // @f4 0x141fd5700  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.cpp:53
+struct hkcdConvexCellsTree3D
+{
+    char pad0[0x40];
+    uint8_t m_buildCellConnectivity; // +0x40
+};
+
 extern uint8_t hkcdConvexCellsTree3D_vftable[];
 extern void hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_2(void);
 
 uint64_t * hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_bool(uint64_t *self,uint64_t cells,uint64_t geom,uint8_t withConnectivity)
 {
   hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_2();
-  *(uint8_t *)(self + 8) = withConnectivity;
+  reinterpret_cast<hkcdConvexCellsTree3D*>(self)->m_buildCellConnectivity = withConnectivity;
   *self = reinterpret_cast<uint64_t>(hkcdConvexCellsTree3D_vftable);
   self[5] = 0;
   self[6] = 0;

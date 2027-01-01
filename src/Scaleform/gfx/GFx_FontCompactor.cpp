@@ -1975,11 +1975,25 @@ uint64_t Scaleform_AllocatorBaseGH_261_Alloc(uint64_t arg1, uint64_t size, uint6
 }   // namespace ns_Scaleform_AllocatorBaseGH_261_Alloc
 
 // @f4 0x1424255a0  Scaleform/gfx/GFx_FontCompactor.cpp:552
+namespace Scaleform
+{
+namespace GFx
+{
+struct FontCompactor
+{
+    char pad0[0xB8];
+    unsigned __int64 GlyphInfoTable_Size; // +0xB8
+    char padC0[0x10];
+    uint64_t GlyphInfoTable_Pages; // +0xD0
+};
+}
+}
+
 void Scaleform_GFx_FontCompactor_AssignGlyphAdvance(uint64_t self, uint64_t glyphIndex, uint64_t advanceX)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xb8);
+    const uint64_t value1 = reinterpret_cast<Scaleform::GFx::FontCompactor*>(self)->GlyphInfoTable_Size;
     if (!(static_cast<uint64_t>(static_cast<uint32_t>(glyphIndex)) >= value1)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xd0);
+        const uint64_t value2 = reinterpret_cast<Scaleform::GFx::FontCompactor*>(self)->GlyphInfoTable_Pages;
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + ((static_cast<uint64_t>(static_cast<uint32_t>(glyphIndex)) >> 6) * 8));
         *reinterpret_cast<uint16_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(glyphIndex) & 0x3f)) * 8) + 0x2) = static_cast<uint16_t>(advanceX);
     }

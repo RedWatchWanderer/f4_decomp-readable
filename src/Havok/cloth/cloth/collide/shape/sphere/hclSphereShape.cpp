@@ -36,12 +36,20 @@ __m128 hkMath_quadReciprocalSquareRoot_hclSphereShape(__m128 r)
 }
 
 // @f4 0x141f89e00  Havok/cloth/cloth/collide/shape/sphere/hclSphereShape.cpp:18
+struct hclSphereShape
+{
+    char pad0[0x8];
+    unsigned int m_memSizeAndRefCount; // +0x8
+    char padC[0x4];
+    uint32_t m_type; // +0x10
+};
+
 extern unsigned char hclSphereShape_vftable[];
 
 uint64_t hclSphereShape_ctor_hkSphere(uint64_t self, uint64_t sp)
 {
-    *reinterpret_cast<uint32_t*>(self + 0x8) = 0xffff0001u;
-    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+    reinterpret_cast<hclSphereShape*>(self)->m_memSizeAndRefCount = 0xffff0001u;
+    reinterpret_cast<hclSphereShape*>(self)->m_type = 0;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hclSphereShape_vftable);
     const __m128 value4 = _mm_load_ps(reinterpret_cast<const float*>(sp));
     _mm_storeu_ps(reinterpret_cast<float*>(self + 0x20), value4);

@@ -6,6 +6,7 @@
 #include <algorithm>
 #include "havok_base.h"
 #include "types/hkCustomAttributes.h"
+#include "types/hkClassEnum.h"
 
 // @f4 0x1417c5260  Havok/common/base/reflection/hkClassEnum.cpp:46
 namespace ns_hkClassEnum_getNameOfValue {
@@ -220,12 +221,12 @@ void hkClassEnum_writeSignature(uint64_t *self,uint64_t w)
   uint64_t value2 = *self;
   uint32_t strLen = (uint32_t)hkString_strLen(value2);
   hkOArchive_writeRaw((uint64_t)(buffer38), value2, strLen);
-  int value1 = *(int *)(self + 2);
+  int value1 = reinterpret_cast<hkClassEnum*>(self)->m_numItems;
   int64_t value6 = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
-      value3 = self[1];
+      value3 = reinterpret_cast<uint64_t&>(reinterpret_cast<hkClassEnum*>(self)->m_items);
       value2 = *(uint64_t *)(value3 + 8 + index);
       strLen = (uint32_t)hkString_strLen(value2);
       hkOArchive_writeRaw((uint64_t)(buffer38), value2, strLen);

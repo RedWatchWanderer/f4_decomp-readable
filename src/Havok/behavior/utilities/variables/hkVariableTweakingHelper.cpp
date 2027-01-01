@@ -784,6 +784,7 @@ extern uint64_t hkVariableTweakingHelper_getVector4VariableIndex(uint64_t, uint6
 
 void hkVariableTweakingHelper_setTweakOn(int64_t *self,uint64_t variableName,uint8_t tweakOn)
 {
+  fields::hkVariableTweakingHelper* pThis = reinterpret_cast<fields::hkVariableTweakingHelper*>(self);
   int value1 = (int)hkVariableTweakingHelper_getBoolVariableIndex();
   if (value1 != -1) {
     *(uint8_t *)(*self + 9 + (int64_t)value1 * 0x10) = tweakOn;
@@ -791,15 +792,15 @@ void hkVariableTweakingHelper_setTweakOn(int64_t *self,uint64_t variableName,uin
   }
   value1 = (int)hkVariableTweakingHelper_getRealVariableIndex((uint64_t)(self), variableName);
   if (value1 != -1) {
-    *(uint8_t *)(self[4] + 0xc + (int64_t)value1 * 0x10) = tweakOn;
+    *(uint8_t *)(reinterpret_cast<int64_t&>(pThis->m_realVariableInfo_m_data) + 0xc + (int64_t)value1 * 0x10) = tweakOn;
   }
   value1 = (int)hkVariableTweakingHelper_getIntVariableIndex((uint64_t)(self), variableName);
   if (value1 != -1) {
-    *(uint8_t *)(self[2] + 0xc + (int64_t)value1 * 0x10) = tweakOn;
+    *(uint8_t *)(reinterpret_cast<int64_t&>(pThis->m_intVariableInfo_m_data) + 0xc + (int64_t)value1 * 0x10) = tweakOn;
   }
   value1 = (int)hkVariableTweakingHelper_getVector4VariableIndex((uint64_t)(self), variableName);
   if (value1 != -1) {
-    *(uint8_t *)((int64_t)value1 * 0x20 + 0x18 + self[6]) = tweakOn;
+    *(uint8_t *)((int64_t)value1 * 0x20 + 0x18 + reinterpret_cast<int64_t&>(pThis->m_vector4VariableInfo_m_data)) = tweakOn;
   }
 }
 

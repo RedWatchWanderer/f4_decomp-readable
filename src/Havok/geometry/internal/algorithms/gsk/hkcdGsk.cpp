@@ -662,7 +662,7 @@ __forceinline void Help_2(__int64& v1005, __int64& v1003, __int64& v1015, __int6
     }
 }
 
-void hkcdGsk_Vector4Shape_getSupportingVertex(__int64 self, __int64 direction, __int64 vertexOut)
+void hkcdGsk_Vector4Shape_getSupportingVertex(hkcdGsk_Vector4Shape* self, __int64 direction, hkcdVertex* vertexOut)
 {
     __m128 v1001;
     __int64 v1002;
@@ -695,8 +695,8 @@ void hkcdGsk_Vector4Shape_getSupportingVertex(__int64 self, __int64 direction, _
       __m128 v1028;
       v1004 = (__m128)(*(__m128*)((char*)(direction)));
       v1001 = (__m128)(v1004);
-      v1002 = *(__int64*)((char*)(self));
-      v1003 = (__int64)(*(int*)((char*)(self) + 8));
+      v1002 = reinterpret_cast<__int64&>(self->m_vertices);
+      v1003 = (__int64)(self->m_numVertices);
       v1005 = (unsigned int)(1);
       v1006 = (unsigned int)0;
       v1007 = _mm_mul_ps(v1004, *(__m128*)((char*)(v1002)));
@@ -712,7 +712,7 @@ void hkcdGsk_Vector4Shape_getSupportingVertex(__int64 self, __int64 direction, _
       v1026 = (__int64)((int)(v1006));
       v1027 = v1026 + v1026;
       v1028 = (__m128)(*(__m128*)((char*)(v1002) + (v1027)*8));
-      *(__m128*)((char*)(vertexOut)) = (__m128)(v1028);
+      vertexOut->m_quad = (__m128)(v1028);
     }
 }
 

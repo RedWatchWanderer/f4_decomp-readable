@@ -296,7 +296,7 @@ void hkbSequence_update(int64_t self,int64_t *context,float timestep)
   int64_t index3;
 
   if (((fields::hkbSequence *)self)->m_isEnabled_m_bool != '\0') {
-    value3 = context[4];
+    value3 = reinterpret_cast<int64_t&>(reinterpret_cast<hkbContext*>(context)->m_eventQueue);
     if (value3 == 0) {
       value3 = *(int64_t *)(*context + 0xb8);
     }

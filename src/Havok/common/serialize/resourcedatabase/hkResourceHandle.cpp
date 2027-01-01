@@ -269,12 +269,13 @@ extern void hkStringPtr_ctor(uint64_t);
 
 uint64_t * hkMemoryResourceHandle_ctor_hkResourceHandle(uint64_t *self)
 {
-  *(uint32_t *)(self + 1) = 0xffff0001;
+  fields::hkMemoryResourceHandle* pThis = reinterpret_cast<fields::hkMemoryResourceHandle*>(self);
+  pThis->m_memSizeAndRefCount = 0xffff0001;
   *self = reinterpret_cast<uint64_t>(hkMemoryResourceHandle_vftable);
   self[2] = 0;
   hkStringPtr_ctor((uint64_t)(self + 3));
-  self[4] = 0;
-  *(uint32_t *)(self + 5) = 0;
+  reinterpret_cast<uint64_t&>(pThis->m_references_m_data) = 0;
+  pThis->m_references_m_size = 0;
   *(uint32_t *)&((fields::hkMemoryResourceHandle *)self)->m_references_m_capacityAndFlags = 0x80000000;
   return self;
 }

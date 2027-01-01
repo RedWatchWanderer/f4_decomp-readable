@@ -3012,11 +3012,23 @@ void Scaleform_GFx_GFxPlaceObjectUnpacked_Execute(GFxPlaceObjectUnpacked* self, 
 }   // namespace ns_Scaleform_GFx_GFxPlaceObjectUnpacked_Execute
 
 // @f4 0x142315d00  Scaleform/gfx/GFx_SpriteDef.cpp:1458
+namespace Scaleform
+{
+namespace GFx
+{
+struct RemoveObject2Tag
+{
+    char pad0[0x8];
+    unsigned short Depth; // +0x8
+};
+}
+}
+
 uint64_t Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(uint64_t, uint32_t, uint64_t);
 
 void Scaleform_GFx_RemoveObject2Tag_Execute(uint64_t self, uint64_t m)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x8);
+    const uint16_t value1 = reinterpret_cast<Scaleform::GFx::RemoveObject2Tag*>(self)->Depth;
     uint32_t outputValue1 = 0x40000;
     Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(m, static_cast<uint32_t>(value1), reinterpret_cast<uintptr_t>(&outputValue1));
 }
