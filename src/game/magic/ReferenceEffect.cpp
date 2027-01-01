@@ -1202,11 +1202,6 @@ uint64_t ConcreteTempEffectFactory_ReferenceEffect_8_dtor(uint64_t self)
 
 // @f4 0x140c7cc70
 namespace ns_ConcreteTempEffectFactory_ReferenceEffect_8_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned) throw();
 void ITempEffectFactory_UnregisterFactory(uint8_t id) throw();
 
 class ITempEffectFactory
@@ -1216,9 +1211,7 @@ public:
 
     static void operator delete(void* memory) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 
@@ -1246,11 +1239,6 @@ template class ConcreteTempEffectFactory<ReferenceEffect, 8>;
 
 // @f4 0x140c7cce0
 namespace ns_ReferenceEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ReferenceEffect;
 
 void ReferenceEffect_dtor(ReferenceEffect* object);  // ReferenceEffect's destructor
@@ -1261,10 +1249,7 @@ void* ScalarDeletingDestructor(ReferenceEffect* object, unsigned int flags)
 {
     ReferenceEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1272,12 +1257,6 @@ void* ScalarDeletingDestructor(ReferenceEffect* object, unsigned int flags)
 
 // @f4 0x140c7cd40  shared/tempeffects/BSTempEffect.h:104
 namespace ns_ConcreteTempEffectFactory_ReferenceEffect_8_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
-
 class BSTempEffect;
 extern void BSTempEffect_ctor_TESObjectCELL(BSTempEffect*, TESObjectCELL*, float) throw();
 
@@ -1329,9 +1308,7 @@ public:
 template <>
 // src: PC_PDB_2019 0x140c7cd40
 BSTempEffect* ConcreteTempEffectFactory<ReferenceEffect, 8>::Create() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ReferenceEffect), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(ReferenceEffect), 0, false);
     return new (storage) ReferenceEffect;
 }
 }   // namespace ns_ConcreteTempEffectFactory_ReferenceEffect_8_Create

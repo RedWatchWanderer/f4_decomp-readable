@@ -19,12 +19,6 @@ struct Manager {
     uint8_t disabled;       // 3c
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 extern Manager* pSaveLoadManager;
 
 struct Source;
@@ -45,9 +39,7 @@ BGSSaveLoadFile* BGSSaveLoadFile_ctor(BGSSaveLoadFile* holder, Source* apFileNam
     holder->unk110 = 0;
     holder->flag = 0;
     if (!pSaveLoadManager->disabled) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1b0, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x1b0, 0, false);
         holder->pFile = memory ? BSFile_ctor_char(memory, apFileName, abWrite != 0, aiBufferSize, false) : 0;
     }
     return holder;
@@ -944,13 +936,8 @@ void BGSSaveLoadFileEntry::LoadData()
 namespace ns_BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile {
 extern "C" void BGSSaveLoadHeader_LoadHeaderData(void* self, void* a);
 extern "C" bool BGSSaveLoadManager_IsSaveFileNameCustom(void* self, void* a);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
 class BGSSaveLoadManager;
 extern "C" BGSSaveLoadManager* pSaveLoadManager;
-extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* dest, size_t size, const char* src);
 
 struct BGSSaveLoadFileEntry {
@@ -967,19 +954,13 @@ extern "C" void BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(BGSSaveLoadFileEnt
     char* ptr = static_cast<char*>(self->pFileName);
     if (BGSSaveLoadManager_IsSaveFileNameCustom(pSaveLoadManager, ptr)) {
         void* rbx = self->pLocation;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+        MemoryManager::Instance().Deallocate(rbx, false);
         int64_t len = -1;
         char* rax = static_cast<char*>(self->pFileName);
         do {
             ++len;
         } while (rax[len] != 0);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (uint64_t)(len + 1), 0, false);
+        void* mem = MemoryManager::Instance().Allocate((uint64_t)(len + 1), 0, false);
         self->pLocation = mem;
         strcpy_s(static_cast<char*>(mem), (size_t)(len + 1), static_cast<const char*>(self->pFileName));
     }

@@ -3953,12 +3953,8 @@ namespace ns_VATSMenu_lambda_3b9b62ad_operator_call {
 struct VATSCommand;
 struct HitData;
 
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
 
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void* MemoryManager_Allocate(void*, int, int, int);
 extern "C" VATSCommand* VATSCommand_ctor(void*);
 extern "C" void VATSMenuPrivate_SetVATSCommandValues(VATSCommand*, void*);
 extern "C" bool ActionPoints_IsAttackAction(int);
@@ -3990,12 +3986,7 @@ int VATSMenu_lambda_3b9b62ad_operator_call(void* apThis, ActionInfo* arAction)
     void* allocation;
     VATSCommand* command;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    allocation = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x130, 0, 0);
+    allocation = MemoryManager::Instance().Allocate(0x130, 0, false);
     if (allocation != 0)
     {
         command = VATSCommand_ctor(allocation);
@@ -5565,13 +5556,8 @@ uint32_t BSTArray_Add_ActionPoints(Object* array, uint32_t aP0, float aP1, RefOb
 
 // @f4 0x140be0570  bsmenu/components/BSGFxDisplayObject.h:72
 namespace ns_BSGFxDisplayObject_AddChild_BSTSmallArray {
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* flag);
-extern "C" void* MemoryManager_Allocate(void* manager, uint64_t size, bool aligned, uint32_t extra);
 extern "C" void* VATSMenuPrivate_VatsMenuObj_FXPartInfo_ctor(void* memory, void* first, void* third);
 extern "C" void BSTArray_Add_FXPartInfo(void* list, void* item);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
 
 // The list the item is added to: a flag word, an inline/heap union at +8 and a count at +0x88.
 // src: reasoned name
@@ -5587,9 +5573,7 @@ struct BSTSmallArray {
 // src: reasoned name
 void* AddItem(void* first, BSTSmallArray* arArray, void* arInit)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x218, false, 0);
+    void* memory = MemoryManager::Instance().Allocate(0x218, false, false);
     if (memory != NULL)
         memory = VATSMenuPrivate_VatsMenuObj_FXPartInfo_ctor(memory, first, arInit);
     BSTArray_Add_FXPartInfo(arArray, memory);
@@ -5606,21 +5590,6 @@ void* AddItem(void* first, BSTSmallArray* arArray, void* arInit)
 
 // @f4 0x140be0610  bsmenu/components/BSGFxFunctionHandler.h:122
 namespace ns_UsesBSGFXFunctionHandler_AddFunction_VATSMenuPrivate_VatsMenuObj {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
-}
-
 // First base of the VATS menu object: 0x28 bytes with its own vtable.
 struct VatsPrimaryBase {
     virtual void Unk00();
@@ -5685,7 +5654,7 @@ struct UsesBSGFXFunctionHandler : BSTArrayHeapAllocator, BSTArrayBase {
 // Binds a method of the VATS menu object into a new callback and appends it to the array (a null entry when allocation fails).
 void UsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_VATSMenuPrivate_VatsMenuObj(VatsMenuObj* arOwner, VatsFunction::Method pMemberFunc, void* arFuncName, void* arFlashTarget)
 {
-    void* memory = MemoryManager_Allocate(GetMemoryManager(), sizeof(VatsFunction), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(VatsFunction), 0, false);
     VatsFunction* function = memory ? ConstructVatsFunction(memory, arOwner, pMemberFunc, arFuncName, arFlashTarget) : 0;
     PushBack(function);
 }
@@ -5943,10 +5912,6 @@ namespace ns_BSTArray_ConstructItems_PartInfo {
 
 
 class BGSBodyPart;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool) throw();
 
 class VatsEffectTarget;
 extern void VatsEffectTarget_dtor(VatsEffectTarget*) throw();
@@ -5959,9 +5924,7 @@ public:
     }
     ~VatsEffectTarget() { VatsEffectTarget_dtor(this); }
     static void operator delete(void* object) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 };
 
@@ -9455,11 +9418,7 @@ struct BSTSmartPointer_VatsEffectTarget {
     VatsEffectTarget* pPtr;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
 void VatsEffectTarget_dtor(VatsEffectTarget* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
 BSTSmartPointer_VatsEffectTarget* BSTSmartPointer_operator_assign_VatsEffectTarget(BSTSmartPointer_VatsEffectTarget* handle, BSTSmartPointer_VatsEffectTarget* aRhs)
@@ -9472,9 +9431,7 @@ BSTSmartPointer_VatsEffectTarget* BSTSmartPointer_operator_assign_VatsEffectTarg
         handle->pPtr = incoming;
         if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0) {
             VatsEffectTarget_dtor(previous);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(previous, false);
+            MemoryManager::Instance().Deallocate(previous, false);
         }
     }
     return handle;
@@ -9512,24 +9469,6 @@ std_unique_ptr_VATSMenuPrivate_VatsMenuObj* __fastcall std_unique_ptr_VATSMenuPr
 
 // @f4 0x140be4e30
 namespace ns_Scaleform_RefCountImplCore_vector_deleting_dtor {
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state) throw();  // one-time singleton setup
-	void Deallocate(void* a_block, bool a_aligned) throw();
-
-	static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
-extern int32_t MemoryManager_Instance_uiinitFence;        // its init state (2 = ready)
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Instance_cbuffer;
-}
-
 // src: reasoned - vector deleting destructor of a 16-byte element type (count stored 8 bytes before the array).
 struct RefCountImplCore
 {
@@ -9551,12 +9490,12 @@ void* RefCountImplCore::Scaleform_RefCountImplCore_vector_deleting_dtor(uint32_t
 		while (--count >= 0)
 			(--element)->~RefCountImplCore();
 		if (a_flags & 1)
-			MemoryManager::GetSingleton().Deallocate(header, false);
+			MemoryManager::Instance().Deallocate(header, false);
 		return header;
 	}
 	this->~RefCountImplCore();
 	if (a_flags & 1)
-		MemoryManager::GetSingleton().Deallocate(this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	return this;
 }
 }   // namespace ns_Scaleform_RefCountImplCore_vector_deleting_dtor
@@ -9564,18 +9503,11 @@ void* RefCountImplCore::Scaleform_RefCountImplCore_vector_deleting_dtor(uint32_t
 // @f4 0x140be4f70
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_26 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_26(void** self, uint32_t flags) {
@@ -9590,18 +9522,11 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_2
 // @f4 0x140be4fc0
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_896 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_896(void** self, uint32_t flags) {
@@ -9616,18 +9541,11 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_8
 // @f4 0x140be5010
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_168 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_168(void** self, uint32_t flags) {
@@ -9642,18 +9560,11 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1
 // @f4 0x140be5060
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_2944 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_2944(void** self, uint32_t flags) {
@@ -9667,11 +9578,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_2
 
 // @f4 0x140be50b0
 namespace ns_BSTEventSink_scalar_deleting_dtor_ShowingVATSCritAnim {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ShowingVATSCritAnim;
 
 template <class TEvent> class BSTEventSink;
@@ -9691,10 +9597,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<ShowingVATSCrit
 {
     object->BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9702,10 +9605,6 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<ShowingVATSCrit
 
 // @f4 0x140be5100
 namespace ns_BSTFunction_VATSMenuPrivate_VatsMenuObj_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Object
 {
 	void** pVtable;
@@ -9719,9 +9618,7 @@ Object* BSTFunction_VATSMenuPrivate_VatsMenuObj_scalar_deleting_dtor(Object* apT
 	BSGFxFunctionBase_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -9737,11 +9634,7 @@ struct Object
     unsigned char mb0; // +0xb0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_Clear(void*, unsigned char);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 
 void* BSTSmallArray_VATSMenuPrivate_ActionInfo_3_scalar_deleting_dtor(Object* apArg1, int apArg2)
@@ -9750,11 +9643,7 @@ void* BSTSmallArray_VATSMenuPrivate_ActionInfo_3_scalar_deleting_dtor(Object* ap
     BSTArrayBase_dtor(&apArg1->mb0);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -9762,11 +9651,6 @@ void* BSTSmallArray_VATSMenuPrivate_ActionInfo_3_scalar_deleting_dtor(Object* ap
 
 // @f4 0x140be51d0
 namespace ns_BSTValueEventSource_ShowingVATSCritAnim_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ShowingVATSCritAnim;
 
 template <class T> class BSTValueEventSource;
@@ -9779,10 +9663,7 @@ void* ScalarDeletingDestructor(BSTValueEventSource<ShowingVATSCritAnim>* object,
 {
     BSTValueEventSource_ShowingVATSCritAnim_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9849,11 +9730,6 @@ struct std_unique_ptr_VATSMenuPrivate_VatsMenuObj_FXPartInfo {
     FXPartInfo* _Myptr;
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one owned object, written out).
 // Deletes the object, and returns the holder's memory to the engine heap when bit 0 of flags is set.
 std_unique_ptr_VATSMenuPrivate_VatsMenuObj_FXPartInfo* std_unique_ptr_scalar_deleting_dtor_VATSMenuPrivate(std_unique_ptr_VATSMenuPrivate_VatsMenuObj_FXPartInfo* holder, uint32_t flags)
@@ -9862,10 +9738,7 @@ std_unique_ptr_VATSMenuPrivate_VatsMenuObj_FXPartInfo* std_unique_ptr_scalar_del
         delete holder->_Myptr;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
     return holder;
 }
@@ -9929,11 +9802,6 @@ struct NiRefObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* VATSMenuPrivate_ActionInfo_scalar_deleting_dtor(ActionInfo* apArg1, int apArg2)
 {
     if (apArg1->spAimObj != 0)
@@ -9958,11 +9826,7 @@ void* VATSMenuPrivate_ActionInfo_scalar_deleting_dtor(ActionInfo* apArg1, int ap
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -9970,10 +9834,6 @@ void* VATSMenuPrivate_ActionInfo_scalar_deleting_dtor(ActionInfo* apArg1, int ap
 
 // @f4 0x140be5400
 namespace ns_VATSMenuPrivate_VatsMenuObj_FXPartInfo_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Memberb0
 {
 	char data[0xb0];
@@ -9995,9 +9855,7 @@ FXPartInfo* VATSMenuPrivate_VatsMenuObj_FXPartInfo_scalar_deleting_dtor(FXPartIn
 	BSGFxShaderFXTarget_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -10051,22 +9909,12 @@ namespace ns_HUDActionPointData_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x140be54c0
 
 extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];        // cbuffer
-    extern unsigned int MemoryManager_Instance_uiinitFence;  // uiinitFence
     extern char IUIMessageData_vftable[];        // ??_7IUIMessageData@@6B@
-    void MemoryManager_UpdateInitState(char*, unsigned int*);   // MemoryManager::UpdateInitState
     void Deallocate(char*, void*, bool);     // MemoryManager::Deallocate
     void BSTArrayBase_dtor(void*);                  // BSTArrayBase::~BSTArrayBase
     void BSTSmallArrayHeapAllocatorCore_Deallocate(void*);                  // BSTSmallArrayHeapAllocatorCore::Deallocate
     void BSFixedString_dtor(void*);                  // BSFixedString::~BSFixedString
     void UIMessage_dtor(void*);                  // UIMessage::~UIMessage
-}
-
-inline MemoryManager& MemMgr()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *(MemoryManager*)MemoryManager_Instance_cbuffer;
 }
 
 struct SmallAlloc
@@ -10101,7 +9949,7 @@ void* HUDActionPointData_scalar_deleting_dtor(HUDActionPointData* p, unsigned in
     p->m_vptr = IUIMessageData_vftable;
     UIMessage_dtor(p);
     if (flags & 1)
-        MemMgr().Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     return p;
 }
 }   // namespace ns_HUDActionPointData_scalar_deleting_dtor
@@ -10118,11 +9966,7 @@ void* VATSMenuPrivate_PartInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
     VATSMenuPrivate_PartInfo_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -10137,12 +9981,7 @@ struct PotentialVATSTarget
     VatsEffectTarget* spOcclusionTarget;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void VatsEffectTarget_dtor(VatsEffectTarget* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* object, bool releaseMemory);
 
 PotentialVATSTarget* VATSMenuPrivate_PotentialVATSTarget_scalar_deleting_dtor(PotentialVATSTarget* object, uint32_t flags)
 {
@@ -10152,16 +9991,12 @@ PotentialVATSTarget* VATSMenuPrivate_PotentialVATSTarget_scalar_deleting_dtor(Po
         if (_InterlockedDecrement(&member->uiRefCount) == 0)
         {
             VatsEffectTarget_dtor(member);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, member, false);
+            MemoryManager::Instance().Deallocate(member, false);
         }
     }
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -10169,10 +10004,6 @@ PotentialVATSTarget* VATSMenuPrivate_PotentialVATSTarget_scalar_deleting_dtor(Po
 
 // @f4 0x140be5670
 namespace ns_Scaleform_RefCountImpl_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
 void* Scaleform_RefCountImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -10180,11 +10011,7 @@ void* Scaleform_RefCountImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -10238,11 +10065,6 @@ void *VATSMenu::VATSMenu_scalar_deleting_dtor(unsigned int flag)
 
 // @f4 0x140be5750
 namespace ns_VATSMenuPrivate_VatsMenuObj_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace VATSMenuPrivate {
     class VatsMenuObj;
 }
@@ -10255,10 +10077,7 @@ void* ScalarDeletingDestructor(VATSMenuPrivate::VatsMenuObj* object, unsigned in
 {
     VATSMenuPrivate_VatsMenuObj_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -10894,15 +10713,9 @@ template void BSTArray<BSTTuple<TESObjectREFR*,BGSBodyPart const*>, BSScrapArray
 
 // @f4 0x140be5fe0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_VATSMenuPrivate_PotentialVATSTarget_BSTArrayHeapAllocator_Clear {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
 static inline void HeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct VatsEffectTarget {
@@ -11403,11 +11216,6 @@ void BSTArray_DestructItems_ActionInfo_168(ElementArray* object, uint32_t aiStar
 
 // @f4 0x140be64e0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_PotentialVATSTarget {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool) throw();
-
 class VatsEffectTarget;
 extern void VatsEffectTarget_dtor(VatsEffectTarget*) throw();
 
@@ -11419,9 +11227,7 @@ public:
     }
     ~VatsEffectTarget() { VatsEffectTarget_dtor(this); }
     static void operator delete(void* object) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 };
 

@@ -25,6 +25,7 @@
 #include "layout/NiPointer_NiAVObject.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "MemoryManager.h"
 
 // @f4 0x140d307b0  bscore/BSTArray.inl:1478
 namespace DeferredDeleter { class QueueStatusEvent; }
@@ -3004,10 +3005,6 @@ void ClearItem<MovieResource, 1>::Run(MovieResource& arItem)
 // @f4 0x140d354c0  bssystem/IDeferredDeleter.h:248
 namespace ns_QueueInternals_ClearItem_Run_BSTSmartPointer {
 extern "C" void BipedAnim_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct RefCounted {
     volatile long uiRefCount;
@@ -3024,10 +3021,7 @@ extern "C" void QueueInternals_ClearItem_Run_BSTSmartPointer(RefCounted** arItem
         return;
     }
     BipedAnim_dtor(obj);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
+    MemoryManager::Instance().Deallocate(obj, false);
 }
 }   // namespace ns_QueueInternals_ClearItem_Run_BSTSmartPointer
 

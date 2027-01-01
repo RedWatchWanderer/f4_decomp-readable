@@ -14,6 +14,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "MemoryManager.h"
 
 // @f4 0x140ba8aa0  game/interface/menus/PromptMenu.cpp:29
 extern float fPrompt_DurationSecs_uValue_str;
@@ -281,19 +282,12 @@ struct std_unique_ptr_BSGFxShaderFXTarget {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_36(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_36
@@ -393,11 +387,7 @@ struct IPromptMenuRequest
     void* strPromptMessage; // +0x18
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IPromptMenuRequest_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* BSFixedStringCS_dtor(void*, int);
 
@@ -408,11 +398,7 @@ void* IPromptMenuRequest_scalar_deleting_dtor(IPromptMenuRequest* apArg1, int ap
     BSFixedString_dtor(&apArg1->m10);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -458,11 +444,7 @@ struct IPromptMenuRequest
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IUIMessageData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* UIMessage_dtor(void*);
 
 void* PromptMenuData_scalar_deleting_dtor(PromptMenuData* apArg1, int apArg2)
@@ -479,11 +461,7 @@ void* PromptMenuData_scalar_deleting_dtor(PromptMenuData* apArg1, int apArg2)
     UIMessage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -724,22 +702,14 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PromptMenu()
 
 // @f4 0x142bcfcc0
 namespace ns_atexit_PromptMenu_Call_strtemp {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* strtemp;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void atexit_PromptMenu_Call_strtemp()
 {
     void* rbx = strtemp;
     if (rbx != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
+        MemoryManager::Instance().Deallocate(rbx, false);
         strtemp = 0;
     }
 }

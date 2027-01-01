@@ -42,6 +42,7 @@
 #include "layout/BSTList_CollisionSoundHistoryItem.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "MemoryManager.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class BGSFootstepSet;
@@ -1565,26 +1566,6 @@ namespace ns_BSTList_AddBack_BGSImpactManager {
 // Appends a copy of a collision-sound history item to the impact manager's circular list, creating the list's
 // sentinel node first when needed. False when an allocation fails.
 
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage (cbuffer)
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence (uiinitFence)
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
 // src: PC_PDB_2019 (BSTListNode<T>)
 template <class T>
 class BSTListNode
@@ -1602,7 +1583,7 @@ class BSTListHeapAllocator
 public:
     BSTListNode<T>* AllocateNode()
     {
-        return (BSTListNode<T>*)MemoryManager::GetSingleton().Allocate(sizeof(BSTListNode<T>), 0, false);
+        return (BSTListNode<T>*)MemoryManager::Instance().Allocate(sizeof(BSTListNode<T>), 0, false);
     }
 };
 
@@ -1683,20 +1664,9 @@ template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BGSImpactManager::Ha
 
 // @f4 0x140d1ccc0  bscore/bstlist.inl:1306
 namespace ns_BSTListHeapAllocator_BGSImpactManager_CollisionSoundHistoryItem_Allocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* BSTListHeapAllocator_BGSImpactManager_CollisionSoundHistoryItem_Allocate()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 32, 0, false);
+    return MemoryManager::Instance().Allocate(32, 0, false);
 }
 }   // namespace ns_BSTListHeapAllocator_BGSImpactManager_CollisionSoundHistoryItem_Allocate
 
@@ -1772,22 +1742,13 @@ extern "C" void BSTListNode_BGSImpactManager_CollisionSoundHistoryItem_Construct
 
 // @f4 0x140d1ce10  bscore/bstlist.inl:1057
 namespace ns_BSTList_CreateList_BGSImpactManager {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 struct BSTList {
     void** pList;
 };
 
 extern "C" bool BSTList_CreateList_BGSImpactManager(BSTList* self)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* p = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    void* p = MemoryManager::Instance().Allocate(0x20, 0, false);
     self->pList = (void**)p;
     if (p != nullptr) {
         *(void**)p = p;
@@ -1800,25 +1761,6 @@ extern "C" bool BSTList_CreateList_BGSImpactManager(BSTList* self)
 
 // @f4 0x140d1ce70  bscore/bstlist.inl:1095
 namespace ns_BSTList_CreateNode_BGSImpactManager {
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    static MemoryManager& GetSingleton();
-protected:
-    static void UpdateInitState(char* apManager, uint32_t* apState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct CollisionSoundHistoryItem
 {
     uint64_t uiData0;
@@ -1839,7 +1781,7 @@ struct HistoryList
 
 BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* HistoryList::BSTList_CreateNode_BGSImpactManager(const CollisionSoundHistoryItem& aP0)
 {
-    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pNode = (BSTListNode_BGSImpactManager_CollisionSoundHistoryItem*)MemoryManager::GetSingleton().Allocate(sizeof(BSTListNode_BGSImpactManager_CollisionSoundHistoryItem), 0, false);
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pNode = (BSTListNode_BGSImpactManager_CollisionSoundHistoryItem*)MemoryManager::Instance().Allocate(sizeof(BSTListNode_BGSImpactManager_CollisionSoundHistoryItem), 0, false);
     if (pNode)
         new (&pNode->Data) CollisionSoundHistoryItem(aP0);
     return pNode;
@@ -1848,20 +1790,9 @@ BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* HistoryList::BSTList_Cre
 
 // @f4 0x140d1ced0  bscore/bstlist.inl:1314
 namespace ns_BSTListHeapAllocator_Deallocate_BGSImpactManager {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTListHeapAllocator_Deallocate_BGSImpactManager(void*, void* apNode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apNode, false);
+    MemoryManager::Instance().Deallocate(apNode, false);
 }
 }   // namespace ns_BSTListHeapAllocator_Deallocate_BGSImpactManager
 
@@ -2036,12 +1967,6 @@ bool PlayOneShot(BSSoundHandle* arSoundHandle, Object* apSoundForm, Subject* arL
 
 // @f4 0x140d1d160  bscore/bstlist.inl:892
 namespace ns_BSTList_RemoveAt {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 struct BSTListNode_BGSImpactManager_CollisionSoundHistoryItem
 {
     BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pNext;       // 0x00
@@ -2049,9 +1974,7 @@ struct BSTListNode_BGSImpactManager_CollisionSoundHistoryItem
 
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 

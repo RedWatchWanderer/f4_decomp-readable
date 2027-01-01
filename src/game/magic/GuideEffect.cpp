@@ -659,24 +659,6 @@ PtrHolder* PtrHolder::NiPointer_Hazard_operator_assign(RefObject* rhs)
 
 // @f4 0x140c5e730
 namespace ns_GuideEffect_scalar_deleting_dtor {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) throw();
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned) throw();
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 void BSTArrayBase_dtor(BSTArrayBase* base) throw();                // BSTArrayBase destructor
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw(); // BSTArrayHeapAllocator destructor
 
@@ -715,7 +697,7 @@ GuideEffect* GuideEffect::GuideEffect_scalar_deleting_dtor(uint32_t flags)
     ActiveEffect_dtor(this);
     if (flags & 1)
     {
-        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

@@ -20,11 +20,6 @@
 
 // @f4 0x140b65b70  game/interface/menus/MainMenu_ModManager.cpp:1337
 namespace ns_ModManager_PopulateModData {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* buffer, uint32_t* initFence);
-
-
 class DynamicMemoryManagementPol
 {
 public:
@@ -835,31 +830,6 @@ void ModManager::SetLoadedPlugins(bool abRefreshData)
 // @f4 0x140b6c020  game/interface/menus/MainMenu_ModManager.cpp:2280
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_CreateQuickAccount {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -1023,7 +993,7 @@ public:
     {
         C* string = pString;
         if (string) {
-            MemoryManager::GetSingleton().Deallocate(string, false);
+            MemoryManager::Instance().Deallocate(string, false);
             pString = 0;
         }
     }
@@ -1078,8 +1048,8 @@ namespace ModManager {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         virtual ~AsyncModRequest();
 
         uint64_t handle;
@@ -1897,26 +1867,10 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 
-// The engine heap and its initialisation state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState.  src: f4decomp_symbols.json
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int32_t* apState);
-
-// The engine heap, initialised on first use.
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // The heap policy of a BSStringT.  src: PC_PDB_2019 DynamicMemoryManagementPol
 class DynamicMemoryManagementPol {
 public:
-    static void Deallocate(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    static void Deallocate(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 // A string on the heap.  src: PC_PDB_2019 BSStringT (layout), f4decomp_symbols.json (Set)
@@ -2056,7 +2010,7 @@ public:
     virtual ~IMessageBoxCallback();
     virtual void operator()(char acButtonPressed) = 0;
 
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     void operator delete(void* apMemory) { DynamicMemoryManagementPol::Deallocate(apMemory); }
 };
 

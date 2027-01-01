@@ -1670,10 +1670,8 @@ struct LocalBuffer
     unsigned char data[0x50];
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSLoadFormBuffer_vftable[];
 extern unsigned char AnimationStreamLoadGame_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 
 void ReferenceEffect_FinishLoadGame(void*, void*, void*, void*);
 void* BGSLoadFormData_ctor(void*);
@@ -1684,8 +1682,6 @@ unsigned char IAnimationGraphManagerHolder_LoadAnimationGraphManager(void*, void
 void* TESObjectREFR_LoadControllerManager(void*, void*, float);
 void* AnimationStreamLoadGame_dtor(void*);
 void* NiControllerManager_GetNiControllerManager(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void SummonPlacementEffect_FinishLoadGame(SummonPlacementEffect* apThis, void* apLoadGameBuffer, void* apArg1, void* apArg2)
 {
@@ -1724,11 +1720,7 @@ void SummonPlacementEffect_FinishLoadGame(SummonPlacementEffect* apThis, void* a
 
     BGSLoadGameSubBuffer* sub = (BGSLoadGameSubBuffer*)((uint8_t*)apThis + 0x88);
     void* buffer = sub->Buffer;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, buffer, 0);
+    MemoryManager::Instance().Deallocate(buffer, false);
     sub->Buffer = 0;
 }
 }   // namespace ns_SummonPlacementEffect_FinishLoadGame
@@ -2287,13 +2279,9 @@ struct Object
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char ITempEffectFactory_vftable[];
 extern unsigned char ConcreteTempEffectFactory_SummonPlacementEffect_11_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* ITempEffectFactory_UnregisterFactory(unsigned char, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* ConcreteTempEffectFactory_SummonPlacementEffect_11_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
@@ -2302,11 +2290,7 @@ void* ConcreteTempEffectFactory_SummonPlacementEffect_11_scalar_deleting_dtor(Ob
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2314,11 +2298,6 @@ void* ConcreteTempEffectFactory_SummonPlacementEffect_11_scalar_deleting_dtor(Ob
 
 // @f4 0x140c87a90
 namespace ns_BSPathing_CheckLineOfSightFilter_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AUCheckLineOfSightFilter@BSPathing@@)
 class BSPathing {
 public:
@@ -2334,10 +2313,7 @@ void* ScalarDeletingDestructor(BSPathing::CheckLineOfSightFilter* object, unsign
 {
     object->BSPathing::CheckLineOfSightFilter::~CheckLineOfSightFilter();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2345,11 +2321,6 @@ void* ScalarDeletingDestructor(BSPathing::CheckLineOfSightFilter* object, unsign
 
 // @f4 0x140c87ae0
 namespace ns_CheckLineOfSightFilterMisc_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AUCheckLineOfSightFilter@BSPathing@@)
 class BSPathing {
 public:
@@ -2371,10 +2342,7 @@ void* ScalarDeletingDestructor(CheckLineOfSightFilterMisc* object, unsigned int 
 {
     object->CheckLineOfSightFilterMisc::~CheckLineOfSightFilterMisc();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2382,12 +2350,6 @@ void* ScalarDeletingDestructor(CheckLineOfSightFilterMisc* object, unsigned int 
 
 // @f4 0x140c87b30
 namespace ns_SummonCreatureEffect_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 class SummonPlacementEffect
 {
 public:
@@ -2423,9 +2385,7 @@ class SummonCreatureEffect : public Base_ActiveEffect_dtor
 public:
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     virtual ~SummonCreatureEffect() throw();
@@ -2451,11 +2411,6 @@ void* SummonCreatureEffect::SummonCreatureEffect_scalar_deleting_dtor(uint32_t f
 
 // @f4 0x140c87bb0
 namespace ns_SummonPlacementEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class SummonPlacementEffect;
 
 void SummonPlacementEffect_dtor(SummonPlacementEffect* object);  // SummonPlacementEffect's destructor
@@ -2466,10 +2421,7 @@ void* ScalarDeletingDestructor(SummonPlacementEffect* object, unsigned int flags
 {
     SummonPlacementEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2505,7 +2457,6 @@ uint32_t BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_SummonCreatureEff
 }
 
 // @f4 0x140c87cb0  shared/tempeffects/BSTempEffect.h:104
-class MemoryManager;
 class SummonPlacementEffect;
 enum class TEMP_EFFECT_TYPE : int;
 
@@ -2529,12 +2480,9 @@ public:
 SummonPlacementEffect* ConcreteTempEffectFactory<SummonPlacementEffect, static_cast<TEMP_EFFECT_TYPE>(11)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0xa0;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return SummonPlacementEffect_ctor_SummonCreatureEffect(storage);
     }

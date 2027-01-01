@@ -2751,11 +2751,6 @@ bool BGSLoadGameBuffer_LoadFormID_TESEffectShader(Reader* reader, TESEffectShade
 
 // @f4 0x140c7e860
 namespace ns_WeaponEnchantmentController_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVReferenceEffectController@@)
 class ReferenceEffectController {
 public:
@@ -2774,10 +2769,7 @@ void* ScalarDeletingDestructor(WeaponEnchantmentController* object, unsigned int
 {
     object->WeaponEnchantmentController::~WeaponEnchantmentController();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

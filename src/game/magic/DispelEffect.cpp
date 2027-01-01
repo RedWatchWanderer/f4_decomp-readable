@@ -483,11 +483,6 @@ int Ctx::DispelAppropriateEffectsVisitor_operator_call(BSTSmartPointer_ActiveEff
 
 // @f4 0x140c5c8d0
 namespace ns_DispelEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class DispelEffect;
 
 void ActiveEffect_dtor(DispelEffect* object);  // DispelEffect's destructor
@@ -498,10 +493,7 @@ void* ScalarDeletingDestructor(DispelEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

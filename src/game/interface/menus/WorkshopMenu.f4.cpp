@@ -2018,19 +2018,11 @@ void WorkshopMenu::ShowWorkshopMenu()
 // @f4 0x140befd70  game/interface/menus/WorkshopMenu.cpp:894
 namespace ns_WorkshopMenu_HideWorkshopMenu {
 class IPromptMenuRequest;
-class MemoryManager;
 class UIMessageQueue;
 enum UI_MESSAGE_TYPE {};
 class WorkshopMenu;
 namespace nsPromptMenu { void ShowMenu(IPromptMenuRequest *); }
 namespace InterfaceStrings { BSFixedString const & QWorkshopMenu(); }
-class MemoryManager {
-    friend class WorkshopMenu;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 class UIMessageQueue {
 public:
     void AddMessage(BSFixedString const &, UI_MESSAGE_TYPE);
@@ -2040,8 +2032,6 @@ public:
     static void HideWorkshopMenu(bool aAllowReentry);
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2063,10 +2053,7 @@ void WorkshopMenu::HideWorkshopMenu(bool aAllowReentry)
 
     MemoryContextScope ctx0(0x42);
     if (aAllowReentry) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
+        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x28, 0, false)));
         v2 = (uint8_t *)0x0;
         nsPromptMenu::ShowMenu((IPromptMenuRequest *)((this_00 != (uint8_t *)0x0 ? (uint8_t *)nsWorkshopMenu_WorkshopMenuPromptRequest_ctor(this_00) : v2)));
     }

@@ -347,17 +347,9 @@ extern class MagicTarget *MagicTarget_GetMagicTargetByNumericID(unsigned int aiF
 extern class TESForm *TESForm_GetFormByNumericID(unsigned int aiSearchID);
 extern unsigned int BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadGameBuffer *self);
 extern void SaveGameWarning_char(char const *arg0, ...);
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned int auiAlignment, bool abAlignmentRequired);
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 struct HeapAllocated {
   static void *operator new(size_t bytes) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                         bytes, 0, false);
+    return MemoryManager::Instance().Allocate(bytes, 0, false);
   }
 };
 class TESBoundObject : public TESForm {};
@@ -515,15 +507,11 @@ struct ReplaceTagsFunc
     void* pEndTagFormat;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern bool MemoryManager_Instance_cbuffer[];
 extern __declspec(thread) int etMemContextS;
 
 char* BGSLocalizedString_QString(void*) throw();
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, char*, uint64_t) throw();
 __declspec(noalias) void ReplaceTagsWithText_ActiveEffectReplaceTagsFunc(void*, ReplaceTagsFunc*) throw();
-__declspec(noalias) void MemoryManager_UpdateInitState(void*, void*) throw();
-void MemoryManager_Deallocate(void*, void*, int);
 
 struct ContextGuard {
     int saved;
@@ -552,11 +540,7 @@ void ActiveEffect::GetDescription(void* arBuffer, char* apBeginTagFormat, uint8_
     void* allocated = func.cBuffer_pString;
     if (allocated != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, allocated, 0);
+        MemoryManager::Instance().Deallocate(allocated, false);
     }
 }
 }   // namespace ns_ActiveEffect_GetDescription

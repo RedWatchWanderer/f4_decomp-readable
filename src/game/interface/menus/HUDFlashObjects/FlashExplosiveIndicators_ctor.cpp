@@ -8,31 +8,14 @@
 #include "BSTEventSink.h"
 #include "types/HUDModeInitParams.h"
 #include "types/ApplyColorUpdateEvent.h"
+#include "MemoryManager.h"
 
 extern SettingT<INISettingCollection> HUDNamespace_iMaxExplosiveIndicators;   // iMaxExplosiveIndicators:Interface
-
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t uiSize, unsigned int uiAlignment, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
 
 // The game's global new: its heap, no failure check (same body as the game's own copy at 0x1400030d0).
 inline void* __cdecl operator new(size_t uiSize)
 {
-    return MemoryManager::GetSingleton().Allocate(uiSize, 0, false);
+    return MemoryManager::Instance().Allocate(uiSize, 0, false);
 }
 
 namespace BSStringPool { class Entry; }

@@ -3453,9 +3453,6 @@ Variable TypeTraits<BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount> >:
 
 // @f4 0x141325100  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSScript_BoundScript {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
 class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
@@ -3476,9 +3473,7 @@ class BoundScript : public BSIntrusiveRefCounted {
 public:
     ~BoundScript() { BSScript_BoundScript_ClearProperties(this); }
     static void operator delete(void* ptr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
+        MemoryManager::Instance().Deallocate(ptr, false);
     }
 };
 }

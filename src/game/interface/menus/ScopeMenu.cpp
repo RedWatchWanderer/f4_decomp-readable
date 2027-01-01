@@ -1013,10 +1013,6 @@ namespace ns_ScopeMenuUtil_FadeCallback_scalar_deleting_dtor {
 // Releases the owned object, installs the IFadeDoneCallback vtable, and optionally re-registers the callback.
 
 extern "C" void Scaleform_RefCountImpl_Release(void*);
-extern "C" void MemoryManager_UpdateInitState(char*, int32_t*);
-extern "C" void MemoryManager_Deallocate(char*, void*, int);
-extern "C" char  MemoryManager_Instance_cbuffer[];
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" char  IFadeDoneCallback_vftable[];   // ??_7IFadeDoneCallback@@6B@
 
 struct FadeCallback {
@@ -1033,9 +1029,7 @@ FadeCallback* ScopeMenuUtil_FadeCallback_scalar_deleting_dtor(FadeCallback* self
         Scaleform_RefCountImpl_Release(owned);
     self->vtable = IFadeDoneCallback_vftable;
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

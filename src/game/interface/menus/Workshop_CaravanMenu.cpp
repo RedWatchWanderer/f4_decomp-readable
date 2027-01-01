@@ -708,9 +708,6 @@ struct IVirtualMachine {
     virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* result, Object** object, int flag);
 ObjectTypeInfo* BSScript_TypeInfo_GetObjectTypeInfo(TypeInfo* type);
 void* BSFixedString_QString(void* key);
@@ -720,8 +717,6 @@ void BSScript_Variable_Cleanup(BSScript_Variable* variable);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, Object** object);
 int BSScript_Object_DecRef(Object* object);
 void BSScript_Object_dtor(Object* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Drops one reference and frees the object when it was the last.
 inline void ReleaseObject(Object* object)
@@ -729,9 +724,7 @@ inline void ReleaseObject(Object* object)
     if (object != 0) {
         if (BSScript_Object_DecRef(object) == 0) {
             BSScript_Object_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 }
@@ -1227,20 +1220,13 @@ struct std_unique_ptr_nsWS_Caravan_MessageData
 	nsWS_Caravan_MessageData* _Myptr;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* nsWS_Caravan_MessageData_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void UIMessage_ctor(nsWS_Caravan_MessageData*);
 void nsWS_Caravan_MessageData_Clear(nsWS_Caravan_MessageData*);
 
 std_unique_ptr_nsWS_Caravan_MessageData* UIMessageDataFactory_CreateT_nsWS_Caravan_MessageData(std_unique_ptr_nsWS_Caravan_MessageData* apThis)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	nsWS_Caravan_MessageData* r1 = static_cast<nsWS_Caravan_MessageData*>(MemoryManager_Instance_cbuffer.Allocate(0x68, 0, false));
+	nsWS_Caravan_MessageData* r1 = static_cast<nsWS_Caravan_MessageData*>(MemoryManager::Instance().Allocate(0x68, 0, false));
 	if (r1)
 	{
 	UIMessage_ctor(r1);
@@ -1706,11 +1692,7 @@ void Workshop_CaravanMenu_FXWorkshopCaravanMenu_dtor(char* self)
 
 // @f4 0x140c03b70
 namespace ns_nsWS_Caravan_MessageData_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
 extern "C" void UIMessage_dtor(void* self);
-extern "C" uint8_t MemoryManager_Instance_uiinitFence[];
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" uint8_t IUIMessageData_vftable[];
 
 struct MessageData {
@@ -1730,10 +1712,7 @@ extern "C" void nsWS_Caravan_MessageData_dtor(MessageData* self)
 {
     void* ptr = self->strConfirmMessage_pString;
     if (ptr != nullptr) {
-        if (*reinterpret_cast<uint32_t*>(MemoryManager_Instance_uiinitFence) != 2U) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, false);
+        MemoryManager::Instance().Deallocate(ptr, false);
         self->strConfirmMessage_pString = nullptr;
     }
     RefCounted* rc = static_cast<RefCounted*>(self->spVM);
@@ -1771,10 +1750,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_Workshop_CaravanMenu(RefObject* 
 
 // @f4 0x140c03cd0
 namespace ns_Workshop_CaravanMenu_FXWorkshopCaravanMenu_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Memberb0
 {
 	char data[0xb0];
@@ -1814,9 +1789,7 @@ FXWorkshopCaravanMenu* Workshop_CaravanMenu_FXWorkshopCaravanMenu_scalar_deletin
 	BSGFxShaderFXTarget_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -1824,11 +1797,6 @@ FXWorkshopCaravanMenu* Workshop_CaravanMenu_FXWorkshopCaravanMenu_scalar_deletin
 
 // @f4 0x140c03d60
 namespace ns_nsWS_Caravan_MessageData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace nsWS_Caravan {
     class MessageData;
 }
@@ -1841,10 +1809,7 @@ void* ScalarDeletingDestructor(nsWS_Caravan::MessageData* object, unsigned int f
 {
     nsWS_Caravan_MessageData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -2,6 +2,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <string.h>
+#include "MemoryManager.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -24,16 +25,6 @@ public:
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
 
-class MemoryManager {
-    friend class TaskQueueInterface;
-protected:
-    static void UpdateInitState(char* mgr, unsigned int* state);
-public:
-    void* Allocate(size_t size, unsigned int align, bool allowZero);
-};
-
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern bool TaskQueueInterface_bActive;
 extern unsigned long TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
@@ -70,10 +61,7 @@ void TaskQueueInterface::QueueActorCreateBlood(TESObjectREFR* apTarget, const Hi
     if (apTarget) {
         _InterlockedIncrement(&apTarget->m_uiRefCount);
     }
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Allocate(0xe0, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0xe0, 0, false);
     HitData* copy = mem ? new (mem) HitData(arHitData) : 0;
     task.hitData = copy;
 

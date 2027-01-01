@@ -104,10 +104,6 @@ void MemoryManagerFile_Seek(Self* self, int32_t aiPos)
 }
 
 // @f4 0x140d553e0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void IMemoryManagerFile_dtor(void*, int);
 
 void* IMemoryManagerFile_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -115,20 +111,12 @@ void* IMemoryManagerFile_scalar_deleting_dtor(void* apArg1, int apArg2)
     IMemoryManagerFile_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x140d55440
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void IMemoryManagerFileFactory_dtor(void*, int);
 
 void* IMemoryManagerFileFactory_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -136,22 +124,13 @@ void* IMemoryManagerFileFactory_scalar_deleting_dtor(void* apArg1, int apArg2)
     IMemoryManagerFileFactory_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x140d554a0
 namespace ns_MemoryManagerFile_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-
 struct MemoryManagerFile
 {
 	void** pVtable;
@@ -168,9 +147,7 @@ MemoryManagerFile* MemoryManagerFile_scalar_deleting_dtor(MemoryManagerFile* apT
 	IMemoryManagerFile_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -178,10 +155,6 @@ MemoryManagerFile* MemoryManagerFile_scalar_deleting_dtor(MemoryManagerFile* apT
 
 // @f4 0x140d55510
 namespace ns_MemoryManagerFileFactory_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct MemoryManagerFileFactory
 {
 	void** pVtable;
@@ -195,9 +168,7 @@ MemoryManagerFileFactory* MemoryManagerFileFactory_scalar_deleting_dtor(MemoryMa
 	IMemoryManagerFileFactory_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }

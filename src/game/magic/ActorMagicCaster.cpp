@@ -2403,18 +2403,9 @@ void ActorMagicCaster::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 // @f4 0x140c54210  game/magic/ActorMagicCaster.cpp:1564
 namespace ns_ActorMagicCaster_LoadGame {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;     // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;          // its initialization fence (2 = ready)
-
 // src: reasoned name (the singleton accessor, inlined)
 struct MemoryManagerAccess : MemoryManager
 {
-    static __forceinline MemoryManager& Get()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer;
-    }
 };
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context (form type) of this thread
@@ -2454,7 +2445,7 @@ public:
     void FreeBuffer()
     {
         char* p = pBuffer;
-        MemoryManagerAccess::Get().Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
         pBuffer = 0;
     }
 
@@ -3256,12 +3247,8 @@ uint8_t ActorMagicCaster_InitializeAnimationGraphVariables(uint64_t self, layout
 // @f4 0x140c548b0  game/magic/ActorMagicCaster.cpp:1462
 extern const unsigned char BSAnimationGraphChannel_vftable[];
 extern const unsigned char BSTAnimationGraphDataChannel_Actor_float_ActorWardHealthChannel_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern unsigned char FixedStrings_strWardStrengthC[];
 
-void MemoryManager_UpdateInitState(void* cbuffer, unsigned* fence);
-void* MemoryManager_Allocate(void* cbuffer, unsigned __int64 size, unsigned int alignment, bool inPlace);
 void BSFixedString_ctor_2(void* self, const void* source);
 void BSTArray_Add_ActorWardHealthChannel(void* array, void* channel);
 
@@ -3308,10 +3295,8 @@ bool ActorMagicCaster::CreateAnimationChannels(void* arChannelA)  // src: PC_PDB
 
     if (spRoot.m_pObject != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         AnimationGraphDataChannel* channel =
-            (AnimationGraphDataChannel*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, false);
+            (AnimationGraphDataChannel*)MemoryManager::Instance().Allocate(0x28, 0, false);
         if (channel != nullptr)
         {
             void* root = spRoot.m_pObject;
@@ -3376,10 +3361,6 @@ bool ActorMagicCaster_SetupAnimEventSinks(ActorMagicCaster* apThis, BSTSmartPoin
 
 // @f4 0x140c54a00  game/magic/ActorMagicCaster.cpp:1684
 namespace ns_ActorMagicCaster_ModifyInitialAnimationStateImpl {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 class Base_BGSLoadGameBuffer_ctor
 {
 public:
@@ -3423,9 +3404,7 @@ public:
     void Free()
     {
         void* memory = Buffer;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
         Buffer = 0;
     }
     void* Buffer;
@@ -4821,17 +4800,6 @@ public:
     ~BSFixedString() throw();
 };
 
-class MemoryManager
-{
-public:
-    void Deallocate(void* pData, bool align) throw();
-protected:
-    static void UpdateInitState(char* pData, unsigned int* pState) throw();
-    friend void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorWardHealthChannel(void*, unsigned int);
-};
-
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern "C" char BSAnimationGraphChannel_vftable[];   // ??_7BSAnimationGraphChannel@@6B@
 
 // src: PC_PDB_2019 0x140c55f00
@@ -4842,9 +4810,7 @@ void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorWardHealthChannel(v
     ((BSFixedString*)((char*)p + 0x10))->~BSFixedString();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
     return p;
 }
@@ -4852,11 +4818,6 @@ void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorWardHealthChannel(v
 
 // @f4 0x140c55f70
 namespace ns_ActorMagicCaster_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ActorMagicCaster;
 
 void ActorMagicCaster_dtor(ActorMagicCaster* object);  // ActorMagicCaster's destructor
@@ -4867,10 +4828,7 @@ void* ScalarDeletingDestructor(ActorMagicCaster* object, unsigned int flags)
 {
     ActorMagicCaster_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4878,11 +4836,6 @@ void* ScalarDeletingDestructor(ActorMagicCaster* object, unsigned int flags)
 
 // @f4 0x140c55fd0
 namespace ns_BSAttachTechniques_AttachTechniqueInput_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSAttachTechniques {
     struct AttachTechniqueInput;
 }
@@ -4895,10 +4848,7 @@ void* ScalarDeletingDestructor(BSAttachTechniques::AttachTechniqueInput* object,
 {
     BSAttachTechniques_AttachTechniqueInput_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4915,11 +4865,7 @@ struct BSAnimationGraphChannel
     void* ChannelName; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSAnimationGraphChannel_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*, int);
 
 void* BSAnimationGraphChannel_scalar_deleting_dtor(BSAnimationGraphChannel* apArg1, int apArg2)
@@ -4928,11 +4874,7 @@ void* BSAnimationGraphChannel_scalar_deleting_dtor(BSAnimationGraphChannel* apAr
     BSFixedString_dtor(&apArg1->ChannelName, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4951,12 +4893,8 @@ struct MagicItemDataCollector
     int ProjectileEffectList_iSize; // +0x20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MagicItemTraversalFunctor_vftable[];
 extern unsigned char MagicItemDataCollector_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -4974,11 +4912,7 @@ void* MagicItemDataCollector_scalar_deleting_dtor(MagicItemDataCollector* apArg1
     apArg1->m0 = MagicItemTraversalFunctor_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4994,10 +4928,6 @@ struct RefAttachTechniqueInput
     void* TechniqueSuffix; // +0x40
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*, int);
 void* BSAttachTechniques_AttachTechniqueInput_dtor(void*);
 
@@ -5007,11 +4937,7 @@ void* RefAttachTechniqueInput_scalar_deleting_dtor(RefAttachTechniqueInput* apAr
     BSAttachTechniques_AttachTechniqueInput_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

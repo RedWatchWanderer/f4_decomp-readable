@@ -512,10 +512,6 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 }   // namespace ns_PipboyObject_GetPrimitiveMember_char
 
 // @f4 0x140b9da20
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 struct PipboyValueChangedEvent;
 
@@ -546,10 +542,7 @@ void* ScalarDeletingDestructor(PipboyPlayerInfoMenu* object, unsigned int flags)
 {
     object->PipboyPlayerInfoMenu::~PipboyPlayerInfoMenu();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

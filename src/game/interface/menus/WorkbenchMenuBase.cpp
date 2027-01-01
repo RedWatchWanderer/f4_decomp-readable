@@ -35,6 +35,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "shared/BSTTuple.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x140be9ff0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorkbenchMenuBase_lambda_3917b636_operator_call {
@@ -206,11 +207,9 @@ struct Object12
 
 
 extern Object3* ImageSpaceManager_pInstance;
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char WorkbenchMenuBase_vftable_SWFToCodeFunctionHandler[];
 extern unsigned char WorkbenchMenuBase_vftable_BSInputEventUser[];
 extern unsigned char TextureManagerDoDetachedDegrades;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char bMotionBlurActive;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
@@ -229,8 +228,6 @@ void* WorkbenchMenuBase_ShutdownMenu(WorkbenchMenuBase*);
 void* DeferredDeleter_Add_BSPointerHandle(void*);
 void* Inventory3DManager_dtor(void*);
 void* UIUtils_PlayMenuSound_char(const char*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -254,11 +251,7 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
         if (count0 == 0)
         {
             ExtraDataList_dtor(value2);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
+            MemoryManager::Instance().Deallocate(value2, false);
         }
         value6 = value2;
     }
@@ -312,11 +305,7 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
         if (_InterlockedDecrement((long*)&apThis->spRecipeExtraDataList_pPtr->uiRefCount) == 0)
         {
             ExtraDataList_dtor(value30);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value30, 0);
+            MemoryManager::Instance().Deallocate(value30, false);
         }
         value34 = value30;
     }

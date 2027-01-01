@@ -1278,11 +1278,6 @@ PtrHolder* PtrHolder::BSPointerHandleSmartPointer_operator_assign_ValueModifierE
 
 // @f4 0x140c8bd00
 namespace ns_ValueModifierEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ValueModifierEffect;
 
 void ActiveEffect_dtor(ValueModifierEffect* object);  // ValueModifierEffect's destructor
@@ -1293,10 +1288,7 @@ void* ScalarDeletingDestructor(ValueModifierEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

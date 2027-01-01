@@ -38,28 +38,19 @@ BGSSaveGameBuffer* BGSSaveGameBuffer_ctor(BGSSaveGameBuffer* buffer)
 
 // @f4 0x140d098d0  game/savegame/buffers/BGSSaveGameBuffer.cpp:32
 namespace ns_BGSSaveGameBuffer_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-
 // src: RTTI (vtable ??_7BGSSaveGameBuffer@@6B@)
 struct MemoryManager_x
 {
     void MemoryManager_UpdateInitState(int* state) throw();
     void MemoryManager_Deallocate(void* memory, bool aligned) throw();
 };
-extern MemoryManager_x MemoryManager_Instance_cbuffer;
 
-static inline MemoryManager_x& GetMM()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 struct SaveBufferStorage
 {
     ~SaveBufferStorage() throw()
     {
         char* p = buffer;
-        GetMM().MemoryManager_Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
         buffer = 0;
     }
     char* buffer;
@@ -662,31 +653,11 @@ namespace ns_BGSSaveGameBuffer_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x140d0a2a0
 // Game/SaveGame/Buffers/BGSSaveGameBuffer.cpp
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // The heap block behind a save-game buffer; it frees the block when destroyed.
 class BGSSaveLoadBuffer
 {
 public:
-    static void Free(void* pvMem) { MemoryManager::GetSingleton().Deallocate(pvMem, false); }
+    static void Free(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
     ~BGSSaveLoadBuffer()
     {
@@ -712,7 +683,7 @@ void* BGSSaveGameBuffer_scalar_deleting_dtor(BGSSaveGameBuffer* p, unsigned int 
 {
     p->BGSSaveGameBuffer::~BGSSaveGameBuffer();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     return p;
 }
 }   // namespace ns_BGSSaveGameBuffer_scalar_deleting_dtor

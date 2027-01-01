@@ -27,6 +27,7 @@
 #include "types/TBO_InstanceData.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "MemoryManager.h"
 
 // @f4 0x140d09300  game/savegame/buffers/BGSSaveFormBuffer.cpp:19
 namespace ns_BGSSaveFormBuffer_ctor {
@@ -290,22 +291,14 @@ bool BGSSaveFormBuffer_lambda_8eea840d_helper_func_cdecl(void* aHandle)
 }   // namespace ns_BGSSaveFormBuffer_lambda_8eea840d_helper_func_cdecl
 
 // @f4 0x140d09830
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSSaveGameBuffer_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSSaveFormBuffer_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSSaveGameBuffer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

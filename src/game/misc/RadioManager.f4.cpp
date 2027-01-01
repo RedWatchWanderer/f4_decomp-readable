@@ -3583,17 +3583,6 @@ struct PipboyRadioManager
     PipboyRadioFlagHolder* pHolder;
 };
 
-class MemoryManager
-{
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-    friend inline void FreeGameMemory(void* apMemory);
-};
-
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern float fRadioPathSearchInterval_uValue_str;
 extern float fRadioPathSearchFailTimeMult_uValue_str;
 extern ReceiverData* pPipboyReceiver;
@@ -3601,9 +3590,7 @@ extern PipboyRadioManager* pPlayer;
 
 inline void FreeGameMemory(void* apMemory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Deallocate(apMemory, false);
+    MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
 

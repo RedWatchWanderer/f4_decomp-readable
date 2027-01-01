@@ -226,11 +226,6 @@ bool PipboySubMenu_lambda_cbac42bb_helper_func_cdecl(ManagedObject* const& objec
 
 // @f4 0x140ba02c0
 namespace ns_PipboySubMenu_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct PipboyValueChangedEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -254,10 +249,7 @@ void* ScalarDeletingDestructor(PipboySubMenu* object, unsigned int flags)
 {
     object->PipboySubMenu::~PipboySubMenu();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

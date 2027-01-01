@@ -1338,11 +1338,6 @@ EnhanceWeaponEffect* EnhanceWeaponEffect_ctor(EnhanceWeaponEffect* apThis)
 
 // @f4 0x140d23880
 namespace ns_BSTEventSink_ActorInventoryEvent_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-
 struct ActorInventoryEvent;
 
 template <class Event>
@@ -1360,9 +1355,7 @@ BSTEventSink<ActorInventoryEvent>::BSTEventSink_ActorInventoryEvent_scalar_delet
     this->BSTEventSink::~BSTEventSink();
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1370,10 +1363,6 @@ BSTEventSink<ActorInventoryEvent>::BSTEventSink_ActorInventoryEvent_scalar_delet
 
 // @f4 0x140d238d0
 namespace ns_EnhanceWeaponEffect_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct EnhanceWeaponEffect
 {
 	char pad00[0xb8];
@@ -1388,9 +1377,7 @@ EnhanceWeaponEffect* EnhanceWeaponEffect_scalar_deleting_dtor(EnhanceWeaponEffec
 	ActiveEffect_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }

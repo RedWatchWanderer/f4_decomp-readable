@@ -7,13 +7,6 @@
 // The thread's current memory context (the TLS slot AutoMemContext switches).
 extern __declspec(thread) int etMemContextS;
 
-// MemoryManager's singleton storage and its init fence (data_names: cbuffer, uiinitFence).
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState(char*, unsigned int*), protected static in the game.
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
 // The save/load manager; only the flag read here is used.
 struct SaveLoadState
 {
@@ -61,13 +54,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 // src: PC_PDB_2019 0x140d0a110
 void BGSSaveGameBuffer::ExpandBuffer(unsigned int auiMinSize)
 {
@@ -97,7 +83,7 @@ void BGSSaveGameBuffer::ExpandBuffer(unsigned int auiMinSize)
             Buffer.AllocateBuffer(iBufferSize);
             if (oldBuffer.pBuffer)
                 memcpy(Buffer.pBuffer, oldBuffer.pBuffer, uiOldSize);
-            GetMemoryManager().Deallocate(oldBuffer.pBuffer, false);
+            MemoryManager::Instance().Deallocate(oldBuffer.pBuffer, false);
         }
     }
 }

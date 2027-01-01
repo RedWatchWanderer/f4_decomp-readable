@@ -91,24 +91,6 @@ void Owner::BGSSaveLoadFormIDMap_dtor()
 
 // @f4 0x140cdafe0  game/savegame/BGSSaveLoadFormIDMap.cpp:36
 namespace ns_BGSSaveLoadFormIDMap_Clear {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* initState);
-};
-
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
 
 template <class Key, class Value, class Storage> struct BSTScatterTableEntry {
@@ -148,7 +130,7 @@ public:
             }
             if (release) {
                 Entry* releasedEntries = entries;
-                MemoryManager::GetSingleton().Deallocate(releasedEntries, false);
+                MemoryManager::Instance().Deallocate(releasedEntries, false);
                 capacity = 0;
                 entries = nullptr;
             }

@@ -4426,11 +4426,6 @@ BSContainer::ForEachResult StopSoundFunctor::operator()(MagicSystem::SoundID aeI
 
 // @f4 0x140c69960
 namespace ns_ActorTargetCheck_scalar_deleting_dtor_MagicCaster {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVGetActorsFilter@ProcessLists@@)
 class ProcessLists {
 public:
@@ -4452,10 +4447,7 @@ void* ScalarDeletingDestructor(ActorTargetCheck* object, unsigned int flags)
 {
     object->ActorTargetCheck::~ActorTargetCheck();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4463,11 +4455,6 @@ void* ScalarDeletingDestructor(ActorTargetCheck* object, unsigned int flags)
 
 // @f4 0x140c699b0
 namespace ns_ProcessLists_GetActorsFilter_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVGetActorsFilter@ProcessLists@@)
 class ProcessLists {
 public:
@@ -4483,10 +4470,7 @@ void* ScalarDeletingDestructor(ProcessLists::GetActorsFilter* object, unsigned i
 {
     object->ProcessLists::GetActorsFilter::~GetActorsFilter();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4494,11 +4478,6 @@ void* ScalarDeletingDestructor(ProcessLists::GetActorsFilter* object, unsigned i
 
 // @f4 0x140c69a00
 namespace ns_MagicCaster_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MagicCaster;
 
 void MagicCaster_dtor(MagicCaster* object);  // MagicCaster's destructor
@@ -4509,10 +4488,7 @@ void* ScalarDeletingDestructor(MagicCaster* object, unsigned int flags)
 {
     MagicCaster_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4520,22 +4496,14 @@ void* ScalarDeletingDestructor(MagicCaster* object, unsigned int flags)
 
 // @f4 0x140c69a60
 namespace ns_MagicCaster_PostCreationCallback_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void MagicTarget_IPostCreationModification_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* MagicCaster_PostCreationCallback_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     MagicTarget_IPostCreationModification_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -470,11 +470,6 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 
 // @f4 0x140b993d0
 namespace ns_PipboyPerksMenu_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct PipboyValueChangedEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -504,10 +499,7 @@ void* ScalarDeletingDestructor(PipboyPerksMenu* object, unsigned int flags)
 {
     object->PipboyPerksMenu::~PipboyPerksMenu();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

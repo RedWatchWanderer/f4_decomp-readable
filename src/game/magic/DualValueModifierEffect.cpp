@@ -630,11 +630,6 @@ bool DualValueModifierEffect_lambda_84b7e148_helper_func_cdecl(ManagedObject* co
 
 // @f4 0x140c5d360
 namespace ns_DualValueModifierEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class DualValueModifierEffect;
 
 void ActiveEffect_dtor(DualValueModifierEffect* object);  // DualValueModifierEffect's destructor
@@ -645,10 +640,7 @@ void* ScalarDeletingDestructor(DualValueModifierEffect* object, unsigned int fla
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

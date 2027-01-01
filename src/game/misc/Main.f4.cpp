@@ -797,15 +797,9 @@ struct ContextScope
     uint32_t old;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* heap, int* initState);
-
 static inline void* HeapAllocate(size_t size, uint32_t alignment, bool aligned)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, alignment, aligned);
+    return MemoryManager::Instance().Allocate(size, alignment, aligned);
 }
 
 struct Flags64 { void Set(uint64_t m) { bits |= m; } uint64_t bits; };
@@ -2254,22 +2248,6 @@ public:
 extern Renderer_BSGraphics_gRenderer BSGraphics_gRenderer;
 
 
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-    static char MemoryManager_Instance_cbuffer[];
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 extern bool BSCompoundFrustum_bAllocateFromCache;
 extern bool bPauseMenuDrawOptimization_uValue_str;
 extern bool bFreezeFrameForced;
@@ -2357,7 +2335,7 @@ void Main::DrawWorld_And_UI(bool abBackground)
     }
     BSCompoundFrustum_bAllocateFromCache = false;
     if (!abBackground)
-        MemoryManager::GetSingleton().GetThreadScrapHeap()->ClearKeepPages();
+        MemoryManager::Instance().GetThreadScrapHeap()->ClearKeepPages();
     BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->ScreenSpace_RenderMenus();
     BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->EndRender();
 }
@@ -2374,11 +2352,6 @@ struct AllocatorContext
 
     uint32_t saved;
 };
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
 template <class T>
 class NiPointer
@@ -2598,9 +2571,7 @@ class PlayerCharacter : public Actor, public UnkActorSink
 public:
     void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0x10, true);
+        return MemoryManager::Instance().Allocate(size, 0x10, true);
     }
     void operator delete(void* memory);
 
