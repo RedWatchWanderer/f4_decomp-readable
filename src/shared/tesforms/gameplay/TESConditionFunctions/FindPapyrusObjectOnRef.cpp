@@ -54,8 +54,8 @@ namespace BSScript
         virtual bool GetHandleIsValid(unsigned __int64) const = 0;
         virtual unsigned __int64 GetHandle(unsigned int, unsigned int) const = 0;
         virtual unsigned __int64 GetInvalidHandle() const = 0;
-        virtual unsigned __int64 ShouldAttemptToCleanHandle(unsigned int, const void*) const = 0;   // unused here
-        virtual bool EmptyHandle(unsigned __int64) const = 0;
+        virtual bool ShouldAttemptToCleanHandle(unsigned __int64 handle) const = 0;   // unused here
+        virtual unsigned __int64 EmptyHandle() const = 0;
         virtual unsigned __int64 GetHandleForObject(unsigned int, const void*) = 0;   // +0x38
     };
 

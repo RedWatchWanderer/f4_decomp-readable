@@ -287,7 +287,7 @@ namespace BSScript
     struct IObjectHandlePolicy
     {
         virtual ~IObjectHandlePolicy();
-        virtual void HandleIsType(uint64_t aHandle) = 0;
+        virtual void PersistHandle(uint64_t aHandle) = 0;
     };
 
     class ErrorLogger
@@ -480,7 +480,7 @@ namespace BSScript
                 VirtualMachine* pVM;
                 void operator()(uint64_t aHandle) const
                 {
-                    pVM->pHandlePolicy->HandleIsType(aHandle);
+                    pVM->pHandlePolicy->PersistHandle(aHandle);
                 }
             };
 

@@ -12911,9 +12911,9 @@ class HandlePolicy
 public:
     virtual ~HandlePolicy();
     virtual bool IsType(unsigned int auiType, unsigned __int64 aHandle);
-    virtual bool GetHandleType(unsigned __int64 aHandle);
+    virtual bool GetHandleType(unsigned __int64 aHandle, unsigned int& typeId);
     virtual bool IsHandleLoaded(unsigned __int64 aHandle);
-    virtual bool IsHandleObjectAvailable(unsigned int auiType, unsigned __int64 aHandle);
+    virtual bool IsHandleObjectAvailable(unsigned __int64 aHandle);
     virtual unsigned __int64 ShouldAttemptToCleanHandle();
     virtual unsigned __int64 GetInvalidHandle();
     virtual unsigned __int64 GetHandleForObject(unsigned int auiType, const void *apObject);

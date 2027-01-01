@@ -499,7 +499,7 @@ class IObjectHandlePolicy {
 public:
     virtual ~IObjectHandlePolicy();
     virtual bool HandleIsType(uint32_t typeId, uint64_t handle);
-    virtual bool GetHandleType(uint64_t handle);
+    virtual bool GetHandleType(uint64_t handle, uint32_t& typeId);
     virtual bool Unk03();
     virtual bool Unk04();
     virtual bool Unk05();
