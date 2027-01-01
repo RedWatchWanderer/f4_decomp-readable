@@ -7798,7 +7798,7 @@ public:
 class Value
 {
 public:
-    enum KindType { kString = 10, kNamespace = 11, kObject = 15, kThunkClosure = 16, kVTableIndClosure = 17 };
+    enum KindType { kString = 10, kNamespace, kObject, kThunkClosure = 16, kVTableIndClosure };
     unsigned int Flags;
     void* Bonus;
     union { ASStringNode* VStr; GASRefCountBase* VObj; } _1;

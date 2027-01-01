@@ -7189,7 +7189,7 @@ namespace ns_RequestLoadSubgraphChange {
 
 enum IO_TASK_PRIORITY
 {
-    IO_TASK_PRIORITY_INVALID = 0
+    IO_TASK_PRIORITY_CRITICAL
 };
 
 // The storage of a small array: the elements live in the inline buffer until they outgrow it.
@@ -7272,7 +7272,7 @@ bool RequestLoadSubgraphChange(Actor const& arActor,
 
         IO_TASK_PRIORITY epriority;
         if ((void*)&arActor == TESObjectREFR_pPlayerRefr)
-            epriority = IO_TASK_PRIORITY_INVALID;
+            epriority = IO_TASK_PRIORITY_CRITICAL;
         else
             epriority = tes->GetCellPriority(arActor.pParentCell, 0);
 

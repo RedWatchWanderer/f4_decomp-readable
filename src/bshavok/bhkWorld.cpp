@@ -274,8 +274,8 @@ class hknpActivationBehavior
 public:
     enum Enum
     {
-        ACTIVATE = 0,
-        DEACTIVATE = 1
+        KEEP_DEACTIVATED,
+        ACTIVATE
     };
 };
 
@@ -11414,7 +11414,7 @@ namespace ns_BSTArray_Add_hknpSetBodyTransformCommand {
 class hknpApiCommand : public hkCommand { public: hknpBodyId m_bodyId; };
 
 
-namespace hknpActivationBehavior { enum Enum { ACTIVATE=0 }; }
+namespace hknpActivationBehavior { enum Enum { ACTIVATE = 1 }; }
 struct hknpSetBodyTransformCommand : hknpApiCommand {
     hknpActivationBehavior::Enum m_activationBehavior;
     hkTransformf m_transform;

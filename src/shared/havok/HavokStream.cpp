@@ -2229,7 +2229,7 @@ namespace ns_hkError_getMinimumMessageLevel {
 class hkError {
 public:
     enum Message {
-        MESSAGE_NONE = 0
+        MESSAGE_ALL = 0
     };
 
     virtual Message getMinimumMessageLevel();
@@ -2237,7 +2237,7 @@ public:
 
 hkError::Message hkError::getMinimumMessageLevel()
 {
-    return MESSAGE_NONE;
+    return MESSAGE_ALL;
 }
 }   // namespace ns_hkError_getMinimumMessageLevel
 

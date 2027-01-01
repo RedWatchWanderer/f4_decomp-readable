@@ -1620,9 +1620,9 @@ extern void* IAnimationGraphManagerLoadingTask_vftable_QueuedFile[];
 extern void* IAnimationGraphManagerLoadingTask_vftable_BSResource[];
 
 enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_LOW = 0,
     IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2
+    IO_TASK_PRIORITY_HIGH,
+    IO_TASK_PRIORITY_LOW = 4
 };
 
 struct QueuedFile;

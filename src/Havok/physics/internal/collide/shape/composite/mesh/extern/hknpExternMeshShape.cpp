@@ -5151,11 +5151,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -5550,11 +5550,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -7000,11 +7000,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -7645,11 +7645,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -9305,11 +9305,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -9684,11 +9684,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -10093,11 +10093,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -10471,11 +10471,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -19569,11 +19569,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -20956,7 +20956,7 @@ class hknpShapeKeyMask;
 class hkRefCountedProperties;
 class hknpCollisionQueryCollector;
 struct hknpCollisionQueryType { enum Enum { SHAPE_CAST = 2 }; };
-struct hknpCollisionDispatchType { enum Enum { CONVEX = 0 }; };
+struct hknpCollisionDispatchType { enum Enum { CONVEX = 1 }; };
 extern const unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
 template<class T> class hkRelArray {
@@ -21687,11 +21687,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -22698,7 +22698,7 @@ class hknpShapeKeyMask;
 class hkRefCountedProperties;
 class hknpCollisionQueryCollector;
 struct hknpCollisionQueryType { enum Enum { SHAPE_CAST = 2 }; };
-struct hknpCollisionDispatchType { enum Enum { CONVEX = 0 }; };
+struct hknpCollisionDispatchType { enum Enum { CONVEX = 1 }; };
 extern const unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
 template<class T> class hkRelArray {

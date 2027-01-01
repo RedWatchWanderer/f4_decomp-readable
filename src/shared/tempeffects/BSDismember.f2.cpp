@@ -31,7 +31,7 @@ public:
 
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM {
-    LIMB_NONE = 0
+    LIMB_TORSO
 };
 }
 
@@ -89,7 +89,7 @@ void BGSDismembermentManager::AddDismembermentVelocityToLimb(Actor const& arActo
         return;
     }
 
-    BGSBodyPartDefs::LIMB_ENUM limb = BGSBodyPartDefs::LIMB_NONE;
+    BGSBodyPartDefs::LIMB_ENUM limb = BGSBodyPartDefs::LIMB_TORSO;
     NiAVObject* ptorso3d = ActorUtils::GetBodyPart3D(arActor, limb, false, false);
     const NiPoint3& ractorCenter = ptorso3d ? ptorso3d->m_kWorld_m_Translate : pactor3d->m_kWorldBound_m_kCenter;
 

@@ -108,8 +108,8 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(BSPointerHandle<T, B
 // src: PC_PDB_2019 (PROCESS_TYPE)
 enum PROCESS_TYPE
 {
-    PROCESS_TYPE_HIGH = 0,
-    PROCESS_TYPE_NONE = 4
+    PROCESS_TYPE_HIGH,
+    PROCESS_TYPE_COUNT = 4
 };
 
 // src: PC_PDB_2019 (BaseExtraList)
@@ -341,7 +341,7 @@ void SwitchFromPowerArmorActorLoaded(Actor& arWearer, PROCESS_TYPE aProcessTypeO
     NiPointer<TESObjectREFR> sparmorFurniture;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hArmorFurniture, sparmorFurniture);
     PROCESS_TYPE processLevel = aProcessTypeOverride;
-    if (processLevel == PROCESS_TYPE_NONE)
+    if (processLevel == PROCESS_TYPE_COUNT)
         processLevel = Actor_GetProcessLevel(&arWearer);
     if (sparmorFurniture)
     {

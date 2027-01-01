@@ -248,10 +248,10 @@ public:
 namespace Abc {
 enum MultinameKind
 {
-    MN_QName = 0,
-    MN_RTQName = 1,
-    MN_RTQNameL = 2,
-    MN_Multiname = 3
+    MN_QName,
+    MN_RTQName,
+    MN_Multiname,
+    MN_RTQNameL = 5
 };
 }
 

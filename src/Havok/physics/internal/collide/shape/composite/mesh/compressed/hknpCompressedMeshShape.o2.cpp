@@ -4611,11 +4611,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -5124,11 +5124,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };

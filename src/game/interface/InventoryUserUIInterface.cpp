@@ -1657,7 +1657,7 @@ public:
 };
 
 enum BIPED_OBJECT {
-    BIPED_OBJECT_COUNT = 32
+    BIPED_OBJECT_EDITOR_COUNT = 32
 };
 
 enum ENUM_FORM_ID {
@@ -1716,7 +1716,7 @@ struct BIPOBJECT {
 
 struct BipedAnim {
     uint8_t unknown00[0x10];
-    BIPOBJECT object[BIPED_OBJECT_COUNT];  // 10
+    BIPOBJECT object[BIPED_OBJECT_EDITOR_COUNT];  // 10
 };
 
 struct TESObjectREFRVtbl;
@@ -1795,12 +1795,12 @@ struct ItemChangeComparator {
     ItemChangeComparator();
 
     ArmorRatingArray ArmorRatingsA;      // 00
-    int ArmorValuesA[BIPED_OBJECT_COUNT];  // 18
+    int ArmorValuesA[BIPED_OBJECT_EDITOR_COUNT];  // 18
 };
 
 ItemChangeComparator::ItemChangeComparator() {
-    ArmorRatingsA.Resize(BIPED_OBJECT_COUNT);
-    for (uint32_t uiarmorSlot = 0; uiarmorSlot < BIPED_OBJECT_COUNT; ++uiarmorSlot) {
+    ArmorRatingsA.Resize(BIPED_OBJECT_EDITOR_COUNT);
+    for (uint32_t uiarmorSlot = 0; uiarmorSlot < BIPED_OBJECT_EDITOR_COUNT; ++uiarmorSlot) {
         BIPOBJECT* pbipObject = &(*pPlayer->vtable->GetBiped(pPlayer, false))->object[uiarmorSlot];
         if (pbipObject && pbipObject->parent && pbipObject->parent->cFormType == ARMO_ID) {
             TESBoundObject* pequippedObj = pPlayer->GetEquippedObject(static_cast<BIPED_OBJECT>(uiarmorSlot), NO_FORM).pObject;

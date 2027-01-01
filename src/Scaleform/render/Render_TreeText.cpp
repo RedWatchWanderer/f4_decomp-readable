@@ -856,7 +856,7 @@ struct TreeText
 {
     unsigned char reserved[0x38];
 
-    enum FilterType { Filter_Blur = 1 };
+    enum FilterType { Filter_Blur = 2 };
 
     struct Filter
     {

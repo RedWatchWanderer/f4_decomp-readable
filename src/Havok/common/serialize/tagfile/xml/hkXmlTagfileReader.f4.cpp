@@ -376,10 +376,14 @@ public:
 class hkXmlStreamParser {
 public:
     enum Token {
-        TOKEN_EOF = 0,
-        TOKEN_TEXT = 1,
-        TOKEN_START_ELEMENT = 2,
-        TOKEN_END_ELEMENT = 3
+        TOKEN_QBLOCK,
+        TOKEN_BLOCK_START,
+        TOKEN_BLOCK_START_END,
+        TOKEN_BLOCK_END,
+        TOKEN_TEXT,
+        TOKEN_WHITESPACE,
+        TOKEN_ERROR,
+        TOKEN_EOF
     };
     Token advance();
     Token _skipWhiteSpace();
@@ -424,7 +428,7 @@ hkResult Reader::readClass() {
 
     hkTypeManager* tm = m_world->getTypeManager();
     advance();
-    while (_skipWhiteSpace() == TOKEN_START_ELEMENT) {
+    while (_skipWhiteSpace() == TOKEN_BLOCK_START_END) {
         if (!(getBlockName() == "member")) {
             break;
         }

@@ -16271,7 +16271,7 @@ class MovieRoot
 public:
     enum ActionLevel
     {
-        AL_Frame = 6
+        AL_Manual = 6
     };
 
     struct ActionEntry
@@ -16342,7 +16342,7 @@ void Loader::QueueCompleteEvent()
 {
     if (pContentLoaderInfo.pObject)
     {
-        MovieRoot::ActionEntry* pEntry = pTraits->pVM->pMovieRoot->ActionQueue.InsertEntry(MovieRoot::AL_Frame);
+        MovieRoot::ActionEntry* pEntry = pTraits->pVM->pMovieRoot->ActionQueue.InsertEntry(MovieRoot::AL_Manual);
         if (pEntry)
         {
             RefCountNTSImpl* pChar = pDispObj;

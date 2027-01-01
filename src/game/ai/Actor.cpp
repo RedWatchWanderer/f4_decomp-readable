@@ -27250,9 +27250,9 @@ namespace ns_Actor_GetDamageLocation {
 namespace BGSBodyPartDefs {
     enum LIMB_ENUM {
         LIMB_NONE = -1,
-        kTorso = 0,
+        LIMB_TORSO = 0,
         LIMB_HEAD_1 = 1,
-        kCount = 26
+        LIMB_COUNT = 26
     };
 }
 
@@ -27332,7 +27332,7 @@ LIMB_ENUM Actor::GetDamageLocation(NiNode* node) {
         NiAVObject* proot = Get3D();
         if (pCurrentProcess->ucProcessLevel <= AIProcess::kMiddleHigh) {
             while (node && node != proot && eretVal == BGSBodyPartDefs::LIMB_NONE) {
-                for (int elimbIndex = BGSBodyPartDefs::kTorso; elimbIndex < BGSBodyPartDefs::kCount; ++elimbIndex) {
+                for (int elimbIndex = BGSBodyPartDefs::LIMB_TORSO; elimbIndex < BGSBodyPartDefs::LIMB_COUNT; ++elimbIndex) {
                     if (eretVal != BGSBodyPartDefs::LIMB_NONE) {
                         break;
                     }
@@ -27345,7 +27345,7 @@ LIMB_ENUM Actor::GetDamageLocation(NiNode* node) {
         } else if (GetEditorDead()) {
             BGSBodyPartData* pbodyPartData = GetBodyPartData();
             if (pbodyPartData) {
-                for (LIMB_ENUM elimbIndex = BGSBodyPartDefs::LIMB_HEAD_1; elimbIndex < BGSBodyPartDefs::kCount;
+                for (LIMB_ENUM elimbIndex = BGSBodyPartDefs::LIMB_HEAD_1; elimbIndex < BGSBodyPartDefs::LIMB_COUNT;
                      elimbIndex = static_cast<LIMB_ENUM>(elimbIndex + 1)) {
                     if (eretVal != BGSBodyPartDefs::LIMB_NONE) {
                         break;
@@ -30321,7 +30321,7 @@ namespace BGSBodyPartDefs
 {
     enum LIMB_ENUM
     {
-        LIMB_NONE = 0,
+        LIMB_NONE = -1,
         LIMB_HEAD_1 = 1
     };
 }

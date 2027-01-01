@@ -480,10 +480,10 @@ namespace Render {
 
 enum MeshCacheListType
 {
-    MCL_Uncached = -1,
+    MCL_Uncached,
     MCL_InFlight,
-    MCL_PrevFrame,
     MCL_ThisFrame,
+    MCL_PrevFrame,
     MCL_LRUTail,
     MCL_PendingFree,
     MCL_ItemCount

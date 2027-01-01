@@ -865,10 +865,10 @@ namespace Scaleform {
     struct Key {
         enum Code {
             Left = 37,
-            Up = 38,
-            Right = 39,
-            Down = 40,
-            Escape = 229
+            Up,
+            Right,
+            Down,
+            KeyCount = 229
         };
     };
     namespace GFx {
@@ -919,7 +919,7 @@ void GFxConvertHandler::HandleDirectionalEvent(DIRECTION_VAL aeDir, bool abPress
 {
     AllocatorContext context(66);
 
-    Scaleform::Key::Code code = Scaleform::Key::Escape;
+    Scaleform::Key::Code code = Scaleform::Key::KeyCount;
     Scaleform::GFx::Event::EventType type = abPressed ? Scaleform::GFx::Event::KeyDown : Scaleform::GFx::Event::KeyUp;
     switch (aeDir) {
     case DV_UP:

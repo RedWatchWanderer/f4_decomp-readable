@@ -16506,12 +16506,13 @@ namespace BSGraphics
     // src: PC_PDB_2019 enum BSGraphics::SetRenderTargetMode (enumerator names reasoned from their use here)
     enum SetRenderTargetMode
     {
-        SRTM_CLEAR = 0,
-        SRTM_CLEAR_DEPTH = 1,
-        SRTM_CLEAR_STENCIL = 2,
-        SRTM_RESTORE = 3,
-        SRTM_NO_CLEAR = 4,
-        SRTM_INIT = 5,
+        SRTM_CLEAR,
+        SRTM_CLEAR_DEPTH,
+        SRTM_CLEAR_STENCIL,
+        SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
+        SRTM_FORCE_COPY_RESTORE,
+        SRTM_INIT
     };
 
     // src: PC_PDB_2019 struct BSGraphics::RendererShadowState (2320 bytes; gaps for the members not used here)

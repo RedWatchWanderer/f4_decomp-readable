@@ -1051,7 +1051,7 @@ void BShkbHkxDB_PurgeCache(bool abMemoryPass)
 // @f4 0x1414a6f20  bsanimation/BShkbHkxDB.cpp:672
 namespace ns_BShkbHkxDB_QueuedHandles_ctor {
 enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_LOW = 0
+    IO_TASK_PRIORITY_LOW = 4
 };
 
 struct QueuedFile;

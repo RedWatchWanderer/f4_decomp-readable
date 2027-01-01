@@ -9778,7 +9778,7 @@ class ShapeBaseCharacterDef;
 class DisplayObject;
 class DisplayObjectBase {
 public:
-    enum TopMostResult { TopMost_FoundNothing = 0, TopMost_Found = 1, TopMost_Continue = 2, TopMost_FoundDef = 3 };
+    enum TopMostResult { TopMost_Found = 1, TopMost_FoundNothing = 2, TopMost_Continue = 3 };
     struct TopMostDescr {
         InteractiveObject* pResult;
         Render::Point<float> LocalPt;
@@ -9835,9 +9835,9 @@ DisplayObjectBase::TopMostResult ShapeObject::GetTopMostMouseEntity(const Render
     {
         pdescr->pResult = GetTopMostMouseEntityDef(pDef.GetPtr(), pt, pdescr->TestAll, pdescr->pIgnoreMC);
         if (pdescr->pResult)
-            return TopMost_FoundDef;
+            return TopMost_Continue;
     }
-    return TopMost_Continue;
+    return TopMost_FoundNothing;
 }
 }
 }

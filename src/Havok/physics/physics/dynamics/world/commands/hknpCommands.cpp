@@ -415,8 +415,8 @@ class hknpActivationBehavior
 public:
 	enum Enum
 	{
-		ACTIVATE = 0,
-		DONT_ACTIVATE = 1
+		KEEP_DEACTIVATED,
+		ACTIVATE
 	};
 };
 
@@ -500,8 +500,8 @@ class hknpActivationBehavior
 public:
 	enum Enum
 	{
-		ACTIVATE = 0,
-		DONT_ACTIVATE = 1
+		KEEP_DEACTIVATED,
+		ACTIVATE
 	};
 };
 
@@ -1348,7 +1348,7 @@ class hknpWorld;
 
 struct hknpActivationBehavior
 {
-	enum Enum { ACTIVATE, DO_NOT_ACTIVATE };
+	enum Enum { KEEP_DEACTIVATED, ACTIVATE };
 };
 
 

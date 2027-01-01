@@ -557,9 +557,8 @@ public:
 // src: PC_PDB_2019 (ATTACK_STATE_ENUM; the bow states assumed)
 enum ATTACK_STATE_ENUM
 {
-    ATTACK_STATE_BOW_ATTACHED = 8,
-    ATTACK_STATE_BOW_DRAWN = 9,
-    ATTACK_STATE_BOW_RELEASING = 10
+    ATTACK_STATE_BOW_DRAW = 8,
+    ATTACK_STATE_BOW_DRAWN = 10
 };
 
 // src: PC_PDB_2019 (Actor: its BSHandleRefObject at 0x20)
@@ -686,7 +685,7 @@ void CombatBehaviorContextBow::LowerBow()
     if (spattacker.pActor)
     {
         const ATTACK_STATE_ENUM eattackState = spattacker->GetAttackState(EquipIndex);
-        if (eattackState >= ATTACK_STATE_BOW_ATTACHED && eattackState <= ATTACK_STATE_BOW_RELEASING)
+        if (eattackState >= ATTACK_STATE_BOW_DRAW && eattackState <= ATTACK_STATE_BOW_DRAWN)
             CombatAnimation::Execute(spattacker.pActor, CombatAnimation::ANIM_LOWER_BOW, EquipIndex);
     }
 }

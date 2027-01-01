@@ -2145,7 +2145,7 @@ public:
 
 namespace Abc {
     enum MultinameKind : std::uint32_t {
-        MN_Invalid = 0
+        MN_Invalid = 32
     };
 }
 

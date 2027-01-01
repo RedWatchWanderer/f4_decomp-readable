@@ -674,12 +674,13 @@ namespace hks
 
     enum Opcode
     {
-        HKS_OPCODE_SETTABLE = 0x14,
-        HKS_OPCODE_SETSLOTMT = 0x4c,
-        HKS_OPCODE_SETSLOTN = 0x4d,
-        HKS_OPCODE_SETSLOTI = 0x4e,
-        HKS_OPCODE_SETSLOT = 0x4f,
-        HKS_OPCODE_SETSLOTS = 0x50
+        HKS_OPCODE_SETTABLE = 20,
+        HKS_OPCODE_DATA = 76,
+        HKS_OPCODE_SETSLOTN,
+        HKS_OPCODE_SETSLOTI,
+        HKS_OPCODE_SETSLOT,
+        HKS_OPCODE_SETSLOTS,
+        HKS_OPCODE_SETSLOTMT
     };
 
     enum
@@ -797,12 +798,12 @@ namespace hks
                 if (chain.m_resultType == TSTRUCT)
                 {
                     appendCodeABC(HKS_OPCODE_SETSLOTS, cs->m_tableExp->m_info, chain.m_data->m_slot->m_slotPosIndex, rkValue);
-                    appendCodeABx(HKS_OPCODE_SETSLOTMT, 0, ((const TypedProto*)chain.m_resultProto)->m_typeId);
+                    appendCodeABx(HKS_OPCODE_DATA, 0, ((const TypedProto*)chain.m_resultProto)->m_typeId);
                 }
                 else
                 {
                     appendCodeABC(HKS_OPCODE_SETSLOT, cs->m_tableExp->m_info, chain.m_data->m_slot->m_slotPosIndex, rkValue);
-                    appendCodeABx(HKS_OPCODE_SETSLOTMT, 0, chain.m_resultType);
+                    appendCodeABx(HKS_OPCODE_DATA, 0, chain.m_resultType);
                 }
             }
             else if (type == SAT_NONE || type == SAT_ERROR)
@@ -2737,7 +2738,7 @@ namespace ns_hkbInternal_hks_CodeGenerator_onDefstructMetaslot {
 namespace hkbInternal
 {
 	struct lua_State;
-	enum HksObjectType { TANY = 0, TTABLE = 5 };
+	enum HksObjectType { TNIL = 0, TTABLE = 5 };
 
 
 	namespace hks
@@ -2789,7 +2790,7 @@ namespace hkbInternal
 			HksObjectType type = StructUtil::resolveType(typeName);
 			if (type != ::hkbInternal::TNONE) {
 				if (type == ::hkbInternal::TANY)
-					type = TANY;
+					type = TNIL;
 				else if (type != TTABLE)
 					signalError("Invalid type name '%s' for meta slot. Must be a object/table/structure name.", typeName);
 				m_currentProto.enableMeta(type);

@@ -5371,7 +5371,8 @@ struct hknpActivationMode
 {
     enum Enum
     {
-        ACTIVATE = 0   // src: reasoned name
+        KEEP_DEACTIVATED,
+        ACTIVATE
     };
 };
 
@@ -5435,7 +5436,7 @@ hknpConstraintId hknpWorld::createConstraint(const hknpConstraintCinfo& constrai
         }
         else
         {
-            static_cast<hknpWorldEx*>(this)->handleConstraintActivationMode(constraint, hknpActivationMode::ACTIVATE);
+            static_cast<hknpWorldEx*>(this)->handleConstraintActivationMode(constraint, hknpActivationMode::KEEP_DEACTIVATED);
             m_constraintEnabledSignal.fire(this, constraintId);
         }
     }

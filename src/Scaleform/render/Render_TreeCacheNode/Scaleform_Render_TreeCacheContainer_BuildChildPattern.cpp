@@ -681,11 +681,13 @@ enum SortKeyType
     SortKey_BlendModeStart,
     SortKey_BlendModeEnd,
     SortKey_FilterStart,
-    SortKey_ViewMatrix3DEnd,
+    SortKey_FilterEnd,
     SortKey_ViewMatrix3DStart,
-    SortKey_ProjectionMatrix3DEnd,
+    SortKey_ViewMatrix3DEnd,
     SortKey_ProjectionMatrix3DStart,
-    SortKey_UserDataEnd,
+    SortKey_ProjectionMatrix3DEnd,
+    SortKey_UserDataStart,
+    SortKey_UserDataEnd
 };
 
 // src: Render/Render_Bundle.h:149
