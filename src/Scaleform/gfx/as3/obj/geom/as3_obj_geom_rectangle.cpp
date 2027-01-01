@@ -2231,7 +2231,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __in
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix3D(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
 	return auiArg1;
 }
 
@@ -2240,7 +2240,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __in
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
 	return auiArg1;
 }
 
@@ -2249,7 +2249,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __in
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Point(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
 	return auiArg1;
 }
 
@@ -2258,7 +2258,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __in
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Vector3D(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
 	return auiArg1;
 }
 
@@ -5140,9 +5140,9 @@ void* Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_ctor(void* __restrict apArg1)
     }
     release_ref(*(Object4**)&((void**)apArg1)[12], value);
 
-    ((Object3*)*(void**)&((void**)apArg1)[10])->m40 = 0x3ff0000000000000ui64;
-    ((Object3*)*(void**)&((void**)apArg1)[11])->m48 = 0x3ff0000000000000ui64;
-    ((Object3*)*(void**)&((void**)apArg1)[12])->m50 = 0x3ff0000000000000ui64;
+    ((Object3*)*&((void**)apArg1)[10])->m40 = 0x3ff0000000000000ui64;
+    ((Object3*)*&((void**)apArg1)[11])->m48 = 0x3ff0000000000000ui64;
+    ((Object3*)*&((void**)apArg1)[12])->m50 = 0x3ff0000000000000ui64;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_ctor
@@ -7200,7 +7200,7 @@ uint64_t Scaleform_operator_add_String_GFx(uint64_t arg1, uint64_t l, layout::AS
     const uint64_t callResult311 = Scaleform_String_ctor_uint64(reinterpret_cast<uintptr_t>(&outputValue1), value231, value191);
     Scaleform_String_operator_add_SF_String(l, arg1, callResult311);
     const uint64_t value501 = outputValue1;
-    const uint32_t atomicValue591 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value501 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue591 = reinterpret_cast<std::atomic<uint32_t>*>((value501 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
     if (atomicValue591 == 0) {
         const uint64_t value651 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value651);

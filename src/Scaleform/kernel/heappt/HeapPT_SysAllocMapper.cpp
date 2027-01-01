@@ -72,13 +72,13 @@ int64_t Scaleform_SysAllocMapper_Alloc(int64_t self,int64_t size,uint64_t alignm
     alignment = *(uint64_t *)(self + 0x10);
   }
   uint64_t value3 = size - 1 + alignment & ~(alignment - 1);
-  int64_t sysAllocMapper = Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2((uint64_t)(self), (uint64_t)(value3), (uint64_t)(alignment));
+  int64_t sysAllocMapper = Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2((uint64_t)(self), value3, alignment);
   if (sysAllocMapper == 0) {
-    reserveSegment = (char)Scaleform_SysAllocMapper_reserveSegment((uint64_t)(self), (uint64_t)(value3));
+    reserveSegment = (char)Scaleform_SysAllocMapper_reserveSegment((uint64_t)(self), value3);
     if (reserveSegment == '\0') {
       return 0;
     }
-    sysAllocMapper = Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2((uint64_t)(self), (uint64_t)(value3), (uint64_t)(alignment));
+    sysAllocMapper = Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2((uint64_t)(self), value3, alignment);
   }
   return sysAllocMapper;
 }

@@ -33,7 +33,7 @@ void Scaleform_HashSet_Add_FixedSizeHash(uint64_t self,int64_t key)
     --value2;
     value3 = value3 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + key);
   } while (value2 != 0);
-  Scaleform_HashSetBase_add_uint_HashsetCachedEntry((uint64_t)(self), (uint64_t)(self), (uint64_t)(key), (uint64_t)(value3));
+  Scaleform_HashSetBase_add_uint_HashsetCachedEntry(self, self, (uint64_t)(key), (uint64_t)(value3));
 }
 
 // @f4 0x1423186d0  Scaleform/kernel/sf_hash.h:283
@@ -277,9 +277,9 @@ uint8_t* Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(uint8_t* self, uin
     ((Vol142318bc0_8_uint32_t*)(self))->f = 1;
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_ShapeDataBase_vftable;
     *(uint64_t*)(self + 0x10) = *(uint64_t*)(o + 0x10);
-    uint8_t t0 = *(uint8_t*)(o + 0x18);
+    uint8_t t0 = *(o + 0x18);
     *(uint64_t*)(self + 0x20) = (uint64_t)0;
-    ((Scaleform::GFx::ConstShapeWithStyles*)self)->Flags = (uint8_t)t0;
+    ((Scaleform::GFx::ConstShapeWithStyles*)self)->Flags = t0;
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_ConstShapeWithStyles_vftable;
     ((uint64_t*)(self + 0x30))[0] = (uint64_t)0;
     *(uint64_t*)(self + 0x38) = (uint64_t)0;
@@ -1998,9 +1998,9 @@ unsigned char Scaleform_GFx_ConstShapeNoStyles_Read(unsigned __int64 auiArg0, Lo
 	reader.StrokeStyles_Data_Data = 0;
 	reader.StrokeStyles_Data_Size = 0;
 	reader.StrokeStyles_Data_Policy = 0;
-	reader.pAllocator = (unsigned __int64)u302;
-	unsigned char read = Scaleform_GFx_ShapeSwfReader_Read(&reader, p, tagType, lenInBytes, (unsigned char)((unsigned char)withStyle));
-	unsigned int v2 = (unsigned char)read;
+	reader.pAllocator = u302;
+	unsigned char read = Scaleform_GFx_ShapeSwfReader_Read(&reader, p, tagType, lenInBytes, (unsigned char)withStyle);
+	unsigned int v2 = read;
 	Scaleform_ArrayDataBase_dtor_StrokeStyleType_259(&reader.StrokeStyles_Data_Data);
 	Scaleform_ArrayDataBase_dtor_FillStyleType_259(&reader.FillStyles_Data_Data);
 	return (unsigned char)v2;
@@ -4273,14 +4273,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -4350,7 +4348,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 // FixedSizeHash<unsigned int>::operator() was folded into FixedSizeHash<ShapeMeshProvider*>::operator() (0x1421f55a0).
@@ -4397,7 +4394,7 @@ void HashSetUInt::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();

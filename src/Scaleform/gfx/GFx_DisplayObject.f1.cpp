@@ -2797,7 +2797,7 @@ void Scaleform_Render_Matrix3x4_float_Prepend_Matrix2x4(uint32_t *self,uint64_t 
   frame48[9] = self[9];
   frame48[10] = self[10];
   frame48[11] = self[0xb];
-  Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4((uint64_t)(self), (uint64_t)(frame48), (uint64_t)(matrixA));
+  Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4((uint64_t)(self), (uint64_t)(frame48), matrixA);
 }
 
 // @f4 0x1421e87f0  Scaleform/gfx/GFx_DisplayObject.cpp:1213
@@ -7652,8 +7652,8 @@ namespace Scaleform { namespace Render {
     inline Matrix3x4<T> Matrix3x4<T>::RotationX(T angle)
     {
         Matrix3x4<T> mat;
-        T c = cosf((float)angle);
-        T s = sinf((float)angle);
+        T c = cosf(angle);
+        T s = sinf(angle);
         mat.M[0][0] = 1.0f;
         mat.M[1][0] = 0.0f;
         mat.M[2][0] = 0.0f;
@@ -7669,8 +7669,8 @@ namespace Scaleform { namespace Render {
     inline Matrix3x4<T> Matrix3x4<T>::RotationY(T angle)
     {
         Matrix3x4<T> mat;
-        T c = cosf((float)angle);
-        T s = sinf((float)angle);
+        T c = cosf(angle);
+        T s = sinf(angle);
         mat.M[0][0] = c;
         mat.M[1][0] = 0.0f;
         mat.M[2][0] = -s;
@@ -7686,8 +7686,8 @@ namespace Scaleform { namespace Render {
     inline Matrix3x4<T> Matrix3x4<T>::RotationZ(T angle)
     {
         Matrix3x4<T> mat;
-        T c = cosf((float)angle);
-        T s = sinf((float)angle);
+        T c = cosf(angle);
+        T s = sinf(angle);
         mat.M[0][0] = c;
         mat.M[1][0] = s;
         mat.M[2][0] = 0.0f;

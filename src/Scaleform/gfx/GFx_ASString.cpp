@@ -1072,7 +1072,7 @@ bool Scaleform_GFx_ASString_operator_lt(Scaleform_GFx_ASString* apArg1, Object2*
     int result = memcmp_2(apArg1->pNode->pData, str->pNode->pData, (apArg1->pNode->Size < str->pNode->Size ? apArg1->pNode->Size : str->pNode->Size));
     if (result != 0)
     {
-        return ((int)result < 0);
+        return (result < 0);
     }
     return ((unsigned int)value2 < (unsigned int)value);
 }
@@ -1482,7 +1482,7 @@ void* Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 void Scaleform_GFx_ASString_Append(Scaleform_GFx_ASString* apArg1, ASString* str)
 {
     auto t1 = apArg1->pNode->pManager;
-    Object5* result = (Object5*)(Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(t1, apArg1->pNode->pData, apArg1->pNode->Size, str->pNode->pData, str->pNode->Size));
+    Object5* result = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(t1, apArg1->pNode->pData, apArg1->pNode->Size, str->pNode->pData, str->pNode->Size);
     ++result->RefCount;
     void* value2 = apArg1->pNode;
     if (--apArg1->pNode->RefCount == 0)
@@ -1587,7 +1587,7 @@ Object5* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(void*, void*
 Object5* ASConstString::AppendStringNode(Scaleform_GFx_ASConstString* str)
 {
     void* hoist0 = pNode->pManager;
-    Object5* result = (Object5*)(Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(hoist0, pNode->pData, pNode->Size, str->pNode->pData, str->pNode->Size));
+    Object5* result = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(hoist0, pNode->pData, pNode->Size, str->pNode->pData, str->pNode->Size);
     if ((pNode->HashFlags & 0x8000000) != 0 && (str->pNode->HashFlags & 0x8000000) != 0)
     {
         result->HashFlags |= 0x8000000;
@@ -1707,7 +1707,7 @@ extern layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode
 
 int64_t * Scaleform_GFx_ASStringManager_CreateConstString(uint64_t argument1,int64_t *argument2,uint64_t argument3,uint64_t argument4, uint32_t argument5)
 {
-  layout::ASStringNode* createConstStringNode = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint64_t)(argument1), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(argument5));
+  layout::ASStringNode* createConstStringNode = Scaleform_GFx_ASStringManager_CreateConstStringNode(argument1, argument3, argument4, (uint64_t)(argument5));
   *argument2 = reinterpret_cast<int64_t>(createConstStringNode);
   ++createConstStringNode->RefCount;
   return argument2;
@@ -3151,7 +3151,7 @@ uint64_t Scaleform_GFx_ASConstString_GetLength(ASConstString* self)
   if ((static_cast<uint32_t>(value2->HashFlags) & 0x8000000) != 0) {
     return (uint64_t)value1;
   }
-  uint64_t length = Scaleform_UTF8Util_GetLength((uint64_t)(value2->pData), (uint64_t)((uint64_t)value1));
+  uint64_t length = Scaleform_UTF8Util_GetLength((uint64_t)(value2->pData), (uint64_t)value1);
   if ((uint32_t)length == value1) {
     self->pNode->HashFlags |= 0x8000000;
   }

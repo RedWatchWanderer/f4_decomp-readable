@@ -532,7 +532,7 @@ GradientImage* Scaleform_Render_GradientImage_scalar_deleting_dtor(GradientImage
 	Scaleform_RefCountImpl_Release(u302);
 	}
 	Scaleform_Render_Image_dtor(apThis);
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}

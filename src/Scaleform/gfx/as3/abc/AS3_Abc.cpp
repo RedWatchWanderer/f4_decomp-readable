@@ -143,7 +143,7 @@ extern void Scaleform_String_ctor_uint64(uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_AS3_Abc_ReadString_unsigned_char(uint64_t argument1,int64_t *cp,int64_t size)
 {
-  Scaleform_String_ctor_uint64((uint64_t)(argument1), (uint64_t)(*cp));
+  Scaleform_String_ctor_uint64(argument1, (uint64_t)(*cp));
   *cp += size;
   return argument1;
 }
@@ -155,7 +155,7 @@ extern void Scaleform_String_ctor_uint64(uint64_t, uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_AS3_Abc_ReadString_unsigned_char_2(uint64_t argument1,int64_t data,int64_t *cp,int64_t size)
 {
-  Scaleform_String_ctor_uint64((uint64_t)(argument1), (uint64_t)(data + *cp), (uint64_t)(size));
+  Scaleform_String_ctor_uint64(argument1, (uint64_t)(data + *cp), (uint64_t)(size));
   *cp += size;
   return argument1;
 }
@@ -407,7 +407,7 @@ public:
 
 
 Scaleform::GFx::AS3::Abc::MethodBodyInfo::ExceptionInfo::ExceptionInfo(unsigned long _from, unsigned long _to, unsigned long _target, unsigned long _exc_type_ind, unsigned long _var_name_ind)
-    : from((unsigned long)_from), to((unsigned long)_to), target((unsigned long)_target), exc_type_ind((unsigned long)_exc_type_ind), var_name_ind((unsigned long)_var_name_ind)
+    : from(_from), to(_to), target(_target), exc_type_ind(_exc_type_ind), var_name_ind(_var_name_ind)
 {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyInfo_ExceptionInfo_ctor_ulong
@@ -1403,7 +1403,7 @@ void* Scaleform_ArrayData_Resize_StringView(void*, int);
 // src: PC_PDB_2019 0x1421a9180
 void ConstPool::Clear()
 {
-    if (this->ConstInt_Data_Size > 0 && (unsigned __int64)(this->ConstInt_Data_Policy_Capacity & -2) > 0)
+    if (this->ConstInt_Data_Size > 0 && (this->ConstInt_Data_Policy_Capacity & -2) > 0)
     {
         if (this->ConstInt_Data_Data != 0)
         {
@@ -1413,7 +1413,7 @@ void ConstPool::Clear()
         (*(void**)&this->ConstInt_Data_Policy_Capacity) = 0;
     }
     this->ConstInt_Data_Size = 0;
-    if (this->ConstUInt_Data_Size > 0 && (unsigned __int64)(this->ConstUInt_Data_Policy_Capacity & -2) > 0)
+    if (this->ConstUInt_Data_Size > 0 && (this->ConstUInt_Data_Policy_Capacity & -2) > 0)
     {
         if (this->ConstUInt_Data_Data != 0)
         {
@@ -1425,7 +1425,7 @@ void ConstPool::Clear()
     this->ConstUInt_Data_Size = 0;
     Scaleform_ArrayData_Resize_StringView(&this->m40, 0);
     Scaleform_ArrayData_Resize_NamespaceInfo(&this->m58, 0);
-    if (this->const_ns_set_Data_Size > 0 && (unsigned __int64)(this->const_ns_set_Data_Policy_Capacity & -2) > 0)
+    if (this->const_ns_set_Data_Size > 0 && (this->const_ns_set_Data_Policy_Capacity & -2) > 0)
     {
         if (this->const_ns_set_Data_Data != 0)
         {
@@ -1435,7 +1435,7 @@ void ConstPool::Clear()
         (*(void**)&this->const_ns_set_Data_Policy_Capacity) = 0;
     }
     this->const_ns_set_Data_Size = 0;
-    if (this->const_multiname_Data_Size > 0 && (unsigned __int64)(this->const_multiname_Data_Policy_Capacity & -2) > 0)
+    if (this->const_multiname_Data_Size > 0 && (this->const_multiname_Data_Policy_Capacity & -2) > 0)
     {
         if (this->const_multiname_Data_Data != 0)
         {
@@ -1508,7 +1508,7 @@ void File::Clear()
 {
     this->m20 = 0;
     Scaleform_GFx_AS3_Abc_ConstPool_Clear(&this->m28);
-    if (this->Methods_Info_Data_Size > 0 && (unsigned __int64)(this->Methods_Info_Data_Policy & -2) > 0)
+    if (this->Methods_Info_Data_Size > 0 && (this->Methods_Info_Data_Policy & -2) > 0)
     {
         if (this->Methods_Info_Data_Data != 0)
         {
@@ -1518,7 +1518,7 @@ void File::Clear()
         (*(void**)&this->Methods_Info_Data_Policy) = 0;
     }
     this->Methods_Info_Data_Size = 0;
-    if (this->Metadata_Info_Data_Size > 0 && (unsigned __int64)(this->Metadata_Info_Data_Policy & -2) > 0)
+    if (this->Metadata_Info_Data_Size > 0 && (this->Metadata_Info_Data_Policy & -2) > 0)
     {
         if (this->Metadata_Info_Data_Data != 0)
         {
@@ -1528,7 +1528,7 @@ void File::Clear()
         (*(void**)&this->Metadata_Info_Data_Policy) = 0;
     }
     this->Metadata_Info_Data_Size = 0;
-    if (this->Traits_TraitInfos_Data_Size > 0 && (unsigned __int64)(this->Traits_TraitInfos_Data_Policy & -2) > 0)
+    if (this->Traits_TraitInfos_Data_Size > 0 && (this->Traits_TraitInfos_Data_Policy & -2) > 0)
     {
         if (this->Traits_TraitInfos_Data_Data != 0)
         {
@@ -1538,7 +1538,7 @@ void File::Clear()
         (*(void**)&this->Traits_TraitInfos_Data_Policy) = 0;
     }
     this->Traits_TraitInfos_Data_Size = 0;
-    if (this->AS3_Classes_Info_Data_Size > 0 && (unsigned __int64)(this->AS3_Classes_Info_Data_Policy & -2) > 0)
+    if (this->AS3_Classes_Info_Data_Size > 0 && (this->AS3_Classes_Info_Data_Policy & -2) > 0)
     {
         if (this->AS3_Classes_Info_Data_Data != 0)
         {
@@ -1548,7 +1548,7 @@ void File::Clear()
         (*(void**)&this->AS3_Classes_Info_Data_Policy) = 0;
     }
     this->AS3_Classes_Info_Data_Size = 0;
-    if (this->Scripts_Info_Data_Size > 0 && (unsigned __int64)(this->Scripts_Info_Data_Policy & -2) > 0)
+    if (this->Scripts_Info_Data_Size > 0 && (this->Scripts_Info_Data_Policy & -2) > 0)
     {
         if (this->Scripts_Info_Data_Data != 0)
         {
@@ -1558,7 +1558,7 @@ void File::Clear()
         (*(void**)&this->Scripts_Info_Data_Policy) = 0;
     }
     this->Scripts_Info_Data_Size = 0;
-    if (this->MethodBodies_Info_Data_Size > 0 && (unsigned __int64)(this->MethodBodies_Info_Data_Policy & -2) > 0)
+    if (this->MethodBodies_Info_Data_Size > 0 && (this->MethodBodies_Info_Data_Policy & -2) > 0)
     {
         if (this->MethodBodies_Info_Data_Data != 0)
         {
@@ -1893,7 +1893,7 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_AllocatorBaseLH_339_Realloc(uint64_t p,uint64_t newSize, const char*, unsigned int)
 {
-                     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Realloc((void *)p, (uint64_t)(newSize));
+                     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Realloc((void *)p, newSize);
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_339_Realloc
 

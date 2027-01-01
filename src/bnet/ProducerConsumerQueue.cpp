@@ -203,7 +203,7 @@ void bnet_ProducerConsumerQueue_EnqueueInternal_BaseCallback(Object* apArg1, voi
 {
     bnet_impl_Mutex_lock(&apArg1->m10);
     bnet_impl_Mutex_lock(&apArg1->m50);
-    bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_BaseCallback((uint8_t*)&apArg1->m10 + ((__int64)apArg1->m8 << 6), apArg2);
+    bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_BaseCallback(&apArg1->m10 + ((__int64)apArg1->m8 << 6), apArg2);
     bnet_impl_Mutex_unlock(&apArg1->m50);
     bnet_impl_Mutex_unlock(&apArg1->m10);
 }
@@ -233,7 +233,7 @@ void bnet_ProducerConsumerQueue_EnqueueInternal_Job_ThreadSafe(Object* apArg1, v
 {
     bnet_impl_Mutex_lock(&apArg1->m10);
     bnet_impl_Mutex_lock(&apArg1->m50);
-    bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_Job((uint8_t*)&apArg1->m10 + ((__int64)apArg1->m8 << 6), apArg2);
+    bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_Job(&apArg1->m10 + ((__int64)apArg1->m8 << 6), apArg2);
     bnet_impl_Mutex_unlock(&apArg1->m50);
     bnet_impl_Mutex_unlock(&apArg1->m10);
 }

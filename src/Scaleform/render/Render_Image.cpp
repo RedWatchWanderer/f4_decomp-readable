@@ -2415,7 +2415,7 @@ uint8_t * Scaleform_Render_Image_Create(uint32_t format,uint32_t mipLevels,uint8
     }
     if (pupdateSync == nullptr) {
         if (pmanager != nullptr) {
-            pupdateSync = (uint8_t *)(pmanager + 0x10);
+            pupdateSync = pmanager + 0x10;
         }
         else {
             pupdateSync = nullptr;
@@ -3292,11 +3292,11 @@ unsigned long long LocalFn(int fmt, unsigned int width) {
     case 4:
         return (width + 1) * 3 & ~3U;
     case 50:
-        return (unsigned int)(((width + 3) >> 2) * 8);
+        return ((width + 3) >> 2) * 8;
     case 51:
     case 52:
     case 53:
-        return (unsigned int)(((width + 3) >> 2) * 16);
+        return ((width + 3) >> 2) * 16;
     case 56:
     case 57:
         return width >> 2;
@@ -4296,7 +4296,7 @@ uint32_t * Scaleform_Render_ImageData_GetPixel(layout::Render_ImageData* argumen
 {
   layout::Render_ImagePlane* value1 = argument1->pPlanes;
   if ((argument3 < static_cast<uint32_t>(value1->Width)) && (argument4 < static_cast<uint32_t>(value1->Height))) {
-    Scaleform_Render_ImageData_GetPixelInScanline((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value1->Pitch * (uint64_t)argument4 + reinterpret_cast<int64_t>(value1->pData)), (uint32_t)(argument3));
+    Scaleform_Render_ImageData_GetPixelInScanline((uint64_t)(argument1), (uint64_t)(argument2), value1->Pitch * (uint64_t)argument4 + reinterpret_cast<int64_t>(value1->pData), argument3);
     return argument2;
   }
   *argument2 = 0;
@@ -6379,7 +6379,6 @@ namespace ns_Scaleform_Render_ImageData_Read {
 extern "C" void* memset(void*, int, size_t);
 
 namespace Scaleform {
-
 typedef unsigned char UByte;
 typedef unsigned char UInt8;
 typedef unsigned short UInt16;
@@ -6397,13 +6396,11 @@ public:
     virtual void h11();
     virtual void Free(void* ptr);
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
-
 class File
 {
 public:
@@ -6421,7 +6418,7 @@ public:
 
     UInt32 PRead32() { UInt32 v = 0; Read((UByte*)&v, 4); return v; }
     UInt16 PRead16() { UInt16 v = 0; Read((UByte*)&v, 2); return v; }
-    UInt8  PRead8()  { UInt8  v = 0; Read((UByte*)&v, 1); return v; }
+    UInt8  PRead8()  { UInt8  v = 0; Read(&v, 1); return v; }
 
     inline UByte  ReadUByte()  { return (UByte)PRead8(); }
     inline UInt16 ReadUInt16() { return (UInt16)PRead16(); }
@@ -6449,7 +6446,6 @@ public:
 };
 
 namespace Render {
-
 enum ImageFormat { Image_None = 0 };
 
 struct ImageSize
@@ -6600,7 +6596,6 @@ void ImageData::Read(File& file, UInt32L version)
         pPalette = 0;
     }
 }
-
 }}
 }   // namespace ns_Scaleform_Render_ImageData_Read
 
@@ -7727,7 +7722,6 @@ namespace ns_Scaleform_Render_ImageData_Write {
 // src: PC_PDB_2019 0x14213d470
 
 namespace Scaleform {
-
 typedef unsigned char UByte;
 typedef unsigned char UInt8;
 typedef unsigned short UInt16;
@@ -7751,7 +7745,7 @@ public:
 
     void PWrite32(UInt32 v) { Write((UByte*)&v, 4); }
     void PWrite16(UInt16 v) { Write((UByte*)&v, 2); }
-    void PWrite8(UInt8 v) { Write((UByte*)&v, 1); }
+    void PWrite8(UInt8 v) { Write(&v, 1); }
 
     inline void WriteUByte(UByte v) { PWrite8((UInt8)v); }
     inline void WriteUInt16(UInt16 v) { PWrite16((UInt16)v); }
@@ -7760,7 +7754,6 @@ public:
 };
 
 namespace Render {
-
 typedef int ImageFormat;
 
 struct Color
@@ -7850,7 +7843,6 @@ void ImageData::Write(File& file, unsigned long version) const
         file.WriteUInt16(0);
     }
 }
-
 }}
 }   // namespace ns_Scaleform_Render_ImageData_Write
 

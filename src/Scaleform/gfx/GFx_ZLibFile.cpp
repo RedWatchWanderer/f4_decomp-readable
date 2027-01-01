@@ -50,9 +50,9 @@ uint64_t Scaleform_GFx_ZLibFile_ctor(ZLibFile* self, uint8_t* psourceFile)
         if ((uint8_t)r1 != (uint8_t)0x0) {
             t2 = Scaleform_Memory_pGlobalHeap;
             h8 = 2;
-            t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
-            r4 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x70))(t2, reinterpret_cast<uint8_t*>(self), 0x2080, (uint8_t*)&h8);
-            t5 = *(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x70);
+            t3 = *(uint64_t*)((uint8_t*)t2);
+            r4 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t, uint8_t*))*(uint8_t**)((uint8_t*)t3 + 0x70))(t2, reinterpret_cast<uint8_t*>(self), 0x2080, (uint8_t*)&h8);
+            t5 = *(uint8_t**)((uint8_t*)t3 + 0x70);
             if (r4 != (uint64_t)0) {
                 r6 = Scaleform_GFx_ZLibFileImpl_ctor((uint8_t*)r4, psourceFile);
                 v0 = r6;
@@ -368,7 +368,7 @@ extern "C" bool Scaleform_GFx_ZLibFile_Close(ZLibFile* self)
     if (reinterpret_cast<Inner*>(rdi)->unk10 > 0) {
         int eax = (*reinterpret_cast<Scaleform::File**>(rdi))->Tell();
         void* obj = *reinterpret_cast<void**>(rdi);
-        uint32_t edx = static_cast<uint32_t>(eax - reinterpret_cast<Inner*>(rdi)->unk10);
+        uint32_t edx = eax - reinterpret_cast<Inner*>(rdi)->unk10;
         reinterpret_cast<Scaleform::File*>(obj)->Seek(edx, 0);
     }
     int esi = inflateEnd_2(reinterpret_cast<uint8_t*>(self->pImpl) + 8);

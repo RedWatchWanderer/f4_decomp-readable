@@ -218,7 +218,7 @@ bool StateMachineSpeedInformationInitializationFunctor_operator_call(uint8_t *a1
 
     m_s138.f1 = nullptr;
     m_s138.f2 = 0;
-    BShkbUtils_CreateBehaviorPrependedName (*(uint8_t **)(a2 + 0x10),(uint8_t *)(a3 + 0x38),m_s138.f0);
+    BShkbUtils_CreateBehaviorPrependedName (*(uint8_t **)(a2 + 0x10),a3 + 0x38,m_s138.f0);
     char *v4 = "";
     if (m_s138.f1 != nullptr) {
         v4 = m_s138.f1;

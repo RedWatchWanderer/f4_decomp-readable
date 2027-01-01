@@ -129,7 +129,7 @@ bool IndividualClipAnimationSpeedContour::GetOptimalSpeedsForDirectionImpl(float
         angle = fmodf(angle - -3.1415927f, 6.2831855f) - 3.1415927f;
     else if (!(angle >= -3.1415927f))
         angle = fmodf(angle - -3.1415927f, 6.2831855f) + 3.1415927f;
-    const float magnitude = static_cast<float>(fabs(angle));
+    const float magnitude = fabs(angle);
     if (!(magnitude >= fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformationConcreteClasses))
     {
         const float speed = *reinterpret_cast<const float*>(reinterpret_cast<const char*>(this) + 112);

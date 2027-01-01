@@ -831,7 +831,7 @@ struct ConnectionInfo {
 void* ConnectionInfo::DoSetServer(int32_t server, Connector* connector, const char* address, uint16_t port,
                                     uint32_t options, void* context)
 {
-    (void)((static_cast<int>(server) >= 0 && server < ServerCount)
+    (void)((server >= 0 && server < ServerCount)
            || (_wassert(L"static_cast< int >( server ) >= 0 && server < BNetServer::Count",
                         L"src\\network\\ConnectionInfo.cpp", 200),
                0));

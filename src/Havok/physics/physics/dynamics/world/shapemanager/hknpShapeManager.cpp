@@ -1807,7 +1807,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkSignal1_MemberSlot_operator_new_uchar(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
 }
 }   // namespace ns_hkSignal1_MemberSlot_operator_new_uchar
@@ -1819,7 +1819,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkSignal0_MemberSlot_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
 }
 }   // namespace ns_hkSignal0_MemberSlot_operator_new
@@ -1831,7 +1831,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpShapeManager_MutableShapeInfo_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_operator_new
@@ -1846,7 +1846,7 @@ void hkSignal1_MemberSlot_operator_delete_uchar(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
 }
@@ -1862,7 +1862,7 @@ void hkSignal0_MemberSlot_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
 }
@@ -1937,7 +1937,7 @@ uint64_t * hkSignal1_MemberSlot_scalar_deleting_dtor_uchar(uint64_t *argument1,u
 
   *argument1 = reinterpret_cast<uint64_t>(hkSlot_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x20);
   }
   return argument1;
@@ -1956,7 +1956,7 @@ uint64_t * hkSignal0_MemberSlot_scalar_deleting_dtor(uint64_t *argument1,uint64_
 
   *argument1 = reinterpret_cast<uint64_t>(hkSlot_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x20);
   }
   return argument1;
@@ -2017,7 +2017,7 @@ uint64_t * hkSignal0_Slot_scalar_deleting_dtor(uint64_t *argument1,uint64_t argu
 
   *argument1 = reinterpret_cast<uint64_t>(hkSlot_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x18);
   }
   return argument1;

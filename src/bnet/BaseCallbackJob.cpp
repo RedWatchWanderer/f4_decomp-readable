@@ -326,7 +326,7 @@ void BaseCallbackJob::DoPump()
     }
 
     const int& done = 1;
-    _InterlockedExchange((long*)&this->state, done);
+    _InterlockedExchange(&this->state, done);
 }
 }   // namespace ns_bnet_BaseCallbackJob_DoPump
 

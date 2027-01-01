@@ -61,8 +61,8 @@ void bnet_impl_detail_FixedString_ctor_4000_0();
 Object* bnet_Url_ctor(Object* apThis, Arg1* apArg1)
 {
 	bnet_impl_detail_FixedString_ctor_4000_0();
-	apThis->ufc0 = (unsigned char)apArg1->ufc0;
-	apThis->ufc1 = (unsigned char)apArg1->ufc1;
+	apThis->ufc0 = apArg1->ufc0;
+	apThis->ufc1 = apArg1->ufc1;
 	return apThis;
 }
 }   // namespace ns_bnet_Url_ctor

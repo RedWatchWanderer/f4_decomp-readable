@@ -473,7 +473,7 @@ void* AnimationSpeedInformation_ctor(void* rcx)
 {
     *(uint64_t*)((uint8_t*)rcx + 0x0c) = 0;
     ((fields::AnimationSpeedInformation *)rcx)->SpeedCountours_uiLastFree = 0;
-    *(void* *)&((fields::AnimationSpeedInformation *)rcx)->SpeedCountours_pTerminator = (void*)&BSTScatterTableKernel_deadbeef_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount;
+    *&((fields::AnimationSpeedInformation *)rcx)->SpeedCountours_pTerminator = (void*)&BSTScatterTableKernel_deadbeef_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount;
     *(uint64_t *)&((fields::AnimationSpeedInformation *)rcx)->SpeedCountours_pTable = 0;
     return rcx;
 }

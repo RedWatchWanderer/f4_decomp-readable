@@ -3658,7 +3658,7 @@ void BSResource_EntryDBBase_dtor_BShkbHkxDB(int64_t self)
         --count;
     } while (count >= 0);
     BSResource_REntryCache_Clear_BSAnimationDBData((uint64_t)(self + 0x80));
-    BSResource_DAP_Deallocate((uint64_t)(*(uint64_t *)(self + 0x88)));
+    BSResource_DAP_Deallocate(*(uint64_t *)(self + 0x88));
 }
 }   // namespace ns_BSResource_EntryDBBase_dtor_BShkbHkxDB
 
@@ -6189,7 +6189,7 @@ void BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(unsigne
 
 void BSResource_EntryDBBase_Request_BShkbHkxDB_ID_BSAnimationDBData_ArgsType(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned int aPriority, unsigned __int64 arUserArgs)
 {
-	BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(auiArg0, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, (unsigned int)aPriority, arUserArgs);
+	BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(auiArg0, 0, arNameID, arResult, abCreateIfNotExist, aPriority, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BShkbHkxDB_ID_BSAnimationDBData_ArgsType
 

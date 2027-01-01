@@ -2312,7 +2312,7 @@ float MovieImpl::Advance(float deltaT, unsigned frameCatchUpCount, bool capture)
             if (frameCatchUp)
                 TimeRemainder -= FrameTime;
             else
-                TimeRemainder = (float)fmod(TimeRemainder, FrameTime);
+                TimeRemainder = fmod(TimeRemainder, FrameTime);
 
             float framePos = (TimeRemainder >= FrameTime) ? 0.0f : (TimeRemainder / FrameTime);
 
@@ -2335,7 +2335,7 @@ float MovieImpl::Advance(float deltaT, unsigned frameCatchUpCount, bool capture)
         float framePos = TimeRemainder / FrameTime;
         AdvanceFrame(0, framePos);
 
-        TimeRemainder = (float)fmod(TimeRemainder, FrameTime);
+        TimeRemainder = fmod(TimeRemainder, FrameTime);
 
         pASMovieRoot->DoActions();
         ProcessUnloadQueue();

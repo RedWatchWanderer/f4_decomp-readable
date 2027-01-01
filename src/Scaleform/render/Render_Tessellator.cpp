@@ -3547,11 +3547,11 @@ extern "C" void Scaleform_Render_Tessellator_SetEdgeAAWidth(Tessellator* self, f
     self->EdgeAAWidth = w;
     if (w > 0.0f)
     {
-        *(uint8_t*)&self->unk3b4[0] = 1;
+        *&self->unk3b4[0] = 1;
     }
     else
     {
-        *(uint8_t*)&self->unk3b4[0] = 0;
+        *&self->unk3b4[0] = 0;
     }
 }
 }   // namespace ns_Scaleform_Render_Tessellator_SetEdgeAAWidth
@@ -11559,7 +11559,6 @@ void Scaleform::Render::Tessellator::growMonotone(
 namespace ns_Scaleform_Render_Tessellator_monotonize {
 namespace Scaleform {
 namespace Render {
-
 struct LinearHeap;
 
 template <typename T>
@@ -11683,7 +11682,6 @@ struct Tessellator : TessBase // src: PC_PDB_2019 0x14237e810
 private:
     void monotonize();
 };
-
 } // namespace Render
 } // namespace Scaleform
 
@@ -11739,8 +11737,8 @@ void Tessellator::monotonize()
             int64_t vertexOffset = scanbeamPages[scanIndex >> 4][scanIndex & 0xF] & 0xF;
             SrcVertexType* vertexPage = SrcVertices.Pages[
                 static_cast<uint64_t>(scanbeamPages[scanIndex >> 4][scanIndex & 0xF]) >> 4];
-            if (static_cast<float>(vertexPage[vertexOffset].y - previousY) >
-                static_cast<float>(static_cast<float>(fabs(static_cast<double>(vertexPage[vertexOffset].y))) * Epsilon))
+            if ((vertexPage[vertexOffset].y - previousY) >
+                (static_cast<float>(fabs(static_cast<double>(vertexPage[vertexOffset].y))) * Epsilon))
             {
                 uint64_t outputPage = writeIndex >> 4;
                 uint64_t outputOffset = writeIndex++ & 0xF;
@@ -13977,12 +13975,12 @@ void Scaleform_Render_Tessellator_replaceMonotone_PendingEndType(uint64_t self,P
   if (style != 0) {
     destination4 = pe->monotone;
     if (destination4 == 0) {
-      startMonotone = reinterpret_cast<uint64_t>(Scaleform_Render_Tessellator_startMonotone((uint64_t)(self),(uint32_t)(style)));
+      startMonotone = reinterpret_cast<uint64_t>(Scaleform_Render_Tessellator_startMonotone(self,style));
       pe->monotone = reinterpret_cast<MonotoneType*>(startMonotone);
       return;
     }
     if ((static_cast<int>(destination4->style) != style) && (destination4->start != 0)) {
-      destination3 = Scaleform_Render_Tessellator_startMonotone((uint64_t)(self),(uint32_t)(style));
+      destination3 = Scaleform_Render_Tessellator_startMonotone(self,style);
       value1 = pe->monotone;
       destination3->start = value1->start;
       reinterpret_cast<uint64_t*>(destination3)[1] = reinterpret_cast<uint64_t*>(value1)[1];

@@ -452,7 +452,7 @@ Scaleform_Render_TreeText_NodeData* Scaleform_Render_TreeText_NodeData_operator_
 	Scaleform_RefCountImpl_Release(u983);
 	}
 	apThis->pLayout = apArg1->pLayout;
-	apThis->TextFlags = (unsigned char)apArg1->TextFlags;
+	apThis->TextFlags = apArg1->TextFlags;
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_TreeText_NodeData_operator_assign
@@ -806,7 +806,7 @@ void* Scaleform_Render_TreeText_GetDocView(uintptr_t address) {
 
 // @f4 0x1423f21d0  Scaleform/render/text/Text_DocView.h:550
 struct Obj { char m_pad[1]; };
-Obj* Scaleform_Render_Text_DocView_GetFilters(Obj* self) { return (Obj*)(self + 0xe0); }
+Obj* Scaleform_Render_Text_DocView_GetFilters(Obj* self) { return self + 0xe0; }
 
 // @f4 0x1423f21e0  Scaleform/render/Render_TreeText.cpp:693
 namespace ns_Scaleform_Render_TreeText_GetFilters {
@@ -815,9 +815,7 @@ namespace ns_Scaleform_Render_TreeText_GetFilters {
 
 namespace Scaleform {
 namespace Render {
-
 namespace Text {
-
 struct TextFilter
 {
     float BlurX;
@@ -842,7 +840,6 @@ struct DocView
     unsigned char reserved[0xf0];
     TextFilter filters;
 };
-
 } // namespace Text
 
 struct NodeRecord
@@ -888,7 +885,7 @@ struct TreeText
 unsigned __int64 TreeText::GetFilters(Filter* filtersBuf, unsigned __int64 filtersCntInBuf)
 {
     NodePage* page = reinterpret_cast<NodePage*>(
-        reinterpret_cast<uintptr_t>(this) & static_cast<uintptr_t>(0xfffffffffffff000ULL));
+        reinterpret_cast<uintptr_t>(this) & 0xfffffffffffff000ULL);
     intptr_t offset = reinterpret_cast<char*>(this) - reinterpret_cast<char*>(page) - 0x38;
     unsigned int index = static_cast<unsigned int>(offset / 0x38);
     Text::DocView* docView = page->table->records[index]->docView;
@@ -933,7 +930,6 @@ unsigned __int64 TreeText::GetFilters(Filter* filtersBuf, unsigned __int64 filte
     }
     return 0;
 }
-
 } // namespace Render
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeText_GetFilters
@@ -1385,10 +1381,10 @@ void Scaleform_Render_TreeText_SetAAMode(uint64_t self,int aa)
       *(uint8_t *)(value1 + 0x148) &= 0xbf;
     }
   }
-  value1 = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(self), (uint64_t)(0x400));
+  value1 = Scaleform_Render_ContextImpl_Entry_getWritableData(self, (uint64_t)(0x400));
   *(uint8_t *)(value1 + 0xa0) |= 1;
   if (*(int64_t *)(self + 0x28) == 0) {
-    Scaleform_Render_ContextImpl_Entry_addToPropagateImpl((uint64_t)(self));
+    Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(self);
     return;
   }
 }
@@ -1475,10 +1471,10 @@ void Scaleform_Render_TreeText_SetBorderColor_ulong(uint64_t self,uint32_t borde
   if (value1 != 0) {
     *(uint32_t *)(value1 + 0x138) = borderColor;
   }
-  value1 = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(self), (uint64_t)(0x400));
+  value1 = Scaleform_Render_ContextImpl_Entry_getWritableData(self, (uint64_t)(0x400));
   *(uint8_t *)(value1 + 0xa0) |= 1;
   if (*(int64_t *)(self + 0x28) == 0) {
-    Scaleform_Render_ContextImpl_Entry_addToPropagateImpl((uint64_t)(self));
+    Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(self);
     return;
   }
 }
@@ -1592,12 +1588,12 @@ void Scaleform_Render_TreeText_SetHtmlText_char(uint64_t self,uint64_t putf8Str,
              ((int64_t)((self - (self & 0xfffffffffffff000)) - 0x38) / 0x38 & 0xffffffffU) *
              8) + 0x90);
   if (value1 != 0) {
-    Scaleform_Render_Text_DocView_ParseHtml_char((uint64_t)(value1),(uint64_t)(putf8Str),(uint64_t)(lengthInBytes),(uint64_t)(0),(uint64_t)(pimgInfoArr),(uint64_t)(0),(uint64_t)(0),(uint64_t)(0));
+    Scaleform_Render_Text_DocView_ParseHtml_char((uint64_t)(value1),putf8Str,lengthInBytes,(uint64_t)(0),pimgInfoArr,(uint64_t)(0),(uint64_t)(0),(uint64_t)(0));
   }
-  value1 = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(self),(uint64_t)(0x400));
+  value1 = Scaleform_Render_ContextImpl_Entry_getWritableData(self,(uint64_t)(0x400));
   *(uint8_t *)(value1 + 0xa0) |= 1;
   if (*(int64_t *)(self + 0x28) == 0) {
-    Scaleform_Render_ContextImpl_Entry_addToPropagateImpl((uint64_t)(self));
+    Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(self);
   }
 }
 }   // namespace ns_Scaleform_Render_TreeText_SetHtmlText_char
@@ -1616,12 +1612,12 @@ void Scaleform_Render_TreeText_SetHtmlText_wchar_t(uint64_t self,uint64_t pstr,u
              ((int64_t)((self - (self & 0xfffffffffffff000)) - 0x38) / 0x38 & 0xffffffffU) *
              8) + 0x90);
   if (value1 != 0) {
-    Scaleform_Render_Text_DocView_ParseHtml_wchar_t((uint64_t)(value1),(uint64_t)(pstr),(uint64_t)(lengthInChars),(uint64_t)(0),(uint64_t)(pimgInfoArr),(uint64_t)(0),(uint64_t)(0),(uint64_t)(0));
+    Scaleform_Render_Text_DocView_ParseHtml_wchar_t((uint64_t)(value1),pstr,lengthInChars,(uint64_t)(0),pimgInfoArr,(uint64_t)(0),(uint64_t)(0),(uint64_t)(0));
   }
-  value1 = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(self),(uint64_t)(0x400));
+  value1 = Scaleform_Render_ContextImpl_Entry_getWritableData(self,(uint64_t)(0x400));
   *(uint8_t *)(value1 + 0xa0) |= 1;
   if (*(int64_t *)(self + 0x28) == 0) {
-    Scaleform_Render_ContextImpl_Entry_addToPropagateImpl((uint64_t)(self));
+    Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(self);
   }
 }
 
@@ -2272,9 +2268,7 @@ namespace ns_Scaleform_Render_TreeText_SetWordWrap {
 
 namespace Scaleform {
 namespace Render {
-
 namespace ContextImpl {
-
 class EntryData
 {
 public:
@@ -2288,17 +2282,14 @@ protected:
     EntryData* getWritableData(unsigned int mask);
     void addToPropagateImpl();
 };
-
 } // namespace ContextImpl
 
 namespace Text {
-
 struct DocView
 {
     void SetWordWrap();
     void ClearWordWrap();
 };
-
 } // namespace Text
 
 struct NodeRecord
@@ -2331,7 +2322,7 @@ public:
 void TreeText::SetWordWrap(bool wordWrap)
 {
     NodePage* page = reinterpret_cast<NodePage*>(
-        reinterpret_cast<uintptr_t>(this) & static_cast<uintptr_t>(0xfffffffffffff000ULL));
+        reinterpret_cast<uintptr_t>(this) & 0xfffffffffffff000ULL);
     intptr_t offset = reinterpret_cast<char*>(this) - reinterpret_cast<char*>(page) - 0x38;
     unsigned int index = static_cast<unsigned int>(offset / 0x38);
     NodeRecord* record = page->table->records[index];
@@ -2351,7 +2342,6 @@ void TreeText::SetWordWrap(bool wordWrap)
     if (!propagationLink)
         addToPropagateImpl();
 }
-
 } // namespace Render
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeText_SetWordWrap

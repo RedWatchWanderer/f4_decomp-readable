@@ -248,7 +248,7 @@ struct TreeCacheContainer
 
 void TreeCacheText::UpdateCache(TreeCacheContainer* pparent, unsigned short depth)
 {
-	Depth = (unsigned short)depth;
+	Depth = depth;
 	unsigned __int64 u182 = pparent->pRoot;
 	pRoot = u182;
 }

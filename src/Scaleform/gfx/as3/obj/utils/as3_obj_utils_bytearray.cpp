@@ -5373,7 +5373,7 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_AS3Constructor(int64_t self
 {
   char value1;
 
-  if ((argc != 0) && (value1 = (char)Scaleform_GFx_AS3_Value_Convert2Boolean((uint64_t)(argv)), value1 != '\0')) {
+  if ((argc != 0) && (value1 = (char)Scaleform_GFx_AS3_Value_Convert2Boolean(argv), value1 != '\0')) {
     *(uint8_t *)(self + 0x40) = 1;
   }
 }
@@ -5429,7 +5429,7 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Timer_AS3Constructor(Timer* __restrict
 {
     Scaleform_GFx_AS3_VM_Error tmp;
     int tmp2;
-    if ((unsigned int)apArg2 < 0x1)
+    if (apArg2 < 0x1)
     {
         void* value = apArg1->pTraits->pVM;
         void* error = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eWrongArgumentCountError, value);
@@ -5442,7 +5442,7 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Timer_AS3Constructor(Timer* __restrict
         return;
     }
     Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp2, &apArg1->Delay);
-    if ((unsigned int)apArg2 >= 2)
+    if (apArg2 >= 2)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(&argv->m20, &tmp2, &apArg1->m58);
     }
@@ -6476,7 +6476,6 @@ uint8_t ByteArray::Get(unsigned long ind)
 // @f4 0x1422a2bb0  Scaleform/gfx/as3/obj/utils/as3_obj_utils_bytearray.cpp:1028
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetDynamicProperty {
 namespace Scaleform { namespace GFx {
-
 struct ASStringNode
 {
     unsigned char pad[0x18];
@@ -6484,7 +6483,6 @@ struct ASStringNode
 };
 
 namespace AS3 {
-
 struct AbsoluteIndex
 {
     __int64 Index;
@@ -6536,7 +6534,6 @@ struct Traits
 };
 
 namespace Instances { namespace fl_utils {
-
 struct ByteArrayData
 {
     unsigned char* Data;
@@ -6557,9 +6554,7 @@ public:
     // src: PC_PDB_2019 0x1422a2bb0
     virtual void GetDynamicProperty(AbsoluteIndex ind, Value& value);
 };
-
 }} // Instances::fl_utils
-
 }}} // Scaleform::GFx::AS3
 
 extern "C" Scaleform::GFx::AS3::VM::Error* Scaleform_GFx_AS3_VM_Error_ctor(Scaleform::GFx::AS3::VM::Error* error, int code, Scaleform::GFx::AS3::VM* vm);
@@ -6600,7 +6595,7 @@ void Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::GetDynamicProperty(Sca
 
     value.Flags &= 0xFFFFFFE2u;
     value.Flags |= 2u;
-    v9.ID = (signed char)v4;
+    v9.ID = v4;
     value.value = *(Scaleform::GFx::AS3::Value::VU*)&v9;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetDynamicProperty
@@ -7438,7 +7433,7 @@ void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object*, void*);
 
 void Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_MakeObject(void* apArg1, void* apArg2, void* t)
 {
-    Object* result = (Object*)(Scaleform_GFx_AS3_Traits_Alloc(t, apArg2, t));
+    Object* result = Scaleform_GFx_AS3_Traits_Alloc(t, apArg2, t);
     Object* value4;
     if (result != 0)
     {
@@ -7478,7 +7473,7 @@ void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object*, void*);
 
 void Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_MakeObject(void* apArg1, void* apArg2, void* t)
 {
-    Object* result = (Object*)(Scaleform_GFx_AS3_Traits_Alloc(t, apArg2, t));
+    Object* result = Scaleform_GFx_AS3_Traits_Alloc(t, apArg2, t);
     Object* value3;
     if (result != 0)
     {
@@ -9156,7 +9151,7 @@ void ByteArray::compress()
     if (count == 0)
         return;
 
-    uint64_t zlen = (uint32_t)(((count * 3) >> 1) + 0x20);
+    uint64_t zlen = ((count * 3) >> 1) + 0x20;
     void* result = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->AllocAutoHeap(this, zlen, 0);
 
     compress2_2(result, &zlen, buffer, count, 9);

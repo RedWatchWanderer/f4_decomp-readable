@@ -1902,8 +1902,8 @@ struct Texture {
 
 void Scaleform_Render_D3D1x_Texture_GetFormat(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((Texture*)((__int64)(self)))->GetImageFormat();
+    (*(__int64*)((char*)(self)));
+    ((Texture*)(self))->GetImageFormat();
 }
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_GetFormat
 

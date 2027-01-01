@@ -3025,11 +3025,11 @@ void BSTArray_CopyTo_BShkbUtils(void*, void*);
 
 BShkbUtils_SavedLookAtModifierData* BShkbUtils_SavedLookAtModifierData_operator_assign(BShkbUtils_SavedLookAtModifierData* apThis, Arg1* arSaved)
 {
-	apThis->bPrevLookAtTarget = (unsigned char)arSaved->bPrevLookAtTarget;
-	apThis->bTargetOutsideLimitsPrev = (unsigned char)arSaved->bTargetOutsideLimitsPrev;
-	apThis->bUseCustomRefPose = (unsigned char)arSaved->bUseCustomRefPose;
+	apThis->bPrevLookAtTarget = arSaved->bPrevLookAtTarget;
+	apThis->bTargetOutsideLimitsPrev = arSaved->bTargetOutsideLimitsPrev;
+	apThis->bUseCustomRefPose = arSaved->bUseCustomRefPose;
 	apThis->fRefPoseGain = arSaved->fRefPoseGain;
-	apThis->bSnapToTarget = (unsigned char)arSaved->bSnapToTarget;
+	apThis->bSnapToTarget = arSaved->bSnapToTarget;
 	BSTArray_CopyTo_BShkbUtils(&arSaved->k10, &apThis->k10);
 	BSTArray_CopyTo_BShkbUtils(&arSaved->k30, &apThis->k30);
 	return apThis;
@@ -3062,9 +3062,9 @@ void BSFixedString_operator_assign();
 BShkbUtils_SavedManualSelectorGeneratorData* BShkbUtils_SavedManualSelectorGeneratorData_operator_assign(BShkbUtils_SavedManualSelectorGeneratorData* apThis, Arg1* apArg1)
 {
 	BSFixedString_operator_assign();
-	apThis->CurrentGeneratorIndex = (unsigned short)apArg1->CurrentGeneratorIndex;
-	apThis->ActiveTransitionInfoArrayIndex = (unsigned short)apArg1->ActiveTransitionInfoArrayIndex;
-	apThis->NumActiveTransitions = (unsigned short)apArg1->NumActiveTransitions;
+	apThis->CurrentGeneratorIndex = apArg1->CurrentGeneratorIndex;
+	apThis->ActiveTransitionInfoArrayIndex = apArg1->ActiveTransitionInfoArrayIndex;
+	apThis->NumActiveTransitions = apArg1->NumActiveTransitions;
 	return apThis;
 }
 }   // namespace ns_BShkbUtils_SavedManualSelectorGeneratorData_operator_assign
@@ -3103,10 +3103,10 @@ BShkbUtils_SavedStateMachineData* BShkbUtils_SavedStateMachineData_operator_assi
 	BSFixedString_operator_assign();
 	apThis->ActiveSubgraphIdentifier = apArg1->ActiveSubgraphIdentifier;
 	apThis->iActiveStateID = apArg1->iActiveStateID;
-	apThis->usActiveTransitionInfoArrayIndex = (unsigned short)apArg1->usActiveTransitionInfoArrayIndex;
-	apThis->usNumActiveTransitions = (unsigned short)apArg1->usNumActiveTransitions;
-	apThis->usIntervalTransitionInfoArrayIndex = (unsigned short)apArg1->usIntervalTransitionInfoArrayIndex;
-	apThis->usNumIntervalTransitions = (unsigned short)apArg1->usNumIntervalTransitions;
+	apThis->usActiveTransitionInfoArrayIndex = apArg1->usActiveTransitionInfoArrayIndex;
+	apThis->usNumActiveTransitions = apArg1->usNumActiveTransitions;
+	apThis->usIntervalTransitionInfoArrayIndex = apArg1->usIntervalTransitionInfoArrayIndex;
+	apThis->usNumIntervalTransitions = apArg1->usNumIntervalTransitions;
 	return apThis;
 }
 }   // namespace ns_BShkbUtils_SavedStateMachineData_operator_assign
@@ -5743,7 +5743,7 @@ uint32_t BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_Add(Obj* pThis, co
     uint32_t idx = BSTArrayBase_AddUninitialized(&pThis->m_o10, &functor, pThis->m_o0 & 0x7FFFFFFF, 8);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != (uint32_t)-1) {
-        void** arr = (pThis->m_o0 & 0x80000000) ? (void**)&pThis->m_o8 : (void**)pThis->m_o8;
+        void** arr = (pThis->m_o0 & 0x80000000) ? &pThis->m_o8 : (void**)pThis->m_o8;
         void* slot = &arr[idx];
         if (slot) {
             LoadedBehavior_ctor_BSLoadedBehavior_2(slot, aValue);
@@ -5841,7 +5841,7 @@ uint32_t BSTArray_Add_SavedLookAtModifierBoneData(uint64_t self, uint64_t aValue
 {
     const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocatorFunctor1(reinterpret_cast<BSScrapArrayAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0xfc));
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, value281, static_cast<uint32_t>(0xfc));
     if (iindex != 0xffffffffu) {
         BSTArray_ConstructItems_SavedLookAtModifierBoneData(self, iindex, 1, aValue);
     }

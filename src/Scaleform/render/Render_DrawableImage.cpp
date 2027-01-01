@@ -7888,10 +7888,10 @@ void* Scaleform_Render_DICommand_PerlinNoise_ctor_DrawableImage(DICommand_Perlin
     apArg1->FractalNoise = fractal;
     apArg1->ChannelMask = channels;
     apArg1->GrayScale = grayScale;
-    apArg1->OffsetCount = ((unsigned int)offsetCount < 0x10 ? offsetCount : 0x10);
+    apArg1->OffsetCount = (offsetCount < 0x10 ? offsetCount : 0x10);
     if (offsetCount != 0)
     {
-        memcpy_2(&apArg1->m2c, offsets, ((unsigned __int64)(unsigned int)offsetCount) << 2);
+        memcpy_2(&apArg1->m2c, offsets, ((unsigned __int64)offsetCount) << 2);
     }
     return apArg1;
 }
@@ -8413,15 +8413,15 @@ uint64_t Scaleform_Render_DrawableImageContext_ctor(uint8_t* self, uint64_t cont
     *(uint64_t*)(self + 0x188) = (uint64_t)0;
     *(uint64_t*)(self + 0x190) = (uint64_t)0;
     *(uint64_t*)(self + 0x198) = (uint64_t)0;
-    *(uint64_t*)(self + 0x1a0) = *(uint64_t*)((uint8_t*)(uint8_t*)i);
-    *(uint64_t*)(self + 0x1a8) = *(uint64_t*)((uint8_t*)(uint8_t*)i + 0x8);
-    *(uint64_t*)(self + 0x1b0) = *(uint64_t*)((uint8_t*)(uint8_t*)i + 0x10);
-    *(uint64_t*)(self + 0x1b8) = *(uint64_t*)((uint8_t*)(uint8_t*)i + 0x18);
+    *(uint64_t*)(self + 0x1a0) = *(uint64_t*)((uint8_t*)i);
+    *(uint64_t*)(self + 0x1a8) = *(uint64_t*)((uint8_t*)i + 0x8);
+    *(uint64_t*)(self + 0x1b0) = *(uint64_t*)((uint8_t*)i + 0x10);
+    *(uint64_t*)(self + 0x1b8) = *(uint64_t*)((uint8_t*)i + 0x18);
     if ((uint64_t)(self + 0x38) != (uint64_t)0) {
         t0 = Scaleform_Memory_pGlobalHeap;
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
+        t1 = *(uint64_t*)((uint8_t*)t0);
         r2 = (uint64_t)((Scaleform::MemoryHeap *)t0)->GetAllocHeap(self);
-        t3 = *(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x78);
+        t3 = *(uint8_t**)((uint8_t*)t1 + 0x78);
         r4 = Scaleform_Render_ContextImpl_Context_ctor((self + 0x38), (uint8_t*)r2);
         v0 = (self + 0x38);
         v1 = r4;
@@ -8432,9 +8432,9 @@ uint64_t Scaleform_Render_DrawableImageContext_ctor(uint8_t* self, uint64_t cont
     *(uint64_t*)(self + 0x30) = (uint64_t)v1;
     uint64_t t5 = Scaleform_Memory_pGlobalHeap;
     uint32_t h8 = 2;
-    uint64_t t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t5);
-    uint64_t r7 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x70))(t5, self, 0xf0, (uint8_t*)&h8);
-    uint8_t* t8 = *(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x70);
+    uint64_t t6 = *(uint64_t*)((uint8_t*)t5);
+    uint64_t r7 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t, uint8_t*))*(uint8_t**)((uint8_t*)t6 + 0x70))(t5, self, 0xf0, (uint8_t*)&h8);
+    uint8_t* t8 = *(uint8_t**)((uint8_t*)t6 + 0x70);
     if (r7 != (uint64_t)0) {
         r9 = Scaleform_Render_DICommandQueue_ctor((uint8_t*)r7, self);
         v2 = r9;

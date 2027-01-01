@@ -1254,14 +1254,14 @@ namespace Scaleform
         template <class Container>
         inline unsigned int PathDataDecoder<Container>::ReadUInt15(unsigned int pos, unsigned int* value) const
         {
-            unsigned int first = (unsigned char)Data->ValueAt(pos);
+            unsigned int first = Data->ValueAt(pos);
             if ((first & 1) == 0)
             {
                 *value = first >> 1;
                 return 1;
             }
             first >>= 1;
-            *value = first | ((unsigned char)Data->ValueAt(pos + 1) << 7);
+            *value = first | (Data->ValueAt(pos + 1) << 7);
             return 2;
         }
 
@@ -1269,7 +1269,7 @@ namespace Scaleform
         template <class Container>
         unsigned int PathDataDecoder<Container>::ReadUInt30(unsigned int pos, unsigned int* value) const
         {
-            unsigned int bits = (unsigned char)Data->ValueAt(pos);
+            unsigned int bits = Data->ValueAt(pos);
             switch (bits & 3)
             {
             case 0:
@@ -2108,14 +2108,14 @@ namespace Scaleform
         template <class Container>
         inline unsigned int PathDataDecoder<Container>::ReadUInt15(unsigned int pos, unsigned int* value) const
         {
-            unsigned int first = (unsigned char)Data->ValueAt(pos);
+            unsigned int first = Data->ValueAt(pos);
             if ((first & 1) == 0)
             {
                 *value = first >> 1;
                 return 1;
             }
             first >>= 1;
-            *value = first | ((unsigned char)Data->ValueAt(pos + 1) << 7);
+            *value = first | (Data->ValueAt(pos + 1) << 7);
             return 2;
         }
 
@@ -2123,7 +2123,7 @@ namespace Scaleform
         template <class Container>
         unsigned int PathDataDecoder<Container>::ReadUInt30(unsigned int pos, unsigned int* value) const
         {
-            unsigned int bits = (unsigned char)Data->ValueAt(pos);
+            unsigned int bits = Data->ValueAt(pos);
             switch (bits & 3)
             {
             case 0:
@@ -6620,7 +6620,7 @@ Font* Scaleform_Render_Font_scalar_deleting_dtor(Font* apThis, unsigned int auiA
 	apThis->p0 = Scaleform_Render_Font_vftable;
 	Scaleform_Render_FontCacheHandleRef_releaseFont(&apThis->k28);
 	Scaleform_RefCountImplCore_dtor(apThis);
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -6842,7 +6842,7 @@ FontResource* Scaleform_GFx_FontResource_scalar_deleting_dtor(FontResource* apTh
 	Scaleform_RefCountImpl_Release(u182);
 	}
 	apThis->p0 = Scaleform_GFx_Resource_vftable;
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -7647,13 +7647,13 @@ void Scaleform_Render_ShapeDataPackedEncoder_ClosePath(uint64_t self,ShapePosInf
     value2 = pos->StartX - pos->LastX;
     value1 = pos->StartY - pos->LastY;
     if (value1 == 0) {
-      Scaleform_Render_PathDataEncoder_WriteHLine_ArrayLH_POD((uint64_t)(self),(uint32_t)(value2));
+      Scaleform_Render_PathDataEncoder_WriteHLine_ArrayLH_POD(self,(uint32_t)(value2));
     }
     else if (value2 == 0) {
-      Scaleform_Render_PathDataEncoder_WriteVLine_ArrayLH_POD((uint64_t)(self),(uint32_t)(value1));
+      Scaleform_Render_PathDataEncoder_WriteVLine_ArrayLH_POD(self,(uint32_t)(value1));
     }
     else {
-      Scaleform_Render_PathDataEncoder_WriteLine_ArrayLH_POD((uint64_t)(self),(uint32_t)(value2),(uint32_t)(value1));
+      Scaleform_Render_PathDataEncoder_WriteLine_ArrayLH_POD(self,(uint32_t)(value2),(uint32_t)(value1));
     }
     pos->LastX += value2;
     pos->LastY += value1;
@@ -8002,7 +8002,7 @@ struct HashNode
         template <class K>
         unsigned __int64 operator()(const K& data) const
         {
-            return (unsigned __int64)HashF()(data);
+            return HashF()(data);
         }
     };
 
@@ -8112,7 +8112,7 @@ unsigned char Scaleform_Hash_Get_FontData(Scaleform_Hash* apThis, void*, Arg2* p
 	Type2_0* v2 = (Type2_0*)fontData;
 	if ((__int64)fontData >= 0)
 	{
-	Type2_0* v0 = (Type2_0*)&apThis->mHash[(fontData * 3) + 4];
+	Type2_0* v0 = &apThis->mHash[(fontData * 3) + 4];
 	if (v0)
 	{
 	if (pvalue)
@@ -8210,7 +8210,7 @@ float FontData::GetAdvance(unsigned glyphIndex) const
 
     if (self->AdvanceTable.GetSize() == 0)
     {
-        if (Logged == false)
+        if (!Logged)
         {
             Logged = true;
         }
@@ -14065,7 +14065,7 @@ void Scaleform_GFx_TextureGlyphData_VisitTextureGlyphs(int64_t self,int64_t *pvi
   if (value1 != 0) {
     index2 = 0;
     do {
-      reinterpret_cast<Scaleform::GFx::TextureGlyphData::TextureGlyphVisitor*>(pvisitor)->Visit((uint64_t)(index & 0xffffffff), (uint64_t)(*(int64_t *)(self + 0x20) + index2));
+      reinterpret_cast<Scaleform::GFx::TextureGlyphData::TextureGlyphVisitor*>(pvisitor)->Visit(index & 0xffffffff, (uint64_t)(*(int64_t *)(self + 0x20) + index2));
       ++index;
       index2 += 0x40;
     } while (index < value1);
@@ -14952,14 +14952,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -15074,7 +15072,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -15114,7 +15111,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();
@@ -15174,14 +15171,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -15340,7 +15335,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -15396,7 +15390,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();
@@ -15456,14 +15450,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -15652,7 +15644,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -15785,7 +15776,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();

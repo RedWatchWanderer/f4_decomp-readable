@@ -1841,8 +1841,8 @@ struct vc0 {
 
 void hknpCharacterRigidBody_onCollisionDetectedForwarder(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->onCollisionDetected();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->onCollisionDetected();
 }
 
 // @f4 0x141a728c0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:633

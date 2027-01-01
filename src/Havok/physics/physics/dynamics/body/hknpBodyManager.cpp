@@ -95,7 +95,7 @@ void* hknpBodyManager_PropertyBuffer_construct(int propertySize, int capacity, P
     if (source != 0)
     {
         uint32_t* pu6 = source->m_occupancy.m_storage.m_words.m_data;
-        int count = (int)source->m_occupancy.m_storage.m_words.m_size;
+        int count = source->m_occupancy.m_storage.m_words.m_size;
         if (rdx[2] < count) count = rdx[2];
         {
           int* srcPtr = (int*)pu6;
@@ -1972,8 +1972,8 @@ struct hkMemoryAllocator {
 
 void hkMemoryAllocator_blockAlloc_unsigned_char(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((hkMemoryAllocator*)((__int64)(self)))->blockAlloc();
+    (*(__int64*)((char*)(self)));
+    ((hkMemoryAllocator*)(self))->blockAlloc();
 }
 }   // namespace ns_hkMemoryAllocator_blockAlloc_unsigned_char
 
@@ -1988,8 +1988,8 @@ struct hkMemoryAllocator {
 
 void hkMemoryAllocator_blockFree_unsigned_char(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((hkMemoryAllocator*)((__int64)(self)))->blockFree();
+    (*(__int64*)((char*)(self)));
+    ((hkMemoryAllocator*)(self))->blockFree();
 }
 }   // namespace ns_hkMemoryAllocator_blockFree_unsigned_char
 

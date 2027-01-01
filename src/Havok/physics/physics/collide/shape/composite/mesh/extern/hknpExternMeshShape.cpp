@@ -198,8 +198,8 @@ void hknpExternMeshShape_calcAabb(uint64_t self,uint64_t transform,uint64_t aabb
 {
   uint8_t buffer28 [32];
 
-  hknpExternMeshShape_getAabb((uint64_t)(self), (uint64_t)(buffer28));
-  hkAabbUtil_calcAabb_hkTransformf((uint64_t)(transform), (uint64_t)(buffer28), (uint64_t)(aabbOut));
+  hknpExternMeshShape_getAabb(self, (uint64_t)(buffer28));
+  hkAabbUtil_calcAabb_hkTransformf(transform, (uint64_t)(buffer28), aabbOut);
 }
 
 // @f4 0x141e25670  Havok/physics/physics/collide/shape/composite/mesh/extern/hknpExternMeshShape.cpp:116

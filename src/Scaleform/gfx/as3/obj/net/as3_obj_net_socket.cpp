@@ -1906,7 +1906,7 @@ void Scaleform_GFx_AS3_ConvertUnsafe_fl_net(uint64_t to,Scaleform_GFx_AS3_SPtr* 
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
@@ -1976,7 +1976,7 @@ extern "C" void Scaleform_MsgFormat_FormatD1_unsigned_int(MsgFormat* self, int* 
                 if (pool->pHeap != nullptr)
                     buffer = (char*)(pool->pHeap->vtable)->Alloc(pool->pHeap, 0x60, 8, nullptr);
                 else
-                    buffer = (char*)((MemoryHeapVTable*)((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->vtable)->Alloc((MemoryHeap*)Scaleform_Memory_pGlobalHeap, 0x60, 8, nullptr);
+                    buffer = (char*)(((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->vtable)->Alloc((MemoryHeap*)Scaleform_Memory_pGlobalHeap, 0x60, 8, nullptr);
             }
 
             Scaleform_MsgFormat_Bind(self, buffer ? Scaleform_LongFormatter_ctor_MsgFormat_uint(buffer, self, *v) : nullptr, true);
@@ -5868,7 +5868,7 @@ uint64_t * Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_bool_ctor(uint64
   self[1] = result;
   *(uint8_t *)(self + 2) = *da;
   if (argc != 0) {
-    convert2Boolean = (uint8_t)Scaleform_GFx_AS3_Value_Convert2Boolean((uint64_t)(argv));
+    convert2Boolean = (uint8_t)Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
     *(uint8_t *)(self + 2) = convert2Boolean;
   }
   return self;
@@ -15323,7 +15323,7 @@ void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ForEachChild_GC(int64_t self,
 {
   Scaleform_GFx_AS3_Object_ForEachChild_GC();
   if (*(int64_t *)(self + 0x78) != 0) {
-    (*op)((uint64_t)(prcc), (uint64_t)(self + 0x78));
+    (*op)(prcc, (uint64_t)(self + 0x78));
   }
 }
 
@@ -15428,7 +15428,7 @@ struct HashNode
         template <class K>
         unsigned __int64 operator()(const K& data) const
         {
-            return (unsigned __int64)HashF()(data);
+            return HashF()(data);
         }
     };
 
@@ -16404,7 +16404,7 @@ void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object*, void*);
 
 void Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequestHeader_MakeObject(void* apArg1, void* apArg2, void* t)
 {
-    Object* result = (Object*)(Scaleform_GFx_AS3_Traits_Alloc(t));
+    Object* result = Scaleform_GFx_AS3_Traits_Alloc(t);
     Object* value6;
     if (result != 0)
     {
@@ -16463,8 +16463,8 @@ struct vc0 {
 
 void Scaleform_GFx_AS3_ASSharedObjectLoader_PopArray(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->PopObject();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->PopObject();
 }
 
 // @f4 0x1421c7e00  Scaleform/kernel/sf_array.h:519

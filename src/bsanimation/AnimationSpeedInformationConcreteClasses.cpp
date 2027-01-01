@@ -298,7 +298,6 @@ const void* BGSProcedureRangeExecState::SpeedSampledAnimationSpeedContour_GetCon
 
 // @f4 0x1416efc30  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:353
 namespace ns_SpeedSampledAnimationSpeedContour_LoadBinaryImpl {
-
 class NiBinaryStream
 {
 public:
@@ -357,7 +356,7 @@ static inline uint64_t ReadBytes(NiBinaryStream* stream, void* buffer, uint32_t 
 // src: PC_PDB_2019 0x1416efc30
 void SpeedSampledAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream& arStream, unsigned int auiStreamVersionC)
 {
-    NiBinaryStream* stream = (NiBinaryStream*)&arStream;
+    NiBinaryStream* stream = &arStream;
 
     BSSpeedSampleStateData_LoadBinary(&StoredSpeedData);
 

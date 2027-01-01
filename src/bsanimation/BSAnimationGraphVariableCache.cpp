@@ -208,7 +208,7 @@ extern void GetGraphVariableFromCacheHelper_bool(uint64_t, uint64_t, uint64_t, u
 
 void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_bool(int64_t self,uint64_t arVariable,uint64_t arbOut)
 {
-  GetGraphVariableFromCacheHelper_bool((uint64_t)(arVariable), (uint64_t)(arbOut), (uint64_t)(self), (uint64_t)(self + 0x38), (uint64_t)(*(uint64_t *)&((fields::BSAnimationGraphVariableCache *)self)->rLock));
+  GetGraphVariableFromCacheHelper_bool(arVariable, arbOut, (uint64_t)(self), (uint64_t)(self + 0x38), *(uint64_t *)&((fields::BSAnimationGraphVariableCache *)self)->rLock);
 }
 
 // @f4 0x141721720  bsanimation/BSAnimationGraphVariableCache.cpp:213
@@ -216,7 +216,7 @@ extern void GetGraphVariableFromCacheHelper_int(uint64_t, uint64_t, uint64_t, ui
 
 void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_int(int64_t self,uint64_t arVariable,uint64_t ariOut)
 {
-  GetGraphVariableFromCacheHelper_int((uint64_t)(arVariable), (uint64_t)(ariOut), (uint64_t)(self), (uint64_t)(self + 0x38), (uint64_t)(*(uint64_t *)&((fields::BSAnimationGraphVariableCache *)self)->rLock));
+  GetGraphVariableFromCacheHelper_int(arVariable, ariOut, (uint64_t)(self), (uint64_t)(self + 0x38), *(uint64_t *)&((fields::BSAnimationGraphVariableCache *)self)->rLock);
 }
 
 // @f4 0x141721750  bsanimation/BSAnimationGraphVariableCache.cpp:223
@@ -224,7 +224,7 @@ extern void GetGraphVariableFromCacheHelper_float(uint64_t, uint64_t, uint64_t, 
 
 void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_float(int64_t self,uint64_t arVariable,uint64_t arfOut)
 {
-  GetGraphVariableFromCacheHelper_float((uint64_t)(arVariable), (uint64_t)(arfOut), (uint64_t)(self), (uint64_t)(self + 0x38), (uint64_t)(*(uint64_t *)&((fields::BSAnimationGraphVariableCache *)self)->rLock));
+  GetGraphVariableFromCacheHelper_float(arVariable, arfOut, (uint64_t)(self), (uint64_t)(self + 0x38), *(uint64_t *)&((fields::BSAnimationGraphVariableCache *)self)->rLock);
 }
 
 // @f4 0x141721780  bsanimation/BSAnimationGraphVariableCache.cpp:233
@@ -410,7 +410,7 @@ uint32_t BSTArray_Add_AnimVariableCacheInfo(uint8_t *self,uint8_t *aP0, uint8_t 
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
     m_s18.f1 = self;
-    uint32_t iindex = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s18.f0, *(uint32_t *)(self + 8),0x10);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(self + 0x10,(uint8_t *)&m_s18.f0, *(uint32_t *)(self + 8),0x10);
     m_s18.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
     if ((iindex != 0xffffffff) && (this_00 = (uint8_t *)((uint64_t)iindex * 0x10 + *(int64_t *)self), this_00 != nullptr)) {
         BSFixedString_ctor_2(this_00,aP0);

@@ -455,7 +455,7 @@ MaskStackEntry* Scaleform_Render_HAL_MaskStackEntry_ctor(MaskStackEntry* apThis,
 	Scaleform_RefCountImpl_AddRef(v0);
 	}
 	apThis->pPrimitive = apArg1->pPrimitive;
-	apThis->OldViewportValid = (unsigned char)apArg1->OldViewportValid;
+	apThis->OldViewportValid = apArg1->OldViewportValid;
 	unsigned int u182 = apArg1->OldViewRect_y2;
 	unsigned int u142 = apArg1->OldViewRect_x2;
 	unsigned int u102 = apArg1->OldViewRect_y1;
@@ -3261,7 +3261,7 @@ RenderEvent* Scaleform_Render_HAL_GetEvent()
 
 // @f4 0x142333010  Scaleform/render/Render_HAL.cpp:288
 struct Obj { char m_pad[1]; };
-Obj* Scaleform_Render_MatrixState_GetFullViewportMatrix(Obj* self) { return (Obj*)(self + 0x2a0); }
+Obj* Scaleform_Render_MatrixState_GetFullViewportMatrix(Obj* self) { return self + 0x2a0; }
 
 // @f4 0x142333020  Scaleform/render/Render_Primitive.h:889
 namespace ns_Scaleform_Render_RenderQueueItem_GetInterface {
@@ -7120,18 +7120,18 @@ bool Scaleform_Render_HAL_initHAL(uint8_t* self, uint8_t* params)
     uint8_t* currentThreadId;
     ((Scaleform::Render::HAL *)self)->initMatrices();
     uint64_t t0 = Scaleform_Memory_pGlobalHeap;
-    uint64_t t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-    uint64_t r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50))(t0, 0x28, 0);
-    uint8_t* t3 = *(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50);
+    uint64_t t1 = *(uint64_t*)((uint8_t*)t0);
+    uint64_t r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)t1 + 0x50))(t0, 0x28, 0);
+    uint8_t* t3 = *(uint8_t**)((uint8_t*)t1 + 0x50);
     if (r2 != (uint64_t)0) {
-        *(uint64_t*)((uint8_t*)(uint8_t*)r2) = (uint64_t)Scaleform_RefCountImplCore_vftable;
-        ((Vol_8_uint32_t*)((uint8_t*)(uint8_t*)r2))->f = 1;
-        ((Vol_0_uint64_t*)((uint8_t*)(uint8_t*)r2))->f = (uint64_t)Scaleform_Render_StereoImplBase_vftable;
-        ((uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x10))[0] = 0;
-        *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x14) = 0x3f400000;
-        *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x18) = 0x42500000;
-        *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x1c) = 0x3f100000;
-        *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x20) = 0x40cccccd;
+        *(uint64_t*)((uint8_t*)r2) = (uint64_t)Scaleform_RefCountImplCore_vftable;
+        ((Vol_8_uint32_t*)((uint8_t*)r2))->f = 1;
+        ((Vol_0_uint64_t*)((uint8_t*)r2))->f = (uint64_t)Scaleform_Render_StereoImplBase_vftable;
+        ((uint32_t*)((uint8_t*)r2 + 0x10))[0] = 0;
+        *(uint32_t*)((uint8_t*)r2 + 0x14) = 0x3f400000;
+        *(uint32_t*)((uint8_t*)r2 + 0x18) = 0x42500000;
+        *(uint32_t*)((uint8_t*)r2 + 0x1c) = 0x3f100000;
+        *(uint32_t*)((uint8_t*)r2 + 0x20) = 0x40cccccd;
         v0 = Scaleform_Render_StereoImplBase_vftable;
         v1 = r2;
     } else {
@@ -7139,10 +7139,10 @@ bool Scaleform_Render_HAL_initHAL(uint8_t* self, uint8_t* params)
         v1 = 0;
     }
     uint64_t t4 = *(uint64_t*)(self + 0x28);
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x288) != (uint64_t)0) {
-        Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x288));
+    if (*(uint64_t*)((uint8_t*)t4 + 0x288) != (uint64_t)0) {
+        Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)((uint8_t*)t4 + 0x288));
     }
-    *(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x288) = v1;
+    *(uint64_t*)((uint8_t*)t4 + 0x288) = v1;
     *(uint32_t*)(self + 0x60) = *(uint32_t*)(params + 0x8);
     uint64_t t5 = *(uint64_t*)(params + 0x10);
     *(uint64_t*)(self + 0x68) = t5;

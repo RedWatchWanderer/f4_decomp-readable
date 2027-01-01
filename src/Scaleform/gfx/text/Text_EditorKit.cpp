@@ -153,7 +153,7 @@ void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_dtor(layout::
         if (value211 != 0) {
             self->Owner = false;
             const uint64_t value311 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value101) + 0x18);
-            const uint32_t atomicValue391 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value311 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
+            const uint32_t atomicValue391 = reinterpret_cast<std::atomic<uint32_t>*>((value311 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
             if (atomicValue391 == 0) {
                 const uint64_t value451 = Scaleform_Memory_pGlobalHeap;
                 const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value451);
@@ -491,7 +491,7 @@ layout::AutoPtr_RestrictParams* Scaleform_AutoPtr_operator_assign_Text(layout::A
             if (value341 != 0) {
                 self->Owner = false;
                 const uint64_t value441 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value151) + 0x18);
-                const uint32_t atomicValue521 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value441 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
+                const uint32_t atomicValue521 = reinterpret_cast<std::atomic<uint32_t>*>((value441 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
                 if (atomicValue521 == 0) {
                     const uint64_t value581 = Scaleform_Memory_pGlobalHeap;
                     const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value581);
@@ -740,7 +740,7 @@ extern "C" RestrictParams* Scaleform_GFx_Text_EditorKit_RestrictParams_scalar_de
     if (_InterlockedDecrement(&ref->refCount) == 0) {
         reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(ref);
     }
-    reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<void*>(self->RestrictRanges_Ranges_Data_Data));
+    reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(self->RestrictRanges_Ranges_Data_Data);
     if (flags & 1) {
         reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(self);
     }
@@ -1346,7 +1346,7 @@ void Scaleform_GFx_Text_EditorKit_ClearRestrict(layout::Text_EditorKit* self)
         if (value221 != 0) {
             self->pRestrict.Owner = false;
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value101) + 0x18);
-            const uint32_t atomicValue401 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value321 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
+            const uint32_t atomicValue401 = reinterpret_cast<std::atomic<uint32_t>*>((value321 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
             if (atomicValue401 == 0) {
                 const uint64_t value461 = Scaleform_Memory_pGlobalHeap;
                 const uint64_t value531 = *reinterpret_cast<const uint64_t*>(value461);
@@ -4800,7 +4800,7 @@ extern "C" void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_Re
             if (_InterlockedDecrement(&rc->refCount) == 0) {
                 reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(rc);
             }
-            reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<void*>(*reinterpret_cast<void**>(old)));
+            reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<void**>(old));
             reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(old);
         }
         self->pObject = p;

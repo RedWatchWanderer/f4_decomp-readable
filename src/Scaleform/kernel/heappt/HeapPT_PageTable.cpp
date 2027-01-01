@@ -313,7 +313,7 @@ void Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable(uint64_t *self,uint64_
   int64_t *value1 = (int64_t *)(self + 1);
   --*value1;
   if (*value1 == 0) {
-    Scaleform_HeapPT_Starter_Free((uint64_t)(starter), (uint64_t)(*self), (uint64_t)(0x1000), (uint64_t)(0x800));
+    Scaleform_HeapPT_Starter_Free(starter, *self, (uint64_t)(0x1000), (uint64_t)(0x800));
     *self = 0;
   }
 }

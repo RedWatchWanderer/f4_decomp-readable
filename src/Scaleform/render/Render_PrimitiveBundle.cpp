@@ -231,7 +231,7 @@ void Scaleform_Render_CacheablePrimitive_ctor(BlendPrimitive*, unsigned int);
 BlendPrimitive* Scaleform_Render_BlendPrimitive_ctor(BlendPrimitive* apThis, unsigned int mode, bool maskPresent)
 {
 	Scaleform_Render_CacheablePrimitive_ctor(apThis, (unsigned char)maskPresent);
-	apThis->BlendModeValue = (unsigned int)mode;
+	apThis->BlendModeValue = mode;
 	apThis->p0 = Scaleform_Render_BlendPrimitive_vftable_RefCountBase;
 	apThis->p10 = Scaleform_Render_BlendPrimitive_vftable_RenderQueueItem;
 	return apThis;
@@ -1553,7 +1553,7 @@ void MaskBundle::Scaleform_Render_MaskBundle_dtor()
     prim.destroy();
     vftable = (void*)Scaleform_Render_Bundle_vftable;
     GlobalHeap* heap = (GlobalHeap*)Scaleform_Memory_pGlobalHeap;
-    ((Scaleform::MemoryHeap *)heap)->Free((void *)Entries_Data_Data);
+    ((Scaleform::MemoryHeap *)heap)->Free(Entries_Data_Data);
     Scaleform_RefCountNTSImplCore_dtor(this);
 }
 }   // namespace ns_Scaleform_Render_MaskBundle_dtor
@@ -2140,7 +2140,6 @@ struct Instances
 };
 
 namespace Scaleform { namespace Render {
-
 struct ComplexPrimitiveBundle
 {
     void* volatile vftable;          // 0x00
@@ -2162,7 +2161,7 @@ ComplexPrimitiveBundle* ComplexPrimitiveBundle::Scaleform_Render_ComplexPrimitiv
     interfaceVftable = (void*)Scaleform_Render_RenderQueueItem_Interface_vftable;
     vftable = (void*)Scaleform_Render_Bundle_vftable;
     GlobalHeap* heap = (GlobalHeap*)Scaleform_Memory_pGlobalHeap;
-    ((::Scaleform::MemoryHeap *)heap)->Free((void *)Entries_Data_Data);
+    ((::Scaleform::MemoryHeap *)heap)->Free(Entries_Data_Data);
     Scaleform_RefCountNTSImplCore_dtor(this);
     if ((flags & 1) != 0)
     {
@@ -2171,7 +2170,6 @@ ComplexPrimitiveBundle* ComplexPrimitiveBundle::Scaleform_Render_ComplexPrimitiv
     }
     return this;
 }
-
 }}
 }   // namespace ns_Scaleform_Render_ComplexPrimitiveBundle_scalar_deleting_dtor
 
@@ -2364,7 +2362,7 @@ MaskPrimitive* Scaleform_Render_MaskPrimitive_scalar_deleting_dtor(MaskPrimitive
 	Scaleform_ArrayDataBase_dtor_MatrixPoolImpl(&apThis->k18);
 	apThis->p10 = Scaleform_Render_RenderQueueItem_Interface_vftable;
 	Scaleform_RefCountImplCore_dtor(apThis);
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -2408,7 +2406,7 @@ PrimitiveBundle* PrimitiveBundle::Scaleform_Render_PrimitiveBundle_scalar_deleti
     Scaleform_Render_Primitive_dtor(&prim);
     vftable = (void*)Scaleform_Render_Bundle_vftable;
     GlobalHeap* heap = (GlobalHeap*)Scaleform_Memory_pGlobalHeap;
-    ((Scaleform::MemoryHeap *)heap)->Free((void *)Entries_Data_Data);
+    ((Scaleform::MemoryHeap *)heap)->Free(Entries_Data_Data);
     Scaleform_RefCountNTSImplCore_dtor(this);
     if ((flags & 1) != 0)
     {
@@ -2758,7 +2756,7 @@ UserDataPrimitive* Scaleform_Render_UserDataPrimitive_scalar_deleting_dtor(UserD
 	}
 	apThis->p10 = Scaleform_Render_RenderQueueItem_Interface_vftable;
 	Scaleform_RefCountImplCore_dtor(apThis);
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -2891,7 +2889,7 @@ ViewMatrix3DPrimitive* Scaleform_Render_ViewMatrix3DPrimitive_scalar_deleting_dt
 	apThis->p0 = Scaleform_Render_ViewMatrix3DPrimitive_vftable_RefCountBase;
 	apThis->p10 = Scaleform_Render_RenderQueueItem_Interface_vftable;
 	Scaleform_RefCountImplCore_dtor();
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -6377,7 +6375,6 @@ namespace Scaleform
 {
 namespace Render
 {
-
 struct Object;
 struct Object2;
 struct Object3;
@@ -6456,7 +6453,7 @@ bool SKI_Primitive::UpdateBundleEntry(void* d, Object* p, void* tr, void* r)
     {
         ((Object2*)Scaleform_Render_SKI_Primitive_Instance)->AddRef(d, p, tr);
         tmp.m0 = 0x43;
-        Object4* result2 = (Object4*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(tr, 0xa8, &tmp));
+        Object4* result2 = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(tr, 0xa8, &tmp);
         Object4* value7;
         if (result2 != 0)
         {

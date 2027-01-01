@@ -11942,22 +11942,22 @@ void GamePadAnalogEvent::AS3Constructor(unsigned int argc, Object* argv)
     int v;
     int tmp2;
     Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(this, argc, argv);
-    if ((unsigned int)argc >= 4)
+    if (argc >= 4)
     {
         Scaleform_GFx_AS3_Value_Convert2UInt32(&argv->m60, &tmp2, &v);
         this->Code = v;
     }
-    if ((unsigned int)argc >= 5)
+    if (argc >= 5)
     {
         Scaleform_GFx_AS3_Value_Convert2UInt32(&argv->m80, &tmp2, &v);
         this->ControllerIdx = v;
     }
-    if ((unsigned int)argc >= 6)
+    if (argc >= 6)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(&argv->ma0, &tmp2, &v);
         this->XValue = (*(double*)&v);
     }
-    if ((unsigned int)argc >= 7)
+    if (argc >= 7)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(&argv->mc0, &tmp2, &v);
         this->YValue = (*(double*)&v);
@@ -13224,7 +13224,7 @@ void Scaleform_GFx_AS3_Instances_fl_events_Event_ctor(Object*, void*);
 
 void Scaleform_GFx_AS3_InstanceTraits_fl_gfx_MouseCursorEvent_MakeObject(void* apArg1, void* apArg2, void* t)
 {
-    Object* result = (Object*)(Scaleform_GFx_AS3_Traits_Alloc(t, apArg2, t));
+    Object* result = Scaleform_GFx_AS3_Traits_Alloc(t, apArg2, t);
     Object* value6;
     if (result != 0)
     {
@@ -13264,7 +13264,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_gfx_MouseEventEx_MakeObject(uint8_t* se
     if ((uint64_t)alloc != (uint64_t)0) {
         Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_ctor(alloc, t);
         *(uint64_t*)(alloc) = (uint64_t)Scaleform_GFx_AS3_Instances_fl_gfx_MouseEventEx_vftable;
-        *(uint32_t*)((uint8_t*)(alloc + 0x88) + 4) = (uint32_t)0x0; *(uint32_t*)(alloc + 0x88) = (uint32_t)0x0;
+        *(uint32_t*)((alloc + 0x88) + 4) = (uint32_t)0x0; *(uint32_t*)(alloc + 0x88) = (uint32_t)0x0;
         *(uint32_t*)(alloc + 0x90) = 0;
         v0 = 0;
         v1 = alloc;
@@ -15611,7 +15611,7 @@ void FocusManager::getFocusGroupMask(Arg1* result, InteractiveObject* obj)
 	{
 	Traits* p282 = pTraits;
 	unsigned short u602 = Scaleform_GFx_InteractiveObject_GetFocusGroupMask(obj->pDispObj);
-	unsigned int v1 = (unsigned short)u602;
+	unsigned int v1 = u602;
 	result->u0 = v1;
 	}
 }
@@ -15917,7 +15917,6 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getModalClip {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-
 namespace Instances {
 namespace fl_display {
 class Sprite
@@ -15941,7 +15940,6 @@ public:
 
 namespace Classes {
 namespace fl_gfx {
-
 class FocusManager
 {
 public:
@@ -15949,7 +15947,6 @@ public:
     uint8_t pad0[0x28];
     void* pTraits;
 };
-
 }
 }
 }
@@ -15973,7 +15970,7 @@ void Scaleform::GFx::AS3::Classes::fl_gfx::FocusManager::getModalClip(Scaleform:
     if (modal == 0)
         return;
 
-    uintptr_t index = *(uint8_t*)((uint8_t*)modal + 0x6d);
+    uintptr_t index = *((uint8_t*)modal + 0x6d);
     uintptr_t sprite = *(uintptr_t*)((uint8_t*)modal + index * 4 + 0x10);
     if (sprite == 0)
         sprite = *(uintptr_t*)((uint8_t*)modal + index * 4 + 8);
@@ -16010,7 +16007,6 @@ void Scaleform::GFx::AS3::Classes::fl_gfx::FocusManager::getModalClip(Scaleform:
         result.pObject = 0;
     }
 }
-
 }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getModalClip

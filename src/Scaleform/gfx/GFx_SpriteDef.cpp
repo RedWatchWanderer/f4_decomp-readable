@@ -452,8 +452,8 @@ uint64_t Scaleform_HashSetBase_findIndexAlt_StringLH_HashNode_uint(int64_t *self
   if (*self == 0) {
     return 0xffffffffffffffff;
   }
-  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  uint64_t uint = Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint((uint64_t)(self), (uint64_t)(key), (uint64_t)(*(uint64_t *)(*self + 8) & bernsteinHashFunctionCIS));
+  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff, (uint64_t)(0x1505));
+  uint64_t uint = Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint((uint64_t)(self), (uint64_t)(key), *(uint64_t *)(*self + 8) & bernsteinHashFunctionCIS);
   return uint;
 }
 

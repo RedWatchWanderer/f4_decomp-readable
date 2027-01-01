@@ -478,10 +478,10 @@ void hknpConvexConvexManifoldCollisionCache::getPointIds(unsigned int * idsOut) 
         do {
             v1 = *v3;
             ++index;
-            *idsOut = (uint8_t)v1 ^ v4;
+            *idsOut = v1 ^ v4;
             ++v3;
             ++idsOut;
-        } while (index < (int)(uint32_t)(uint8_t)self[0x3b]);
+        } while (index < (int)(uint32_t)self[0x3b]);
     }
 }
 }   // namespace ns_hknpConvexConvexManifoldCollisionCache_getPointIds

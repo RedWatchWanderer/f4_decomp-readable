@@ -521,7 +521,7 @@ Accelerometer* Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_scalar_delet
 	}
 	}
 	Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(apThis);
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}

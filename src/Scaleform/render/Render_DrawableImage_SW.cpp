@@ -1487,7 +1487,7 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
 {
     Scaleform_Render_ImageSwizzlerContext mappedSwizzler;
     int tmp2;
-    TextureManager* result = (TextureManager*)(context->pHAL->vf61(context, dest));
+    TextureManager* result = context->pHAL->vf61(context, dest);
     ImageSwizzler* result2 = result->GetImageSwizzler();
     mappedSwizzler.pImage = dest;
     mappedSwizzler.pCurrentScanline = 0;
@@ -3138,7 +3138,6 @@ struct Object
 
 class Type1_0
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -3150,7 +3149,7 @@ public:
 
 unsigned __int64 Scaleform_Render_ImageSwizzlerContext_GetPixelInScanline(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
-	apThis->Swizzler->GetPixelInScanline(auiArg1, apThis, (unsigned int)auiArg2);
+	apThis->Swizzler->GetPixelInScanline(auiArg1, apThis, auiArg2);
 	return auiArg1;
 }
 

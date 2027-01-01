@@ -1941,7 +1941,7 @@ struct BSTArray {
     // Returns the element block, inline or heap.  src: reasoned name
     inline void** GetData()
     {
-        return (m_flags >> 31) != 0 ? (void**)&m_pData : (void**)m_pData;
+        return (m_flags >> 31) != 0 ? &m_pData : (void**)m_pData;
     }
 };
 // Releases the array's backing storage.  src: reasoned name

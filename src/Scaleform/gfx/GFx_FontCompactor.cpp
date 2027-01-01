@@ -3088,7 +3088,7 @@ void Scaleform_GFx_FontCompactor_AssignGlyphInfo(FontCompactor*, unsigned int, u
 void FontCompactor::EndGlyph(unsigned int glyphCode, int advanceX, bool mergeContours)
 {
 	Scaleform_GFx_FontCompactor_EndGlyph(this, (unsigned char)mergeContours);
-	Scaleform_GFx_FontCompactor_AssignGlyphInfo(this, ub8 - 1, (unsigned int)glyphCode, (unsigned int)advanceX);
+	Scaleform_GFx_FontCompactor_AssignGlyphInfo(this, ub8 - 1, glyphCode, (unsigned int)advanceX);
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_EndGlyph_uint
 
@@ -3823,7 +3823,6 @@ namespace Scaleform { class MemoryHeap; }
 extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;  // global heap object
 
 namespace Scaleform { namespace GFx {
-
 // Paged byte container. Size/NumPages/MaxPages/Pages as the build lays them out.
 struct Container {
     unsigned long long _prefix;    // 0x00
@@ -3894,14 +3893,13 @@ void FontCompactor::StartFont(const char* name, unsigned flags, unsigned nominal
         }
         if (GlyphCodes) {
             void* heap = Scaleform_Memory_pGlobalHeap;
-            ((::Scaleform::MemoryHeap *)heap)->Free((void *)GlyphCodes);
+            ((::Scaleform::MemoryHeap *)heap)->Free(GlyphCodes);
         }
         GlyphCodes = 0;
     }
     GlyphInfoTable.Size = 0;
     KerningTable.Size   = 0;
 }
-
 }} // Scaleform::GFx
 }   // namespace ns_Scaleform_GFx_FontCompactor_StartFont
 

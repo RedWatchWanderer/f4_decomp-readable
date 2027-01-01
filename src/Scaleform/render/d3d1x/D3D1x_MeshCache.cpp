@@ -1771,7 +1771,6 @@ struct Object;
 
 class ID3D11DeviceContext
 {
-
 public:
 	virtual void QueryInterface();
 	virtual void AddRef();
@@ -1807,7 +1806,7 @@ struct Object
 unsigned char Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_IndexBuffer(Object* apThis, ID3D11DeviceContext* pcontext)
 {
 	unsigned int k482 = pcontext->Map(apThis->pBuffer, 0, 5, 0, &apThis->k48);
-	if ((int)((unsigned int)k482) >= 0)
+	if ((int)(k482) >= 0)
 	{
 	unsigned __int64 k483 = *(unsigned __int64*)&apThis->k48;
 	apThis->pData = k483;
@@ -1824,7 +1823,6 @@ struct Object;
 
 class ID3D11DeviceContext
 {
-
 public:
 	virtual void QueryInterface();
 	virtual void AddRef();
@@ -1860,7 +1858,7 @@ struct Object
 unsigned char Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_VertexBuffer(Object* apThis, ID3D11DeviceContext* pcontext)
 {
 	unsigned int k482 = pcontext->Map(apThis->pBuffer, 0, 5, 0, &apThis->k48);
-	if ((int)((unsigned int)k482) >= 0)
+	if ((int)(k482) >= 0)
 	{
 	unsigned __int64 k483 = *(unsigned __int64*)&apThis->k48;
 	apThis->pData = k483;

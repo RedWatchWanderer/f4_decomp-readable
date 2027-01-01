@@ -448,7 +448,7 @@ namespace Scaleform
         T* GetFirst() { return Root.pNext; }
         T* GetLast() { return Root.pPrev; }
 
-        bool IsEmpty() const { return Root.pNext == (const T*)(const Link*)&Root; }
+        bool IsEmpty() const { return Root.pNext == (const Link*)&Root; }
 
         void PushListToFront(List<T>& src)
         {
@@ -639,7 +639,6 @@ void Scaleform_RefCountImpl_Release(void* p);
 bool Scaleform_List_IsEmpty_MeshKeySet(const void* list);
 
 namespace Scaleform {
-
 typedef size_t UPInt;
 
 template<class T>
@@ -678,7 +677,7 @@ public:
     }
     ValueType* GetFirst() { return Root.pNext; }
     ValueType* GetLast () { return Root.pPrev; }
-    bool IsEmpty() const { return Root.pVoidNext == (const T*)(const B*)&Root; }
+    bool IsEmpty() const { return Root.pVoidNext == (const B*)&Root; }
     void PushListToFront(List<T>& src)
     {
         if (!src.IsEmpty())
@@ -722,7 +721,6 @@ public:
 };
 
 namespace Render {
-
 class MeshKeyManager;
 class MeshKeySet;
 
@@ -817,6 +815,5 @@ void MeshKeyManager::destroyKeySet(MeshKeySet* keySet)
     if (!KeySets[KeySet_KillList].IsEmpty())
         destroyKeySetList_NTS(KeySet_KillList);
 }
-
 }}
 }   // namespace ns_Scaleform_Render_MeshKeyManager_destroyKeySet

@@ -2270,7 +2270,7 @@ void bnet_HttpRequest_SetAdditionalInfo_FixedString_40(LargeStruct* large)
     if (*(uint64_t*)((uint8_t*)inner + 0x288) == 0) {
         uint8_t* block = (uint8_t*)inner + 0x280;
         *(uint64_t*)(block + 8) = 0;
-        *(uint8_t*)(block + 0x10) = 0;
+        *(block + 0x10) = 0;
         bnet_impl_detail_FixedString_Append_char_512(block);
     }
 }

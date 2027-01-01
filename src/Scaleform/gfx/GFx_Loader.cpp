@@ -191,7 +191,7 @@ extern void Scaleform_System_Init_MemoryHeap(uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_System_ctor(uint64_t self,uint64_t rootHeapDesc,uint64_t psysAlloc)
 {
-  Scaleform_System_Init_MemoryHeap((uint64_t)(rootHeapDesc), (uint64_t)(psysAlloc));
+  Scaleform_System_Init_MemoryHeap(rootHeapDesc, psysAlloc);
   return self;
 }
 

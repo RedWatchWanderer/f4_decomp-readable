@@ -1393,7 +1393,7 @@ bool Scaleform_GFx_AS3_AvmTextField_IsFocusEnabled(int64_t self,int fmt)
   char readOnly;
 
   if (fmt == 2) {
-    readOnly = (char)Scaleform_GFx_TextField_IsReadOnly((uint64_t)(*(uint64_t *)(self - 0x20)));
+    readOnly = (char)Scaleform_GFx_TextField_IsReadOnly(*(uint64_t *)(self - 0x20));
     return readOnly == '\0';
   }
   return true;
@@ -8881,11 +8881,11 @@ void Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(uint64_t, uint8_t*, uint64
 uint8_t* Scaleform_GFx_AS3_VMAbcFile_MakeInternedString(VMAbcFile* self, uint8_t* a1, uint32_t a2)
 {
     uint64_t l18[2];
-    Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr((reinterpret_cast<uint64_t>(self->File.pObject->Const_Pool.ConstStr.Data.Data) + ((uint64_t)a2 * (uint64_t)8)), ((uint8_t*)l18), reinterpret_cast<uint64_t>(self->File.pObject->Const_Pool.ConstStr.Data.Data), (uint32_t)a2);
+    Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr((reinterpret_cast<uint64_t>(self->File.pObject->Const_Pool.ConstStr.Data.Data) + ((uint64_t)a2 * (uint64_t)8)), ((uint8_t*)l18), reinterpret_cast<uint64_t>(self->File.pObject->Const_Pool.ConstStr.Data.Data), a2);
     VM* t0 = self->VMRef;
     uint64_t t1 = *(uint64_t*)((uint8_t*)l18 + 0x8);
     layout::AS3_StringManager* t2 = t0->StringManagerRef;
-    uint64_t t3 = *(uint64_t*)(l18);
+    uint64_t t3 = *l18;
     layout::ASStringManager* t4 = t2->pStringManager;
     layout::ASStringNode* uint = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2((uint8_t*)t4, (uint8_t*)t3, t1);
     uint->RefCount = (uint->RefCount + 1);
@@ -10206,7 +10206,7 @@ void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayList(InteractiveObject* 
     {
         if (((uint8_t)(apArg1->Flags >> 22) & 1) != 0)
         {
-            value = (unsigned int)apArg1->Flags >> 0x16;
+            value = apArg1->Flags >> 0x16;
             goto L_24;
         }
         result = apArg1->CheckAdvanceStatus((unsigned char)1);
@@ -13941,7 +13941,7 @@ void Scaleform_GFx_AS3_AvmDisplayObj_OnEventLoad(layout::AS3_AvmDisplayObj* self
   if ((value1 & 1) != 0) {
     --value1;
   }
-  Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject((uint64_t)(&self->pAS3CollectiblePtr), (uint64_t)(value1));
+  Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject((uint64_t)(&self->pAS3CollectiblePtr), value1);
   self->pAS3RawPtr = nullptr;
 }
 
@@ -13957,7 +13957,7 @@ void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEventLoad(int64_t self)
   if ((value1 & 1) != 0) {
     --value1;
   }
-  Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject((uint64_t)(self + 8), (uint64_t)(value1));
+  Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject((uint64_t)(self + 8), value1);
   *(uint64_t *)(self + 0x10) = 0;
 }
 
@@ -13973,7 +13973,7 @@ void Scaleform_GFx_AS3_AvmInteractiveObj_OnEventLoad(int64_t self)
   if ((value1 & 1) != 0) {
     --value1;
   }
-  Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject((uint64_t)(self + 8), (uint64_t)(value1));
+  Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject((uint64_t)(self + 8), value1);
   *(uint64_t *)(self + 0x10) = 0;
 }
 
@@ -13989,7 +13989,7 @@ void Scaleform_GFx_AS3_AvmSprite_OnEventLoad(int64_t self)
   if ((value1 & 1) != 0) {
     --value1;
   }
-  Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject((uint64_t)(self + 8), (uint64_t)(value1));
+  Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject((uint64_t)(self + 8), value1);
   *(uint64_t *)(self + 0x10) = 0;
 }
 
@@ -14904,7 +14904,7 @@ void Scaleform_GFx_AS3_Stage_OnInsertionAsLevel(Stage* apArg1, int level)
     {
         int tmp2;
         int tmp = 0x142;
-        Object3* result = (Object3*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(apArg1, 0xe0, &tmp));
+        Object3* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(apArg1, 0xe0, &tmp);
         if (result != 0)
         {
             void* value2 = apArg1->pASRoot;

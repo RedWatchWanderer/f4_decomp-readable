@@ -2414,8 +2414,8 @@ uint8_t* Scaleform_Render_MeshCache_GenerateMesh(uint8_t* self, uint8_t* a1, uin
     uint64_t out[12];
     *(uint64_t*)((uint8_t*)out + 0x8) = (uint64_t)self;
     uint64_t t0 = *(uint64_t*)(mesh + 0x58);
-    *(uint64_t*)(out) = (uint64_t)Scaleform_Render_MeshVertexOutput_vftable;
-    *(uint8_t*)((uint8_t*)out + 0x10) = (uint8_t)(uint8_t)waitForCache;
+    *out = (uint64_t)Scaleform_Render_MeshVertexOutput_vftable;
+    *((uint8_t*)out + 0x10) = (uint8_t)waitForCache;
     *(uint64_t*)((uint8_t*)out + 0x18) = (uint64_t)mesh;
     *(uint64_t*)((uint8_t*)out + 0x28) = (uint64_t)singleFormat;
     *(uint64_t*)((uint8_t*)out + 0x20) = (uint64_t)sourceFormat;
@@ -3157,7 +3157,7 @@ void Scaleform_Render_ArrayReserveLH_Mov_RemoveAt_MeshCacheItem(Scaleform_Render
 {
     void* value2;
     Object2* value3;
-    if ((unsigned __int64)((unsigned __int64)apArg1->Size) > 2) {
+    if (apArg1->Size > 2) {
         Object2* sub = (Object2*)&apArg1->m8;
         value2 = sub->m0;
         value3 = sub;
@@ -3232,7 +3232,6 @@ namespace ns_Scaleform_Render_MeshStagingBuffer_Reset {
 // src: PC_PDB_2019 0x14243dd10
 
 namespace Scaleform {
-
 typedef uint8_t UByte;
 typedef uint64_t UPInt;
 
@@ -3275,7 +3274,7 @@ public:
     const ValueType* GetFirst() const { return Root.pNext; }
           ValueType* GetFirst()       { return Root.pNext; }
 
-    bool IsEmpty() const { return Root.pVoidNext == (const T*)(const B*)&Root; }
+    bool IsEmpty() const { return Root.pVoidNext == (const B*)&Root; }
 
 private:
     ListNode<B> Root;
@@ -3341,7 +3340,6 @@ void MeshStagingBuffer::Reset()
     BufferSize = 0;
     TotalPinnedSize = 0;
 }
-
 } // Scaleform
 }   // namespace ns_Scaleform_Render_MeshStagingBuffer_Reset
 
@@ -3400,7 +3398,7 @@ void Scaleform_Render_MeshVertexOutput_SetIndices(uint64_t self, uint32_t fillIn
 {
     if (fillIndex == 0) {
         const uint32_t value91 = *reinterpret_cast<const uint32_t*>(self + 0x38);
-        if (!(static_cast<int32_t>(value91) > static_cast<int32_t>(1))) {
+        if (!(static_cast<int32_t>(value91) > 1)) {
             const uint8_t value241 = *reinterpret_cast<const uint8_t*>(self + 0x38);
             if ((value241 & 1) == 0) {
                 const uint64_t value301 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -3607,7 +3605,7 @@ void Scaleform_Render_MeshVertexOutput_SetVertices(uint64_t self, uint32_t fillI
 {
     if (fillIndex == 0) {
         const uint32_t value131 = *reinterpret_cast<const uint32_t*>(self + 0x38);
-        if (!(static_cast<int32_t>(value131) > static_cast<int32_t>(1))) {
+        if (!(static_cast<int32_t>(value131) > 1)) {
             const uint8_t value281 = *reinterpret_cast<const uint8_t*>(self + 0x38);
             if ((value281 & 1) == 0) {
                 const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x20);
@@ -3661,10 +3659,10 @@ int64_t Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_MeshCacheItem(uint64
   int64_t value1 = (uint64_t)((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->AllocAutoHeap((const void *)self, (uint64_t)(allocSize * 8), nullptr);
   if (value1 != 0) {
     if (index != 0) {
-      memcpy((void *)(value1), (const void *)(source), (size_t)(index * 8));
+      memcpy((void *)(value1), (const void *)(source), index * 8);
     }
     if (index < size) {
-      memcpy((void *)(value1 + (index + 1) * 8), (const void *)(source + index * 8), (size_t)((size - index) * 8));
+      memcpy((void *)(value1 + (index + 1) * 8), (const void *)(source + index * 8), (size - index) * 8);
     }
   }
   return value1;

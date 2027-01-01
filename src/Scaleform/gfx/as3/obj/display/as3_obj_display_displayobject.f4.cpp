@@ -7360,7 +7360,6 @@ extern "C" {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-
 class StringManager;
 class VM;
 
@@ -7533,10 +7532,9 @@ void ThunkFunc2<Instances::fl_display::MovieClip, 13, const Value, const Value&,
     if (vm.IsException())
         return;
 
-    char* target = (char*)_this + (intptr_t)(int)Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_13_at_8;
+    char* target = (char*)_this + (intptr_t)Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_13_at_8;
     Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_13(target, &args.r, &args.a0, &args.a1);
 }
-
 }
 }
 }
@@ -7565,7 +7563,6 @@ extern "C" {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-
 class StringManager;
 class VM;
 
@@ -7738,10 +7735,9 @@ void ThunkFunc2<Instances::fl_display::MovieClip, 14, const Value, const Value&,
     if (vm.IsException())
         return;
 
-    char* target = (char*)_this + (intptr_t)(int)Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_14_at_8;
+    char* target = (char*)_this + (intptr_t)Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_14_at_8;
     Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_14(target, &args.r, &args.a0, &args.a1);
 }
-
 } // namespace AS3
 } // namespace GFx
 } // namespace Scaleform

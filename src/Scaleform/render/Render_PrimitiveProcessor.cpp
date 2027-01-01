@@ -559,7 +559,7 @@ uint64_t Scaleform_Render_Primitive_Prepare(int64_t self,int64_t item,uint64_t *
     return Scaleform::Render::RenderQueueItem_QIPrepareResult::QIP_Done;
   }
   if (item != qp[9]) {
-    Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive((uint64_t)(qp + 9), (uint64_t)(item), (uint64_t)(self - 0x10), (uint64_t)(qp + 0x21), (uint64_t)(*qp), (uint64_t)(qp[1]));
+    Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive((uint64_t)(qp + 9), (uint64_t)(item), (uint64_t)(self - 0x10), (uint64_t)(qp + 0x21), *qp, qp[1]);
   }
   uint64_t processPrimitive = Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive((uint64_t)(qp + 9), (uint64_t)(waitForCache));
   return processPrimitive;
@@ -635,7 +635,7 @@ template<class T, class B = T> class List
 {
 public:
     typedef T ValueType;
-    bool IsNull (const ValueType* p) const { return p == (const T*)(const B*)&Root; }
+    bool IsNull (const ValueType* p) const { return p == (const B*)&Root; }
     void PushFront(ValueType* p)
     {
         p->pNext          =  Root.pNext;

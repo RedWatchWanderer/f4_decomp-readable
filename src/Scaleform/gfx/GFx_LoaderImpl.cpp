@@ -570,7 +570,7 @@ extern void Scaleform_GFx_Stream_ctor_File(uint64_t, uint64_t, uint64_t, uint64_
 
 int64_t Scaleform_GFx_SWFProcessInfo_ctor(int64_t self,uint64_t pheap)
 {
-  Scaleform_GFx_Stream_ctor_File((uint64_t)(self), (uint64_t)(0), (uint64_t)(pheap), (uint64_t)(0), (uint64_t)(0));
+  Scaleform_GFx_Stream_ctor_File((uint64_t)(self), (uint64_t)(0), pheap, (uint64_t)(0), (uint64_t)(0));
   Scaleform_GFx_MovieHeaderData_ctor((uint64_t)(self + 0x280));
   *(uint16_t *)(self + 0x300) = 0;
   return self;
@@ -1702,14 +1702,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -1998,7 +1996,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 namespace Scaleform
@@ -2052,7 +2049,7 @@ template <>
 void HashSetType::Assign(void* pmemAddr, const SelfType& src)
 {
     Clear();
-    if (src.IsEmpty() == false)
+    if (!src.IsEmpty())
     {
         SetCapacity(pmemAddr, src.GetSize());
 
@@ -3885,9 +3882,9 @@ void Scaleform_GFx_Translator_TranslateInfo_SetResult_char(int64_t self,int64_t 
         ++resultUTF8Len;
       } while (*(char *)(presultTextUTF8 + resultUTF8Len) != '\0');
     }
-    length = (int)Scaleform_UTF8Util_GetLength((uint64_t)(presultTextUTF8), (uint64_t)(0xffffffffffffffff));
-    Scaleform_WStringBuffer_Resize((uint64_t)(*(uint64_t *)(self + 8)), (uint64_t)((int64_t)(length + 1)));
-    Scaleform_UTF8Util_DecodeString((uint64_t)(**(uint64_t **)(self + 8)), (uint64_t)(presultTextUTF8), (uint64_t)(resultUTF8Len));
+    length = (int)Scaleform_UTF8Util_GetLength((uint64_t)(presultTextUTF8), 0xffffffffffffffff);
+    Scaleform_WStringBuffer_Resize(*(uint64_t *)(self + 8), (uint64_t)((int64_t)(length + 1)));
+    Scaleform_UTF8Util_DecodeString(**(uint64_t **)(self + 8), (uint64_t)(presultTextUTF8), (uint64_t)(resultUTF8Len));
     *(uint8_t *)(self + 0x18) |= 1;
   }
 }
@@ -3903,8 +3900,8 @@ void Scaleform_GFx_Translator_TranslateInfo_SetResult_wchar_t(int64_t self,int64
     if (resultLen == -1) {
       resultLen = Scaleform_SFwcslen((uint64_t)(presultText));
     }
-    Scaleform_WStringBuffer_Resize((uint64_t)(*(uint64_t *)(self + 8)), (uint64_t)(resultLen + 1));
-    Scaleform_SFwcsncpy((uint64_t)(**(uint64_t **)(self + 8)), (uint64_t)(resultLen + 1), (uint64_t)(presultText), (uint64_t)(resultLen));
+    Scaleform_WStringBuffer_Resize(*(uint64_t *)(self + 8), (uint64_t)(resultLen + 1));
+    Scaleform_SFwcsncpy(**(uint64_t **)(self + 8), (uint64_t)(resultLen + 1), (uint64_t)(presultText), (uint64_t)(resultLen));
     *(uint8_t *)(self + 0x18) |= 1;
   }
 }

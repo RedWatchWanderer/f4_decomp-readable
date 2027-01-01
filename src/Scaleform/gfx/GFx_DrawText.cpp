@@ -151,7 +151,7 @@ void* Scaleform_GFx_DrawTextImpl_ctor(DrawTextImpl* apArg1, DrawTextManager* pdt
         }
     }
     (&apArg1->pTextNode_pObject)[0] = (TreeText*)result4;
-    Scaleform_Ptr_Scaleform_Log* result6 = (Scaleform_Ptr_Scaleform_Log*)(Scaleform_GFx_StateBag_GetLog(&apArg1->pDrawTextCtxt->m10, &tmp));
+    Scaleform_Ptr_Scaleform_Log* result6 = Scaleform_GFx_StateBag_GetLog(&apArg1->pDrawTextCtxt->m10, &tmp);
     Scaleform_Render_TreeText_Init_Allocator(apArg1->pTextNode_pObject, apArg1->pDrawTextCtxt->pImpl->pTextAllocator, apArg1->pDrawTextCtxt->pImpl->pFontManager, result6->pObject);
     if (tmp != 0)
     {
@@ -3142,8 +3142,8 @@ extern void Scaleform_Render_TreeText_SetText_char(uint64_t, uint64_t, uint64_t)
 
 void Scaleform_GFx_DrawTextImpl_SetText_String(int64_t self,uint64_t *str)
 {
-  Scaleform_GFx_DrawTextManager_CheckFontStatesChange((uint64_t)(*(uint64_t *)(self + 0x10)));
-  Scaleform_Render_TreeText_SetText_char((uint64_t)(*(uint64_t *)(self + 0x18)), (uint64_t)((int64_t)(*str & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*str & 0xfffffffffffffffc) & 0x7fffffffffffffff));
+  Scaleform_GFx_DrawTextManager_CheckFontStatesChange(*(uint64_t *)(self + 0x10));
+  Scaleform_Render_TreeText_SetText_char(*(uint64_t *)(self + 0x18), (uint64_t)((int64_t)(*str & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*str & 0xfffffffffffffffc) & 0x7fffffffffffffff);
 }
 
 // @f4 0x1422ed350  Scaleform/gfx/GFx_DrawText.cpp:92

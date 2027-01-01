@@ -1603,8 +1603,8 @@ int BSTObjectArena_Add_SavedManualSelectorGeneratorData(BSTObjectArena* self,uin
 {
   uint64_t savedManualSelectorGeneratorData = BSTObjectArena_Reserve_SavedManualSelectorGeneratorData();
   if (savedManualSelectorGeneratorData != 0) {
-    BSFixedString_ctor_2((uint64_t)(savedManualSelectorGeneratorData), (uint64_t)(aP0));
-    BSFixedString_ctor_2((uint64_t)(savedManualSelectorGeneratorData + 8), (uint64_t)(aP1));
+    BSFixedString_ctor_2(savedManualSelectorGeneratorData, aP0);
+    BSFixedString_ctor_2(savedManualSelectorGeneratorData + 8, (uint64_t)(aP1));
     CopyWords((uint16_t *)(savedManualSelectorGeneratorData + 0x10), (const uint16_t *)(aP1 + 8));
   }
   int value1 = self->Size;
@@ -2805,7 +2805,7 @@ public:
 
 
 BShkbUtils::SavedManualSelectorGeneratorData::SavedManualSelectorGeneratorData(BSFixedString const& arCurrentGeneratorName, short aCurrentGeneratorIndex, unsigned int aActiveTransitionInfoArrayIndex, unsigned int aNumActiveTransitions)
-    : CurrentGeneratorName(arCurrentGeneratorName), CurrentGeneratorIndex((short)aCurrentGeneratorIndex), ActiveTransitionInfoArrayIndex((unsigned short)aActiveTransitionInfoArrayIndex), NumActiveTransitions((unsigned short)aNumActiveTransitions)
+    : CurrentGeneratorName(arCurrentGeneratorName), CurrentGeneratorIndex(aCurrentGeneratorIndex), ActiveTransitionInfoArrayIndex((unsigned short)aActiveTransitionInfoArrayIndex), NumActiveTransitions((unsigned short)aNumActiveTransitions)
 {
 }
 }   // namespace ns_BShkbUtils_SavedManualSelectorGeneratorData_ctor_BSFixedString
@@ -2985,7 +2985,7 @@ int BSTObjectArena_Add_SavedDirectAtModifierData(BSTObjectArena* self,uint64_t a
 {
   int64_t savedDirectAtModifierData = BSTObjectArena_Reserve_SavedDirectAtModifierData();
   if (savedDirectAtModifierData != 0) {
-    BSTTuple_BSFixedString_BShkbUtils_SavedDirectAtModifierData_ctor((uint64_t)(savedDirectAtModifierData), (uint64_t)(arElem));
+    BSTTuple_BSFixedString_BShkbUtils_SavedDirectAtModifierData_ctor((uint64_t)(savedDirectAtModifierData), arElem);
   }
   return static_cast<int>(self->Size) - 1;
 }
@@ -3002,7 +3002,7 @@ int BSTObjectArena_Add_SavedStateMachineData(BSTObjectArena* self,uint64_t arEle
 {
   int64_t savedStateMachineData = BSTObjectArena_Reserve_SavedStateMachineData();
   if (savedStateMachineData != 0) {
-    BSTTuple_BSFixedString_BShkbUtils_SavedStateMachineData_ctor((uint64_t)(savedStateMachineData), (uint64_t)(arElem));
+    BSTTuple_BSFixedString_BShkbUtils_SavedStateMachineData_ctor((uint64_t)(savedStateMachineData), arElem);
   }
   return static_cast<int>(self->Size) - 1;
 }
@@ -3019,7 +3019,7 @@ int BSTObjectArena_Add_SavedTweenerModifierData(BSTObjectArena* self,uint64_t ar
 {
   int64_t savedTweenerModifierData = BSTObjectArena_Reserve_SavedTweenerModifierData();
   if (savedTweenerModifierData != 0) {
-    BSTTuple_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor_BShkbSaveLoadUtils((uint64_t)(savedTweenerModifierData), (uint64_t)(arElem));
+    BSTTuple_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor_BShkbSaveLoadUtils((uint64_t)(savedTweenerModifierData), arElem);
   }
   return static_cast<int>(self->Size) - 1;
 }
@@ -3033,7 +3033,7 @@ int BSTObjectArena_Add_SavedActiveTransitionInfo(layout::BSTObjectArena_SavedAct
 {
   int64_t savedActiveTransitionInfo = BSTObjectArena_Reserve_SavedActiveTransitionInfo();
   if (savedActiveTransitionInfo != 0) {
-    BShkbUtils_SavedActiveTransitionInfo_ctor((uint64_t)(savedActiveTransitionInfo), (uint64_t)(arElem));
+    BShkbUtils_SavedActiveTransitionInfo_ctor((uint64_t)(savedActiveTransitionInfo), arElem);
   }
   return static_cast<int>(self->Size) - 1;
 }
@@ -3238,7 +3238,7 @@ void BSTScatterTableBase_GetAtImpl_SavedManualSelectorGeneratorData(BSTScatterTa
   uint32_t buffer8 [2];
 
   BSCRC32_GenerateCRC_uint64((uint64_t)(buffer8), (uint64_t)(aKey->pData), (uint64_t)(0));
-  BSTScatterTableKernel_GetAt_SavedManualSelectorGeneratorData((uint64_t)(self), (uint64_t)(self->pTable), (uint64_t)(buffer8[0]), (uint64_t)(aKey), (uint64_t)(aValue));
+  BSTScatterTableKernel_GetAt_SavedManualSelectorGeneratorData((uint64_t)(self), (uint64_t)(self->pTable), (uint64_t)(buffer8[0]), (uint64_t)(aKey), aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SavedManualSelectorGeneratorData
 

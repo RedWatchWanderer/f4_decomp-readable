@@ -651,7 +651,7 @@ public:
     virtual int         SkipBytes(int numBytes)                                            = 0;
 private:
     UInt16  PRead16()           { UInt16 v = 0; Read((UByte*)&v, 2); return v; }
-    UInt8   PRead8()            { UInt8  v = 0; Read((UByte*)&v, 1); return v; }
+    UInt8   PRead8()            { UInt8  v = 0; Read(&v, 1); return v; }
 public:
     inline UByte   ReadUByte()                 { return (UByte)Alg::ByteUtil::LEToSystem(PRead8());    }
     inline UInt16  ReadUInt16()                { return (UInt16)Alg::ByteUtil::LEToSystem(PRead16());  }

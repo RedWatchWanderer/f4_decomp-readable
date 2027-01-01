@@ -790,7 +790,7 @@ int32_t Umbra_TileTraverseTree_getTraversableTile(CoverageMap* map, int32_t valu
         return map->results[map->count].index;
 
     CoverageData* data = map->inner->data;
-    int32_t total = static_cast<int32_t>(data->count);
+    int32_t total = data->count;
     uint32_t found = 0;
     CoverageTable* table = data->table;
     int32_t product = total * value;

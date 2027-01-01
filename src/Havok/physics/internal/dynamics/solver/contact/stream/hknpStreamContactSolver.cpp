@@ -1120,7 +1120,7 @@ void hknpStreamContactSolver_buildJacobianV(uint64_t self,uint64_t solverInfo,ui
   uint8_t bs [64];
 
   bs[0] = 0;
-  hknpStreamContactSolver_buildJacobian((uint64_t)(solverInfo), (uint64_t)(manifold), (uint64_t)(buildCfg), (uint64_t)(bs), (uint64_t)(constraintState), (uint64_t)(cdBodyA), (uint64_t)(cdBodyB), (uint64_t)(writer));
+  hknpStreamContactSolver_buildJacobian(solverInfo, manifold, buildCfg, (uint64_t)(bs), constraintState, cdBodyA, cdBodyB, writer);
 }
 
 // @f4 0x1416b68e0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:3023
@@ -12662,9 +12662,9 @@ void* StreamContactSolver_WriterHelper_1_ctor(StreamContactSolver_WriterHelper_1
 {
     apArg1->m_writer = writer_;
     apArg1->m_fullSize = fullSizeBytes_;
-    if (((int)(writer_->m_currentByteLocation + fullSizeBytes_)) <= 0xfe0)
+    if ((writer_->m_currentByteLocation + fullSizeBytes_) <= 0xfe0)
     {
-        apArg1->m_address = ((uint8_t*)&writer_->m_currentBlock->m20 + (__int64)writer_->m_currentByteLocation);
+        apArg1->m_address = (&writer_->m_currentBlock->m20 + (__int64)writer_->m_currentByteLocation);
         return apArg1;
     }
     apArg1->m_address = (hkBlockStreamBase_Writer_allocateAndAccessNewBlock(writer_, writer_, runtimePathContiguous_, fullSizeBytes_));
@@ -13388,7 +13388,7 @@ void StreamContactSolver_WriterHelperContig_begin(void* writer, int fullSizeByte
     int offset = size + fullSizeBytes;
     if (offset <= 0xfe0)
     {
-        void* block = *(void* *)&((fields::hknpCsContactJacWriter *)writer)->m_currentBlock;
+        void* block = *&((fields::hknpCsContactJacWriter *)writer)->m_currentBlock;
         block = (uint8_t*)block + 0x20 + size;
         address = block;
     }
@@ -13801,7 +13801,7 @@ void StreamContactSolver::getJacCrossGridTarget(hknpSimulationThreadContext * tc
     uint8_t * a6 = (uint8_t *)movingGrid;
     uint8_t ** a7 = (uint8_t **)&writer;
     uint8_t ** a8 = (uint8_t **)&grid;
-    int * a9 = (int *)&linkIdx;
+    int * a9 = &linkIdx;
 
     int64_t v3 = *(int64_t *)(*(int64_t *)a1 + 0xe0);
     int64_t v4 = *(int64_t *)(*(int64_t *)a1 + 0x20);

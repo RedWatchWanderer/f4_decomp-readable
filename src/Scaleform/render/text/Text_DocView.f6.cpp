@@ -854,8 +854,8 @@ void DocView::Format()
                     if (ppara->GetId() != curLine.GetParagraphId())
                         break;
                     curLine.SetTextPos((unsigned)pos);
-                    int oldX = (int)curLine.GetOffsetX();
-                    int oldY = (int)curLine.GetOffsetY();
+                    int oldX = curLine.GetOffsetX();
+                    int oldY = curLine.GetOffsetY();
 
                     pos += curLine.GetTextLength();
                     curLine.SetOffsetY(formatter.NextOffsetY);
@@ -882,7 +882,7 @@ void DocView::Format()
                         default: break;
                         }
                     }
-                    if (oldX != (int)curLine.GetOffsetX() || oldY != (int)curLine.GetOffsetY())
+                    if (oldX != curLine.GetOffsetX() || oldY != curLine.GetOffsetY())
                         mLineBuffer.InvalidateCache();
                 }
                 ++paraIter;
@@ -2401,7 +2401,6 @@ namespace ns_Scaleform_Render_Text_ParagraphFormatter_HandleCustomWordWrap {
 // src: PC_PDB_2019 0x14228a8e0
 
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 typedef unsigned short   UInt16;
 typedef unsigned char    UInt8;
@@ -2465,7 +2464,6 @@ struct __declspec(align(16)) RectF
 };
 
 namespace Render {
-
 class Font
 {
 public:
@@ -2480,7 +2478,6 @@ public:
 };
 
 namespace Text {
-
 class FontHandle : public RefCountVImpl
 {
     char  Pad[0x28];
@@ -2899,7 +2896,7 @@ bool ParagraphFormatter::HandleCustomWordWrap()
         default:;
         }
 
-        desc.VisibleRectWidth = (float)TextRectWidth;
+        desc.VisibleRectWidth = TextRectWidth;
         desc.CurrentLineWidth = (float)LineCursor.LineWidth;
         desc.LineWidthBeforeWordWrap = lwBeforeWW;
         int dashGlyphIndex    = pfont->GetGlyphIndex('-');
@@ -3017,7 +3014,6 @@ bool ParagraphFormatter::HandleCustomWordWrap()
     }
     return false;
 }
-
 }}}
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormatter_HandleCustomWordWrap
 #pragma pop_macro("SF_INLINE")

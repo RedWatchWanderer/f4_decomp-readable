@@ -390,7 +390,6 @@ struct Arg2;
 
 class IDDQueueCollection
 {
-
 public:
 	virtual unsigned char IsDeletingDefferred();
 public:
@@ -415,7 +414,7 @@ void CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy(Arg2*, unsigned __int64);
 void IDDQueueCollection::AddToQueue(unsigned __int64 aObject, Arg2* aQueue)
 {
 	unsigned char r0 = IsDeletingDefferred();
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x7a;
@@ -2120,7 +2119,7 @@ static inline void HkAddReference(void* p)
 
 int BSTObjectArena_Add_BSTSmartPointerHavokRefCount(BSTObjectArena* apArg1, BSTSmartPointer_hkbBehaviorGraph_BSTSmartPointerHavokRefCount* arElem)
 {
-    Object2* result = (Object2*)(BSTObjectArena_Reserve_BSTSmartPointerHavokRefCount(apArg1, arElem));
+    Object2* result = BSTObjectArena_Reserve_BSTSmartPointerHavokRefCount(apArg1, arElem);
     if (result != 0)
     {
         result->m0 = arElem->pPtr;
@@ -3705,7 +3704,7 @@ void BSTScatterTableKernel_NoOpFunctor_UniqueBehaviorServerHelper()
 // @f4 0x14171ae20  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_PageEnd_hkbBehaviorGraph {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_hkbBehaviorGraph(Obj* apPage) { return (Obj*)(apPage + 0x800); }
+Obj* BSTObjectArena_PageEnd_hkbBehaviorGraph(Obj* apPage) { return apPage + 0x800; }
 }   // namespace ns_BSTObjectArena_PageEnd_hkbBehaviorGraph
 
 // @f4 0x14171ae30  bssystem/IDeferredDeleter.h:426

@@ -36,12 +36,12 @@ uint64_t * Scaleform_Render_StateBag_ctor(uint64_t *self,uint64_t *src)
   uint64_t value1 = *src;
   if (value1 != 0) {
     if ((value1 & 1) != 0) {
-      ((Callback3V)(*(uint64_t *)(*(int64_t *)(value1 & 0xfffffffffffffffe) + 8)))((uint64_t)((int64_t *)(value1 & 0xfffffffffffffffe)), (uint64_t)(src[1]), (uint64_t)(1));
+      ((Callback3V)(*(uint64_t *)(*(int64_t *)(value1 & 0xfffffffffffffffe) + 8)))((uint64_t)((int64_t *)(value1 & 0xfffffffffffffffe)), src[1], (uint64_t)(1));
       *self = *src;
       self[1] = src[1];
       return self;
     }
-    value1 = Scaleform_Render_StateBag_allocData((uint64_t)(self), (uint64_t)(src[1] + 4), (uint64_t)(value1 >> 1), (uint64_t)(0));
+    value1 = Scaleform_Render_StateBag_allocData((uint64_t)(self), src[1] + 4, value1 >> 1, (uint64_t)(0));
     self[1] = value1;
     *self = *src;
   }
@@ -82,7 +82,7 @@ public:
 
 const Scaleform::Render::State& Scaleform::Render::StateBag::GetAt(unsigned long long index) const {
     if (*(const unsigned char*)this & 1) return *(const State*)this;
-    return *(State*)(m_states + 4 + (index << 4));
+    return *(m_states + 4 + (index << 4));
 }
 }   // namespace ns_Scaleform_Render_StateBag_GetAt
 

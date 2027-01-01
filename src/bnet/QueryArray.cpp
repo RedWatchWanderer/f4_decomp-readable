@@ -300,7 +300,7 @@ void bnet_QueryArray_Push_bool(Object* apThis, unsigned __int64 auiArg1, unsigne
 	bnet_impl_detail_FixedString_Append_500_uint64(apThis, ",", 1);
 	}
 	apThis->u220 = 0;
-	if ((unsigned char)((unsigned char)auiArg2))
+	if (auiArg2)
 	{
 	bnet_impl_detail_FixedString_Append_500_uint64(apThis, "\"", 1);
 	bnet_impl_StringUtil_PercentEncode_500(auiArg1, apThis);

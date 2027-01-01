@@ -1288,14 +1288,12 @@ namespace ns_Scaleform_HashSetBase_setRawCapacity_int64 {
 // src: PC_PDB_2019 0x1420eea00
 
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 
 template <class T, int SID>
 struct AllocatorLH {};
 
 namespace GFx {
-
 struct ASStringNode {
     const char* pData;
     void* pManager;
@@ -1306,7 +1304,6 @@ struct ASStringNode {
 };
 
 namespace AS3 {
-
 class ASStringNodeHashFunc {
 public:
     UPInt operator()(GFx::ASStringNode* const& ps) const
@@ -1314,7 +1311,6 @@ public:
         return (UPInt)ps->HashFlags;
     }
 };
-
 } // namespace AS3
 } // namespace GFx
 
@@ -1369,7 +1365,6 @@ private:
 };
 
 extern "C" void* const Scaleform_Memory_pGlobalHeap;
-
 } // namespace Scaleform
 
 typedef Scaleform::GFx::ASStringNode NodeKey;
@@ -1422,7 +1417,7 @@ void HashSet::setRawCapacity(void* pheapAddr, UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             Entry* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 Scaleform_HashSetBase_add_HashNode_GFx_ASStringNode_AS3_All(&newHash, pheapAddr, &e->Value, NodeHashF()(e->Value.First));
                 e->NextInChain = -2;
@@ -1480,14 +1475,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -1650,7 +1643,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -1702,7 +1694,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();
@@ -1762,14 +1754,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -1932,7 +1922,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -2014,7 +2003,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();
@@ -2074,14 +2063,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -2270,7 +2257,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -2475,7 +2461,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();
@@ -2846,14 +2832,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -3042,7 +3026,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -3144,7 +3127,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();
@@ -3428,14 +3411,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -3624,7 +3605,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -3720,7 +3700,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();

@@ -1326,8 +1326,8 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
         {
             do
             {
-                Object5* sub2 = (Object5*)(((void**)arSubA->m0)[((unsigned __int64)(unsigned int)cur3) * 9 + 1]);
-                if ((((void**)arSubA->m0)[((unsigned __int64)(unsigned int)cur3) * 9 + 1]) != 0 && sub2->mc0)
+                Object5* sub2 = (Object5*)(((void**)arSubA->m0)[((unsigned __int64)cur3) * 9 + 1]);
+                if ((((void**)arSubA->m0)[((unsigned __int64)cur3) * 9 + 1]) != 0 && sub2->mc0)
                 {
                     Object3* result2 = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(arIndexLookupA);
                     if (result2 != 0)
@@ -1336,7 +1336,7 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
                     }
                 }
                 ++cur3;
-            } while (((unsigned int)(cur3)) < arSubA->iSize);
+            } while (cur3 < arSubA->iSize);
         }
     }
 }
@@ -1569,7 +1569,7 @@ void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned int, unsigned __i
 
 unsigned int BSBehaviorGraphSwapSingleton_lambda_30b19b2a_operator_call(Object* apThis, unsigned short aStateMachineIndex, unsigned __int64 apStateMachine)
 {
-	hkMapBase_insert_uint64(apThis->arIdToStateMachineTemplateMap, hkContainerHeapAllocator_s_alloc, (unsigned short)aStateMachineIndex, apStateMachine);
+	hkMapBase_insert_uint64(apThis->arIdToStateMachineTemplateMap, hkContainerHeapAllocator_s_alloc, aStateMachineIndex, apStateMachine);
 	return BSContainer::Continue;
 }
 }   // namespace ns_BSBehaviorGraphSwapSingleton_lambda_30b19b2a_operator_call
@@ -1677,7 +1677,7 @@ unsigned int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_int(BST
 	Result0* v0 = reserve;
 	if (v0)
 	{
-	v0->u0 = (unsigned int)aP0;
+	v0->u0 = aP0;
 	}
 	return apThis->Size - 1;
 }
@@ -1778,7 +1778,6 @@ struct Arg2;
 
 class IDDQueueCollection
 {
-
 public:
 	virtual unsigned char IsDeletingDefferred();
 public:
@@ -1803,7 +1802,7 @@ void CleanupQueue_CleanupNow_GlobalTransitionDataQueuePolicy(Arg2*, unsigned __i
 void IDDQueueCollection::AddToQueue(unsigned __int64 aObject, Arg2* aQueue)
 {
 	unsigned char r0 = IsDeletingDefferred();
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x73;
@@ -4865,7 +4864,7 @@ static inline void HkRemoveReference(void* p)
 // BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,128,0>,hkRefPtr<hkbBehaviorGraph::GlobalTrans in the 2019 PC symbols; placeholder name kept (template: BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionD)
 bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_hkRefPtr(BSTLocklessQueue_ObjQueueBase* apArg1, Object2* apObj)
 {
-    hkRefPtr_hkbBehaviorGraph_GlobalTransitionData* pallocedObj = (hkRefPtr_hkbBehaviorGraph_GlobalTransitionData*)(BSTLocklessQueue_PtrMultiProdCons_Next_hkRefPtr(apArg1->Free, apObj));
+    hkRefPtr_hkbBehaviorGraph_GlobalTransitionData* pallocedObj = BSTLocklessQueue_PtrMultiProdCons_Next_hkRefPtr(apArg1->Free, apObj);
     if (pallocedObj == 0)
     {
         return 0;
@@ -7272,7 +7271,7 @@ void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned int, unsigned __i
 
 void hkPointerMap_insert_ushort(unsigned __int64 auiArg0, unsigned short key, unsigned __int64 val)
 {
-	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, (unsigned short)key, val);
+	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, key, val);
 }
 }   // namespace ns_hkPointerMap_insert_ushort
 
@@ -7283,7 +7282,7 @@ void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned
 
 void hkPointerMap_int_short_hkContainerHeapAllocator_insert(unsigned __int64 auiArg0, unsigned int key, unsigned short val)
 {
-	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, (int)((unsigned int)key), (short)((unsigned short)val));
+	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, (int)(key), (short)(val));
 }
 }   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_insert
 
@@ -7294,7 +7293,7 @@ void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned
 
 void hkPointerMap_insert_int(unsigned __int64 auiArg0, unsigned int key, unsigned __int64 val)
 {
-	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, (int)((unsigned int)key), val);
+	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, (int)(key), val);
 }
 }   // namespace ns_hkPointerMap_insert_int
 
@@ -7304,7 +7303,7 @@ void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned
 
 void hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_insert(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
-	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, auiArg1, (int)((unsigned int)auiArg2));
+	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, auiArg1, (int)(auiArg2));
 }
 
 // @f4 0x1416fc850  Havok/behavior/behavior/statemachine/hkbStateMachine.inl:266

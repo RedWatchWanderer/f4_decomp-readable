@@ -28,8 +28,8 @@ uint64_t hknpWorldSnapshot_save_char(uint64_t argument1,uint64_t argument2,uint6
 {
   uint8_t buffer28 [24];
 
-  hkOstream_ctor_char((uint64_t)(buffer28), (uint64_t)(argument3));
-  hknpWorldSnapshot_save_hkStreamWriter((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(*(uint64_t *)&buffer28[16]), (uint64_t)(0));
+  hkOstream_ctor_char((uint64_t)(buffer28), argument3);
+  hknpWorldSnapshot_save_hkStreamWriter(argument1, argument2, *(uint64_t *)&buffer28[16], (uint64_t)(0));
   hkOstream_dtor((uint64_t)(buffer28));
   return argument2;
 }

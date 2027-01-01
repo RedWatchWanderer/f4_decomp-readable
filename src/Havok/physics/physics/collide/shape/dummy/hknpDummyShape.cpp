@@ -169,7 +169,7 @@ float hknpDummyShape_calcAabb(__int64 obj, __int64 value, __int64 obj2)
     __m128 value7 = _mm_add_ps(value5, *(__m128*)(obj2 + 0x10));
     *(__m128*)obj2 = value6;
     *(__m128*)(obj2 + 0x10) = value7;
-    return (float)_mm_cvtss_f32(value7);
+    return _mm_cvtss_f32(value7);
 }
 
 // @f4 0x141e252a0  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.h:23

@@ -1404,7 +1404,7 @@ namespace ns_BShkbAnimationGraph_GetProjectNameImpl {
     struct BShkbAnimationGraph { char m_pad[1];
     BShkbAnimationGraph* GetProjectNameImpl();
 };
-BShkbAnimationGraph* BShkbAnimationGraph::GetProjectNameImpl() { return (BShkbAnimationGraph*)(this + 0x360); }
+BShkbAnimationGraph* BShkbAnimationGraph::GetProjectNameImpl() { return this + 0x360; }
 }   // namespace ns_BShkbAnimationGraph_GetProjectNameImpl
 
 // @f4 0x141621380  bsanimation/BShkbAnimationGraph.cpp:1134
@@ -15491,11 +15491,11 @@ void BSTArray_ctor_BShkbAnimationGraph(void*, void*);
 
 SavedLookAtModifierData* BShkbUtils_SavedLookAtModifierData_ctor_BShkbAnimationGraph(SavedLookAtModifierData* apThis, BShkbUtils_SavedLookAtModifierData* apArg1)
 {
-	apThis->bPrevLookAtTarget = (unsigned char)apArg1->bPrevLookAtTarget;
-	apThis->bTargetOutsideLimitsPrev = (unsigned char)apArg1->bTargetOutsideLimitsPrev;
-	apThis->bUseCustomRefPose = (unsigned char)apArg1->bUseCustomRefPose;
+	apThis->bPrevLookAtTarget = apArg1->bPrevLookAtTarget;
+	apThis->bTargetOutsideLimitsPrev = apArg1->bTargetOutsideLimitsPrev;
+	apThis->bUseCustomRefPose = apArg1->bUseCustomRefPose;
 	apThis->fRefPoseGain = apArg1->fRefPoseGain;
-	apThis->bSnapToTarget = (unsigned char)apArg1->bSnapToTarget;
+	apThis->bSnapToTarget = apArg1->bSnapToTarget;
 	BSTArray_ctor_BShkbAnimationGraph(&apThis->k10, &apArg1->k10);
 	BSTArray_ctor_BShkbAnimationGraph(&apThis->k30, &apArg1->k30);
 	return apThis;

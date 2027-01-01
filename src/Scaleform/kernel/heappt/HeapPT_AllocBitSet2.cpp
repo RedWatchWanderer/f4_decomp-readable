@@ -93,7 +93,7 @@ void* Scaleform::HeapPT::AllocBitSet2::Alloc(unsigned __int64 bytes, unsigned __
     {
         Scaleform::Heap::HeapSegment* pSegment = node->pSegment;
         char* pData = (char*)pSegment->pData;
-        unsigned char* aligned = (unsigned char*)Scaleform_HeapPT_ListBin_GetAlignedPtr(node, alignSize - 1);
+        unsigned char* aligned = Scaleform_HeapPT_ListBin_GetAlignedPtr(node, alignSize - 1);
         unsigned __int64 shortSize = node->ShortSize;
         unsigned __int64 headBytes = (unsigned __int64)((char*)aligned - (char*)node);
         if (shortSize >= 0x41)

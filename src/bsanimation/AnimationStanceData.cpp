@@ -2271,9 +2271,9 @@ void AnimationStanceData_NiPoint3_AddNodeLocationData(int64_t self,uint64_t auiS
   uint32_t niPoint;
   {
     uint8_t buffer38 [48];
-    niPoint = BSTArray_Add_AnimationStanceNodeLocationData_NiPoint3((uint64_t)((int64_t *)(self + 0x10)), (uint64_t)(auiStanceKey), (uint64_t)(buffer38));
+    niPoint = BSTArray_Add_AnimationStanceNodeLocationData_NiPoint3((uint64_t)((int64_t *)(self + 0x10)), auiStanceKey, (uint64_t)(buffer38));
   }
-  AnimationStanceNodeLocationData_NiPoint3_Init((uint64_t)(*(int64_t *)(self + 0x10) + 4 + (uint64_t)niPoint * 0x28), (uint64_t)(aTransformDataArray));
+  AnimationStanceNodeLocationData_NiPoint3_Init(*(int64_t *)(self + 0x10) + 4 + (uint64_t)niPoint * 0x28, aTransformDataArray);
 }
 
 // @f4 0x1416b08e0  bscore/BSTArray.inl:731

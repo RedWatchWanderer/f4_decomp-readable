@@ -122,7 +122,7 @@ void hknpConvexConvexCollisionDetector_destructCollisionCache(uint8_t *self,uint
     uint32_t *v4;
     int index;
 
-    if (2 < (uint8_t)cacheToDestruct[9]) {
+    if (2 < cacheToDestruct[9]) {
         w_v1.v = *(uint32_t *)(cacheToDestruct + 0x24);
         v2 = *(uint32_t **)(tl + 0x30);
         if ((*v2 & w_v1.v) != 0) {

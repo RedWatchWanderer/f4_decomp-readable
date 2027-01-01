@@ -545,10 +545,10 @@ struct GlyphRect
 
 GlyphRect* Scaleform_Render_GlyphRect_ctor(GlyphRect* apThis, unsigned short x_, unsigned short y_, unsigned short w_, unsigned short h_)
 {
-	apThis->x = (unsigned short)x_;
-	apThis->y = (unsigned short)y_;
-	apThis->h = (unsigned short)((unsigned short)h_);
-	apThis->w = (unsigned short)w_;
+	apThis->x = x_;
+	apThis->y = y_;
+	apThis->h = h_;
+	apThis->w = w_;
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_GlyphRect_ctor
@@ -661,8 +661,8 @@ struct Scaleform_Render_Point_short
 Scaleform_Render_Point_short* Scaleform_Render_Point_short_operator_assign(Scaleform_Render_Point_short* apThis, Arg1* pt)
 {
 	unsigned short v0 = pt->y;
-	apThis->x = (unsigned short)pt->x;
-	apThis->y = (unsigned short)v0;
+	apThis->x = pt->x;
+	apThis->y = v0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_Point_short_operator_assign
@@ -710,8 +710,8 @@ Scaleform_Render_GlyphNode* Scaleform_Render_GlyphNode_operator_assign(Scaleform
 	apThis->pNex2 = apArg1->pNex2;
 	apThis->mRect = apArg1->mRect;
 	unsigned short u3a2 = apArg1->Origin_y;
-	apThis->Origin_x = (unsigned short)apArg1->Origin_x;
-	apThis->Origin_y = (unsigned short)u3a2;
+	apThis->Origin_x = apArg1->Origin_x;
+	apThis->Origin_y = u3a2;
 	apThis->Scale = apArg1->Scale;
 	return apThis;
 }
@@ -3075,13 +3075,13 @@ void* Scaleform_ListAllocBase_allocate_GlyphSlot(Scaleform_ListAllocBase* apArg1
     }
     if (apArg1->NumElementsInPage < 0x7f)
     {
-        void* value2 = (uint8_t*)apArg1->LastPage + (((unsigned __int64)(unsigned int)apArg1->NumElementsInPage) * 0x68);
+        void* value2 = (uint8_t*)apArg1->LastPage + (((unsigned __int64)apArg1->NumElementsInPage) * 0x68);
         ++apArg1->NumElementsInPage;
         return value2;
     }
     void* value4 = apArg1->pHeapOrPtr;
     int tmp = 0x4b;
-    Object4* result = (Object4*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(value4, 0x33a0, &tmp));
+    Object4* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(value4, 0x33a0, &tmp);
     result->m3398 = 0;
     if (apArg1->LastPage != 0)
     {
@@ -3598,7 +3598,7 @@ template<class T, class B = T> class List
 public:
     typedef T ValueType;
           ValueType* GetFirst()       { return Root.pNext; }
-    bool IsNull (const ValueType* p) const { return p == (const T*)(const B*)&Root; }
+    bool IsNull (const ValueType* p) const { return p == (const B*)&Root; }
     inline static       ValueType* GetPrev(      ValueType* p) { return p->pPrev; }
     inline static       ValueType* GetNext(      ValueType* p) { return p->pNext; }
 private:

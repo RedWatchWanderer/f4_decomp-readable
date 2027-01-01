@@ -660,7 +660,7 @@ uint32_t Scaleform_Render_ShapeDataPacked_AddStrokeStyle(ShapeDataPacked* self,u
   Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(&self->StrokeStyles.Data), (uint64_t)(reinterpret_cast<int64_t>(self) + 0x48), (uint64_t)(static_cast<int64_t>(self->StrokeStyles.Data.Size) + 1));
   int64_t value1 = reinterpret_cast<int64_t>(self->StrokeStyles.Data.Data) + (self->StrokeStyles.Data.Size * 5 - 5) * 8;
   if (value1 != 0) {
-    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), (uint64_t)(stroke));
+    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), stroke);
   }
   return *(uint32_t *)(reinterpret_cast<int64_t>(self) + 0x50);
 }
@@ -2645,7 +2645,7 @@ void Scaleform_ArrayBase_PushBack_StrokeStyleType(ArrayBase* self,uint64_t val)
   Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
   int64_t value1 = reinterpret_cast<int64_t>(self->Data.Data) + (self->Data.Size * 5 - 5) * 8;
   if (value1 != 0) {
-    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), (uint64_t)(val));
+    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), val);
   }
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_StrokeStyleType
@@ -2659,7 +2659,7 @@ void Scaleform_ArrayData_PushBack_StrokeStyleType(layout::ArrayData_StrokeStyleT
   Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
   int64_t value1 = reinterpret_cast<int64_t>(self->Data) + (self->Size * 5 - 5) * 8;
   if (value1 != 0) {
-    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), (uint64_t)(val));
+    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), val);
   }
 }
 

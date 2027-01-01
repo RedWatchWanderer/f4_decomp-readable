@@ -274,7 +274,7 @@ void Scaleform_Render_Matrix3x4_float_Append_GFx_PlayerImpl(uint32_t *self,uint6
   frame48[9] = self[9];
   frame48[10] = self[10];
   frame48[11] = self[0xb];
-  Scaleform_Render_Matrix3x4_float_MultiplyMatrix((uint64_t)(self), (uint64_t)(matrixA), (uint64_t)(frame48));
+  Scaleform_Render_Matrix3x4_float_MultiplyMatrix((uint64_t)(self), matrixA, (uint64_t)(frame48));
 }
 
 // @f4 0x1420fd950  Scaleform/render/Render_Matrix3x4.h:233
@@ -299,7 +299,7 @@ void Scaleform_Render_Matrix3x4_float_Append_Matrix2x4(uint32_t *self,uint64_t m
   frame48[9] = self[9];
   frame48[10] = self[10];
   frame48[11] = self[0xb];
-  Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4_2((uint64_t)(self), (uint64_t)(matrixA), (uint64_t)(frame48));
+  Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4_2((uint64_t)(self), matrixA, (uint64_t)(frame48));
 }
 
 // @f4 0x1420fdad0  Scaleform/gfx/GFx_PlayerImpl.cpp:1758
@@ -3619,7 +3619,7 @@ void Scaleform_Render_Matrix3x4_float_Prepend_GFx_PlayerImpl(uint32_t *self,uint
   frame48[9] = self[9];
   frame48[10] = self[10];
   frame48[11] = self[0xb];
-  Scaleform_Render_Matrix3x4_float_MultiplyMatrix((uint64_t)(self), (uint64_t)(frame48), (uint64_t)(matrixA));
+  Scaleform_Render_Matrix3x4_float_MultiplyMatrix((uint64_t)(self), (uint64_t)(frame48), matrixA);
 }
 
 // @f4 0x14210b1b0  Scaleform/gfx/GFx_PlayerImpl.cpp:4895

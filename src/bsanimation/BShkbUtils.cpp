@@ -705,8 +705,8 @@ hkbBehaviorGraph* BShkbUtils_CloneRootGraph(unsigned __int64 arCharacter, unsign
 	if (bRandomizeGraphSeedS_uValue_str)
 	{
 	unsigned int r1 = BSRandom_Int();
-	pb82->m_seed = (unsigned int)r1;
-	pb82->m_current = (unsigned int)r1;
+	pb82->m_seed = r1;
+	pb82->m_current = r1;
 	}
 	}
 	phkbgraphClone->m_variableMode = 1;
@@ -1119,7 +1119,7 @@ uint32_t BShkbUtils_RetrieveBindingFromContainer(void* arContainer, Object* arpA
     arpAnimBinding->m0 = 0;
     uint32_t ret_p2;
     {
-      Object2* result2 = (Object2*)(hkRootLevelContainer_findObjectByType(arContainer, (hkClass_getName(hkaAnimationContainerClass, arpAnimBinding)), 0));
+      Object2* result2 = hkRootLevelContainer_findObjectByType(arContainer, (hkClass_getName(hkaAnimationContainerClass, arpAnimBinding)), 0);
     if (result2 != 0)
     {
         if (result2->m38 > 0)

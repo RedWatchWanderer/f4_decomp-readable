@@ -1657,7 +1657,7 @@ struct Vec3
 // Component-wise absolute value.
 Vec3 Umbra_absv(const Vec3& v)
 {
-    return Vec3((float)fabs(v.x), (float)fabs(v.y), (float)fabs(v.z));
+    return Vec3(fabs(v.x), fabs(v.y), fabs(v.z));
 }
 
 // @f4 0x14291dc40

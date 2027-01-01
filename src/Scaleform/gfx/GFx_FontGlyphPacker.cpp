@@ -2186,7 +2186,7 @@ void Scaleform_ArrayPagedBase_PushBack_RectType(int64_t self,uint32_t *val)
 {
   uint64_t value2 = *(uint64_t *)(self + 8) >> 8;
   if (value2 >= *(uint64_t *)(self + 0x10)) {
-    Scaleform_ArrayPagedBase_allocatePage_RectType((uint64_t)(self), (uint64_t)(value2));
+    Scaleform_ArrayPagedBase_allocatePage_RectType((uint64_t)(self), value2);
   }
   uint32_t *value1 = (uint32_t *)
            (*(int64_t *)(*(int64_t *)(self + 0x20) + value2 * 8) +

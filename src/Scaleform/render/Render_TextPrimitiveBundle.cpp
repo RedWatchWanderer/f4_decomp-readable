@@ -1996,10 +1996,10 @@ int64_t Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr(uint64_t self,ui
   int64_t value1 = (uint64_t)((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->AllocAutoHeap((const void *)self, (uint64_t)(allocSize * 8), nullptr);
   if (value1 != 0) {
     if (index != 0) {
-      memcpy((void *)(value1), (const void *)(source), (size_t)(index * 8));
+      memcpy((void *)(value1), (const void *)(source), index * 8);
     }
     if (index < size) {
-      memcpy((void *)(value1 + (index + 1) * 8), (const void *)(source + index * 8), (size_t)((size - index) * 8));
+      memcpy((void *)(value1 + (index + 1) * 8), (const void *)(source + index * 8), (size - index) * 8);
     }
   }
   return value1;

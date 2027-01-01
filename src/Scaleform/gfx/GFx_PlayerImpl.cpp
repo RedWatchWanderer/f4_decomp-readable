@@ -3128,7 +3128,7 @@ layout::Ptr_CharacterHandle* Scaleform_Ptr_Scaleform_GFx_CharacterHandle_operato
     if (value281 != 0) {
         value281->RefCount = (value281->RefCount - 1);
         const uint32_t value381 = value281->RefCount;
-        if (!(static_cast<int32_t>(value381) > static_cast<int32_t>(0))) {
+        if (!(static_cast<int32_t>(value381) > 0)) {
             Scaleform_GFx_CharacterHandle_dtor(value281);
             const uint64_t value511 = Scaleform_Memory_pGlobalHeap;
             const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value511);
@@ -4492,7 +4492,7 @@ Movie* Scaleform_GFx_Movie_scalar_deleting_dtor(Movie* apThis, unsigned int auiA
 	}
 	apThis->p10 = Scaleform_GFx_StateBag_vftable;
 	Scaleform_RefCountImplCore_dtor(apThis);
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -4879,7 +4879,7 @@ void Scaleform_GFx_InputEventsQueue_AddKeyEvent(unsigned __int64, unsigned __int
 
 void Scaleform_GFx_InputEventsQueue_AddKeyDown(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned char auiArg4)
 {
-	Scaleform_GFx_InputEventsQueue_AddKeyEvent(auiArg0, auiArg1, auiArg2, 0, 1, (unsigned char)auiArg3, (unsigned char)((unsigned char)auiArg4));
+	Scaleform_GFx_InputEventsQueue_AddKeyEvent(auiArg0, auiArg1, auiArg2, 0, 1, auiArg3, auiArg4);
 }
 
 // @f4 0x1420fbba0  Scaleform/gfx/GFx_Input.h:295
@@ -4888,7 +4888,7 @@ void Scaleform_GFx_InputEventsQueue_AddKeyEvent(unsigned __int64, unsigned __int
 
 void Scaleform_GFx_InputEventsQueue_AddKeyUp(unsigned __int64 auiArg0, unsigned __int64 code, unsigned __int64 ascii, unsigned char specialKeysState, unsigned char keyboardIndex)
 {
-	Scaleform_GFx_InputEventsQueue_AddKeyEvent(auiArg0, code, ascii, 0, 0, (unsigned char)specialKeysState, (unsigned char)((unsigned char)keyboardIndex));
+	Scaleform_GFx_InputEventsQueue_AddKeyEvent(auiArg0, code, ascii, 0, 0, specialKeysState, keyboardIndex);
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddKeyUp
 
@@ -9029,7 +9029,7 @@ bool Scaleform_GFx_MovieImpl_GetDirtyFlag(DirtyFlagImpl* self, bool doReset)
 // @f4 0x1421005a0  Scaleform/gfx/GFx_PlayerImpl.h:793
 namespace ns_Scaleform_GFx_MovieImpl_GetDisplayHandle {
 struct MovieImpl { char m_pad[1]; };
-MovieImpl* Scaleform_GFx_MovieImpl_GetDisplayHandle(MovieImpl* self) { return (MovieImpl*)(self + 0x90); }
+MovieImpl* Scaleform_GFx_MovieImpl_GetDisplayHandle(MovieImpl* self) { return self + 0x90; }
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetDisplayHandle
 
 // @f4 0x1421005b0  Scaleform/gfx/GFx_PlayerImpl.cpp:2217
@@ -10971,7 +10971,6 @@ namespace Scaleform
 {
 namespace GFx
 {
-
 class InteractiveObject
 {
 public:
@@ -11050,9 +11049,8 @@ private:
 // src: PC_PDB_2019 0x142101f00
 bool MovieImpl::GetVisible() const
 {
-    return pMainMovie != 0 ? (bool)pMainMovie->GetVisible() : 0;
+    return pMainMovie != 0 ? pMainMovie->GetVisible() : 0;
 }
-
 }  // namespace GFx
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetVisible
@@ -12230,7 +12228,7 @@ void Scaleform_GFx_Movie_Invoke(Scaleform_GFx_Movie* self, void* pmethodName, vo
 {
     va_list ap;
     va_start(ap, pargFmt);
-    ((Scaleform::GFx::ASMovieRootBase *)self->pASMovieRoot)->InvokeArgs((const char *)pmethodName, (Scaleform::GFx::Value *)presult, (const char *)pargFmt, (char *)ap);
+    ((Scaleform::GFx::ASMovieRootBase *)self->pASMovieRoot)->InvokeArgs((const char *)pmethodName, (Scaleform::GFx::Value *)presult, (const char *)pargFmt, ap);
     va_end(ap);
 }
 }   // namespace ns_Scaleform_GFx_Movie_Invoke
@@ -13036,9 +13034,9 @@ unsigned char DrawableImageContext::IsShutdownComplete()
 	if (u302)
 	{
 	unsigned char shutdownComplete = Scaleform_Render_ContextImpl_Context_IsShutdownComplete(u302);
-	if (!(unsigned char)shutdownComplete)
+	if (!shutdownComplete)
 	{
-	return (unsigned char)shutdownComplete;
+	return shutdownComplete;
 	}
 	}
 	return 1;
@@ -13269,7 +13267,7 @@ void Scaleform_GFx_MovieImpl_LoadRegisteredFonts(layout::MovieImpl* self,uint64_
     do {
       uStackX_8 = *(uint64_t *)(*(int64_t *)(index + 8 + reinterpret_cast<int64_t>(self->RegisteredFonts.Data.Data)) + 0x18)
       ;
-      Scaleform_HashSetBase_Set_GFx_PlayerImpl((uint64_t)(fonts),(uint64_t)(fonts),(uint64_t)(&uStackX_8));
+      Scaleform_HashSetBase_Set_GFx_PlayerImpl(fonts,fonts,(uint64_t)(&uStackX_8));
       index += 0x10;
       --value2;
     } while (value2 != 0);

@@ -410,7 +410,7 @@ void Scaleform::HeapPT::AllocEngine::Free(Scaleform::Heap::HeapSegment* seg, voi
         *((void**)ptr + 1) = tail;
         *((void**)(block->pTail)) = ptr;
         block->pTail = ptr;
-        unsigned int amount = (unsigned int)(seg->SegType + 1) << (unsigned __int64)MinAlignShift;
+        unsigned int amount = (unsigned int)(seg->SegType + 1) << MinAlignShift;
         *(unsigned __int64*)((char*)this + 0x720) += amount;
         if (--seg->UseCount == 0) return freeSegmentTiny(seg);
         return;
@@ -671,7 +671,6 @@ extern Scaleform::HeapPT::PageTable* Scaleform_HeapPT_GlobalPageTable;
 extern "C" unsigned long long Scaleform_HeapPT_AllocBitSet2_GetUsableSize(void*, const void*, const void*);
 struct Scaleform_HeapPT_AllocEngine { char pad[0x18]; unsigned long long MinAlignShift; };
 unsigned long long Measure(Scaleform_HeapPT_AllocEngine* self, unsigned long long ptr) {
-
     void** root = (void**)Scaleform_HeapPT_GlobalPageTable;
     unsigned long long a = (ptr >> 0x34) * 2;
     void* p = root[a + 1];
@@ -684,7 +683,7 @@ unsigned long long Measure(Scaleform_HeapPT_AllocEngine* self, unsigned long lon
     unsigned long long e = ((ptr >> 0xc) & 0xff);
     p = *(void**)((char*)p + e * 8);
     unsigned int v = *(unsigned int*)((char*)p + 0x18);
-    if (v <= 7) return ((unsigned long long)(unsigned int)(v + 1)) << self->MinAlignShift;
+    if (v <= 7) return ((unsigned long long)(v + 1)) << self->MinAlignShift;
     if (v == 0xa) return Scaleform_HeapPT_AllocBitSet2_GetUsableSize((char*)self + 0x28, p, (const void*)ptr);
     return *(unsigned long long*)((char*)p + 0x30);
 }
@@ -1270,9 +1269,9 @@ void Scaleform_HeapPT_AllocEngine_VisitSegments(layout::HeapPT_AllocEngine* self
 
   for (value1 = *(int64_t *)(reinterpret_cast<int64_t>(self) + 0x660); value1 != reinterpret_cast<int64_t>(&self->SegmentList);
       value1 = *(int64_t *)(value1 + 8)) {
-    ((Scaleform::Heap::SegVisitor *)visitor)->Visit(5, (const Scaleform::MemoryHeap *)(*(uint64_t *)(value1 + 0x28)), (uint64_t)(*(uint64_t *)(value1 + 0x38)), (uint64_t)(*(int64_t *)(value1 + 0x30) + 0xfffU & 0xfffffffffffff000));
+    ((Scaleform::Heap::SegVisitor *)visitor)->Visit(5, (const Scaleform::MemoryHeap *)(*(uint64_t *)(value1 + 0x28)), *(uint64_t *)(value1 + 0x38), *(int64_t *)(value1 + 0x30) + 0xfffU & 0xfffffffffffff000);
   }
-  Scaleform_HeapPT_FreeBin_VisitUnused((uint64_t)(&self->Allocator.Bin), (uint64_t)(visitor), (uint64_t)(self->Allocator.MinAlignShift), (uint64_t)(0x85));
+  Scaleform_HeapPT_FreeBin_VisitUnused((uint64_t)(&self->Allocator.Bin), (uint64_t)(visitor), self->Allocator.MinAlignShift, (uint64_t)(0x85));
 }
 
 // @f4 0x1422f5690  Scaleform/kernel/heappt/HeapPT_AllocEngine.cpp:511
@@ -1758,7 +1757,7 @@ void * Scaleform::HeapPT::AllocEngine::allocSysDirect(unsigned __int64 dataSize,
                 *(int64_t *)(self + 0x728) += v3->DataSize;
                 return (void *)(v3->pData);
             }
-        } while (limHandlerOK[0] != false);
+        } while (limHandlerOK[0]);
     }
     uint64_t v1 = *(uint64_t *)(self + 0x6f0);
     limHandlerOK[0] = false;
@@ -1771,7 +1770,7 @@ void * Scaleform::HeapPT::AllocEngine::allocSysDirect(unsigned __int64 dataSize,
             *(int64_t *)(self + 0x728) += v3->DataSize;
             return (void *)(v3->pData);
         }
-    } while (limHandlerOK[0] != false);
+    } while (limHandlerOK[0]);
     return (void *)((uint8_t *)0x0);
 }
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_allocSysDirect
@@ -2168,7 +2167,7 @@ void Scaleform_HeapPT_AllocEngine_freeSegmentLocked(uint64_t self,uint64_t seg)
 {
   int64_t value1 = Scaleform_HeapPT_GlobalRoot;
   EnterCriticalSection((void *)(Scaleform_HeapPT_GlobalRoot + 0x888));
-  Scaleform_HeapPT_AllocEngine_freeSegment((uint64_t)(self), (uint64_t)(seg));
+  Scaleform_HeapPT_AllocEngine_freeSegment(self, seg);
                      LeaveCriticalSection((void *)(value1 + 0x888));
 }
 

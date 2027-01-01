@@ -2582,7 +2582,6 @@ struct Scaleform_Render_D3D1x_ShaderInterface
 
 class Texture
 {
-
 public:
 	virtual void V0();
 	virtual void Initialize();
@@ -2612,7 +2611,7 @@ struct Type3_20
 
 void Scaleform_Render_D3D1x_ShaderInterface_SetTexture(Scaleform_Render_D3D1x_ShaderInterface* apThis, void*, unsigned int var, Texture* ptexture, unsigned __int64 fm, unsigned int index)
 {
-	ptexture->ApplyTexture(apThis->CurShaders_pFDesc->Uniforms->a0[(unsigned __int64)((unsigned int)var) * 5] + (unsigned int)index, fm);
+	ptexture->ApplyTexture(apThis->CurShaders_pFDesc->Uniforms->a0[(unsigned __int64)(var) * 5] + index, fm);
 }
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderInterface_SetTexture
 

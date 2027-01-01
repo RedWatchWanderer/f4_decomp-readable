@@ -103,7 +103,7 @@ void Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_PackType_Construct(uns
 // @f4 0x142451390  Scaleform/kernel/sf_arraypaged.h:236
 // src: PDB 1.10.155 name Scaleform::ArrayPagedBase::GetCapacity; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint64_t Scaleform_ArrayPagedBase_unsigned_int_AllocatorPagedLH_POD_unsigned_int_GetCapacity(const uint64_t* fields) {
-    return static_cast<uint64_t>(fields[2]) << 0x6;
+    return fields[2] << 0x6;
 }
 
 // @f4 0x1424513a0  Scaleform/kernel/sf_arraypaged.h:236
@@ -127,7 +127,7 @@ uint64_t Scaleform_ArrayPagedBase::Scaleform_ArrayPagedBase_GetCapacity_NodeType
 // @f4 0x1424513b0  Scaleform/kernel/sf_arraypaged.h:236
 // src: PDB 1.10.155 name Scaleform::ArrayPagedBase::GetCapacity; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint64_t Scaleform_ArrayPagedBase_PackType_AllocatorPagedLH_POD_PackType_GetCapacity(const uint64_t* fields) {
-    return static_cast<uint64_t>(fields[2]) << 0x4;
+    return fields[2] << 0x4;
 }
 
 // @f4 0x1424513c0  Scaleform/kernel/sf_arraypaged.h:236

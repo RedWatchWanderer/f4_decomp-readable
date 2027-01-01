@@ -17002,7 +17002,6 @@ real_pcre* pcre_compile(
 }
 
 namespace Scaleform {
-
 typedef uint64_t UPInt;
 typedef int64_t SPInt;
 
@@ -17032,7 +17031,6 @@ public:
 };
 
 namespace GFx {
-
 struct ASStringNode {
     void ReleaseNode();
 
@@ -17092,7 +17090,6 @@ public:
 };
 
 namespace AS3 {
-
 class VM;
 class VMAppDomain;
 class Traits;
@@ -17174,7 +17171,7 @@ public:
         ASStringManager* mgr = pStringManager;
         const String::DataDesc* d = str.GetData();
         return ASString(mgr->CreateStringNode(
-            d->Data, d->Size & static_cast<UPInt>(0x7FFFFFFFFFFFFFFFULL)));
+            d->Data, d->Size & 0x7FFFFFFFFFFFFFFFULL));
     }
 
     uint64_t Builtins[65];
@@ -17238,7 +17235,6 @@ public:
 
 namespace Instances {
 namespace fl {
-
 class Object : public AS3::Object {
 };
 
@@ -17267,7 +17263,6 @@ protected:
     int OptionFlags;
     bool HasNamedGroups;
 };
-
 }  // namespace fl
 }  // namespace Instances
 }  // namespace AS3

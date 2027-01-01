@@ -1749,7 +1749,6 @@ namespace Scaleform { class MemoryHeap; }
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 typedef unsigned char  UByte;
 typedef unsigned short UInt16;
@@ -1820,7 +1819,6 @@ public:
 };
 
 namespace GFx {
-
 enum TagType { Tag_EndFrame = 1 };
 
 struct TagInfo
@@ -2036,7 +2034,7 @@ void SpriteDef::Read(LoadProcess* p, ResourceId charId)
             {
                 Playlist.Resize(Playlist.GetSize()+1);
                 pin->LogError("An extra frame is found for sprite id = %d, framecnt = %d, actual frames = %d",
-                    (int)charId.GetIdIndex(), (int)FrameCount, (int)LoadingFrame+1);
+                    (int)charId.GetIdIndex(), FrameCount, LoadingFrame+1);
             }
 
             p->CommitFrameTags();
@@ -2062,7 +2060,7 @@ void SpriteDef::Read(LoadProcess* p, ResourceId charId)
         {
             Playlist.Resize(Playlist.GetSize()+1);
             pin->LogError("An extra frame is found for sprite id = %d, framecnt = %d, actual frames = %d",
-                          (int)charId.GetIdIndex(), (int)FrameCount, (int)LoadingFrame+1);
+                          (int)charId.GetIdIndex(), FrameCount, LoadingFrame+1);
         }
 
         p->CommitFrameTags();
@@ -2072,7 +2070,6 @@ void SpriteDef::Read(LoadProcess* p, ResourceId charId)
 
     pin->LogParse("  -- sprite END, char id = %d --\n", charId.GetIdIndex());
 }
-
 }}
 }   // namespace ns_Scaleform_GFx_SpriteDef_Read
 

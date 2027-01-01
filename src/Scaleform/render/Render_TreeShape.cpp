@@ -1845,7 +1845,6 @@ namespace ns_Scaleform_Render_TreeCacheShape_UpdateChildSubtree {
 // src: PC_PDB_2019 0x1421e1a00
 
 namespace Scaleform { namespace Render {
-
 typedef size_t UPInt;
 typedef unsigned short UInt16;
 
@@ -1870,8 +1869,8 @@ public:
     ListNode<B> Root;
     const T* GetFirst() const { return Root.pNext; }
     T* GetFirst() { return Root.pNext; }
-    bool IsEmpty() const { return Root.pVoidNext == (const T*)(const B*)&Root; }
-    bool IsNull(const T* p) const { return p == (const T*)(const B*)&Root; }
+    bool IsEmpty() const { return Root.pVoidNext == (const B*)&Root; }
+    bool IsNull(const T* p) const { return p == (const B*)&Root; }
     inline static T* GetNext(T* p) { return p->pNext; }
 };
 
@@ -2037,7 +2036,6 @@ void TreeCacheShape::UpdateChildSubtree(const NodeData* pdata, UInt16 depth)
         }
     }
 }
-
 }}
 }   // namespace ns_Scaleform_Render_TreeCacheShape_UpdateChildSubtree
 

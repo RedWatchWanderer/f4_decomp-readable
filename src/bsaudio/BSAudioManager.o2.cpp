@@ -2740,8 +2740,8 @@ struct vc0 {
 
 void BSISoundOutputModel_GetUseSoSDelay(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoGetUseSoSDelay();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->DoGetUseSoSDelay();
 }
 
 // @f4 0x141ae4bc0  bsaudio/BSSoundMessage.h:73
@@ -3071,7 +3071,7 @@ uint32_t BSGameSound::BSGameSound_IsOneShot() const
 // @f4 0x141ae5510  bsaudio/BSGameSound.h:156
 // src: PDB 1.10.155 name BSGameSound::IsOpening; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint32_t BSGameSound_IsOpening(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[38]) & 0x1;
+    return fields[38] & 0x1;
 }
 
 // @f4 0x141ae5520  bsaudio/BSGameSound.h:186

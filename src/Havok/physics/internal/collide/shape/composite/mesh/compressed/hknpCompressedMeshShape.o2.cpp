@@ -1746,9 +1746,9 @@ int32_t* hkArray_unsigned_int_hkContainerHeapAllocator_expandOne(hkArray_unsigne
     if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
 
-    int64_t index = (int64_t)(int32_t)array->m_size;
+    int64_t index = (int64_t)array->m_size;
     int32_t* slot = array->m_data + index;
-    array->m_size = (int32_t)array->m_size + 1;
+    ++array->m_size;
     return slot;
 }
 }   // namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_expandOne
@@ -1918,9 +1918,9 @@ int32_t* hkArray_expandOne_Primitive(hkArray_hkcdStaticMeshTreeBase_Primitive* a
     if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (IntArray*)array, 4);
 
-    int64_t index = (int64_t)(int32_t)array->m_size;
+    int64_t index = (int64_t)array->m_size;
     int32_t* slot = array->m_data + index;
-    array->m_size = (int32_t)array->m_size + 1;
+    ++array->m_size;
     return slot;
 }
 }   // namespace ns_hkArray_expandOne_Primitive
@@ -2024,9 +2024,9 @@ int32_t* hkArray_expandOne_hknpCompressedMeshShapeTreeDataRun_hkContainerHeapAll
     if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
 
-    int64_t index = (int64_t)(int32_t)array->m_size;
+    int64_t index = (int64_t)array->m_size;
     int32_t* slot = array->m_data + index;
-    array->m_size = (int32_t)array->m_size + 1;
+    ++array->m_size;
     return slot;
 }
 }   // namespace ns_hkArray_expandOne_hknpCompressedMeshShapeTreeDataRun_hkContainerHeapAllocator
@@ -2543,7 +2543,7 @@ int hkcdStaticMeshTree_BuildGeometryProvider_getIndex(int64_t self,uint64_t ti,i
 {
   int i [4];
 
-  reinterpret_cast<hknpCompressedMeshShapeCinfo*>((int64_t *)**(uint64_t **)(self + 8))->getIndices((uint64_t)(ti), (uint64_t)(i));
+  reinterpret_cast<hknpCompressedMeshShapeCinfo*>((int64_t *)**(uint64_t **)(self + 8))->getIndices(ti, (uint64_t)(i));
   int64_t value1 = *(int64_t *)(self + 0x10);
   i[0] = *(int *)(value1 + (int64_t)i[0] * 4);
   i[1] = *(uint32_t *)(value1 + (int64_t)i[1] * 4);
@@ -2976,8 +2976,8 @@ struct hkcdStaticMeshTree_Decoder {
 void hkcdStaticMeshTree_Decoder_getPrimitiveVerticesIds(hkcdStaticMeshTree_Decoder* obj, int localIndex, uint32_t* ids)
 {
     const Primitive* primitive = &obj->m_primitives[localIndex];
-    uint32_t packedBase = (uint32_t)obj->m_sectionIndex << 16;
-    uint32_t sharedBase = (uint32_t)obj->m_mesh->m_sections_m_size << 16;
+    uint32_t packedBase = obj->m_sectionIndex << 16;
+    uint32_t sharedBase = obj->m_mesh->m_sections_m_size << 16;
 
     for (int i = 0; i < 4; ++i) {
         int index = primitive->m_indices[i];
@@ -6171,7 +6171,7 @@ HashSlot* hkArray_InternalEdgeSortingStruct_hkContainerHeapAllocator_reserve(Has
         const int doubled = count * 2;
         if (size < doubled)
             size = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, (uint64_t*)&hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, size, 8);
+        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, size, 8);
     }
     else
     {
@@ -6204,7 +6204,7 @@ HashSlot* hkArray_reserve_hkcdStaticMeshTreeBase(hkArray_hkcdStaticMeshTreeBase_
         const int doubled = count * 2;
         if (size < doubled)
             size = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, (uint64_t*)&hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, size, 4);
+        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, size, 4);
     }
     else
     {

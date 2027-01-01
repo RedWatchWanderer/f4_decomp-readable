@@ -387,7 +387,7 @@ void* bnet_Callback_GetOperationId_SessionAuthResult(void** block)
 // @f4 0x1426000f0
 namespace ns_bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_GetStatus {
 struct Obj { char m_pad[1]; };
-Obj* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_GetStatus(Obj* self) { return (Obj*)(self + 0xa48); }
+Obj* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_GetStatus(Obj* self) { return self + 0xa48; }
 }   // namespace ns_bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_GetStatus
 
 // @f4 0x142600210
@@ -2386,7 +2386,7 @@ void* bnet_Callback_bnet_UgcReleaseNote_bnet_HttpResponseInfo_GetOperationId(voi
 // @f4 0x14263f2c0
 namespace ns_bnet_Callback_bnet_UgcReleaseNote_bnet_HttpResponseInfo_GetStatus {
 struct Obj { char m_pad[1]; };
-Obj* bnet_Callback_bnet_UgcReleaseNote_bnet_HttpResponseInfo_GetStatus(Obj* self) { return (Obj*)(self + 0x350); }
+Obj* bnet_Callback_bnet_UgcReleaseNote_bnet_HttpResponseInfo_GetStatus(Obj* self) { return self + 0x350; }
 }   // namespace ns_bnet_Callback_bnet_UgcReleaseNote_bnet_HttpResponseInfo_GetStatus
 
 // @f4 0x14263f310
@@ -2824,7 +2824,7 @@ void bnet_Callback_bool_bnet_HttpResponseInfo_SetData_bool(Object* apThis, Arg1*
 {
 	apThis->u10 = 1;
 	unsigned char v0 = apArg1->u0;
-	apThis->u11 = (unsigned char)v0;
+	apThis->u11 = v0;
 }
 }   // namespace ns_bnet_Callback_bool_bnet_HttpResponseInfo_SetData_bool
 
@@ -4038,7 +4038,7 @@ void* bnet_Callback_GetOperationId_FixedString_2000(void** block)
 // @f4 0x142668380
 namespace ns_bnet_Callback_GetStatus_FixedString_2000 {
 struct Obj { char m_pad[1]; };
-Obj* bnet_Callback_GetStatus_FixedString_2000(Obj* self) { return (Obj*)(self + 0x810); }
+Obj* bnet_Callback_GetStatus_FixedString_2000(Obj* self) { return self + 0x810; }
 }   // namespace ns_bnet_Callback_GetStatus_FixedString_2000
 
 // @f4 0x1426683d0
@@ -4149,7 +4149,7 @@ void* bnet_Callback_GetOperationId_ConsumeResponse(void** block)
 // @f4 0x142674210
 namespace ns_bnet_Callback_GetStatus_Entitlements {
 struct Obj { char m_pad[1]; };
-Obj* bnet_Callback_GetStatus_Entitlements(Obj* self) { return (Obj*)(self + 0x7e0); }
+Obj* bnet_Callback_GetStatus_Entitlements(Obj* self) { return self + 0x7e0; }
 }   // namespace ns_bnet_Callback_GetStatus_Entitlements
 
 // @f4 0x142674290

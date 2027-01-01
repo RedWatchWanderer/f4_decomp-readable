@@ -356,8 +356,8 @@ extern void Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef(uint64_t
 
 void Scaleform_HashSetBase_Add_bool_AllocatorGH(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(bernsteinHashFunctionCIS));
+  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff, (uint64_t)(0x1505));
+  Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef(self, pmemAddr, (uint64_t)(key), bernsteinHashFunctionCIS);
 }
 }   // namespace ns_Scaleform_HashSetBase_Add_bool_AllocatorGH
 
@@ -368,8 +368,8 @@ extern void Scaleform_HashSetBase_add_StringLH_HashNode_uint_String_GFx_MovieDef
 
 void Scaleform_HashSetBase_Add_StringLH_HashNode_uint(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  Scaleform_HashSetBase_add_StringLH_HashNode_uint_String_GFx_MovieDef((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(bernsteinHashFunctionCIS));
+  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff, (uint64_t)(0x1505));
+  Scaleform_HashSetBase_add_StringLH_HashNode_uint_String_GFx_MovieDef(self, pmemAddr, (uint64_t)(key), bernsteinHashFunctionCIS);
 }
 }   // namespace ns_Scaleform_HashSetBase_Add_StringLH_HashNode_uint_String
 
@@ -380,8 +380,8 @@ extern void Scaleform_HashSetBase_add_StringLH_HashNode_GFx_ResourceHandle_GFx_M
 
 void Scaleform_HashSetBase_Add_ResourceHandle(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  Scaleform_HashSetBase_add_StringLH_HashNode_GFx_ResourceHandle_GFx_MovieDef((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(bernsteinHashFunctionCIS));
+  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff, (uint64_t)(0x1505));
+  Scaleform_HashSetBase_add_StringLH_HashNode_GFx_ResourceHandle_GFx_MovieDef(self, pmemAddr, (uint64_t)(key), bernsteinHashFunctionCIS);
 }
 }   // namespace ns_Scaleform_HashSetBase_Add_StringLH_HashNode_ResourceHandle_String
 
@@ -1023,8 +1023,8 @@ extern void Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_Hashs
 
 void Scaleform_HashSetBase_Add_String_AllocatorGH(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedEntry((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(bernsteinHashFunctionCIS));
+  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff, (uint64_t)(0x1505));
+  Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedEntry(self, pmemAddr, (uint64_t)(key), bernsteinHashFunctionCIS);
 }
 }   // namespace ns_Scaleform_HashSetBase_Add_AllocatorGH_HashsetCachedEntry
 
@@ -4995,7 +4995,7 @@ public:
 
 
 Scaleform::GFx::ProgressHandler::Info::Info(Scaleform::String const& fileUrl, unsigned int bytesLoaded, unsigned int totalBytes, unsigned int frameLoading, unsigned int totalFrames)
-    : FileUrl(fileUrl), BytesLoaded((unsigned int)bytesLoaded), TotalBytes((unsigned int)totalBytes), FrameLoading((unsigned int)frameLoading), TotalFrames((unsigned int)totalFrames)
+    : FileUrl(fileUrl), BytesLoaded(bytesLoaded), TotalBytes(totalBytes), FrameLoading(frameLoading), TotalFrames(totalFrames)
 {
 }
 }   // namespace ns_Scaleform_GFx_ProgressHandler_Info_ctor
@@ -5440,7 +5440,7 @@ public:
 
 
 Scaleform::GFx::ProgressHandler::TagInfo::TagInfo(Scaleform::String const& fileUrl, int tagType, int tagOffset, int tagLength, int tagDataOffset)
-    : FileUrl(fileUrl), TagType((int)tagType), TagOffset((int)tagOffset), TagLength((int)tagLength), TagDataOffset((int)tagDataOffset)
+    : FileUrl(fileUrl), TagType(tagType), TagOffset(tagOffset), TagLength(tagLength), TagDataOffset(tagDataOffset)
 {
 }
 }   // namespace ns_Scaleform_GFx_ProgressHandler_TagInfo_ctor
@@ -7914,7 +7914,7 @@ extern void Scaleform_String_operator_assign_SF_String(uint64_t, uint64_t);
 
 void Scaleform_HashNode_operator_assign_String_bool_NoCaseHashFunctor_NodeRef(int64_t self,uint64_t *src)
 {
-  Scaleform_String_operator_assign_SF_String((uint64_t)(self), (uint64_t)(*src));
+  Scaleform_String_operator_assign_SF_String((uint64_t)(self), *src);
   *(uint8_t *)(self + 8) = *(uint8_t *)src[1];
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_String_bool_NoCaseHashFunctor_NodeRef
@@ -8616,18 +8616,18 @@ void Scaleform_GFx_ExporterInfoImpl_SetData(uint8_t*, uint16_t, int32_t, uint8_t
 layout::MovieHeaderData* Scaleform_GFx_MovieHeaderData_operator_assign(layout::MovieHeaderData* self, layout::MovieHeaderData* a1)
 {
     self->FileLength = a1->FileLength;
-    *(uint32_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x2c) = a1->Version;
+    *(uint32_t*)((uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x2c) = a1->Version;
     float t0 = a1->FrameRect.y2;
     float t1 = a1->FrameRect.x2;
     float t2 = a1->FrameRect.y1;
-    *(uint32_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x20) = *reinterpret_cast<uint32_t*>(&a1->FrameRect.x1);
-    *(float*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x1c) = t2;
-    *(float*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x18) = t1;
-    *(float*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x14) = t0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x10) = *reinterpret_cast<uint32_t*>(&a1->FPS);
-    *(uint32_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0xc) = a1->FrameCount;
-    *(uint32_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x8) = a1->SWFFlags;
-    Scaleform_GFx_ExporterInfoImpl_SetData((uint8_t*)((uint64_t)self + (uint64_t)0x30), (uint16_t)a1->mExporterInfo.SI.Version, (int32_t)a1->mExporterInfo.SI.Format, (uint8_t*)a1->mExporterInfo.SI.pSWFName, (uint8_t*)a1->mExporterInfo.SI.pPrefix, a1->mExporterInfo.SI.ExportFlags, 0);
+    *(uint32_t*)((uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x20) = *reinterpret_cast<uint32_t*>(&a1->FrameRect.x1);
+    *(float*)((uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x1c) = t2;
+    *(float*)((uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x18) = t1;
+    *(float*)((uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x14) = t0;
+    *(uint32_t*)((uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x10) = *reinterpret_cast<uint32_t*>(&a1->FPS);
+    *(uint32_t*)((uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0xc) = a1->FrameCount;
+    *(uint32_t*)((uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x8) = a1->SWFFlags;
+    Scaleform_GFx_ExporterInfoImpl_SetData((uint8_t*)((uint64_t)self + (uint64_t)0x30), a1->mExporterInfo.SI.Version, a1->mExporterInfo.SI.Format, (uint8_t*)a1->mExporterInfo.SI.pSWFName, (uint8_t*)a1->mExporterInfo.SI.pPrefix, a1->mExporterInfo.SI.ExportFlags, 0);
     return self;
 }
 }   // namespace ns_Scaleform_GFx_MovieHeaderData_operator_assign
@@ -8652,7 +8652,6 @@ namespace ns_Scaleform_String_operator_eq {
 
 namespace Scaleform
 {
-
 // A reference-counted immutable string. The stored pointer is tagged: its low two bits name
 // the heap the characters were allocated from, so the character data is reached by clearing
 // them and stepping past the descriptor header.
@@ -8680,7 +8679,7 @@ public:
 
     const char* GetData() const
     {
-        return (const char*)(((unsigned __int64)HeapTypeBits & ~(unsigned __int64)3) + 0xc);
+        return (const char*)((HeapTypeBits & ~(unsigned __int64)3) + 0xc);
     }
 
 private:
@@ -8695,9 +8694,8 @@ private:
 bool String::operator==(const NoCaseKey& strKey) const
 {
     const String& rhs = *strKey.pStr;
-    return CompareNoCase(GetData(), (const char*)(((unsigned __int64)rhs.HeapTypeBits & ~(unsigned __int64)3) + 0xc)) == 0;
+    return CompareNoCase(GetData(), (const char*)((rhs.HeapTypeBits & ~(unsigned __int64)3) + 0xc)) == 0;
 }
-
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_String_operator_eq
 
@@ -8839,7 +8837,7 @@ extern void Scaleform_ConstructorMov_DestructArray_SceneInfo(uint64_t, uint64_t)
 
 void* Scaleform_ArrayLH_scalar_deleting_dtor_MovieDataDef(ArrayLH_SceneInfo* argument1,uint32_t argument2)
 {
-  Scaleform_ConstructorMov_DestructArray_SceneInfo((uint64_t)(argument1->Data.Data), (uint64_t)(argument1->Data.Size));
+  Scaleform_ConstructorMov_DestructArray_SceneInfo((uint64_t)(argument1->Data.Data), argument1->Data.Size);
   ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)argument1->Data.Data);
   if ((argument2 & 1) != 0) {
     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)argument1);
@@ -9671,7 +9669,7 @@ void* Scaleform_ArrayDataBase_dtor_ImportData(ImportData*);
 ImportData* ImportData_ScalarDeletingDestructor(ImportData* self, int flags)
 {
     StringDataDesc* sub = (StringDataDesc*)(((unsigned __int64)self->SourceUrl) & 0xfffffffffffffffc);
-    if (_InterlockedDecrement((long*)&sub->RefCount) == 0)
+    if (_InterlockedDecrement(&sub->RefCount) == 0)
     {
         Scaleform_Memory_pGlobalHeap->Free(sub);
     }
@@ -10578,9 +10576,9 @@ uint8_t * Scaleform_GFx_MovieDataDef_LoadTaskData_AddNewResourceHandle(layout::M
     }
     m_s18.f0 = reinterpret_cast<uint32_t*>(rid);
     m_s18.f1 = a1;
-    ((Scaleform::HashSetBase *)((uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x178)))->add((void *)((uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x178)), *(Scaleform::NodeRef const *)((uint8_t *)&m_s18.f0), (uint64_t)(static_cast<uint32_t>(rid->Id) >> 8 ^ static_cast<uint32_t>(rid->Id)));
+    ((Scaleform::HashSetBase *)(reinterpret_cast<uint8_t*>(self) + 0x178))->add((void *)(reinterpret_cast<uint8_t*>(self) + 0x178), *(Scaleform::NodeRef const *)((uint8_t *)&m_s18.f0), (uint64_t)(static_cast<uint32_t>(rid->Id) >> 8 ^ static_cast<uint32_t>(rid->Id)));
     if (w_v2.v != nullptr) {
-        LeaveCriticalSection((uint8_t *)(w_v2.v + 0x148));
+        LeaveCriticalSection(w_v2.v + 0x148);
     }
     return a1;
 }
@@ -10743,7 +10741,7 @@ namespace ns_Scaleform_GFx_DataAllocator_AllocIndividual {
 uint64_t * Scaleform_GFx_DataAllocator_AllocIndividual(int64_t self,unsigned __int64 bytes)
 {
   uint64_t *value1 = (uint64_t *)
-           (*(Scaleform::MemoryHeap **)(self + 0x18))->Alloc((uint64_t)(bytes + 8), nullptr);
+           (*(Scaleform::MemoryHeap **)(self + 0x18))->Alloc(bytes + 8, nullptr);
   if (value1 == nullptr) {
     return (uint64_t *)0x0;
   }
@@ -12600,7 +12598,7 @@ void Scaleform_GFx_MovieBindProcess_Execute(uint64_t self)
   int bindNextFrame;
 
   do {
-    bindNextFrame = (int)Scaleform_GFx_MovieBindProcess_BindNextFrame((uint64_t)(self));
+    bindNextFrame = (int)Scaleform_GFx_MovieBindProcess_BindNextFrame(self);
   } while (bindNextFrame == 1);
 }
 
@@ -12741,7 +12739,7 @@ void Scaleform_GFx_MovieDataDef_LoadTaskData_ExportResource(layout::MovieDataDef
         w_v3.v = reinterpret_cast<uint8_t*>(self);
         EnterCriticalSection((uint8_t *)(&self->ResourceLock));
     }
-    uint8_t *this_00 = (uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x180);
+    uint8_t *this_00 = reinterpret_cast<uint8_t*>(self) + 0x180;
     Scaleform_StringHashLH_SetCaseInsensitive_GFx(this_00,symbol,hres);
     uint8_t *home_8 = symbol;
     if (*(int64_t *)this_00 != 0) {
@@ -12754,9 +12752,9 @@ void Scaleform_GFx_MovieDataDef_LoadTaskData_ExportResource(layout::MovieDataDef
 LAB:
     m_s28.f1 = *(int64_t *)this_00 + (noCaseKey * 5 + 4) * 8;
     m_s28.f0 = rid;
-    Scaleform_HashSetBase_Set_ResourceId_StringLH ((uint8_t *)(&self->InvExports.mHash), (uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x188),(uint8_t *)&m_s28.f0);
+    Scaleform_HashSetBase_Set_ResourceId_StringLH ((uint8_t *)(&self->InvExports.mHash), reinterpret_cast<uint8_t*>(self) + 0x188,(uint8_t *)&m_s28.f0);
     if (w_v3.v != nullptr) {
-        LeaveCriticalSection((uint8_t *)(w_v3.v + 0x148));
+        LeaveCriticalSection(w_v3.v + 0x148);
     }
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_ExportResource
@@ -15943,7 +15941,7 @@ uint64_t Scaleform_StringLH_HashNode_NodeRef::Scaleform_StringLH_HashNode_NodeRe
 {
     String* tagged = (&this->pFirst)[0];
     union { StringData* data; unsigned char pad_1[8]; }; data = (StringData*)((QLoad(tagged->tagged)) & ~3ULL);
-    return (uint64_t)(Scaleform_String_BernsteinHashFunctionCIS((&data->text)[0], ((&data->info)[0]) & 0x7fffffffffffffffULL, 0x1505));
+    return Scaleform_String_BernsteinHashFunctionCIS((&data->text)[0], ((&data->info)[0]) & 0x7fffffffffffffffULL, 0x1505);
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_NodeRef_GetHash_uint
 
@@ -15976,7 +15974,7 @@ uint64_t Scaleform_StringLH_HashNode_NodeRef::Scaleform_StringLH_HashNode_NodeRe
 {
     String* tagged = (&this->pFirst)[0];
     union { StringData* data; unsigned char pad_1[8]; }; data = (StringData*)((QLoad(tagged->tagged)) & ~3ULL);
-    return (uint64_t)(Scaleform_String_BernsteinHashFunctionCIS((&data->text)[0], ((&data->info)[0]) & 0x7fffffffffffffffULL, 0x1505));
+    return Scaleform_String_BernsteinHashFunctionCIS((&data->text)[0], ((&data->info)[0]) & 0x7fffffffffffffffULL, 0x1505);
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_NodeRef_GetHash_GFx
 

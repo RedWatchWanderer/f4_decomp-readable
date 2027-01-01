@@ -56,7 +56,7 @@ void* Scaleform_GFx_DataAllocator_OverflowAlloc(void*, int, void*);
 void* LoadProcess::AllocTag()
 {
     Scaleform_GFx_AS3_DoAbc* value6;
-    if ((unsigned __int64)((unsigned __int64)pLoadData->TagMemAllocator_BytesLeft) >= 0x10)
+    if ((unsigned __int64)pLoadData->TagMemAllocator_BytesLeft >= 0x10)
     {
         LoadTaskData* value = pLoadData;
         void* value2 = pLoadData->TagMemAllocator_BytesLeft;
@@ -1199,8 +1199,8 @@ struct vc0 {
 
 void Scaleform_GFx_AS3_DoAbc_ExecuteWithPriority(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->Execute();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->Execute();
 }
 
 // @f4 0x1422eed00  Scaleform/gfx/GFx_LoadProcess.h:486

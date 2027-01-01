@@ -958,7 +958,7 @@ void BSTScatterTableHeapAllocator_Allocate_short(uint64_t self,uint32_t auiCount
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)auiCount << 4), (uint64_t)(0), (uint64_t)(0));
+  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)auiCount << 4, (uint64_t)(0), (uint64_t)(0));
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_short
 
@@ -1330,7 +1330,7 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_short_short* entries, uint32_t aui
         } else {
             BSTScatterTableEntry_short_short* freeEntry = GetNewEntry(entries);
             uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, (uint16_t)phead->Key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
             BSTScatterTableEntry_short_short* pcoll = &entries[existingHash & (capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_short_short), apEntry, sizeof(BSTScatterTableEntry_short_short));

@@ -2486,7 +2486,6 @@ namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadVars_LoadFinished {
 // Note: volatile is copied from the library's own declaration: Done (GFx/GFx_PlayerTasks.h:188)
 
 namespace Scaleform {
-
 typedef size_t UPInt;
 
 template<class C>
@@ -2502,7 +2501,6 @@ public:
 };
 
 namespace GFx {
-
 class MemoryHeapStub
 {
 public:
@@ -2567,7 +2565,7 @@ public:
         if (Done != 1)
             return false;
         *data = Data;
-        *fileLen = (int)FileLen;
+        *fileLen = FileLen;
         *succeeded = Succeeded;
         return true;
     }
@@ -2662,13 +2660,11 @@ bool LoadQueueEntryMT_LoadVars::LoadFinished()
     bool btaskDone = pTask->GetData(&data, &fileLen, &succeeded);
     if (pQueueEntry->Canceled && btaskDone != 0)
         return true;
-    if (btaskDone == false)
+    if (!btaskDone)
         return false;
     pMovieImpl->pASMovieRoot->ProcessLoadVarsMT(pQueueEntry, pLoadStates.GetPtr(), data, (unsigned long long)fileLen, (char)succeeded);
     return true;
 }
-
 } // namespace GFx
-
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadVars_LoadFinished

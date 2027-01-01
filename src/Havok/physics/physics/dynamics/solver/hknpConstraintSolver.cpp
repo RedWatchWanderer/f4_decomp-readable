@@ -142,7 +142,7 @@ uint8_t * hknpConstraintSolver_iterateSolveJacobians(vfunc_t *impl,uint8_t *tl,u
     uint8_t v1 = jacRange_[0x20];
     do {
         if (impl != nullptr) {
-            (*(vfunc_t *)(impl))(tl,stepInfo,solverStep,jacRange_,solverVelA,solverVelB,motionEntryA,motionEntryB);
+            (*impl)(tl,stepInfo,solverStep,jacRange_,solverVelA,solverVelB,motionEntryA,motionEntryB);
         }
         jacRange_ = *(uint8_t * *)&((fields::hknpCsJacRange *)jacRange_)->m_next;
     } while ((jacRange_ != nullptr) && (jacRange_[0x20] == v1));

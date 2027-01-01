@@ -279,15 +279,15 @@ void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 
 ZlibImageSource* Scaleform_GFx_ZlibImageSource_ctor(ZlibImageSource* apThis, unsigned __int64 zlib, unsigned __int64 file, Scaleform_Render_Size_unsigned_long* size, unsigned int bmpFormatId, unsigned int format, unsigned short colorTableSize, unsigned __int64 uncompressedLen)
 {
-	Scaleform_Render_FileImageSource_ctor(apThis, file, (unsigned int)format, uncompressedLen);
+	Scaleform_Render_FileImageSource_ctor(apThis, file, format, uncompressedLen);
 	apThis->p0 = Scaleform_GFx_ZlibImageSource_vftable;
 	if (zlib)
 	{
 	Scaleform_RefCountImpl_AddRef(zlib);
 	}
 	apThis->Zlib = zlib;
-	apThis->ColorTableSize = (unsigned short)((unsigned short)colorTableSize);
-	apThis->BitmapFormatId = (unsigned int)bmpFormatId;
+	apThis->ColorTableSize = colorTableSize;
+	apThis->BitmapFormatId = bmpFormatId;
 	unsigned int v0 = size->Height;
 	apThis->Size_Width = size->Width;
 	apThis->Size_Height = v0;
@@ -336,7 +336,7 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 uint64_t Scaleform_Render_MemoryBufferImage_dtor(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    const uint32_t atomicValue171 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value61 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue171 = reinterpret_cast<std::atomic<uint32_t>*>((value61 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
     if (atomicValue171 == 0) {
         const uint64_t value231 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value231);
@@ -395,7 +395,7 @@ uint64_t Scaleform_GFx_MemoryBufferZlibImage_dtor(uint64_t self)
         Scaleform_RefCountImpl_Release(value91);
     }
     const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    const uint32_t atomicValue311 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value231 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue311 = reinterpret_cast<std::atomic<uint32_t>*>((value231 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
     if (atomicValue311 == 0) {
         const uint64_t value371 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value371);
@@ -594,7 +594,7 @@ ZlibImageSource* Scaleform_GFx_ZlibImageSource_scalar_deleting_dtor(ZlibImageSou
 	Scaleform_RefCountImpl_Release(u382);
 	}
 	Scaleform_Render_FileImageSource_dtor(apThis);
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}

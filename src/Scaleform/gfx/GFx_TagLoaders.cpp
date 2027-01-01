@@ -1696,7 +1696,7 @@ void Scaleform_GFx_GFx_RemoveObjectLoader(LoadProcess* p, const Scaleform::GFx::
         {
             void* value4 = sub->pCurrent;
             (&sub->pCurrent)[0] = (Object6*)((uint8_t*)value4 + 0x18);
-            (&sub->BytesLeft)[0] = (uint8_t*)((uint8_t*)value3 - 0x18);
+            (&sub->BytesLeft)[0] = (uint8_t*)value3 - 0x18;
             value7 = (Object7*)value4;
         }
         else
@@ -2487,7 +2487,7 @@ void* Scaleform_GFx_DataAllocator_OverflowAlloc(void*, int, void*);
 void* LoadProcess::AllocTag()
 {
     Scaleform_GFx_GFxInitImportActions* value6;
-    if ((unsigned __int64)((unsigned __int64)pLoadData->TagMemAllocator_BytesLeft) >= 0x10)
+    if ((unsigned __int64)pLoadData->TagMemAllocator_BytesLeft >= 0x10)
     {
         LoadTaskData* value = pLoadData;
         void* value2 = pLoadData->TagMemAllocator_BytesLeft;
@@ -2522,8 +2522,8 @@ uint8_t * Scaleform_GFx_LoadProcess_AllocTag_Scaleform_GFx_PlaceObject2Tag(layou
     layout::MovieDataDef_LoadTaskData* v1 = self->pLoadData.pObject;
     uint64_t v3 = len + 0x16 & 0xfffffffffffffff8;
     if (!(v3 > v1->TagMemAllocator.BytesLeft)) {
-        v2 = reinterpret_cast<uint8_t*>(v1->TagMemAllocator.pCurrent);
-        v1->TagMemAllocator.pCurrent = reinterpret_cast<unsigned char*>(v2 + v3);
+        v2 = v1->TagMemAllocator.pCurrent;
+        v1->TagMemAllocator.pCurrent = v2 + v3;
         v1->TagMemAllocator.BytesLeft -= v3;
     }
     else {
@@ -2547,8 +2547,8 @@ uint8_t * Scaleform_GFx_LoadProcess_AllocTag_Scaleform_GFx_PlaceObject2Taga(layo
     layout::MovieDataDef_LoadTaskData* v1 = self->pLoadData.pObject;
     uint64_t v3 = len + 0x16 & 0xfffffffffffffff8;
     if (!(v3 > v1->TagMemAllocator.BytesLeft)) {
-        v2 = reinterpret_cast<uint8_t*>(v1->TagMemAllocator.pCurrent);
-        v1->TagMemAllocator.pCurrent = reinterpret_cast<unsigned char*>(v2 + v3);
+        v2 = v1->TagMemAllocator.pCurrent;
+        v1->TagMemAllocator.pCurrent = v2 + v3;
         v1->TagMemAllocator.BytesLeft -= v3;
     }
     else {
@@ -2801,7 +2801,7 @@ void* Scaleform_GFx_DataAllocator_OverflowAlloc(void*, int, void*);
 void* LoadProcess::AllocTag()
 {
     Object4* value6;
-    if ((unsigned __int64)((unsigned __int64)pLoadData->TagMemAllocator_BytesLeft) >= 0x10)
+    if ((unsigned __int64)pLoadData->TagMemAllocator_BytesLeft >= 0x10)
     {
         LoadTaskData* value = pLoadData;
         void* value2 = pLoadData->TagMemAllocator_BytesLeft;
@@ -3289,7 +3289,7 @@ void Scaleform_ArrayData_dtor_TextureGlyph(layout::ArrayData_TextureGlyph* self)
 {
   int64_t value2 = self->Size;
   uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data) - 0x40 + value2 * 0x40);
-  for (; value2 != 0; value2 = value2 - 1) {
+  for (; value2 != 0; --value2) {
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 -= 8;
   }
@@ -3437,7 +3437,7 @@ void Scaleform_ArrayDataBase_dtor_TextureGlyph(Scaleform_ArrayDataBase* self)
 {
   int64_t value2 = self->Size;
   uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data) - 0x40 + value2 * 0x40);
-  for (; value2 != 0; value2 = value2 - 1) {
+  for (; value2 != 0; --value2) {
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 -= 8;
   }
@@ -3454,7 +3454,7 @@ void Scaleform_ArrayLH_dtor_TextureGlyph(layout::ArrayLH_TextureGlyph* self)
 {
   int64_t value2 = self->Data.Size;
   uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data.Data) - 0x40 + value2 * 0x40);
-  for (; value2 != 0; value2 = value2 - 1) {
+  for (; value2 != 0; --value2) {
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 -= 8;
   }
@@ -5695,8 +5695,8 @@ struct ExecuteTag {
 
 void Scaleform_GFx_ExecuteTag_ExecuteWithPriority(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((ExecuteTag*)((__int64)(self)))->Execute();
+    (*(__int64*)((char*)(self)));
+    ((ExecuteTag*)(self))->Execute();
 }
 }   // namespace ns_Scaleform_GFx_ExecuteTag_ExecuteWithPriority
 
@@ -5803,11 +5803,11 @@ int * Scaleform_GFx_GFx_CreateImageFileResourceHandle(int *a1,layout::LoadProces
     if (self != nullptr) {
         Scaleform_GFx_ResourceFileInfo_ctor_2(self);
         *(uint8_t ***)self = (uint8_t **)(&Scaleform_GFx_ImageFileInfo_vftable);
-        Scaleform_String_ctor_SF_String_2((uint8_t *)(self + 0x30));
+        Scaleform_String_ctor_SF_String_2(self + 0x30);
         *(uint32_t *)(self + 0x28) = 0;
         *(uint32_t *)(self + 0x2c) = 1;
-        Scaleform_String_operator_assign_char((uint8_t *)(self + 0x20),pimageFileName);
-        Scaleform_String_operator_assign_char((uint8_t *)(self + 0x30),pimageExportName);
+        Scaleform_String_operator_assign_char(self + 0x20,pimageFileName);
+        Scaleform_String_operator_assign_char(self + 0x30,pimageExportName);
         v1 = (int *)(&p->pLoadData.pObject->Header.mExporterInfo);
         if (p->pLoadData.pObject->Header.mExporterInfo.SI.Format == 0) {
             v1 = nullptr;
@@ -6922,7 +6922,7 @@ void Scaleform_ArrayBase_PushBack_TextureGlyph(int64_t *self,uint64_t val)
   Scaleform_ArrayDataBase_ResizeNoConstruct_TextureGlyph((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
   int64_t value1 = *self - 0x40 + self[1] * 0x40;
   if (value1 != 0) {
-    Scaleform_Render_TextureGlyph_ctor((uint64_t)(value1), (uint64_t)(val));
+    Scaleform_Render_TextureGlyph_ctor((uint64_t)(value1), val);
   }
 }
 
@@ -6935,7 +6935,7 @@ void Scaleform_ArrayBase_PushBack_FrameLabelInfo(int64_t *self,int64_t val)
   Scaleform_ArrayDataBase_ResizeNoConstruct_FrameLabelInfo((uint64_t)(self), (uint64_t)(self[3]), (uint64_t)(self[1] + 1));
   int64_t value1 = *self - 0x18 + self[1] * 0x18;
   if (value1 != 0) {
-    Scaleform_StringDH_CopyConstructHelper((uint64_t)(value1), (uint64_t)(val), (uint64_t)(*(uint64_t *)(val + 8)));
+    Scaleform_StringDH_CopyConstructHelper((uint64_t)(value1), (uint64_t)(val), *(uint64_t *)(val + 8));
     *(uint32_t *)(value1 + 0x10) = *(uint32_t *)(val + 0x10);
   }
 }
@@ -7119,7 +7119,7 @@ void Scaleform_ArrayData_PushBack_TextureGlyph(int64_t *self,uint64_t val)
   Scaleform_ArrayDataBase_ResizeNoConstruct_TextureGlyph((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
   int64_t value1 = *self - 0x40 + self[1] * 0x40;
   if (value1 != 0) {
-    Scaleform_Render_TextureGlyph_ctor((uint64_t)(value1), (uint64_t)(val));
+    Scaleform_Render_TextureGlyph_ctor((uint64_t)(value1), val);
   }
 }
 
@@ -7132,7 +7132,7 @@ void Scaleform_ArrayDataDH_PushBack_MovieDataDef(int64_t *self,int64_t val)
   Scaleform_ArrayDataBase_ResizeNoConstruct_FrameLabelInfo((uint64_t)(self), (uint64_t)(self[3]), (uint64_t)(self[1] + 1));
   int64_t value1 = *self - 0x18 + self[1] * 0x18;
   if (value1 != 0) {
-    Scaleform_StringDH_CopyConstructHelper((uint64_t)(value1), (uint64_t)(val), (uint64_t)(*(uint64_t *)(val + 8)));
+    Scaleform_StringDH_CopyConstructHelper((uint64_t)(value1), (uint64_t)(val), *(uint64_t *)(val + 8));
     *(uint32_t *)(value1 + 0x10) = *(uint32_t *)(val + 0x10);
   }
 }

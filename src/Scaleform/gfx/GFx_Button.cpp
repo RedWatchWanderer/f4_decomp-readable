@@ -2281,7 +2281,7 @@ void Scaleform_GFx_Button_OnEventLoad(int64_t self)
     return;
   }
   int64_t *value2 = (int64_t *)
-           ((Callback1R)(*(uint64_t *)(*(int64_t *)(self + (uint64_t)value1 * 4) + 0x18)))((uint64_t)(self + (uint64_t)value1 * 4));
+           ((Callback1R)(*(uint64_t *)(*(int64_t *)(self + (uint64_t)value1 * 4) + 0x18)))(self + (uint64_t)value1 * 4);
                      ((Callback1V)(*(uint64_t *)(*value2 + 0xb0)))((uint64_t)(value2));
 }
 }   // namespace ns_Scaleform_GFx_Button_OnEventLoad
@@ -3420,7 +3420,7 @@ void Scaleform::GFx::Button::RemoveDisplayObject(Scaleform::GFx::DisplayObjectBa
         if (i >= sc->m_count) continue;
         size_t off = z;
         do {
-            DisplayObjectBase* ch = *(DisplayObjectBase**)((char*)*((Entry**)&sc->m_entries) + off);
+            DisplayObjectBase* ch = *(DisplayObjectBase**)((char*)*(&sc->m_entries) + off);
             if (ch) {
                 unsigned char f = ch->Flags;
                 unsigned char s = f >> 7;
@@ -3429,7 +3429,7 @@ void Scaleform::GFx::Button::RemoveDisplayObject(Scaleform::GFx::DisplayObjectBa
                 if (match == chToRemove) {
                     PFN* vt = *(PFN**)match;
                     vt[0x258 / 8](match);
-                    DisplayObjectBase** slot = (DisplayObjectBase**)((char*)*((Entry**)&sc->m_entries) + off);
+                    DisplayObjectBase** slot = (DisplayObjectBase**)((char*)*(&sc->m_entries) + off);
                     if (*slot) Scaleform_RefCountNTSImpl_Release(*slot);
                     *slot = 0;
                 }

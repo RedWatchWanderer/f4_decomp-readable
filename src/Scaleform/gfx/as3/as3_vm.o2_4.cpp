@@ -110,7 +110,7 @@ uint64_t NodeRef::GetHash() const
 {
     const Key* key = pFirst;
     Scaleform_GFx_AS3_Instances_fl_Namespace* traits = key->pNs;
-    uint64_t hash = (uint64_t)(uint32_t)((int64_t)(traits->unknown028 << 0x3c) >> 0x3c)
+    uint64_t hash = (uint64_t)(uint32_t)((traits->unknown028 << 0x3c) >> 0x3c)
                   ^ (uint64_t)((traits->Uri->unknown01c & 0xffffffu) << 2);
     const RefNode* firstNode = key->Name;
     hash ^= (uint64_t)(firstNode->unknown01c & 0xffffffu);
@@ -153,7 +153,7 @@ uint64_t NodeRef::GetHash() const
 {
     const Key* key = pFirst;
     Scaleform_GFx_AS3_Instances_fl_Namespace* traits = key->pNs;
-    uint64_t hash = (uint64_t)(uint32_t)((int64_t)(traits->unknown028 << 0x3c) >> 0x3c)
+    uint64_t hash = (uint64_t)(uint32_t)((traits->unknown028 << 0x3c) >> 0x3c)
                   ^ (uint64_t)((traits->Uri->unknown01c & 0xffffffu) << 2);
     const RefNode* firstNode = key->Name;
     hash ^= (uint64_t)(firstNode->unknown01c & 0xffffffu);
@@ -2943,7 +2943,7 @@ Scaleform_Ptr_Scaleform_Log* Scaleform_GFx_StateBag_GetLog(void*, void*);
 void* MovieRoot::GetLog() const
 {
     void* tmp;
-    Scaleform_Ptr_Scaleform_Log* result = (Scaleform_Ptr_Scaleform_Log*)(Scaleform_GFx_StateBag_GetLog(&this->pMovieImpl->m10, &tmp));
+    Scaleform_Ptr_Scaleform_Log* result = Scaleform_GFx_StateBag_GetLog(&this->pMovieImpl->m10, &tmp);
     void* value4 = result->pObject;
     if (tmp != 0)
     {
@@ -3817,7 +3817,7 @@ uint64_t * Scaleform_GFx_AS3_Abc_Multiname_GetName(int64_t argument1,uint64_t *a
 {
   uint8_t buffer18 [16];
 
-  Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr((uint64_t)(*(int64_t *)(argument3 + 0x40) + (uint64_t)*(uint32_t *)(argument1 + 8) * 8), (uint64_t)(buffer18));
+  Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(*(int64_t *)(argument3 + 0x40) + (uint64_t)*(uint32_t *)(argument1 + 8) * 8, (uint64_t)(buffer18));
   *argument2 = (*(uint64_t *)&buffer18[0]);
   argument2[1] = *(uint64_t *)&buffer18[8];
   return argument2;
@@ -4233,7 +4233,6 @@ SlotInfo::BindingType Traits::GetNewBT(SlotInfo::BindingType bt, SlotInfo::Bindi
 #pragma push_macro("AT_END")
 namespace ns_Scaleform_GFx_AS3_Object_GetNextDynPropIndex {
 namespace Scaleform { namespace GFx { namespace AS3 {
-
 struct GlobalSlotIndex {
     unsigned long Index;
     GlobalSlotIndex(unsigned long i) : Index(i) {}
@@ -4286,7 +4285,7 @@ GlobalSlotIndex Object::GetNextDynPropIndex(GlobalSlotIndex ind) const
         while (first <= hash->pTable->SizeMask && hash->pTable->Entries[first].NextInChain == -2)
             ++first;
     }
-    long long i = ind.Index ? (long long)(unsigned long)(ind.Index - 1) : -1;
+    long long i = ind.Index ? (long long)(ind.Index - 1) : -1;
 #define AT_END (!hash || !hash->pTable || i > (long long)hash->pTable->SizeMask)
     if (!AT_END) {
         ++i;
@@ -4302,7 +4301,6 @@ GlobalSlotIndex Object::GetNextDynPropIndex(GlobalSlotIndex ind) const
     }
     return GlobalSlotIndex(0);
 }
-
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Object_GetNextDynPropIndex
 #pragma pop_macro("AT_END")
@@ -4893,7 +4891,6 @@ namespace GFx
 {
 namespace AS3
 {
-
 class Tracer
 {
     unsigned char pad[0x48];
@@ -4902,7 +4899,6 @@ class Tracer
 
     unsigned __int64 GetNextSwitchStmt(unsigned __int64& bcp) const;
 };
-
 }
 }
 }
@@ -4929,7 +4925,7 @@ unsigned __int64 Scaleform::GFx::AS3::Tracer::GetNextSwitchStmt(unsigned __int64
         while (bcp < CodeEnd)
         {
             unsigned __int64 start = bcp;
-            int opcode = (unsigned char)pCode[start];
+            int opcode = pCode[start];
             bcp = start + 1;
             const SwitchOpInfo& info = table[opcode];
 
@@ -5246,7 +5242,7 @@ int64_t Scaleform_GFx_AS3_VMAbcFile_GetOpCode(int64_t self,int64_t cf)
   int64_t value1 = *(int64_t *)(self + 0x28);
   int64_t value2 = (int64_t)*(int *)(cf + 0x30) * 0x38 + *(int64_t *)(self + 0xd0);
   if (*(int64_t *)(value2 + 0x10) == 0) {
-    Scaleform_GFx_AS3_Tracer_ctor((uint64_t)(buffer148), (uint64_t)(*(uint64_t *)(value1 + 0x30)), (uint64_t)(cf), (uint64_t)(value2));
+    Scaleform_GFx_AS3_Tracer_ctor((uint64_t)(buffer148), *(uint64_t *)(value1 + 0x30), (uint64_t)(cf), (uint64_t)(value2));
     if (*(char *)(value1 + 0xa8) == '\0') {
       Scaleform_GFx_AS3_Tracer_EmitCode((uint64_t)(buffer148));
     }
@@ -10658,7 +10654,7 @@ public:
   __forceinline bool IsWeakRef() const { return (Flags >> 9) & 1; }
   __forceinline void AddRef() const {
     int k = (int)(Flags & 0x1f);
-    if ((int)k <= 9) return;
+    if (k <= 9) return;
     if (IsWeakRef()) { ++*(int*)Bonus; return; }
     switch (k) {
     case 10: ++*(int*)(value.v[0] + 0x18); break;
@@ -11941,7 +11937,7 @@ bool Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_char(ObjectInterface* objec
     MovieImpl* movie = object->pMovieRoot;
     uint32_t type = (uint32_t)pdata->state->type;
     MovieRoot* root = movie->pASMovieRoot;
-    if ((uint32_t)(type - 0x11) < 0xc)
+    if ((type - 0x11) < 0xc)
     {
         uint8_t flagBits = pdata->state->flags;
         uint8_t shifted = flagBits >> 5;
@@ -13096,7 +13092,7 @@ extern uint64_t Scaleform_GFx_TextField_GetCSSData(uint64_t);
 
 uint8_t Scaleform_GFx_AS3_AvmTextField_HasStyleSheet(int64_t self)
 {
-  int64_t cSSData = Scaleform_GFx_TextField_GetCSSData((uint64_t)(*(uint64_t *)(self - 0x30)));
+  int64_t cSSData = Scaleform_GFx_TextField_GetCSSData(*(uint64_t *)(self - 0x30));
   if ((cSSData == 0) || (*(int64_t *)(cSSData + 0x28) == 0)) {
     return 0;
   }

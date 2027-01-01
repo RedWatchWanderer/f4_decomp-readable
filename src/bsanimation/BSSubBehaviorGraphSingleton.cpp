@@ -1197,7 +1197,7 @@ void BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_hkStringPtr(lay
     value2 = (uint64_t)aiCount;
     do {
       if (ploc != 0) {
-        BSFixedString_ctor_char((uint64_t)(ploc), (uint64_t)(reinterpret_cast<uint64_t>(aP0->m_stringAndFlag) & 0xfffffffffffffffe));
+        BSFixedString_ctor_char((uint64_t)(ploc), reinterpret_cast<uint64_t>(aP0->m_stringAndFlag) & 0xfffffffffffffffe);
       }
       ploc += 8;
       --value2;
@@ -2297,7 +2297,7 @@ void BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_dtor(BSAutoQueuedRe
     }
     QueuedSubBehaviorHandles* value331 = self->spCollection.pPtr;
     if (value331 != 0) {
-        const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value331->iRefCount)->fetch_sub(1) - 1);
+        const uint32_t atomicValue421 = reinterpret_cast<std::atomic<uint32_t>*>(&value331->iRefCount)->fetch_sub(1) - 1;
         if (atomicValue421 == 0) {
             const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
             reinterpret_cast<IOTask*>(value331)->Invoke(1);
@@ -2394,7 +2394,6 @@ void DestroyPagedQueue(BSTObjectArena* q) {
 
 // @f4 0x141713670  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_SubgraphHandle {
-
 struct BSSubBehaviorGraphSingletonData
 {
     virtual void unk00(int flags) = 0;
@@ -2451,8 +2450,8 @@ void BSTScatterTableBase_dtor_SubgraphHandle(HashMap* map)
         }
         void* block = map->buckets;
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((uint64_t*)(&MemoryManager_Instance_cbuffer), (OwnedObject*)block, false);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)block, false);
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;
@@ -3109,7 +3108,7 @@ void* BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_operator_arrow(Obj
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        BShkbHkxDB_QueuedHandles* result2 = (BShkbHkxDB_QueuedHandles*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xe8, 0, 0));
+        BShkbHkxDB_QueuedHandles* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xe8, 0, 0);
         BShkbHkxDB_QueuedHandles* value5;
         if (result2 != 0)
         {

@@ -140,9 +140,9 @@ void Scaleform_GFx_StaticTextCharacter_SetFilters(uint8_t* self, uint8_t* filter
         *(float*)(l68 + 0x34) = t0;
         *(uint32_t*)(l68 + 0x30) = 0;
         *(uint32_t*)(l68 + 0x39) = 0xff0000;
-        *(uint8_t*)(l68 + 0x38) = (uint8_t)0x0;
+        *(l68 + 0x38) = (uint8_t)0x0;
         *(uint16_t*)(l68 + 0x3d) = (uint16_t)0x0;
-        *(uint8_t*)(l68 + 0x3f) = (uint8_t)0x0;
+        *(l68 + 0x3f) = (uint8_t)0x0;
         Scaleform_Render_Text_TextFilter_SetDefaultShadow((l68));
         filterCount = Scaleform_Render_FilterSet_GetFilterCount(filters);
         if ((uint32_t)filterCount != 0) {

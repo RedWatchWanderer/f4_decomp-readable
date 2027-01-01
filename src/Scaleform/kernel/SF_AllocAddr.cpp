@@ -252,7 +252,7 @@ uint64_t Scaleform_AllocAddr_Alloc(int64_t self,uint64_t size)
     if (value2 != 0) {
       Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor((uint64_t)(self + 0x10),(uint64_t)(value2));
       value1 = *(uint64_t *)(value2 + 0x40);
-      Scaleform_AllocAddr_splitNode((uint64_t)(self),(uint64_t)(value2),(uint64_t)(value1),(uint64_t)(size));
+      Scaleform_AllocAddr_splitNode((uint64_t)(self),(uint64_t)(value2),value1,size);
       return value1;
     }
   }

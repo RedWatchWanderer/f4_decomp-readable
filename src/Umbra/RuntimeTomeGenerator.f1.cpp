@@ -627,7 +627,6 @@ namespace ns_Umbra_RuntimeTomeGenerator_getInputTree {
 extern "C" const unsigned int Umbra_RuntimeTomeGenerator_m_defaultMap;
 
 namespace Umbra {
-
 typedef unsigned int UINT32;
 
 class Vector3 {
@@ -816,7 +815,7 @@ GeneratorTree RuntimeTomeGenerator::getInputTree(int index)
     {
         GeneratorTree tree;
         tree.tree = m_defaultTree;
-        tree.map = BitDataArray(DataArray(((const UINT32*)&Umbra_RuntimeTomeGenerator_m_defaultMap) - 1, DataPtr((UINT32)sizeof(UINT32)), sizeof(UINT32), -1), 0);
+        tree.map = BitDataArray(DataArray((&Umbra_RuntimeTomeGenerator_m_defaultMap) - 1, DataPtr((UINT32)sizeof(UINT32)), sizeof(UINT32), -1), 0);
         tree.mapWidth = 1;
         AABB bounds(AABB::NO_INIT);
         tree.aabb = getAABBByIndex(bounds, index);
@@ -839,6 +838,5 @@ GeneratorTree RuntimeTomeGenerator::getInputTree(int index)
 
     return tree;
 }
-
 }
 }   // namespace ns_Umbra_RuntimeTomeGenerator_getInputTree

@@ -172,9 +172,9 @@ ButtonRecord* Scaleform_GFx_ButtonRecord_ctor(ButtonRecord* apThis, Scaleform_GF
 	}
 	apThis->pFilters = apArg1->pFilters;
 	apThis->CharacterId = apArg1->CharacterId;
-	apThis->Depth = (unsigned short)apArg1->Depth;
+	apThis->Depth = apArg1->Depth;
 	apThis->BlendMode = apArg1->BlendMode;
-	apThis->Flags = (unsigned char)apArg1->Flags;
+	apThis->Flags = apArg1->Flags;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_ButtonRecord_ctor_GFx_ButtonDef

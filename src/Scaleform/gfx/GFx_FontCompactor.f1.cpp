@@ -324,15 +324,15 @@ public:
             unsigned int t = (unsigned int)getByte(pos);
             if ((t & 1) == 0) { *pval = t >> 1; return 1; }
             t = (t >> 1);
-            *pval = (unsigned int)(t | (unsigned int)((unsigned int)getByte(pos + 1) << 7));
+            *pval = t | ((unsigned int)getByte(pos + 1) << 7);
             return 2;
         }
 
         unsigned int ReadSInt15(unsigned int pos, int* pval) const {
             int t = (int)(signed char)getByte(pos);
             if ((t & 1) == 0) { *pval = t >> 1; return 1; }
-            t = (int)((t >> 1) & 0x7F);
-            *pval = (int)(t | ((int)(signed char)getByte(pos + 1) << 7));
+            t = (t >> 1) & 0x7F;
+            *pval = t | ((int)(signed char)getByte(pos + 1) << 7);
             return 2;
         }
 

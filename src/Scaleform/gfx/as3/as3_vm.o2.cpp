@@ -913,15 +913,15 @@ uint64_t Scaleform_GFx_AS3_MovieRoot_StickyVarNode_ctor(uint64_t self, uint64_t 
     const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value + 0x18);
     *reinterpret_cast<uint64_t*>(self + 0x38) = value671;
     const uint32_t value751 = *reinterpret_cast<const uint32_t*>(value);
-    if (!(static_cast<int32_t>((value751 & 0x1f)) <= static_cast<int32_t>(9))) {
+    if (!(static_cast<int32_t>((value751 & 0x1f)) <= 9)) {
         if ((static_cast<uint8_t>((value751 >> 9)) & 1) != 0) {
             const uint64_t value961 = *reinterpret_cast<const uint64_t*>(value + 0x8);
             *reinterpret_cast<uint32_t*>(value961) = (*reinterpret_cast<const uint32_t*>(value961) + 1);
         } else {
             if ((value751 & 0x1f) != 10) {
-                if (!(static_cast<int32_t>((value751 & 0x1f)) <= static_cast<int32_t>(10))) {
-                    if (!(static_cast<int32_t>((value751 & 0x1f)) <= static_cast<int32_t>(15))) {
-                        if (!(static_cast<int32_t>((value751 & 0x1f)) > static_cast<int32_t>(0x11))) {
+                if (!(static_cast<int32_t>((value751 & 0x1f)) <= 10)) {
+                    if (!(static_cast<int32_t>((value751 & 0x1f)) <= 15)) {
+                        if (!(static_cast<int32_t>((value751 & 0x1f)) > 0x11)) {
                             const uint64_t value1231 = *reinterpret_cast<const uint64_t*>(value + 0x18);
                             if (value1231 != 0) {
                                 const uint32_t value1381 = *reinterpret_cast<const uint32_t*>(value1231 + 0x20);
@@ -2596,7 +2596,7 @@ struct ValueStack {
 
 extern "C" ValueStack* Scaleform_GFx_AS3_ValueStack_ctor(ValueStack* self)
 {
-    self->pCurrent = reinterpret_cast<void*>(static_cast<uintptr_t>(0xffffffffffffffe0ULL));
+    self->pCurrent = reinterpret_cast<void*>(0xffffffffffffffe0ULL);
     self->pStack = nullptr;
     self->pCurrentPage = nullptr;
     self->pReserved = nullptr;
@@ -8310,7 +8310,6 @@ namespace GFx
 {
 namespace AS3
 {
-
 class Value;
 class ValueRegisterFile;
 class MemoryHeap;
@@ -8480,7 +8479,7 @@ CallFrame::~CallFrame() throw()
 {
     if (pRegisterFile && pScopeStack && ACopy)
     {
-        ((VMImpl*)((VMAbcFileImpl*)pFile)->pVM)->stack.ReleaseReserved(PrevFirstStackPos);
+        (((VMAbcFileImpl*)pFile)->pVM)->stack.ReleaseReserved(PrevFirstStackPos);
 
         int index = MBIIndex.Ind;
         MethodBodyInfo* body = ((VMAbcFileImpl*)pFile)->pMethodBodies->MethodBodies_Info_Data_Data[index];
@@ -8489,7 +8488,7 @@ CallFrame::~CallFrame() throw()
         ClearScopeStack();
 
         SPtr<Namespace> ns = DefXMLNamespace;
-        ((VMImpl*)((VMAbcFileImpl*)pFile)->pVM)->DefXMLNamespace = ns;
+        (((VMAbcFileImpl*)pFile)->pVM)->DefXMLNamespace = ns;
     }
 
     if ((Invoker.Flags & 0x1f) > 9)
@@ -8520,7 +8519,6 @@ CallFrame::~CallFrame() throw()
         }
     }
 }
-
 }
 }
 }
@@ -8628,8 +8626,8 @@ extern "C" void Scaleform_GFx_AS3_Abc_ClassTable_dtor(ClassTable* self)
         if (elem != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
             reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(Scaleform_Memory_pGlobalHeap, elem->unk48);
-            reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<void*>(elem->unk30));
-            reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<void*>(*reinterpret_cast<void**>(elem)));
+            reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(elem->unk30);
+            reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<void**>(elem));
             reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(elem);
         }
     }
@@ -9656,8 +9654,8 @@ extern "C" void Scaleform_GFx_AS3_Abc_MethodTable_dtor(MethodTable* self)
         if (elem != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
             reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(Scaleform_Memory_pGlobalHeap, elem->unk40);
-            reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<void*>(elem->unk28));
-            reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<void*>(elem->unk10));
+            reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(elem->unk28);
+            reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(elem->unk10);
             reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(elem);
         }
     }
@@ -11940,7 +11938,7 @@ void Scaleform_GFx_AS3_MovieRoot_StickyVarNode_dtor(StickyVarNode* apArg1)
 {
     Value* sub = &apArg1->mValue;
     int flags = sub->Flags;
-    if (((int)(0x1f & flags)) > 9)
+    if ((0x1f & flags) > 9)
     {
         if ((1 & ((uint32_t)flags >> 9)) != 0)
         {
@@ -12023,7 +12021,7 @@ void Scaleform_GFx_AS3_Tracer_dtor(layout::AS3_Tracer* self)
         *(int64_t *)v4 = -1;
         *(int64_t *)(v4 + 8) = -1;
         // The original loop keeps the unlinked node in RDX for MemoryHeap::Free.
-        (*(vfunc_t *)(*(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60)))(Scaleform_Memory_pGlobalHeap, v4);
+        (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap, v4);
         v4 = v2;
     }
     *(uint8_t **)v1 = v1;
@@ -12034,21 +12032,21 @@ void Scaleform_GFx_AS3_Tracer_dtor(layout::AS3_Tracer* self)
         do {
             v7 = *(int64_t *)(reinterpret_cast<int64_t>(self->States.Data.Data) + index * 8);
             if (v7 != 0) {
-                (*(vfunc_t *)(*(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60)))(Scaleform_Memory_pGlobalHeap,*(uint64_t *)(v7 + 0x78));
+                (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,*(uint64_t *)(v7 + 0x78));
                 Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(*(uint8_t **)(v7 + 0x58),*(uint64_t *)(v7 + 0x60));
-                (*(vfunc_t *)(*(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60)))(Scaleform_Memory_pGlobalHeap,*(uint64_t *)(v7 + 0x58));
+                (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,*(uint64_t *)(v7 + 0x58));
                 Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(*(uint8_t **)(v7 + 0x38),*(uint64_t *)(v7 + 0x40));
-                (*(vfunc_t *)(*(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60)))(Scaleform_Memory_pGlobalHeap,*(uint64_t *)(v7 + 0x38));
+                (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,*(uint64_t *)(v7 + 0x38));
                 Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(*(uint8_t **)(v7 + 0x18),*(uint64_t *)(v7 + 0x20));
-                (*(vfunc_t *)(*(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60)))(Scaleform_Memory_pGlobalHeap,*(uint64_t *)(v7 + 0x18));
-                (*(vfunc_t *)(*(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60)))(Scaleform_Memory_pGlobalHeap,v7);
+                (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,*(uint64_t *)(v7 + 0x18));
+                (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,v7);
             }
             ++index;
         } while (index < v3);
     }
     v7 = self->CatchTraits.Data.Size;
     uint64_t *v6 = (uint64_t *)(reinterpret_cast<int64_t>(self->CatchTraits.Data.Data) + (v7 - 1) * 8);
-    for (; v7 != 0; v7 = v7 - 1) {
+    for (; v7 != 0; --v7) {
         this_00 = (uint8_t *)*v6;
         if (this_00 != nullptr) {
             if (((uint64_t)this_00 & 1) != 0) {
@@ -12063,12 +12061,12 @@ void Scaleform_GFx_AS3_Tracer_dtor(layout::AS3_Tracer* self)
         }
         --v6;
     }
-    (*(vfunc_t *)(*(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60)))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t>(self->CatchTraits.Data.Data));
-    (*(vfunc_t *)(*(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60)))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t>(self->States.Data.Data));
-    (*(vfunc_t *)(*(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60)))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t>(self->Orig2newPosMap.Data.Data));
-    (*(vfunc_t *)(*(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60)))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t>(self->PosToRecalculate.Data.Data));
-    (*(vfunc_t *)(*(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60)))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t>(self->NewOpcodePos.Data.Data));
-    (*(vfunc_t *)(*(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60)))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t>(self->OrigOpcodePos.Data.Data));
+    (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t>(self->CatchTraits.Data.Data));
+    (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t>(self->States.Data.Data));
+    (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t>(self->Orig2newPosMap.Data.Data));
+    (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t>(self->PosToRecalculate.Data.Data));
+    (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t>(self->NewOpcodePos.Data.Data));
+    (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t>(self->OrigOpcodePos.Data.Data));
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_GFx_AS3_FlashUI_vftable);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_dtor
@@ -12589,9 +12587,9 @@ struct VMAppDomain {
 __int64 Scaleform_GFx_AS3_VMAppDomain_dtor(VMAppDomain* self)
 {
     self->vftable = (void**)&Scaleform_GFx_AS3_VMAppDomain_vftable;
-    Scaleform_ArrayDataBase_dtor_VMAppDomain((__int64)(char*)self->ChildDomains_Data_Data);
-    Scaleform_HashSetBase_Clear_ClassTraits((__int64)(char*)self->ClassTraitsSet);
-    Scaleform_HashSetBase_dtor_ClassTraits((__int64)(char*)self->ClassTraitsSet);
+    Scaleform_ArrayDataBase_dtor_VMAppDomain((__int64)self->ChildDomains_Data_Data);
+    Scaleform_HashSetBase_Clear_ClassTraits((__int64)self->ClassTraitsSet);
+    Scaleform_HashSetBase_dtor_ClassTraits((__int64)self->ClassTraitsSet);
     return Scaleform_GFx_AS3_GASRefCountBase_dtor((__int64)self);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VMAppDomain_dtor
@@ -13932,7 +13930,7 @@ void Scaleform_GFx_AS3_MultinameHash_Key_operator_assign_bool();
 Scaleform_HashNode* Scaleform_HashNode_operator_assign_GFx_AS3_MultinameHash_bool_AS3_All(Scaleform_HashNode* apThis, Arg1* apArg1)
 {
 	Scaleform_GFx_AS3_MultinameHash_Key_operator_assign_bool();
-	apThis->Second = (unsigned char)apArg1->Second;
+	apThis->Second = apArg1->Second;
 	return apThis;
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_GFx_AS3_MultinameHash_bool_AS3_All
@@ -13966,7 +13964,7 @@ void Scaleform_HashNode_operator_assign_GFx_AS3_MultinameHash_bool_2_Key_HashFun
 {
 	Scaleform_GFx_AS3_MultinameHash_Key_operator_assign_bool(apThis, src->pFirst);
 	Type1_8* v0 = src->pSecond;
-	apThis->Second = (unsigned char)src->pSecond->u0;
+	apThis->Second = src->pSecond->u0;
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_GFx_AS3_MultinameHash_bool_2_Key_HashFunctor_NodeRef
 
@@ -17515,9 +17513,9 @@ long long SomeClass::Scaleform_GFx_AS3_MultinameHash_Key_HashFunctor_operator_ca
     int64_t rax = key->pNs->field0x28;
     rax = (rax << 60) >> 60;
     rax = (uint32_t)rax;
-    int64_t rcx = (uint32_t)(key->pNs->Uri->HashFlags & 0xffffffu) << 2;
+    int64_t rcx = (key->pNs->Uri->HashFlags & 0xffffffu) << 2;
     rax ^= rcx;
-    int64_t rdx = (uint32_t)key->Name->HashFlags & 0xffffffu;
+    int64_t rdx = key->Name->HashFlags & 0xffffffu;
     rax ^= rdx;
     return rax;
 }
@@ -17545,8 +17543,8 @@ uint64_t Scaleform_GFx_AS3_MultinameHash_Key_HashFunctor_operator_call_bool(void
 {
     const MainNode* mainNode = pair->pNs;
     uint64_t hash = (uint64_t)(uint32_t)mainNode->unknown028 ^
-                    (uint64_t)((uint32_t)mainNode->Uri->unknown01c << 2);
-    hash ^= (uint64_t)(uint32_t)pair->Name->unknown01c;
+                    (uint64_t)(mainNode->Uri->unknown01c << 2);
+    hash ^= (uint64_t)pair->Name->unknown01c;
     return hash;
 }
 

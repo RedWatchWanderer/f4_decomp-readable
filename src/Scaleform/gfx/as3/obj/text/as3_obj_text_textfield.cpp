@@ -2670,7 +2670,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __in
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_fl_text(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
 	return auiArg1;
 }
 
@@ -9459,7 +9459,7 @@ Object* Scaleform_GFx_TextField_CSSHolderBase_scalar_deleting_dtor(Object* apThi
 {
 	apThis->p0 = Scaleform_GFx_TextField_CSSHolderBase_vftable;
 	Scaleform_ArrayDataBase_dtor_TextField(&apThis->k8);
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -10212,7 +10212,7 @@ Scaleform_GFx_AS3_Instances_fl_text_StyleSheet* Scaleform_GFx_AS3_Instances_fl_t
 {
 	Scaleform_GFx_Text_StyleManager_dtor(&apThis->k58);
 	Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(apThis);
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -11374,55 +11374,55 @@ void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, void*);
 void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_AS3Constructor(TextFormat* apThis, unsigned int argc, Arg2* argv)
 {
 	Scaleform_GFx_AS3_Object_AS3Constructor();
-	if ((unsigned int)argc >= 1)
+	if (argc >= 1)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->mFont, argv);
 	}
-	if ((unsigned int)argc >= 2)
+	if (argc >= 2)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->k1e0, &argv->k20);
 	}
-	if ((unsigned int)argc >= 3)
+	if (argc >= 3)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->mColor, &argv->k40);
 	}
-	if ((unsigned int)argc >= 4)
+	if (argc >= 4)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->mBold, &argv->k60);
 	}
-	if ((unsigned int)argc >= 5)
+	if (argc >= 5)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->mItalic, &argv->k80);
 	}
-	if ((unsigned int)argc >= 6)
+	if (argc >= 6)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->mUnderline, &argv->ka0);
 	}
-	if ((unsigned int)argc >= 7)
+	if (argc >= 7)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->k248, &argv->kc0);
 	}
-	if ((unsigned int)argc >= 8)
+	if (argc >= 8)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->mTarget, &argv->ke0);
 	}
-	if ((unsigned int)argc >= 9)
+	if (argc >= 9)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->k40, &argv->k100);
 	}
-	if ((unsigned int)argc >= 0xa)
+	if (argc >= 0xa)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->mLeftMargin, &argv->k120);
 	}
-	if ((unsigned int)argc >= 0xb)
+	if (argc >= 0xb)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->k1a0, &argv->k140);
 	}
-	if ((unsigned int)argc >= 0xc)
+	if (argc >= 0xc)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->k120, &argv->k160);
 	}
-	if ((unsigned int)argc >= 0xd)
+	if (argc >= 0xd)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->mLeading, &argv->k180);
 	}
@@ -11953,7 +11953,7 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 void Scaleform_HashsetNodeEntry_Free_StyleKey(HashsetNodeEntry* self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x10);
-    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value1 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue2 = reinterpret_cast<std::atomic<uint32_t>*>((value1 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
     if (atomicValue2 == 0) {
         const uint64_t value3 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);

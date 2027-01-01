@@ -4878,7 +4878,7 @@ private:
             for (i = 0, n = pTable->SizeMask; i <= n; i++)
             {
                 Entry*  e = &E(i);
-                if (e->IsEmpty() == false)
+                if (!e->IsEmpty())
                 {
                     newHash.Add(pheapAddr, e->Value);
                     e->Clear();
@@ -5183,5 +5183,4 @@ template void Scaleform::HashSetBase<
     Scaleform::AllocatorLH<Scaleform::GFx::Text::StyleKey, Scaleform::GFx::StatMV_Text_Mem>,
     Scaleform::HashsetNodeEntry<Scaleform::GFx::Text::StyleNode, Scaleform::GFx::Text::StyleNode::NodeHashF>
 >::setRawCapacity(void*, Scaleform::UPInt);
-
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_StyleKey

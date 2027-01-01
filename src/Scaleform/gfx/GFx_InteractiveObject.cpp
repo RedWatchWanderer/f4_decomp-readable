@@ -1672,7 +1672,7 @@ void Scaleform_GFx_InteractiveObject_OnFocus(InteractiveObject* apArg1, int even
     if (apArg1->AvmObjOffset != 0)
     {
         AvmDisplayObjBase* sub = (AvmDisplayObjBase*)((uint8_t*)apArg1 + ((unsigned __int64)(unsigned int)apArg1->AvmObjOffset) * 4);
-        AvmInteractiveObjBase* result = (AvmInteractiveObjBase*)(sub->ToAvmInteractiveObjBase(event, oldOrNewFocusCh, controllerIdx));
+        AvmInteractiveObjBase* result = sub->ToAvmInteractiveObjBase(event, oldOrNewFocusCh, controllerIdx);
         result->OnFocus(event, oldOrNewFocusCh, controllerIdx, fmt);
     }
 }
@@ -1834,13 +1834,13 @@ void Scaleform_GFx_InteractiveObject_RemoveFromPlayList(InteractiveObject* self)
             if ((uint8_t)((uint8_t)((uint8_t)(t4 >> (uint8_t)0x3) ^ (uint8_t)(t1 >> (uint8_t)0x17)) & (uint8_t)0x1) == (uint8_t)0x0) {
                 t5 = *(uint64_t*)(reinterpret_cast<uint8_t*>(self) + 0xa0);
                 if (self->pPlayPrevOpt != (uint64_t)0) {
-                    *(uint64_t*)((uint8_t*)(uint8_t*)self->pPlayPrevOpt + 0xa0) = t5;
+                    *(uint64_t*)((uint8_t*)self->pPlayPrevOpt + 0xa0) = t5;
                 } else {
                     t2->pPlayListOptHead = reinterpret_cast<InteractiveObject*>(t5);
                 }
                 if (*(uint64_t*)(reinterpret_cast<uint8_t*>(self) + 0xa0) != (uint64_t)0) {
                     t6 = self->pPlayPrevOpt;
-                    *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(reinterpret_cast<uint8_t*>(self) + 0xa0) + 0xa8) = reinterpret_cast<uint64_t>(t6);
+                    *(uint64_t*)((uint8_t*)*(uint64_t*)(reinterpret_cast<uint8_t*>(self) + 0xa0) + 0xa8) = reinterpret_cast<uint64_t>(t6);
                     v0 = t6;
                 } else {
                     v0 = nullptr;

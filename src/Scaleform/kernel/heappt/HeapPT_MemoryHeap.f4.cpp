@@ -1145,7 +1145,7 @@ template<class T, class B = T> class List
 public:
     typedef T ValueType;
     const ValueType* GetFirst() const { return Root.pNext; }
-    bool IsNull (const ValueType* p) const { return p == (const T*)(const B*)&Root; }
+    bool IsNull (const ValueType* p) const { return p == (const B*)&Root; }
 private:
     ListNode<B> Root;
 };

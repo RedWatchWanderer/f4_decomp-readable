@@ -60,8 +60,8 @@ extern void Scaleform_HashSetBase_add_ImageDesc(uint64_t, uint64_t, uint64_t, ui
 
 void Scaleform_HashSetBase_Add_Ptr(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  Scaleform_HashSetBase_add_ImageDesc((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(bernsteinHashFunctionCIS));
+  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff, (uint64_t)(0x1505));
+  Scaleform_HashSetBase_add_ImageDesc(self, pmemAddr, (uint64_t)(key), bernsteinHashFunctionCIS);
 }
 
 // @f4 0x14228e900  Scaleform/render/Render_Context.h:744
@@ -2821,7 +2821,7 @@ void* ImageDescHashNode_ScalarDeletingDestructor(Scaleform_StringLH_HashNode* se
         Scaleform_RefCountNTSImpl_Release(self->Second, flags);
     }
     StringDataDesc* sub = (StringDataDesc*)(((unsigned __int64)self->First) & 0xfffffffffffffffc);
-    if (_InterlockedDecrement((long*)&sub->RefCount) == 0)
+    if (_InterlockedDecrement(&sub->RefCount) == 0)
     {
         Scaleform_Memory_pGlobalHeap->Free(sub);
     }
@@ -3426,7 +3426,7 @@ void TextField::AddIdImageDescAssoc(void* idStr, ImageDesc* apArg3)
     if (pImageDescAssoc == 0)
     {
         tmp = 2;
-        Scaleform_StringHashLH* result = (Scaleform_StringHashLH*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 8, &tmp));
+        Scaleform_StringHashLH* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 8, &tmp);
         if (result != 0)
         {
             result->mHash = 0;
@@ -3820,7 +3820,7 @@ Scaleform_Render_Point_float* Scaleform_Render_BlurFilterParams_CalcOffsetByAngl
 namespace ns_Scaleform_GFx_Translator_CanReceiveHtml {
 uint32_t Scaleform_GFx_Translator_CanReceiveHtml(int64_t *self)
 {
-  uint32_t value1 = (uint32_t)(((Scaleform::GFx::Translator *)self)->GetCaps());
+  uint32_t value1 = ((Scaleform::GFx::Translator *)self)->GetCaps();
   return value1 & 1;
 }
 }   // namespace ns_Scaleform_GFx_Translator_CanReceiveHtml
@@ -4612,7 +4612,7 @@ int64_t * Scaleform_GFx_TextField_CreateRenderNode(int64_t argument1,int64_t *ar
     Scaleform_Render_TreeText_NodeData_ctor_2((uint64_t)(value2));
   }
   value2 = Scaleform_Render_ContextImpl_Context_createEntryHelper((uint64_t)(context), (uint64_t)(value2));
-  Scaleform_Render_TreeText_Init_DocView((uint64_t)(value2), (uint64_t)(*(uint64_t *)(argument1 + 0xe0)));
+  Scaleform_Render_TreeText_Init_DocView((uint64_t)(value2), *(uint64_t *)(argument1 + 0xe0));
   if (value2 != 0) {
     ++*(int64_t *)(value2 + 8);
   }
@@ -6005,8 +6005,8 @@ extern void Scaleform_GFx_DisplayObject_GetAbsolutePath(uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_TextField_TextDocumentListener_GetCharacterPath(int64_t argument1,uint64_t argument2)
 {
-  Scaleform_String_ctor_SF_String_2((uint64_t)(argument2));
-  Scaleform_GFx_DisplayObject_GetAbsolutePath((uint64_t)(argument1 - 0x130), (uint64_t)(argument2));
+  Scaleform_String_ctor_SF_String_2(argument2);
+  Scaleform_GFx_DisplayObject_GetAbsolutePath((uint64_t)(argument1 - 0x130), argument2);
   return argument2;
 }
 
@@ -9121,7 +9121,7 @@ void Scaleform_GFx_TextField_OnEventUnload(layout::TextField* self)
     }
   }
   uint64_t renderNode = Scaleform_GFx_DisplayObjectBase_GetRenderNode((uint64_t)(self));
-  Scaleform_Render_TreeText_NotifyLayoutChanged((uint64_t)(renderNode));
+  Scaleform_Render_TreeText_NotifyLayoutChanged(renderNode);
   Scaleform_GFx_InteractiveObject_OnEventUnload((uint64_t)(self));
 }
 }   // namespace ns_Scaleform_GFx_TextField_OnEventUnload
@@ -10714,7 +10714,7 @@ void Scaleform_GFx_TextField_SetBackgroundColor_Render(layout::TextField* self,u
 {
   self->pDocument.pObject->BackgroundColor = *c;
   uint64_t renderNode = Scaleform_GFx_DisplayObjectBase_GetRenderNode();
-  Scaleform_Render_TreeText_NotifyLayoutChanged((uint64_t)(renderNode));
+  Scaleform_Render_TreeText_NotifyLayoutChanged(renderNode);
 }
 
 // @f4 0x142297c60  Scaleform/gfx/GFx_TextField.cpp:2408
@@ -10788,7 +10788,7 @@ void Scaleform_GFx_TextField_SetBorderColor_Render(layout::TextField* self,uint3
 {
   self->pDocument.pObject->BorderColor = *c;
   uint64_t renderNode = Scaleform_GFx_DisplayObjectBase_GetRenderNode();
-  Scaleform_Render_TreeText_NotifyLayoutChanged((uint64_t)(renderNode));
+  Scaleform_Render_TreeText_NotifyLayoutChanged(renderNode);
 }
 
 // @f4 0x142297d30  Scaleform/gfx/GFx_TextField.cpp:2437
@@ -10800,7 +10800,7 @@ void Scaleform_GFx_TextField_SetBorderColor_ulong(layout::TextField* self,uint32
   uint32_t *value1 = (uint32_t *)(reinterpret_cast<int64_t>(self->pDocument.pObject) + 0x138);
   *value1 ^= (self->pDocument.pObject->BorderColor ^ rgb) & 0xffffff;
   uint64_t renderNode = Scaleform_GFx_DisplayObjectBase_GetRenderNode();
-  Scaleform_Render_TreeText_NotifyLayoutChanged((uint64_t)(renderNode));
+  Scaleform_Render_TreeText_NotifyLayoutChanged(renderNode);
 }
 
 // @f4 0x142297d70  Scaleform/gfx/GFx_TextField.cpp:197
@@ -10810,7 +10810,7 @@ void Scaleform_GFx_TextField_SetCSSData(layout::TextField* self,uint64_t *css)
 {
   layout::TextField_CSSHolderBase* value1 = self->pCSSData.pObject;
   if (reinterpret_cast<uint64_t*>(value1) != css) {
-    if ((value1 != 0) && (static_cast<char>(self->pCSSData.Owner) != '\0')) {
+    if ((value1 != 0) && self->pCSSData.Owner) {
       self->pCSSData.Owner = false;
       ((Callback2V)(*(uint64_t *)*reinterpret_cast<uint64_t*>(value1)))((uint64_t)(value1), (uint64_t)(1));
     }
@@ -11425,7 +11425,7 @@ extern void Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(uint64_t)
 
 void Scaleform_GFx_TextField_SetDefaultParagraphFormat(int64_t self)
 {
-  Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat((uint64_t)(*(uint64_t *)(*(int64_t *)(self + 0xe0) + 0x10)));
+  Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(*(uint64_t *)(*(int64_t *)(self + 0xe0) + 0x10));
   *(uint32_t *)(self + 0xfc) |= 0x10000;
 }
 
@@ -11434,7 +11434,7 @@ extern void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(uint64_t);
 
 void Scaleform_GFx_TextField_SetDefaultTextFormat(int64_t self)
 {
-  Scaleform_Render_Text_StyledText_SetDefaultTextFormat((uint64_t)(*(uint64_t *)(*(int64_t *)(self + 0xe0) + 0x10)));
+  Scaleform_Render_Text_StyledText_SetDefaultTextFormat(*(uint64_t *)(*(int64_t *)(self + 0xe0) + 0x10));
   *(uint32_t *)(self + 0xfc) |= 0x10000;
 }
 
@@ -11558,9 +11558,9 @@ extern void Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
 
 void Scaleform_GFx_TextField_SetTextValue_TranslateInfo_SetKey(TranslateInfo* self,uint64_t pkey)
 {
-  int length = (int)Scaleform_UTF8Util_GetLength((uint64_t)(pkey), (uint64_t)(0xffffffffffffffff));
+  int length = (int)Scaleform_UTF8Util_GetLength(pkey, 0xffffffffffffffff);
   Scaleform_WStringBuffer_Resize((uint64_t)(&self->KeyBuf), (uint64_t)((int64_t)(length + 1)));
-  Scaleform_UTF8Util_DecodeString((uint64_t)(self->KeyBuf.pText), (uint64_t)(pkey), (uint64_t)(0xffffffffffffffff));
+  Scaleform_UTF8Util_DecodeString((uint64_t)(self->KeyBuf.pText), pkey, 0xffffffffffffffff);
   self->pKey = self->KeyBuf.pText;
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetTextValue_TranslateInfo_SetKey
@@ -11697,23 +11697,23 @@ void Scaleform_RangeDataArray_SetRange_GFx_TextField_CSSHolderBase_UrlZone_Array
     {
         struct { __int64 q[4]; } rangeData;
         layout::Text_StyledText* sourcePtr = data->SavedFmt.pObject;
-        *(__int64*)((char*)((__int64)&rangeData)) = (__int64)((__int64)(index));
-        *(__int64*)((char*)((__int64)&rangeData) + 8) = (__int64)((__int64)(length));
+        *(__int64*)((char*)((__int64)&rangeData)) = index;
+        *(__int64*)((char*)((__int64)&rangeData) + 8) = length;
         if (sourcePtr != (__int64)0) {
-            sourcePtr->RefCount += (int)1;
+            sourcePtr->RefCount += 1;
         }
         layout::Text_StyledText* copiedPtr = data->SavedFmt.pObject;
-        __int64 rangeAddress = (__int64)((__int64)&rangeData);
+        __int64 rangeAddress = (__int64)&rangeData;
         *(__int64*)((char*)((__int64)&rangeData) + 16) = (__int64)(copiedPtr);
         unsigned int hitCount = (unsigned int)(static_cast<int>(data->HitCount));
         *(int*)((char*)((__int64)&rangeData) + 24) = (int)(hitCount);
         unsigned int overCount = (unsigned int)(static_cast<int>(data->OverCount));
         *(int*)((char*)((__int64)&rangeData) + 28) = (int)(overCount);
-        Scaleform_RangeDataArray_SetRange_GFx_TextField((__int64)((__int64)(self)), (__int64)(rangeAddress));
-        releasedPtr = (__int64)(*(__int64*)((char*)((__int64)&rangeData) + 16));
+        Scaleform_RangeDataArray_SetRange_GFx_TextField(self, rangeAddress);
+        releasedPtr = *(__int64*)((char*)((__int64)&rangeData) + 16);
     }
     if (releasedPtr != (__int64)0) {
-        Scaleform_RefCountNTSImpl_Release((__int64)(releasedPtr));
+        Scaleform_RefCountNTSImpl_Release(releasedPtr);
     }
 }
 }   // namespace ns_Scaleform_RangeDataArray_SetRange_GFx_TextField_CSSHolderBase_UrlZone_Array_int64
@@ -11873,7 +11873,7 @@ void Scaleform_GFx_TextField_SetShadowColor(layout::TextField* self,uint32_t rgb
     *(char *)(reinterpret_cast<int64_t>(self->pShadow) + 2) = (char)(value2 >> 0x10);
   }
   uint64_t renderNode = Scaleform_GFx_DisplayObjectBase_GetRenderNode((uint64_t)(self));
-  Scaleform_Render_TreeText_NotifyLayoutChanged((uint64_t)(renderNode));
+  Scaleform_Render_TreeText_NotifyLayoutChanged(renderNode);
 }
 
 // @f4 0x1422997a0  Scaleform/gfx/GFx_TextField.cpp:445

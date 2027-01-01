@@ -99,7 +99,7 @@ uint8_t* Scaleform_GFx_Stream_ctor_uchar(uint8_t* self, uint64_t pbuffer, uint32
     *(uint32_t*)(self + 0x40) = 0;
     uint32_t t0 = ((uint32_t*)(self + 0x68))[0];
     *(uint32_t*)(self + 0x4c) = 0;
-    *(uint8_t*)(self + 0x58) = (uint8_t)0x0;
+    *(self + 0x58) = (uint8_t)0x0;
     *(uint32_t*)(self + 0x50) = t0;
     *(uint32_t*)(self + 0x54) = t0;
     return self;
@@ -2442,7 +2442,7 @@ int Scaleform::GFx::Stream::ReadToBuffer(unsigned char * pdestBuf, unsigned int 
 
     uint32_t v4 = 0;
     if (*(int *)(self + 0x50) == 0) {
-        v2 = (uint32_t)((*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x20)))(*(int64_t **)(self + 0x20)));
+        v2 = (uint32_t)((**(vfunc_t **)(**(int64_t **)(self + 0x20) + 0x20))(*(int64_t **)(self + 0x20)));
         self[0x58] = (uint8_t)0x0;
         *(uint32_t *)(self + 0x54) = v2;
     }

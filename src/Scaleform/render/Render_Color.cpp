@@ -563,7 +563,7 @@ namespace Scaleform
                 unsigned int low = (unsigned int)(2 * v * (255 - s) + 255) / 510;
                 if (h & 1)
                 {
-                    unsigned int falling = (unsigned int)(2 * v * (15300 - s * within) + 15300) / 30600;
+                    unsigned int falling = (2 * v * (15300 - s * within) + 15300) / 30600;
                     switch (h)
                     {
                     case 1:
@@ -585,7 +585,7 @@ namespace Scaleform
                 }
                 else
                 {
-                    unsigned int rising = (unsigned int)(2 * v * (15300 - s * (60 - within)) + 15300) / 30600;
+                    unsigned int rising = (2 * v * (15300 - s * (60 - within)) + 15300) / 30600;
                     switch (h)
                     {
                     case 0:

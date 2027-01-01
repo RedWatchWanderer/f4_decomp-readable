@@ -10674,7 +10674,7 @@ extern void hkcdTreeQueries_binary_hkcdStaticMeshTreeBase_Section_GetClosestPoin
 
 void hkcdTreeQueries_BinaryTrampoline_Forwarder_forward_GetClosestPointsToMeshQueryScaled(uint64_t self,uint64_t treeA,uint64_t treeB,uint64_t subTreeA, uint64_t subTreeB,uint64_t stack,uint64_t query)
 {
-  hkcdTreeQueries_binary_hkcdStaticMeshTreeBase_Section_GetClosestPointsToMeshQueryScaled((uint64_t)(self), (uint64_t)(subTreeA), (uint64_t)(subTreeB), (uint64_t)(stack), (uint64_t)(query), (uint64_t)(0), (uint64_t)(0));
+  hkcdTreeQueries_binary_hkcdStaticMeshTreeBase_Section_GetClosestPointsToMeshQueryScaled(self, subTreeA, subTreeB, stack, query, (uint64_t)(0), (uint64_t)(0));
 }
 }   // namespace ns_hkcdTreeQueries_BinaryTrampoline_Forwarder_forward_GetClosestPointsToMeshQueryScaled
 
@@ -10683,7 +10683,7 @@ extern void hkcdTreeQueries_binary_hkcdStaticMeshTreeBase_Section_GetClosestPoin
 
 void hkcdTreeQueries_BinaryTrampoline_Forwarder_forward_GetClosestPointsToMeshQueryUnscaled(uint64_t self,uint64_t treeA,uint64_t treeB,uint64_t subTreeA, uint64_t subTreeB,uint64_t stack,uint64_t query)
 {
-  hkcdTreeQueries_binary_hkcdStaticMeshTreeBase_Section_GetClosestPointsToMeshQueryUnscaled((uint64_t)(self), (uint64_t)(subTreeA), (uint64_t)(subTreeB), (uint64_t)(stack), (uint64_t)(query), (uint64_t)(0), (uint64_t)(0));
+  hkcdTreeQueries_binary_hkcdStaticMeshTreeBase_Section_GetClosestPointsToMeshQueryUnscaled(self, subTreeA, subTreeB, stack, query, (uint64_t)(0), (uint64_t)(0));
 }
 
 // @f4 0x14159b870  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
@@ -21093,7 +21093,7 @@ uint32_t hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScal
     v2 = _mm_max_ps(g_vectorfConstants_2_m128_f32_0, *(__m128 *)(*(int64_t *)(self + 0xe0) + 0x10));
     s48 = _mm_mul_ps(v2, v2);
     hkAabbUtil_calcAabb_hkTransformf(*(uint8_t **)(*(int64_t *)(self + 0xd8) + 0x20),node,aabb);
-    uint32_t calcClosestDistanceSquaredLowerEstimateWithScale = hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimateWithScale (*(uint8_t **)(self + 0xb0),(uint8_t *)(self + 0x1b0), (uint8_t *)(self + 0x1f0),aabb,(uint8_t *)&s48,d0);
+    uint32_t calcClosestDistanceSquaredLowerEstimateWithScale = hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimateWithScale (*(uint8_t **)(self + 0xb0),self + 0x1b0, self + 0x1f0,aabb,(uint8_t *)&s48,d0);
     return calcClosestDistanceSquaredLowerEstimateWithScale;
 }
 
@@ -21919,7 +21919,7 @@ uint32_t hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScal
     v2 = _mm_max_ps(g_vectorfConstants_2_m128_f32_0, *(__m128 *)(*(int64_t *)(self + 0xe0) + 0x10));
     squaredDistance = _mm_mul_ps(v2, v2);
     hkAabbUtil_calcAabb_hkTransformf(*(uint8_t **)(*(int64_t *)(self + 0xd8) + 0x20),node,aabb);
-    uint32_t calcClosestDistanceSquaredLowerEstimateWithScale = hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimateWithScale (*(uint8_t **)(self + 0xb0),(uint8_t *)(self + 0x1b0), (uint8_t *)(self + 0x1f0),aabb,(uint8_t *)&squaredDistance,d0);
+    uint32_t calcClosestDistanceSquaredLowerEstimateWithScale = hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimateWithScale (*(uint8_t **)(self + 0xb0),self + 0x1b0, self + 0x1f0,aabb,(uint8_t *)&squaredDistance,d0);
     return calcClosestDistanceSquaredLowerEstimateWithScale;
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled0_processNode_hknpCompressedMeshShapeTree
@@ -52575,7 +52575,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpCompressedMeshShapeInternals_KeyMask_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_KeyMask_operator_new
@@ -52587,7 +52587,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_new
@@ -52842,7 +52842,7 @@ void hkGeometryUtils_IVertices_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
 }
@@ -52858,7 +52858,7 @@ void hknpCompressedMeshShapeInternals_KeyMask_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
 }
@@ -52874,7 +52874,7 @@ void hkcdSimdTree_LeafCollector_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
 }
@@ -52890,7 +52890,7 @@ void hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_d
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x30);
   }
 }
@@ -53329,7 +53329,7 @@ uint64_t * hkGeometryUtils_IVertices_scalar_deleting_dtor(uint64_t *argument1,ui
 
   *argument1 = reinterpret_cast<uint64_t>(hkGeometryUtils_IVertices_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
@@ -53414,7 +53414,7 @@ uint64_t * hkcdSimdTree_LeafCollector_scalar_deleting_dtor(uint64_t *argument1,u
 
   *argument1 = reinterpret_cast<uint64_t>(hkcdSimdTree_LeafCollector_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;

@@ -105,12 +105,12 @@ void hknpCompoundShape_setInstanceEnabled(uint8_t *self,short instanceId,uint8_t
             v3 &= 0xc0ffffbf;
         }
         *(uint32_t *)(instances_m_elements_m_data + 0xc) = v3 | 0x3f000000;
-        v1 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0xf0)))(self));
+        v1 = (char)((**(vfunc_t **)(*(int64_t *)self + 0xf0))(self));
         w_v2.v = '\x02';
         if (v1 != '\0') {
             w_v2.v = '\x03';
         }
-        hkSignal1_unsigned_char_fire((uint8_t *)(self + 0xa8),w_v2.v);
+        hkSignal1_unsigned_char_fire(self + 0xa8,w_v2.v);
     }
 }
 
@@ -447,7 +447,7 @@ int hknpCompoundShape::getLeafShapes(
     unsigned int subKeys[10];
     // Q14: The width is promoted to int before the size_t shift calculation.
     const int keyWidth = m_numShapeKeyBits;
-    const size_t instanceKeyShift = static_cast<size_t>(sizeof(unsigned int) * 8 - keyWidth);
+    const size_t instanceKeyShift = sizeof(unsigned int) * 8 - keyWidth;
     const unsigned int index = keys[0] >> instanceKeyShift;
     const hknpShapeInstanceId instanceId(static_cast<short>(index));
     const hknpShapeInstance* instance = &m_instances[instanceId];

@@ -1129,7 +1129,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __in
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_fl_ui(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 pobj, unsigned __int64 gname, unsigned int argc, unsigned __int64 argv)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, pobj, gname, (unsigned int)argc, argv);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, pobj, gname, argc, argv);
 	return auiArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_fl_ui
@@ -4019,7 +4019,7 @@ void ContextMenu::customItemsGet(Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instan
     Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_Array* result;
     {
         __int64 tmp;
-        result = (Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_Array*)(Scaleform_GFx_AS3_VM_MakeArray(first80, &tmp));
+        result = Scaleform_GFx_AS3_VM_MakeArray(first80, &tmp);
     }
     void* value10 = result->pV;
     if (result->pV != apArg2->pObject)

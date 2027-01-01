@@ -1140,7 +1140,7 @@ FillData* Scaleform_Render_FillData_ctor_Image(FillData* apThis, unsigned __int6
 	apThis->Type = 4;
 	apThis->pGradient = p;
 	apThis->PrimFill = Scaleform::Render::PrimFill_Texture_EAlpha;
-	apThis->FillMode = (unsigned char)fm->Fill;
+	apThis->FillMode = fm->Fill;
 	apThis->pVFormat = Scaleform_Render_VertexXY16iCF32_Format;
 	return apThis;
 }
@@ -2612,7 +2612,7 @@ unsigned char Scaleform_Render_operator_eq_GradientImage(Scaleform_Render_Gradie
 {
 	unsigned char r0 = Scaleform_Render_GradientData_operator_eq(img->pData, key->pData);
 	Type1_0* v2 = (Type1_0*)r0;
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	Type1_0* v0 = key->pData;
 	float f402 = img->MorphRatio;
@@ -2895,7 +2895,7 @@ uint64_t Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_PrimitiveFi
 {
     uint32_t t = ((uint32_t)p->field8 ^ ((uint32_t)p->field9 << 2)) << 2;
     uint64_t r = t;
-    r ^= (uint64_t)(uint32_t)*p->pFormat;
+    r ^= (uint64_t)*p->pFormat;
     r ^= p->field10 >> 2;
     r ^= (uint64_t)p->SolidColor;
     r ^= p->field18;
@@ -3344,7 +3344,7 @@ MeshBase* Scaleform_Render_MeshBase_scalar_deleting_dtor(MeshBase* apThis, unsig
 	}
 	apThis->p10 = Scaleform_Render_MeshStagingNode_vftable;
 	Scaleform_RefCountImplCore_dtor(apThis);
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -5455,13 +5455,13 @@ struct PrimitiveBatch
 
 void PrimitiveBatch::Init(unsigned __int64 p, unsigned int type, unsigned int meshIndex, unsigned int meshCount)
 {
-	Type = (unsigned int)type;
+	Type = type;
 	pPrimitive = p;
 	MeshNode_pMeshItem = 0;
 	pFormat = 0;
 	LargeMesh = 0;
-	MeshIndex = (unsigned int)meshIndex;
-	MeshCount = (unsigned int)meshCount;
+	MeshIndex = meshIndex;
+	MeshCount = meshCount;
 }
 }   // namespace ns_Scaleform_Render_PrimitiveBatch_Init
 
@@ -7905,7 +7905,7 @@ template<class T, class B = T> class List
 {
 public:
     typedef T ValueType;
-          ValueType* GetFirst()       { return (ValueType*)Root.pNext; }
+          ValueType* GetFirst()       { return Root.pNext; }
 private:
     ListNode<B> Root;
 };
@@ -8457,7 +8457,7 @@ void Scaleform_HashSetBase::Scaleform_HashSetBase_setRawCapacity_PrimitiveFill(v
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             Scaleform::FillEntry* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Scaleform_HashSetBase_add_PrimitiveFill(pheapAddr, e->Value, Scaleform_Render_PrimitiveFillData_GetHashValue(&e->Value->Data));
                 e->Clear();

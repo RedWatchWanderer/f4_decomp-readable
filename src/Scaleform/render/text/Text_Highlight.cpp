@@ -3036,7 +3036,7 @@ bool Scaleform_Render_Text_Highlighter_SetHighlighter(Highlighter* self, uint32_
         *(uint32_t*)(&highlighterPtr->Info) = *(uint32_t*)(info);
         *(uint32_t*)(&highlighterPtr->Info.TextColor) = *(uint32_t*)(&info->TextColor);
         *(uint32_t*)(&highlighterPtr->Info.UnderlineColor) = *(uint32_t*)(&info->UnderlineColor);
-        highlighterPtr->Info.Flags = (uint8_t)info->Flags;
+        highlighterPtr->Info.Flags = info->Flags;
         self->Valid = false; self->HasUnderline = 0;
         return true;
     } else {

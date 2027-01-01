@@ -436,10 +436,10 @@ struct Color
 
 void Color::SetColor(unsigned char r, unsigned char g, unsigned char b, unsigned char a)
 {
-	u2 = (unsigned char)r;
-	u1 = (unsigned char)g;
-	u3 = (unsigned char)((unsigned char)a);
-	u0 = (unsigned char)b;
+	u2 = r;
+	u1 = g;
+	u3 = a;
+	u0 = b;
 }
 }   // namespace ns_Scaleform_Render_Color_SetColor_uchar
 
@@ -718,9 +718,9 @@ void Scaleform::GFx::MovieImpl::SetGeolocationInterval(int geolocationId, int in
     uint8_t *self = (uint8_t *)this;
     struct { int64_t *v; } w_v1;
 
-    w_v1.v = (int64_t *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)(self + 0x10) + 0x18)))(self + 0x10,0xb);
+    w_v1.v = (int64_t *)(**(vfunc_t **)(*(int64_t *)(self + 0x10) + 0x18))(self + 0x10,0xb);
     if (w_v1.v != nullptr) {
-        (*(vfunc_t *)(*(vfunc_t **)(*w_v1.v + 0x28)))(w_v1.v,geolocationId,interval);
+        (**(vfunc_t **)(*w_v1.v + 0x28))(w_v1.v,geolocationId,interval);
         Scaleform_RefCountImpl_Release(w_v1.v);
     }
 }

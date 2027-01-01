@@ -325,10 +325,10 @@ uint64_t Scaleform_MutexImpl_ctor(uint8_t* self, uint64_t pmutex, bool recursive
     uint64_t r0;
     uint64_t r1;
     *(uint64_t*)(self + 0x10) = (uint64_t)Scaleform_Mutex_AreadyLockedAcquireInterface_vftable;
-    ((uint8_t*)(self + 0x8))[0] = recursive;
+    (self + 0x8)[0] = recursive;
     *(uint64_t*)(self + 0x18) = pmutex;
-    ((uint16_t*)((uint8_t*)(self + 0xc) + 2))[0] = (uint16_t)0x0; ((uint16_t*)(self + 0xc))[0] = (uint16_t)0x0;
-    if (*(uint8_t*)(self + 0x8) != (uint8_t)0x0) {
+    ((uint16_t*)((self + 0xc) + 2))[0] = (uint16_t)0x0; ((uint16_t*)(self + 0xc))[0] = (uint16_t)0x0;
+    if (*(self + 0x8) != (uint8_t)0x0) {
         r0 = CreateMutexA(0, 0, 0);
         *(uint64_t*)(self) = r0;
         return (uint64_t)self;
@@ -731,7 +731,7 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
 
 void Scaleform_MutexImpl_dtor(layout::MutexImpl* self)
 {
-  CloseHandle((void *)(self->hMutexOrSemaphore));
+  CloseHandle(self->hMutexOrSemaphore);
   *reinterpret_cast<uint64_t*>(&self->AreadyLockedAcquire) = reinterpret_cast<uint64_t>(Scaleform_AcquireInterface_vftable);
 }
 }   // namespace ns_Scaleform_MutexImpl_dtor
@@ -1243,7 +1243,7 @@ void Scaleform_Mutex_DoLock(Mutex* self)
   int *value1;
 
   MutexImpl* value2 = self->pImpl;
-  int value3 = WaitForSingleObject((void *)(value2->hMutexOrSemaphore), (uint32_t)(0xffffffff));
+  int value3 = WaitForSingleObject(value2->hMutexOrSemaphore, 0xffffffff);
   if (value3 == 0) {
     value1 = (int *)((int64_t)value2 + 0xc);
     ++*value1;
@@ -1257,7 +1257,7 @@ extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void *, 
 
 void Scaleform_MutexImpl_DoLock(layout::MutexImpl* self)
 {
-  int value1 = WaitForSingleObject((void *)(self->hMutexOrSemaphore), (uint32_t)(0xffffffff));
+  int value1 = WaitForSingleObject(self->hMutexOrSemaphore, 0xffffffff);
   if (value1 == 0) {
     ++self->LockCount;
   }
@@ -2250,13 +2250,12 @@ namespace ns_Scaleform_Thread_PRun {
 extern "C" __declspec(dllimport) unsigned long __stdcall SuspendThread(void* hThread);
 
 namespace Scaleform {
-
 template <class T>
 struct AtomicInt
 {
     volatile T Value;
 
-    T ExchangeAdd_Sync(T val) { return (T)_InterlockedExchangeAdd((long*)&Value, (long)val); }
+    T ExchangeAdd_Sync(T val) { return (T)_InterlockedExchangeAdd((long*)&Value, val); }
     void And_Sync(T val)
     {
         T oldValue;
@@ -2305,7 +2304,6 @@ int Thread::PRun()
     ExitCode = Run();
     return ExitCode;
 }
-
 }
 }   // namespace ns_Scaleform_Thread_PRun
 
@@ -2323,7 +2321,7 @@ extern "C" __declspec(dllimport) int __stdcall ResetEvent(void *);
 
 void Scaleform_WaitConditionImpl_ReleaseEvent(WaitConditionImpl* self,EventPoolEntry* pevent)
 {
-  ResetEvent((void *)(pevent->hEvent));
+  ResetEvent(pevent->hEvent);
   EventPoolEntry* value1 = self->pFreeEventList;
   pevent->pPrev = nullptr;
   pevent->pNext = value1;
@@ -2574,7 +2572,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t);
 
 uint8_t Scaleform_Thread_Sleep(unsigned int secs)
 {
-  Sleep((uint32_t)(secs * 1000));
+  Sleep(secs * 1000);
   return 1;
 }
 }   // namespace ns_Scaleform_Thread_Sleep
@@ -2852,7 +2850,7 @@ extern void Scaleform_MutexImpl_Unlock(uint64_t, uint64_t);
 
 uint8_t Scaleform_Mutex_TryAcquireCancel(int64_t self)
 {
-  Scaleform_MutexImpl_Unlock((uint64_t)(*(uint64_t *)(self + 8)), (uint64_t)(self - 0x18));
+  Scaleform_MutexImpl_Unlock(*(uint64_t *)(self + 8), (uint64_t)(self - 0x18));
   return 1;
 }
 

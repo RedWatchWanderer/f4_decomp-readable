@@ -247,7 +247,7 @@ void Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect(int64_t self,int64_t size)
   uint64_t value1 = *(uint64_t *)(self + 0x150);
   int64_t value2 = ((size - 1 + value1) / value1) * value1;
   *(int64_t *)(self + 0x160) += value2;
-                     (*(Scaleform::SysAllocPaged **)(self + 0x140))->Alloc((uint64_t)(value2), (uint64_t)(*(uint64_t *)(self + 0x158)));
+                     (*(Scaleform::SysAllocPaged **)(self + 0x140))->Alloc((uint64_t)(value2), *(uint64_t *)(self + 0x158));
 }
 
 // @f4 0x1422f3ad0  Scaleform/kernel/heappt/HeapPT_Root.cpp:229
@@ -406,7 +406,7 @@ void Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect(int64_t self,uint64_t ptr,in
   uint64_t value1 = *(uint64_t *)(self + 0x150);
   int64_t value2 = ((size - 1 + value1) / value1) * value1;
   *(int64_t *)(self + 0x160) -= value2;
-                     (*(Scaleform::SysAllocPaged **)(self + 0x140))->Free((void *)ptr, (uint64_t)(value2), (uint64_t)(*(uint64_t *)(self + 0x158)));
+                     (*(Scaleform::SysAllocPaged **)(self + 0x140))->Free((void *)ptr, (uint64_t)(value2), *(uint64_t *)(self + 0x158));
 }
 
 // @f4 0x1422f4200  Scaleform/kernel/heappt/HeapPT_Root.cpp:235
@@ -820,7 +820,7 @@ uint8_t * Scaleform_HeapPT_HeapRoot_GetSysAlloc(uint8_t *self,uint64_t arena)
 {
     struct { uint8_t * v; } w_lpCriticalSection;
 
-    w_lpCriticalSection.v = (uint8_t *)(self + 0x888);
+    w_lpCriticalSection.v = self + 0x888;
     EnterCriticalSection(w_lpCriticalSection.v);
     if (arena != 0) {
         self = *(uint8_t **)(*(int64_t *)(self + 0x8b0) - 8 + arena * 8);

@@ -1841,7 +1841,7 @@ void CleanupQueue_CleanupNow_BSSubBehaviorGraphSingletonDataQueuePolicy(uint64_t
         _InterlockedIncrement((long *)&*(int *)(v3 + 6));
         v1 = (int *)(v3 + 6);
         if (_InterlockedDecrement((long *)&*v1) == 0) {
-            (*(vfunc_t *)(*(vfunc_t **)*v3))(v3,1);
+            (**(vfunc_t **)*v3)(v3,1);
         }
     }
 }

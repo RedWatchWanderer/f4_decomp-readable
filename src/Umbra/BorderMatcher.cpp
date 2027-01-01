@@ -193,10 +193,9 @@ struct SplitTree {
   unsigned splitOffset;
   int splitCapacity, splitCount;
   unsigned type(int index) const {
-    return static_cast<unsigned>(
-        (nodes[(static_cast<ptrdiff_t>(index * 2)) >> 5] >>
+    return (nodes[(static_cast<ptrdiff_t>(index * 2)) >> 5] >>
          ((index & 15) * 2)) &
-        3);
+        3;
   }
   float split(int index) const {
     return reinterpret_cast<const float *>(splitBase + splitOffset)[index];

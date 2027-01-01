@@ -249,23 +249,20 @@ public:
 };
 
 namespace BSTArrayInternal {
-
 // 4-byte specialization of BSTArrayInternal::SwapItems<T, sizeof(T)>::Swap
 template <class T>
 void SwapFourByteItems(T* apFirst, T* apSecond)
 {
     // Q14: typed pointer locals reproduce the r8/ecx register assignment in the swap
     uint32_t* pFirst = apFirst;
-    uint32_t* pSecond = (uint32_t*)apSecond;
+    uint32_t* pSecond = apSecond;
     uint32_t uiTemp = *pFirst;
     *pFirst = *pSecond;
     *pSecond = uiTemp;
 }
-
 }
 
 namespace BSAudioManager {
-
 class SyncedPlaybackManager {
 public:
     BSTArrayHeapAllocator syncFamiliesAlloc;
@@ -308,7 +305,6 @@ bool SyncedPlaybackManager::PromoteNextBoss(BSTSmallArray<unsigned int, 2>& arFa
 
     return bPromoted;
 }
-
 }
 }   // namespace ns_BSAudioManager_SyncedPlaybackManager_PromoteNextBoss
 
@@ -2405,7 +2401,7 @@ void BSAudioManager_ComposeMessage(unsigned __int64, unsigned int, unsigned int,
 
 void BSAudioManager_SetCompletionCallback(unsigned __int64 auiArg0, unsigned int auiSoundID, unsigned __int64 apfnCallback, unsigned __int64 apSoundContext)
 {
-	BSAudioManager_ComposeMessage(auiArg0, MSET_COMPLETION_CALLBACK, (unsigned int)auiSoundID, apSoundContext, apfnCallback, 0, NiPoint3_ZERO);
+	BSAudioManager_ComposeMessage(auiArg0, MSET_COMPLETION_CALLBACK, auiSoundID, apSoundContext, apfnCallback, 0, NiPoint3_ZERO);
 }
 }   // namespace ns_BSAudioManager_SetCompletionCallback
 
@@ -2831,7 +2827,7 @@ void BSAudioManager_ComposeMessage(unsigned __int64, unsigned int, unsigned int,
 
 void BSAudioManager_StopMovingSounds(unsigned __int64 auiArg0, unsigned __int64 apObj, float afFadeSeconds, unsigned int auiFlags)
 {
-	BSAudioManager_ComposeMessage(auiArg0, MSTOP_MOVING_SOUNDS_ON_TARGET, 0, (__int64)(afFadeSeconds * 1000.0f), (unsigned __int64)((unsigned int)auiFlags), apObj, NiPoint3_ZERO);
+	BSAudioManager_ComposeMessage(auiArg0, MSTOP_MOVING_SOUNDS_ON_TARGET, 0, (__int64)(afFadeSeconds * 1000.0f), (unsigned __int64)(auiFlags), apObj, NiPoint3_ZERO);
 }
 }   // namespace ns_BSAudioManager_StopMovingSounds
 
@@ -4395,7 +4391,7 @@ struct BSISoundDescriptor_Resolution {
 extern "C" void* GetGameSoundFromResolution(BSISoundDescriptor_Resolution* arResolution, uint32_t auiFlags, uint32_t auiID)
 {
     void* mgr = tPlatformInstanceS;
-    BSGameSound* presult = reinterpret_cast<BSGameSound*>(reinterpret_cast<BSAudio*>(mgr)->GetGameSound(*reinterpret_cast<const BSResource::ID*>(arResolution)));
+    BSGameSound* presult = reinterpret_cast<BSAudio*>(mgr)->GetGameSound(*reinterpret_cast<const BSResource::ID*>(arResolution));
     void* rbx = presult;
     if (presult != nullptr) {
         uint32_t uiflags = arResolution->uiFlags;
@@ -4620,12 +4616,12 @@ uint64_t BSAudioManager_lambda_71e87d4c_operator_call(uint64_t *self,uint64_t ar
   char inCategory;
 
   if (apSound != 0) {
-    inCategory = (char)BSGameSound_IsInCategory((uint64_t)(apSound), (uint64_t)(*(uint64_t *)*self), (uint64_t)(*(uint8_t *)self[1]));
+    inCategory = (char)BSGameSound_IsInCategory((uint64_t)(apSound), *(uint64_t *)*self, (uint64_t)(*(uint8_t *)self[1]));
     if (inCategory != '\0') {
       if (*(char *)self[2] != '\0') {
         BSGameSound_UnPause((uint64_t)(apSound), (uint8_t)(1));
       }
-      BSTBTreePolicy_SetAtImpl_BSGameSound_BSTScrapSet((uint64_t)(self[3]), (uint64_t)(&apSound), (uint64_t)(&apSound));
+      BSTBTreePolicy_SetAtImpl_BSGameSound_BSTScrapSet(self[3], (uint64_t)(&apSound), (uint64_t)(&apSound));
       if (*(char *)self[4] != '\0') {
         BSGameSound_Pause((uint64_t)(apSound), (uint8_t)(1));
       }
@@ -15810,9 +15806,9 @@ BSAudioInit* BSAudioInit_operator_assign(BSAudioInit* apThis, Arg1* apArg1)
 	apThis->uiAudioHWThread = apArg1->uiAudioHWThread;
 	apThis->uiStreamingThreshold = apArg1->uiStreamingThreshold;
 	apThis->fDefaultMasterVolume = apArg1->fDefaultMasterVolume;
-	apThis->bRunDisabled = (unsigned char)apArg1->bRunDisabled;
-	apThis->bEnableAudioCache = (unsigned char)apArg1->bEnableAudioCache;
-	apThis->bEnableAsyncLoads = (unsigned char)apArg1->bEnableAsyncLoads;
+	apThis->bRunDisabled = apArg1->bRunDisabled;
+	apThis->bEnableAudioCache = apArg1->bEnableAudioCache;
+	apThis->bEnableAsyncLoads = apArg1->bEnableAsyncLoads;
 	return apThis;
 }
 }   // namespace ns_BSAudioInit_operator_assign
@@ -16520,8 +16516,8 @@ DataOwner* BSTSmallArray_unsigned_int_2_scalar_deleting_dtor(DataOwner* object, 
 
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((uint64_t*)(&MemoryManager_Instance_cbuffer), (OwnedObject*)object, false);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
     }
 
     return object;
